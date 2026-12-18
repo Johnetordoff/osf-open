@@ -17,14 +17,18 @@ jobs:
       contents: write
     env:
       TAG: api-kit-v0.1.1
+      SOURCE: 2d9d370c8d7bdcd0d4cc05c4cb36b22741cf5347
       KIT: osf-open-api-kit-0.1.1
       DIGEST: 8ea13550e06a166fd7c53cebcfec94edd0d79a98d4381fdaa3993c90136b5b35
     steps:
-      - name: Rebuild from the public commit and verify the exact release bytes
+      - name: Verify the immutable API Kit tag and reproduce its published ZIP
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" -o source.tar.gz
+          # This workflow verifies the existing 0.1.1 release, even as main evolves.
+          tag_commit=$(git ls-remote --exit-code "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" | cut -f1)
+          test "$tag_commit" = "$SOURCE"
+          curl -fsSL --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$SOURCE" -o source.tar.gz
           mkdir source
           tar xzf source.tar.gz --strip-components=1 -C source
           python3.12 source/scripts/build_api_kit.py
@@ -67,6 +71,6 @@ jobs:
 
           [Documentation](https://github.com/Johnetordoff/osf-open/blob/api-kit-v0.1.1/CHECKS.md) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
           NOTES
-          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --latest=false \
             --title "OSF Open API Kit 0.1.1" --notes-file notes.md \
             "$KIT.zip" "$KIT.sha256" "$KIT/OSF-API-Field-Guide.html" "$KIT/AGENTS.md" "$KIT/plugin-discovery.json"
