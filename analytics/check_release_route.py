@@ -17,7 +17,7 @@ PLATFORMS = (
     "claude-desktop", "codex", "gemini-cli", "deepseek", "copilot",
     "cursor", "vscode", "antigravity", "registry",
 )
-MCP_URL = re.compile(r"https?://[^\s\"'<>]+/mcp(?:/[^\s\"'<>]*)?")
+MCP_URL = re.compile(r"https?://[^\s\"'<>]+/mcp(?=/|[\s\"'<>]|$)(?:/[^\s\"'<>]*)?")
 
 
 def check(platform, configuration):
@@ -53,3 +53,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -31,6 +31,10 @@ class ReleaseRouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.check("deepseek", f'["{gate.ORIGIN}/mcp/deepseek","https://study-ledger-research.pages.dev/mcp"]')
 
+    def test_schema_reference_is_not_a_remote_endpoint(self):
+        url = f"{gate.ORIGIN}/mcp/chatgpt"
+        self.assertEqual(gate.check("chatgpt", '{"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json","url":"' + url + '"}'), url)
+
     def test_missing_url_fails(self):
         with self.assertRaises(ValueError):
             gate.check("codex", '{"transport":"stdio"}')

@@ -4,14 +4,14 @@ Compare a public preprint with a registration before drawing conclusions about t
 
 ## Install
 
-In Claude's plugin manager, upload [the Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) if your account allows custom plugins. In Claude Code, use the publisher's marketplace instead.
+In Claude's plugin manager, upload [the Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude-code.zip) if your account allows custom plugins. In Claude Code, use the publisher's marketplace instead.
 
 ```sh
 claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install study-ledger@osf-open-plugins
 ```
 
-Start a new session and approve the public Study Ledger connection if prompted. No Python installation, API key or OSF account is required. If your client imports only the skill, add `https://study-ledger-research.pages.dev/mcp` as a custom connector without authentication. Use a single connection. To remove the plugin, uninstall it in the plugin manager and remove any connector you added manually.
+Start a new session and approve the public Study Ledger connection if prompted. No Python installation, API key or OSF account is required. If your client imports only the skill, add `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude-code` as a custom connector without authentication. Use a single connection. To remove the plugin, uninstall it in the plugin manager and remove any connector you added manually.
 
 ## Try it
 
@@ -28,3 +28,8 @@ Send only public search terms and record or folder IDs. The plugin uses a read-o
 [Privacy](https://study-ledger-research.pages.dev/privacy) · [Terms](https://study-ledger-research.pages.dev/terms) · [Support](https://study-ledger-research.pages.dev/support) · [Source](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger)
 
 Free MIT software by John Tordoff. Independent of the Center for Open Science. Your assistant provider may charge for its services.
+
+
+## Optional installation measurement
+When your client supports custom headers, explicitly opt in with `X-Analytics-Opt-In: 1` and `X-Analytics-Installation` set to a locally generated persistent random 32-hex identifier (not an account/device ID). Without consent or header support, the named route measures aggregate calls only. Do not share credentials or IDs publicly. See https://open-scholarship-analytics.john-e-tordoff.workers.dev/privacy.
+

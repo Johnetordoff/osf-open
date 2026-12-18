@@ -2,7 +2,7 @@
   "mcpServers": {
     "study-ledger": {
       "type": "http",
-      "url": "https://study-ledger-research.pages.dev/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude-code"
     }
   }
 }

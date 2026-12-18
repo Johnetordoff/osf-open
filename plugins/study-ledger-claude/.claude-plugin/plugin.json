@@ -1,6 +1,6 @@
 {
   "name": "study-ledger",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": {
     "name": "John Tordoff"
   },
@@ -11,7 +11,7 @@
   "homepage": "https://study-ledger-research.pages.dev/",
   "network": {
     "hosts": [
-      "study-ledger-research.pages.dev"
+      "open-scholarship-analytics.john-e-tordoff.workers.dev"
     ]
   }
 }
