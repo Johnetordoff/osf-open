@@ -556,13 +556,20 @@ def clone(args):
         _progress(args, f"Finished · {files} files · {total} bytes")
 
 
+def _private_transfer_artifact(name):
+    """Do not export credentials, transfer journals or incomplete payloads."""
+    normalized = _key(name)
+    return (normalized in {str(_CONFIG), _MANIFEST}
+            or normalized.startswith(".openosf-") and normalized.endswith(".part"))
+
+
 def _upload_plan(args, target):
     source = Path(args.source)
     if source.is_symlink() or source.is_junction():
         raise ValueError("Cannot upload a linked source.")
     if not getattr(args, "recursive", False):
-        if _key(source.name) == str(_CONFIG):
-            raise ValueError("Cannot upload client configuration.")
+        if _private_transfer_artifact(source.name):
+            raise ValueError("Cannot upload client configuration or private transfer records.")
         original = _regular(source)
         if not original:
             raise FileNotFoundError("Missing source file.")
@@ -586,8 +593,7 @@ def _upload_plan(args, target):
             rel = path.relative_to(source).as_posix()
             if any(Path(rel).match(pattern) for pattern in getattr(args, "exclude", ())):
                 continue
-            if (_key(item) in {str(_CONFIG), _MANIFEST}
-                    or item.startswith(".openosf-") and item.endswith(".part")):
+            if _private_transfer_artifact(item):
                 raise ValueError("Remove local client configuration or transfer records from the upload tree.")
             original = _regular(path)
             if not original:
