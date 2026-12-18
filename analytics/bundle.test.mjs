@@ -34,6 +34,14 @@ test("ChatGPT Live gateway invalid identifier emits a fixed reason and never fet
  assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["osf_fetch","qa","invalid_identifier",0,200]);
  assert.ok(!JSON.stringify(writes).includes("bad/private/path"));
 });
+test("production bundle records malformed JSON, rejected method, and registry unknown tool separately",async()=>{
+ writes.length=0;
+ const pending=[];
+ const invalid=await app.fetch(new Request("https://example.com/mcp/registry",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer test"},body:"{private"}),env,{waitUntil:p=>pending.push(p)});
+ await Promise.all(pending);assert.equal(invalid.status,400);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","invalid_json",-32700,400]);
+ writes.length=0;const missing=await call("fixture/unknown",{});assert.equal(missing.body.error.code,-32601);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_method",-32601,200]);
+ writes.length=0;const unknown=await call("tools/call",{name:"private-fixture",arguments:{}});assert.equal(unknown.body.error.data.reason,"unknown_tool");assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_tool",-32602,200]);
+});
 test("production bundle retains rate ceiling and records excluded rate limits",async()=>{
  let last;for(let i=0;i<20;i++){writes.length=0;last=await search({query:"fixture"});if(last.status===429)break;}
  assert.equal(last.status,429);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["osf_search","qa","http_rate_limit",0,429]);
