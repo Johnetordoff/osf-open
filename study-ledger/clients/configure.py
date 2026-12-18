@@ -32,4 +32,6 @@ def render(client):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", choices=CLIENTS)
-    print(render(parser.parse_args().client))
+    parser.add_argument("--measured-url", action="store_true", help="Print the platform-specific remote MCP URL only; keeps local configuration unchanged")
+    args = parser.parse_args()
+    print("https://study-ledger-research.pages.dev/mcp/" + args.client if args.measured_url else render(args.client))
