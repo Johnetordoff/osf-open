@@ -1,0 +1,77 @@
+name: Publish read-only OSF Open 0.3.0 to the MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mcp.yml']
+
+permissions: {}
+concurrency: publish-osf-open-0-3-0
+
+env:
+  BUNDLE_SHA256: 5428be4963eeb95ca393158994ec355b65e8d1a04b8ee974a000b032df9fe890
+
+jobs:
+  attach:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Attach the exact tagged MCPB if missing, without overwriting any asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: 4d983ba2ad496c42a20e94b04966e017b6338af8
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.3.0" --jq .object.sha)" = "$COMMIT"
+          assets=$(gh release view v0.3.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          if ! grep -Fxq 'osf-open.mcpb' <<< "$assets"; then
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$COMMIT/downloads/osf-open.mcpb" -o osf-open.mcpb
+            echo "$BUNDLE_SHA256  osf-open.mcpb" | sha256sum -c -
+            gh release upload v0.3.0 osf-open.mcpb --repo "$GITHUB_REPOSITORY"
+          fi
+
+  publish:
+    needs: attach
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - name: Verify the fixed metadata and the public GitHub release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          echo 'e6b5a1c4359679f1908771ebc84e822dbab33a8f7f238107a39a662a51b9f0f5  server.json' | sha256sum -c -
+          curl -fsSL --retry 5 --retry-all-errors "$(jq -er '.packages[0].identifier' server.json)" -o public.mcpb
+          echo "$BUNDLE_SHA256  public.mcpb" | sha256sum -c -
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.0.6
+      - name: Verify and extract the registry publisher
+        env:
+          VERSION: v1.8.37
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 "$base" -o publisher.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 3 "$base.sigstore.json" -o bundle.json
+          cosign verify-blob --bundle bundle.json \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Publish just this version via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
