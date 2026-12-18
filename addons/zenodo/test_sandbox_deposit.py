@@ -11,7 +11,10 @@ class SandboxTests(unittest.TestCase):
         def fake(method,url,token,payload=None,content_type="application/json"):
             calls.append((method,url,token))
             if method=="POST" and url==DEPOSIT: return draft
-            if method=="PUT": self.assertEqual(payload,data); return {}
+            if method=="PUT":
+                self.assertEqual(payload,data)
+                self.assertEqual(content_type,"application/octet-stream")
+                return {}
             if url==DEPOSIT+"/123" and method=="GET": return record
             if url.endswith("/actions/publish"): return {}
             self.assertIsNone(token); return public
@@ -42,3 +45,4 @@ class SandboxTests(unittest.TestCase):
         self.assertTrue(paper().startswith(b"%PDF-1.4")); self.assertIn(b"%%EOF",paper())
 
 if __name__=="__main__": unittest.main()
+
