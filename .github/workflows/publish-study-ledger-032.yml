@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/study-ledger/releases/0.3.2/server.json" -o server.json
-          echo 'c26d9eb9bb75eeae157970a81e05c4753ba8e739725795244528b63e7dd6f78a  server.json' | sha256sum -c -
+          echo '789badb0390de0822795021eec53c5623cd8baa88f89744db1af563e284a3a83  server.json' | sha256sum -c -
           url=$(jq -er '.remotes[0].url' server.json)
           curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 20 \
             -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
