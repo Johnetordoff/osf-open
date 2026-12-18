@@ -48,3 +48,15 @@ for(const [label,upstream,reason,code,status] of [
  ["rate limit",async()=>new Response("private response",{status:429}),"http_rate_limit",0,429],
  ["network",async()=>{throw Error("private response")},"upstream_network",0,0]
 ])test("registry diagnostic: "+label,async()=>{writes=[];errorWrites=[];await runGateway(makeHandler(upstream),registryBody({kind:"project",query:"never stored"}));assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa",reason,code,status]);assert.ok(!JSON.stringify(errorWrites).includes("private response"));assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);});
+
+test("trusted native ChatGPT Live diagnostic accepts fixed reasons only and excludes owner QA",async()=>{
+ const payload={domain:"openscholarshipframework.org",client:"chatgpt-live",kind:"tool_call",success:false,qa:true,quality:{operation:"osf_fetch",outcome:"tool_error",latency:"lt250ms"},diagnostic:{reason:"invalid_identifier",code:0,status:200}};
+ const send=x=>hit(new Request(base+"/record",{method:"POST",headers:{authorization:"Bearer write"},body:JSON.stringify(x)}));
+ errorWrites=[];writes=[];assert.equal((await send(payload)).status,202);assert.deepEqual(errorWrites[0].params.slice(3),["osf_fetch","qa","invalid_identifier",0,200]);assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);
+ for(const x of [{...payload,diagnostic:{reason:"arbitrary user text",code:0,status:200}},{...payload,diagnostic:{...payload.diagnostic,raw:"private"}},{...payload,success:true},{...payload,client:"codex"}]){
+  errorWrites=[];await send(x);assert.equal(errorWrites.length,0);
+ }
+});
+test("untrusted native diagnostic cannot write anything",async()=>{
+ errorWrites=[];const r=await hit(new Request(base+"/record",{method:"POST",body:JSON.stringify({diagnostic:{reason:"invalid_identifier",code:0,status:200}})}));assert.equal(r.status,401);assert.equal(errorWrites.length,0);
+});
