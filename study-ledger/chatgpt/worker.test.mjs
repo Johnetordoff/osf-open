@@ -328,3 +328,26 @@ test("test page delays only the throttled comparison and checks initialization",
   assert.match(output.textContent,/explicit.*18 days/);
   assert.equal(button.disabled,false);
 });
+
+test("gateway missing Retry-After waits a minute and never loops",async () => {
+  const src=await (await worker.fetch(new Request("https://example.org/check.js"))).text();
+  const run=new Function("document","fetch","setTimeout",src);
+  for (const reject of ["initialize","notifications/initialized","tools/list","tools/call"]) {
+    const button={},output={},events=[],waits=[];
+    run({querySelector:n=>n==="button"?button:output},async (_,options)=>{
+      const {method,id}=JSON.parse(options.body);
+      events.push(method);
+      if (method===reject) return new Response("",{status:429});
+      if (method==="notifications/initialized") {
+        assert.equal(id,undefined);
+        return new Response(null,{status:202});
+      }
+      return Response.json({result:{serverInfo:{version:"test"},tools:[]}});
+    },(done,ms)=>{waits.push(ms);done()});
+    await button.onclick();
+    assert.deepEqual(waits,[60000]);
+    assert.deepEqual(events.slice(-2),[reject,reject]);
+    assert.match(output.textContent,/Retry in 60 seconds/);
+    assert.equal(button.disabled,false);
+  }
+});

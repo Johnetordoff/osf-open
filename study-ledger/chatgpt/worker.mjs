@@ -112,32 +112,40 @@ const trial = `document.querySelector("button").onclick = async function () {
   out.textContent = "Contacting the server…";
   try {
     let id = 0;
-    // Replay a throttled, read-only comparison once, without restarting discovery.
+    // One retry for the entire diagnostic. Only repeat the rejected step.
+    let retried = false;
     async function rpc(method, params={}) {
-      for (let attempt = 0; ; attempt++) {
+      const notify = method === "notifications/initialized";
+      for (;;) {
         const r = await fetch("/mcp", {method:"POST", credentials:"omit",
           headers:{"content-type":"application/json", accept:"application/json, text/event-stream"},
-          body:JSON.stringify({jsonrpc:"2.0", id:++id, method, params})});
-        if (!r.ok && r.status !== 429) throw Error("Request failed, HTTP " + r.status);
-        const obj = r.ok ? await r.json() : null;
-        const meta = obj?.result?._meta;
-        if (r.status === 429 || meta?.rateLimited) {
-          const wait = Number(r.status === 429 ? r.headers.get("Retry-After") : meta.retryAfterSeconds);
-          if (!Number.isSafeInteger(wait) || wait < 1) throw Error("Rate limit reached. Try again later.");
-          if (attempt || method !== "tools/call" || wait > 60 || meta?.rateLimited)
-            throw Error("Rate limit reached. Retry in " + wait + " seconds.");
+          body:JSON.stringify({jsonrpc:"2.0", ...(notify ? {} : {id:++id}), method, params})});
+        if (r.status === 429) {
+          // A gateway can throttle any step before our handler sees the request.
+          const raw = r.headers.get("Retry-After");
+          const date = Date.parse(raw);
+          const wait = !raw ? 60 : /^[0-9]+$/.test(raw) ? Math.max(1,Number(raw)) :
+            (Number.isFinite(date) && new Date(date).toUTCString() === raw
+              ? Math.max(1,Math.ceil((date-Date.now())/1000)) : null);
+          if (!Number.isSafeInteger(wait)) throw Error("Rate limit reached. Try again later.");
+          if (retried || wait > 60) throw Error("Rate limit reached. Retry in " + wait + " seconds.");
+          retried = true;
           out.textContent = "Rate limit reached. Retrying once in " + wait + " seconds…";
           await new Promise(resolve => setTimeout(resolve, wait * 1000));
           continue;
         }
+        if (!r.ok) throw Error("Request failed, HTTP " + r.status);
+        if (notify) {
+          if (r.status !== 202) throw Error("Initialization failed, HTTP " + r.status);
+          return;
+        }
+        const obj = await r.json();
         if (obj.error || obj.result.isError) throw Error(obj.error?.message || obj.result.content[0].text);
         return obj.result;
       }
     }
     const info = await rpc("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"study-ledger-test",version:"1"}});
-    const ack = await fetch("/mcp", {method:"POST", credentials:"omit",headers:{"content-type":"application/json"},
-      body:JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})});
-    if (ack.status !== 202) throw Error("Initialization failed, HTTP " + ack.status);
+    await rpc("notifications/initialized");
     const catalog = await rpc("tools/list");
     const pair = await rpc("tools/call",{name:"osf_compare",arguments:{registration:"h79ws",preprint:"kqxy8_v1"}});
     const d = pair.structuredContent;
