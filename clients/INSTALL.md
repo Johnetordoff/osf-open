@@ -42,3 +42,16 @@ For a local MCP client, extract the [portable ZIP](https://raw.githubusercontent
 3. With the skills installed, try “OSF Open, play Guess the Study. One clue at a time.”
 
 For errors, check the client’s Python and network permissions. Wait before retrying a rate-limited lookup. You can [report an issue](https://github.com/Johnetordoff/osf-open/issues) using a public sample and client version. Remove any personal, private or account information. [Checksums](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/SHA256SUMS) cover all four downloads.
+
+## GitHub marketplace for ChatGPT workspaces and Codex
+
+A ChatGPT workspace administrator with GitHub access can [import a marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github) from **Admin Console → Plugins → Add → Import marketplace**. Set the repository to `https://github.com/Johnetordoff/osf-open` and leave the marketplace path blank for the repository root. Review the available plugin before enabling it. Pin a read-only commit if you want to review all subsequent releases manually.
+
+With the Codex CLI, use an isolated test profile or the profile where you want the skills enabled.
+
+```sh
+codex plugin marketplace add Johnetordoff/osf-open
+codex plugin add osf-open@osf-open-plugins
+```
+
+This marketplace includes the two skills and their Python helpers. It does not import a private ChatGPT deployment. To verify the marketplace folders from source, run `python3 scripts/openai_marketplace.py --check` and `python3 scripts/marketplace.py --check`.

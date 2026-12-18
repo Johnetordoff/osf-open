@@ -1,0 +1,20 @@
+{
+  "name": "osf-open-plugins",
+  "interface": {
+    "displayName": "OSF Open Plugins"
+  },
+  "plugins": [
+    {
+      "name": "osf-open",
+      "source": {
+        "source": "local",
+        "path": "./plugins/osf-open-chat"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    }
+  ]
+}
