@@ -42,7 +42,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(p["sample"], {"name": "osf_compare",
                                        "arguments": {"registration": "h79ws", "preprint": "kqxy8_v1"}})
 
-    def test_pinned_archives_and_repository_manifests(self):
+    def test_pinned_archives(self):
         p = self.plugin
         self.assertRegex(p["source_revision"], r"^[0-9a-f]{40}$")
         self.assertEqual(set(p["downloads"]), {"chatgpt", "claude"})
@@ -56,14 +56,38 @@ class DiscoveryTests(unittest.TestCase):
             package = ROOT / "study-ledger" / "downloads" / file
             self.assertEqual(hashlib.sha256(package.read_bytes()).hexdigest(), asset["sha256"])
             with ZipFile(package) as z:
+                # The historical Claude build had its own packaging patch.
+                plugin_file = "plugin.json" if client == "chatgpt" else ".claude-plugin/plugin.json"
+                plugin = json.loads(z.read(plugin_file))
+                self.assertEqual(plugin["name"], p["name"])
+                self.assertEqual(plugin["version"], p["version"] if client == "chatgpt" else "0.3.1")
                 manifest = "mcp.json" if client == "chatgpt" else ".mcp.json"
                 server = json.loads(z.read(manifest))["mcpServers"]["study-ledger"]
                 self.assertEqual(server["url"], p["endpoint"]["url"])
         if KIT != ROOT:
-            for path, item in [(ROOT / "study-ledger", p), (ROOT, self.doc["legacy"])]:
-                self.assertEqual([t["name"] for t in read(path / "tools.json")], item["tools"])
-                self.assertEqual(read(path / "plugin.json")["version"], item["version"])
-            for folder in (".agents/plugins", ".claude-plugin"):
-                market = read(ROOT / folder / "marketplace.json")
-                self.assertIn(p["marketplace"]["plugin"], [item["name"] + "@" + market["name"]
-                                                           for item in market["plugins"]])
+            pinned = read(ROOT / "study-ledger/server.json")
+            self.assertEqual(pinned["version"], p["version"])
+            self.assertEqual(pinned["remotes"], [{"type": p["endpoint"]["transport"],
+                                                  "url": p["endpoint"]["url"]}])
+
+    @unittest.skipIf(KIT == ROOT, "The standalone kit does not bundle marketplace sources")
+    def test_repository_manifests(self):
+        # The marketplace can advance independently of the kit's pinned downloads.
+        p = self.plugin
+        for path, item in [(ROOT / "study-ledger", p), (ROOT, self.doc["legacy"])]:
+            self.assertEqual([t["name"] for t in read(path / "tools.json")], item["tools"])
+            self.assertEqual(read(path / "plugin.json")["name"], item["name"])
+        self.assertEqual(read(ROOT / "plugin.json")["version"], self.doc["legacy"]["version"])
+        current = read(ROOT / "study-ledger/plugin.json")
+        mirror = read(ROOT / "plugins/study-ledger-claude/.claude-plugin/plugin.json")
+        self.assertEqual(mirror["name"], current["name"])
+        self.assertEqual(mirror["version"], current["version"])
+        for folder in (".agents/plugins", ".claude-plugin"):
+            market = read(ROOT / folder / "marketplace.json")
+            entries = [item for item in market["plugins"]
+                       if item["name"] + "@" + market["name"] == p["marketplace"]["plugin"]]
+            self.assertEqual(len(entries), 1)
+            if folder == ".claude-plugin":
+                self.assertEqual(entries[0]["version"], current["version"])
+            else:
+                self.assertEqual(entries[0]["source"], {"source": "local", "path": "./study-ledger"})
