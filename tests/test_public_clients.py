@@ -1,0 +1,216 @@
+"""K01–K05. Exercise the new source and extracted public adapters without network."""
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import OpenerDirector
+from zipfile import ZipFile
+
+from openosf_public import _load
+from scripts import build_public_clients
+
+ROOT = Path(__file__).resolve().parents[1]
+transport = _load("public_test", ROOT / "openosf/public.py")
+
+
+def adapter(ledger=True):
+    source = ROOT / "study-ledger" if ledger else ROOT
+    api = _load("osf_api", source / "osf_api.py")
+    transport.connect(api)
+    return api
+
+
+def record(kind, guid, **extra):
+    return {"id": guid, "type": kind, "attributes": {"public": True, **extra}}
+
+
+def reply(data, **other):
+    return io.BytesIO(json.dumps({"data": data, **other}).encode())
+
+
+class PublicTests(unittest.TestCase):
+    def test_K01_pagination_versions_without_following_links(self):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            with patch.object(api._http, "open") as get:
+                for fields, expected in [
+                    ({"meta": {"total": 2}}, 2),
+                    ({"links": {"meta": {"total": 0}}}, 0),
+                    ({"meta": {"total": True}, "links": {"meta": {"total": 3}}}, 3),
+                    ({"meta": {"total": 7}, "links": {"meta": {"total": 4}}}, 7),
+                ]:
+                    fields.setdefault("links", {})["next"] = "https://example.invalid/private"
+                    get.return_value = reply([], **fields)
+                    page = api.search("registration", "plan")
+                    self.assertEqual((page["total"], page["next_page"]), (expected, 2))
+                    self.assertNotIn("example.invalid", str(page))
+                self.assertEqual(get.call_count, 4)
+
+    def test_K03_registration_doi_normalization_and_withdrawal(self):
+        api = adapter()
+        canonical = "https://doi.org/10.17605/OSF.IO/PG3NY"
+        for link, withdrawn, result in [
+            (canonical, False, "explicit"),
+            ("10.17605/OSF.IO/PG3NY", False, "explicit"),
+            ("10.17605/OSF.IO/PG3NA", False, "unconfirmed"),
+            ("https://doi.org.evil/10.17605/OSF.IO/pg3ny", False, "unconfirmed"),
+            (canonical, True, "withdrawn"),
+        ]:
+            with patch.object(api._http, "open", side_effect=[
+                    reply(record("registrations", "pg3ny", withdrawn=withdrawn,
+                                 doi="10.17605/OSF.IO/PG3NY", date_registered="2026-01-01")),
+                    reply(record("preprints", "paper_v1", prereg_links=[link],
+                                 date_published="2026-01-19"))]) as get:
+                out = api.compare("pg3ny", "paper_v1")
+                self.assertEqual(out["link_status"], result)
+                self.assertEqual(out["publication_minus_registration_days"], None if withdrawn else 18)
+                self.assertEqual(get.call_count, 2)
+                if result == "explicit":
+                    self.assertEqual(out["matching_prereg_link"], canonical)
+
+    def test_K04_deny_untrusted_targets_and_secrets(self):
+        with patch.object(OpenerDirector, "open") as get:
+            for path in ["users/me/", "nodes/abc12/?view_only=secret",
+                         "https://example.invalid", "nodes/../abc12/", "nodes/abc12/#x",
+                         "nodes/abc12/files/osfstorage/../../", "nodes/?page=1&page=2",
+                         "nodes/abc12/?token=secret", "nodes/abc12/?%61ccess_token=secret"]:
+                with self.assertRaises(transport.MetadataError) as err:
+                    transport.read_metadata(path)
+                self.assertNotIn("secret", str(err.exception))
+            for ledger in (False, True):
+                api = adapter(ledger)
+                for query in ["Bearer secret", "client_secret=secret", "view_only=secret",
+                              "https://osf.io/abc12/?key=secret"]:
+                    with self.assertRaises(api.OSFError):
+                        api.search("project", query)
+            get.assert_not_called()
+
+    def test_K04_anon_visibility_redaction_size_and_format(self):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            with patch.object(api._http, "open") as get:
+                get.return_value = reply(record("nodes", "abc12", data_links=[
+                    "https://example.org/?client_secret=secret", "https://example.org/#key=secret"]))
+                public = api.fetch("project", "abc12")
+                self.assertTrue(public["truncated"])
+                self.assertNotIn("secret", json.dumps(public))
+                for bad in [reply(record("nodes", "abc12", public=False)),
+                            reply(record("nodes", "abc12", embargoed=True)),
+                            io.BytesIO(b'{"data":{},"errors":[{}]}'),
+                            io.BytesIO(b"x" * (transport.MAX_BYTES + 1)), io.BytesIO(b"<!DOCTYPE html>")]:
+                    get.return_value = bad
+                    with self.assertRaises(api.OSFError):
+                        api.fetch("project", "abc12")
+                    self.assertTrue(bad.closed)
+
+    @patch("time.sleep")
+    def test_K05_rate_limits_and_timeout_do_not_leak(self, sleep):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            with patch.object(api._http, "open") as get:
+                get.side_effect = [HTTPError("dummy", 429, "secret", {"Retry-After": "1"}, None),
+                                   reply(record("nodes", "abc12"))]
+                if ledger:
+                    self.assertEqual(api.fetch("project", "abc12")["id"], "abc12")
+                    sleep.assert_called_once_with(1)
+                else:
+                    with self.assertRaisesRegex(api.OSFError, "rate limit"):
+                        api.fetch("project", "abc12")
+                self.assertEqual(get.call_count, 2 if ledger else 1)
+                for exc in [TimeoutError("secret"), HTTPError("dummy", 302, "secret", {}, None),
+                            HTTPError("dummy", 429, "secret", {"Retry-After": "600"}, None)]:
+                    get.reset_mock()
+                    get.side_effect = exc
+                    with self.assertRaises(api.OSFError) as err:
+                        api.fetch("project", "abc12")
+                    self.assertNotIn("secret", str(err.exception))
+                    get.assert_called_once()
+
+
+# A fresh interpreter exercises the launcher's actual routing, schema checks,
+# adapter, projection and stdout. Only the final HTTPS operation is simulated.
+DRIVER = r"""
+from io import BytesIO
+import json, runpy, sys, time
+from urllib.request import OpenerDirector
+
+def offline(event, args):
+    if event.startswith('socket.'):
+        raise RuntimeError('No network in this fixture')
+sys.addaudithook(offline)
+def get(self, request, timeout):
+    assert not {'openosf.session', 'openosf.oauth', 'openosf.api'}.intersection(sys.modules)
+    assert request.get_method() == 'GET'
+    assert not request.has_header('Authorization') and not request.has_header('Cookie')
+    assert request.get_header('User-agent').startswith('OpenOSF-public/')
+    assert request.full_url.startswith('https://api.osf.io/v2/')
+    path = request.full_url.split('/v2/')[1].split('?')[0]
+    base = {"type": "nodes", "id": "abc12", "attributes": {"public": True, "title": "Example"}}
+    data = {
+        "nodes/": [base], "nodes/abc12/": base,
+        "nodes/abc12/contributors/": [{"type":"contributors","attributes":{"unregistered_contributor":"Example"}}],
+        "nodes/abc12/files/osfstorage/": [{"type":"files","id":"a"*24,"attributes":{"name":"a.pdf","provider":"osfstorage","kind":"file"}}],
+        "registrations/pg3ny/": {"type":"registrations","id":"pg3ny","attributes":{"public":True,"date_registered":"2026-01-01"}},
+        "preprints/paper_v1/": {"type":"preprints","id":"paper_v1","attributes":{"public":True,"prereg_links":["10.17605/OSF.IO/PG3NY"],"date_published":"2026-01-19"}},
+    }[path]
+    print(path, file=sys.stderr)
+    return BytesIO(json.dumps({"data":data,"meta":{"total":1}}).encode())
+OpenerDirector.open=get
+time.sleep=lambda _:None
+sys.argv=sys.argv[1:]
+runpy.run_path(sys.argv[0],run_name="__main__")
+"""
+
+
+class DistributionTests(unittest.TestCase):
+    def invoke(self, root, *args, data=""):
+        with tempfile.TemporaryDirectory() as cwd:
+            run = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", DRIVER,
+                                  str(root / "openosf_public.py"), *args],
+                cwd=cwd, input=data, text=True, capture_output=True, timeout=15,
+                env={**os.environ, "OSF_TOKEN": "fixture-secret", "OSF_PROJECT": "secret"})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertNotIn("fixture-secret", run.stdout + run.stderr)
+        return run.stdout, run.stderr.splitlines()
+
+    def test_K01_K02_source_and_clean_public_bundle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            file = build_public_clients.build(base)
+            data = file.read_bytes()
+            self.assertEqual(build_public_clients.build(base).read_bytes(), data)
+            with ZipFile(file) as archive:
+                self.assertEqual([name for name in archive.namelist() if "/openosf/" in name],
+                                 ["openosf-public/openosf/public.py"])
+                archive.extractall(base)
+            for root in [ROOT, base / "openosf-public"]:
+                output, paths = self.invoke(root, "kit", "study", "project", "abc12")
+                self.assertEqual(json.loads(output)["files"]["results"][0]["name"], "a.pdf")
+                self.assertEqual(len(paths), 3)
+                for name in ("ledger", "plugin"):
+                    project = {"kind": "project", "identifier": "abc12"}
+                    args = {"osf_search": {"kind": "project", "query": "Example"}, "osf_fetch": project,
+                            "osf_contributors": project, "osf_files": project}
+                    if name == "ledger":
+                        args["osf_compare"] = {"registration": "pg3ny", "preprint": "paper_v1"}
+                    frames = [{"method": "tools/list"}] + [
+                        {"method": "tools/call", "params": {"name": tool, "arguments": params}}
+                        for tool, params in args.items()]
+                    raw = "".join(json.dumps({"id": i, "jsonrpc": "2.0", **f}) + "\n" for i,f in enumerate(frames))
+                    output, paths = self.invoke(root, name, data=raw)
+                    tools, *responses = [json.loads(s)["result"] for s in output.splitlines()]
+                    self.assertEqual({tool["name"] for tool in tools["tools"]}, set(args))
+                    self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools["tools"]))
+                    self.assertEqual(len(paths), 8 if name == "ledger" else 6)
+                    self.assertEqual(len(responses), len(args))
+                    for result in responses:
+                        self.assertFalse(result["isError"])
+                        self.assertEqual(json.loads(result["content"][0]["text"]), result["structuredContent"])
+                    if name == "ledger":
+                        self.assertEqual(responses[-1]["structuredContent"]["link_status"], "explicit")

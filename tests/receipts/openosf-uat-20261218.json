@@ -1,0 +1,32 @@
+{
+  "date_utc": "2026-12-18",
+  "profile": "uat1",
+  "transport": "HTTPS via managed proxy",
+  "authorization": "anonymous",
+  "method": "GET",
+  "write_calls": 0,
+  "outcomes": [
+    {
+      "timestamp": "2026-12-18T18:07:58.206866+00:00",
+      "profile": "uat1",
+      "credentials": false,
+      "project": "ryukg",
+      "project_id": "ryukg",
+      "error": "RateLimitError",
+      "detail": "Rate limited. Defer further requests.",
+      "status": 429,
+      "retry": 2,
+      "calls": 4
+    },
+    {
+      "at": "2026-12-18T18:08:53Z",
+      "command": "openosf --trust-env --profile uat1 -p ryukg --json fetch osf_selenium_test_file.txt",
+      "tested_pyz_sha256": "fd60ec1d01f2b1be7f23310ce6905be1eb15ad82379b61bd297a4bf970b8e4aa",
+      "id": "6a7cad78049af8bbaa125c78",
+      "size": 133,
+      "sha256": "2b922e842c9af4528d850169a53a53c639e26cd56e185d502ebc925dc1efb135",
+      "verified": "CLI digest matched OSF metadata and independent sha256sum after the cooldown."
+    }
+  ],
+  "scope": "Build snapshot and public read only. No private data, credentials, uploads, live OAuth, or UI validation."
+}
