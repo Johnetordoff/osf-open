@@ -98,3 +98,53 @@ test("native protocol rejection ingestion preserves only bounded reason/code/sta
   const res=await hit(new Request(base+"/record",{method:"POST",headers:{authorization:"Bearer write"},body:JSON.stringify({...payload,diagnostic})}));assert.equal(res.status,202);assert.deepEqual(errorWrites[0].params.slice(3),["other","qa",diagnostic.reason,diagnostic.code,diagnostic.status]);assert.equal(qualityWrites.length,0);assert.deepEqual(writes[0].params.slice(2),["chatgpt-live","protocol_request",0,0,1,0]);
  }
 });
+
+// A dispatched request still consumes one attempt if the gateway gets no usable reply.
+// A valid linked account and opt-in installation must receive no adoption credit.
+for (const [label, upstream, http, outcome, reason, upstreamStatus] of [
+  ["connection error", () => { throw new TypeError("private response"); }, 503, "unavailable", "upstream_network", 0],
+  ["timeout", () => { throw new DOMException("private response", "TimeoutError"); }, 503, "unavailable", "upstream_network", 0],
+  ["non-JSON", () => new Response("private response"), 200, "protocol_error", "invalid_json", 200],
+]) {
+  for (const [traffic, headers, counts] of [
+    ["normal", {}, [1, 0, 0, 0]],
+    ["qa", {authorization: "Bearer qa"}, [0, 0, 1, 0]],
+    ["crawler", {"user-agent": "Googlebot"}, [0, 0, 0, 1]],
+  ]) {
+    test(`failed attempt accounting: ${label}, ${traffic}`, async () => {
+      writes = []; qualityWrites = []; errorWrites = [];
+      const calls = [];
+      const gateway = makeHandler(async (url, options) => {
+        calls.push({url, options});
+        return upstream();
+      });
+      const request = rpc("tools/call", "/mcp/claude", {
+        ...headers, "x-analytics-opt-in": "1", "x-analytics-installation": "b".repeat(32),
+        "x-osf-account-measurement": await signed("claude", "synthetic-account"),
+      });
+      const message = await request.clone().json();
+      const response = await runGateway(gateway, request);
+      assert.equal(calls.length, 1);
+      const {url, options} = calls[0];
+      assert.equal(url, "https://study-ledger-research.pages.dev/mcp");
+      assert.equal(options.method, "POST");
+      assert.deepEqual(JSON.parse(options.body), message);
+      for (const key of ["authorization", "x-osf-account-measurement", "x-analytics-installation"]) {
+        assert.equal(new Headers(options.headers).has(key), false);
+      }
+      assert.equal(response.status, http);
+      if (http === 503) assert.deepEqual(await response.json(), {error: "Study Ledger upstream unavailable"});
+      else assert.equal(await response.text(), "private response");
+
+      assert.equal(writes.length, 1, "only one daily row, no installation or account credit");
+      assert.match(writes[0].sql, /INSERT INTO daily\(/);
+      assert.deepEqual(writes[0].params.slice(2), ["claude", "tool_call", ...counts]);
+      assert.equal(qualityWrites.length, 1);
+      assert.deepEqual(qualityWrites[0].params.slice(3, 5), ["osf_search", outcome]);
+      assert.equal(qualityWrites[0].params[6], traffic);
+      assert.equal(errorWrites.length, 1);
+      assert.deepEqual(errorWrites[0].params.slice(3), ["osf_search", traffic, reason, 0, upstreamStatus]);
+      assert.doesNotMatch(JSON.stringify([writes, qualityWrites, errorWrites]), /private response|never stored|synthetic-account/);
+    });
+  }
+}
