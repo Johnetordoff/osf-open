@@ -55,24 +55,25 @@ class PublicTests(unittest.TestCase):
     def test_K03_registration_doi_normalization_and_withdrawal(self):
         api = adapter()
         canonical = "https://doi.org/10.17605/OSF.IO/PG3NY"
-        for link, withdrawn, result in [
-            (canonical, False, "explicit"),
-            ("10.17605/OSF.IO/PG3NY", False, "explicit"),
-            ("10.17605/OSF.IO/PG3NA", False, "unconfirmed"),
-            ("https://doi.org.evil/10.17605/OSF.IO/pg3ny", False, "unconfirmed"),
-            (canonical, True, "withdrawn"),
+        # Two valid dates are insufficient without a matching preregistration.
+        for link, withdrawn, result, chronology, days in [
+            (canonical, False, "explicit", "registration_before_publication", 18),
+            ("10.17605/OSF.IO/PG3NY", False, "explicit", "registration_before_publication", 18),
+            ("10.17605/OSF.IO/PG3NA", False, "unconfirmed", "unconfirmed_study_identity", None),
+            ("https://doi.org.evil/10.17605/OSF.IO/pg3ny", False, "unconfirmed", "unconfirmed_study_identity", None),
+            (canonical, True, "withdrawn", "withdrawn", None),
         ]:
-            with patch.object(api._http, "open", side_effect=[
+            with self.subTest(link=link, withdrawn=withdrawn), patch.object(api._http, "open", side_effect=[
                     reply(record("registrations", "pg3ny", withdrawn=withdrawn,
                                  doi="10.17605/OSF.IO/PG3NY", date_registered="2026-01-01")),
                     reply(record("preprints", "paper_v1", prereg_links=[link],
                                  date_published="2026-01-19"))]) as get:
                 out = api.compare("pg3ny", "paper_v1")
                 self.assertEqual(out["link_status"], result)
-                self.assertEqual(out["publication_minus_registration_days"], None if withdrawn else 18)
+                self.assertEqual(out["chronology_status"], chronology)
+                self.assertEqual(out["publication_minus_registration_days"], days)
+                self.assertEqual(out["matching_prereg_link"], canonical if result == "explicit" else None)
                 self.assertEqual(get.call_count, 2)
-                if result == "explicit":
-                    self.assertEqual(out["matching_prereg_link"], canonical)
 
     def test_K04_deny_untrusted_targets_and_secrets(self):
         with patch.object(OpenerDirector, "open") as get:
@@ -157,6 +158,7 @@ def get(self, request, timeout):
         "nodes/abc12/contributors/": [{"type":"contributors","attributes":{"unregistered_contributor":"Example"}}],
         "nodes/abc12/files/osfstorage/": [{"type":"files","id":"a"*24,"attributes":{"name":"a.pdf","provider":"osfstorage","kind":"file"}}],
         "registrations/pg3ny/": {"type":"registrations","id":"pg3ny","attributes":{"public":True,"date_registered":"2026-01-01"}},
+        "preprints/other_v1/": {"type":"preprints","id":"other_v1","attributes":{"public":True,"prereg_links":["10.17605/OSF.IO/PG3NA"],"date_published":"2026-01-19"}},
         "preprints/paper_v1/": {"type":"preprints","id":"paper_v1","attributes":{"public":True,"prereg_links":["10.17605/OSF.IO/PG3NY"],"date_published":"2026-01-19"}},
     }[path]
     print(path, file=sys.stderr)
@@ -213,4 +215,27 @@ class DistributionTests(unittest.TestCase):
                         self.assertFalse(result["isError"])
                         self.assertEqual(json.loads(result["content"][0]["text"]), result["structuredContent"])
                     if name == "ledger":
-                        self.assertEqual(responses[-1]["structuredContent"]["link_status"], "explicit")
+                        comparison = responses[-1]["structuredContent"]
+                        self.assertEqual(comparison["link_status"], "explicit")
+                        self.assertEqual(comparison["publication_minus_registration_days"], 18)
+
+    def test_K03_unrelated_paper_has_no_timeline_in_source_or_bundle(self):
+        frame = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                 "params": {"name": "osf_compare",
+                            "arguments": {"registration": "pg3ny", "preprint": "other_v1"}}}
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            with ZipFile(build_public_clients.build(base)) as archive:
+                archive.extractall(base)
+            for root in (ROOT, base / "openosf-public"):
+                with self.subTest(root=root):
+                    output, paths = self.invoke(root, "ledger", data=json.dumps(frame) + "\n")
+                    self.assertEqual(paths, ["registrations/pg3ny/", "preprints/other_v1/"])
+                    result = json.loads(output)["result"]
+                    self.assertFalse(result["isError"])
+                    data = result["structuredContent"]
+                    self.assertEqual(json.loads(result["content"][0]["text"]), data)
+                    self.assertEqual(data["link_status"], "unconfirmed")
+                    self.assertEqual(data["chronology_status"], "unconfirmed_study_identity")
+                    self.assertIsNone(data["publication_minus_registration_days"])
+                    self.assertIsNone(data["matching_prereg_link"])
