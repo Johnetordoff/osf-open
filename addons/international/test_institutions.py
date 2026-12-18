@@ -49,6 +49,13 @@ class InstitutionalTests(unittest.TestCase):
             with self.assertRaises(AdapterError):
                 indexed_record("utokyo", rec)
 
+    def test_legacy_known_handle_resolver(self):
+        from institutions import landing_url
+        self.assertEqual(landing_url("http://hdl.handle.net/2433/282298", ["hdl.handle.net"]),
+                         "https://hdl.handle.net/2433/282298")
+        self.assertIsNone(landing_url("http://hdl.handle.net/2433/282298?token=x", ["hdl.handle.net"]))
+        self.assertIsNone(landing_url("http://evil.example/2433/282298", ["hdl.handle.net"]))
+
     def test_pku_public_search_and_utf8(self):
         def tr(url):
             self.assertEqual(urlsplit(url).path, urlsplit(PKU).path)
