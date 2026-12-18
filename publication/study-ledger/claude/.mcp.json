@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "study-ledger": {
+      "type": "http",
+      "url": "https://study-ledger-research.pages.dev/mcp"
+    }
+  }
+}

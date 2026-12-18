@@ -8,8 +8,8 @@
     "publisher": "John Tordoff",
     "license": "MIT",
     "registry": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Johnetordoff%2Fstudy-ledger/versions/latest",
-    "source_revision": "6e7eb8a120a42f9196ba6a0d587004f017959a02",
-    "repository": "https://github.com/Johnetordoff/osf-open/tree/6e7eb8a120a42f9196ba6a0d587004f017959a02/study-ledger",
+    "source_revision": "39044c3e2fe87e06b786acceb37d58ece725d19f",
+    "repository": "https://github.com/Johnetordoff/osf-open/tree/39044c3e2fe87e06b786acceb37d58ece725d19f/study-ledger",
     "installation_guide": "https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md",
     "endpoint": {
       "transport": "streamable-http",
@@ -36,12 +36,12 @@
     },
     "downloads": {
       "chatgpt": {
-        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/6e7eb8a120a42f9196ba6a0d587004f017959a02/study-ledger/downloads/study-ledger-chatgpt.zip",
+        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/39044c3e2fe87e06b786acceb37d58ece725d19f/study-ledger/downloads/study-ledger-chatgpt.zip",
         "sha256": "e8f80e0966b564be3f7602a672829c2a87a3651cfdb611575086381610339548"
       },
       "claude": {
-        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/6e7eb8a120a42f9196ba6a0d587004f017959a02/study-ledger/downloads/study-ledger-claude.zip",
-        "sha256": "1fe8cac08f6caff4a6946b4bc44fd606223b3747050dff4bbe721ea9d243c4df"
+        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/39044c3e2fe87e06b786acceb37d58ece725d19f/study-ledger/downloads/study-ledger-claude.zip",
+        "sha256": "b10c72c49f4a351b771c12d240cb19690ff0983018193034f936ca2591852c8e"
       }
     },
     "marketplace": {
