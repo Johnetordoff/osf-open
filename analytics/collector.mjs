@@ -27,7 +27,7 @@ async function digest(id,domain,client,env) {
   return [...new Uint8Array(signed)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
 async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null}) {
-  if (!domains.includes(domain)||!clients.includes(client)&&client!=="website"&&client!=="chatgpt-editor"||!kinds.includes(kind)) throw Error("invalid dimension");
+  if (!domains.includes(domain)||!clients.includes(client)&&client!=="website"&&client!=="chatgpt-editor"&&client!=="chatgpt-editor-beta"||!kinds.includes(kind)) throw Error("invalid dimension");
   const day=now();
   const statements=[env.DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,domain,client,kind,qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0)];
   // Explicit opt-in only. Monthly rotation avoids indefinite cross-period identity.

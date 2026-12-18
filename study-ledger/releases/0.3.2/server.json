@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/study-ledger",
+  "title": "Study Ledger",
+  "description": "Check registration links, compare preprint dates and find public OSF evidence with citations.",
+  "version": "0.3.2",
+  "repository": {
+    "url": "https://github.com/Johnetordoff/osf-open",
+    "source": "github",
+    "subfolder": "study-ledger"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/registry"
+    }
+  ]
+}

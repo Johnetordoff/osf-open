@@ -14,6 +14,7 @@ const integrations=[
  ["chatgpt","ChatGPT","Measured route; existing shared installs are unattributed"],
  ["chatgpt-live","OSF Open · ChatGPT","Existing published ChatGPT plugin connected"],
  ["chatgpt-editor","OSF Open Editor · private","Owner-only QA; never counted as external adoption"],
+ ["chatgpt-editor-beta","OSF Open Editor · public beta","Authenticated MCP calls; explicit opt-in installations only"],
  ["claude","Claude","Measured route; old shared endpoint unattributed"],
  ["claude-desktop","Claude Desktop","Measured remote route; local installs unobserved"],
  ["claude-duet","Claude Duet","Remote route ready"],
@@ -45,7 +46,7 @@ function layout(domain,range,data,error){
  const days=[];if(data)for(let i=0;i<range;i++){const d=new Date(Date.parse(data.to+"T00:00:00Z")-i*86400000).toISOString().slice(0,10);days.unshift({date:d,value:sum(tool.filter(r=>r.day===d),"successes")});}
  const max=Math.max(1,...days.map(d=>d.value));
  const bars=days.map(d=>`<div class="bar" title="${d.date}: ${d.value} successful calls" aria-label="${d.date}: ${d.value} successful calls"><span style="height:${Math.max(d.value?3:0,100*d.value/max)}%"></span></div>`).join("");
- const endpoint=id=>id==="chatgpt-editor"?"Owner-private plugin":id==="chatgpt-live"?"https://osf-open-research.johnetordoff.chatgpt.site/mcp":id==="unattributed"?"https://study-ledger-research.pages.dev/mcp":domain==="study-ledger-research.pages.dev"?"https://study-ledger-research.pages.dev/mcp/"+id:gateway+"/mcp/"+id;
+ const endpoint=id=>id==="chatgpt-editor-beta"?"https://osf-open-beta.johnetordoff.chatgpt.site/mcp":id==="chatgpt-editor"?"Owner-private plugin":id==="chatgpt-live"?"https://osf-open-research.johnetordoff.chatgpt.site/mcp":id==="unattributed"?"https://study-ledger-research.pages.dev/mcp":domain==="study-ledger-research.pages.dev"?"https://study-ledger-research.pages.dev/mcp/"+id:gateway+"/mcp/"+id;
  const rows=integrations.map(([id,name,status])=>{const t=tool.filter(x=>x.client===id),a=active.filter(x=>x.client===id),observed=Boolean(data)&&actual;return `<tr><td><b>${esc(name)}</b><small>${esc(status)}</small></td><td>${observed?fmt(sum(t,"successes")):"—"}</td><td>${observed?fmt(sum(t,"attempts")):"—"}</td><td>${observed?fmt(sum(t,"qa")):"—"}</td><td>${sum(a,"active_installations")?fmt(sum(a,"active_installations")):"—"}</td><td><code>${esc(endpoint(id))}</code></td></tr>`}).join("");
  const domainRows=domains.map(([d,name,kind])=>`<a class="domain ${domain===d?"selected":""}" href="/domain/${encodeURIComponent(d)}?days=${range}"><b>${esc(name)}</b><small>${esc(d)}</small><span>${esc(kind)}</span></a>`).join("");
  const website=records.filter(x=>x.kind!=="tool_call");
