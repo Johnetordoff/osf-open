@@ -119,7 +119,7 @@ def run(token, checkpoint, transport=request_json, resume=None, publish=False, t
         raise AdapterError("Refusing unrelated draft")
     if not draft.get("submitted"):
         if not draft.get("files"):
-            transport("PUT", bucket_url(draft), token, data, "application/pdf")
+            transport("PUT", bucket_url(draft), token, data, "application/octet-stream")
         draft = transport("GET", url, token)
         verify_record(draft, ident, data, title)
         checkpoint({"state": "draft_verified", "id": ident, "sha256": hashlib.sha256(data).hexdigest()})
