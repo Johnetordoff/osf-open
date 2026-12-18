@@ -67,9 +67,9 @@ async function dispatch(req) {
         };
       } catch (e) {
         const text = e instanceof OSFError ? e.message : "Unable to process this OSF record.";
-        result = { isError: true, content: [{ type: "text", text }] };
+        result = { isError: true, content: [{ type: "text", text }], _meta:{diagnosticReason:e instanceof OSFError?e.reason:"tool_error"} };
         if (e instanceof OSFError && e.retryAfter !== undefined)
-          result._meta = { rateLimited: true, retryAfterSeconds: e.retryAfter };
+          Object.assign(result._meta,{rateLimited:true,retryAfterSeconds:e.retryAfter});
       }
       break;
     }
