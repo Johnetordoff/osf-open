@@ -144,3 +144,46 @@ jobs:
           if failed:
               raise SystemExit("Failed Inspector checks for " + ", ".join(failed))
           PY
+
+  harness:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch and verify the public DeepSeek adapter from the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/study-ledger-2026.12.18/study-ledger-deepseek.zip" -o adapter.zip
+          echo "c12db5918508b6e3c5c15184df6acb4728ca48a0178d68d3c5aee7b4c8585cab  adapter.zip" | sha256sum --check -
+          unzip -q adapter.zip
+          cd study-ledger-deepseek
+          python3.12 -B -m unittest discover -s tests
+      - name: Install the adapter in an empty official DeepSeek Harness profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/test-dsh"
+          export PATH="$RUNNER_TEMP/dsh-tools/bin:$PATH"
+          npm install --global --prefix "$RUNNER_TEMP/dsh-tools" --no-audit --no-fund node@24
+          node --version
+          npm install --global --prefix "$RUNNER_TEMP/dsh-tools" --no-audit --no-fund pnpm@11.28.5 @deepseek-ai/dsh@0.3.0-rc.4
+          cd study-ledger-deepseek
+          dsh web --patch "$PWD/harness/cordis.patch.yml" --dump-config > "$RUNNER_TEMP/overlay.yaml"
+          dsh plugin --profile web add "file:$PWD/harness"
+          dsh web --dump-config > "$RUNNER_TEMP/bundle.yaml"
+          python3.12 - <<'PY'
+          from pathlib import Path
+          import os, json
+          profile = Path(os.environ["DSH_HOME"]) / 'profiles/web/package.json'
+          assert 'dsh-study-ledger' in json.loads(profile.read_text())['dsh']['profile']['bundles']
+          for mode in ('overlay', 'bundle'):
+              text = (Path(os.environ['RUNNER_TEMP']) / (mode + '.yaml')).read_text()
+              assert text.count('https://study-ledger-research.pages.dev/mcp') == 1, mode
+              assert 'mcp-study-ledger' in text and 'streamable-http' in text
+              print('DeepSeek Harness loaded the verified Study Ledger', mode)
+          PY
+          dsh plugin --profile web remove dsh-study-ledger
+          dsh web --dump-config > "$RUNNER_TEMP/after.yaml"
+          if grep -Fq 'study-ledger-research.pages.dev/mcp' "$RUNNER_TEMP/after.yaml"; then exit 1; fi
+          echo 'The isolated profile removed the adapter cleanly'
