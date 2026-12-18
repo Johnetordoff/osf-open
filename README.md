@@ -1,18 +1,38 @@
+<img src="assets/icon.png" width="76" alt="">
+
 # OSF Open
 
-Explore public [Open Science Framework](https://osf.io/) research from ChatGPT or another Model Context Protocol (MCP) client. Search by title, read a registration, check a preprint version, identify contributors, and find shared research materials. Each result includes source links.
+**Play a guessing game with real science. Then open the study.**
 
-## Try it in ChatGPT
+> Fifty people watched 36 short videos in a brain scanner. What did the performers do to keep the audience guessing?
 
-If your account has the **OSF Open** plugin, select it in a new chat. Try one of these prompts.
+Ask for a hint or make your guess. OSF Open reveals the answer and links to the [original preprint](https://osf.io/preprints/psyarxiv/zq7gv_v1/). Choose your own topic for a fresh round or try the three included rounds without internet access.
 
-- “Find two public OSF registrations with ‘coastal’ in the title. Summarize the first study’s planned methods and link to the registration.”
+You can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
+
+## Choose a download
+
+[Get the v0.3.0 prototype and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/v0.3.0). Use one package for your client.
+
+| Where you want to use it | Download | Get started |
+| --- | --- | --- |
+| ChatGPT chat | [ChatGPT ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
+| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
+| Claude Desktop tools | [Desktop extension](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open.mcpb) | Open the MCPB with Claude Desktop and review the install prompt. This package provides the four research tools alone. |
+| Local MCP clients | [Portable ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open.zip) | Unzip, then run the included `server.py` with Python 3.12 or newer over stdio. See below. |
+
+**Already have a connected OSF Open plugin?** Use that copy directly. For [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice), start Live on an account with plugin access and ask for OSF Open by name. Respond to any approval prompt on screen. The game gives one clue, waits for your guess and leaves the citation in chat.
+
+The ChatGPT and Claude ZIPs include two skills and Python helpers. A fresh search needs a connected OSF Open server or a client that can run Python and reach `api.osf.io`. The downloads contain no private hosting credentials. They do not grant access to anyone else's connected app. For your own deployment, see the [ChatGPT adapter](https://github.com/Johnetordoff/osf-open/tree/main/chatgpt).
+
+## Try these prompts
+
+- “Use OSF Open to play Guess the Study. Surprise me. Give me one clue and wait.”
+- “Use this guitar as the topic for a round. If I say hint, give me a clue without telling me the answer.”
 - “Open https://osf.io/ywsdm/ and list the contributors and public folders. Which files are in the code folder?”
-- “Compare the primary outcomes in this registration with the manuscript I attached. Cite the registered fields and manuscript pages, and flag missing evidence.”
+- “Compare this registration with the manuscript I attached. Cite the registered fields and manuscript pages, and flag missing evidence.”
 
-ChatGPT needs a connected deployment. The [hosted adapter](chatgpt/README.md) is designed for an owner-private ChatGPT Site. Each deployment has its own access policy. Cloning this repository gives you the code and local tools.
-
-## Tools in 0.2.0
+## Research tools
 
 | Tool | Required inputs | Result |
 | --- | --- | --- |
@@ -44,7 +64,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 server.
 printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"osf_files","arguments":{"kind":"project","identifier":"ywsdm","limit":3}}}' | python3 server.py
 ```
 
-For local HTTP clients, run `python3 server.py --http --port 8765` and send a JSON POST to `http://127.0.0.1:8765/mcp`. The development listener is loopback-only and rejects browser origins and nonlocal Host headers. Keep it local. For ChatGPT, see the [hosted adapter](chatgpt/README.md) or the [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+For local HTTP clients, run `python3 server.py --http --port 8765` and send a JSON POST to `http://127.0.0.1:8765/mcp`. The development listener is loopback-only and rejects browser origins and nonlocal Host headers. Keep it local. For ChatGPT, see the [hosted adapter](https://github.com/Johnetordoff/osf-open/tree/main/chatgpt) or the [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ## Use the Python API client
 
@@ -60,6 +80,29 @@ for hit in page["results"]:
 print(contributors("project", "https://osf.io/ywsdm/")["results"])
 print(files("project", "ywsdm")["results"])
 ```
+
+## Verify a build
+
+Use Python 3.12 and Node.js 24 in a source checkout. No package install is required for the offline tests. They cover the OSF client, both transports, denied inputs, error recovery, privacy, archive contents, checksums, reproducible builds and launching the actual packaged entry points from a separate folder.
+
+```sh
+python3 -m unittest discover -s tests -v
+node --test chatgpt/worker.test.mjs
+python3 scripts/package.py --release
+(cd dist && sha256sum -c SHA256SUMS)
+```
+
+For a live test of a **trusted** archive, install the [Python MCP client](https://github.com/modelcontextprotocol/python-sdk) in a temporary environment. This runs the package's declared executable. It makes public requests to OSF, reads two search pages, follows a public registration, lists contributors and checks a nested project folder. The live test depends on OSF availability and the current contents of public records.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'mcp>=1.29,<2'
+.venv/bin/python scripts/check_live.py dist/osf-open.zip
+.venv/bin/python scripts/check_live.py dist/osf-open-claude.zip
+.venv/bin/python scripts/check_live.py dist/osf-open.mcpb
+```
+
+To check conversational behavior on your device, start a fresh chat or Live session. Ask for a round, interrupt to request a hint, then guess and open the cited source. Check that the assistant waits after the first clue, identifies saved examples when offline, and never sends an image or transcript to OSF. Client permissions and real-time behavior vary by account.
 
 ## OSF API and evidence limits
 
@@ -77,4 +120,4 @@ The [OSF developer documentation](https://developer.osf.io/) and [machine-readab
 - Withdrawn records can be stubs. The tools verify the public parent and resolve the preprint version before listing files or contributors. File listings cover OSF Storage only. They do not read file contents.
 - The `truncated` flag indicates excerpts or skipped fields. Registration answers are limited to 2,000 characters each and a combined budget of 16,000 characters. Structured attachments are omitted. An abstract cannot establish that a study followed its full plan.
 
-The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science and OpenAI.
+The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science, OpenAI and Anthropic.

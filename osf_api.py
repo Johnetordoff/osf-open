@@ -32,7 +32,7 @@ _http = build_opener(_NoRedirect())
 def _read(path):
     req = Request(_BASE + path, headers={
         "Accept": "application/vnd.api+json",
-        "User-Agent": "osf-open/0.2 (+https://github.com/Johnetordoff/osf-open)",
+        "User-Agent": "osf-open/0.3 (+https://github.com/Johnetordoff/osf-open)",
     })
     try:
         with _http.open(req, timeout=10) as response:

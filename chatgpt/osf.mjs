@@ -4,7 +4,7 @@ const collections = { project: "nodes", registration: "registrations", preprint:
 const guid = /^[a-z0-9]{5,12}$/i;
 const versioned = /^[a-z0-9]{5,12}(?:_v[1-9][0-9]{0,5})?$/i;
 const fileId = /^[a-f0-9]{24}$/;
-const version = "0.2.0";
+const version = "0.3.0";
 const plain = (value) => typeof value === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(value);
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
 
