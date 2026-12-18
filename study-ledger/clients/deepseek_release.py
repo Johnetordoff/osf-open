@@ -20,9 +20,9 @@ def encode(value):
     return (json.dumps(value, indent=2) + "\n").encode()
 
 
-def overlay(local=False):
+def overlay(local=False, measured=False):
     config = ({"transport": "stdio", "command": sys.executable, "args": [str(ROOT / "server.py")]}
-              if local else {"transport": "streamable-http", "url": REMOTE})
+              if local else {"transport": "streamable-http", "url": REMOTE + ("/deepseek" if measured else "")})
     return [{"insert": [{"id": "mcp-study-ledger", "name": "@deepseek-ai/dsh-mcp-client",
                          "config": {"serverName": "study-ledger", **config}}]}]
 
@@ -53,8 +53,12 @@ def archive():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-patch", action="store_true", help="Print the stdio overlay to stdout")
-    if parser.parse_args().local_patch:
-        sys.stdout.buffer.write(encode(overlay(local=True)))
+    parser.add_argument("--measured-patch", action="store_true", help="Print the explicit DeepSeek remote route; does not install anything")
+    args = parser.parse_args()
+    if args.local_patch and args.measured_patch:
+        parser.error("Choose a local or measured remote patch, not both")
+    if args.local_patch or args.measured_patch:
+        sys.stdout.buffer.write(encode(overlay(local=args.local_patch, measured=args.measured_patch)))
         return
     data = archive()
     output = ROOT / "downloads"
