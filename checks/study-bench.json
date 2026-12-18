@@ -1,0 +1,89 @@
+{
+  "utc": "2026-12-18T16:55:16.978415+00:00",
+  "python": "3.12.16",
+  "project": "ywsdm",
+  "limit": 3,
+  "min_start_gap_s": 1.0,
+  "pairs": [
+    {
+      "first": "separate",
+      "separate": {
+        "gets": 5,
+        "body_bytes": 22787,
+        "wall_ms": 11314.93,
+        "active_ms": 11314.93
+      },
+      "bundled": {
+        "gets": 3,
+        "body_bytes": 13713,
+        "wall_ms": 7971.85,
+        "active_ms": 7971.85
+      },
+      "equal": true,
+      "expected_reads": true
+    },
+    {
+      "first": "bundled",
+      "bundled": {
+        "gets": 3,
+        "body_bytes": 13713,
+        "wall_ms": 5219.6,
+        "active_ms": 5219.6
+      },
+      "separate": {
+        "gets": 5,
+        "body_bytes": 22787,
+        "wall_ms": 9959.13,
+        "active_ms": 9959.13
+      },
+      "equal": true,
+      "expected_reads": true
+    },
+    {
+      "first": "separate",
+      "separate": {
+        "gets": 5,
+        "body_bytes": 22787,
+        "wall_ms": 8475.63,
+        "active_ms": 8475.63
+      },
+      "bundled": {
+        "gets": 3,
+        "body_bytes": 13713,
+        "wall_ms": 5132.13,
+        "active_ms": 5132.13
+      },
+      "equal": true,
+      "expected_reads": true
+    },
+    {
+      "first": "bundled",
+      "bundled": {
+        "gets": 3,
+        "body_bytes": 13713,
+        "wall_ms": 4019.95,
+        "active_ms": 4019.95
+      },
+      "separate": {
+        "gets": 5,
+        "body_bytes": 22787,
+        "wall_ms": 8155.62,
+        "active_ms": 8155.62
+      },
+      "equal": true,
+      "expected_reads": true
+    }
+  ],
+  "separate": {
+    "gets": 5.0,
+    "body_bytes": 22787.0,
+    "wall_ms": 9217.38,
+    "active_ms": 9217.38
+  },
+  "bundled": {
+    "gets": 3.0,
+    "body_bytes": 13713.0,
+    "wall_ms": 5175.865,
+    "active_ms": 5175.865
+  }
+}

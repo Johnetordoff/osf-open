@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-18T16:59:48.253935+00:00",
+  "python": "3.12.16",
+  "project": "ywsdm",
+  "min_start_gap_s": 1.0,
+  "pairs": [
+    {
+      "first": "resolve_first",
+      "resolve_first": {
+        "gets": 3,
+        "guid_redirects": 1,
+        "body_bytes": 9074,
+        "wall_ms": 7759.55,
+        "active_ms": 7759.55
+      },
+      "direct": {
+        "gets": 1,
+        "body_bytes": 4537,
+        "wall_ms": 2635.58,
+        "active_ms": 2635.58
+      },
+      "equal": true,
+      "expected_reads": true
+    },
+    {
+      "first": "direct",
+      "direct": {
+        "gets": 1,
+        "body_bytes": 4537,
+        "wall_ms": 2825.17,
+        "active_ms": 2825.17
+      },
+      "resolve_first": {
+        "gets": 3,
+        "guid_redirects": 1,
+        "body_bytes": 9074,
+        "wall_ms": 8330.3,
+        "active_ms": 8330.3
+      },
+      "equal": true,
+      "expected_reads": true
+    }
+  ],
+  "comparison": "Request plan only, both use osf_api transport and parser",
+  "resolve_first": {
+    "gets": 3.0,
+    "body_bytes": 9074.0,
+    "wall_ms": 8044.924999999999,
+    "active_ms": 8044.924999999999
+  },
+  "direct": {
+    "gets": 1.0,
+    "body_bytes": 4537.0,
+    "wall_ms": 2730.375,
+    "active_ms": 2730.375
+  }
+}

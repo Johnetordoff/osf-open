@@ -1,0 +1,494 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OSF API field guide · OSF Open</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:#fafaf7;color:#172e38;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--green:#006a5d;--line:#cbd6d3;--ink:#17323b}
+a{color:#006458;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b15222;outline-offset:4px}
+main,header,footer{width:min(1150px,90%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}.brand svg{width:31px;height:31px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}nav a{color:#17323b;text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em;line-height:1.08}h1{font-size:clamp(44px,7.1vw,88px);margin:12px 0 18px}h2{font-size:clamp(32px,4vw,49px);margin:8px 0 21px}h3{font-size:19px;line-height:1.3;margin-bottom:8px;letter-spacing:-.02em}
+.hero{padding:50px 0 32px}.kicker,.tag,.mono,code,pre,.score span{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}.kicker,.score span{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700}.lede{max-width:775px;font-size:20px;line-height:1.5;color:#354f58}.scores{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 12px}.score{padding:22px 10px 22px 0}.score+.score{padding-left:26px;border-left:1px solid var(--line)}.score b{display:block;font-size:38px;line-height:1.25;letter-spacing:-.04em;font-weight:550;font-variant-numeric:tabular-nums}.score span{font-size:11px;letter-spacing:.04em}
+section{padding:44px 0;border-bottom:1px solid var(--line)}.rule{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}.cols>*{min-width:0}.hint,small,figcaption{color:#50636a;font-size:14px}.note{border-left:4px solid #b45724;background:#fbefe2;padding:17px 23px;margin-top:24px;color:#513621}.note a{color:#733717}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#16323b;color:#edfaf7;padding:17px 20px;border-radius:5px;font-size:14px;line-height:1.65;margin:12px 0}code{font-size:.9em;overflow-wrap:anywhere;background:#e8efec;border-radius:3px;padding:2px 4px}p+p,p+ul,ol{margin-top:12px}li+li{margin-top:8px}ul,ol{padding-left:21px}
+.table{overflow:auto;margin:18px 0 10px}table{border-collapse:collapse;font-size:14px;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 14px 12px 0;border-bottom:1px solid #dbe1df;vertical-align:top}th{font-size:12px;letter-spacing:.025em;color:#45616a;white-space:nowrap}th:first-child,td:first-child{padding-left:4px}.num{text-align:right;white-space:nowrap}td code{background:none;padding:0}.tag{font-size:12px;font-weight:bold;display:inline-block;color:#006656;background:#daeee9;padding:2px 7px;border-radius:3px}.amber{color:#7b3716;background:#fbebdb}.dim{color:#435866;background:#e6ebec}
+.block{display:grid;grid-template-columns:minmax(180px,.75fr) 1.7fr;gap:38px}.block p{max-width:780px}.block+.block{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.chart{margin:22px 0;padding:22px 24px;background:#edf3ef;border-radius:5px}.chart h3{margin:0 0 17px}.bars{display:grid;grid-template-columns:140px 1fr 78px;gap:12px;align-items:center;font-size:14px}.bars b{text-align:right;font-variant-numeric:tabular-nums}.bar{display:block;height:21px;background:#748c99;border-radius:2px}.new{background:var(--green)}.chart small{display:block;margin-top:15px}
+details{padding:15px 0 0}summary{font-weight:650;color:var(--green);cursor:pointer;width:fit-content}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:18px 0 12px}label{font-size:13px;font-weight:650;display:block}.grow{flex:1;min-width:190px}input,select,button{font:inherit;font-size:16px;display:block;background:white;border:1px solid #7e9499;border-radius:4px;color:#16323b;padding:10px 12px;height:46px;margin-top:4px;max-width:100%}input{width:100%}button{background:var(--green);color:white;border-color:var(--green);cursor:pointer}button:hover{background:#045448}.selector{display:inline-flex;gap:6px;flex-wrap:wrap}.selector button{font-size:14px;padding:6px 12px;height:auto}.selector button[aria-pressed=false]{background:white;color:var(--green)}
+#list{max-height:450px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#list th{background:#eff3f0;position:sticky;top:0;padding-left:5px}#list td{padding:9px 18px 9px 5px}#list td:nth-child(2){width:51%}.method{font:600 12px ui-monospace,monospace}.links{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 36px}.links a{display:block;font-weight:650}footer{font-size:13px;color:#516771;padding:24px 0 42px}.spaced{margin:18px 0 8px}
+@media(max-width:770px){header{display:block;padding:17px 0}nav{margin-top:14px;font-size:13px;gap:8px 16px}.hero{padding:32px 0 26px}.lede{font-size:18px}.scores{grid-template-columns:1fr 1fr}.score{padding:14px 0}.score+.score{padding-left:14px}.score:nth-child(3){padding-left:0;border:0}.score:nth-child(-n+2){border-bottom:1px solid var(--line)}.score b{font-size:31px}.score span{font-size:10px}.cols,.block,.links{grid-template-columns:1fr;gap:16px}.block{gap:4px}section{padding:30px 0}pre{font-size:13px;padding:14px}.bars{grid-template-columns:96px 1fr 64px;gap:8px;font-size:12px}.chart{padding:16px}.table{font-size:13px}#list td{font-size:12px;padding-right:10px}#list td:nth-child(3),#list th:nth-child(3){display:none}#list code{font-size:12px}.controls{gap:10px}.grow{flex-basis:100%}.hint{font-size:13px}}
+@media print{body{background:white;font-size:10pt}main,header,footer{width:100%}nav,.controls,.selector,#catalog,#list{display:none}pre{background:white;color:#102c36;border:1px solid #bbb}h2{font-size:25pt}h1{font-size:40pt}.hero,section{padding:15px 0}.block,.chart,pre,tr,h2,h3{break-inside:avoid}.bar{print-color-adjust:exact}a{color:inherit}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6" fill="#006a5d"/><path d="M8 22V10h6m4 0h6v12h-6m-4 0H8M13 16h6" stroke="#fff" stroke-width="2.3" fill="none"/></svg>OSF Open</div><nav aria-label="Sections"><a href="#run">Run checks</a><a href="#results">Benchmarks</a><a href="#client">Client</a><a href="#catalog">API index</a><a href="#sources">Sources</a></nav></header>
+<main>
+<div class="hero"><div class="kicker">API Kit 0.1.0 &nbsp; / &nbsp; 18 Dec 2026</div><h1>OSF API field guide</h1>
+<p class="lede">The same study overview took three requests instead of five. A separate registration search returned identical summaries with 97.4% fewer response bytes. Both changes run in Python with no added packages.</p></div>
+<div class="scores"><div class="score"><span>Public API checks</span><b>36 / 36</b></div><div class="score"><span>Reference operations</span><b>349</b></div><div class="score"><span>Observed changes</span><b>0</b></div><div class="score"><span>Study lookup median</span><b>5.18 s</b></div></div>
+<p class="hint">Three passes began between 11:57 and 11:58 a.m. Eastern. Each checked 12 live cases and the published specification. This short window establishes a starting point. Earlier behavior is unknown.</p>
+<div class="note"><strong>Design around the Projects transition.</strong> OSF stopped new project and component creation on November 16, 2026. The reference still lists both POST routes. COS says project editing ends February 19, 2027 and public reads continue. <a href="https://help.osf.io/article/744-osf-projects-api-impact">See the API impact notice</a>.</div>
+<section id="run"><div class="kicker">01 &nbsp; / &nbsp; Reproducibility</div><h2>Check for changes on demand</h2>
+<div class="cols"><div><h3>Run from the extracted kit folder</h3>
+<p>Use Python 3.12 or newer. Run the offline suite, compare a saved pass, then run a new live check when needed.</p>
+<pre>python3 -m unittest discover -s tests
+python3 osf_check.py diff --current checks/repeat-3.json
+python3 osf_check.py check</pre>
+<p>For independent evidence, save three passes to a new folder. The directory must not exist yet.</p>
+<pre>python3 osf_check.py check --repeat 3 --out run-01</pre>
+<p class="hint">One pass costs 12 public API reads and one Swagger request. OSF documents 100 anonymous requests per hour. Budget for other clients sharing your network. A 429 ends the run. Observe Retry-After before trying again.</p>
+</div><div><h3>Interpret the result</h3>
+<p><span class="tag">0</span> All cases passed and tracked fields matched the saved baseline.</p>
+<p><span class="tag amber">1</span> A route, response shape, field, version, or documentation fingerprint changed. The output identifies the operation or field. A new optional field can be harmless.</p>
+<p><span class="tag dim">2</span> A case failed or the run was incomplete. Examine the status, fixture availability and rate limits before attributing it to an API change.</p>
+<p class="spaced">To accept a new baseline, first review a separate candidate. The tool refuses to overwrite a snapshot.</p>
+<pre>python3 osf_check.py record --out candidate.json
+python3 osf_check.py diff --current candidate.json
+python3 osf_check.py check --baseline candidate.json</pre>
+</div></div>
+<details><summary>Review the three recorded passes</summary><p class="hint spaced">Milliseconds include network, response handling and validation in this environment. The anonymous identity check verifies the status without reading its body. Documentation checks are separate from the 36 API checks.</p>
+<div class="table"><table><thead><tr><th>Case</th><th>Expected behavior</th><th class="num">Pass 1</th><th class="num">Pass 2</th><th class="num">Pass 3</th></tr></thead><tbody><tr><td>root</td><td>Anonymous API discovery, version and creation flag</td><td class="num">2,919</td><td class="num">2,951</td><td class="num">2,687</td></tr><tr><td>project</td><td>Public ywsdm node with the expected ID</td><td class="num">1,888</td><td class="num">2,115</td><td class="num">2,447</td></tr><tr><td>registration</td><td>7cpyw with registration answer object</td><td class="num">2,066</td><td class="num">1,698</td><td class="num">1,946</td></tr><tr><td>preprint</td><td>Exact version 6sbgu_v2</td><td class="num">2,633</td><td class="num">2,161</td><td class="num">2,340</td></tr><tr><td>profile_scope</td><td>Profile-read scope is listed</td><td class="num">2,878</td><td class="num">1,860</td><td class="num">1,694</td></tr><tr><td>credits</td><td>Embedded contributor records parse</td><td class="num">2,237</td><td class="num">2,535</td><td class="num">1,773</td></tr><tr><td>files</td><td>OSF Storage entries parse</td><td class="num">1,833</td><td class="num">2,692</td><td class="num">2,556</td></tr><tr><td>default</td><td>Title matches and links.meta totals</td><td class="num">3,191</td><td class="num">3,475</td><td class="num">3,381</td></tr><tr><td>v220</td><td>2.20 and top-level meta totals</td><td class="num">2,863</td><td class="num">2,317</td><td class="num">3,177</td></tr><tr><td>full</td><td>Full registration search, page size two</td><td class="num">4,072</td><td class="num">2,813</td><td class="num">2,832</td></tr><tr><td>compact</td><td>Sparse fields, same returned summaries</td><td class="num">2,260</td><td class="num">3,064</td><td class="num">2,688</td></tr><tr><td>anonymous</td><td>401 without sending any credentials</td><td class="num">1,401</td><td class="num">1,596</td><td class="num">1,587</td></tr><tr><td>reference</td><td>Swagger route and schema fingerprints</td><td class="num">3,676</td><td class="num">2,315</td><td class="num">2,791</td></tr></tbody></table></div></details>
+</section>
+<section id="results"><div class="kicker">02 &nbsp; / &nbsp; Evidence</div><h2>What the measurements show</h2>
+<div class="selector" role="group" aria-label="Choose comparison"><button aria-pressed="true" data-mode="0">Study overview</button><button aria-pressed="false" data-mode="1">Registration search</button><button aria-pressed="false" data-mode="2">Known project</button></div>
+<div class="chart" aria-live="polite"><h3 id="ctitle">Median time to return the complete overview</h3><div class="bars"><span id="old">Separate calls</span><span class="bar" aria-hidden="true"></span><b id="oval">9.22 s</b><span id="new">One study call</span><span id="newbar" class="bar new" style="width:56.15%" aria-hidden="true"></span><b id="nval">5.18 s</b></div><small id="cnote">Four paired runs, alternating order. The complete parsed outputs matched every time. The median elapsed time fell 43.8%.</small></div>
+<div class="table"><table><thead><tr><th>Workload</th><th class="num">Pairs</th><th class="num">GETs</th><th class="num">Median body bytes</th><th class="num">Median seconds</th></tr></thead><tbody>
+<tr><td>Study · separate → bundled</td><td class="num">4</td><td class="num">5 → 3</td><td class="num">22,787 → 13,713</td><td class="num">9.22 → 5.18</td></tr>
+<tr><td>Registration · full → sparse</td><td class="num">3</td><td class="num">1 → 1</td><td class="num">235,372 → 6,034</td><td class="num">2.83 → 2.69</td></tr>
+<tr><td>Known project · resolve → direct</td><td class="num">2</td><td class="num">3 → 1</td><td class="num">9,074 → 4,537</td><td class="num">8.04 → 2.73</td></tr>
+</tbody></table></div>
+<p class="hint">The recorded comparisons used the initial client prototype. These small samples describe one network path and public fixtures. Body bytes exclude HTTP headers and transport overhead. No OSF service-level or universal speedup claim follows. The search test always requested the full page first. One sparse request took longer than its paired full request.</p>
+<details><summary>Reproduce the comparison and inspect the methods</summary>
+<div class="cols spaced"><div><h3>Study overview</h3><p>Compare OSF Open’s separate fetch, contributors and files calls on <a href="https://osf.io/ywsdm/">ywsdm</a> with <code>study()</code>. Both return the record and first pages at limit 3. The bundled call shares the parent check only within the call. Later calls recheck access.</p><pre>python3 osf_bench.py --pairs 4</pre>
+<p class="hint">32 GETs. Both arms use the same opener, a minimum one-second start gap and alternating order. Wall time includes pacing. Receipts include time excluding explicit waits.</p>
+</div><div><h3>Known project</h3><p>The <a href="https://github.com/osfclient/osfclient/blob/0.0.5/osfclient/api.py">osfclient 0.0.5 source</a> resolves a GUID to its resource type before fetching the project. The measured route returned HTTP 302 to the exact node URL. We replayed that sequence using the same Python transport for both paths. The installed osfclient package was not timed. Use a direct lookup only when the kind is known.</p><pre>python3 osf_bench.py --lookup --pairs 2</pre><p class="hint">Eight GETs. The benchmark accepts just the exact known fixture destination. The ordinary client rejects redirects.</p></div></div>
+<p class="spaced">The full and sparse registration searches are part of <code>osf_check.py</code>. Each compares the same two-row page for “coastal”, including omitted records, IDs, excerpts, pagination and links. Titles may reorder. Full registration details still require a separate fetch. No measurements involved file downloads.</p>
+<div class="table"><table><thead><tr><th>Pair</th><th>First method</th><th class="num">Before, ms</th><th class="num">After, ms</th><th>Outputs</th></tr></thead><tbody><tr><td>Study 1</td><td>separate</td><td class="num">11,315</td><td class="num">7,972</td><td>Matched</td></tr><tr><td>Study 2</td><td>bundled</td><td class="num">9,959</td><td class="num">5,220</td><td>Matched</td></tr><tr><td>Study 3</td><td>separate</td><td class="num">8,476</td><td class="num">5,132</td><td>Matched</td></tr><tr><td>Study 4</td><td>bundled</td><td class="num">8,156</td><td class="num">4,020</td><td>Matched</td></tr><tr><td>Lookup 1</td><td>resolve first</td><td class="num">7,760</td><td class="num">2,636</td><td>Matched</td></tr><tr><td>Lookup 2</td><td>direct</td><td class="num">8,330</td><td class="num">2,825</td><td>Matched</td></tr><tr><td>Search 1</td><td>full</td><td class="num">4,072</td><td class="num">2,260</td><td>Matched</td></tr><tr><td>Search 2</td><td>full</td><td class="num">2,813</td><td class="num">3,064</td><td>Matched</td></tr><tr><td>Search 3</td><td>full</td><td class="num">2,832</td><td class="num">2,688</td><td>Matched</td></tr></tbody></table></div></details>
+</section>
+<section id="client"><div class="kicker">03 &nbsp; / &nbsp; Python 3.12+</div><h2>Read public research</h2>
+<div class="cols"><div><h3>From a terminal</h3>
+<pre>python3 osf_read.py study project ywsdm
+python3 osf_read.py fetch preprint 6sbgu_v2
+python3 osf_read.py search registration coastal --limit 2 --compact
+python3 osf_read.py fetch registration 7cpyw
+python3 osf_read.py contributors project ywsdm
+python3 osf_read.py files project ywsdm
+python3 osf_read.py locate project ywsdm code --max-pages 2</pre>
+<p><code>locate</code> descends only into matching folders and stops at the first exact match. It can spend two GETs per page, up to eight pages across all levels. It reports missing separately from an incomplete search.</p></div><div><h3>From a Python program</h3>
+<pre>from osf_api import search, study
+
+overview = study("project", "ywsdm", limit=3)
+print(overview["record"]["url"])
+for item in overview["files"]["results"]:
+    print(item["name"], item["url"])
+
+page = search("registration", "coastal",
+              limit=2, compact=True)
+print(page["omitted"], page["next_page"])</pre>
+<p>Use a clean public ID or an OSF record URL without a query string. Search terms go to OSF. An omitted row can be a withdrawn record. Results marked truncated require review at the source. Compact mode applies only to registration searches.</p></div></div>
+<h3 class="rule">What goes over the wire</h3>
+<p>Base URL <code>https://api.osf.io/v2/</code> · Send <code>Accept: application/vnd.api+json</code>. A single resource lives under <code>data</code>. A collection returns an array. Use the returned <code>meta.version</code> to interpret its shape. The Swagger file identifies a test host. Keep production selection explicit.</p>
+<div class="table"><table><thead><tr><th>Use</th><th>GET path under /v2/</th><th>Check</th></tr></thead><tbody>
+<tr><td>Project</td><td><code>nodes/ywsdm/</code></td><td>Verify ID, nodes type and public visibility. A single project can have separate child components.</td></tr>
+<tr><td>Registration</td><td><code>registrations/7cpyw/</code></td><td>Inspect embargo and withdrawal before using registration_responses. Preserve original answer keys.</td></tr>
+<tr><td>Preprint</td><td><code>preprints/6sbgu_v2/</code></td><td>Save the resolved version with its citation. A later version can have different evidence.</td></tr>
+<tr><td>Title search</td><td><code>nodes/?filter[title][icontains]=coastal&amp;page[size]=2</code></td><td>Encode query keys. Default 2.0 gave <code>links.meta.total</code>. Appending <code>&amp;version=2.20</code> gave <code>meta.total</code>. Preserve a zero count.</td></tr>
+<tr><td>Contributors</td><td><code>nodes/ywsdm/contributors/?embed=users</code></td><td>Keep returned order and bibliographic credit. List the next page when it exists.</td></tr>
+<tr><td>Storage</td><td><code>nodes/ywsdm/files/osfstorage/</code></td><td>Follow a folder by constructing the same path plus its ID and a slash. Keep external storage separate.</td></tr>
+<tr><td>OAuth capability</td><td><code>scopes/osf.users.profile_read/</code></td><td>Profile scope returned 200. Anonymous <code>users/me/</code> returned 401. A complete login remains untested.</td></tr>
+</tbody></table></div>
+<p class="hint">Handle 401 as a sign-in boundary. Treat 403, 404 and 410 as unavailable to this caller. Stop on 429. On 5xx or timeout, preserve the accepted baseline and retry later. Never interpret a failed page as an empty result.</p>
+</section>
+<section id="catalog"><div class="kicker">04 &nbsp; / &nbsp; Swagger 2.0</div><h2>Search all 349 operations</h2>
+<p>The published reference lists 246 distinct paths, including 235 GET operations. A live label means one fixture exercised that method and path family. For a templated route, other IDs, providers, versions and permissions remain untested. No writes were attempted.</p>
+<div class="controls"><label class="grow">Path or resource<input type="search" id="q" placeholder="Try contributors, scopes or files" autocomplete="off"></label>
+<label>Method<select id="verb"><option value="">All methods</option><option>GET</option><option>POST</option><option>PATCH</option><option>PUT</option><option>DELETE</option></select></label>
+<label>Evidence<select id="type"><option value="">All evidence</option><option>Live sample</option><option>Transition</option><option>Reference</option></select></label><button id="reset">Reset</button></div>
+<p id="count" class="hint" aria-live="polite">349 operations</p><div class="table" id="list" tabindex="0" role="region" aria-label="Scrollable API operation index">
+<table><thead><tr><th>Method</th><th>Path relative to /v2</th><th>Documented codes</th><th>Evidence</th></tr></thead><tbody id="routes"><tr><td class="method">GET</td><td><code>/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/contributors/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/files/{provider}/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/scopes/{scope_id}/</code></td><td>200, 404</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/</code></td><td>200</td><td><span class="tag ">Live sample</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/</code></td><td>201</td><td><span class="tag amber">Transition</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/children/</code></td><td>201</td><td><span class="tag amber">Transition</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/_/cedar_metadata_records/{record_id}/</code></td><td>204, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/_/cedar_metadata_records/{record_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/_/cedar_metadata_records/{record_id}/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PUT</td><td><code>/_/cedar_metadata_records/{record_id}/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/actions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/actions/requests/nodes/</code></td><td>201, 400, 403, 409</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/actions/requests/preprints/</code></td><td>201, 400, 403, 409</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/actions/reviews/</code></td><td>200, 400, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/actions/{action_id}/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/addons/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/applications/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/applications/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/applications/{client_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/applications/{client_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/applications/{client_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/applications/{client_id}/reset/</code></td><td>201, 404, 410</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/citations/styles/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/citations/styles/{style_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collection_submission_actions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collection_submission_actions/{collection_submission_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collection_submissions/{collection_submission_id}/actions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collection_subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/collection_subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/collections/{collection_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/collected_metadata/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/{collection_id}/collected_metadata/</code></td><td>201, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}/relationships/subjects/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}/relationships/subjects/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/collected_metadata/{cgm_id}/subjects/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/linked_nodes</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/collections/{collection_id}/linked_nodes/relationships/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/linked_nodes/relationships/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/{collection_id}/linked_nodes/relationships/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/linked_preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/linked_registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/collections/{collection_id}/linked_registrations/relationships/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/collections/{collection_id}/linked_registrations/relationships/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/collections/{collection_id}/linked_registrations/relationships/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/comments/{comment_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/comments/{comment_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/custom_file_metadata_records/{file_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/custom_file_metadata_records/{file_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/custom_item_metadata_records/{guid_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/custom_item_metadata_records/{guid_id}/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/draft_registrations/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/draft_registrations/{draft_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/draft_registrations/{draft_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/bibliographic_contributors/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/contributors/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/draft_registrations/{draft_id}/contributors/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/contributors/{user_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/draft_registrations/{draft_id}/relationships/institutions/</code></td><td>204, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/relationships/institutions/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/draft_registrations/{draft_id}/relationships/institutions/</code></td><td>204, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/draft_registrations/{draft_id}/relationships/subjects/</code></td><td>204, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/relationships/subjects/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/draft_registrations/{draft_id}/relationships/subjects/</code></td><td>204, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/draft_registrations/{draft_id}/subjects/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/files/{file_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/files/{file_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/files/{file_id}/cedar_metadata_records/</code></td><td>201, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/files/{file_id}/versions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/files/{file_id}/versions/{version_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/guids/{guid_id}/</code></td><td>200, 302, 401, 403, 404, 410</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/identifiers/{identifier_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/identifiers/{node_id}/identifiers/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/nodes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/institutions/{institution_id}/relationships/nodes/</code></td><td>204, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/relationships/nodes/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/institutions/{institution_id}/relationships/nodes/</code></td><td>201, 204, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/institutions/{institution_id}/relationships/registrations/</code></td><td>204, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/relationships/registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/institutions/{institution_id}/relationships/registrations/</code></td><td>201, 204, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/institutions/{institution_id}/users/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/license/{license_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/licenses/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/logs/{log_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/</code></td><td>200, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/addons/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/addons/{provider}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/addons/{provider}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/addons/{provider}/folders/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/cedar_metadata_records/</code></td><td>201, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/children/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/citation/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/citation/{style_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/comments/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/comments/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/contributors/</code></td><td>201, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/contributors/{user_id}/</code></td><td>204, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/contributors/{user_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/contributors/{user_id}/</code></td><td>200, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/draft_registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/draft_registrations/</code></td><td>201, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/draft_registrations/{draft_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/draft_registrations/{draft_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/draft_registrations/{draft_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/files/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/files/providers/{provider}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/files/{provider}/{path}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/forks/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/forks/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/identifiers/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/identifiers/</code></td><td>201, 400, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/linked_by_nodes/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/linked_by_registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/linked_nodes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/logs/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/relationships/institutions/</code></td><td>204, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/relationships/institutions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/relationships/institutions/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/relationships/institutions/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/relationships/linked_nodes/</code></td><td>204, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/relationships/linked_nodes/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/relationships/linked_nodes/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/relationships/linked_nodes/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/relationships/linked_registrations/</code></td><td>204, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/relationships/linked_registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/relationships/linked_registrations/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/relationships/linked_registrations/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/nodes/{node_id}/relationships/subjects/</code></td><td>204, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/relationships/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/relationships/subjects/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/relationships/subjects/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/requests/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/settings/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/nodes/{node_id}/settings/</code></td><td>200, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/storage/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/view_only_links/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/view_only_links/{link_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/nodes/{node_id}/wikis/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/nodes/{node_id}/wikis/</code></td><td>201, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/preprints/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/preprints/{preprint_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/bibliographic_contributors/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/citation/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/citation/{style_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/contributors/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/preprints/{preprint_id}/contributors/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/contributors/{user_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/files/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/files/osfstorage/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/identifiers/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/relationships/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PUT</td><td><code>/preprints/{preprint_id}/relationships/institutions/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/preprints/{preprint_id}/relationships/node/</code></td><td>204, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/relationships/node/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/preprints/{preprint_id}/relationships/node/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/preprints/{preprint_id}/requests/</code></td><td>201, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/review_actions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/preprints/{preprint_id}/versions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/preprints/{preprint_id}/versions/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/provider/collections/{provider_id}/subjects/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/licenses/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/moderators/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/providers/collections/{provider_id}/moderators/</code></td><td>201, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/providers/collections/{provider_id}/moderators/{moderator_id}/</code></td><td>204, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/collections/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/subjects/highlighted/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/submissions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/subscriptions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/collections/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/taxonomies/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/collections/{provider_id}/taxonomies/highlighted/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/citation_styles/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/licenses/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/moderators/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/providers/preprints/{provider_id}/moderators/</code></td><td>201, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/providers/preprints/{provider_id}/moderators/{moderator_id}/</code></td><td>204, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/preprints/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/subjects/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/subjects/highlighted/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/subscriptions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/preprints/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/taxonomies/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/taxonomies/highlighted/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/preprints/{provider_id}/withdraw_requests/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/actions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/licenses/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/moderators/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/providers/registrations/{provider_id}/moderators/</code></td><td>201, 400, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/providers/registrations/{provider_id}/moderators/{moderator_id}/</code></td><td>204, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/registrations/{provider_id}/moderators/{moderator_id}/</code></td><td>200, 400, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/requests/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/schemas/</code></td><td>200, 400, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/subjects/highlighted/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/submissions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/subscriptions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/providers/registrations/{provider_id}/subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/taxonomies/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/providers/registrations/{provider_id}/taxonomies/highlighted/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/regions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/regions/{region_id}/</code></td><td>200, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registration_subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/registration_subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/registrations/{registration_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/actions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/bibliographic_contributors/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/cedar_metadata_records/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/children/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/citation/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/citation/{citation_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/citations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/citations/{citation_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/comments/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/contributors/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/contributors/{user_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/files/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/files/{provider}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/files/{provider}/{path}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/forks/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/registrations/{registration_id}/forks/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/identifiers/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/implicit_contributors/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/linked_by_nodes/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/linked_by_registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/linked_nodes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/logs/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/node_links/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/relationships/institutions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/relationships/linked_nodes/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/relationships/linked_registrations/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/relationships/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/requests/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/resources/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/schema_responses/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/subjects/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/view_only_links/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/view_only_links/{link_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/registrations/{registration_id}/wikis/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/requests/{request_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/requests/{request_id}/actions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/resources/</code></td><td>200, 401, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/resources/</code></td><td>201, 400, 401, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/resources/{resource_id}/</code></td><td>204, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/resources/{resource_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/resources/{resource_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/schema_responses/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/schema_responses/{schema_response_id}</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/{schema_response_id}</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/schema_responses/{schema_response_id}</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/{schema_response_id}/actions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/schema_responses/{schema_response_id}/actions/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/{schema_response_id}/actions/{schema_response_action_id}</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/{schema_response_id}/schema_blocks/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schema_responses/{schema_response_id}/schema_blocks/{schema_response_block_id}</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schemas/registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/schemas/registrations/{registration_schema_id}</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/scopes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/subjects/</code></td><td>200, 400</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/subjects/{subject_id}/</code></td><td>200, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/subjects/{subject_id}/children/</code></td><td>200, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/subscriptions/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/subscriptions/{subscription_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/subscriptions/{subscription_id}/</code></td><td>200, 400, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/taxonomies/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/taxonomies/{taxonomy_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/tokens/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/tokens/</code></td><td>201</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/tokens/{_id}/</code></td><td>204</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/tokens/{_id}/</code></td><td>200, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/tokens/{_id}/scopes/</code></td><td>200, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/users/{user_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/addons/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/addons/{provider}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/addons/{provider}/accounts/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/addons/{provider}/accounts/{account_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/users/{user_id}/claim/</code></td><td>204, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/draft_preprints/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/draft_registrations/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/institutions/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/nodes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/preprints/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/registrations/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/users/{user_id}/relationships/institutions/</code></td><td>204, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/relationships/institutions/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/settings/</code></td><td>200, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/users/{user_id}/settings/</code></td><td>200, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/settings/emails/</code></td><td>200, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/users/{user_id}/settings/emails/</code></td><td>201, 400, 403, 429</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/users/{user_id}/settings/emails/{email_id}/</code></td><td>204, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/settings/emails/{email_id}/</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/users/{user_id}/settings/emails/{email_id}/</code></td><td>200, 400, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/users/{user_id}/settings/export/</code></td><td>204, 403, 429</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/settings/identities/</code></td><td>200, 403</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/users/{user_id}/settings/identities/{identity_id}</code></td><td>204, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/users/{user_id}/settings/identities/{identity_id}</code></td><td>200, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/users/{user_id}/settings/password/</code></td><td>204, 400, 403, 429</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/view_only_links/{link_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/view_only_links/{link_id}/nodes/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">DELETE</td><td><code>/wikis/{wiki_id}/</code></td><td>204, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/wikis/{wiki_id}/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PATCH</td><td><code>/wikis/{wiki_id}/</code></td><td>200, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">PUT</td><td><code>/wikis/{wiki_id}/</code></td><td>200, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/wikis/{wiki_id}/content/</code></td><td>200</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">POST</td><td><code>/wikis/{wiki_id}/versions/</code></td><td>201, 400, 401, 403, 404, 405</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/wikis/{wiki_id}/versions/{version_id}/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr>
+<tr><td class="method">GET</td><td><code>/wikis/{wiki_id}/versions/{version_id}/content/</code></td><td>200, 401, 403, 404</td><td><span class="tag dim">Reference</span></td></tr></tbody></table></div>
+<p class="hint">Transition marks the two creation routes COS says are disabled. Reference indicates documentation only. Listed response codes are from the specification. Other runtime responses remain possible.</p></section>
+<section id="sources"><div class="kicker">05 &nbsp; / &nbsp; References</div><h2>Primary sources and scope</h2>
+<div class="links">
+<div><a href="https://developer.osf.io/">OSF API v2 documentation</a><span class="hint">Developer reference, resource types and examples.</span></div>
+<div><a href="https://developer.osf.io/swagger.json">Machine-readable specification</a><span class="hint">Source of the operation index, limits and reference fingerprints.</span></div>
+<div><a href="https://help.osf.io/article/744-osf-projects-api-impact">OSF Projects API impact</a><span class="hint">Current capability changes take precedence over obsolete examples.</span></div>
+<div><a href="https://www.cos.io/osf-changes">Center for Open Science transition plan</a><span class="hint">Dates, data availability and supported workflows.</span></div>
+<div><a href="https://github.com/CenterForOpenScience/osf-cas/blob/develop/README_OAUTH_SSO_GUIDE.md">OSF OAuth and single sign-on</a><span class="hint">Authorization, token exchange, profile and revocation.</span></div>
+<div><a href="https://www.rfc-editor.org/rfc/rfc9700.html">OAuth 2.0 security best practices</a><span class="hint">Redirect and authorization-code protections. Verify provider capabilities separately.</span></div>
+<div><a href="https://help.osf.io/article/742-using-osfclient-to-download-project-files">OSF guidance on osfclient</a><span class="hint">The existing file transfer tool covers downloads. This prototype focuses on discovery and metadata.</span></div>
+<div><a href="https://github.com/Johnetordoff/osf-open">OSF Open source</a><span class="hint">Python client, reproducible checks and adapter source. The API Kit is versioned separately.</span></div></div>
+</section></main>
+<footer>OSF Open · Independent developer notes · 18 December 2026 · This file runs offline. Following source links opens external websites.</footer>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const routes=Array.from(byId("routes").rows);
+function filter(){
+ const search=byId("q").value.toLowerCase().trim().split(/\s+/);
+ let matches=0;
+ for(const row of routes){
+  const c=row.cells, label=c[1].textContent.toLowerCase();
+  row.hidden=!((!byId("verb").value||c[0].textContent===byId("verb").value)&&(!byId("type").value||c[3].textContent===byId("type").value)&&search.every(term=>label.includes(term)));
+  matches+=Number(!row.hidden);
+ }
+ byId("count").textContent=matches+" of "+routes.length+" operations";
+ byId("list").scrollTop=0;
+}
+for(const k of ["q","verb","type"]) byId(k).addEventListener("input",filter);
+byId("reset").onclick=()=>{for(const k of ["q","verb","type"])byId(k).value="";filter();byId("q").focus()};
+const modes=[
+["Median time to return the complete overview","Separate calls","One study call","9.22 s","5.18 s",56.15,"Four paired runs, alternating order. The complete parsed outputs matched every time. The median elapsed time fell 43.8%."],
+["Response body for two registration search rows","Full page","Sparse fields","235,372 B","6,034 B",2.564,"Three pairs. The same public summary and omission count arrived with 97.4% fewer body bytes. The percentage measures body size."],
+["GET requests to retrieve a known project","Resolve first","Direct ID","3 GETs","1 GET",33.333,"Two paired runs using one transport. One GUID request, one fixed redirect destination and a record read produced the same project as a direct read. This compares request plans."]];
+for(const button of document.querySelectorAll("[data-mode]"))button.onclick=()=>{
+ const values=modes[Number(button.dataset.mode)];
+ ["ctitle","old","new","oval","nval"].forEach((key,i)=>byId(key).textContent=values[i]);
+ byId("newbar").style.width=values[5]+"%";byId("cnote").textContent=values[6];
+ for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(button===b));
+};
+filter();
+</script></body></html>

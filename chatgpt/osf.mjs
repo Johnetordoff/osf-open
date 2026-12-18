@@ -82,8 +82,9 @@ function safeLink(link) {
       !u.port &&
       !u.username &&
       !u.password &&
+      !/[=%]/.test(u.hash) &&
       ![...u.searchParams.keys()].some((k) =>
-        /^(view_only|viewonly|key|token|access_token|api_key)$/i.test(k),
+        /^(view_only|viewonly|key|token|access_token|api_key|refresh_token|id_token|client_secret)$/i.test(k),
       )
     );
   } catch {
@@ -138,11 +139,11 @@ function record(item, kind, detail) {
         break;
       }
       if (Array.isArray(value) && value.every((x) => typeof x === "string")) value = value.join("\n");
-      if (typeof value !== "string" || key.length > 128) {
+      if (typeof value !== "string" || key.length > 128 || key.length >= remaining) {
         data.truncated = true;
         continue;
       }
-      answers[key] = value.slice(0, Math.min(remaining, 2000));
+      answers[key] = value.slice(0, Math.min(remaining - key.length, 2000));
       remaining -= key.length + answers[key].length;
       if (value.length !== answers[key].length) data.truncated = true;
     }
@@ -198,7 +199,8 @@ function pageResult(doc, page, limit, select) {
   check(Array.isArray(doc.data));
   const rows = doc.data.slice(0, limit);
   const results = rows.map(select).filter(Boolean);
-  const total = doc.links?.meta?.total;
+  const count = doc.meta?.total;
+  const total = Number.isSafeInteger(count) && count >= 0 ? count : doc.links?.meta?.total;
   return {
     results,
     omitted: rows.length - results.length,

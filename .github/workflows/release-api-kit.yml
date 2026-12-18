@@ -1,0 +1,70 @@
+name: Release OSF Open API Kit 0.1.0
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-api-kit.yml']
+  workflow_dispatch:
+
+permissions: {}
+concurrency: osf-open-api-kit-0-1-0
+jobs:
+  release:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: api-kit-v0.1.0
+      KIT: osf-open-api-kit-0.1.0
+      DIGEST: d6b6f26909d4b204765de6ccada355e62bae6fed11edf292c1279b038c710a62
+    steps:
+      - name: Rebuild from the public commit and verify the exact release bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" -o source.tar.gz
+          mkdir source
+          tar xzf source.tar.gz --strip-components=1 -C source
+          python3.12 source/scripts/build_api_kit.py
+          cd source/dist
+          echo "$DIGEST  $KIT.zip" | sha256sum -c -
+          sha256sum -c "$KIT.sha256"
+          unzip -q "$KIT.zip"
+          cd "$KIT"
+          python3.12 -m unittest discover -s tests
+          python3.12 osf_check.py diff --current checks/repeat-2.json
+          python3.12 osf_check.py diff --current checks/repeat-3.json
+      - name: Publish the verified kit without replacing the latest plugin release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source/dist
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. No changes made."
+            exit 0
+          fi
+          echo "$DIGEST  $KIT.zip" | sha256sum -c -
+          cat > notes.md <<'NOTES'
+          The first standalone OSF Open API Kit reads public Open Science Framework metadata and checks for API changes. It uses only the Python 3.12+ standard library. No account or API key is required.
+
+          Download **osf-open-api-kit-0.1.0.zip**, extract it and open the included field guide. The kit has its own version. The ChatGPT and Claude plugin downloads are unchanged.
+
+          Run these commands in the extracted directory. The first two work offline. The final command runs 12 public API checks and downloads the published specification once.
+
+          ```sh
+          python3 -m unittest discover -s tests
+          python3 osf_check.py diff --current checks/repeat-3.json
+          python3 osf_check.py check
+          ```
+
+          Study overviews combine three reads. Compact registration search and exact-path lookup keep results bounded. Saved observations and benchmark scripts are included. The kit does not sign in, download research files or modify OSF records.
+
+          [Documentation](https://github.com/Johnetordoff/osf-open/blob/api-kit-v0.1.0/CHECKS.md) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+          NOTES
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "OSF Open API Kit 0.1.0" --notes-file notes.md \
+            "$KIT.zip" "$KIT.sha256" "$KIT/OSF-API-Field-Guide.html"

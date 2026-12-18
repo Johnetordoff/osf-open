@@ -178,3 +178,25 @@ test("contributors expose names and citation credit without private fields", asy
   ]);
   assert.ok(calls[1].url.includes("embed=users"));
 });
+
+test("search preserves top-level totals, including zero, with legacy fallback", async (t) => {
+  fake(t, ...[214, 0, -1, "1"].map(total => ({
+    data: [], meta: { total }, links: { meta: { total: 7 } },
+  })));
+  for (const expected of [214, 0, 7, 7]) {
+    const { result } = await call("osf_search", {kind: "project", query: "coast"});
+    assert.equal(result.structuredContent.total, expected);
+  }
+});
+
+test("registration answer keys count against the budget and sensitive fragments are omitted", async (t) => {
+  const registration_responses = Object.fromEntries(Array.from({length: 8}, (_, i) =>
+    [String(i).repeat(128), "x".repeat(2000)]));
+  const data_links = ["https://example.org/#access_token=secret", "https://example.org/#methods"];
+  fake(t, {data: {...record("abc12", { registration_responses, data_links }), type: "registrations"}});
+  const { result } = await call("osf_fetch", {kind: "registration", identifier: "abc12"});
+  const data = result.structuredContent;
+  assert.deepEqual(data.data_links, [data_links[1]]);
+  assert.equal(Object.entries(data.registration_responses).reduce((n,[k,v]) => n+k.length+v.length,0), 16000);
+  assert.equal(data.truncated, true);
+});
