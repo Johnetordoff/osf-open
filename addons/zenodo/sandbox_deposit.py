@@ -84,8 +84,8 @@ def bucket_url(record):
         raise AdapterError("Unexpected bucket URL")
     return url.rstrip("/") + "/" + FILENAME
 
-def verify_record(record, expected_id, data):
-    if rid(record) != expected_id or record.get("metadata", {}).get("title") != TITLE:
+def verify_record(record, expected_id, data, title=TITLE):
+    if rid(record) != expected_id or record.get("metadata", {}).get("title") != title:
         raise AdapterError("Record identity or metadata mismatch")
     files = record.get("files", [])
     if not isinstance(files, list) or len(files) != 1:
@@ -97,7 +97,9 @@ def verify_record(record, expected_id, data):
             or str(file.get("filesize", file.get("size", ""))) != str(len(data))):
         raise AdapterError("File identity, size or checksum mismatch")
 
-def run(token, checkpoint, transport=request_json, resume=None, publish=False):
+def run(token, checkpoint, transport=request_json, resume=None, publish=False, title=TITLE):
+    if title not in (TITLE, TITLE + " - Automated API Acceptance"):
+        raise AdapterError("Refusing non-test paper title")
     if not token:
         raise AdapterError("Sandbox access token required")
     data = paper()
@@ -108,18 +110,18 @@ def run(token, checkpoint, transport=request_json, resume=None, publish=False):
         draft = transport("GET", DEPOSIT + "/" + ident, token)
     else:
         # Checkpoint before non-idempotent create; never automatically retry.
-        checkpoint({"state": "create_requested", "title": TITLE})
-        draft = transport("POST", DEPOSIT, token, json.dumps({"metadata": META}).encode())
+        checkpoint({"state": "create_requested", "title": title})
+        draft = transport("POST", DEPOSIT, token, json.dumps({"metadata": {**META, "title": title}}).encode())
         ident = rid(draft)
-        checkpoint({"state": "draft_created", "id": ident, "title": TITLE})
+        checkpoint({"state": "draft_created", "id": ident, "title": title})
     url = DEPOSIT + "/" + ident
-    if rid(draft) != ident or draft.get("metadata", {}).get("title") != TITLE:
+    if rid(draft) != ident or draft.get("metadata", {}).get("title") != title:
         raise AdapterError("Refusing unrelated draft")
     if not draft.get("submitted"):
         if not draft.get("files"):
             transport("PUT", bucket_url(draft), token, data, "application/pdf")
         draft = transport("GET", url, token)
-        verify_record(draft, ident, data)
+        verify_record(draft, ident, data, title)
         checkpoint({"state": "draft_verified", "id": ident, "sha256": hashlib.sha256(data).hexdigest()})
         if not publish:
             return {"state": "draft_verified", "id": ident, "draft_url": BASE + "/uploads/" + ident}
@@ -127,7 +129,7 @@ def run(token, checkpoint, transport=request_json, resume=None, publish=False):
         transport("POST", url + "/actions/publish", token, b"{}", "application/json")
     # Public GET without bearer token is the acceptance gate.
     public = transport("GET", BASE + "/api/records/" + ident, None)
-    verify_record(public, ident, data)
+    verify_record(public, ident, data, title)
     doi = public.get("doi") or public.get("metadata", {}).get("doi", "")
     if not isinstance(doi, str) or not doi.startswith("10.5072/"):
         raise AdapterError("Public record missing expected test DOI (10.5072)")
@@ -159,3 +161,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
