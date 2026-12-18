@@ -1,0 +1,140 @@
+name: Study Ledger first-line support
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  reply:
+    if: >-
+      github.repository == 'Johnetordoff/osf-open' &&
+      github.event.issue.user.type == 'User' &&
+      github.event.sender.type == 'User' &&
+      !github.event.issue.pull_request &&
+      startsWith(github.event.issue.title, '[Study Ledger] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      issues: write
+    concurrency:
+      group: study-ledger-support-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Respond once to the selected support topic
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          replies = {
+              "Installation or updates": (
+                  "Choose one installation method for your app in the [installation guide]"
+                  "(https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md). "
+                  "For Claude Code or Codex, select `study-ledger@osf-open-plugins` from the "
+                  "`Johnetordoff/osf-open` marketplace. Only local Python servers need Python 3.12 or newer "
+                  "as `python3`. See the [DeepSeek instructions](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md) for Harness. Restart the client and open a new session."
+              ),
+              "Connection or missing tools": (
+                  "Open the [live example](https://study-ledger-research.pages.dev/example) "
+                  "and choose **Test all connection steps**. Check that five tools appear. "
+                  "For a remote connection use `https://study-ledger-research.pages.dev/mcp` "
+                  "without authentication. Check that your workspace allows custom servers. "
+                  "If you see HTTP 429, wait a minute before retrying."
+              ),
+              "Search or file listings": (
+                  "Try a short title fragment such as `reproducibility` and specify a project, "
+                  "registration or preprint. For a known record use its public ID. For a folder, "
+                  "first list the public project's root and use the returned folder ID. "
+                  "Listings cover OSF Storage metadata only. A service error does not mean zero matches."
+              ),
+              "Registration and preprint comparison": (
+                  "Try the [reference pair](https://study-ledger-research.pages.dev/example) "
+                  "with registration `h79ws` and preprint `kqxy8_v1`. Preserve the version suffix. "
+                  "An unconfirmed link means the returned preregistration links did not establish a match. "
+                  "Compare the original methods and outcomes before assessing adherence."
+              ),
+              "Other public question": (
+                  "See the [support page](https://study-ledger-research.pages.dev/support) and "
+                  "[platform guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md). "
+                  "Study Ledger reads public metadata only. It cannot access private projects or edit records."
+              ),
+          }
+          marker = "<!-- study-ledger-support-reply -->"
+          repo = "Johnetordoff/osf-open"
+
+          def eligible(issue):
+              return (
+                  "pull_request" not in issue and issue.get("state") == "open"
+                  and not issue.get("locked") and issue.get("user", {}).get("type") == "User"
+                  and (issue.get("title") or "").startswith("[Study Ledger] ")
+              )
+
+          def topic(issue):
+              body = (issue.get("body") or "").replace("\r\n", "\n")
+              match = re.match(
+                  r"\A\s*### Study Ledger support topic\s*\n([^\n]+)\n\s*### Client and version\n",
+                  body,
+              )
+              return match[1].strip() if match else None
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def main():
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+                  event = json.load(f)
+              issue = event.get("issue", {})
+              number = issue.get("number")
+              if (event.get("action") != "opened" or event.get("sender", {}).get("type") != "User"
+                      or event.get("repository", {}).get("full_name") != repo
+                      or type(number) is not int or number < 1 or not eligible(issue)):
+                  return
+              category = topic(issue)
+              if category not in replies:
+                  return
+
+              # Only the validated issue number can influence the API URL.
+              base = f"https://api.github.com/repos/{repo}/issues/{number}"
+              http = build_opener(NoRedirect())
+
+              def api(path, payload=None):
+                  req = Request(base + path, headers={
+                      "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                      "Accept": "application/vnd.github+json",
+                      "Content-Type": "application/json",
+                  }, data=json.dumps(payload).encode() if payload else None)
+                  with http.open(req, timeout=10) as response:
+                      return json.load(response)
+
+              current = api("")
+              if not eligible(current) or topic(current) != category or current.get("id") != issue["id"]:
+                  return
+              page = 1
+              while True:
+                  comments = api(f"/comments?per_page=100&page={page}")
+                  if any(c.get("user", {}).get("login") == "github-actions[bot]"
+                         and marker in (c.get("body") or "") for c in comments):
+                      return
+                  if len(comments) < 100:
+                      break
+                  page += 1
+
+              # Never interpolate the issue title, text, author or any links supplied by users.
+              answer = (
+                  "**Study Ledger support · automated reply**\n\n" + replies[category]
+                  + "\n\nIf the problem continues, add a brief public follow-up with the step "
+                  "that failed. Keep credentials, private records and personal details out of this thread."
+                  + "\n\n" + marker
+              )
+              api("/comments", {"body": answer})
+
+          main()
+          PY

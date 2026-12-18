@@ -1,0 +1,146 @@
+name: Check Study Ledger release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-study-ledger.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch the public commit without credentials
+        id: source
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Verify DeepSeek download, rebuild and test its extracted adapter
+        run: |
+          set -euo pipefail
+          cd study-ledger
+          (cd downloads && sha256sum --check study-ledger-deepseek.sha256)
+          python3 -B -m unittest discover -s tests -p test_deepseek_release.py -v
+
+      - name: Validate and install the Claude marketplace archive in an empty profile
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        env:
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+          DISABLE_AUTOUPDATER: '1'
+        run: |
+          set -euo pipefail
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-profile"
+          mkdir "$CLAUDE_CONFIG_DIR"
+          (cd study-ledger/downloads && sha256sum --check SHA256SUMS)
+          npm install --global --prefix "$RUNNER_TEMP/claude-cli" --no-audit --no-fund @anthropic-ai/claude-code@2.1.352
+          export PATH="$RUNNER_TEMP/claude-cli/bin:$PATH"
+          claude --version
+          claude plugin validate .claude-plugin/marketplace.json
+          unzip -q study-ledger/downloads/study-ledger-claude.zip -d "$RUNNER_TEMP/review"
+          claude plugin validate "$RUNNER_TEMP/review" --strict
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install study-ledger@osf-open-plugins
+          python3 - <<'PY'
+          import json, subprocess, zipfile
+          from pathlib import Path
+
+          installed = json.loads(subprocess.check_output(["claude", "plugin", "list", "--json"]))
+          entry, = [p for p in installed if p["id"] == "study-ledger@osf-open-plugins"]
+          assert entry["enabled"], "Study Ledger is disabled"
+          base = Path(entry.get("readFromFolder") or entry["installPath"]).resolve()
+          with zipfile.ZipFile("study-ledger/downloads/study-ledger-claude.zip") as z:
+              assert z.testzip() is None
+              manifest = json.loads(z.read(".claude-plugin/plugin.json"))
+              assert manifest["name"] == "study-ledger" and manifest["version"] == entry["version"]
+              assert json.loads(z.read(".mcp.json"))["mcpServers"] == {
+                  "study-ledger": {"type": "http", "url": "https://study-ledger-research.pages.dev/mcp"}}
+              assert "skills/review-study/SKILL.md" in z.namelist()
+              for member in z.infolist():
+                  if not member.is_dir():
+                      target = (base / member.filename).resolve()
+                      assert target.is_relative_to(base) and target.read_bytes() == z.read(member), member.filename
+          print("Claude installed Study Ledger", entry["version"], "and matched all ZIP files")
+          PY
+
+      - name: Check live discovery and call all five public tools with MCP Inspector
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          node --version
+          npm install --global --prefix "$RUNNER_TEMP/inspector" --no-audit --no-fund @modelcontextprotocol/inspector@2.20.0
+          export PATH="$RUNNER_TEMP/inspector/bin:$PATH"
+          python3 - <<'PY'
+          import json, subprocess, time
+          from pathlib import Path
+
+          url = "https://study-ledger-research.pages.dev/mcp"
+          project = {"kind": "project", "identifier": "ywsdm"}
+          cases = {
+              "osf_search": {"kind": "project", "query": "reproducibility", "limit": 2},
+              "osf_fetch": project,
+              "osf_files": {**project, "limit": 2},
+              "osf_contributors": {**project, "limit": 2},
+              "osf_compare": {"registration": "h79ws", "preprint": "kqxy8_v1"},
+          }
+          # Keep server output out of the log, including error messages and contributor data.
+          def inspect(method, *args):
+              command = ["mcp-inspector", "--cli", url, "--transport", "http", "--protocol-era",
+                         "legacy", "--format", "json", "--method", method, *args]
+              for attempt in range(2):
+                  try:
+                      result = subprocess.run(command, capture_output=True, timeout=55)
+                      if result.returncode == 0:
+                          return json.loads(result.stdout)["result"]
+                      status = f"exit {result.returncode}"
+                  except subprocess.TimeoutExpired:
+                      status = "timeout"
+                  if not attempt:
+                      time.sleep(4)
+              raise RuntimeError(f"Inspector {method} failed ({status})")
+
+          expected = {t["name"]: t for t in json.loads(Path("study-ledger/tools.json").read_text())}
+          catalog = inspect("tools/list", "--strict")["tools"]
+          assert len(catalog) == 5 and {t["name"] for t in catalog} == cases.keys() == expected.keys()
+          for tool in catalog:
+              reference = expected[tool["name"]]
+              assert tool["inputSchema"] == reference["inputSchema"], "Live input schema differs"
+              assert tool["annotations"]["readOnlyHint"] and not tool["annotations"]["destructiveHint"]
+              assert tool.get("title") or tool["annotations"].get("title")
+          print("Inspector verified all five read-only tool schemas", flush=True)
+          failed = []
+          for name, args in cases.items():
+              try:
+                  response = inspect("tools/call", "--tool-name", name, "--tool-args-json", json.dumps(args))
+                  assert not response.get("isError")
+                  data = response["structuredContent"]
+                  assert json.loads(response["content"][0]["text"]) == data
+                  if name == "osf_compare":
+                      assert data["registration"]["id"] == args["registration"]
+                      assert data["preprint"]["id"] == args["preprint"]
+                      assert data["link_status"] == "explicit" and data["publication_minus_registration_days"] == 18
+                  elif name == "osf_fetch":
+                      assert data["id"] == args["identifier"] and data["kind"] == args["kind"]
+                  else:
+                      rows = data["results"]
+                      assert isinstance(rows, list) and 0 < len(rows) <= args["limit"]
+                      if name == "osf_search":
+                          assert all(args["query"] in row["title"].lower() for row in rows)
+                      else:
+                          assert data["id"] == args["identifier"] and all(row["name"] for row in rows)
+                  print(name, "passed", flush=True)
+              except (RuntimeError, AssertionError, KeyError, IndexError, ValueError, TypeError) as error:
+                  failed.append(name)
+                  print(name, str(error) if isinstance(error, RuntimeError) else "unexpected result", flush=True)
+          if failed:
+              raise SystemExit("Failed Inspector checks for " + ", ".join(failed))
+          PY

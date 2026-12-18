@@ -1,0 +1,40 @@
+name: Study Ledger support
+description: Get help installing Study Ledger or checking a public research record.
+title: "[Study Ledger] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** An automated reply will suggest steps for your selected topic.
+        Keep the title prefix. Leave out email addresses, login codes, private links, credentials,
+        manuscripts, screenshots and raw logs. Report only problems you can describe in public.
+
+        [Test the public connection](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md)
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Study Ledger support topic
+      options:
+        - Installation or updates
+        - Connection or missing tools
+        - Search or file listings
+        - Registration and preprint comparison
+        - Other public question
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      description: Give the app name and version if known. Omit account details.
+      placeholder: Claude Code on macOS
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: Summarize what you tried, what you expected and what you saw. Use a public example if needed.
+      placeholder: The example worked in my browser, but I could not find the comparison tool in a new chat.
+    validations:
+      required: true
