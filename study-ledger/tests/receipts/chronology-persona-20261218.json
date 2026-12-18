@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-18",
+  "classification": "owner QA; not external adoption",
+  "workflows": [
+    {"persona": "literature researcher", "project_search": "reproducibility", "project_id": "4827u", "file_metadata_count": 5, "contributor_count": 2, "direct_public_api_verified": true},
+    {"persona": "data librarian", "project_id": "qtz3v", "file_metadata_total": 26, "page_size": 3, "pages": [1, 2], "distinct_ids_across_pages": 6, "next_page_after_second": 3},
+    {"persona": "research reviewer", "registration": "7cpyw", "preprint": "wf5bv_v2", "source_dates": ["2026-12-17", "2026-11-26"], "explicit_link": false, "prior_days": -21, "expected_days": null, "expected_chronology": "unconfirmed_study_identity", "direct_public_api_verified": true},
+    {"persona": "research reviewer", "registration": "h79ws", "preprint": "kqxy8_v1", "source_dates": ["2026-11-27", "2026-12-15"], "explicit_link": true, "expected_days": 18, "expected_chronology": "registration_before_publication", "direct_public_api_verified": true}
+  ],
+  "post_release_live": [
+    {"surface": "OSF Open native v9", "negative_pass": true, "positive_pass": true},
+    {"surface": "OSF Open Editor Beta native v7", "negative_pass": true, "positive_pass": true, "note": "First negative response during rollout was stale; subsequent independent pair passed."},
+    {"surface": "platform gateway /mcp/codex", "negative_pass": true, "positive_pass": true, "signed_qa": true}
+  ],
+  "regression_checks": {"javascript": 30, "python": 8, "editor_beta": 24},
+  "limitations": "Publication and registration posting dates cannot establish prospective preregistration, data collection timing or adherence. Only public metadata inspected."
+}

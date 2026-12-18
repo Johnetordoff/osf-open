@@ -212,7 +212,7 @@
   },
   {
     "name": "osf_compare",
-    "description": "Compare a public OSF registration and preprint. Check explicit preregistration links, date order, citation metadata and evidence gaps. A match alone cannot establish adherence to the plan.",
+    "description": "Compare a public OSF registration and preprint. Check explicit preregistration links, citation metadata and evidence gaps. Report calendar date order only when the preprint explicitly links to the registration. Posting dates do not establish data-collection timing or adherence.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -250,3 +250,4 @@
     "title": "Compare registration and preprint"
   }
 ]
+

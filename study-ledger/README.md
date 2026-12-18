@@ -89,3 +89,7 @@ The [OSF developer documentation](https://developer.osf.io/) and [machine-readab
 - The `truncated` flag indicates excerpts or skipped fields. Registration answers are limited to 2,000 characters each and a combined budget of 16,000 characters. Structured attachments are omitted. An abstract cannot establish that a study followed its full plan.
 
 The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science and OpenAI.
+
+
+### Chronology guard
+A registration/preprint comparison reports a numerical calendar gap only if public preregistration metadata explicitly links the exact registration. If identity is unconfirmed, the separate source dates remain visible but the gap is null and chronology_status is unconfirmed_study_identity. Dates cannot demonstrate data-collection timing or adherence.

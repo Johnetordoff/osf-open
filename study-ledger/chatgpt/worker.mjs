@@ -293,7 +293,7 @@ async function liveExample() {
   if (!d) return [503, page("Unavailable", `<h1>Couldn’t check both records</h1><p>${escapeHtml(reply.result?.content[0].text || "Please try again later.")}</p>`)];
   const gap = d.publication_minus_registration_days;
   return [200, page("Live comparison", `<h1>${d.link_status === "explicit" ? "The preprint links to this registration." : d.link_status === "withdrawn" ? "A record was withdrawn." : "The link is unconfirmed."}</h1>
-  <p>${gap === null ? "A date comparison is unavailable." : gap === 0 ? "The records share a calendar date." : "The preprint appeared " + Math.abs(gap) + " calendar days " + (gap>0?"after":"before") + " registration."}</p>
+  <p>${gap === null ? (d.link_status === "unconfirmed" ? "No confirmed study identity: registration/publication chronology is not reported." : "A date comparison is unavailable.") : gap === 0 ? "The records share a calendar date." : "The preprint appeared " + Math.abs(gap) + " calendar days " + (gap>0?"after":"before") + " registration."}</p>
   <h2>Registration · ${escapeHtml(d.registration.date_registered?.slice(0,10) || "undated")}</h2>
   <a href="https://osf.io/h79ws/">${escapeHtml(d.registration.title || sample.registration)}</a>
   <h2>Preprint v1 · ${escapeHtml(d.preprint.date_published?.slice(0,10) || "undated")}</h2>
@@ -385,4 +385,5 @@ export default {
       : Response.json(reply, { headers });
   },
 };
+
 

@@ -191,6 +191,7 @@ test("explicit registration link, source version and calendar dates", async t =>
   const result = (await call("osf_compare", pair)).result.structuredContent;
   assert.equal(result.link_status, "explicit");
   assert.equal(result.publication_minus_registration_days, 2);
+  assert.equal(result.chronology_status, "registration_before_publication");
   assert.equal(result.preprint.id, "ppr12_v2");
   assert.deepEqual(result.registration_fields, ["method"]);
   assert.deepEqual(result.evidence_gaps, []);
@@ -482,4 +483,20 @@ test("default check reports a long cooldown immediately and never shortens it",a
  assert.equal(ui.timers.size,0);
  assert.equal(ui.wait.disabled,false);
  assert.deepEqual(ui.events,["initialize"]);
+});
+
+
+
+test("valid dates on unrelated records are not an interpretable timeline", async t => {
+  fake(t, plan(), paper({prereg_links:[]}), plan(), paper({date_published:"2024-02-27"}), plan(), paper({date_published:"2024-02-28"}));
+  const unlinked=(await call("osf_compare", pair)).result.structuredContent;
+  assert.equal(unlinked.link_status,"unconfirmed");
+  assert.equal(unlinked.publication_minus_registration_days,null);
+  assert.equal(unlinked.chronology_status,"unconfirmed_study_identity");
+  assert.ok(unlinked.evidence_gaps.some(x=>x.includes("not interpretable")));
+  const reverse=(await call("osf_compare", pair)).result.structuredContent;
+  assert.equal(reverse.publication_minus_registration_days,-1);
+  assert.equal(reverse.chronology_status,"registration_after_publication");
+  const same=(await call("osf_compare",pair)).result.structuredContent;
+  assert.equal(same.chronology_status,"same_calendar_day");
 });

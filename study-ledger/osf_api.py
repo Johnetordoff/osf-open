@@ -380,7 +380,7 @@ def compare_records(plan, paper):
     if withdrawn:
         gaps.append("Withdrawn record. Do not draw study conclusions.")
     elif not matched:
-        gaps.append("No matching public preregistration link found. Confirm study identity.")
+        gaps.append("No matching public preregistration link found. Confirm study identity; date order is not interpretable as a registration/publication chronology.")
     if plan["truncated"] or paper["truncated"]:
         gaps.append("Some source fields were omitted or shortened.")
     if not start or not end:
@@ -391,15 +391,25 @@ def compare_records(plan, paper):
         gaps.append("No readable registration answers available.")
     if not paper.get("description", "").strip() or withdrawn:
         gaps.append("No usable preprint summary available.")
-    days = (end - start).days if start and end and not withdrawn else None
+    days = (end - start).days if start and end and matched and not withdrawn else None
+    chronology_status = ("withdrawn" if withdrawn else
+                         "unconfirmed_study_identity" if not matched else
+                         "dates_unavailable" if days is None else
+                         "registration_before_publication" if days > 0 else
+                         "registration_after_publication" if days < 0 else "same_calendar_day")
+    if days is not None and days < 0:
+        gaps.append("The preprint posting date precedes registration; do not infer prospective preregistration.")
+    if days == 0:
+        gaps.append("Same calendar day does not establish temporal ordering.")
     return {
         "registration": cite(plan), "preprint": cite(paper),
         "link_status": "withdrawn" if withdrawn else "explicit" if matched else "unconfirmed",
         "matching_prereg_link": matched,
+        "chronology_status": chronology_status,
         "publication_minus_registration_days": days,
         "registration_fields": fields, "evidence_gaps": gaps,
-        "scope": "Calendar dates and explicit links only. Check the full methods and outcomes "
-                 "before assessing adherence or the timing of data collection.",
+        "scope": "Calendar posting dates and explicit links only. A date gap is shown only for an explicit matching registration link. "
+                 "Even registration before publication does not establish preregistration before data collection or adherence; check the full methods and outcomes.",
     }
 
 
@@ -408,3 +418,4 @@ def compare(registration, preprint):
     registration = _identifier("registration", registration)
     preprint = _identifier("preprint", preprint)
     return compare_records(fetch("registration", registration), fetch("preprint", preprint))
+
