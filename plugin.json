@@ -1,11 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "osf-open",
-  "version": "0.1.0",
-  "description": "Find public Open Science Framework records and review registered study plans with source links.",
+  "version": "0.2.0",
+  "description": "Search public OSF records, inspect study plans, list contributors and browse research files with source links.",
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
-  "author": {"name": "John Tordoff"},
+  "author": {
+    "name": "John Tordoff"
+  },
   "extensions": {
     "com.openai": {
       "interface": {
@@ -13,7 +15,7 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "shortDescription": "Explore public OSF research",
-        "longDescription": "Search public Open Science Framework registrations, preprints and projects by title. Inspect a study plan and check what the linked records actually document.",
+        "longDescription": "Find public registrations, preprints and projects on the Open Science Framework. Read study plans, check contributor credits and browse OSF Storage with links back to the source.",
         "defaultPrompt": "Find public OSF registrations about coastal erosion and summarize the research plans with links."
       }
     }

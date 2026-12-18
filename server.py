@@ -1,6 +1,7 @@
 """Read-only OSF tools for MCP clients. Run with --http for a loopback test endpoint."""
 import argparse
 import json
+import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,33 +9,31 @@ from pathlib import Path
 import osf_api
 
 VERSION = json.loads(Path(__file__).with_name("plugin.json").read_text(encoding="utf-8"))["version"]
-PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26")
+PROTOCOLS = ("2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26")
 MAX_MESSAGE = 64 * 1024
-KIND = {"type": "string", "enum": ["registration", "preprint", "project"]}
+TOOLS = json.loads(Path(__file__).with_name("tools.json").read_text(encoding="utf-8"))
 
 
-def tool(name, description, fields, required):
-    return {
-        "name": name,
-        "description": description,
-        "inputSchema": {"type": "object", "properties": {"kind": KIND, **fields},
-                        "required": ["kind", required], "additionalProperties": False},
-        "annotations": {"readOnlyHint": True, "openWorldHint": True,
-                        "destructiveHint": False, "idempotentHint": True},
-        "securitySchemes": [{"type": "noauth"}],
-    }
-
-
-TOOLS = [
-    tool("osf_search", "Find public Open Science Framework records by title. "
-         "Use public keywords only. Returns IDs and source links.",
-         {"query": {"type": "string", "minLength": 1, "maxLength": 200},
-          "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}}, "query"),
-    tool("osf_fetch", "Read one public OSF record by ID. Includes available study plan "
-         "answers or links. Cite the source URL. No file contents.",
-         {"identifier": {"type": "string", "description": "OSF record ID, not a URL."}},
-         "identifier"),
-]
+def validate_arguments(schema, args):
+    """Validate the string and integer fields used in our shared tool definitions."""
+    fields = schema["properties"]
+    if (not isinstance(args, dict) or not set(schema["required"]) <= args.keys()
+            or args.keys() - fields.keys()):
+        raise ValueError("Invalid arguments")
+    for key, value in args.items():
+        field = fields[key]
+        if field["type"] == "integer":
+            if type(value) is not int or not field["minimum"] <= value <= field["maximum"]:
+                raise ValueError("Expected an integer in range")
+        elif field["type"] == "string":
+            if (not isinstance(value, str)
+                    or ("enum" in field and value not in field["enum"])
+                    or len(value) < field.get("minLength", 0)
+                    or len(value) > field.get("maxLength", MAX_MESSAGE)
+                    or ("pattern" in field and not re.fullmatch(field["pattern"], value))):
+                raise ValueError("Invalid string")
+        else:
+            raise ValueError("Unsupported argument type")
 
 
 def error(request_id, code, message):
@@ -47,18 +46,15 @@ def call(params):
     if spec is None:
         raise ValueError("Unknown tool")
     args = params.get("arguments")
-    schema = spec["inputSchema"]
-    if (not isinstance(args, dict) or not set(schema["required"]) <= args.keys()
-            or args.keys() - schema["properties"].keys()
-            or args.get("kind") not in KIND["enum"]):
-        raise ValueError("Invalid arguments")
-    if not isinstance(args[schema["required"][1]], str):
-        raise ValueError("Expected a string")
-    if "limit" in args and type(args["limit"]) is not int:
-        raise ValueError("Expected an integer")
+    validate_arguments(spec["inputSchema"], args)
+    functions = {
+        "osf_search": osf_api.search,
+        "osf_fetch": osf_api.fetch,
+        "osf_files": osf_api.files,
+        "osf_contributors": osf_api.contributors,
+    }
     try:
-        fn = osf_api.search if name == "osf_search" else osf_api.fetch
-        data = fn(**args)
+        data = functions[name](**args)
     except osf_api.OSFError as exc:
         return {"content": [{"type": "text", "text": str(exc)}], "isError": True}
     return {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False)}],
@@ -80,7 +76,9 @@ def dispatch(raw):
         return error(None, -32600, "Invalid request id")
     if not isinstance(params, dict):
         return error(rid, -32602, "Invalid params")
-    if method == "initialize":
+    if method == "server/discover":
+        result = {"supportedVersions": [PROTOCOLS[0]], "capabilities": {"tools": {}}}
+    elif method == "initialize":
         version = params.get("protocolVersion")
         result = {
             "protocolVersion": version if version in PROTOCOLS else PROTOCOLS[0],

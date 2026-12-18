@@ -1,23 +1,35 @@
 # OSF Open
 
-Open-source plugins and API tools for the [Open Science Framework](https://osf.io/).
-This independent community project starts with a read-only MCP server for ChatGPT and other compatible clients.
+Explore public [Open Science Framework](https://osf.io/) research from ChatGPT or another Model Context Protocol (MCP) client. Search by title, read a registration, check a preprint version, identify contributors, and find shared research materials. Each result includes source links.
 
-**Try asking** “Find public registrations with ‘coastal’ in the title. Open one, show the planned outcomes and exclusion criteria, and cite the fields you used.”
+## Try it in ChatGPT
 
-## What works in 0.1.0
+If your account has the **OSF Open** plugin, select it in a new chat. Try one of these prompts.
 
-| Tool | Inputs | Output |
+- “Find two public OSF registrations with ‘coastal’ in the title. Summarize the first study’s planned methods and link to the registration.”
+- “Open https://osf.io/ywsdm/ and list the contributors and public folders. Which files are in the code folder?”
+- “Compare the primary outcomes in this registration with the manuscript I attached. Cite the registered fields and manuscript pages, and flag missing evidence.”
+
+ChatGPT needs a connected deployment. The [hosted adapter](chatgpt/README.md) is designed for an owner-private ChatGPT Site. Each deployment has its own access policy. Cloning this repository gives you the code and local tools.
+
+## Tools in 0.2.0
+
+| Tool | Required inputs | Result |
 | --- | --- | --- |
-| `osf_search` | `kind`, title `query`, optional `limit` from 1 to 10 | One page of public records with IDs, summaries and links. Defaults to five. |
-| `osf_fetch` | `kind`, `identifier` | Public metadata, registration answers or available preprint links, with source URLs. |
+| `osf_search` | `kind`, `query` | Case-insensitive title matches with IDs, excerpts and source links. |
+| `osf_fetch` | `kind`, `identifier` | Public metadata, available registration answers, dates, DOI and preprint links. |
+| `osf_contributors` | `kind`, `identifier` | Contributor names in OSF order, profile links where available and bibliographic credit. |
+| `osf_files` | `kind`, `identifier` | OSF Storage file and folder metadata. Pass a returned `folder_id` to browse a subfolder. |
 
-Use `registration`, `preprint` or `project` for the kind. A preprint ID can include its version.
-The [study review workflow](skills/review-study/SKILL.md) guides the assistant through comparing a registration with a preprint or a manuscript you supply. It asks for evidence on both sides and flags gaps for human review.
+Use `project`, `registration`, or `preprint` for `kind`. Supply an OSF ID, versioned preprint ID such as `6sbgu_v2`, or clean public OSF URL as the identifier. Omit query strings and fragments. An unversioned preprint can resolve to a specific version. Cite the returned version.
+
+Lists accept `limit` from 1 to 10 and `page` from 1 to 1,000. Search defaults to five results and the other lists default to ten. Continue with `next_page` and keep the other arguments unchanged. `total` is OSF's count when available. `omitted` counts unavailable or skipped records on the returned page. Pages can change as OSF updates.
+
+The [study review workflow](skills/review-study/SKILL.md) guides an assistant through comparing a registration with a preprint or a supplied manuscript. It asks for evidence on both sides and flags gaps for human review.
 
 ## Run locally
 
-Use Python 3.12 or newer. No third-party runtime packages, API keys or OSF account are required.
+Use Python 3.12 or newer. The local server requires only the standard library. Public OSF reads require no API key or OSF login.
 
 ```sh
 git clone https://github.com/Johnetordoff/osf-open.git
@@ -25,42 +37,44 @@ cd osf-open
 python3 -m unittest discover -s tests -v
 ```
 
-**Standard input and output.** A compatible plugin host can use [plugin.json](plugin.json) and [mcp.json](mcp.json).
-For a standalone MCP client, use `python3` with the absolute path to `server.py` as its argument.
-To exercise discovery directly, run
+A compatible plugin host can load [plugin.json](plugin.json) and [mcp.json](mcp.json). For a standalone stdio MCP client, use `python3` with the absolute path to `server.py` as its argument. To exercise discovery and a live call from a shell, run
 
 ```sh
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 server.py
+printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"osf_files","arguments":{"kind":"project","identifier":"ywsdm","limit":3}}}' | python3 server.py
 ```
 
-**ChatGPT development.** Start the local Streamable HTTP endpoint with
+For local HTTP clients, run `python3 server.py --http --port 8765` and send a JSON POST to `http://127.0.0.1:8765/mcp`. The development listener is loopback-only and rejects browser origins and nonlocal Host headers. Keep it local. For ChatGPT, see the [hosted adapter](chatgpt/README.md) or the [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-```sh
-python3 server.py --http --port 8765
-```
-
-The endpoint is `http://127.0.0.1:8765/mcp`. It accepts JSON POST requests from local MCP clients.
-Use a [Secure MCP Tunnel or a secured HTTPS deployment](https://developers.openai.com/plugins/deploy/connect-chatgpt) for ChatGPT.
-The loopback listener rejects browser origins and nonlocal Host headers. Keep it local.
-A hosted service needs transport security, request limits and an explicit host and origin policy.
-This repository contains source code. It does not provide a hosted endpoint or a directory listing.
-
-## Use the API client on its own
+## Use the Python API client
 
 ```python
-from osf_api import fetch, search
+from osf_api import contributors, fetch, files, search
 
 page = search("registration", "coastal", limit=3)
 for hit in page["results"]:
-    print(hit.get("title", hit["id"]), hit["url"])
     record = fetch(hit["kind"], hit["id"])
+    print(record.get("title", record["id"]), record["url"])
     print(record.get("registration_responses", {}))
+
+print(contributors("project", "https://osf.io/ywsdm/")["results"])
+print(files("project", "ywsdm")["results"])
 ```
 
-## Privacy and evidence limits
+## OSF API and evidence limits
 
-- Only public HTTPS GET requests go to the [OSF API](https://developer.osf.io/). OSF receives the title query or record ID. Keep private text and credentials out of queries.
-- The server does not log queries, store records, upload files, change OSF content or follow returned links. The host client and OSF may have their own logging policies.
-- Search counts unavailable records under `omitted`. A withdrawn record may be a stub. Review withdrawal status and the version on the source page.
+The [OSF developer documentation](https://developer.osf.io/) and [machine-readable API reference](https://developer.osf.io/swagger.json) describe the JSON:API resources. The client uses HTTPS GET requests under `https://api.osf.io/v2/`. The collection is `nodes` for projects, `registrations` for registrations, and `preprints` for preprints.
+
+| Operation | OSF path and parameters |
+| --- | --- |
+| Title search | `/{collection}/` with `filter[title][icontains]`, `page[size]` and optional `page` |
+| Read record | `/{collection}/{id}/` |
+| Contributors | `/{collection}/{id}/contributors/` with `embed=users` |
+| Storage | `/{collection}/{id}/files/osfstorage/` or `/{collection}/{id}/files/osfstorage/{folder_id}/` |
+
+- OSF receives search terms and record or folder IDs. Keep private text, credentials and view-only links out of queries. Both adapters build requests from validated inputs and fixed OSF routes. They do not follow redirects or returned URLs.
+- The code does not persist records, log queries, upload content or change OSF data. Hosts and OSF may have their own logging policies.
+- Withdrawn records can be stubs. The tools verify the public parent and resolve the preprint version before listing files or contributors. File listings cover OSF Storage only. They do not read file contents.
 - The `truncated` flag indicates excerpts or skipped fields. Registration answers are limited to 2,000 characters each and a combined budget of 16,000 characters. Structured attachments are omitted. An abstract cannot establish that a study followed its full plan.
-- The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science and OpenAI.
+
+The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science and OpenAI.

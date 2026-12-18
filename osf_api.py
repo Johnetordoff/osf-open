@@ -4,12 +4,17 @@ import json
 import re
 from http.client import HTTPException
 from urllib.error import HTTPError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 _BASE = "https://api.osf.io/v2/"
 _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "preprints"}
 _MAX_BYTES = 4 * 1024 * 1024
+_RECORD_PATHS = {
+    "project": r"([a-z0-9]+)(?:/overview)?",
+    "registration": r"(?:(?:registrations|registries/[a-z0-9_-]+)/)?([a-z0-9]+)(?:/overview)?",
+    "preprint": r"(?:preprints/[a-z0-9_-]+/)?([a-z0-9_]+)",
+}
 
 
 class OSFError(Exception):
@@ -27,7 +32,7 @@ _http = build_opener(_NoRedirect())
 def _read(path):
     req = Request(_BASE + path, headers={
         "Accept": "application/vnd.api+json",
-        "User-Agent": "osf-open/0.1 (+https://github.com/Johnetordoff/osf-open)",
+        "User-Agent": "osf-open/0.2 (+https://github.com/Johnetordoff/osf-open)",
     })
     try:
         with _http.open(req, timeout=10) as response:
@@ -37,7 +42,7 @@ def _read(path):
         payload = json.loads(body)
         if not isinstance(payload, dict) or "data" not in payload:
             raise OSFError("Unexpected OSF response.")
-        return payload["data"]
+        return payload
     except HTTPError as exc:
         exc.close()
         if exc.code in (401, 403, 404, 410):
@@ -59,7 +64,18 @@ def _endpoint(kind):
 
 def _valid_id(kind, value):
     suffix = r"(?:_v[1-9][0-9]{0,5})?" if kind == "preprint" else ""
-    return isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9]{5,12}" + suffix, value)
+    return isinstance(value, str) and re.fullmatch(r"[a-z0-9]{5,12}" + suffix, value, re.ASCII | re.I)
+
+
+def _identifier(kind, value):
+    """Extract a GUID from an OSF record URL. Never request a supplied URL."""
+    if isinstance(value, str) and len(value) <= 512:
+        match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, re.ASCII | re.I)
+        if match:
+            value = match[1]
+        if _valid_id(kind, value):
+            return value.lower()
+    raise OSFError("Use an OSF ID or a public https://osf.io/ record link without query or fragment.")
 
 
 def _link(value):
@@ -68,6 +84,9 @@ def _link(value):
         return False
     try:
         parts = urlsplit(value)
+        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key"}
+        if any(k.lower() in sensitive for k, _ in parse_qsl(parts.query, keep_blank_values=True)):
+            return False
         return (parts.scheme == "https" and parts.hostname and parts.username is None
                 and parts.port in (None, 443))
     except ValueError:
@@ -131,7 +150,56 @@ def _record(item, kind, *, detail):
     return result
 
 
-def search(kind, query, limit=5):
+def _page_params(limit, page):
+    if type(limit) is not int or not 1 <= limit <= 10:
+        raise OSFError("Limit must be an integer from 1 to 10.")
+    if type(page) is not int or not 1 <= page <= 1000:
+        raise OSFError("Page must be an integer from 1 to 1000.")
+    params = {"page[size]": limit}
+    if page != 1:
+        params["page"] = page
+    return params
+
+
+def _mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _nested(row, *keys):
+    for key in keys:
+        row = _mapping(row).get(key)
+    return row
+
+
+def _plain(value):
+    return isinstance(value, str) and not re.search(r"[\x00-\x1f\x7f-\x9f]", value)
+
+
+def _count(value):
+    return value if type(value) is int and 0 <= value < 2**53 else None
+
+
+def _list(path, page, limit, convert):
+    """Use OSF pagination metadata as a hint, never follow its next-page URL."""
+    payload = _read(path)
+    data = payload["data"]
+    if not isinstance(data, list):
+        raise OSFError("Expected a list of OSF records.")
+    links = _mapping(payload.get("links"))
+    total = _mapping(links.get("meta")).get("total")
+    results = []
+    for row in data[:limit]:
+        item = convert(_mapping(row))
+        if item is not None:
+            results.append(item)
+    return {
+        "results": results, "omitted": min(len(data), limit) - len(results), "page": page,
+        "next_page": page + 1 if page < 1000 and links.get("next") else None,
+        "total": _count(total),
+    }
+
+
+def search(kind, query, limit=5, page=1):
     """Search public titles by case-insensitive substring, returning one page."""
     endpoint = _endpoint(kind)
     if not isinstance(query, str):
@@ -139,35 +207,96 @@ def search(kind, query, limit=5):
     query = query.strip()
     if not 1 <= len(query) <= 200 or not query.isprintable():
         raise OSFError("Enter 1 to 200 printable characters.")
-    if type(limit) is not int or not 1 <= limit <= 10:
-        raise OSFError("Limit must be an integer from 1 to 10.")
-    params = urlencode({"filter[title][icontains]": query, "page[size]": limit})
-    data = _read(f"{endpoint}/?{params}")
-    if not isinstance(data, list):
-        raise OSFError("Expected a list of OSF records.")
-    # Withdrawn records may have only a tombstone, with no public flag.
-    # A withheld result must not hide the rest of a valid search page.
-    results = []
-    omitted = 0
-    for row in data[:limit]:
-        attrs = row.get("attributes") if isinstance(row, dict) else None
-        if isinstance(attrs, dict) and (attrs.get("public") is not True or attrs.get("embargoed")):
-            omitted += 1
-            continue
-        results.append(_record(row, kind, detail=False))
-    return {"results": results, "omitted": omitted}
+    params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
+
+    def summary(row):
+        # Withdrawn records may have only a tombstone with no public flag.
+        attrs = _mapping(row.get("attributes"))
+        if attrs.get("public") is not True or attrs.get("embargoed"):
+            return None
+        return _record(row, kind, detail=False)
+
+    return _list(f"{endpoint}/?{params}", page, limit, summary)
 
 
 def fetch(kind, identifier):
-    """Read selected public fields for an OSF GUID, optionally a versioned preprint."""
+    """Read public fields for an OSF ID or URL, optionally a versioned preprint."""
     endpoint = _endpoint(kind)
-    if not _valid_id(kind, identifier):
-        raise OSFError("Use an OSF ID like abc12 or a preprint version like abc12_v2.")
-    guid = identifier.lower()
-    item = _read(f"{endpoint}/{guid}/")
+    guid = _identifier(kind, identifier)
+    item = _read(f"{endpoint}/{guid}/")["data"]
     record = _record(item, kind, detail=True)
     # OSF resolves an unversioned preprint ID to a specific version.
     actual = record["id"].lower()
     if actual != guid and not (kind == "preprint" and actual.split("_")[0] == guid):
         raise OSFError("OSF returned a different record.")
     return record
+
+
+def _related(kind, identifier, relation, params, page, limit, convert):
+    # Resolve unversioned preprints and verify the public parent before listing.
+    parent = fetch(kind, identifier)
+    if parent["withdrawn"]:
+        raise OSFError("Listings are unavailable for withdrawn records.")
+    path = f"{_endpoint(kind)}/{parent['id']}/{relation}/?{urlencode(params)}"
+    return {
+        "id": parent["id"], "kind": kind, "url": parent["url"], "api_url": _BASE + path,
+        **_list(path, page, limit, lambda row: convert(row, parent["id"])),
+    }
+
+
+def _file(row, parent_id):
+    file_id = row.get("id")
+    attrs = _mapping(row.get("attributes"))
+    name, kind = attrs.get("name"), attrs.get("kind")
+    if (row.get("type") != "files" or not isinstance(file_id, str)
+            or not re.fullmatch(r"[0-9a-f]{24}", file_id) or kind not in ("file", "folder")
+            or attrs.get("provider") != "osfstorage" or not _plain(name) or not name or len(name) > 512):
+        return None
+    links = _mapping(row.get("links"))
+    url = links.get("html")
+    html = f"https://osf.io/{parent_id}/files/osfstorage/{file_id}"
+    if url not in (html, html + "/"):
+        url = f"{_BASE}files/{file_id}/"
+    size, modified = attrs.get("size"), attrs.get("date_modified")
+    result = {
+        "id": file_id, "name": name, "kind": kind, "url": url,
+        "size": _count(size),
+        "modified": modified[:64] if _plain(modified) else None,
+    }
+    download = links.get("download")
+    if kind == "file" and download == f"https://osf.io/download/{file_id}/":
+        result["download_url"] = download
+    return result
+
+
+def files(kind, identifier, limit=10, page=1, folder_id=None):
+    """List public OSF Storage file and folder metadata without downloading files."""
+    params = _page_params(limit, page)
+    relation = "files/osfstorage"
+    if folder_id is not None:
+        if not isinstance(folder_id, str) or not re.fullmatch(r"[0-9a-f]{24}", folder_id):
+            raise OSFError("Use a folder ID returned by osf_files.")
+        relation += "/" + folder_id
+    return _related(kind, identifier, relation, params, page, limit, _file)
+
+
+def _contributor(row, _parent_id):
+    attrs = row.get("attributes")
+    if row.get("type") != "contributors" or not isinstance(attrs, dict):
+        return None
+    person = _mapping(_nested(row, "embeds", "users", "data"))
+    name = _nested(person, "attributes", "full_name") or attrs.get("unregistered_contributor")
+    guid = person.get("id") or _nested(row, "relationships", "users", "data", "id")
+    if (not _plain(name) or not name.strip() or len(name) > 512
+            or (guid is not None and not _valid_id("user", guid))):
+        return None
+    return {
+        "id": guid, "name": name, "bibliographic": attrs.get("bibliographic") is True,
+        "url": f"https://osf.io/{guid}/" if guid else None,
+    }
+
+
+def contributors(kind, identifier, limit=10, page=1):
+    """List public names and citation credit, excluding unrelated profile details."""
+    params = {"embed": "users", **_page_params(limit, page)}
+    return _related(kind, identifier, "contributors", params, page, limit, _contributor)

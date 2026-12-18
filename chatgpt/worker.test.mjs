@@ -1,0 +1,180 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "./worker.mjs";
+import tools from "../tools.json" with { type: "json" };
+
+const endpoint = "https://example.org/mcp";
+const json = { "content-type": "application/json" };
+const post = (body, headers = json) =>
+  worker.fetch(new Request(endpoint, { method: "POST", headers, body }));
+async function rpc(method, params = {}) {
+  const res = await post(JSON.stringify({ jsonrpc: "2.0", method, id: 123, params }));
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.id, 123);
+  return data;
+}
+const call = (name, args) => rpc("tools/call", { name, arguments: args });
+const record = (id = "abc12", attrs = {}) => ({
+  id,
+  type: "nodes",
+  attributes: { title: "Test", public: true, ...attrs },
+});
+const ref = { kind: "project", identifier: "https://osf.io/abc12/overview/" };
+const folder = "170969314e05f9be3b000008";
+function fake(t, ...replies) {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push({ url, options });
+    const value = replies.shift();
+    if (!value) throw Error("Unexpected outbound request");
+    return value instanceof Response ? value : Response.json(value);
+  });
+  return calls;
+}
+
+test("MCP discovery, initialization and shared tool specs", async () => {
+  const info = await rpc("server/discover");
+  assert.deepEqual(info.result.supportedVersions, ["2026-07-28"]);
+  const init = await rpc("initialize", { protocolVersion: "2025-06-18" });
+  assert.equal(init.result.protocolVersion, "2025-06-18");
+  const list = (await rpc("tools/list")).result.tools;
+  assert.deepEqual(list, tools);
+  assert.ok(list.every((t) => t.annotations.readOnlyHint));
+  assert.equal((await post('{"jsonrpc":"2.0","method":"notifications/initialized"}')).status, 202);
+  assert.equal((await rpc("other")).error.code, -32601);
+});
+
+test("only bounded JSON from a permitted origin is accepted", async () => {
+  assert.equal((await post("{}", { ...json, Origin: "https://example.com" })).status, 403);
+  assert.equal((await post("{}", {})).status, 415);
+  assert.equal((await post("x".repeat(65537))).status, 413);
+  assert.equal((await post("{")).status, 400);
+  assert.equal((await worker.fetch(new Request(endpoint))).status, 405);
+  assert.equal((await worker.fetch(new Request("https://example.org/"))).status, 200);
+});
+
+test("private keys, arbitrary targets, unexpected inputs and path traversal stay local", async (t) => {
+  const calls = fake(t);
+  for (const identifier of [
+    "https://osf.io/abc12/?view_only=secret",
+    "https://bad.example/abc12",
+    "../bad",
+    "https://user@osf.io/abc12/",
+  ]) {
+    const result = await call("osf_fetch", { ...ref, identifier });
+    assert.equal(result.result.isError, true);
+    assert.ok(!JSON.stringify(result).includes("secret"));
+  }
+  for (const args of [
+    { ...ref, token: "value" },
+    { ...ref, page: 0 },
+    { ...ref, limit: true },
+    { ...ref, folder_id: "../escape" },
+  ]) {
+    assert.equal((await call("osf_files", args)).error.code, -32602);
+  }
+  assert.equal((await call("osf_delete", ref)).error.code, -32602);
+  assert.equal(calls.length, 0);
+});
+
+test("title search encodes special characters and never follows links.next", async (t) => {
+  const calls = fake(t, {
+    data: [record(), record("def34", { public: false })],
+    links: { next: "https://bad.example", meta: { total: 9 } },
+  });
+  const { result } = await call("osf_search", {
+    kind: "project",
+    query: "café & coast",
+    limit: 2,
+    page: 2,
+  });
+  assert.equal(result.isError, false);
+  const data = result.structuredContent;
+  assert.deepEqual(JSON.parse(result.content[0].text), data);
+  assert.equal(data.results.length, 1);
+  assert.deepEqual([data.next_page, data.total, data.omitted], [3, 9, 1]);
+  assert.equal(calls.length, 1);
+  const url = new URL(calls[0].url);
+  assert.equal(url.origin + url.pathname, "https://api.osf.io/v2/nodes/");
+  assert.equal(url.searchParams.get("filter[title][icontains]"), "café & coast");
+  assert.equal(url.searchParams.get("page[size]"), "2");
+  assert.equal(url.searchParams.get("page"), "2");
+  assert.equal(calls[0].options.redirect, "manual");
+  assert.equal(calls[0].options.headers.Authorization, undefined);
+});
+
+test("public registration answers are bounded and omit attachments", async (t) => {
+  const registration = {
+    ...record("abc12", {
+      registration_responses: { method: "x".repeat(3000), file: { private: "secret" } },
+    }),
+    type: "registrations",
+  };
+  fake(t, { data: registration });
+  const { result } = await call("osf_fetch", { kind: "registration", identifier: "abc12" });
+  assert.equal(result.structuredContent.registration_responses.method.length, 2000);
+  assert.equal(result.structuredContent.truncated, true);
+  assert.ok(!JSON.stringify(result).includes("secret"));
+});
+
+test("withdrawal, private records, redirects and service failures stop lookups", async (t) => {
+  const failures = [
+    { data: record("abc12", { withdrawn: true }) },
+    { data: record("abc12", { embargoed: true }) },
+    { data: record("other") },
+    new Response("secret", { status: 302 }),
+    new Response("secret", { status: 429 }),
+  ];
+  const calls = fake(t, ...failures);
+  for (const _ of failures) {
+    const reply = await call("osf_contributors", ref);
+    assert.equal(reply.result.isError, true);
+    assert.ok(!JSON.stringify(reply).includes("secret"));
+  }
+  assert.equal(calls.length, failures.length);
+});
+
+test("file listing uses the resolved preprint version and safe links", async (t) => {
+  const preprint = { ...record("abc12_v2"), type: "preprints" };
+  const file = {
+    type: "files",
+    id: folder,
+    attributes: { name: "data.csv", size: 4, kind: "file", provider: "osfstorage" },
+    links: { html: "https://bad.example", download: "https://bad.example" },
+  };
+  const calls = fake(t, { data: preprint }, { data: [file] });
+  const { result } = await call("osf_files", {
+    kind: "preprint",
+    identifier: "https://osf.io/preprints/psyarxiv/abc12/",
+    folder_id: folder,
+  });
+  assert.equal(result.structuredContent.id, "abc12_v2");
+  assert.equal(
+    calls[1].url.split("?")[0],
+    "https://api.osf.io/v2/preprints/abc12_v2/files/osfstorage/" + folder + "/",
+  );
+  assert.ok(!JSON.stringify(result).includes("bad.example"));
+});
+
+test("contributors expose names and citation credit without private fields", async (t) => {
+  const user = { id: "j4567", attributes: { full_name: "Casey Q", email: "private@example.org" } };
+  const calls = fake(
+    t,
+    { data: record() },
+    {
+      data: [
+        {
+          type: "contributors",
+          attributes: { bibliographic: true, permission: "admin" },
+          embeds: { users: { data: user } },
+        },
+      ],
+    },
+  );
+  const { result } = await call("osf_contributors", ref);
+  assert.deepEqual(result.structuredContent.results, [
+    { id: "j4567", name: "Casey Q", bibliographic: true, url: "https://osf.io/j4567/" },
+  ]);
+  assert.ok(calls[1].url.includes("embed=users"));
+});
