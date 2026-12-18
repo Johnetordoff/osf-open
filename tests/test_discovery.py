@@ -1,0 +1,69 @@
+"""Offline checks for the agent guide in the repository and extracted kit."""
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+KIT = ROOT / "api-kit" if (ROOT / "api-kit").is_dir() else ROOT
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class DiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.doc = read(KIT / "plugin-discovery.json")
+        self.plugin = self.doc["plugin"]
+
+    def test_guide_kit_and_plugin_identity(self):
+        guide = (KIT / "AGENTS.md").read_text(encoding="utf-8")
+        readme = (ROOT / ("CHECKS.md" if KIT != ROOT else "README.md")).read_text(encoding="utf-8")
+        self.assertIn("API Kit " + self.doc["kit_version"], readme)
+        if KIT == ROOT:
+            self.assertEqual((ROOT / "VERSION").read_text().strip(), self.doc["kit_version"])
+        p = self.plugin
+        self.assertEqual(p["name"], "study-ledger")
+        self.assertEqual(p["endpoint"], {"transport": "streamable-http", "authentication": "none",
+                                         "url": "https://study-ledger-research.pages.dev/mcp"})
+        self.assertIn(p["endpoint"]["url"], guide)
+        self.assertIn(p["endpoint"]["url"], readme)
+        self.assertEqual(self.doc["access"], {"read_only": True, "public_metadata_only": True,
+                                               "write": False, "oauth": False, "file_contents": False})
+        for item in (p, self.doc["legacy"]):
+            self.assertEqual(item["registry"], "https://registry.modelcontextprotocol.io/v0.1/servers/"
+                             "io.github.Johnetordoff%2F" + item["name"] + "/versions/latest")
+            self.assertIn(item["registry"], guide)
+        self.assertEqual(set(p["tools"]), {"osf_search", "osf_fetch", "osf_files",
+                                           "osf_contributors", "osf_compare"})
+        self.assertEqual(set(self.doc["legacy"]["tools"]), set(p["tools"]) - {"osf_compare"})
+        self.assertEqual(p["sample"], {"name": "osf_compare",
+                                       "arguments": {"registration": "h79ws", "preprint": "kqxy8_v1"}})
+
+    def test_pinned_archives_and_repository_manifests(self):
+        p = self.plugin
+        self.assertRegex(p["source_revision"], r"^[0-9a-f]{40}$")
+        self.assertEqual(set(p["downloads"]), {"chatgpt", "claude"})
+        for client, asset in p["downloads"].items():
+            file = "study-ledger-" + client + ".zip"
+            self.assertEqual(asset["url"], "https://raw.githubusercontent.com/Johnetordoff/osf-open/"
+                             + p["source_revision"] + "/study-ledger/downloads/" + file)
+            self.assertRegex(asset["sha256"], r"^[0-9a-f]{64}$")
+            if KIT == ROOT:
+                continue
+            package = ROOT / "study-ledger" / "downloads" / file
+            self.assertEqual(hashlib.sha256(package.read_bytes()).hexdigest(), asset["sha256"])
+            with ZipFile(package) as z:
+                manifest = "mcp.json" if client == "chatgpt" else ".mcp.json"
+                server = json.loads(z.read(manifest))["mcpServers"]["study-ledger"]
+                self.assertEqual(server["url"], p["endpoint"]["url"])
+        if KIT != ROOT:
+            for path, item in [(ROOT / "study-ledger", p), (ROOT, self.doc["legacy"])]:
+                self.assertEqual([t["name"] for t in read(path / "tools.json")], item["tools"])
+                self.assertEqual(read(path / "plugin.json")["version"], item["version"])
+            for folder in (".agents/plugins", ".claude-plugin"):
+                market = read(ROOT / folder / "marketplace.json")
+                self.assertIn(p["marketplace"]["plugin"], [item["name"] + "@" + market["name"]
+                                                           for item in market["plugins"]])

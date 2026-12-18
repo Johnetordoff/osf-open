@@ -4,10 +4,11 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 NAME = "osf-open-api-kit-" + VERSION
 FILES = (
-    "LICENSE", "CHECKS.md", "api-kit/OSF-API-Field-Guide.html",
+    "LICENSE", "CHECKS.md", "api-kit/AGENTS.md", "api-kit/plugin-discovery.json",
+    "tests/test_discovery.py", "api-kit/OSF-API-Field-Guide.html",
     "osf_api.py", "osf_read.py", "osf_bench.py", "osf_check.py",
     "checks/baseline.json", "checks/repeat-2.json", "checks/repeat-3.json",
     "checks/lookup-bench.json", "checks/study-bench.json",

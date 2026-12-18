@@ -1,8 +1,14 @@
-# OSF Open API Kit 0.1.0
+# OSF Open API Kit 0.1.1
 
 Read public Open Science Framework records and detect API changes from the command line. The kit is free, MIT-licensed and independent of the Center for Open Science. Use Python 3.12 or newer. No packages, OSF account or API key are required. The kit does not provide sign-in, private records, file downloads or writes.
 
 Open OSF-API-Field-Guide.html in the extracted folder for a searchable reference. This kit is versioned separately from the [OSF Open plugins](https://github.com/Johnetordoff/osf-open). Existing plugin downloads are unchanged.
+
+## Connect an assistant
+
+For public OSF lookups and registration comparisons, use [Study Ledger](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md). Compatible assistants can connect to `https://study-ledger-research.pages.dev/mcp` over Streamable HTTP without authentication. Check for the fifth tool, `osf_compare`, to distinguish Study Ledger from the earlier four-tool OSF Open plugin.
+
+The extracted kit includes `AGENTS.md` and `plugin-discovery.json` at its root. In a source checkout, find both under `api-kit/`. They contain installation options, pinned ChatGPT and Claude downloads, checksums and a sample comparison. Installing a plugin does not grant OAuth or write access.
 
 ## Quick start
 

@@ -1,4 +1,4 @@
-name: Release OSF Open API Kit 0.1.0
+name: Release OSF Open API Kit 0.1.1
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions: {}
-concurrency: osf-open-api-kit-0-1-0
+concurrency: osf-open-api-kit-0-1-1
 jobs:
   release:
     if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
@@ -16,9 +16,9 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: api-kit-v0.1.0
-      KIT: osf-open-api-kit-0.1.0
-      DIGEST: d6b6f26909d4b204765de6ccada355e62bae6fed11edf292c1279b038c710a62
+      TAG: api-kit-v0.1.1
+      KIT: osf-open-api-kit-0.1.1
+      DIGEST: 8ea13550e06a166fd7c53cebcfec94edd0d79a98d4381fdaa3993c90136b5b35
     steps:
       - name: Rebuild from the public commit and verify the exact release bytes
         shell: bash
@@ -49,9 +49,11 @@ jobs:
           fi
           echo "$DIGEST  $KIT.zip" | sha256sum -c -
           cat > notes.md <<'NOTES'
-          The first standalone OSF Open API Kit reads public Open Science Framework metadata and checks for API changes. It uses only the Python 3.12+ standard library. No account or API key is required.
+          The OSF Open API Kit now includes **AGENTS.md** and **plugin-discovery.json** for Study Ledger. They identify the public five-tool endpoint, the four-tool legacy plugin, verified download checksums and an example research comparison. [Study Ledger installation instructions](https://github.com/Johnetordoff/osf-open/blob/api-kit-v0.1.1/study-ledger/clients/INSTALL.md)
 
-          Download **osf-open-api-kit-0.1.0.zip**, extract it and open the included field guide. The kit has its own version. The ChatGPT and Claude plugin downloads are unchanged.
+          The kit reads public Open Science Framework metadata and checks for API changes. It uses only the Python 3.12+ standard library. No account or API key is required.
+
+          Download **osf-open-api-kit-0.1.1.zip**, extract it and open the included field guide. The kit has its own version. The ChatGPT and Claude plugin downloads are unchanged.
 
           Run these commands in the extracted directory. The first two work offline. The final command runs 12 public API checks and downloads the published specification once.
 
@@ -63,8 +65,8 @@ jobs:
 
           Study overviews combine three reads. Compact registration search and exact-path lookup keep results bounded. Saved observations and benchmark scripts are included. The kit does not sign in, download research files or modify OSF records.
 
-          [Documentation](https://github.com/Johnetordoff/osf-open/blob/api-kit-v0.1.0/CHECKS.md) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+          [Documentation](https://github.com/Johnetordoff/osf-open/blob/api-kit-v0.1.1/CHECKS.md) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
           NOTES
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
-            --title "OSF Open API Kit 0.1.0" --notes-file notes.md \
-            "$KIT.zip" "$KIT.sha256" "$KIT/OSF-API-Field-Guide.html"
+            --title "OSF Open API Kit 0.1.1" --notes-file notes.md \
+            "$KIT.zip" "$KIT.sha256" "$KIT/OSF-API-Field-Guide.html" "$KIT/AGENTS.md" "$KIT/plugin-discovery.json"

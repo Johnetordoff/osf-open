@@ -50,9 +50,11 @@ claude plugin install osf-open --marketplace Johnetordoff/osf-open
 
 The ChatGPT and Claude ZIPs include two skills and Python helpers. A fresh search needs a connected OSF Open server or a client that can run Python and reach `api.osf.io`. The downloads contain no private hosting credentials. They do not grant access to anyone else's connected app. For your own deployment, see the [ChatGPT adapter](https://github.com/Johnetordoff/osf-open/tree/main/chatgpt).
 
-## Python API Kit 0.1.0
+## Python API Kit 0.1.1
 
-[Download the standalone kit and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/api-kit-v0.1.0) or [read the guide and commands](https://github.com/Johnetordoff/osf-open/blob/main/CHECKS.md). This independent, read-only client uses Python 3.12+ and the standard library. It includes a searchable API field guide, a study overview, compact registration searches and tests for changes to the API.
+[Download the standalone kit and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/api-kit-v0.1.1) or [read the guide and commands](https://github.com/Johnetordoff/osf-open/blob/main/CHECKS.md). This independent, read-only client uses Python 3.12+ and the standard library. It includes a searchable API field guide, a study overview, compact registration searches and tests for changes to the API.
+
+Agents can use the [connection guide](https://github.com/Johnetordoff/osf-open/blob/main/api-kit/AGENTS.md) and [machine-readable plugin information](https://github.com/Johnetordoff/osf-open/blob/main/api-kit/plugin-discovery.json) to discover Study Ledger, verify download checksums and check whether a compatible host already has the five public research tools. Both files ship in the ZIP.
 
 From the extracted kit or this repository, compare two saved observations offline or check the current public API.
 
