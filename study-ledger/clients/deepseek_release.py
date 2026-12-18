@@ -30,6 +30,8 @@ def overlay(local=False, measured=False):
 def archive():
     files = {name: (ROOT / name).read_bytes() for name in FILES}
     plugin = json.loads(files["plugin.json"])
+    if plugin["version"] != "0.3.0":
+        raise SystemExit("Historical archive generator; rebuild 0.3.2 in a separate directory with releases/0.3.2/rebuild.py. Use --measured-patch for the current route.")
     if json.loads(files["server.json"])["remotes"][0]["url"] != REMOTE:
         raise ValueError("Review the published MCP URL before rebuilding.")
     files["README.md"] = files["clients/DEEPSEEK.md"]
