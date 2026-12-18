@@ -2,6 +2,32 @@
 
 # OSF Open
 
+Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
+
+## Start here
+
+| I want to… | Use | Documentation |
+| --- | --- | --- |
+| Search projects, registrations, preprints and contributors | OSF Open (read-only MCP) | [Client installation](clients/INSTALL.md) |
+| Compare a registration with a preprint | Study Ledger (read-only MCP) | [Study Ledger](study-ledger/README.md) |
+| Query public records from Python or the shell | Public API Kit | [Checks and examples](CHECKS.md), [anonymous client guide](PUBLIC-CLIENTS.md) |
+| List, download or export OSF files; assess migration workflows | OpenOSF file client (alpha) | [OpenOSF guide and validation status](OPENOSF.md) |
+| Explore external research repositories | Independent Zenodo add-on prototype | [Public metadata guide](addons/zenodo/README.md), [sandbox guide](addons/zenodo/SANDBOX.md) |
+| Contribute or use an AI coding agent | Source checkout | [AGENTS.md](AGENTS.md) |
+
+**Maturity and permissions:** the public metadata clients and Study Ledger are read-only. The OpenOSF file-client alpha has a separate, expressly authorized write path; live authenticated writes and OAuth are not yet qualified according to its [validation record](OPENOSF.md). The Zenodo add-on is experimental; sandbox experiments are distinct from production publishing. Do not interpret the existence of a tool, package or offline test as proof of live deployment or official endorsement.
+
+### Quick local discovery (Python 3.12+, standard library)
+
+```sh
+git clone https://github.com/Johnetordoff/osf-open.git
+cd osf-open
+python3 -I -B openosf_public.py kit -h
+python3 -B -m unittest discover -s tests -v
+```
+
+See [PUBLIC-CLIENTS.md](PUBLIC-CLIENTS.md) for the separate anonymous distribution, and the guides above for other workflows.
+
 ## Study Ledger · public research comparison
 
 [Try the live example](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
