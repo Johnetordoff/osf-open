@@ -318,11 +318,19 @@ export function compareRecords(plan, paper) {
     catch { return false; }
   }) ?? null;
   const start = calendarDay(plan.date_registered), end = calendarDay(paper.date_published);
+  // Calendar arithmetic across unrelated records can mislead reviewers. Do not
+  // report a registration/publication interval until the identity link is explicit.
+  const days = withdrawn || !matched || start === null || end === null ? null : (end - start) / 86400000;
+  const chronology_status = withdrawn ? "withdrawn" : !matched ? "unconfirmed_study_identity" :
+    days === null ? "dates_unavailable" : days > 0 ? "registration_before_publication" :
+    days < 0 ? "registration_after_publication" : "same_calendar_day";
   const gaps = [];
   if (withdrawn) gaps.push("Withdrawn record. Do not draw study conclusions.");
-  else if (!matched) gaps.push("No matching public preregistration link found. Confirm study identity.");
+  else if (!matched) gaps.push("No matching public preregistration link found. Confirm study identity; date order is not interpretable as a registration/publication chronology.");
   if (plan.truncated || paper.truncated) gaps.push("Some source fields were omitted or shortened.");
   if (start === null || end === null) gaps.push("Registration or publication date unavailable.");
+  if (days !== null && days < 0) gaps.push("The preprint posting date precedes registration; do not infer prospective preregistration.");
+  if (days === 0) gaps.push("Same calendar day does not establish temporal ordering.");
   const fields = withdrawn ? [] : Object.entries(plan.registration_responses ?? {})
     .filter(([, v]) => v.trim()).map(([k]) => k);
   if (!fields.length) gaps.push("No readable registration answers available.");
@@ -331,9 +339,11 @@ export function compareRecords(plan, paper) {
     registration: cite(plan), preprint: cite(paper),
     link_status: withdrawn ? "withdrawn" : matched ? "explicit" : "unconfirmed",
     matching_prereg_link: matched,
-    publication_minus_registration_days: start === null || end === null || withdrawn ? null : (end - start) / 86400000,
+    chronology_status,
+    publication_minus_registration_days: days,
     registration_fields: fields, evidence_gaps: gaps,
-    scope: "Calendar dates and explicit links only. Check the full methods and outcomes " +
-           "before assessing adherence or the timing of data collection.",
+    scope: "Calendar posting dates and explicit links only. A date gap is shown only for an explicit matching registration link. " +
+           "Even registration before publication does not establish preregistration before data collection or adherence; check the full methods and outcomes.",
   };
 }
+

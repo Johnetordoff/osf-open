@@ -35,6 +35,7 @@ class Compare(unittest.TestCase):
     def test_link_and_leap_day(self):
         out = run_pair(plan(), paper())
         self.assertEqual(out["publication_minus_registration_days"], 2)
+        self.assertEqual(out["chronology_status"], "registration_before_publication")
         self.assertEqual(out["link_status"], "explicit")
         self.assertEqual(out["evidence_gaps"], [])
         self.assertEqual(out["registration_fields"], ["method"])
@@ -47,6 +48,8 @@ class Compare(unittest.TestCase):
             out = run_pair(plan(), paper(prereg_links=[link]))
             self.assertEqual(out["link_status"], "unconfirmed")
             self.assertIsNone(out["matching_prereg_link"])
+            self.assertIsNone(out["publication_minus_registration_days"])
+            self.assertEqual(out["chronology_status"], "unconfirmed_study_identity")
 
     def test_osf_registration_doi_is_explicit_and_preserves_source(self):
         for link in ("https://doi.org/10.17605/OSF.IO/ABC12",
@@ -89,6 +92,7 @@ class Compare(unittest.TestCase):
         for day, delta in [("2024-02-28", 0), ("2024-02-27", -1)]:
             out = run_pair(plan(), paper(date_published=day))
             self.assertEqual(out["publication_minus_registration_days"], delta)
+            self.assertEqual(out["chronology_status"], "same_calendar_day" if delta == 0 else "registration_after_publication")
 
     def test_sensitive_arguments_stay_local(self):
         with patch("osf_api._read") as read:
@@ -98,3 +102,4 @@ class Compare(unittest.TestCase):
             with self.assertRaises(osf_api.OSFError):
                 osf_api.compare("abc12", "https://osf.io/ppr12/?token=secret")
             read.assert_not_called()
+
