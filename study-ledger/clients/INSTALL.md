@@ -1,5 +1,7 @@
 # Install Study Ledger
 
+[Versioned release and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/study-ledger-2026.12.18) · [Verified Claude Code, DeepSeek Harness and five live tools](https://github.com/Johnetordoff/osf-open/actions/runs/50352948174)
+
 ## Connect the public server
 
 [Try the live example](https://study-ledger-research.pages.dev/example) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
@@ -7,6 +9,8 @@
 Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://study-ledger-research.pages.dev/mcp` with **no authentication** as a custom remote server in [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude](https://claude.ai/). Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
 
 **[Get Study Ledger support](https://github.com/Johnetordoff/osf-open/issues/new?template=study-ledger.yml)** · The form creates a public GitHub issue. Keep the title prefix to receive automated troubleshooting. Omit credentials, private records and personal information.
+
+If you opened the issue, you can ask for follow-up help in a comment or [by replying to a GitHub notification](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). Reply with only one command, without a signature or quoted text. Choose `/study-ledger chatgpt`, `/study-ledger claude`, `/study-ledger deepseek`, `/study-ledger connection`, `/study-ledger search` or `/study-ledger compare`. Each command gets one automated reply per issue. Email replies become public comments.
 
 **Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.sha256)
 

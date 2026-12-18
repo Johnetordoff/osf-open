@@ -3,6 +3,8 @@ name: Study Ledger first-line support
 on:
   issues:
     types: [opened]
+  issue_comment:
+    types: [created]
 
 permissions: {}
 
@@ -13,6 +15,9 @@ jobs:
       github.event.issue.user.type == 'User' &&
       github.event.sender.type == 'User' &&
       !github.event.issue.pull_request &&
+      (github.event_name == 'issues' ||
+        (github.event.comment.user.id == github.event.issue.user.id &&
+         startsWith(github.event.comment.body, '/study-ledger '))) &&
       startsWith(github.event.issue.title, '[Study Ledger] ')
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -66,6 +71,31 @@ jobs:
                   "Study Ledger reads public metadata only. It cannot access private projects or edit records."
               ),
           }
+          followups = {
+              "claude": (
+                  "In Claude Code, run `claude plugin marketplace add Johnetordoff/osf-open` if needed, "
+                  "then `claude plugin install study-ledger@osf-open-plugins` and open a fresh session. "
+                  "For an existing installation use `claude plugin update study-ledger@osf-open-plugins`. "
+                  "For Claude chat, use the [Claude ZIP and instructions]"
+                  "(https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude)."
+              ),
+              "chatgpt": (
+                  "Open [Plugins](https://chatgpt.com/plugins) and check whether your account allows custom "
+                  "servers. Add `https://study-ledger-research.pages.dev/mcp` with no authentication. "
+                  "Choose the plugin in a new chat and ask it to compare registration h79ws with preprint kqxy8_v1. "
+                  "Voice and screen sharing depend on client availability and permissions."
+              ),
+              "deepseek": (
+                  "In Harness MCP settings choose Streamable HTTP with "
+                  "`https://study-ledger-research.pages.dev/mcp` and no credentials. If using "
+                  "the ZIP instead, extract it before running the commands in the "
+                  "[Harness guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md). "
+                  "Enable just one copy of the server and start a new session."
+              ),
+              "connection": replies["Connection or missing tools"],
+              "search": replies["Search or file listings"],
+              "compare": replies["Registration and preprint comparison"],
+          }
           marker = "<!-- study-ledger-support-reply -->"
           repo = "Johnetordoff/osf-open"
 
@@ -93,10 +123,24 @@ jobs:
                   event = json.load(f)
               issue = event.get("issue", {})
               number = issue.get("number")
-              if (event.get("action") != "opened" or event.get("sender", {}).get("type") != "User"
+              comment = event.get("comment") or {}
+              sender = event.get("sender", {})
+              action = event.get("action")
+              if (action not in ("opened", "created") or sender.get("type") != "User"
                       or event.get("repository", {}).get("full_name") != repo
                       or type(number) is not int or number < 1 or not eligible(issue)):
                   return
+              command = None
+              if action == "created":
+                  author_id = (issue.get("user") or {}).get("id")
+                  if (type(author_id) is not int or sender.get("id") != author_id
+                          or comment.get("user", {}).get("id") != author_id
+                          or comment.get("user", {}).get("type") != "User"):
+                      return
+                  match = re.fullmatch(r"/study-ledger ([a-z]+)", (comment.get("body") or "").strip())
+                  if not match or match[1] not in followups:
+                      return
+                  command = match[1]
               category = topic(issue)
               if category not in replies:
                   return
@@ -117,11 +161,14 @@ jobs:
               current = api("")
               if not eligible(current) or topic(current) != category or current.get("id") != issue["id"]:
                   return
+              if current.get("user", {}).get("id") != issue.get("user", {}).get("id"):
+                  return
+              stamp = marker if not command else "<!-- study-ledger-help-" + command + " -->"
               page = 1
               while True:
                   comments = api(f"/comments?per_page=100&page={page}")
                   if any(c.get("user", {}).get("login") == "github-actions[bot]"
-                         and marker in (c.get("body") or "") for c in comments):
+                         and stamp in (c.get("body") or "") for c in comments):
                       return
                   if len(comments) < 100:
                       break
@@ -129,10 +176,14 @@ jobs:
 
               # Never interpolate the issue title, text, author or any links supplied by users.
               answer = (
-                  "**Study Ledger support · automated reply**\n\n" + replies[category]
+                  "**Study Ledger support · automated reply**\n\n" + (followups[command] if command else replies[category])
                   + "\n\nIf the problem continues, add a brief public follow-up with the step "
                   "that failed. Keep credentials, private records and personal details out of this thread."
-                  + "\n\n" + marker
+                  + "\n\nThe issue author can request one tip per topic here or by replying to a GitHub "
+                  "notification. Send just `/study-ledger claude`, `/study-ledger chatgpt`, "
+                  "`/study-ledger deepseek`, `/study-ledger connection`, `/study-ledger search` "
+                  "or `/study-ledger compare`. Replies are public."
+                  + "\n\n" + stamp
               )
               api("/comments", {"body": answer})
 
