@@ -53,3 +53,9 @@ Run `python3 clients/archives.py` to rebuild direct install archives. The separa
 Comparison accepts an exact HTTPS doi.org link in OSF’s 10.17605/OSF.IO namespace when the suffix equals the independently fetched registration ID. It only checks the preprint’s preregistration field and never follows a DOI URL. A DOI on a different field, or an unrelated registration, gives no match.
 
 Both clients may repeat a read once when OSF returns HTTP 429 with a valid Retry-After of at most two seconds. The original timeout still applies. A longer delay is returned to the caller. The public demo can retry one HTTP 429 per run. It replays only the rejected step, waits up to 60 seconds and uses 60 seconds if the gateway supplies no delay. It does not replay upstream tool errors. The Pages runtime still permits 15 lookups per minute and reports the seconds remaining. Requests rejected by the tool schema do not use a lookup. The registry and client ZIPs are versioned separately from the hosted adapter.
+
+## Quick browser check
+
+Open [the quick check](https://study-ledger-research.pages.dev/check) in your own browser. No credentials are required. The first page load makes no OSF requests. Press **Run check** for four MCP steps and one live comparison. The timer shows individual step durations, including any waits. Press **Cancel** to stop the browser request.
+
+The quick path has a 25-second overall limit. It reports backoff over five seconds immediately. For an unattended recovery attempt, select the longer wait before starting. This allows a single retry after up to 60 seconds and a total of 95 seconds. Both modes respect the requested delay. The original live example still renders its own pair for visitors without JavaScript. These checks cover public reads only.

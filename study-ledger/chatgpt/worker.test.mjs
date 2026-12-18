@@ -351,3 +351,135 @@ test("gateway missing Retry-After waits a minute and never loops",async () => {
     assert.equal(button.disabled,false);
   }
 });
+
+// Execute the served tester in memory, including the actual MCP handler. Only
+// the OSF replies and the browser's controls, timers and transport are simulated.
+async function quickTester(t, intercept = () => undefined) {
+  const p = plan({date_registered:"2026-11-27"});
+  const m = paper({date_published:"2026-12-15",prereg_links:["https://osf.io/h79ws/"]});
+  p.data.id = "h79ws";
+  m.data.id = "kqxy8_v1";
+  const reads = fake(t,p,m);
+  const quota = [];
+  const env = {PUBLIC_HOST:"1",LOOKUPS:{limit:async x => {quota.push(x); return {success:true};}}};
+  const get = path => worker.fetch(new Request("https://example.org"+path),env);
+  assert.match(await (await get("/")).text(),/href="\/check"/);
+  const page = await get("/check");
+  assert.equal(page.status,200);
+  assert.match(page.headers.get("Content-Security-Policy"),/connect-src 'self'/);
+  const html = await page.text();
+  assert.match(html,/id="cancel"/);
+  assert.match(html,/src="\/check.js"/);
+  const steps = Array.from(html.matchAll(/<li data-label="([^"]+)"/g), ([,label]) => ({
+    dataset:{label},setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];}
+  }));
+  assert.equal(steps.length,4);
+  const button={}, output={}, cancel={}, clock={}, wait={checked:false}, events=[], timers=new Map();
+  const document = {
+    querySelector:key=>({button,output})[key],
+    getElementById:key=>({cancel,clock,wait})[key],
+    querySelectorAll:key=>key==="#steps li" ? steps : []
+  };
+  const fetch = (path,opts) => {
+    assert.equal(path,"/mcp");
+    assert.equal(opts.credentials,"omit");
+    assert.equal(opts.redirect,"error");
+    const {method,id}=JSON.parse(opts.body);
+    assert.equal(method==="notifications/initialized",id===undefined);
+    events.push(method);
+    return intercept(method,opts,events) ?? worker.fetch(new Request("https://example.org/mcp",opts),env);
+  };
+  const src=await (await get("/check.js")).text();
+  const run = new Function("document","fetch","setTimeout","clearTimeout","setInterval","clearInterval",src);
+  const add = (cb,ms) => {timers.set(cb,ms);return cb;};
+  const remove = cb=>timers.delete(cb);
+  run(document,fetch,add,remove,add,remove);
+  assert.deepEqual([events.length,quota.length,reads.length],[0,0,0]);
+  function fire(ms) {
+    const timer = [...timers].find(([,delay])=>delay===ms)?.[0];
+    assert.ok(timer,"Timer missing for "+ms+" ms");
+    timers.delete(timer);
+    timer();
+  }
+  return {button,cancel,clock,wait,steps,output,reads,quota,events,fire,timers};
+}
+
+test("quick check waits for the click, runs all four MCP steps and uses one comparison", async t => {
+  const ui = await quickTester(t);
+  await ui.button.onclick();
+  assert.deepEqual(ui.events,["initialize","notifications/initialized","tools/list","tools/call"]);
+  assert.equal(ui.quota.length,1);
+  assert.deepEqual(ui.reads.map(r=>r.url),[
+    "https://api.osf.io/v2/registrations/h79ws/","https://api.osf.io/v2/preprints/kqxy8_v1/"]);
+  assert.match(ui.output.textContent,/5 tools.*explicit.*18 days/);
+  assert.match(ui.clock.textContent,/s elapsed/);
+  assert.ok(ui.steps.every(row=>row.textContent.endsWith("s") && !row["aria-current"]));
+  assert.equal(ui.button.disabled,false);
+  assert.equal(ui.cancel.disabled,true);
+  assert.equal(ui.timers.size,0);
+});
+
+const settled = () => new Promise(resolve=>setImmediate(resolve));
+test("quick check displays a countdown and retries just the rejected step once", async t => {
+  const ui = await quickTester(t,method=>method==="tools/call" ? throttled("3") : undefined);
+  const run = ui.button.onclick();
+  await settled();
+  assert.match(ui.clock.textContent,/Retry in 3s/);
+  assert.match(ui.output.textContent,/Retrying once/);
+  ui.fire(3000);
+  await run;
+  assert.deepEqual(ui.events,["initialize","notifications/initialized","tools/list","tools/call","tools/call"]);
+  assert.match(ui.output.textContent,/Retry in 3 seconds/);
+  assert.equal(ui.reads.length,0);
+  assert.equal(ui.timers.size,0);
+});
+
+test("quick check cancellation interrupts a visible opt-in 60s cooldown", async t => {
+  const ui = await quickTester(t,()=>new Response(null,{status:429}));
+  ui.wait.checked=true;
+  const run = ui.button.onclick();
+  await settled();
+  assert.match(ui.clock.textContent,/Retry in 60s/);
+  ui.cancel.onclick();
+  await run;
+  assert.deepEqual(ui.events,["initialize"]);
+  assert.match(ui.output.textContent,/cancelled/);
+  assert.equal(ui.timers.size,0);
+});
+
+for (const [reason,trigger] of [["cancelled",null],["timed out",10000],["25-second limit",25000],["95-second limit",95000]]) {
+  test("quick check aborts an active request when "+reason, async t => {
+    const ui = await quickTester(t,(_,opts)=>new Promise((resolve,reject)=>{
+      opts.signal.addEventListener("abort",()=>reject(opts.signal.reason),{once:true});
+    }));
+    if (trigger===95000) ui.wait.checked=true;
+    const run=ui.button.onclick();
+    assert.equal(ui.button.disabled,true);
+    assert.match(ui.output.textContent,/Step 1 of 4/);
+    if (trigger) ui.fire(trigger);
+    else ui.cancel.onclick();
+    await run;
+    assert.match(ui.output.textContent,new RegExp(reason));
+    assert.equal(ui.timers.size,0);
+    assert.equal(ui.cancel.disabled,true);
+    assert.equal(ui.button.disabled,false);
+    assert.deepEqual(ui.events,["initialize"]);
+  });
+}
+
+test("quick check rejects an unrelated response before the next step",async t=>{
+  const ui=await quickTester(t,()=>Response.json({jsonrpc:"2.0",id:99,result:{}}));
+  await ui.button.onclick();
+  assert.match(ui.output.textContent,/did not match/);
+  assert.deepEqual(ui.events,["initialize"]);
+  assert.equal(ui.timers.size,0);
+});
+
+test("default check reports a long cooldown immediately and never shortens it",async t=>{
+ const ui=await quickTester(t,()=>new Response(null,{status:429}));
+ await ui.button.onclick();
+ assert.match(ui.output.textContent,/Retry in 60 seconds/);
+ assert.equal(ui.timers.size,0);
+ assert.equal(ui.wait.disabled,false);
+ assert.deepEqual(ui.events,["initialize"]);
+});

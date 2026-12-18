@@ -98,6 +98,12 @@ h2{font-size:1.3rem;margin-top:2rem}p{margin:.75rem 0 1.2rem}a{color:#075e62;tex
 blockquote{margin:1.5rem 0 1rem;padding:1.4rem;border-left:3px solid #288a7d;background:#e5f1ec;font-size:1.15rem}
 code{font-size:.95rem;overflow-wrap:anywhere}footer{border-top:1px solid #b7c9cc;margin-top:2rem}small{color:#426172}
 a:focus-visible{outline:3px solid #b34200;outline-offset:4px}.cta{display:inline-block;padding:.65rem 1rem;background:#193952;color:white;border-radius:6px;text-decoration:none}
+.diagnostic{padding:1.2rem;background:#e5f1ec;border-radius:8px;margin:1.35rem 0}
+.diagnostic button{font:inherit;cursor:pointer;border:1px solid #193952;padding:.6rem 1rem;border-radius:6px}
+.diagnostic button:focus-visible{outline:3px solid #b34200;outline-offset:4px}
+.diagnostic button:disabled{opacity:.7;cursor:wait}#cancel{background:transparent;color:#193952}
+#clock{font-variant-numeric:tabular-nums}#steps{margin-bottom:0;padding-left:1.5rem}
+#steps li[aria-current]{font-weight:650;color:#075e62}
 </style></head><body><main><header><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" width="42" height="42" fill="#fff"><rect width="40" height="40" rx="9" fill="#193952"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M20 6 34 15 29 32H11L6 15Z M20 6L11 32 34 15H6L29 32Z"/><circle cx="20" cy="6" r="3.5"/><circle cx="34" cy="15" r="3.5"/><circle cx="29" cy="32" r="3.5"/><circle cx="11" cy="32" r="3.5"/><circle cx="6" cy="15" r="3.5"/></svg>Study Ledger</a>
 <span>Open research · v0.3.1</span></header>${body}
 <footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
@@ -108,7 +114,52 @@ a:focus-visible{outline:3px solid #b34200;outline-offset:4px}.cta{display:inline
 // Same-origin diagnostics use only fixed public inputs. No credentials or user data.
 const trial = `document.querySelector("button").onclick = async function () {
   const out = document.querySelector("output");
+  const cancel = document.getElementById?.("cancel");
+  const clock = document.getElementById?.("clock");
+  const steps = cancel && document.querySelectorAll("#steps li");
+  const controller = cancel && new AbortController();
+  const patient = document.getElementById?.("wait");
+  const longWait = patient?.checked === true;
+  const limit = longWait ? 95 : 25;
+  const started = performance.now();
+  const elapsed = since => ((performance.now()-since)/1000).toFixed(1) + "s";
+  let ticker, deadline, stopped, cooldown, step = 0;
+  function stop(reason) {
+    if (controller && !controller.signal.aborted) {
+      stopped = reason;
+      controller.abort();
+    }
+  }
+  function tick() {
+    clock.textContent = elapsed(started) + " elapsed" + (cooldown ?
+      " · Retry in " + Math.max(0,Math.ceil((cooldown-performance.now())/1000)) + "s" : "");
+  }
+  function pause(ms) {
+    if (!controller) return new Promise(resolve => setTimeout(resolve,ms));
+    return new Promise((resolve,reject) => {
+      const done = () => {
+        clearTimeout(timer);
+        controller.signal.removeEventListener("abort",done);
+        if (controller.signal.aborted) reject(Error(stopped));
+        else resolve();
+      };
+      const timer = setTimeout(done,ms);
+      controller.signal.addEventListener("abort",done,{once:true});
+    });
+  }
   this.disabled = true;
+  if (cancel) {
+    cancel.disabled = false;
+    if (patient) patient.disabled = true;
+    cancel.onclick = () => stop("Check cancelled.");
+    for (const row of steps) {
+      row.textContent = row.dataset.label;
+      row.removeAttribute("aria-current");
+    }
+    tick();
+    ticker = setInterval(tick,250);
+    deadline = setTimeout(() => stop("The check reached its " + limit + "-second limit."),limit * 1000);
+  }
   out.textContent = "Contacting the server…";
   try {
     let id = 0;
@@ -116,10 +167,27 @@ const trial = `document.querySelector("button").onclick = async function () {
     let retried = false;
     async function rpc(method, params={}) {
       const notify = method === "notifications/initialized";
+      const row = steps && steps[step++];
+      const begin = performance.now();
+      if (row) row.setAttribute("aria-current","step");
       for (;;) {
-        const r = await fetch("/mcp", {method:"POST", credentials:"omit",
-          headers:{"content-type":"application/json", accept:"application/json, text/event-stream"},
-          body:JSON.stringify({jsonrpc:"2.0", ...(notify ? {} : {id:++id}), method, params})});
+        let r, obj, timer;
+        if (row) {
+          if (controller.signal.aborted) throw Error(stopped);
+          out.textContent = "Step " + step + " of 4 · " + row.dataset.label + "…";
+          timer = setTimeout(() => stop(row.dataset.label + " timed out."),
+            method === "tools/call" ? 24000 : 10000);
+        }
+        try {
+          r = await fetch("/mcp", {method:"POST", credentials:"omit", redirect:"error",
+            signal:controller?.signal,
+            headers:{"content-type":"application/json", accept:"application/json, text/event-stream"},
+            body:JSON.stringify({jsonrpc:"2.0", ...(notify ? {} : {id:++id}), method, params})});
+          if (r.ok && !notify) obj = await r.json();
+          if (controller?.signal.aborted) throw Error(stopped);
+        } finally {
+          if (row) clearTimeout(timer);
+        }
         if (r.status === 429) {
           // A gateway can throttle any step before our handler sees the request.
           const raw = r.headers.get("Retry-After");
@@ -128,43 +196,80 @@ const trial = `document.querySelector("button").onclick = async function () {
             (Number.isFinite(date) && new Date(date).toUTCString() === raw
               ? Math.max(1,Math.ceil((date-Date.now())/1000)) : null);
           if (!Number.isSafeInteger(wait)) throw Error("Rate limit reached. Try again later.");
-          if (retried || wait > 60) throw Error("Rate limit reached. Retry in " + wait + " seconds.");
+          if (retried || wait > 60 || (cancel && !longWait && wait > 5)) throw Error("Rate limit reached. Retry in " + wait + " seconds.");
           retried = true;
           out.textContent = "Rate limit reached. Retrying once in " + wait + " seconds…";
-          await new Promise(resolve => setTimeout(resolve, wait * 1000));
+          cooldown = performance.now() + wait * 1000;
+          if (row) tick();
+          await pause(wait * 1000);
+          cooldown = 0;
           continue;
         }
         if (!r.ok) throw Error("Request failed, HTTP " + r.status);
         if (notify) {
           if (r.status !== 202) throw Error("Initialization failed, HTTP " + r.status);
-          return;
+        } else {
+          if (row && (obj.jsonrpc !== "2.0" || obj.id !== id))
+            throw Error("The server response did not match the request.");
+          if (obj.error || obj.result.isError) throw Error(obj.error?.message || obj.result.content[0].text);
         }
-        const obj = await r.json();
-        if (obj.error || obj.result.isError) throw Error(obj.error?.message || obj.result.content[0].text);
-        return obj.result;
+        if (row) {
+          row.textContent = row.dataset.label + " · " + elapsed(begin);
+          row.removeAttribute("aria-current");
+        }
+        return obj?.result;
       }
     }
     const info = await rpc("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"study-ledger-test",version:"1"}});
     await rpc("notifications/initialized");
     const catalog = await rpc("tools/list");
+    if (cancel && !["osf_compare","osf_search","osf_fetch","osf_contributors","osf_files"]
+        .every(name => catalog.tools.some(t => t.name === name && t.annotations?.readOnlyHint === true)))
+      throw Error("The server did not list all five read-only tools.");
     const pair = await rpc("tools/call",{name:"osf_compare",arguments:{registration:"h79ws",preprint:"kqxy8_v1"}});
     const d = pair.structuredContent;
+    if (cancel && (d.registration?.id !== "h79ws" || d.preprint?.id !== "kqxy8_v1"))
+      throw Error("The comparison returned a different record.");
     out.textContent = "Version " + info.serverInfo.version + " · " + catalog.tools.length + " tools · " +
       "registration link " + d.link_status + " · " +
       (d.publication_minus_registration_days === null ? "dates unavailable" : d.publication_minus_registration_days + " days") +
       ". " + d.evidence_gaps.join(" ");
-  } catch (e) { out.textContent = e.message; }
-  this.disabled = false;
+  } catch (e) { out.textContent = stopped || e.message; }
+  finally {
+    if (cancel) {
+      clearTimeout(deadline);
+      clearInterval(ticker);
+      cooldown = 0;
+      tick();
+      cancel.disabled = true;
+      if (patient) patient.disabled = false;
+      cancel.onclick = null;
+      for (const row of steps) row.removeAttribute("aria-current");
+    }
+    this.disabled = false;
+  }
 };`;
 
 const pages = {
   "/": page("Check the research record", `<h1>What did the researchers plan?</h1>
 <p>Compare a public study registration with a preprint. Check the link between them, see which came first and find out what the records leave unanswered.</p>
 <blockquote>Does preprint kqxy8_v1 link to registration h79ws? Show me the dates and what I still need to verify.</blockquote>
-<a class="cta" href="/example">Check this pair live →</a>
+<nav><a class="cta" href="/example">Check this pair live →</a><a href="/check">Test the connection</a></nav>
 <h2>Use it in your assistant</h2>
 <p><a href="${repo}/blob/main/clients/INSTALL.md">Install the free plugin from GitHub</a> or select OSF Open if it is already connected to your ChatGPT account. Try saying “Find two registrations with reproducibility in the title and cite the sources.”</p>
 <h2>Follow the evidence</h2><p>Search by title, check the exact preprint version, inspect registration answers, identify contributors and browse file names. You can use the public metadata without an OSF login. File contents and private projects stay outside the tool.</p>`),
+  "/check": page("Connection test", `<h1>Test the connection</h1>
+<p>Check the public MCP server and compare <a href="https://osf.io/h79ws/">registration h79ws</a> with <a href="https://osf.io/kqxy8_v1/">preprint kqxy8_v1</a>. This uses public OSF records and requires no sign-in.</p>
+<section class="diagnostic" aria-label="Connection test">
+<nav><button type="button" class="cta">Run check</button><button id="cancel" type="button" disabled>Cancel</button><small aria-hidden="true" id="clock"></small></nav>
+<p><output aria-live="polite">Ready. No records have been requested.</output></p>
+<ol id="steps">${["Connect to the server","Confirm initialization","List available tools","Compare both records"].map(label =>
+  '<li data-label="'+label+'">'+label+'</li>').join("")}</ol>
+<p><label><input type="checkbox" id="wait"> Wait up to 60 seconds for a rate limit to clear</label></p>
+<noscript>Enable JavaScript or <a href="/example">open the live comparison</a>.</noscript>
+</section>
+<small>The quick check stops after 25 seconds. It can retry one step after a delay of up to five seconds. Selecting the longer wait raises the total limit to 95 seconds.</small>
+<script src="/check.js"></script>`),
   "/support": page("Support", `<h1>Get help</h1><p>Start with the <a href="${repo}/blob/main/clients/INSTALL.md">installation guide</a>. Use public IDs without query strings. If OSF limits requests, wait before trying again.</p>
 <p><a href="${repo}/issues">Open or search a public issue</a> for Study Ledger. Include the client, version, public example and expected result. Keep credentials, private links, manuscripts and personal information out of public reports.</p>`),
   "/privacy": page("Privacy", `<h1>Privacy policy</h1><p>Effective December 18, 2026 · Study Ledger by John Tordoff</p>
