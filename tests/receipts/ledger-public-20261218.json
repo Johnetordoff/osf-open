@@ -1,0 +1,112 @@
+{
+  "label": "Local shared Python adapter to live public OSF production metadata only",
+  "command": "python3 -I -B openosf_public.py ledger",
+  "origin": "https://api.osf.io/v2/",
+  "scope": "This is a direct stdio-to-API observation. Hosted worker, remote MCP, credentials, private files and mutations excluded. Anonymous GET only, traffic capped at eight, stopping at the first 429. A separate reachability GET preceded this run.",
+  "baseline": "c8aca9af0327aed90ae51614a6c285e2540bb308",
+  "sha256": {
+    "openosf/public.py": "c89ffe66a09103f796ffe5ad68172ba0755dfb80b20a05e029448085701263e1",
+    "openosf_public.py": "c55078c03679644b955ddab6aca351d629a40cb986f89f0fb1977f15829b0311",
+    "study-ledger/server.py": "3e2e94856627f15ecda75ece9604c340cf83c863167891b56624ab0501a79754",
+    "study-ledger/osf_api.py": "f51b7082de29ab56331a9614743d5cc976b630088d6626fad940519078cdfb9a"
+  },
+  "summary": "Four completed tools. Registration read succeeded, preprint read throttled, so the live comparison is incomplete.",
+  "traffic": [
+    {
+      "path": "nodes/?filter%5Btitle%5D%5Bicontains%5D=Reproducibility+Project&page%5Bsize%5D=3",
+      "at": "2026-12-18T18:06:57.501544+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:02 GMT"
+    },
+    {
+      "path": "nodes/ezcuj/",
+      "at": "2026-12-18T18:07:02.279385+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:03 GMT"
+    },
+    {
+      "path": "nodes/ezcuj/",
+      "at": "2026-12-18T18:07:04.003833+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:05 GMT"
+    },
+    {
+      "path": "nodes/ezcuj/contributors/?embed=users&page%5Bsize%5D=2",
+      "at": "2026-12-18T18:07:06.017831+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:08 GMT"
+    },
+    {
+      "path": "nodes/ezcuj/",
+      "at": "2026-12-18T18:07:08.846016+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:10 GMT"
+    },
+    {
+      "path": "nodes/ezcuj/files/osfstorage/?page%5Bsize%5D=3",
+      "at": "2026-12-18T18:07:10.152684+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:11 GMT"
+    },
+    {
+      "path": "registrations/h79ws/",
+      "at": "2026-12-18T18:07:11.853504+00:00",
+      "status": 200,
+      "date": "Fri, 18 Dec 2026 18:07:13 GMT"
+    },
+    {
+      "path": "preprints/kqxy8_v1/",
+      "at": "2026-12-18T18:07:13.640051+00:00",
+      "status": 429
+    }
+  ],
+  "results": [
+    {
+      "tool": "osf_search",
+      "id": null,
+      "count": 3,
+      "omitted": 0,
+      "total": 23,
+      "items": [
+        "xbtp4",
+        "eq3s2",
+        "ezcuj"
+      ]
+    },
+    {
+      "tool": "osf_fetch",
+      "id": "ezcuj",
+      "count": 0,
+      "omitted": null,
+      "total": null,
+      "items": null
+    },
+    {
+      "tool": "osf_contributors",
+      "id": "ezcuj",
+      "count": 2,
+      "omitted": 0,
+      "total": 273,
+      "items": null
+    },
+    {
+      "tool": "osf_files",
+      "id": "ezcuj",
+      "count": 1,
+      "omitted": 0,
+      "total": 1,
+      "items": [
+        "OSC2012.pdf"
+      ]
+    },
+    {
+      "tool": "osf_compare",
+      "error": [
+        {
+          "type": "text",
+          "text": "OSF rate limit reached. Please try again later."
+        }
+      ]
+    }
+  ]
+}

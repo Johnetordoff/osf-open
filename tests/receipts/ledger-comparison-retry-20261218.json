@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-18T18:11:32.583741+00:00",
+  "profile": "production public metadata only",
+  "method": "osf_compare",
+  "input": {
+    "registration": "h79ws",
+    "preprint": "kqxy8_v1"
+  },
+  "isError": false,
+  "link_status": "explicit",
+  "calendar_days": 18,
+  "checked": true,
+  "scope": "One delayed retry after the earlier throttled comparison, shared Python adapter, no credentials or writes."
+}
