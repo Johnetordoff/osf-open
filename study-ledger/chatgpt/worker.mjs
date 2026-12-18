@@ -274,7 +274,7 @@ const pages = {
 <p><a href="${repo}/issues">Open or search a public issue</a> for Study Ledger. Include the client, version, public example and expected result. Keep credentials, private links, manuscripts and personal information out of public reports.</p>`),
   "/privacy": page("Privacy", `<h1>Privacy policy</h1><p>Effective December 18, 2026 · Study Ledger by John Tordoff</p>
 <h2>What moves where</h2><p>Your assistant sends public title keywords or record and folder IDs, record types and pagination choices to the tool. The tool sends the relevant lookup to the OSF API to return public metadata. Results may include public contributor names and profile links, file names, abstracts, study answers and dates. A comparison checks two public records. The live example uses a fixed pair of IDs.</p>
-<h2>Storage and retention</h2><p>The application processes requests in memory for the duration of a lookup. It keeps no database, query logs, analytics, cookies or user profiles. The hosted service runs on Cloudflare, which handles network data including IP addresses and headers. Rate limiting uses short-lived shared counters, with no individual lookup history. The application does not use IP addresses for tracking or send caller credentials to OSF. A local installation connects directly to OSF.</p>
+<h2>Storage and retention</h2><p>The application processes requests in memory for the duration of a lookup. It keeps no query logs, cookies or user profiles. The hosted service stores aggregate daily tool-call attempts and successes by explicitly selected integration route. The original shared route is labeled unknown. It sends no prompts, record IDs, IPs, user-agent strings, credentials or user identities to analytics. Identified QA and known crawlers are excluded; anonymous calls are not unique people. The hosted service runs on Cloudflare, which handles network data including IP addresses and headers. Rate limiting uses short-lived shared counters, with no individual lookup history. The application does not use IP addresses for tracking or send caller credentials to OSF. A local installation connects directly to OSF.</p>
 <p>Your assistant, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://osf.io/privacy-policy/">OSF</a> handle their own logs and retention under their policies. Public support issues remain on GitHub subject to GitHub controls. Do not submit sensitive information or private links.</p>
 <h2>Your controls</h2><p>Disconnect or uninstall to stop lookups. Manage saved conversations and provider-held data with the relevant provider. Contact the maintainer through <a href="/support">support</a> for questions about this tool.</p>`),
   "/terms": page("Terms", `<h1>Terms of use</h1><p>Effective December 18, 2026 · Study Ledger by John Tordoff</p>
@@ -365,6 +365,9 @@ export default {
       if (spec && validArgs(spec.inputSchema, message.params?.arguments) && !await capacity()) return busy();
     }
     const reply = await dispatch(message);
+    if (env.ANALYTICS && message?.method === "tools/call" && message.jsonrpc === "2.0" && Object.hasOwn(message,"id")) {
+      try { await env.ANALYTICS(!!reply?.result && !reply.result.isError && !reply.error); } catch {}
+    }
     return reply === null
       ? new Response(null, { status: 202, headers })
       : Response.json(reply, { headers });

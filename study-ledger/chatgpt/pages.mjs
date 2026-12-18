@@ -15,10 +15,28 @@ const limiter = { async limit() {
   ++reads;
   return {success:true};
 }};
+const routeLabels = new Set(["chatgpt","chatgpt-live","claude","claude-duet","claude-code","claude-desktop","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","unattributed"]);
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
+    const u = new URL(request.url);
+    let client = "unattributed";
+    if (u.pathname.startsWith("/mcp/")) {
+      const label = u.pathname.slice(5);
+      if (!routeLabels.has(label)) return new Response(null,{status:404});
+      client = label;
+      u.pathname = "/mcp";
+      request = new Request(u,request);
+    }
+    const record = async success => {
+      if (!env?.ANALYTICS_DB) return;
+      const qa = !!env.ANALYTICS_QA_TOKEN && request.headers.get("x-osf-analytics-qa") === env.ANALYTICS_QA_TOKEN;
+      const bot = /\\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\\b/i.test(request.headers.get("user-agent") || "");
+      const day = new Date().toISOString().slice(0,10);
+      const receipt = env.ANALYTICS_DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,"study-ledger-research.pages.dev",client,"tool_call",qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0).run().catch(()=>{});
+      if(ctx?.waitUntil) ctx.waitUntil(receipt); else await receipt;
+    };
     return handler.fetch(request, {PUBLIC_HOST:"1", LOOKUPS:limiter,
-      OPENAI_CHALLENGE:env?.OPENAI_CHALLENGE});
+      OPENAI_CHALLENGE:env?.OPENAI_CHALLENGE, ANALYTICS:record});
   }
 };
 `;
@@ -49,6 +67,29 @@ try {
   assert.equal(reads,16);
 } finally { globalThis.fetch = original; Date.now = clock; }
 assert.equal((await call("tools/list")).status,200);
+// Analytics regression: old URL stays functional; named routes count only calls;
+// QA and crawler traffic cannot inflate attempts; telemetry failure is fail-open.
+const captured=[];
+const db={prepare(){return {bind(...values){captured.push(values);return {run:async()=>({success:true})}}}}};
+const testEnv={ANALYTICS_DB:db,ANALYTICS_QA_TOKEN:"test-secret"};
+const invoke=(path,method,params={},headers={})=>mod.default.fetch(new Request("https://example.org"+path,{method:"POST",headers:{"content-type":"application/json",...headers},body:JSON.stringify({jsonrpc:"2.0",id:2,method,params})}),testEnv);
+const savedFetch=globalThis.fetch;
+try {
+  globalThis.fetch=async()=>Response.json({data:[]});
+  const args={name:"osf_search",arguments:{kind:"project",query:"test"}};
+  await invoke("/mcp","tools/list"); assert.equal(captured.length,0);
+  assert.equal((await invoke("/mcp","tools/call",args)).status,200);
+  assert.equal((await invoke("/mcp/claude-code","tools/call",args,{"x-osf-analytics-qa":"test-secret"})).status,200);
+  assert.equal((await invoke("/mcp/gemini-cli","tools/call",args,{"user-agent":"Googlebot"})).status,200);
+  assert.equal((await invoke("/mcp/not-a-platform","tools/call",args)).status,404);
+  assert.deepEqual(captured.map(x=>x.slice(1)),[
+    ["study-ledger-research.pages.dev","unattributed","tool_call",1,1,0,0],
+    ["study-ledger-research.pages.dev","claude-code","tool_call",0,0,1,0],
+    ["study-ledger-research.pages.dev","gemini-cli","tool_call",0,0,0,1]
+  ]);
+  testEnv.ANALYTICS_DB={prepare(){throw Error("offline")}};
+  assert.equal((await invoke("/mcp/codex","tools/call",args)).status,200);
+} finally {globalThis.fetch=savedFetch;}
 const html = await (await mod.default.fetch(new Request("https://example.org/"))).text();
 assert.ok(html.includes("Study Ledger"));
 await mkdir(dist+"pages",{recursive:true});
