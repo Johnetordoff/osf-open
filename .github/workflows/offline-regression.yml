@@ -1,0 +1,41 @@
+name: OSF Open offline regression
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: offline-regression-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Offline suites and release integrity
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact public commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify artifacts, routes, worker bundle and offline suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Prefer the hosted runner's preinstalled Node 24. No package installs.
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then
+              export PATH="$bin:$PATH"
+              break
+            fi
+          done
+          bash scripts/check_offline.sh
