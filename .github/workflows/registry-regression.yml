@@ -1,0 +1,41 @@
+name: Registry protocol regression
+on:
+  pull_request:
+    paths: ['analytics/**', 'study-ledger/chatgpt/**', 'study-ledger/tools.json', '.github/workflows/registry-regression.yml']
+  push:
+    branches: [main]
+    paths: ['analytics/**', 'study-ledger/chatgpt/**', 'study-ledger/tools.json', '.github/workflows/registry-regression.yml']
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Verify the deployed public Registry after rollout (synthetic health check)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: registry-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact public commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Rebuild exact production worker and fail on stale bundle
+        run: |
+          node --version
+          node analytics/build.mjs
+          git diff --exit-code -- analytics/bundle.mjs
+      - name: Run collector and bundled upstream regression suite
+        run: node --test analytics/collector.test.mjs analytics/bundle.test.mjs
+      - name: Optional post-deployment live verification (main only)
+        if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main'
+        run: python3 analytics/verify-registry.py
