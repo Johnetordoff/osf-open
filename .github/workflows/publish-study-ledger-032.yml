@@ -1,0 +1,61 @@
+name: Publish Study Ledger 0.3.2 to the MCP Registry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-study-ledger-032.yml']
+
+permissions: {}
+concurrency: publish-study-ledger-0-3-2
+
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+    steps:
+      - name: Validate fixed release metadata and public read-only discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/study-ledger/releases/0.3.2/server.json" -o server.json
+          echo 'c26d9eb9bb75eeae157970a81e05c4753ba8e739725795244528b63e7dd6f78a  server.json' | sha256sum -c -
+          url=$(jq -er '.remotes[0].url' server.json)
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 20 \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$url" > live.json
+          jq -e '.result.tools | length == 5 and all(.[]; .annotations.readOnlyHint == true and .annotations.destructiveHint == false) and any(.[]; .name == "osf_compare")' live.json
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.0.6
+      - name: Verify and extract the registry publisher
+        env:
+          VERSION: v1.8.37
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 "$base" -o publisher.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 3 "$base.sigstore.json" -o bundle.json
+          cosign verify-blob --bundle bundle.json \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Publish just this version via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
+
+      - name: Verify the public Registry record
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Johnetordoff%2Fstudy-ledger/versions/0.3.2' > published.json
+          jq -e '.server.version == "0.3.2" and .server.remotes[0].url == "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/registry"' published.json
