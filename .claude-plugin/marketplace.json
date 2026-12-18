@@ -14,6 +14,12 @@
         "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip",
         "sha256": "34de5bb8f2fa2a09cfa66df7c540ad4c2ecbb9ba355d1c1f16aa592e0340208e"
       }
+    },
+    {
+      "name": "study-ledger",
+      "source": "./study-ledger",
+      "version": "0.3.0",
+      "description": "Check public registration links and compare preprint dates with source citations."
     }
   ]
 }

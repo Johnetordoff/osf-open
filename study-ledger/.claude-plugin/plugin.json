@@ -1,0 +1,19 @@
+{
+  "name": "study-ledger",
+  "displayName": "Study Ledger",
+  "version": "0.3.0",
+  "description": "Find public Open Science Framework records and compare registered plans with preprint evidence.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "license": "MIT",
+  "mcpServers": {
+    "osf-open": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# ChatGPT adapter
+
+This directory implements a stateless MCP endpoint for a private ChatGPT Site. It runs as an ES module with the Web Fetch API. The [Python server](../server.py) and the [Worker](worker.mjs) both load [the same tool definitions](../tools.json). Keep both implementations and tests in sync when changing a tool.
+
+## Check and build
+
+Use Node.js 24 from the repository root. No npm installation is needed.
+
+```sh
+node --test chatgpt/worker.test.mjs
+node chatgpt/build.mjs
+```
+
+The first command uses offline fixtures. The second bundles the definitions and code into `dist/server/index.js`, imports the bundle, and verifies the advertised tools. Supply an output directory to `build.mjs` to put `index.js` directly in a Site's `worker/` folder.
+
+## Connect a private deployment
+
+1. Create a private ChatGPT Site that uses a Worker ES module, or open the existing Site for an update. Keep the Site ID and any hosting credentials outside this public repository.
+2. Build the Worker into the Site's `worker/` folder. Preserve its hosting manifest and add `"mcp"` to the `capabilities` array in `.openai/hosting.json`. The Site build must emit `dist/server/index.js`.
+3. Publish to the intended private audience. Sites handles ChatGPT identity and access before forwarding requests. The Worker never forwards caller credentials to OSF. If you run the Worker elsewhere, provide access control and rate limits at the host.
+4. Select the plugin created for the Site under **Plugins → Created by you**. Install or connect if prompted. Open a fresh chat with OSF Open and try a public record. Verify the source links against OSF. If present, the optional [review skill](../skills/review-study/SKILL.md) guides study comparisons.
+
+## Protocol
+
+The endpoint is `POST /mcp` with `Content-Type: application/json`. It supports `server/discover`, `initialize`, `ping`, `tools/list`, and `tools/call`. Notifications return HTTP 202. Calls return structured data and an equivalent JSON text block. The root page describes the available tools.
+
+A client with access can send a request like this one.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "osf_contributors",
+    "arguments": { "kind": "project", "identifier": "ywsdm" }
+  }
+}
+```
+
+Limit incoming request bodies to 64 KiB. Outgoing OSF requests have a ten-second timeout each and a four-MiB response limit. No API token, persistent storage, or OSF write permissions are used.
+
+## Public Study Ledger server
+
+The independent [public deployment](https://study-ledger-research.pages.dev/) uses Cloudflare Pages advanced mode. Its remote endpoint is `https://study-ledger-research.pages.dev/mcp`. The original private Site remains separate. Use one connection per client to avoid duplicate tools.
+
+Run `node chatgpt/build.mjs` then `node chatgpt/pages.mjs` from the Study Ledger folder. The latter builds a public `dist/pages` bundle with the Worker and a static fallback. It limits reads to 15 per minute per runtime instance, with no shared global quota or per-user tracking. A runtime restart resets its counter. For a dedicated public Worker, configure PUBLIC_HOST as 1 and bind LOOKUPS to a rate limiter. Disable application logging. Only set OPENAI_CHALLENGE when the portal assigns a verification value for this hostname.
+
+Run `python3 clients/archives.py` to rebuild direct install archives. The separate publisher package uses `python3 chatgpt/package.py https://study-ledger-research.pages.dev path-to-icon.png` with a square PNG export of icon.svg. Supply the verified host walkthrough URL with `--demo` before submission. Review cases live in [review.json](review.json). Recheck the four pages and test every workflow on the saved portal version. Confirm the publisher identity and platform eligibility before the responsible developer makes any declarations.

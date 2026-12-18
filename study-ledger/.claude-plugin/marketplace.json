@@ -1,0 +1,11 @@
+{
+  "name": "study-ledger",
+  "owner": {"name": "John Tordoff"},
+  "plugins": [
+    {
+      "name": "study-ledger",
+      "source": "./",
+      "description": "Study Ledger finds public OSF research and compares registered plans with preprint evidence."
+    }
+  ]
+}

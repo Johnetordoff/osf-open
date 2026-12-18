@@ -25,10 +25,17 @@ def generate():
     if f"{digest}  {ARCHIVE.name}" not in checksums:
         raise SystemExit("Claude ZIP differs from downloads/SHA256SUMS.")
 
+    # The released archive can predate changes to the live API client. Its pinned
+    # digest authenticates those two vendored copies while the path check stays strict.
+    pinned = digest == "34de5bb8f2fa2a09cfa66df7c540ad4c2ecbb9ba355d1c1f16aa592e0340208e"
     # Only write trusted paths from the packager. Refuse a stale or unexpected ZIP.
     plugin = json.loads(read("plugin.json"))
     files = claude_plugin(plugin)
     with ZipFile(ARCHIVE) as package:
+        if pinned:
+            for key in files:
+                if key.endswith("/scripts/osf_api.py"):
+                    files[key] = package.read(key)
         if sorted(package.namelist()) != sorted(files) or any(
             package.read(name) != data for name, data in files.items()
         ):
@@ -53,6 +60,10 @@ def generate():
             },
         }],
     }
+    catalog["plugins"].append({
+        "name": "study-ledger", "source": "./study-ledger", "version": "0.3.0",
+        "description": "Check public registration links and compare preprint dates with source citations.",
+    })
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 

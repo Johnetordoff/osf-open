@@ -1,0 +1,13 @@
+{
+  "name": "study-ledger",
+  "version": "0.3.0",
+  "description": "Study Ledger searches public Open Science Framework records and compares registered plans with preprint evidence.",
+  "mcpServers": {
+    "osf-open": {
+      "command": "python3",
+      "args": [
+        "${extensionPath}/server.py"
+      ]
+    }
+  }
+}

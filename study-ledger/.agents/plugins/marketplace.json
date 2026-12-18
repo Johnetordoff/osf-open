@@ -1,0 +1,12 @@
+{
+  "name": "study-ledger",
+  "interface": {"displayName": "Study Ledger"},
+  "plugins": [
+    {
+      "name": "study-ledger",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Scientific Research"
+    }
+  ]
+}

@@ -1,5 +1,20 @@
 # Install OSF Open
 
+## Study Ledger · public research comparison
+
+[Try the live example](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
+
+Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://study-ledger-research.pages.dev/mcp` with **no authentication** as a custom remote server in [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude](https://claude.ai/). Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
+
+**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [SHA-256 checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS)
+
+These archives reference the public server. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
+
+Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both records and compare the dates.” A match supports a link between the records. Check the study methods and outcomes separately.
+
+To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. The original OSF Open packages below remain available.
+
+
 Choose one option for the app you use. The **read-only** release searches public Open Science Framework records and returns source links. It never edits projects, registrations, preprints, permissions or files. No OSF token is needed. Keep private material, credentials and view-only links out of prompts.
 
 ## ChatGPT chat and Live

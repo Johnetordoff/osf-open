@@ -1,0 +1,10 @@
+{
+  "name": "study-ledger",
+  "version": "0.3.0",
+  "description": "Find public research and compare registrations and preprints with citations.",
+  "mcpServers": {
+    "study-ledger": {
+      "httpUrl": "https://study-ledger-research.pages.dev/mcp"
+    }
+  }
+}

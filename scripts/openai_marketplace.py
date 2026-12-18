@@ -31,6 +31,12 @@ def generate(archive):
             "category": package_info["category"],
         }],
     }
+    catalog["plugins"].append({
+        "name": "study-ledger",
+        "source": {"source": "local", "path": "./study-ledger"},
+        "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+        "category": "Scientific Research",
+    })
     files[CATALOG] = (json.dumps(catalog, indent=2) + "\n").encode()
     return files
 

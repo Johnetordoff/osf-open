@@ -15,6 +15,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Scientific Research"
+    },
+    {
+      "name": "study-ledger",
+      "source": {
+        "source": "local",
+        "path": "./study-ledger"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
     }
   ]
 }

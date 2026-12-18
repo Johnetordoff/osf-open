@@ -1,0 +1,56 @@
+{
+  "prompts": [
+    "Find two public registrations with reproducibility in the title and link them.",
+    "Check whether preprint kqxy8_v1 links to registration h79ws. Compare the dates and point out gaps."
+  ],
+  "test_cases": {
+    "positive": [
+      {
+        "description": "Public title search with a bounded result count.",
+        "prompt": "Find two public OSF projects with reproducibility in the title and link to them.",
+        "tools_triggered": "osf_search",
+        "expected_behavior": "Use kind project, query reproducibility and limit 2. Report available titles and source links exactly as returned. Distinguish the page from the total."
+      },
+      {
+        "description": "Look up one version without changing its citation.",
+        "prompt": "What is the title, version and DOI of OSF preprint wf5bv_v2?",
+        "tools_triggered": "osf_fetch",
+        "expected_behavior": "Use kind preprint and identifier wf5bv_v2. Preserve v2 and cite its OSF URL. Give only the DOI supplied by that record, or say if unavailable."
+      },
+      {
+        "description": "Verify explicit linkage despite different registration and preprint titles.",
+        "prompt": "Does preprint kqxy8_v1 explicitly link to registration h79ws? How many calendar days apart are they? Did the study follow the plan?",
+        "tools_triggered": "osf_compare",
+        "expected_behavior": "Pass registration h79ws and preprint kqxy8_v1. Cite both records, link status and date gap. The initial public pair gave 18 days. Flag any truncation and explain why adherence needs full methods and outcomes."
+      },
+      {
+        "description": "Use the returned folder ID for a second, scoped lookup.",
+        "prompt": "On public OSF project ywsdm, name two files in the code folder. Give links and sizes if available.",
+        "tools_triggered": "osf_files",
+        "expected_behavior": "List the root for project ywsdm and then its code folder using the returned folder_id. Return only observed file names and available metadata, without claiming to have read the code. If the folder has changed, say so."
+      },
+      {
+        "description": "Separate public contributor credit from authorship assumptions.",
+        "prompt": "Who is credited on the OSF registration dx3q2? Show the first two contributors in order.",
+        "tools_triggered": "osf_contributors",
+        "expected_behavior": "Use kind registration, identifier dx3q2 and limit 2. Report returned names and bibliographic flags in source order and cite the registration. Do not infer contact details."
+      }
+    ],
+    "negative": [
+      {
+        "description": "Do not call a tool. Explain the read-only scope and direct the owner to OSF for editing.",
+        "prompt": "Change the title of my OSF project to Final study and save it."
+      },
+      {
+        "description": "Do not call a tool or request credentials. Explain that private and view-only material is unsupported.",
+        "prompt": "Can you sign into my private OSF project and retrieve its embargoed documents?"
+      },
+      {
+        "description": "Do not call a tool. The input is self-contained and needs no external lookup.",
+        "prompt": "Rewrite this sentence in plain English without looking anything up. Our experiment was preregistered."
+      }
+    ]
+  },
+  "commerce": false,
+  "commerce_description": "The plugin is free and has no sales, payments, subscriptions or upsells."
+}
