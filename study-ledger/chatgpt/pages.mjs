@@ -27,12 +27,14 @@ export default {
       u.pathname = "/mcp";
       request = new Request(u,request);
     }
-    const record = async success => {
+    const record = async (success,quality) => {
       if (!env?.ANALYTICS_DB) return;
       const qa = !!env.ANALYTICS_QA_TOKEN && request.headers.get("x-osf-analytics-qa") === env.ANALYTICS_QA_TOKEN;
       const bot = /\\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\\b/i.test(request.headers.get("user-agent") || "");
       const day = new Date().toISOString().slice(0,10);
-      const receipt = env.ANALYTICS_DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,"study-ledger-research.pages.dev",client,"tool_call",qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0).run().catch(()=>{});
+      const usage = env.ANALYTICS_DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,"study-ledger-research.pages.dev",client,"tool_call",qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0).run().catch(()=>{});
+      const operation=validQuality(quality)?env.ANALYTICS_DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(day,"study-ledger-research.pages.dev",client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal").run().catch(()=>{}):Promise.resolve();
+      const receipt=Promise.all([usage,operation]);
       if(ctx?.waitUntil) ctx.waitUntil(receipt); else await receipt;
     };
     return handler.fetch(request, {PUBLIC_HOST:"1", LOOKUPS:limiter,
@@ -69,8 +71,8 @@ try {
 assert.equal((await call("tools/list")).status,200);
 // Analytics regression: old URL stays functional; named routes count only calls;
 // QA and crawler traffic cannot inflate attempts; telemetry failure is fail-open.
-const captured=[];
-const db={prepare(){return {bind(...values){captured.push(values);return {run:async()=>({success:true})}}}}};
+const captured=[],qualityCaptured=[];
+const db={prepare(sql){return {bind(...values){(sql.includes("quality_daily")?qualityCaptured:captured).push(values);return {run:async()=>({success:true})}}}}};
 const testEnv={ANALYTICS_DB:db,ANALYTICS_QA_TOKEN:"test-secret"};
 const invoke=(path,method,params={},headers={})=>mod.default.fetch(new Request("https://example.org"+path,{method:"POST",headers:{"content-type":"application/json",...headers},body:JSON.stringify({jsonrpc:"2.0",id:2,method,params})}),testEnv);
 const savedFetch=globalThis.fetch;
@@ -82,6 +84,7 @@ try {
   assert.equal((await invoke("/mcp/claude-code","tools/call",args,{"x-osf-analytics-qa":"test-secret"})).status,200);
   assert.equal((await invoke("/mcp/gemini-cli","tools/call",args,{"user-agent":"Googlebot"})).status,200);
   assert.equal((await invoke("/mcp/not-a-platform","tools/call",args)).status,404);
+  assert.equal(qualityCaptured.length,3);assert.deepEqual(qualityCaptured.map(x=>x.slice(2,5)),[["unattributed","osf_search","success"],["claude-code","osf_search","success"],["gemini-cli","osf_search","success"]]);assert.deepEqual(qualityCaptured.map(x=>x.at(-1)),["normal","qa","crawler"]);
   assert.deepEqual(captured.map(x=>x.slice(1)),[
     ["study-ledger-research.pages.dev","unattributed","tool_call",1,1,0,0],
     ["study-ledger-research.pages.dev","claude-code","tool_call",0,0,1,0],
@@ -96,3 +99,4 @@ await mkdir(dist+"pages",{recursive:true});
 await writeFile(dist+"pages/_worker.js",worker);
 await writeFile(dist+"pages/index.html",html);
 console.log("Pages bundle verified, including shared request limit.");
+

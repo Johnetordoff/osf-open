@@ -19,6 +19,17 @@ async function accountClaim(secret,token,client){
  return diff?null:{digest:sub,qa:mode==="q",source:"linked"};
 }
 
+const qualityTools=["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare","osf_edit_status","osf_edit_read","osf_edit_preview","osf_edit_review","osf_edit_apply","osf_edit_cancel"];
+const qualityOutcomes=["success","tool_error","protocol_error","rate_limited","unavailable"];
+const qualityLatency=["lt250ms","250-999ms","1-4.99s","5s_plus","unknown"];
+const feedbackPurposes=["find_research","read_study","compare_research","browse_files","edit_metadata","publish_research","other"];
+const feedbackRatings=["helpful","partly","not_helpful"];
+const feedbackIssues=["none","accuracy","missing_results","speed","usability","access","other"];
+const safeOperation=n=>qualityTools.includes(n)?n:"other";
+const safeLatency=ms=>!Number.isFinite(ms)||ms<0?"unknown":ms<250?"lt250ms":ms<1000?"250-999ms":ms<5000?"1-4.99s":"5s_plus";
+function qualityResult(name,result,elapsed){return {operation:safeOperation(name),outcome:result?.result?.isError===true?"tool_error":result?.error||!result?.result?"protocol_error":"success",latency:safeLatency(elapsed)};}
+function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"].includes(q.operation)&&qualityOutcomes.includes(q.outcome)&&qualityLatency.includes(q.latency);}
+
 const OSF = "openscholarshipframework.org";
 const UPSTREAM = "https://study-ledger-research.pages.dev/mcp";
 export const clients = ["chatgpt","chatgpt-live","claude","claude-duet","claude-code","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","claude-desktop","unattributed"];
@@ -47,7 +58,12 @@ async function digest(id,domain,client,env) {
   const signed=await crypto.subtle.sign("HMAC",key,data);
   return [...new Uint8Array(signed)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
-async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null,account=null}) {
+function qualityStatement(env,{domain,client,qa=false,bot=false,quality}) {
+  if(!validQuality(quality))return null;
+  return env.DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal");
+}
+async function qualityOnly(env,x){const q=qualityStatement(env,x);if(q)await q.run();}
+async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null,account=null,quality=null}) {
   if (!domains.includes(domain)||!clients.includes(client)&&client!=="website"&&client!=="chatgpt-editor"&&client!=="chatgpt-editor-beta"||!kinds.includes(kind)) throw Error("invalid dimension");
   const day=now();
   const statements=[env.DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,domain,client,kind,qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0)];
@@ -61,25 +77,28 @@ async function record(env,{domain,client,kind,success,qa=false,bot=false,install
     const traffic=qa?"qa":"normal";
     statements.push(env.DB.prepare("INSERT INTO account_daily(day,domain,client,digest,source,traffic,calls) SELECT ?,?,?,?,?,?,1 WHERE NOT EXISTS (SELECT 1 FROM account_opt_out WHERE client=? AND digest=?) ON CONFLICT(day,domain,client,digest,source,traffic) DO UPDATE SET calls=calls+1").bind(day,domain,client,account.digest,account.source,traffic,client,account.digest));
   }
+  const q=qualityStatement(env,{domain,client,qa,bot,quality});if(q&&kind==="tool_call")statements.push(q);
   await env.DB.batch(statements);
 }
 async function stats(env,days) {
   const from=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const month=now().slice(0,7)+"-01";const since=from>month?from:month;
   const accountFrom=[from,new Date(Date.now()-34*86400000).toISOString().slice(0,10)].sort().at(-1);
-  const [daily,active,accounts]=await Promise.all([
+  const [daily,active,accounts,quality,feedback]=await Promise.all([
     env.DB.prepare("SELECT day,domain,client,kind,attempts,successes,qa,known_bots FROM daily WHERE day>=? ORDER BY day,domain,client,kind").bind(from).all(),
     env.DB.prepare("SELECT domain,client,COUNT(*) AS active_installations,SUM(CASE WHEN days>1 THEN 1 ELSE 0 END) AS repeat_installations FROM (SELECT domain,client,digest,COUNT(DISTINCT day) AS days FROM installations WHERE day>=? GROUP BY domain,client,digest) GROUP BY domain,client").bind(since).all(),
-    env.DB.prepare("SELECT domain,client,source,traffic,COUNT(DISTINCT digest) AS distinct_accounts,SUM(calls) AS account_calls FROM account_daily WHERE day>=? GROUP BY domain,client,source,traffic").bind(accountFrom).all()
+    env.DB.prepare("SELECT domain,client,source,traffic,COUNT(DISTINCT digest) AS distinct_accounts,SUM(calls) AS account_calls FROM account_daily WHERE day>=? GROUP BY domain,client,source,traffic").bind(accountFrom).all(),
+    env.DB.prepare("SELECT domain,client,operation,outcome,latency,traffic,SUM(events) AS events FROM quality_daily WHERE day>=? GROUP BY domain,client,operation,outcome,latency,traffic").bind(from).all(),
+    env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all()
   ]);
-  return {version:"1.1.0",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.0",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Cloudflare and OSF process network data separately.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels and coarse duration buckets; no arguments, research queries, free text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {return {
   async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
     const u=new URL(req.url),p=u.pathname;
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.1.0"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.0"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -94,11 +113,20 @@ export function makeHandler(upstream=fetch) {return {
         return json({ok:true},200);
       }catch{return json({error:"Preference unavailable"},400);}
     }
+    if(p==="/feedback"&&req.method==="POST"){
+      if(!auth(req,env.INGEST_TOKEN)&&!auth(req,env.QUALITY_TEST_TOKEN))return json({error:"Unauthorized"},401);
+      try{
+        const x=await body(req,1024);if(!accountHex(x.digest)||![...clients,"chatgpt-editor-beta"].includes(x.client)||!feedbackPurposes.includes(x.purpose)||!feedbackRatings.includes(x.rating)||!feedbackIssues.includes(x.issue)||typeof x.qa!=="boolean")throw Error();
+        const qa=x.qa||auth(req,env.QUALITY_TEST_TOKEN);
+        await env.DB.prepare("INSERT INTO feedback_vote(day,domain,client,digest,purpose,rating,issue,traffic) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,digest,traffic) DO UPDATE SET purpose=excluded.purpose,rating=excluded.rating,issue=excluded.issue").bind(now(),OSF,x.client,x.digest,x.purpose,x.rating,x.issue,qa?"qa":"normal").run();
+        return json({ok:true},202);
+      }catch{return json({error:"Invalid feedback"},400);}
+    }
     if(p==="/record"&&req.method==="POST") {
       if(!auth(req,env.INGEST_TOKEN)) return json({error:"Unauthorized"},401);
       let x;try{x=await body(req,2048);if(!x||typeof x.success!=="boolean"||x.qa!==undefined&&typeof x.qa!=="boolean")throw Error();
         const native=["chatgpt-live","chatgpt-editor-beta"].includes(x.client)&&x.domain===OSF&&accountHex(x.accountDigest)?{digest:x.accountDigest,source:"native"}:null;
-        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native});
+        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native,quality:validQuality(x.quality)?x.quality:null});
         return json({ok:true},202);
       }catch{return json({error:"Invalid or unavailable record"},400);}
     }
@@ -110,17 +138,20 @@ export function makeHandler(upstream=fetch) {return {
     if(!msg||Array.isArray(msg)||typeof msg!=="object")return json({error:"Invalid message"},400);
     const client=p.slice(5), actual=msg?.method==="tools/call"&&msg.jsonrpc==="2.0"&&Object.hasOwn(msg,"id");
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
-    const qa=auth(req,env.QA_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
+    const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
+    const started=Date.now(),operation=safeOperation(msg?.params?.name);
+    const rejected=outcome=>ctx.waitUntil(qualityOnly(env,{domain:OSF,client,qa,bot,quality:{operation,outcome,latency:safeLatency(Date.now()-started)}}).catch(()=>{}));
     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:{"content-type":"application/json","accept":"application/json, text/event-stream"},body:JSON.stringify(msg),redirect:"error"});}
-    catch{return json({error:"Study Ledger upstream unavailable"},503);}
+    catch{if(actual)rejected("unavailable");return json({error:"Study Ledger upstream unavailable"},503);}
     if(actual){
-      let success=false;try{const result=await response.clone().json();success=response.ok&&!!result.result&&!result.result.isError&&!result.error;}catch{}
+      let success=false,quality={operation,outcome:"unavailable",latency:safeLatency(Date.now()-started)};try{const result=await response.clone().json();success=response.ok&&!!result.result&&!result.result.isError&&!result.error;quality=qualityResult(operation,result,Date.now()-started);if(!response.ok)quality.outcome=response.status===429?"rate_limited":"unavailable";}catch{}
       // A telemetry write must never block the research result.
-      ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim}).catch(()=>{}));
+      ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim,quality}).catch(()=>{}));
     }
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
   },
-  async scheduled(_,env,ctx){const cutoff=new Date(Date.now()-35*86400000).toISOString().slice(0,10);ctx.waitUntil(env.DB.batch([env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff)]));}
+  async scheduled(_,env,ctx){const cutoff=new Date(Date.now()-35*86400000).toISOString().slice(0,10);ctx.waitUntil(env.DB.batch([env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),env.DB.prepare("DELETE FROM feedback_vote WHERE day<?").bind(cutoff)]));}
 };}
 export default makeHandler();
+

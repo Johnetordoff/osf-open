@@ -106,7 +106,7 @@ a:focus-visible{outline:3px solid #b34200;outline-offset:4px}.cta{display:inline
 #steps li[aria-current]{font-weight:650;color:#075e62}
 </style></head><body><main><header><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" width="42" height="42" fill="#fff"><rect width="40" height="40" rx="9" fill="#193952"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M20 6 34 15 29 32H11L6 15Z M20 6L11 32 34 15H6L29 32Z"/><circle cx="20" cy="6" r="3.5"/><circle cx="34" cy="15" r="3.5"/><circle cx="29" cy="32" r="3.5"/><circle cx="11" cy="32" r="3.5"/><circle cx="6" cy="15" r="3.5"/></svg>Study Ledger</a>
 <span>Open research · v0.3.1</span></header>${body}
-<footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
 <small>John Tordoff · Independent project using the <a href="https://developer.osf.io/">Open Science Framework API</a>. No affiliation with the Center for Open Science.</small>
 </main></body></html>`;
 }
@@ -274,7 +274,7 @@ const pages = {
 <p><a href="${repo}/issues">Open or search a public issue</a> for Study Ledger. Include the client, version, public example and expected result. Keep credentials, private links, manuscripts and personal information out of public reports.</p>`),
   "/privacy": page("Privacy", `<h1>Privacy policy</h1><p>Effective December 18, 2026 · Study Ledger by John Tordoff</p>
 <h2>What moves where</h2><p>Your assistant sends public title keywords or record and folder IDs, record types and pagination choices to the tool. The tool sends the relevant lookup to the OSF API to return public metadata. Results may include public contributor names and profile links, file names, abstracts, study answers and dates. A comparison checks two public records. The live example uses a fixed pair of IDs.</p>
-<h2>Storage and retention</h2><p>The application processes requests in memory for the duration of a lookup. It keeps no query logs, cookies or user profiles. The hosted service stores aggregate daily tool-call attempts and successes by explicitly selected integration route. The original shared route is labeled unknown. It sends no prompts, record IDs, IPs, user-agent strings, credentials or user identities to analytics. Identified QA and known crawlers are excluded; anonymous calls are not unique people. The hosted service runs on Cloudflare, which handles network data including IP addresses and headers. Rate limiting uses short-lived shared counters, with no individual lookup history. The application does not use IP addresses for tracking or send caller credentials to OSF. A local installation connects directly to OSF.</p>
+<h2>Storage and retention</h2><p>The application processes requests in memory for the duration of a lookup. It keeps no query logs, cookies or user profiles. The hosted service stores aggregate daily tool-call attempts, technical outcomes, fixed tool operation categories and coarse duration buckets by explicitly selected integration route. Voluntary structured feedback is available through the public <a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">feedback page</a>. No tool arguments, research content or raw identities are collected. The original shared route is labeled unknown. It sends no prompts, record IDs, IPs, user-agent strings, credentials or user identities to analytics. Identified QA and known crawlers are excluded; anonymous calls are not unique people. The hosted service runs on Cloudflare, which handles network data including IP addresses and headers. Rate limiting uses short-lived shared counters, with no individual lookup history. The application does not use IP addresses for tracking or send caller credentials to OSF. A local installation connects directly to OSF.</p>
 <p>Your assistant, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://osf.io/privacy-policy/">OSF</a> handle their own logs and retention under their policies. Public support issues remain on GitHub subject to GitHub controls. Do not submit sensitive information or private links.</p>
 <h2>Your controls</h2><p>Disconnect or uninstall to stop lookups. Manage saved conversations and provider-held data with the relevant provider. Contact the maintainer through <a href="/support">support</a> for questions about this tool.</p>`),
   "/terms": page("Terms", `<h1>Terms of use</h1><p>Effective December 18, 2026 · Study Ledger by John Tordoff</p>
@@ -305,6 +305,17 @@ async function liveExample() {
   <script src="/check.js"></script>
   <small>Live API check · ${new Date().toISOString().slice(0,10)} UTC · h79ws and kqxy8_v1</small>`)];
 }
+
+const qualityTools=["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare","osf_edit_status","osf_edit_read","osf_edit_preview","osf_edit_review","osf_edit_apply","osf_edit_cancel"];
+const qualityOutcomes=["success","tool_error","protocol_error","rate_limited","unavailable"];
+const qualityLatency=["lt250ms","250-999ms","1-4.99s","5s_plus","unknown"];
+const feedbackPurposes=["find_research","read_study","compare_research","browse_files","edit_metadata","publish_research","other"];
+const feedbackRatings=["helpful","partly","not_helpful"];
+const feedbackIssues=["none","accuracy","missing_results","speed","usability","access","other"];
+const safeOperation=n=>qualityTools.includes(n)?n:"other";
+const safeLatency=ms=>!Number.isFinite(ms)||ms<0?"unknown":ms<250?"lt250ms":ms<1000?"250-999ms":ms<5000?"1-4.99s":"5s_plus";
+function qualityResult(name,result,elapsed){return {operation:safeOperation(name),outcome:result?.result?.isError===true?"tool_error":result?.error||!result?.result?"protocol_error":"success",latency:safeLatency(elapsed)};}
+function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"].includes(q.operation)&&qualityOutcomes.includes(q.outcome)&&qualityLatency.includes(q.latency);}
 
 export default {
   async fetch(request, env = {}) {
@@ -364,12 +375,14 @@ export default {
       const spec = tools.find(t => t.name === message.params?.name);
       if (spec && validArgs(spec.inputSchema, message.params?.arguments) && !await capacity()) return busy();
     }
+    const qualityStarted=Date.now();
     const reply = await dispatch(message);
     if (env.ANALYTICS && message?.method === "tools/call" && message.jsonrpc === "2.0" && Object.hasOwn(message,"id")) {
-      try { await env.ANALYTICS(!!reply?.result && !reply.result.isError && !reply.error); } catch {}
+      try { await env.ANALYTICS(!!reply?.result && !reply.result.isError && !reply.error,qualityResult(message?.params?.name,reply,Date.now()-qualityStarted)); } catch {}
     }
     return reply === null
       ? new Response(null, { status: 202, headers })
       : Response.json(reply, { headers });
   },
 };
+
