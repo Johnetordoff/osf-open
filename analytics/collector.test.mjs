@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {makeHandler} from './collector.mjs';
-let writes=[],qualityWrites=[],feedbackWrites=[];
-const env={READ_TOKEN:'read',INGEST_TOKEN:'write',QA_TOKEN:'qa',INSTALL_SALT:'salt',DB:{prepare(sql){return {bind(...params){return {sql,params,all:async()=>({results:[]}),run:async()=>{if(sql.includes('feedback_vote'))feedbackWrites.push({sql,params});if(sql.includes('quality_daily'))qualityWrites.push({sql,params});return {}}}}}},async batch(v){writes.push(...v.filter(x=>!x.sql.includes('quality_daily')));qualityWrites.push(...v.filter(x=>x.sql.includes('quality_daily')))}}};
+let writes=[],qualityWrites=[],feedbackWrites=[],errorWrites=[];
+const env={READ_TOKEN:'read',INGEST_TOKEN:'write',QA_TOKEN:'qa',INSTALL_SALT:'salt',DB:{prepare(sql){return {bind(...params){return {sql,params,all:async()=>({results:[]}),run:async()=>{if(sql.includes('feedback_vote'))feedbackWrites.push({sql,params});if(sql.includes('quality_daily'))qualityWrites.push({sql,params});return {}}}}}},async batch(v){writes.push(...v.filter(x=>!x.sql.includes('quality_daily')&&!x.sql.includes('error_daily')));qualityWrites.push(...v.filter(x=>x.sql.includes('quality_daily')));errorWrites.push(...v.filter(x=>x.sql.includes('error_daily')))}}};
 const mock=async(_,options)=>Response.json({jsonrpc:'2.0',id:JSON.parse(options.body).id,result:{isError:false,content:[]}});
 const app=makeHandler(mock);const base='https://example.com';
-const rpc=(method,path='/mcp/claude',headers={})=>new Request(base+path,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params:{name:'osf_search',arguments:{query:'never stored'}}})});
+const rpc=(method,path='/mcp/claude',headers={})=>new Request(base+path,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params:{name:'osf_search',arguments:{kind:'project',query:'never stored'}}})});
 async function hit(req){const p=[];const r=await app.fetch(req,env,{waitUntil:x=>p.push(x)});await Promise.all(p);return r;}
 test('authenticated stats only',async()=>{assert.equal((await hit(new Request(base+'/stats'))).status,401);assert.equal((await hit(new Request(base+'/stats',{headers:{authorization:'Bearer read'}}))).status,200)});
 test('protocol discovery is not adoption',async()=>{writes=[];assert.equal((await hit(rpc('tools/list'))).status,200);assert.equal(writes.length,0)});
@@ -30,3 +30,21 @@ test("native account hashes only accepted via authenticated ingestion for design
 test('quality operation, technical outcome and duration only; QA isolated',async()=>{qualityWrites=[];await hit(rpc('tools/call','/mcp/claude',{authorization:'Bearer qa'}));assert.equal(qualityWrites.length,1);const p=qualityWrites[0].params;assert.equal(p[3],'osf_search');assert.equal(p[4],'success');assert.ok(['lt250ms','250-999ms','1-4.99s','5s_plus'].includes(p[5]));assert.equal(p[6],'qa');assert.ok(!JSON.stringify(qualityWrites).includes('never stored'));});
 test('unknown operation is bucketed, not stored verbatim',async()=>{qualityWrites=[];const r=new Request(base+'/mcp/codex',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'private-arbitrary-input'}})});await hit(r);assert.equal(qualityWrites[0].params[3],'other');assert.ok(!JSON.stringify(qualityWrites).includes('private-arbitrary-input'));});
 test('feedback verifies ingestion authorization and fixed dimensions',async()=>{feedbackWrites=[];const vote={client:'codex',digest:'f'.repeat(64),purpose:'find_research',rating:'helpful',issue:'none',qa:true};const req=(x,token)=>new Request(base+'/feedback',{method:'POST',headers:token?{authorization:'Bearer '+token}:{},body:JSON.stringify(x)});assert.equal((await hit(req(vote,null))).status,401);assert.equal((await hit(req({...vote,purpose:'arbitrary text'},'write'))).status,400);assert.equal((await hit(req(vote,'write'))).status,202);assert.equal(feedbackWrites.length,1);assert.equal(feedbackWrites[0].params.at(-1),'qa');});
+
+// Integrate the actual upstream dispatcher, not a success stub. Invalid requests do not need OSF access.
+import ledger from "../study-ledger/chatgpt/worker.mjs";
+const registryBody=(args,id=1)=>new Request(base+"/mcp/registry",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer qa","mcp-protocol-version":"2025-11-25"},body:JSON.stringify({jsonrpc:"2.0",id,method:"tools/call",params:{name:"osf_search",arguments:args}})});
+async function runGateway(app,request){const pending=[];const res=await app.fetch(request,env,{waitUntil:x=>pending.push(x)});await Promise.all(pending);return res;}
+const realGateway=makeHandler((url,options)=>ledger.fetch(new Request(url,options),{}));
+for(const [label,args,reason] of [["missing kind",{query:"never stored"},"missing_kind"],["string limit",{kind:"project",query:"never stored",limit:"1"},"invalid_limit"]]){
+ test("registry real upstream regression: "+label,async()=>{writes=[];qualityWrites=[];errorWrites=[];const res=await runGateway(realGateway,registryBody(args));const obj=await res.json();assert.equal(res.status,200);assert.equal(obj.error.code,-32602);assert.equal(obj.error.data.reason,reason);assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa",reason,-32602,200]);assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);assert.ok(!JSON.stringify(errorWrites).includes("never stored"));});
+}
+test("registry valid request uses real dispatcher and preserves request protocol version",async t=>{writes=[];qualityWrites=[];errorWrites=[];t.mock.method(globalThis,"fetch",async()=>Response.json({data:[],links:{next:null},meta:{total:0}}));const g=makeHandler((url,options)=>{assert.equal(options.headers["mcp-protocol-version"],"2025-11-25");return ledger.fetch(new Request(url,options),{});});const res=await runGateway(g,registryBody({kind:"project",query:"never stored",limit:1}));const r=await res.json();assert.equal(r.result.isError,false);assert.equal(errorWrites.length,0);assert.equal(qualityWrites[0].params[4],"success");});
+for(const [label,upstream,reason,code,status] of [
+ ["non-JSON",async()=>new Response("private response"),"invalid_json",0,200],
+ ["missing result",async()=>Response.json({jsonrpc:"2.0",id:1}),"missing_result",0,200],
+ ["wrong ID",async()=>Response.json({jsonrpc:"2.0",id:2,result:{}}),"response_id_mismatch",0,200],
+ ["arbitrary RPC code",async()=>Response.json({jsonrpc:"2.0",id:1,error:{code:998877,message:"private response"}}),"rpc_error",0,200],
+ ["rate limit",async()=>new Response("private response",{status:429}),"http_rate_limit",0,429],
+ ["network",async()=>{throw Error("private response")},"upstream_network",0,0]
+])test("registry diagnostic: "+label,async()=>{writes=[];errorWrites=[];await runGateway(makeHandler(upstream),registryBody({kind:"project",query:"never stored"}));assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa",reason,code,status]);assert.ok(!JSON.stringify(errorWrites).includes("private response"));assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);});

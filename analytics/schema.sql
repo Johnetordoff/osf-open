@@ -6,3 +6,6 @@ CREATE TABLE IF NOT EXISTS account_opt_out(client TEXT NOT NULL,digest TEXT NOT 
 
 CREATE TABLE IF NOT EXISTS quality_daily(day TEXT NOT NULL,domain TEXT NOT NULL,client TEXT NOT NULL,operation TEXT NOT NULL,outcome TEXT NOT NULL,latency TEXT NOT NULL,traffic TEXT NOT NULL,events INTEGER NOT NULL,PRIMARY KEY(day,domain,client,operation,outcome,latency,traffic)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS feedback_vote(day TEXT NOT NULL,domain TEXT NOT NULL,client TEXT NOT NULL,digest TEXT NOT NULL,purpose TEXT NOT NULL,rating TEXT NOT NULL,issue TEXT NOT NULL,traffic TEXT NOT NULL,PRIMARY KEY(day,domain,client,digest,traffic)) WITHOUT ROWID;
+
+-- Fixed categories only; legacy errors remain unknown. No request content, identifiers or messages.
+CREATE TABLE IF NOT EXISTS error_daily(day TEXT NOT NULL,domain TEXT NOT NULL,client TEXT NOT NULL,operation TEXT NOT NULL,traffic TEXT NOT NULL,reason TEXT NOT NULL,rpc_code INTEGER NOT NULL,http_status INTEGER NOT NULL,events INTEGER NOT NULL,PRIMARY KEY(day,domain,client,operation,traffic,reason,rpc_code,http_status)) WITHOUT ROWID;

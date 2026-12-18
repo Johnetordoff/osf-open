@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.0
+# Open Scholarship Analytics 1.2.1
 Released 2026-12-18. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -56,3 +56,7 @@ Collector secret: ACCOUNT_KEY (separate high-entropy secret shared with trusted 
 
 ## Research workflow quality and feedback
 The owner-private dashboard now shows fixed operation types, technical success/error and duration buckets (no raw request payloads). Public Study Ledger Pages, named gateway routes, OSF Open and public Editor Beta report dispatched tool operations. Early gateway capacity/upstream failures are separate quality outcomes. Legacy history cannot be retroactively classified; actual research purpose is known only when volunteered. The voluntary signed-in [feedback form](https://osf-open-research.johnetordoff.chatgpt.site/feedback) offers task purpose, helpfulness and issue categories; a keyed day/platform pseudonym replaces duplicate daily responses. Normal, QA and crawler diagnostics stay separate. Feedback rows retained 35 days. Report only observed results. See release gate for live persona and correctness checks.
+
+
+## Registry protocol diagnostics (1.2.1)
+The private authenticated stats response adds `errors`: daily aggregate categories, allowlisted JSON-RPC code (0 = unknown), HTTP status (0 = no response), route, operation and QA/crawler/normal class. No argument values, request IDs, arbitrary error strings or payloads are stored. Historical failures cannot be reconstructed. Strict search validation remains intact; known invalid-parameter responses include a fixed corrective hint. Do not rely on HTTP 200 alone: check the JSON-RPC version, matching ID, error and result. The live regression probe uses the actual Registry route and synthetic health-check identification to avoid counting adoption.

@@ -30,6 +30,38 @@ const safeLatency=ms=>!Number.isFinite(ms)||ms<0?"unknown":ms<250?"lt250ms":ms<1
 function qualityResult(name,result,elapsed){return {operation:safeOperation(name),outcome:result?.result?.isError===true?"tool_error":result?.error||!result?.result?"protocol_error":"success",latency:safeLatency(elapsed)};}
 function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"].includes(q.operation)&&qualityOutcomes.includes(q.outcome)&&qualityLatency.includes(q.latency);}
 
+// Fixed diagnostic categories only; never retain input, RPC IDs, messages or payloads.
+const rpcCodes=new Set([-32700,-32600,-32601,-32602,-32603,-32000,-32001,-32002]);
+const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+function searchIssue(msg){
+  if(msg?.params?.name!=="osf_search")return "invalid_params";
+  const a=msg.params.arguments;
+  if(!object(a))return "arguments_not_object";
+  if(!Object.hasOwn(a,"kind"))return "missing_kind";
+  if(!["project","registration","preprint"].includes(a.kind))return "invalid_kind";
+  if(!Object.hasOwn(a,"query"))return "missing_query";
+  if(typeof a.query!=="string"||a.query.length<1||a.query.length>200)return "invalid_query";
+  for(const [k,max] of [["limit",10],["page",1000]])if(Object.hasOwn(a,k)&&(!Number.isInteger(a[k])||a[k]<1||a[k]>max))return k==="limit"?"invalid_limit":"invalid_page";
+  if(Object.keys(a).some(k=>!["kind","query","limit","page"].includes(k)))return "unexpected_argument";
+  return "invalid_params";
+}
+const searchHints={arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind: project, registration or preprint.",invalid_kind:"kind must be project, registration or preprint.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
+function diagnose(msg,response,result,elapsed,parseFailed=false){
+  const quality={operation:safeOperation(msg?.params?.name),outcome:"protocol_error",latency:safeLatency(elapsed)};
+  let reason="missing_result",code=0;
+  const status=response?.status??0;
+  if(!response){quality.outcome="unavailable";reason="upstream_network";}
+  else if(!response.ok){quality.outcome=status===429?"rate_limited":"unavailable";reason=status===429?"http_rate_limit":"upstream_http";}
+  else if(parseFailed){reason="invalid_json";}
+  else if(!object(result)||result.jsonrpc!=="2.0"){reason="invalid_envelope";}
+  else if(result.id!==msg.id){reason="response_id_mismatch";}
+  else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):"rpc_error";}
+  else if(object(result.result)){
+    if(result.result.isError===true){quality.outcome="tool_error";reason=result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
+    else{quality.outcome="success";return {quality,diagnostic:null};}
+  }
+  return {quality,diagnostic:{reason,code,status}};
+}
 const OSF = "openscholarshipframework.org";
 const UPSTREAM = "https://study-ledger-research.pages.dev/mcp";
 export const clients = ["chatgpt","chatgpt-live","claude","claude-duet","claude-code","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","claude-desktop","unattributed"];
@@ -62,8 +94,11 @@ function qualityStatement(env,{domain,client,qa=false,bot=false,quality}) {
   if(!validQuality(quality))return null;
   return env.DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal");
 }
-async function qualityOnly(env,x){const q=qualityStatement(env,x);if(q)await q.run();}
-async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null,account=null,quality=null}) {
+function diagnosticStatement(env,{domain,client,qa=false,bot=false,quality,diagnostic}){
+  if(!diagnostic)return null;
+  return env.DB.prepare("INSERT INTO error_daily(day,domain,client,operation,traffic,reason,rpc_code,http_status,events) VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,traffic,reason,rpc_code,http_status) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,qa?"qa":bot?"crawler":"normal",diagnostic.reason,diagnostic.code,diagnostic.status);
+}
+async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null,account=null,quality=null,diagnostic=null}) {
   if (!domains.includes(domain)||!clients.includes(client)&&client!=="website"&&client!=="chatgpt-editor"&&client!=="chatgpt-editor-beta"||!kinds.includes(kind)) throw Error("invalid dimension");
   const day=now();
   const statements=[env.DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,domain,client,kind,qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0)];
@@ -78,27 +113,29 @@ async function record(env,{domain,client,kind,success,qa=false,bot=false,install
     statements.push(env.DB.prepare("INSERT INTO account_daily(day,domain,client,digest,source,traffic,calls) SELECT ?,?,?,?,?,?,1 WHERE NOT EXISTS (SELECT 1 FROM account_opt_out WHERE client=? AND digest=?) ON CONFLICT(day,domain,client,digest,source,traffic) DO UPDATE SET calls=calls+1").bind(day,domain,client,account.digest,account.source,traffic,client,account.digest));
   }
   const q=qualityStatement(env,{domain,client,qa,bot,quality});if(q&&kind==="tool_call")statements.push(q);
+  const d=diagnosticStatement(env,{domain,client,qa,bot,quality,diagnostic});if(d&&kind==="tool_call")statements.push(d);
   await env.DB.batch(statements);
 }
 async function stats(env,days) {
   const from=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const month=now().slice(0,7)+"-01";const since=from>month?from:month;
   const accountFrom=[from,new Date(Date.now()-34*86400000).toISOString().slice(0,10)].sort().at(-1);
-  const [daily,active,accounts,quality,feedback]=await Promise.all([
+  const [daily,active,accounts,quality,feedback,errors]=await Promise.all([
     env.DB.prepare("SELECT day,domain,client,kind,attempts,successes,qa,known_bots FROM daily WHERE day>=? ORDER BY day,domain,client,kind").bind(from).all(),
     env.DB.prepare("SELECT domain,client,COUNT(*) AS active_installations,SUM(CASE WHEN days>1 THEN 1 ELSE 0 END) AS repeat_installations FROM (SELECT domain,client,digest,COUNT(DISTINCT day) AS days FROM installations WHERE day>=? GROUP BY domain,client,digest) GROUP BY domain,client").bind(since).all(),
     env.DB.prepare("SELECT domain,client,source,traffic,COUNT(DISTINCT digest) AS distinct_accounts,SUM(calls) AS account_calls FROM account_daily WHERE day>=? GROUP BY domain,client,source,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,outcome,latency,traffic,SUM(events) AS events FROM quality_daily WHERE day>=? GROUP BY domain,client,operation,outcome,latency,traffic").bind(from).all(),
-    env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all()
+    env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
+    env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.0",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.1",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels and coarse duration buckets; no arguments, research queries, free text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, allowlisted JSON-RPC codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {return {
   async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
     const u=new URL(req.url),p=u.pathname;
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.0"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.1"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -139,15 +176,25 @@ export function makeHandler(upstream=fetch) {return {
     const client=p.slice(5), actual=msg?.method==="tools/call"&&msg.jsonrpc==="2.0"&&Object.hasOwn(msg,"id");
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
     const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
-    const started=Date.now(),operation=safeOperation(msg?.params?.name);
-    const rejected=outcome=>ctx.waitUntil(qualityOnly(env,{domain:OSF,client,qa,bot,quality:{operation,outcome,latency:safeLatency(Date.now()-started)}}).catch(()=>{}));
-    let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:{"content-type":"application/json","accept":"application/json, text/event-stream"},body:JSON.stringify(msg),redirect:"error"});}
-    catch{if(actual)rejected("unavailable");return json({error:"Study Ledger upstream unavailable"},503);}
-    if(actual){
-      let success=false,quality={operation,outcome:"unavailable",latency:safeLatency(Date.now()-started)};try{const result=await response.clone().json();success=response.ok&&!!result.result&&!result.result.isError&&!result.error;quality=qualityResult(operation,result,Date.now()-started);if(!response.ok)quality.outcome=response.status===429?"rate_limited":"unavailable";}catch{}
-      // A telemetry write must never block the research result.
-      ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim,quality}).catch(()=>{}));
-    }
+     const started=Date.now();
+     const forwarded={"content-type":"application/json","accept":"application/json, text/event-stream"};
+     for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
+     // Synthetic health checks remain excluded at both gateway and upstream.
+     if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
+     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
+     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success:false,qa,bot,quality,diagnostic}).catch(()=>{}));}return json({error:"Study Ledger upstream unavailable"},503);}
+     if(actual){
+       let result,parseFailed=false;try{result=await response.clone().json();}catch{parseFailed=true;}
+       const {quality,diagnostic}=diagnose(msg,response,result,Date.now()-started,parseFailed);
+       const success=quality.outcome==="success";
+       // A telemetry write must never block the research result.
+       ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim,quality,diagnostic}).catch(()=>{}));
+       // Keep strict schema validation and JSON-RPC codes; give callers a safe, actionable correction.
+       if(diagnostic?.code===-32602&&msg.params?.name==="osf_search"&&searchHints[diagnostic.reason]){
+         const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
+         return new Response(JSON.stringify({jsonrpc:"2.0",id:result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
+       }
+     }
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
   },
