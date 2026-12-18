@@ -1,0 +1,67 @@
+name: Publish verified Study Ledger client packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-study-ledger.yml']
+  workflow_dispatch:
+
+permissions: {}
+concurrency: study-ledger-2026-12-18
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: study-ledger-2026.12.18
+      SOURCE: 39044c3e2fe87e06b786acceb37d58ece725d19f
+    steps:
+      - name: Verify the public downloads from the tested commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > SHA256SUMS <<'CHECKS'
+          e8f80e0966b564be3f7602a672829c2a87a3651cfdb611575086381610339548  study-ledger-chatgpt.zip
+          b10c72c49f4a351b771c12d240cb19690ff0983018193034f936ca2591852c8e  study-ledger-claude.zip
+          c12db5918508b6e3c5c15184df6acb4728ca48a0178d68d3c5aee7b4c8585cab  study-ledger-deepseek.zip
+          CHECKS
+          for client in chatgpt claude deepseek; do
+            file="study-ledger-$client.zip"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE/study-ledger/downloads/$file" -o "$file"
+          done
+          sha256sum --check SHA256SUMS
+          for file in study-ledger-*.zip; do unzip -tq "$file"; done
+          grep 'deepseek.zip' SHA256SUMS > study-ledger-deepseek.sha256
+          cat > NOTES.md <<'NOTES'
+          **Study Ledger** checks whether a public preprint explicitly links to its registration, compares dates and cites both records. Search public OSF titles and review contributor or file metadata. Free MIT software by John Tordoff, independent of the Center for Open Science.
+
+          - **ChatGPT** · Use the 0.3.0 ZIP for clients with personal plugin imports or add the public MCP server as a custom connection.
+          - **Claude** · Import the 0.3.1 Claude ZIP. Claude Code installs the same archive with the two commands below.
+          - **DeepSeek** · The 0.3.0 adapter includes a Harness configuration, local server, API function bridge and offline tests. [Setup guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md).
+
+          ```sh
+          claude plugin marketplace add Johnetordoff/osf-open
+          claude plugin install study-ledger@osf-open-plugins
+          ```
+
+          Use `https://study-ledger-research.pages.dev/mcp` without authentication in compatible clients. Try asking “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both sources and compare their dates.”
+
+          This release is distributed by the project. Provider directory review is separate. Share only public queries and identifiers. The GitHub support form is public and offers automated first-line help.
+
+          [Live example](https://study-ledger-research.pages.dev/example) · [Install](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Verification run](https://github.com/Johnetordoff/osf-open/actions/runs/50351784008) · [Support](https://github.com/Johnetordoff/osf-open/issues/new?template=study-ledger.yml) · [Privacy](https://study-ledger-research.pages.dev/privacy) · [Terms](https://study-ledger-research.pages.dev/terms)
+          NOTES
+      - name: Add a versioned release without replacing the main OSF Open release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release exists. No changes made.'
+            exit 0
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --latest=false \
+            --title "Study Ledger · ChatGPT, Claude and DeepSeek" --notes-file NOTES.md \
+            study-ledger-chatgpt.zip study-ledger-claude.zip study-ledger-deepseek.zip SHA256SUMS study-ledger-deepseek.sha256
