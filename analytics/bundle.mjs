@@ -261,9 +261,9 @@ const version = "0.3.1";
 const plain = (value) => typeof value === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(value);
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
 
-class OSFError extends Error {}
-function check(ok, message = "Unexpected OSF response.") {
-  if (!ok) throw new OSFError(message);
+class OSFError extends Error { constructor(message,reason="invalid_response"){super(message);this.reason=reason;} }
+function check(ok, message = "Unexpected OSF response.",reason="invalid_response") {
+  if (!ok) throw new OSFError(message,reason);
 }
 
 async function readBounded(stream, cap) {
@@ -278,7 +278,7 @@ async function readBounded(stream, cap) {
       cap -= value.length;
       if (cap < 0) {
         await reader.cancel();
-        throw new OSFError("Response too large. Try fewer results.");
+        throw new OSFError("Response too large. Try fewer results.","response_too_large");
       }
       text += decoder.decode(value, { stream: true });
     }
@@ -317,22 +317,22 @@ async function read(path) {
         res = await fetch(api + path, options);
       }
     }
-    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable.");
+    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
       await res.body?.cancel();
       const err = new OSFError(delay === null ? "OSF rate limit reached. Try again later."
-        : "OSF rate limit reached. Retry in " + delay + " seconds.");
+        : "OSF rate limit reached. Retry in " + delay + " seconds.","tool_rate_limit");
       err.retryAfter = delay;
       throw err;
     }
-    check(res.ok, "OSF request failed. Please try again later.");
+    check(res.ok, "OSF request failed. Please try again later.","upstream_http");
     const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
     check(object(doc) && Object.hasOwn(doc, "data"));
     return doc;
   } catch (e) {
     if (e instanceof OSFError) throw e;
-    throw new OSFError("Could not read a response from OSF. Please try again later.");
+    throw new OSFError("Could not read a response from OSF. Please try again later.","upstream_network");
   }
 }
 
@@ -340,8 +340,8 @@ function valid(kind, id) {
   return plain(id) && (kind === "preprint" ? versioned : guid).test(id);
 }
 function recordId(kind, input) {
-  const message = "Use a public OSF ID or clean https://osf.io/ record link without private keys.";
-  check(plain(input) && input.length <= 512, message);
+  const message = "Invalid OSF identifier. Use a public ID or clean https://osf.io/ record link returned by osf_search; omit private keys.";
+  check(plain(input) && input.length <= 512, message,"invalid_identifier");
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
     registration:
@@ -349,7 +349,7 @@ function recordId(kind, input) {
     preprint: /^https:\/\/osf\.io\/(?:preprints\/[a-z0-9_-]+\/)?([a-z0-9_]+)\/?$/i,
   };
   const id = paths[kind].exec(input)?.[1] ?? input;
-  check(valid(kind, id), message);
+  check(valid(kind, id), message,"invalid_identifier");
   return id.toLowerCase();
 }
 
@@ -376,7 +376,7 @@ function record(item, kind, detail) {
     a = item?.attributes,
     links = item?.links ?? {};
   check(valid(kind, id) && item.type === collections[kind] && object(a));
-  check(a.public === true && !a.embargoed, "Public OSF record unavailable.");
+  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
   const data = {
     id,
     kind,
@@ -529,7 +529,7 @@ async function execute(name, args) {
   const actual = source.id.toLowerCase();
   check(
     actual === guid || (kind === "preprint" && actual.split("_")[0] === guid),
-    "OSF returned a different record.",
+    "OSF returned a different record. Verify the public ID and try again.", "record_mismatch",
   );
   if (name === "osf_fetch") return source;
   check(!source.withdrawn, "The record was withdrawn.");
@@ -668,9 +668,9 @@ async function dispatch(req) {
         };
       } catch (e) {
         const text = e instanceof OSFError ? e.message : "Unable to process this OSF record.";
-        result = { isError: true, content: [{ type: "text", text }] };
+        result = { isError: true, content: [{ type: "text", text }], _meta:{diagnosticReason:e instanceof OSFError?e.reason:"tool_error"} };
         if (e instanceof OSFError && e.retryAfter !== undefined)
-          result._meta = { rateLimited: true, retryAfterSeconds: e.retryAfter };
+          Object.assign(result._meta,{rateLimited:true,retryAfterSeconds:e.retryAfter});
       }
       break;
     }
@@ -727,10 +727,13 @@ function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"
 // Fixed diagnostic categories only; never retain input, RPC IDs, messages or payloads.
 const rpcCodes=new Set([-32700,-32600,-32601,-32602,-32603,-32000,-32001,-32002]);
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const publicTools=new Set(["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare"]);
+const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error"]);
 function searchIssue(msg){
-  if(msg?.params?.name!=="osf_search")return "invalid_params";
+  if(!publicTools.has(msg?.params?.name))return "unknown_tool";
   const a=msg.params.arguments;
   if(!object(a))return "arguments_not_object";
+  if(msg?.params?.name!=="osf_search")return "invalid_params";
   if(!Object.hasOwn(a,"kind"))return "missing_kind";
   if(!["project","registration","preprint"].includes(a.kind))return "invalid_kind";
   if(!Object.hasOwn(a,"query"))return "missing_query";
@@ -739,7 +742,7 @@ function searchIssue(msg){
   if(Object.keys(a).some(k=>!["kind","query","limit","page"].includes(k)))return "unexpected_argument";
   return "invalid_params";
 }
-const searchHints={arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind: project, registration or preprint.",invalid_kind:"kind must be project, registration or preprint.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
+const searchHints={unknown_tool:"Unknown tool. Call tools/list and choose an advertised tool name.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind: project, registration or preprint.",invalid_kind:"kind must be project, registration or preprint.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
 function diagnose(msg,response,result,elapsed,parseFailed=false){
   const quality={operation:safeOperation(msg?.params?.name),outcome:"protocol_error",latency:safeLatency(elapsed)};
   let reason="missing_result",code=0;
@@ -748,10 +751,10 @@ function diagnose(msg,response,result,elapsed,parseFailed=false){
   else if(!response.ok){quality.outcome=status===429?"rate_limited":"unavailable";reason=status===429?"http_rate_limit":"upstream_http";}
   else if(parseFailed){reason="invalid_json";}
   else if(!object(result)||result.jsonrpc!=="2.0"){reason="invalid_envelope";}
-  else if(result.id!==msg.id){reason="response_id_mismatch";}
+  else if(result.id!==msg.id){reason="response_id_mismatch";if(result.id===null&&result.error?.code===-32600&&typeof msg.id!=="string"&&!Number.isSafeInteger(msg.id)){reason="invalid_request_id";code=-32600;}}
   else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):"rpc_error";}
   else if(object(result.result)){
-    if(result.result.isError===true){quality.outcome="tool_error";reason=result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
+    if(result.result.isError===true){quality.outcome="tool_error";reason=toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
   }
   return {quality,diagnostic:{reason,code,status}};
@@ -788,6 +791,14 @@ function qualityStatement(env,{domain,client,qa=false,bot=false,quality}) {
   if(!validQuality(quality))return null;
   return env.DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal");
 }
+// Trusted native Site ingestion; reject arbitrary text, extra dimensions, and contradictory outcomes.
+function nativeDiagnostic(x){
+  const d=x.diagnostic,q=x.quality;
+  if(x.domain!==OSF||x.client!=="chatgpt-live"||x.kind!=="tool_call"||x.success||!validQuality(q)||!object(d)||Object.keys(d).length!==3||d.status!==200||!Object.hasOwn(d,"reason")||!Object.hasOwn(d,"code"))return null;
+  if(q.outcome==="tool_error"&&toolReasons.has(d.reason)&&d.code===0)return {reason:d.reason,code:0,status:200};
+  if(q.outcome==="protocol_error"&&d.reason==="rpc_error"&&(d.code===0||rpcCodes.has(d.code)))return {reason:"rpc_error",code:d.code,status:200};
+  return null;
+}
 function diagnosticStatement(env,{domain,client,qa=false,bot=false,quality,diagnostic}){
   if(!diagnostic)return null;
   return env.DB.prepare("INSERT INTO error_daily(day,domain,client,operation,traffic,reason,rpc_code,http_status,events) VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,traffic,reason,rpc_code,http_status) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,qa?"qa":bot?"crawler":"normal",diagnostic.reason,diagnostic.code,diagnostic.status);
@@ -822,14 +833,14 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.1",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.2",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, allowlisted JSON-RPC codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {return {
   async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
     const u=new URL(req.url),p=u.pathname;
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.1"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.2"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -857,7 +868,7 @@ export function makeHandler(upstream=fetch) {return {
       if(!auth(req,env.INGEST_TOKEN)) return json({error:"Unauthorized"},401);
       let x;try{x=await body(req,2048);if(!x||typeof x.success!=="boolean"||x.qa!==undefined&&typeof x.qa!=="boolean")throw Error();
         const native=["chatgpt-live","chatgpt-editor-beta"].includes(x.client)&&x.domain===OSF&&accountHex(x.accountDigest)?{digest:x.accountDigest,source:"native"}:null;
-        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native,quality:validQuality(x.quality)?x.quality:null});
+        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native,quality:validQuality(x.quality)?x.quality:null,diagnostic:nativeDiagnostic(x)});
         return json({ok:true},202);
       }catch{return json({error:"Invalid or unavailable record"},400);}
     }
@@ -884,7 +895,7 @@ export function makeHandler(upstream=fetch) {return {
        // A telemetry write must never block the research result.
        ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim,quality,diagnostic}).catch(()=>{}));
        // Keep strict schema validation and JSON-RPC codes; give callers a safe, actionable correction.
-       if(diagnostic?.code===-32602&&msg.params?.name==="osf_search"&&searchHints[diagnostic.reason]){
+       if(diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)){
          const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
          return new Response(JSON.stringify({jsonrpc:"2.0",id:result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
        }

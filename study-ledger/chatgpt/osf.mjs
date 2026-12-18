@@ -8,9 +8,9 @@ const version = "0.3.1";
 const plain = (value) => typeof value === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(value);
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
 
-export class OSFError extends Error {}
-function check(ok, message = "Unexpected OSF response.") {
-  if (!ok) throw new OSFError(message);
+export class OSFError extends Error { constructor(message,reason="invalid_response"){super(message);this.reason=reason;} }
+function check(ok, message = "Unexpected OSF response.",reason="invalid_response") {
+  if (!ok) throw new OSFError(message,reason);
 }
 
 export async function readBounded(stream, cap) {
@@ -25,7 +25,7 @@ export async function readBounded(stream, cap) {
       cap -= value.length;
       if (cap < 0) {
         await reader.cancel();
-        throw new OSFError("Response too large. Try fewer results.");
+        throw new OSFError("Response too large. Try fewer results.","response_too_large");
       }
       text += decoder.decode(value, { stream: true });
     }
@@ -64,22 +64,22 @@ async function read(path) {
         res = await fetch(api + path, options);
       }
     }
-    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable.");
+    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
       await res.body?.cancel();
       const err = new OSFError(delay === null ? "OSF rate limit reached. Try again later."
-        : "OSF rate limit reached. Retry in " + delay + " seconds.");
+        : "OSF rate limit reached. Retry in " + delay + " seconds.","tool_rate_limit");
       err.retryAfter = delay;
       throw err;
     }
-    check(res.ok, "OSF request failed. Please try again later.");
+    check(res.ok, "OSF request failed. Please try again later.","upstream_http");
     const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
     check(object(doc) && Object.hasOwn(doc, "data"));
     return doc;
   } catch (e) {
     if (e instanceof OSFError) throw e;
-    throw new OSFError("Could not read a response from OSF. Please try again later.");
+    throw new OSFError("Could not read a response from OSF. Please try again later.","upstream_network");
   }
 }
 
@@ -87,8 +87,8 @@ function valid(kind, id) {
   return plain(id) && (kind === "preprint" ? versioned : guid).test(id);
 }
 function recordId(kind, input) {
-  const message = "Use a public OSF ID or clean https://osf.io/ record link without private keys.";
-  check(plain(input) && input.length <= 512, message);
+  const message = "Invalid OSF identifier. Use a public ID or clean https://osf.io/ record link returned by osf_search; omit private keys.";
+  check(plain(input) && input.length <= 512, message,"invalid_identifier");
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
     registration:
@@ -96,7 +96,7 @@ function recordId(kind, input) {
     preprint: /^https:\/\/osf\.io\/(?:preprints\/[a-z0-9_-]+\/)?([a-z0-9_]+)\/?$/i,
   };
   const id = paths[kind].exec(input)?.[1] ?? input;
-  check(valid(kind, id), message);
+  check(valid(kind, id), message,"invalid_identifier");
   return id.toLowerCase();
 }
 
@@ -123,7 +123,7 @@ function record(item, kind, detail) {
     a = item?.attributes,
     links = item?.links ?? {};
   check(valid(kind, id) && item.type === collections[kind] && object(a));
-  check(a.public === true && !a.embargoed, "Public OSF record unavailable.");
+  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
   const data = {
     id,
     kind,
@@ -276,7 +276,7 @@ export async function execute(name, args) {
   const actual = source.id.toLowerCase();
   check(
     actual === guid || (kind === "preprint" && actual.split("_")[0] === guid),
-    "OSF returned a different record.",
+    "OSF returned a different record. Verify the public ID and try again.", "record_mismatch",
   );
   if (name === "osf_fetch") return source;
   check(!source.withdrawn, "The record was withdrawn.");

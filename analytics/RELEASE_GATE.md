@@ -26,3 +26,7 @@ Report per-platform counts, fixed operation category, technical outcome, coarse 
 
 ## Registry protocol regression gate (1.2.1)
 Before deployment test the gateway against the actual upstream dispatcher, not only a success mock. Exercise initialize, tools/list, required fields missing, wrong field type, corrected valid search, JSON-RPC error even with HTTP 200, malformed or missing response, mismatched ID, HTTP 429 and upstream failure. Assert fixed diagnostic categories, correct QA exclusion and no argument values, raw messages, request IDs or research contents in telemetry. After deployment run the live registry probe; require the expected error codes, actionable hints and successful corrected lookup, and verify database error counters in the excluded traffic class. Never claim a historical request was replayed unless its safe test fixture actually exists.
+
+
+## Native OSF Open / Codex recovery regression (1.2.2)
+Every change to the native fetch adapter or measured routes must exercise a malformed identifier, inaccessible record, wrong returned record ID, unknown tool, tool discovery, successful corrected public fetch, failure telemetry and QA/adoption separation. Test the actual native Site artifact and exact gateway bundle; a valid negative test remains a rejected request. Native Site must emit only fixed categories to authenticated ingestion. Test after deploy using the actual OSF Open plugin and Codex HTTP route; use owner QA and health-check labels. Do not treat deliberately rejected requests as externally observed defects.

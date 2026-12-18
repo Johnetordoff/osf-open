@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.1
+# Open Scholarship Analytics 1.2.2
 Released 2026-12-18. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -60,3 +60,7 @@ The owner-private dashboard now shows fixed operation types, technical success/e
 
 ## Registry protocol diagnostics (1.2.1)
 The private authenticated stats response adds `errors`: daily aggregate categories, allowlisted JSON-RPC code (0 = unknown), HTTP status (0 = no response), route, operation and QA/crawler/normal class. No argument values, request IDs, arbitrary error strings or payloads are stored. Historical failures cannot be reconstructed. Strict search validation remains intact; known invalid-parameter responses include a fixed corrective hint. Do not rely on HTTP 200 alone: check the JSON-RPC version, matching ID, error and result. The live regression probe uses the actual Registry route and synthetic health-check identification to avoid counting adoption.
+
+
+## Native fetch and Codex protocol diagnostics (1.2.2)
+The unknown-tool result instructs callers to discover the actual tools/list schema, without echoing the arbitrary name; tool error reasons distinguish malformed public identifiers, unavailable records (not distinguishing private from missing records), response mismatch, rate limits, network and malformed upstream responses. Authenticated native OSF Open ingestion accepts only fixed diagnostic categories, never arbitrary strings, request IDs, record IDs, raw messages or payloads. Test invalid inputs, confirm safe telemetry and recover with a known public read. Historical request details remain unknown. The native Site and exact bundled deployment must both pass their own regression gates.
