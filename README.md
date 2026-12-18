@@ -16,10 +16,10 @@ You can also search the public [Open Science Framework](https://osf.io/), check 
 
 | Where you want to use it | Download | Get started |
 | --- | --- | --- |
-| ChatGPT chat | [ChatGPT ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
-| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
-| Claude Desktop tools | [Desktop extension](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open.mcpb) | Open the MCPB with Claude Desktop and review the install prompt. This package provides the four research tools alone. |
-| Local MCP clients | [Portable ZIP](https://github.com/Johnetordoff/osf-open/releases/download/v0.3.0/osf-open.zip) | Unzip, then run the included `server.py` with Python 3.12 or newer over stdio. See below. |
+| ChatGPT chat | [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
+| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
+| Claude Desktop tools | [Desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) | Open the MCPB with Claude Desktop and review the install prompt. This package provides the four research tools alone. |
+| Local MCP clients | [Portable ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.zip) | Unzip, then run the included `server.py` with Python 3.12 or newer over stdio. See below. |
 
 **Already have a connected OSF Open plugin?** Use that copy directly. For [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice), start Live on an account with plugin access and ask for OSF Open by name. Respond to any approval prompt on screen. The game gives one clue, waits for your guess and leaves the citation in chat.
 
