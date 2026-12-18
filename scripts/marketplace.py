@@ -19,6 +19,32 @@ DIRECTORY = ROOT / "plugins/osf-open"
 ARCHIVE = ROOT / "downloads/osf-open-claude.zip"
 
 
+def study_ledger_source(repo):
+    # The public catalog uses the identical ZIP as a direct Claude upload.
+    revision = "8ef8c725120a308a5863628c98f5803a545557cd"
+    archive = ROOT / "study-ledger/downloads/study-ledger-claude.zip"
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if digest != "b10c72c49f4a351b771c12d240cb19690ff0983018193034f936ca2591852c8e":
+        raise SystemExit("Publish the new Claude archive and pin its revision and hash.")
+    mirror = ROOT / "plugins/study-ledger-claude"
+    with ZipFile(archive) as package:
+        paths = {p.relative_to(mirror).as_posix() for p in mirror.rglob("*") if p.is_file()}
+        if sorted(paths) != sorted(package.namelist()) or any(
+            package.read(name) != (mirror / name).read_bytes() for name in paths
+        ):
+            raise SystemExit("Study Ledger plugin source and ZIP differ.")
+        manifest = json.loads(package.read(".claude-plugin/plugin.json"))
+    return {
+        "name": manifest["name"], "version": manifest["version"],
+        "description": manifest["description"],
+        "source": {
+            "source": "archive",
+            "url": f"https://raw.githubusercontent.com/{repo}/{revision}/study-ledger/downloads/{archive.name}",
+            "sha256": digest,
+        },
+    }
+
+
 def generate():
     digest = hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()
     checksums = ARCHIVE.with_name("SHA256SUMS").read_text(encoding="utf-8").splitlines()
@@ -60,10 +86,7 @@ def generate():
             },
         }],
     }
-    catalog["plugins"].append({
-        "name": "study-ledger", "source": "./study-ledger", "version": "0.3.0",
-        "description": "Check public registration links and compare preprint dates with source citations.",
-    })
+    catalog["plugins"].append(study_ledger_source(repo))
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 
