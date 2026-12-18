@@ -1,0 +1,43 @@
+name: Publish native-qualified Study Ledger 0.3.2 updates
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-study-ledger-032.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency: study-ledger-0-3-2
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: study-ledger-0.3.2
+      SOURCE: 3f9e3a454bce7344b6df91e92a542cacad68f00c
+    steps:
+      - name: Retrieve and validate only the native-qualified packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in study-ledger-claude-code.zip study-ledger-deepseek.zip SHA256SUMS study-ledger-deepseek.sha256; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE/study-ledger/downloads/0.3.2/$name" -o "$name"
+          done
+          grep -E 'study-ledger-(claude-code|deepseek)\.zip$' SHA256SUMS > RELEASE-SHA256SUMS
+          sha256sum -c RELEASE-SHA256SUMS
+          unzip -tq study-ledger-claude-code.zip
+          unzip -tq study-ledger-deepseek.zip
+          cat > NOTES.md <<'NOTES'
+          Study Ledger 0.3.2: platform-specific, installation-capable remote connections, free and read-only. Claude Code and DeepSeek Harness packages validated and installed in isolated CLI profiles; their live read-only routes returned successful signed QA calls. The Codex configuration and Gemini CLI extension are updated in source and loaded in isolated profiles. All earlier released artifacts and the local stdio path remain unchanged.
+          ChatGPT and general Claude import ZIPs are prepared in source as candidates; native custom-import validation remains pending. The existing app-backed ChatGPT integrations have their separate analytics connections. No provider directory approval is implied.
+          Distinct participating installations require explicit opt-in headers on compatible hosts; anonymous calls are not distinct people.
+          NOTES
+      - name: Publish immutable version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --latest=false --title "Study Ledger 0.3.2 · measured connections" --notes-file NOTES.md study-ledger-claude-code.zip study-ledger-deepseek.zip RELEASE-SHA256SUMS study-ledger-deepseek.sha256
