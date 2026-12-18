@@ -224,6 +224,31 @@ class CLI(unittest.TestCase):
         self.invoke("clone", "--verify-manifest", "root", expect=1)
         self.assertIn("incomplete", Path("root/.openosf-manifest.jsonl").read_text())
 
+    def test_W14_private_transfer_artifacts_never_upload(self):
+        for filename in (".osfcli.config", ".openosf-manifest.jsonl",
+                         ".OPENOSF-MANIFEST.JSONL", ".openosf-0123.part",
+                         ".OPENOSF-0123.PART"):
+            with self.subTest(filename=filename):
+                path = Path("transfer") / filename
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b"synthetic private payload")
+                for flags in ([], ["--dry-run"]):
+                    out, err = self.invoke("upload", *flags, str(path),
+                                           "qa/safe-name", expect=1)
+                    self.assertIn("private transfer records", err)
+                    self.assertEqual(out, "")
+                    self.assertNotIn("synthetic", err)
+                for flags in ([], ["--dry-run"]):
+                    out, err = self.invoke("upload", *flags, "-r", "transfer/",
+                                           "qa", expect=1)
+                    self.assertIn("transfer records", err)
+                    self.assertEqual(out, "")
+                path.unlink()
+        Path("transfer/research.txt").write_bytes(b"approved nonsecret sample")
+        out, _ = self.invoke("upload", "--dry-run", "transfer/research.txt", "qa/safe-name")
+        self.assertIn("qa/safe-name", out)
+        self.ctor.assert_not_called()
+
     def test_W14_dry_run_exclusions_and_hidden_files(self):
         Path("data").mkdir()
         Path("data/.osfcli.config").write_text("[osf]\ntoken=dummy\n")
