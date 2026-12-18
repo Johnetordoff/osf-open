@@ -48,6 +48,29 @@ class Compare(unittest.TestCase):
             self.assertEqual(out["link_status"], "unconfirmed")
             self.assertIsNone(out["matching_prereg_link"])
 
+    def test_osf_registration_doi_is_explicit_and_preserves_source(self):
+        for link in ("https://doi.org/10.17605/OSF.IO/ABC12",
+                     "https://DOI.ORG/10.17605/osf.io/Abc12/"):
+            with self.subTest(link=link):
+                out = run_pair(plan(), paper(prereg_links=["https://example.org/", link]))
+                self.assertEqual(out["link_status"], "explicit")
+                self.assertEqual(out["matching_prereg_link"], link)
+                self.assertEqual(out["evidence_gaps"], [])
+                withdrawn = run_pair(plan(withdrawn=True), paper(prereg_links=[link]))
+                self.assertEqual(withdrawn["link_status"], "withdrawn")
+                self.assertIsNone(withdrawn["matching_prereg_link"])
+
+    def test_doi_lookalikes_and_non_prereg_links_cannot_match(self):
+        doi = "https://doi.org/10.17605/OSF.IO/abc12"
+        for link in (doi + "3", doi + "_v1", doi + "?x=1", doi + "#foo", doi + "/../abc12",
+                     doi.replace("doi.org", "doi.org.example"), doi.replace("doi.org", "x@doi.org"),
+                     doi.replace("10.17605", "10.31234"), doi.replace("https:", "http:"),
+                     doi.replace("OSF.IO", "OSF.ıO"), doi.replace("abc12", "%61bc12")):
+            with self.subTest(link=link):
+                out = run_pair(plan(), paper(prereg_links=[link], data_links=[doi]))
+                self.assertEqual(out["link_status"], "unconfirmed")
+                self.assertIsNone(out["matching_prereg_link"])
+
     def test_missing_evidence(self):
         out = run_pair(plan(date_registered="2024-02-30", registration_responses={}),
                        paper(description=""))

@@ -260,3 +260,71 @@ test("listing pages, CSP and exact domain challenge", async () => {
   assert.equal((await worker.fetch(request)).status,404);
   assert.equal(await (await worker.fetch(request, {OPENAI_CHALLENGE:"test-token"})).text(),"test-token");
 });
+
+test("canonical registration DOI is an explicit link, not a fetch target", async t => {
+  const doi = "https://doi.org/10.17605/OSF.IO/ABC12";
+  const calls = fake(t, plan(), paper({prereg_links:[doi]}));
+  const d = (await call("osf_compare", pair)).result.structuredContent;
+  assert.equal(d.link_status, "explicit");
+  assert.equal(d.matching_prereg_link, doi);
+  assert.equal(calls.length, 2);
+  assert.ok(calls.every(r => r.url.startsWith("https://api.osf.io/v2/")));
+});
+
+test("reject DOI lookalikes, alternate IDs and untrusted suffixes", async t => {
+  const doi = "https://doi.org/10.17605/OSF.IO/abc12";
+  fake(t, plan(), paper({prereg_links:[doi+".evil", doi+"?x=1", doi+"#x",
+    doi+"/abc12",doi.replace("abc12","other"),doi.replace("17605","31234"),
+    doi.replace("doi.org","doi.org.example"),doi.replace("https","http")],data_links:[doi]}),
+    plan({withdrawn:true}), paper({prereg_links:[doi]}));
+  for (const expected of ["unconfirmed","withdrawn"]) {
+    const d = (await call("osf_compare",pair)).result.structuredContent;
+    assert.equal(d.link_status,expected);
+    assert.equal(d.matching_prereg_link,null);
+  }
+});
+
+const throttled = delay => new Response("not for display", {status:429,headers:{"Retry-After":delay}});
+test("short upstream Retry-After recovers once with the same deadline", async t => {
+  const calls = fake(t,throttled("1"),{data:record()});
+  const d = await call("osf_fetch",ref);
+  assert.equal(d.result.isError,false);
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].url,calls[1].url);
+  assert.equal(calls[0].options.signal,calls[1].options.signal);
+});
+
+test("repeat 429 and longer or malformed instructions cannot loop",async t => {
+  const calls = fake(t,throttled("1"),throttled("1"),throttled("40"),throttled("bogus"),
+    throttled(new Date(Date.now()+120000).toUTCString()));
+  for(const delay of [1,40,null,"date"]) {
+    const r = (await call("osf_fetch",ref)).result;
+    assert.equal(r.isError,true);
+    assert.equal(r._meta.rateLimited,true);
+    if (delay === "date") assert.ok(r._meta.retryAfterSeconds>100);
+    else assert.equal(r._meta.retryAfterSeconds,delay);
+    assert.ok(!JSON.stringify(r).includes("not for display"));
+  }
+  assert.equal(calls.length,5);
+});
+
+test("test page delays only the throttled comparison and checks initialization", async () => {
+  const src=await (await worker.fetch(new Request("https://example.org/check.js"))).text();
+  const script = new Function("document","fetch","setTimeout",src);
+  const button={}, output={}, events=[], waits=[];
+  const fetch = async (path,opts) => {
+    assert.equal(path,"/mcp");
+    const {method}=JSON.parse(opts.body);
+    events.push(method);
+    if (method==="notifications/initialized") return new Response(null,{status:202});
+    if (method==="tools/call" && events.length===4) return throttled("3");
+    return Response.json({result:{serverInfo:{version:"test"},tools:Array(5),
+      structuredContent:{link_status:"explicit",publication_minus_registration_days:18,evidence_gaps:[]}}});
+  };
+  script({querySelector: name => name==="button"?button:output},fetch,(resolve,ms)=>{waits.push(ms); resolve()});
+  await button.onclick();
+  assert.deepEqual(waits,[3000]);
+  assert.deepEqual(events,["initialize","notifications/initialized","tools/list","tools/call","tools/call"]);
+  assert.match(output.textContent,/explicit.*18 days/);
+  assert.equal(button.disabled,false);
+});

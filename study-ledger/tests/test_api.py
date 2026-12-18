@@ -111,6 +111,59 @@ class ApiTests(unittest.TestCase):
             with self.assertRaises(api.OSFError):
                 api.search("preprint", "example")
 
+    @patch("osf_api.time.sleep")
+    def test_rate_limit_retries_same_get_within_deadline(self, sleep):
+        for value, seconds in (("0", 1), ("2", 2), ("Thu, 01 Jan 1970 00:00:02 GMT", 2)):
+            with self.subTest(value=value):
+                self.open.reset_mock()
+                sleep.reset_mock()
+                self.open.side_effect = [
+                    HTTPError("https://example.org", 429, "", {"Retry-After": value}, None),
+                    io.BytesIO(json.dumps({"data": row()}).encode()),
+                ]
+                with patch("osf_api.time.time", return_value=0.1), \
+                        patch("osf_api.time.monotonic", side_effect=[100, 101, 101 + seconds]):
+                    self.assertEqual(api.fetch("registration", "abc12")["id"], "abc12")
+                sleep.assert_called_once_with(seconds)
+                first, second = self.open.call_args_list
+                self.assertEqual(first.args, second.args)
+                self.assertEqual(first.args[0].get_method(), "GET")
+                self.assertEqual(second.kwargs["timeout"], 9 - seconds)
+
+    @patch("osf_api.time.sleep")
+    def test_rate_limit_does_not_loop(self, sleep):
+        self.open.side_effect = [HTTPError("https://example.org", 429, "",
+                                           {"Retry-After": delay}, None) for delay in ("1", "2")]
+        with self.assertRaisesRegex(api.OSFError, "in 2 seconds"):
+            api.fetch("registration", "abc12")
+        self.assertEqual(self.open.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    @patch("osf_api.time.sleep")
+    def test_rate_limit_safely_defers_long_or_invalid_delays(self, sleep):
+        for value in ("60", None, "-2", "untrusted", "9" * 10000,
+                      "Thu, 99 Jan 1970 00:00:02 GMT"):
+            self.open.reset_mock()
+            self.open.side_effect = HTTPError("https://example.org", 429, "untrusted",
+                                              {"Retry-After": value}, None)
+            with self.assertRaisesRegex(api.OSFError, "rate limit") as error:
+                api.fetch("registration", "abc12")
+            if value == "60":
+                self.assertIn("in 60 seconds", str(error.exception))
+            self.assertNotIn("untrusted", str(error.exception))
+            self.open.assert_called_once()
+        sleep.assert_not_called()
+
+    @patch("osf_api.time.sleep")
+    def test_rate_limit_respects_exhausted_deadline(self, sleep):
+        self.open.side_effect = HTTPError("https://example.org", 429, "",
+                                          {"Retry-After": "2"}, None)
+        with patch("osf_api.time.monotonic", side_effect=[100, 109]):
+            with self.assertRaisesRegex(api.OSFError, "rate limit"):
+                api.fetch("registration", "abc12")
+        self.open.assert_called_once()
+        sleep.assert_not_called()
+
     def test_search_uses_page_and_does_not_follow_osf_pagination_links(self):
         payload = {"data": [row()], "links": {"meta": {"total": 25}, "next": "https://other.test/"}}
         self.open.return_value = io.BytesIO(json.dumps(payload).encode())

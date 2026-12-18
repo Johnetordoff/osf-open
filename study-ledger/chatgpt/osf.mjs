@@ -4,7 +4,7 @@ const collections = { project: "nodes", registration: "registrations", preprint:
 const guid = /^[a-z0-9]{5,12}$/i;
 const versioned = /^[a-z0-9]{5,12}(?:_v[1-9][0-9]{0,5})?$/i;
 const fileId = /^[a-f0-9]{24}$/;
-const version = "0.3.0";
+const version = "0.3.1";
 const plain = (value) => typeof value === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(value);
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
 
@@ -34,18 +34,45 @@ export async function readBounded(stream, cap) {
   }
 }
 
+// Only retry one public GET with a short, valid server delay. The original
+// deadline covers both requests and the pause. Never follow a response URL.
+function retrySeconds(value, now = Date.now()) {
+  if (!value) return null;
+  if (/^[0-9]{1,9}$/.test(value)) return Math.max(1, Number(value));
+  const ms = Date.parse(value);
+  if (!Number.isFinite(ms) || new Date(ms).toUTCString() !== value) return null;
+  return Math.max(1, Math.ceil((ms - now) / 1000));
+}
+
 async function read(path) {
   try {
-    const res = await fetch(api + path, {
+    const deadline = Date.now() + 10000;
+    const options = {
       headers: {
         Accept: "application/vnd.api+json",
         "User-Agent": "osf-open/" + version + " (+https://github.com/Johnetordoff/osf-open)",
       },
       redirect: "manual",
       signal: AbortSignal.timeout(10000),
-    });
+    };
+    let res = await fetch(api + path, options);
+    if (res.status === 429) {
+      const delay = retrySeconds(res.headers.get("Retry-After"));
+      if (delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
+        await res.body?.cancel();
+        await new Promise(resolve => setTimeout(resolve, delay * 1000));
+        res = await fetch(api + path, options);
+      }
+    }
     if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable.");
-    if (res.status === 429) throw new OSFError("OSF rate limit reached. Please try again later.");
+    if (res.status === 429) {
+      const delay = retrySeconds(res.headers.get("Retry-After"));
+      await res.body?.cancel();
+      const err = new OSFError(delay === null ? "OSF rate limit reached. Try again later."
+        : "OSF rate limit reached. Retry in " + delay + " seconds.");
+      err.retryAfter = delay;
+      throw err;
+    }
     check(res.ok, "OSF request failed. Please try again later.");
     const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
     check(object(doc) && Object.hasOwn(doc, "data"));
@@ -283,6 +310,10 @@ export function compareRecords(plan, paper) {
       .filter(k => Object.hasOwn(record, k)).map(k => [k, record[k]]));
   const withdrawn = plan.withdrawn || paper.withdrawn;
   const matched = withdrawn ? null : (paper.prereg_links ?? []).find(link => {
+    // Only recognize the canonical OSF DOI namespace in preregistration metadata.
+    // The registration was fetched separately. Do not resolve user-supplied URLs.
+    const doi = plain(link) && /^https:\/\/doi\.org\/10\.17605\/osf\.io\/([a-z0-9]{5,12})\/?$/i.exec(link);
+    if (doi) return doi[1].toLowerCase() === plan.id.toLowerCase();
     try { return recordId("registration", link) === plan.id.toLowerCase(); }
     catch { return false; }
   }) ?? null;

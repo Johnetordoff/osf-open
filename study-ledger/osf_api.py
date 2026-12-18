@@ -1,8 +1,11 @@
 """Small, unauthenticated read-only client for https://developer.osf.io/."""
 
 from datetime import date
+from email.utils import parsedate_to_datetime
 import json
+import math
 import re
+import time
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -11,6 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 _BASE = "https://api.osf.io/v2/"
 _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "preprints"}
 _MAX_BYTES = 4 * 1024 * 1024
+_MAX_RETRY_SECONDS = 2
 _RECORD_PATHS = {
     "project": r"([a-z0-9]+)(?:/overview)?",
     "registration": r"(?:(?:registrations|registries/[a-z0-9_-]+)/)?([a-z0-9]+)(?:/overview)?",
@@ -30,13 +34,50 @@ class _NoRedirect(HTTPRedirectHandler):
 _http = build_opener(_NoRedirect())
 
 
+def _retry_seconds(value):
+    """Accept a bounded delta or a standard HTTP date. Ignore unknown signals."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if re.fullmatch(r"[0-9]{1,9}", value):
+        return max(1, int(value))
+    if re.fullmatch(r"[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT", value):
+        try:
+            return max(1, math.ceil(parsedate_to_datetime(value).timestamp() - time.time()))
+        except (ValueError, OverflowError, OSError):
+            pass
+    return None
+
+
+def _open_get(req):
+    """Retry a rate-limited public GET at most once within its original timeout."""
+    timeout = 10
+    deadline = time.monotonic() + timeout
+    for attempt in range(2):
+        try:
+            return _http.open(req, timeout=timeout)
+        except HTTPError as exc:
+            if exc.code != 429:
+                raise
+            exc.close()
+            delay = _retry_seconds((exc.headers or {}).get("Retry-After"))
+            if (attempt or delay is None or delay > _MAX_RETRY_SECONDS
+                    or delay >= deadline - time.monotonic()):
+                when = f"in {delay} seconds" if delay else "later"
+                raise OSFError(f"OSF rate limit reached. Please try again {when}.") from None
+            time.sleep(delay)
+            timeout = deadline - time.monotonic()
+            if timeout <= 0:
+                raise OSFError("OSF rate limit reached. Please try again later.") from None
+
+
 def _read(path):
     req = Request(_BASE + path, headers={
         "Accept": "application/vnd.api+json",
         "User-Agent": "osf-open/0.3.0 (+https://github.com/Johnetordoff/osf-open)",
     })
     try:
-        with _http.open(req, timeout=10) as response:
+        with _open_get(req) as response:
             body = response.read(_MAX_BYTES + 1)
         if len(body) > _MAX_BYTES:
             raise OSFError("OSF response too large. Try fewer results.")
@@ -48,8 +89,6 @@ def _read(path):
         exc.close()
         if exc.code in (401, 403, 404, 410):
             raise OSFError("Public OSF record unavailable.") from None
-        if exc.code == 429:
-            raise OSFError("OSF rate limit reached. Please try again later.") from None
         raise OSFError(f"OSF returned HTTP {exc.code}.") from None
     except (OSError, HTTPException):
         raise OSFError("Unable to reach OSF. Please try again later.") from None
@@ -326,7 +365,11 @@ def compare_records(plan, paper):
     matched = None
     for link in paper.get("prereg_links", []) if not withdrawn else ():
         try:
-            if _identifier("registration", link) == plan["id"].lower():
+            # Only match the OSF registration DOI namespace. Never fetch the link.
+            doi = re.fullmatch(r"https://doi\.org/10\.17605/osf\.io/([a-z0-9]{5,12})/?",
+                               link, re.ASCII | re.I) if isinstance(link, str) else None
+            guid = doi[1].lower() if doi else _identifier("registration", link)
+            if guid == plan["id"].lower():
                 matched = link
                 break
         except OSFError:
