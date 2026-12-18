@@ -22,7 +22,7 @@ def encode(value):
 
 def overlay(local=False, measured=False):
     config = ({"transport": "stdio", "command": sys.executable, "args": [str(ROOT / "server.py")]}
-              if local else {"transport": "streamable-http", "url": REMOTE + ("/deepseek" if measured else "")})
+              if local else {"transport": "streamable-http", "url": ("https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/deepseek" if measured else REMOTE)})
     return [{"insert": [{"id": "mcp-study-ledger", "name": "@deepseek-ai/dsh-mcp-client",
                          "config": {"serverName": "study-ledger", **config}}]}]
 

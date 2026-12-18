@@ -34,4 +34,4 @@ if __name__ == "__main__":
     parser.add_argument("client", choices=CLIENTS)
     parser.add_argument("--measured-url", action="store_true", help="Print the platform-specific remote MCP URL only; keeps local configuration unchanged")
     args = parser.parse_args()
-    print("https://study-ledger-research.pages.dev/mcp/" + args.client if args.measured_url else render(args.client))
+    print("https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/" + args.client if args.measured_url else render(args.client))
