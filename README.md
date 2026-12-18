@@ -53,6 +53,10 @@ Ask for a hint or make your guess. OSF Open reveals the answer and links to the 
 
 You can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
 
+## Usage analytics and measured connections
+
+[Analytics and platform-specific MCP connection routes](analytics/README.md) are available as an optional, privacy-preserving measurement release. Distribution does not imply installation or individual user counts; existing connectors and local clients remain unmeasured unless explicitly connected to a supported measurement route. No paid analytics services are required.
+
 ## Install OSF Open
 
 [Installation guide for ChatGPT, Claude, Duet and local clients](clients/INSTALL.md)
