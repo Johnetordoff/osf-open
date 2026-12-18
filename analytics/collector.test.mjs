@@ -44,7 +44,7 @@ for(const [label,upstream,reason,code,status] of [
  ["non-JSON",async()=>new Response("private response"),"invalid_json",0,200],
  ["missing result",async()=>Response.json({jsonrpc:"2.0",id:1}),"missing_result",0,200],
  ["wrong ID",async()=>Response.json({jsonrpc:"2.0",id:2,result:{}}),"response_id_mismatch",0,200],
- ["arbitrary RPC code",async()=>Response.json({jsonrpc:"2.0",id:1,error:{code:998877,message:"private response"}}),"rpc_error",0,200],
+ ["arbitrary RPC code",async()=>Response.json({jsonrpc:"2.0",id:1,error:{code:998877,message:"private response"}}),"unrecognized_rpc_code",0,200],
  ["rate limit",async()=>new Response("private response",{status:429}),"http_rate_limit",0,429],
  ["network",async()=>{throw Error("private response")},"upstream_network",0,0]
 ])test("registry diagnostic: "+label,async()=>{writes=[];errorWrites=[];await runGateway(makeHandler(upstream),registryBody({kind:"project",query:"never stored"}));assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa",reason,code,status]);assert.ok(!JSON.stringify(errorWrites).includes("private response"));assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);});
@@ -59,4 +59,42 @@ test("trusted native ChatGPT Live diagnostic accepts fixed reasons only and excl
 });
 test("untrusted native diagnostic cannot write anything",async()=>{
  errorWrites=[];const r=await hit(new Request(base+"/record",{method:"POST",body:JSON.stringify({diagnostic:{reason:"invalid_identifier",code:0,status:200}})}));assert.equal(r.status,401);assert.equal(errorWrites.length,0);
+});
+
+test("one authenticated page view counts exactly once and does not become a tool call",async()=>{
+ writes=[];errorWrites=[];const r=await hit(new Request(base+"/record",{method:"POST",headers:{authorization:"Bearer write"},body:JSON.stringify({domain:"openscholarshipframework.org",client:"website",kind:"page_view",success:true})}));
+ assert.equal(r.status,202);assert.equal(writes.length,1);assert.deepEqual(writes[0].params.slice(2),["website","page_view",1,1,0,0]);assert.equal(errorWrites.length,0);
+});
+for(const [label,method,headers,body,status,reason,code] of [
+ ["method","GET",{},null,405,"method_not_allowed",0],
+ ["origin","POST",{origin:"https://invalid.example","content-type":"application/json"},"{}",403,"origin_not_allowed",0],
+ ["media type","POST",{},"anything",415,"unsupported_media_type",0],
+ ["invalid JSON","POST",{"content-type":"application/json"},"{private",400,"invalid_json",-32700],
+ ["oversized","POST",{"content-type":"application/json","content-length":"65537"},"{}",413,"oversized_message",0],
+ ["non-object","POST",{"content-type":"application/json"},"[]",400,"invalid_message",-32600]
+])test("early gateway failure: "+label,async()=>{
+ writes=[];errorWrites=[];qualityWrites=[];const r=new Request(base+"/mcp/registry",{method,headers:{...headers,authorization:"Bearer qa"},body});
+ assert.equal((await hit(r)).status,status);assert.equal(writes.length,1);assert.deepEqual(writes[0].params.slice(2),["registry","protocol_request",0,0,1,0]);
+ assert.deepEqual(errorWrites[0].params.slice(3),["other","qa",reason,code,status]);assert.equal(qualityWrites.length,0);assert.ok(!JSON.stringify(errorWrites).includes("private"));
+});
+test("normal registry unknown tool is counted and diagnosed without storing arbitrary identifier",async()=>{
+ writes=[];errorWrites=[];const r=new Request(base+"/mcp/registry",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"unknown-private-tool",arguments:{}}})});
+ const res=await runGateway(realGateway,r);assert.equal((await res.json()).error.data.reason,"unknown_tool");assert.deepEqual(writes[0].params.slice(-4),[1,0,0,0]);assert.deepEqual(errorWrites[0].params.slice(3),["other","normal","unknown_tool",-32602,200]);assert.ok(!JSON.stringify(errorWrites).includes("unknown-private-tool"));
+});
+test("unrecognized RPC method is separate from tool adoption",async()=>{
+ writes=[];errorWrites=[];const r=await runGateway(realGateway,rpc("private-method","/mcp/registry"));
+ assert.equal((await r.json()).error.code,-32601);assert.deepEqual(writes[0].params.slice(2),["registry","protocol_request",1,0,0,0]);assert.deepEqual(errorWrites[0].params.slice(3),["other","normal","unknown_method",-32601,200]);
+});
+test("reserved server code is retained; arbitrary numeric code remains bounded",async()=>{
+ for(const [code,reason,expected] of [[-32098,"rpc_server_error",-32098],[123456789,"unrecognized_rpc_code",0]]){
+   errorWrites=[];await runGateway(makeHandler(async()=>Response.json({jsonrpc:"2.0",id:1,error:{code,message:"private"}})),registryBody({kind:"project",query:"fixture"}));assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa",reason,expected,200]);
+ }
+});
+
+test("native protocol rejection ingestion preserves only bounded reason/code/status",async()=>{
+ const payload={domain:"openscholarshipframework.org",client:"chatgpt-live",kind:"protocol_request",success:false,qa:true,quality:{operation:"other",outcome:"protocol_error",latency:"lt250ms"}};
+ for(const diagnostic of [{reason:"invalid_json",code:-32700,status:400},{reason:"unknown_method",code:-32601,status:200},{reason:"invalid_params",code:-32602,status:200}]){
+  writes=[];errorWrites=[];qualityWrites=[];
+  const res=await hit(new Request(base+"/record",{method:"POST",headers:{authorization:"Bearer write"},body:JSON.stringify({...payload,diagnostic})}));assert.equal(res.status,202);assert.deepEqual(errorWrites[0].params.slice(3),["other","qa",diagnostic.reason,diagnostic.code,diagnostic.status]);assert.equal(qualityWrites.length,0);assert.deepEqual(writes[0].params.slice(2),["chatgpt-live","protocol_request",0,0,1,0]);
+ }
 });
