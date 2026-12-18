@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.1.0
+# Open Scholarship Analytics 1.2.0
 Released 2026-12-18. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -53,3 +53,6 @@ Live native OSF Open and public Editor Beta use authenticated Site-scoped accoun
 Every named gateway route also supports optional linked-account counting. A visitor signs in and explicitly consents at https://osf-open-research.johnetordoff.chatgpt.site/account-link, selects the platform and copies the returned X-OSF-Account-Measurement header into a compatible remote MCP client's secure configuration. The route-bound, 90-day key grants no access to research or OSF accounts. Successful repeats with the same linked account on the same route count once in the reporting window; separate hosts/devices with the same key deduplicate. Disable and delete from the linking portal, or remove the header. Do not embed or distribute individual keys. Owner-issued keys are automatically QA. Unknown/unlinked/offline users remain unknown; platform labels are not verified accounts at those AI providers, and site-scoped accounts cannot be combined into unique human beings. Existing anonymous clients continue working unchanged.
 
 Collector secret: ACCOUNT_KEY (separate high-entropy secret shared with trusted Site issuance and never stored in source). Native Site secrets: ACCOUNT_KEY, ANALYTICS_OWNER_EMAIL (verified owner comparison only), existing ANALYTICS_INGEST_TOKEN. Run schema.sql migrations before releasing compatible collector code. No additional paid services.
+
+## Research workflow quality and feedback
+The owner-private dashboard now shows fixed operation types, technical success/error and duration buckets (no raw request payloads). Public Study Ledger Pages, named gateway routes, OSF Open and public Editor Beta report dispatched tool operations. Early gateway capacity/upstream failures are separate quality outcomes. Legacy history cannot be retroactively classified; actual research purpose is known only when volunteered. The voluntary signed-in [feedback form](https://osf-open-research.johnetordoff.chatgpt.site/feedback) offers task purpose, helpfulness and issue categories; a keyed day/platform pseudonym replaces duplicate daily responses. Normal, QA and crawler diagnostics stay separate. Feedback rows retained 35 days. Report only observed results. See release gate for live persona and correctness checks.
