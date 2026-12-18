@@ -6,9 +6,9 @@
 
 Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://study-ledger-research.pages.dev/mcp` with **no authentication** as a custom remote server in [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude](https://claude.ai/). Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
 
-**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [SHA-256 checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS)
+**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.sha256)
 
-These archives reference the public server. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
+The [Claude package](https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude) and ChatGPT ZIP use the public server. The [DeepSeek adapter](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md) supports hosted and local tools. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
 
 Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both records and compare the dates.” A match supports a link between the records. Check the study methods and outcomes separately.
 
@@ -19,7 +19,7 @@ Study Ledger is an independent, read-only tool for public Open Science Framework
 
 ## Install from GitHub
 
-Claude Code and Codex use Python 3.12+ as `python3`. The Gemini CLI extension uses the public HTTPS server. For GitHub Copilot use the configuration helper below. Select **one** route per client. Review the repository and prompts before trusting local code. For local Python installations, the client starts [server.py](../server.py) over standard input and output. No OSF account, Python packages or listening port are required.
+Claude Code installs the Claude ZIP from this project’s marketplace. Claude Code and Gemini CLI use the public HTTPS server. The Codex plugin uses Python 3.12+ as `python3`. For GitHub Copilot use the configuration helper below. Select **one** route per client. Review the repository and prompts before trusting local code. For local Python installations, the client starts [server.py](../server.py) over standard input and output. No OSF account, Python packages or listening port are required.
 
 | Client | Run in a terminal |
 | --- | --- |

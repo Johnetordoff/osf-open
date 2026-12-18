@@ -38,9 +38,18 @@ def main():
            "mcpServers":{"study-ledger":remote}}
     chat = {**base, "plugin.json":encode(cfg), "mcp.json":encode(mcp)}
     claude = {k:cfg[k] for k in ("name","version","author","license","description","repository")}
+    claude.update(version="0.3.1", displayName="Study Ledger",
+                  homepage="https://study-ledger-research.pages.dev/")
     claude["network"] = {"hosts":["study-ledger-research.pages.dev"]}
-    cc = {**base, ".claude-plugin/plugin.json":encode(claude),
+    cc = {**base, "README.md":(ROOT / "clients/CLAUDE.md").read_bytes(),
+          ".claude-plugin/plugin.json":encode(claude),
           ".mcp.json":encode({"mcpServers":{"study-ledger":{"type":"http","url":endpoint}}})}
+    if (ROOT.parent / "scripts/marketplace.py").is_file():
+        directory = ROOT.parent / "plugins/study-ledger-claude"
+        for name, data in cc.items():
+            target = directory / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
     digests = build("study-ledger-chatgpt.zip", chat) + build("study-ledger-claude.zip", cc)
     (OUT / "SHA256SUMS").write_text(digests)
     print(digests)

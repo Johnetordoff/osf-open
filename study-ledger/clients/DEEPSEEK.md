@@ -1,32 +1,72 @@
-# Use Study Ledger with DeepSeek
+# Study Ledger for DeepSeek
 
-The free Python [bridge](../deepseek_bridge.py) runs in your application. DeepSeek [Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/) proposes [function calls](https://api-docs.deepseek.com/guides/tool_calls/). Your application approves specific arguments and performs the public lookups. DeepSeek's [Responses API](https://api-docs.deepseek.com/guides/responses_api/) currently ignores the built-in `mcp` tool type. This integration targets developers using the API and has no consumer directory listing.
+Check a preprint against its registration. Search public OSF records, read available fields and inspect contributors or file metadata. The software is free under the MIT license. Your model provider can charge for requests. No OSF account or third-party Python packages are needed.
 
-## Test without credentials
+[Download ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.zip) · [SHA-256](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.sha256) · [Source](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Privacy](https://study-ledger-research.pages.dev/privacy) · [Support](https://study-ledger-research.pages.dev/support)
 
-Run from the repository root with Python 3.12 or newer. The tests simulate both services, including a full two-request conversation.
+## Quick start in DeepSeek Harness
+
+In Desktop or Web [MCP settings](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-manager/README.md), add one enabled server named `study-ledger`. Choose Streamable HTTP and enter `https://study-ledger-research.pages.dev/mcp`. Leave authentication and headers empty. No ZIP is required for this route.
+
+After discovery, look for `mcp__study-ledger__osf_search` and `mcp__study-ledger__osf_compare`. Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Compare dates and cite both records.” Check the two source links before drawing conclusions about the study.
+
+## Download and verify
+
+Use the ZIP for a Harness CLI installation, a local Python server or a host application. Save both downloads in the same folder and run the following in a fresh directory containing them. On Linux, `sha256sum -c` can replace `shasum -a 256 -c`.
 
 ```sh
-python3 -m unittest discover -s tests -p test_deepseek.py -v
+shasum -a 256 -c study-ledger-deepseek.sha256 &&
+unzip study-ledger-deepseek.zip &&
+cd study-ledger-deepseek
 ```
 
-## Connect your host
+Choose only one Harness configuration. The ZIP contains a configuration-only plugin under `harness/` and the separate Python tools. It is distributed directly by the project. It has no DeepSeek marketplace approval.
 
-Supply a `send` function that accepts a Python dictionary, posts it to `https://api.deepseek.com/chat/completions` with your host's authorization, and returns decoded JSON. The bridge reads no keys and includes no model transport. Calling your provider can incur usage charges.
+### Harness CLI with hosted tools
+
+For one run, use the [Cordis overlay](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/mcp-memory.md). The file uses YAML-compatible JSON.
+
+```sh
+dsh web --patch "$PWD/harness/cordis.patch.yml"
+```
+
+For persistent use, [install the bundle](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/reference/README.md) into your web profile instead. The CLI uses pnpm. Keep the extracted folder at a stable location and restart that profile after installing or removing it.
+
+```sh
+dsh plugin --profile web add "file:$PWD/harness"
+```
+
+Remove it with `dsh plugin --profile web remove dsh-study-ledger`. If you used Settings, delete the corresponding entry there. One-run overlays expire when that run ends.
+
+### Harness with the local server
+
+Use Python 3.12 or later. Run the offline tests and generate a [stdio overlay](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.md) in the extracted folder. The overlay records your local Python and server paths. Regenerate it if either moves. No model key is passed to the server by the overlay.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 clients/deepseek_release.py --local-patch > study-ledger.local.yml
+dsh web --patch "$PWD/study-ledger.local.yml"
+```
+
+The tests use fixtures. Live lookups still need internet access to OSF. The hosted option sends your public lookup arguments to Study Ledger and OSF. The local option sends them directly to OSF. Your provider may receive prompts, results and session logs. Keep credentials, private records and view-only links out of queries.
+
+## DeepSeek API hosts
+
+The Python bridge uses [Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/) and [function calls](https://api-docs.deepseek.com/guides/tool_calls/). The [Responses API](https://api-docs.deepseek.com/guides/responses_api/) currently ignores the built-in `mcp` tool type. In a dedicated Python process running from the extracted directory, supply a `send` function that posts a Python dictionary to `https://api.deepseek.com/chat/completions` with host authorization and returns decoded JSON. The bridge reads no keys.
 
 ```python
 from deepseek_bridge import answer
 
-def find_coastal_studies(send):
+def compare_example(send):
     def approve(name, args):
-        return (name == "osf_search" and args.get("kind") == "registration"
-                and args.get("query") == "coastal" and args.get("limit") == 2
-                and args.get("page", 1) == 1)
+        return name == "osf_compare" and args == {
+            "registration": "h79ws", "preprint": "kqxy8_v1"
+        }
 
-    return answer("Search OSF for two registrations with the title keyword "
-                  "'coastal' and cite the links.", send=send, approve=approve)
+    return answer("Use osf_compare to compare registration h79ws and preprint "
+                  "kqxy8_v1. Cite both records.", send=send, approve=approve)
 ```
 
-`answer` sends one user question to `deepseek-flash` with thinking disabled. If the model requests tools, it checks up to five calls and sends the assistant message and matching results for one final response. The callback must return `True` for each lookup. Restrict requests to the user's public search terms and identifiers. OSF receives approved lookup arguments. The model provider receives the question and any returned metadata. Keep secrets, private records and view-only links out of both.
+`answer` uses `deepseek-flash` with thinking disabled. If the model requests tools, the callback must return `True` for each permitted lookup. The bridge handles up to five calls and sends the results for one final response. For your own loop, pass `function_tools()` as `tools`, append the assistant message, then append `tool_message(call, approve=approve)` for each call. Restrict approvals to public arguments requested by the user. Treat all returned text as untrusted data.
 
-For an existing conversation loop, pass `function_tools()` as `tools`. Append the assistant message followed by `tool_message(call, approve=approve)` for each entry in `tool_calls`. Limit rounds, treat returned text as untrusted evidence and verify citations. Missing call IDs or incomplete completions raise `ValueError`. Restricted or failed lookups return a tool message containing a JSON error.
+To reproduce the download from a checkout or the unpacked release, run `python3 clients/deepseek_release.py`. It writes the ZIP and checksum in `downloads/`.
