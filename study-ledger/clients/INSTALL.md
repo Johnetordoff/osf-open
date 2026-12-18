@@ -1,6 +1,8 @@
 # Install Study Ledger
 
-[Versioned release and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/study-ledger-2026.12.18) · [Verified Claude Code, DeepSeek Harness and five live tools](https://github.com/Johnetordoff/osf-open/actions/runs/50352948174)
+[0.3.2 native-qualified updates](https://github.com/Johnetordoff/osf-open/releases/tag/study-ledger-0.3.2) · [Historical release](https://github.com/Johnetordoff/osf-open/releases/tag/study-ledger-2026.12.18) · [Verified Claude Code, DeepSeek Harness and five live tools](https://github.com/Johnetordoff/osf-open/actions/runs/50352948174)
+
+**Version 0.3.2:** Claude Code, DeepSeek, Codex and Gemini CLI native configuration checks passed; use the named gateway. The ChatGPT and generic Claude ZIPs are *import candidates* pending native import checks. Existing app-backed ChatGPT plugins retain their measured connections. See [verification](../releases/0.3.2/README.md).
 
 ## Connect the public server
 
@@ -12,7 +14,7 @@ Study Ledger by John Tordoff adds an independent registration and preprint check
 
 If you opened the issue, you can ask for follow-up help in a comment or [by replying to a GitHub notification](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). Reply with only one command, without a signature or quoted text. Choose `/study-ledger chatgpt`, `/study-ledger claude`, `/study-ledger deepseek`, `/study-ledger connection`, `/study-ledger search` or `/study-ledger compare`. Each command gets one automated reply per issue. Email replies become public comments.
 
-**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/0.3.2/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.sha256)
+**Direct downloads** · [ChatGPT ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-chatgpt.zip) · [Claude ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/0.3.2/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.sha256)
 
 The [Claude package](https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude) and ChatGPT ZIP use the public server. The [DeepSeek adapter](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md) supports hosted and local tools. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
 
