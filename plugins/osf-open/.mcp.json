@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "osf-open": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/review-study/scripts/server.py"
+      ]
+    }
+  }
+}

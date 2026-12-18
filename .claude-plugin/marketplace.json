@@ -1,0 +1,19 @@
+{
+  "name": "osf-open-plugins",
+  "owner": {
+    "name": "John Tordoff"
+  },
+  "description": "Independent tools for exploring public Open Science Framework research.",
+  "plugins": [
+    {
+      "name": "osf-open",
+      "description": "Explore public OSF research, trace a study to its source, or play Guess the Study in chat.",
+      "version": "0.3.0",
+      "source": {
+        "source": "archive",
+        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip",
+        "sha256": "34de5bb8f2fa2a09cfa66df7c540ad4c2ecbb9ba355d1c1f16aa592e0340208e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Install OSF Open
+
+Choose one option for the app you use. The **read-only** release searches public Open Science Framework records and returns source links. It never edits projects, registrations, preprints, permissions or files. No OSF token is needed. Keep private material, credentials and view-only links out of prompts.
+
+## ChatGPT chat and Live
+
+If OSF Open is already connected, start a new chat or [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice) conversation and ask for it by name. Respond to any approval prompt on screen.
+
+For a personal import, [download the ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip). In [Plugins](https://chatgpt.com/plugins) on the web choose **Add ZIP file** if your account allows it. Select the unopened ZIP and enable the imported plugin. Managed workspaces can restrict [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+
+## Claude chat and Duet
+
+[Download the Claude plugin](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip). On [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and use the same account you use in Duet. Check that OSF Open is enabled. For either chat ZIP, searches require a connected server or a client that can run Python with network access to api.osf.io. Three sourced game rounds are included for offline play.
+
+## Claude Code
+
+Install from the public repository in a recent version of Claude Code.
+
+```sh
+claude plugin install osf-open --marketplace Johnetordoff/osf-open
+```
+
+For clients with a separate marketplace step, run both commands instead.
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install osf-open@osf-open-plugins
+```
+
+The catalog pins the exact SHA-256 digest of the v0.3.0 Claude ZIP. The plugin includes both skills and a Python 3.12 server that uses only the standard library.
+
+## Claude Desktop and other local MCP clients
+
+Open the [desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) with Claude Desktop to add the four tools. Review the permissions before installing. This extension provides the tools alone.
+
+For a local MCP client, extract the [portable ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.zip), then set the stdio command to `python3` and supply the absolute path to `server.py` as its only argument. Use Python 3.12 or newer.
+
+## Check your install
+
+1. Ask “Find the OSF preprint zq7gv_v1. How many people watched the videos? Show me the source.” Check the answer against [the versioned preprint](https://osf.io/preprints/psyarxiv/zq7gv_v1/). It describes 50 participants and 36 videos.
+2. Ask “Who contributed to https://osf.io/ywsdm/ and what files are in its code folder?” A working live connection can return public names and filenames. It does not read file contents.
+3. With the skills installed, try “OSF Open, play Guess the Study. One clue at a time.”
+
+For errors, check the client’s Python and network permissions. Wait before retrying a rate-limited lookup. You can [report an issue](https://github.com/Johnetordoff/osf-open/issues) using a public sample and client version. Remove any personal, private or account information. [Checksums](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/SHA256SUMS) cover all four downloads.

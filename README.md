@@ -10,6 +10,16 @@ Ask for a hint or make your guess. OSF Open reveals the answer and links to the 
 
 You can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
 
+## Install OSF Open
+
+[Installation guide for ChatGPT, Claude, Duet and local clients](clients/INSTALL.md)
+
+For Claude Code, install directly from this repository’s marketplace.
+
+```sh
+claude plugin install osf-open --marketplace Johnetordoff/osf-open
+```
+
 ## Choose a download
 
 [Get the v0.3.0 prototype and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/v0.3.0). Use one package for your client.
