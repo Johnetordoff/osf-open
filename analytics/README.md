@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.0.3
+# Open Scholarship Analytics 1.1.0
 Released 2026-12-18. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -45,3 +45,11 @@ Daily successes and attempts, known crawler exclusions, and explicitly signed QA
 The server-only /record endpoint supports allowlisted domain/platform/kind aggregate events under a separate authorization token. Never place that token in browser code, Git, downloaded packages, or public pages. Existing website dashboards need authenticated adapters or provider aggregates, not an untrusted browser pixel. /stats accepts only the separate read token. A failed write must not block a research response. A failed stats read is unavailable, not zero.
 
 Cloudflare Free Workers/D1 confirmed 2026-12-18: no new subscription or upgrade. Free limits apply account-wide; never switch to Paid to recover analytics quota. Source and database schema portable to a future self-hosted deployment. Retain aggregate statistics; expire pseudonyms; use versioned backups.
+
+## Distinct account measurement (collector 1.1.0)
+
+Live native OSF Open and public Editor Beta use authenticated Site-scoped account IDs transformed server-side with a keyed HMAC. No raw ID, email, prompt, research record or IP is sent to the collector. Native signed-in successful tool calls count distinct site accounts unless opted out; the owner's verified Site profile is automatically classified as QA. Native preferences are available at each public Site's /analytics-preferences route. Account rows retain up to 35 days; opt-out pseudonyms are retained only to enforce the preference.
+
+Every named gateway route also supports optional linked-account counting. A visitor signs in and explicitly consents at https://osf-open-research.johnetordoff.chatgpt.site/account-link, selects the platform and copies the returned X-OSF-Account-Measurement header into a compatible remote MCP client's secure configuration. The route-bound, 90-day key grants no access to research or OSF accounts. Successful repeats with the same linked account on the same route count once in the reporting window; separate hosts/devices with the same key deduplicate. Disable and delete from the linking portal, or remove the header. Do not embed or distribute individual keys. Owner-issued keys are automatically QA. Unknown/unlinked/offline users remain unknown; platform labels are not verified accounts at those AI providers, and site-scoped accounts cannot be combined into unique human beings. Existing anonymous clients continue working unchanged.
+
+Collector secret: ACCOUNT_KEY (separate high-entropy secret shared with trusted Site issuance and never stored in source). Native Site secrets: ACCOUNT_KEY, ANALYTICS_OWNER_EMAIL (verified owner comparison only), existing ANALYTICS_INGEST_TOKEN. Run schema.sql migrations before releasing compatible collector code. No additional paid services.
