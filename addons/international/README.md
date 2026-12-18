@@ -88,3 +88,11 @@ credentials, a preview and confirmation, exclusive idempotency receipt,
 and third-party verification. Never upload a synthetic QA record to a live
 academic collection. If a documented permitted API does not exist, refer
 eligible users to the official deposit process rather than automate it.
+
+
+Packaged beta workflow regression (2026-12-18): a clean extracted local CLI
+rejected Kyoto's indexed legacy HTTP Handle landing link. OpenAlex's exact
+source location W642510776 confirmed http://hdl.handle.net/2433/282298.
+Normalize only a plain, exact hdl.handle.net identifier to its HTTPS resolver,
+with no query, fragment, arbitrary host, or subsequent request to the university.
+This keeps source provenance while allowing the legitimate canonical link.
