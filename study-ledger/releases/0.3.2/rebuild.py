@@ -36,7 +36,7 @@ for target in ("claude","claude-code"):
     files=read("claude");bump(files,".claude-plugin/plugin.json")
     p=json.loads(files[".claude-plugin/plugin.json"]);p["network"]["hosts"]=[GATEWAY.removeprefix("https://")];files[".claude-plugin/plugin.json"]=encode(p)
     j=json.loads(files[".mcp.json"]);j["mcpServers"]["study-ledger"]["url"]=GATEWAY+"/mcp/"+target;files[".mcp.json"]=encode(j)
-    files["README.md"]=(ROOT/(target+".md")).read_bytes()
+    files["README.md"]=(ROOT/(target+".md")).read_bytes()+b"\n"
     lines.append(write(target,files))
     if target=="claude-code":
         mirror=OUT/"mirror"
@@ -45,9 +45,9 @@ for target in ("claude","claude-code"):
 deep=read("deepseek");prefix="study-ledger-deepseek/"
 bump(deep,prefix+"plugin.json");bump(deep,prefix+"harness/package.json")
 j=json.loads(deep[prefix+"harness/cordis.patch.yml"]);j[0]["insert"][0]["config"]["url"]=GATEWAY+"/mcp/deepseek";deep[prefix+"harness/cordis.patch.yml"]=encode(j)
-deep[prefix+"server.json"]=(ROOT/"server.json").read_bytes()
-deep[prefix+"README.md"]=deep[prefix+"clients/DEEPSEEK.md"]=(ROOT/"deepseek.md").read_bytes()
-deep[prefix+"clients/deepseek_release.py"]=(ROOT/"deepseek_release.py").read_bytes()
+deep[prefix+"server.json"]=(ROOT/"server.json").read_bytes()+b"\n"
+deep[prefix+"README.md"]=deep[prefix+"clients/DEEPSEEK.md"]=(ROOT/"deepseek.md").read_bytes()+b"\n"
+deep[prefix+"clients/deepseek_release.py"]=(ROOT/"deepseek_release.py").read_bytes()+b"\n"
 lines.append(write("deepseek",deep))
 (OUT/"SHA256SUMS").write_text("\n".join(lines)+"\n")
 (OUT/"study-ledger-deepseek.sha256").write_text(lines[-1]+"\n")
