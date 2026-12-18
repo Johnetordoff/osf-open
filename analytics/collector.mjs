@@ -31,7 +31,10 @@ function qualityResult(name,result,elapsed){return {operation:safeOperation(name
 function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"].includes(q.operation)&&qualityOutcomes.includes(q.outcome)&&qualityLatency.includes(q.latency);}
 
 // Fixed diagnostic categories only; never retain input, RPC IDs, messages or payloads.
-const rpcCodes=new Set([-32700,-32600,-32601,-32602,-32603,-32000,-32001,-32002]);
+const rpcCodes=new Set([-32700,-32600,-32601,-32602,-32603,...Array.from({length:100},(_,i)=>-32099+i)]);
+const rpcReason = code => ({[-32700]:"rpc_parse_error",[-32600]:"invalid_request",[-32601]:"unknown_method",[-32603]:"rpc_internal_error"})[code] || (code>=-32099&&code<=-32000?"rpc_server_error":"unrecognized_rpc_code");
+const transportReasons={method_not_allowed:405,origin_not_allowed:403,unsupported_media_type:415,invalid_json:400,oversized_message:413,invalid_message:400,http_rate_limit:429,upstream_http:503};
+const transportDiagnostic=(reason,status,code=0)=>({reason,status,code});
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const publicTools=new Set(["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare"]);
 const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error"]);
@@ -58,7 +61,7 @@ function diagnose(msg,response,result,elapsed,parseFailed=false){
   else if(parseFailed){reason="invalid_json";}
   else if(!object(result)||result.jsonrpc!=="2.0"){reason="invalid_envelope";}
   else if(result.id!==msg.id){reason="response_id_mismatch";if(result.id===null&&result.error?.code===-32600&&typeof msg.id!=="string"&&!Number.isSafeInteger(msg.id)){reason="invalid_request_id";code=-32600;}}
-  else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):"rpc_error";}
+  else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):rpcReason(code);}
   else if(object(result.result)){
     if(result.result.isError===true){quality.outcome="tool_error";reason=toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
@@ -69,7 +72,7 @@ const OSF = "openscholarshipframework.org";
 const UPSTREAM = "https://study-ledger-research.pages.dev/mcp";
 export const clients = ["chatgpt","chatgpt-live","claude","claude-duet","claude-code","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","claude-desktop","unattributed"];
 export const domains = [OSF,"study-ledger-research.pages.dev","vhsark.com","johntordoff.com","osf.openscholarshipframework.org","git.openscholarshipframework.org","zenodo.openscholarshipframework.org","api.openscholarshipframework.org"];
-const kinds = ["tool_call","page_view","download","referral"];
+const kinds = ["tool_call","page_view","download","referral","protocol_request"];
 const base = {"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer"};
 const json = (value,status=200) => Response.json(value,{status,headers:base});
 const now = () => new Date().toISOString().slice(0,10);
@@ -100,7 +103,10 @@ function qualityStatement(env,{domain,client,qa=false,bot=false,quality}) {
 // Trusted native Site ingestion; reject arbitrary text, extra dimensions, and contradictory outcomes.
 function nativeDiagnostic(x){
   const d=x.diagnostic,q=x.quality;
-  if(x.domain!==OSF||x.client!=="chatgpt-live"||x.kind!=="tool_call"||x.success||!validQuality(q)||!object(d)||Object.keys(d).length!==3||d.status!==200||!Object.hasOwn(d,"reason")||!Object.hasOwn(d,"code"))return null;
+  if(x.domain!==OSF||x.client!=="chatgpt-live"||!["tool_call","protocol_request"].includes(x.kind)||x.success||!validQuality(q)||!object(d)||Object.keys(d).length!==3||!Number.isInteger(d.status)||!Object.hasOwn(d,"reason")||!Object.hasOwn(d,"code"))return null;
+  if(x.kind==="protocol_request"&&q.operation==="other"&&(d.code===0||d.reason==="invalid_json"&&d.code===-32700)&&transportReasons[d.reason]===d.status)return {reason:d.reason,code:d.code,status:d.status};
+  if(x.kind==="protocol_request"&&d.status===200&&q.operation==="other"&&q.outcome==="protocol_error"&&(d.code===0||rpcCodes.has(d.code))&&(d.reason===rpcReason(d.code)||d.code===-32602&&d.reason==="invalid_params"))return {reason:d.reason,code:d.code,status:200};
+  if(x.kind!=="tool_call"||d.status!==200)return null;
   if(q.outcome==="tool_error"&&toolReasons.has(d.reason)&&d.code===0)return {reason:d.reason,code:0,status:200};
   if(q.outcome==="protocol_error"&&d.reason==="rpc_error"&&(d.code===0||rpcCodes.has(d.code)))return {reason:"rpc_error",code:d.code,status:200};
   return null;
@@ -124,7 +130,7 @@ async function record(env,{domain,client,kind,success,qa=false,bot=false,install
     statements.push(env.DB.prepare("INSERT INTO account_daily(day,domain,client,digest,source,traffic,calls) SELECT ?,?,?,?,?,?,1 WHERE NOT EXISTS (SELECT 1 FROM account_opt_out WHERE client=? AND digest=?) ON CONFLICT(day,domain,client,digest,source,traffic) DO UPDATE SET calls=calls+1").bind(day,domain,client,account.digest,account.source,traffic,client,account.digest));
   }
   const q=qualityStatement(env,{domain,client,qa,bot,quality});if(q&&kind==="tool_call")statements.push(q);
-  const d=diagnosticStatement(env,{domain,client,qa,bot,quality,diagnostic});if(d&&kind==="tool_call")statements.push(d);
+  const d=diagnosticStatement(env,{domain,client,qa,bot,quality,diagnostic});if(d&&["tool_call","protocol_request"].includes(kind))statements.push(d);
   await env.DB.batch(statements);
 }
 async function stats(env,days) {
@@ -139,14 +145,14 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.2",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.3",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts and successes by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, allowlisted JSON-RPC codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {return {
   async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
     const u=new URL(req.url),p=u.pathname;
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.2"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.3"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -179,21 +185,28 @@ export function makeHandler(upstream=fetch) {return {
       }catch{return json({error:"Invalid or unavailable record"},400);}
     }
     if(!p.startsWith("/mcp/")||!clients.includes(p.slice(5)))return json({error:"Not found"},404);
-    if(req.method!=="POST")return new Response(null,{status:405,headers:{...base,allow:"POST"}});
-    if(req.headers.get("origin")&&req.headers.get("origin")!==u.origin)return json({error:"Origin not allowed"},403);
-    if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return json({error:"Expected JSON"},415);
-    let msg;try{msg=await body(req);}catch{return json({error:"Invalid or oversized JSON"},400);}
-    if(!msg||Array.isArray(msg)||typeof msg!=="object")return json({error:"Invalid message"},400);
-    const client=p.slice(5), actual=msg?.method==="tools/call"&&msg.jsonrpc==="2.0"&&Object.hasOwn(msg,"id");
+    const client=p.slice(5);
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
     const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
-     const started=Date.now();
+    const started=Date.now();
+    // Rejected transport/protocol traffic is separate from tool adoption. No raw values.
+    const failure=(reason,status,code=0)=>{
+      const quality={operation:"other",outcome:status===429?"rate_limited":"protocol_error",latency:safeLatency(Date.now()-started)};
+      ctx.waitUntil(record(env,{domain:OSF,client,kind:"protocol_request",success:false,qa,bot,quality,diagnostic:transportDiagnostic(reason,status,code)}).catch(()=>{}));
+    };
+    const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return json({error:message},status);};
+    if(req.method!=="POST"){failure("method_not_allowed",405);return new Response(null,{status:405,headers:{...base,allow:"POST"}});}
+    if(req.headers.get("origin")&&req.headers.get("origin")!==u.origin)return reject("origin_not_allowed",403,"Origin not allowed");
+    if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return reject("unsupported_media_type",415,"Expected JSON");
+    let msg;try{msg=await body(req);}catch(e){return e?.message==="too large"?reject("oversized_message",413,"Oversized JSON"):reject("invalid_json",400,"Invalid JSON",-32700);}
+    if(!object(msg))return reject("invalid_message",400,"Invalid message",-32600);
+    const actual=msg.method==="tools/call"&&msg.jsonrpc==="2.0"&&Object.hasOwn(msg,"id");
      const forwarded={"content-type":"application/json","accept":"application/json, text/event-stream"};
      for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
      // Synthetic health checks remain excluded at both gateway and upstream.
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
      let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
-     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success:false,qa,bot,quality,diagnostic}).catch(()=>{}));}return json({error:"Study Ledger upstream unavailable"},503);}
+     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success:false,qa,bot,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
      if(actual){
        let result,parseFailed=false;try{result=await response.clone().json();}catch{parseFailed=true;}
        const {quality,diagnostic}=diagnose(msg,response,result,Date.now()-started,parseFailed);
@@ -205,6 +218,12 @@ export function makeHandler(upstream=fetch) {return {
          const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
          return new Response(JSON.stringify({jsonrpc:"2.0",id:result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
        }
+     }else if(response.status!==202){
+       // Successful handshake/list/ping are not adoption; only their failures count.
+       let result;try{result=await response.clone().json();}catch{}
+       if(!response.ok) failure(response.status===429?"http_rate_limit":"upstream_http",response.status);
+       else if(object(result?.error)){const code=rpcCodes.has(result.error.code)?result.error.code:0;failure(code===-32602?"invalid_params":rpcReason(code),response.status,code);}
+       else if(!object(result)||result.jsonrpc!=="2.0"||!object(result.result)||result.id!==msg.id)failure("invalid_envelope",response.status);
      }
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
