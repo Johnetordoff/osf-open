@@ -30,6 +30,8 @@ def build(name, files):
 def main():
     base = {p:(ROOT/p).read_bytes() for p in ("LICENSE", "skills/review-study/SKILL.md")}
     cfg = json.loads((ROOT / "plugin.json").read_text())
+    if cfg["version"] != "0.3.0":
+        raise SystemExit("Historical archive generator. For 0.3.2 use releases/0.3.2/rebuild.py with a separate --out directory.")
     endpoint = json.loads((ROOT / "server.json").read_text())["remotes"][0]["url"]
     assert endpoint == "https://study-ledger-research.pages.dev/mcp"
     remote = {"type":"streamable-http", "url":endpoint,
