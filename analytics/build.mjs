@@ -5,7 +5,7 @@ const read=p=>readFile(resolve(root,p),"utf8");
 const [collector,adapter,osf,tools]=await Promise.all([read("analytics/collector.mjs"),read("study-ledger/chatgpt/worker.mjs"),read("study-ledger/chatgpt/osf.mjs"),read("study-ledger/tools.json")]);
 const head=adapter.split("const repo =")[0].replace(/^import .*;\n/gm,"");
 if(!head.includes("async function dispatch("))throw Error("Study Ledger adapter structure changed");
-let c=collector.replaceAll('version:"1.0.0"','version:"1.0.2"');
+let c=collector.replaceAll('version:"1.0.0"','version:"1.0.3"');
 const start=c.indexOf("let response;try{response=await upstream("),end=c.indexOf("    if(actual){",start);
 if(start<0||end<0)throw Error("Collector dispatch insertion point missing");
 c=c.slice(0,start)+`let response;
