@@ -48,23 +48,31 @@ class ClientTests(unittest.TestCase):
         self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools["result"]["tools"]))
         self.assertEqual(invalid["error"]["code"], -32602)
 
-    def test_plugin_variables_resolve_in_installed_copy(self):
+    def test_codex_remote_configuration(self):
+        self.assertEqual(read("plugin.json")["name"], "study-ledger")
+        self.assertEqual(read("plugin.json")["version"], "0.3.2")
+        self.assertEqual(read("mcp.json")["mcpServers"], {"osf-open": {
+            "type": "streamable-http",
+            "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/codex",
+            "extensions": {"com.openai": {"auth": {"type": "none"}}},
+        }})
+
+    def test_local_plugin_variables_resolve_in_installed_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             install = Path(tmp) / "Study Ledger"
             install.mkdir()
             for name in ("tools.json", "plugin.json", "server.py", "osf_api.py"):
                 shutil.copyfile(ROOT / name, install / name)
-            for manifest, config, variable in [
-                ("plugin.json", "mcp.json", "${PLUGIN_ROOT}"),
-                (".claude-plugin/plugin.json", ".claude-plugin/plugin.json", "${CLAUDE_PLUGIN_ROOT}"),
-                ("gemini-extension.json", "gemini-extension.json", "${extensionPath}"),
+            # These legacy local launchers ship separately from the remote client.
+            for manifest, variable in [
+                (".claude-plugin/plugin.json", "${CLAUDE_PLUGIN_ROOT}"),
+                ("gemini-extension.json", "${extensionPath}"),
             ]:
                 with self.subTest(manifest=manifest):
                     self.assertEqual(read(manifest)["name"], "study-ledger")
-                    self.assertEqual(read(manifest)["version"], read("plugin.json")["version"])
-                    launch = read(config)["mcpServers"]["osf-open"]
-                    self.assertEqual(launch["command"], "python3")
-                    self.assertEqual(launch["args"], [variable + "/server.py"])
+                    self.assertEqual(read(manifest)["version"], "0.3.0")
+                    launch = read(manifest)["mcpServers"]["osf-open"]
+                    self.assertEqual(launch, {"command": "python3", "args": [variable + "/server.py"]})
                     launch["args"] = [launch["args"][0].replace(variable, str(install))]
                     self.check_launch(launch, tmp)
 

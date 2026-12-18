@@ -55,6 +55,26 @@ printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"o
 
 For local HTTP clients, run `python3 server.py --http --port 8765` and send a JSON POST to `http://127.0.0.1:8765/mcp`. The development listener is loopback-only and rejects browser origins and nonlocal Host headers. Keep it local. For ChatGPT, see the [hosted adapter](chatgpt/README.md) or the [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
+## Check client packages offline
+
+The repository's Codex configuration uses the 0.3.2 HTTP route. The bundled
+0.3.0 Claude and Gemini launchers still use local Python over stdio.
+The test command above exercises both transports, checks the older shared
+endpoint in historical downloads, and rebuilds all four 0.3.2 ZIPs in a
+temporary directory for a byte comparison. See the
+[release record](releases/0.3.2/README.md) for native-client coverage.
+
+To reproduce the 0.3.2 archives from this directory, use a fresh output folder.
+
+```sh
+python3 -B releases/0.3.2/rebuild.py --out "$(mktemp -d)"
+```
+
+The optional standalone rebuild helper inside the extracted **0.3.2 DeepSeek
+ZIP** expects a `downloads` directory. Within that extracted copy, run
+`mkdir -p downloads` before `python3 -B clients/deepseek_release.py`. The
+checkout's historical generator refuses to overwrite published archives.
+
 ## Use the Python API client
 
 ```python

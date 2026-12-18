@@ -20,9 +20,8 @@ class ServerTests(unittest.TestCase):
         frames = [request("initialize", protocolVersion="2025-06-18"),
                   b'{"jsonrpc":"2.0","method":"notifications/initialized"}',
                   request("server/discover"), request("tools/list"), request("ping")]
-        root = Path(server.__file__).parent
-        cmd = json.loads((root / "mcp.json").read_text())["mcpServers"]["osf-open"]
-        script = cmd["args"][0].replace("${PLUGIN_ROOT}", str(root))
+        # mcp.json now describes the Codex HTTP route. Exercise the local CLI directly.
+        script = Path(server.__file__).resolve()
         result = subprocess.run([sys.executable, script], input=b"\n".join(frames) + b"\n",
                                 capture_output=True, check=True, timeout=10)
         ready, discovery, tools, pong = [json.loads(line)["result"] for line in result.stdout.splitlines()]
