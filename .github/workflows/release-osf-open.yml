@@ -1,0 +1,38 @@
+name: Attach verified OSF Open 0.3.0 downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-osf-open.yml']
+
+permissions: {}
+concurrency: osf-open-read-only-0-3-0
+jobs:
+  attach:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PIN: 4d983ba2ad496c42a20e94b04966e017b6338af8
+    steps:
+      - name: Verify the original tag and publish missing downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.3.0" --jq .object.sha)" = "$PIN"
+          files=(osf-open-chat.zip osf-open-claude.zip osf-open.mcpb osf-open.zip SHA256SUMS)
+          for file in "${files[@]}"; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$PIN/downloads/$file" -o "$file"
+          done
+          sha256sum -c SHA256SUMS
+          assets=$(gh release view v0.3.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          for file in "${files[@]}"; do
+            if ! grep -Fxq "$file" <<< "$assets"; then
+              gh release upload v0.3.0 "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.3.0/$file" -o "published-$file"
+            cmp "$file" "published-$file"
+          done
