@@ -46,3 +46,50 @@ test("production bundle retains rate ceiling and records excluded rate limits",a
  let last;for(let i=0;i<20;i++){writes.length=0;last=await search({query:"fixture"});if(last.status===429)break;}
  assert.equal(last.status,429);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["osf_search","qa","http_rate_limit",0,429]);
 });
+
+// Isolate the dispatcher's per-minute budget from the rate-limit test above.
+test("bundled OSF failures count once per tool request and the next lookup can recover", async t => {
+  const {default: gateway} = await import("./bundle.mjs?attempt-accounting");
+  const replies = [
+    () => { throw new DOMException("private timeout", "TimeoutError"); },
+    () => new Response("private malformed provider body"),
+    () => new Response(new Uint8Array(4 * 1024 * 1024 + 1)),
+    () => Response.json({data: [], links: {next: null}, meta: {total: 0}}),
+  ];
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    requests.push({url, options});
+    return replies.shift()();
+  });
+  for (const id of [1, 2, 3, 4]) {
+    const success = id === 4;
+    const pending = [];
+    writes.length = 0;
+    const request = new Request("https://example.com/mcp/registry", {
+      method: "POST", headers: {"content-type": "application/json"},
+      body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {
+        name: "osf_search", arguments: {kind: "project", query: "fixture", limit: 1},
+      }}),
+    });
+    const response = await gateway.fetch(request, env, {waitUntil: p => pending.push(p)});
+    await Promise.all(pending);
+    assert.equal(requests.length, id);
+    const {url, options} = requests.at(-1);
+    assert.equal(new URL(url).origin, "https://api.osf.io");
+    assert.equal(new URL(url).searchParams.get("filter[title][icontains]"), "fixture");
+    assert.ok(options.signal instanceof AbortSignal);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.id, id);
+    assert.equal(body.result.isError, !success);
+    if (id === 3) assert.equal(body.result._meta.diagnosticReason, "response_too_large");
+    const daily = writes.filter(x => x.sql.includes("INSERT INTO daily("));
+    assert.equal(daily.length, 1);
+    assert.deepEqual(daily[0].params.slice(2), ["registry", "tool_call", 1, Number(success), 0, 0]);
+    const quality = writes.filter(x => x.sql.includes("INSERT INTO quality_daily("));
+    assert.equal(quality.length, 1);
+    assert.equal(quality[0].params[4], success ? "success" : "tool_error");
+    assert.equal(writes.filter(x => x.sql.includes("INSERT INTO error_daily(")).length, success ? 0 : 1);
+    assert.doesNotMatch(JSON.stringify([body, writes]), /private timeout|private malformed provider body/);
+  }
+});
