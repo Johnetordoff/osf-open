@@ -178,6 +178,13 @@ def landing_url(value, hosts):
     if not isinstance(value, str) or len(value) > 1024:
         return None
     u = urlsplit(value)
+    # The canonical resolver accepts HTTPS for a legacy HTTP handle link.
+    # Only normalize a plain, recognized Handle identifier on its exact host;
+    # never upgrade or follow arbitrary university, signed or third-party URLs.
+    if (u.scheme == "http" and u.netloc == "hdl.handle.net" and
+            "hdl.handle.net" in hosts and not u.query and not u.fragment and
+            re.fullmatch(r"/[0-9]+(?:\.[0-9]+)*/[A-Za-z0-9._/-]+", u.path)):
+        u = u._replace(scheme="https")
     if u.scheme != "https" or u.netloc not in hosts or u.username or u.password:
         return None
     if u.query or u.fragment:
