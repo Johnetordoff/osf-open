@@ -33,9 +33,23 @@ ROUTES = {
 }
 
 
-def check_server(platform, configuration, expected):
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate field in release configuration")
+        result[key] = value
+    return result
+
+
+def check_server(platform, server, expected):
+    if platform not in ROUTES:
+        # URL-only integrations have no packaged client schema yet. Never
+        # qualify a manifest by finding the endpoint in arbitrary text.
+        if server != {"url": expected}:
+            raise ValueError(f"Expected a single {platform} URL setting")
+        return
     path, field, required = ROUTES[platform]
-    server = json.loads(configuration)
     try:
         for key in path:
             server = server[key]
@@ -52,8 +66,10 @@ def check(platform, configuration):
     if platform not in PLATFORMS:
         raise ValueError("Platform not qualified for this gateway")
     expected = f"{ORIGIN}/mcp/{platform}"
-    if platform in ROUTES:
-        check_server(platform, configuration, expected)
+    settings = json.loads(configuration, object_pairs_hook=unique_fields)
+    check_server(platform, settings, expected)
+    # Normalize JSON escapes so all embedded endpoints are checked.
+    configuration = json.dumps(settings, ensure_ascii=False)
     # Also reject mixed routes, even if the expected field is present.
     urls = set(MCP_URL.findall(configuration))
     if urls != {expected}:

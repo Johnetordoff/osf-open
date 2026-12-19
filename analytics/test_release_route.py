@@ -40,6 +40,30 @@ class ReleaseRouteTests(unittest.TestCase):
                 with self.subTest(platform=platform, data=data), self.assertRaises(ValueError):
                     gate.check(platform, json.dumps(data))
 
+    def test_url_only_platforms_require_an_explicit_unambiguous_setting(self):
+        for platform in set(gate.PLATFORMS) - gate.ROUTES.keys():
+            url = f"{gate.ORIGIN}/mcp/{platform}"
+            for data in ({"description": url}, {"url": url, "command": "python3"},
+                         {"url": "https://example.org", "notes": url}, [url], url):
+                with self.subTest(platform=platform, data=data), self.assertRaises(ValueError):
+                    gate.check(platform, json.dumps(data))
+            with self.assertRaises(ValueError):
+                gate.check(platform, url)
+
+    def test_duplicate_json_settings_are_rejected(self):
+        url = f"{gate.ORIGIN}/mcp/chatgpt"
+        text = json.dumps(configuration("chatgpt", url))
+        duplicate = text.replace('"url":', '"url": "https://example.org", "url":')
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            gate.check("chatgpt", duplicate)
+
+    def test_mixed_routes_are_checked_after_decoding_json(self):
+        data = configuration("chatgpt", f"{gate.ORIGIN}/mcp/chatgpt")
+        data["description"] = "https://example.org/mcp/other"
+        text = json.dumps(data).replace("example.org/", "example.org" + chr(92) + "/")
+        with self.assertRaises(ValueError):
+            gate.check("chatgpt", text)
+
     def test_claude_code_requires_a_single_http_transport(self):
         url = f"{gate.ORIGIN}/mcp/claude-code"
         for change in ({"type": "stdio"}, {"command": "python3"}, {"httpUrl": url}):
