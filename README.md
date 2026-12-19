@@ -67,14 +67,14 @@ For Claude Code, install directly from this repository’s marketplace.
 claude plugin install osf-open --marketplace Johnetordoff/osf-open
 ```
 
-## Choose a download
+## Original OSF Open downloads (v0.3.0)
 
 [Get the v0.3.0 prototype and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/v0.3.0). Use one package for your client.
 
 | Where you want to use it | Download | Get started |
 | --- | --- | --- |
-| ChatGPT chat | [ChatGPT ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
-| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
+| ChatGPT chat | [ChatGPT ZIP (OSF Open 0.3.0)](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
+| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP (OSF Open 0.3.0)](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
 | Claude Desktop tools | [Desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) | Open the MCPB with Claude Desktop and review the install prompt. This package provides the four research tools alone. |
 | Local MCP clients | [Portable ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.zip) | Unzip, then run the included `server.py` with Python 3.12 or newer over stdio. See below. |
 
