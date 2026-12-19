@@ -371,6 +371,12 @@ function safeLink(link) {
   }
 }
 
+function preregLink(value) {
+  // Normalize only OSF registration DOIs. Never follow the supplied link.
+  return plain(value) && /^10\.17605\/osf\.io\/[a-z0-9]{5,12}\/?$/i.test(value)
+    ? "https://doi.org/" + value : value;
+}
+
 function record(item, kind, detail) {
   const id = item?.id,
     a = item?.attributes,
@@ -406,7 +412,8 @@ function record(item, kind, detail) {
 
   for (const key of ["data_links", "prereg_links"]) {
     if (!Array.isArray(a[key])) continue;
-    data[key] = a[key].slice(0, 10).filter(safeLink);
+    const candidates = a[key].slice(0, 10);
+    data[key] = (key === "prereg_links" ? candidates.map(preregLink) : candidates).filter(safeLink);
     if (data[key].length !== a[key].length) data.truncated = true;
   }
   if (object(a.registration_responses)) {
