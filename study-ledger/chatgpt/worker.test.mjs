@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "./worker.mjs";
 import tools from "../tools.json" with { type: "json" };
+import pagination from "../tests/pagination.json" with { type: "json" };
 
 const endpoint = "https://example.org/mcp";
 const json = { "content-type": "application/json" };
@@ -76,6 +77,18 @@ test("private keys, arbitrary targets, unexpected inputs and path traversal stay
   }
   assert.equal((await call("osf_delete", ref)).error.code, -32602);
   assert.equal(calls.length, 0);
+});
+
+test("pagination totals match direct and public Python clients", async (t) => {
+  const calls = fake(t, ...pagination.map(([fields]) => ({
+    data: [], ...fields, links: { ...fields.links, next: "https://example.invalid/private" },
+  })));
+  for (const [, expected] of pagination) {
+    const { result } = await call("osf_search", { kind: "registration", query: "plan" });
+    assert.equal(result.structuredContent.total, expected);
+    assert.equal(result.structuredContent.next_page, 2);
+  }
+  assert.equal(calls.length, pagination.length);
 });
 
 test("title search encodes special characters and never follows links.next", async (t) => {
