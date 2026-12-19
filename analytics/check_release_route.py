@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 ORIGIN = "https://open-scholarship-analytics.john-e-tordoff.workers.dev"
 PLATFORMS = (
@@ -57,7 +57,7 @@ def check(platform, configuration):
     # Also reject mixed routes, even if the expected field is present.
     urls = set(MCP_URL.findall(configuration))
     if urls != {expected}:
-        raise ValueError(f"Expected only {expected}; found {sorted(urls)}")
+        raise ValueError(f"Unexpected or missing MCP route for {platform}. Expected only {expected}")
     return expected
 
 
@@ -77,7 +77,7 @@ def main():
     for artifact in args.configuration:
         try:
             expected = check(args.platform, read_configuration(artifact))
-        except (ValueError, OSError, KeyError) as error:
+        except (ValueError, OSError, KeyError, BadZipFile) as error:
             parser.exit(1, f"FAIL {artifact}: {error}\n")
         print(f"PASS {artifact}: {expected}")
 
