@@ -111,7 +111,9 @@ python3 osf_check.py check
 | `osf_contributors` | `kind`, `identifier` | Contributor names in OSF order, profile links where available and bibliographic credit. |
 | `osf_files` | `kind`, `identifier` | OSF Storage file and folder metadata. Pass a returned `folder_id` to browse a subfolder. |
 
-Use `project`, `registration`, or `preprint` for `kind`. Supply an OSF ID, versioned preprint ID such as `6sbgu_v2`, or clean public OSF URL as the identifier. Omit query strings and fragments. An unversioned preprint can resolve to a specific version. Cite the returned version.
+Use `project`, `registration`, or `preprint` for `kind`. Supply a public OSF ID, a versioned preprint ID such as `6sbgu_v2`, or a clean OSF record link. Cite the returned preprint version.
+
+In the current source checkout, you can also pass a search result’s `api_url` directly to `osf_fetch`, `osf_files`, or `osf_contributors`. Keep the same `kind`. For a registration, you can paste an OSF DOI such as `10.17605/OSF.IO/H79WS` or its `https://doi.org/` link. Omit credentials, query strings and fragments. Older downloads may require the record ID.
 
 Lists accept `limit` from 1 to 10 and `page` from 1 to 1,000. Search defaults to five results and the other lists default to ten. Continue with `next_page` and keep the other arguments unchanged. `total` is OSF's count when available. `omitted` counts unavailable or skipped records on the returned page. Pages can change as OSF updates.
 

@@ -78,6 +78,43 @@ test("private keys, arbitrary targets, unexpected inputs and path traversal stay
   assert.equal(calls.length, 0);
 });
 
+test("typed record URLs and registration DOIs resolve to public API paths", async (t) => {
+  const base = "https://api.osf.io/v2/";
+  const cases = [
+    ["project", base + "nodes/abc12/", "nodes", "abc12"],
+    ["registration", base + "registrations/PG3NY", "registrations", "pg3ny"],
+    ["preprint", base + "preprints/paper_v1/", "preprints", "paper_v1"],
+    ["registration", "10.17605/OSF.IO/PG3NY", "registrations", "pg3ny"],
+    ["registration", "https://doi.org/10.17605/osf.io/pg3ny/", "registrations", "pg3ny"],
+  ];
+  const calls = fake(t, ...cases.map(([, , type, id]) => ({ data: { ...record(id), type } })));
+  for (const [kind, identifier, , id] of cases) {
+    const { result } = await call("osf_fetch", { kind, identifier });
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.id, id);
+  }
+  assert.deepEqual(calls.map((c) => c.url), cases.map(([, , type, id]) => base + type + "/" + id + "/"));
+});
+
+test("wrong record kinds and noncanonical API links or DOIs stay local", async (t) => {
+  const calls = fake(t);
+  const link = "https://api.osf.io/v2/nodes/abc12/";
+  const doi = "10.17605/OSF.IO/abc12";
+  for (const [kind, identifier] of [
+    ["registration", link], ["project", doi], ["preprint", doi],
+    ["project", link + "?view_only=secret"], ["project", link + "#secret"],
+    ["project", link.replace("api.", "user@api.")],
+    ["project", link.replace("osf.io", "osf.io.example")],
+    ["registration", doi + "_v1"], ["registration", doi + "?token=secret"],
+    ["registration", doi.replace("17605", "31234")],
+  ]) {
+    const { result } = await call("osf_fetch", { kind, identifier });
+    assert.equal(result.isError, true);
+    assert.ok(!JSON.stringify(result).includes("secret"));
+  }
+  assert.equal(calls.length, 0);
+});
+
 test("title search encodes special characters and never follows links.next", async (t) => {
   const calls = fake(t, {
     data: [record(), record("def34", { public: false })],

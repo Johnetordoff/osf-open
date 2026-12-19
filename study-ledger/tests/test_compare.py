@@ -32,6 +32,22 @@ def run_pair(a, b):
 
 
 class Compare(unittest.TestCase):
+    def test_compare_accepts_registration_doi_and_typed_preprint(self):
+        link = "https://api.osf.io/v2/registrations/abc12/"
+        args = {"registration": "10.17605/OSF.IO/ABC12",
+                "preprint": "https://api.osf.io/v2/preprints/PPR12_v2"}
+        with patch("osf_api._read", side_effect=[plan(), paper(prereg_links=[link])]) as read:
+            reply = server.call({"name": "osf_compare", "arguments": args})
+        self.assertFalse(reply["isError"])
+        self.assertEqual(reply["structuredContent"]["matching_prereg_link"], link)
+        self.assertEqual([c.args[0] for c in read.call_args_list],
+                         ["registrations/abc12/", "preprints/ppr12_v2/"])
+
+        with patch("osf_api._read") as read:
+            with self.assertRaises(osf_api.OSFError):
+                osf_api.compare(args["registration"], link)
+            read.assert_not_called()
+
     def test_bare_registration_doi_matches_public_client(self):
         bare = "10.17605/OSF.IO/PG3NY"
         for link in (bare, bare[:-1] + "A", bare + "?x=1", bare + "_v1", None):

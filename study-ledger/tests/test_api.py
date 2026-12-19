@@ -184,6 +184,46 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(self.open.call_args.args[0].full_url,
                              f"https://api.osf.io/v2/{endpoint}/{guid}/")
 
+    def test_returned_api_urls_round_trip_for_each_kind(self):
+        for kind, endpoint, guid in [("project", "nodes", "abc12"),
+                                     ("registration", "registrations", "abc12"),
+                                     ("preprint", "preprints", "abc12_v2")]:
+            with self.subTest(kind=kind):
+                self.reply([row(endpoint, guid)])
+                hit = api.search(kind, "example")["results"][0]
+                self.reply(row(endpoint, guid))
+                self.assertEqual(api.fetch(kind, hit["api_url"])["id"], guid)
+                self.assertEqual(self.open.call_args.args[0].full_url,
+                                 f"https://api.osf.io/v2/{endpoint}/{guid}/")
+
+    def test_registration_doi_only_requests_the_public_record(self):
+        for value in ("10.17605/OSF.IO/ABC12", "https://doi.org/10.17605/osf.io/abc12/"):
+            with self.subTest(value=value):
+                self.open.reset_mock()
+                self.reply(row())
+                api.fetch("registration", value)
+                self.open.assert_called_once()
+                self.assertEqual(self.open.call_args.args[0].full_url,
+                                 "https://api.osf.io/v2/registrations/abc12/")
+
+    def test_invalid_typed_urls_and_dois_stay_local(self):
+        link = "https://api.osf.io/v2/registrations/abc12/"
+        doi = "10.17605/OSF.IO/abc12"
+        for kind, value in [
+                ("project", link), ("preprint", link), ("project", doi), ("preprint", doi),
+                ("registration", link + "?view_only=hidden"), ("registration", link + "#hidden"),
+                ("registration", link.replace("api.", "user@api.")),
+                ("registration", link.replace("osf.io", "osf.io.example")),
+                ("registration", link.replace("abc12", "abc12_v1")),
+                ("preprint", "https://api.osf.io/v2/preprints/abc12_v0/"),
+                ("registration", doi + "_v1"), ("registration", doi + "?token=hidden"),
+                ("registration", doi.replace("17605", "31234"))]:
+            with self.subTest(kind=kind, value=value):
+                with self.assertRaises(api.OSFError) as error:
+                    api.fetch(kind, value)
+                self.assertNotIn("hidden", str(error.exception))
+        self.open.assert_not_called()
+
     def test_unsafe_urls_and_listing_parameters_never_leave_client(self):
         for value in ["http://osf.io/abc12", "https://user@osf.io/abc12", "https://osf.io:443/abc12",
                       "https://osf.io/abc12?view_only=private", "https://osf.io/abc12#secret",

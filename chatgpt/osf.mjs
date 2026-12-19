@@ -60,7 +60,8 @@ function valid(kind, id) {
   return plain(id) && (kind === "preprint" ? versioned : guid).test(id);
 }
 function recordId(kind, input) {
-  const message = "Use a public OSF ID or clean https://osf.io/ record link without private keys.";
+  const message = "Use a public OSF ID, matching OSF record or API link, or OSF registration DOI. " +
+    "Omit credentials, queries and fragments.";
   check(plain(input) && input.length <= 512, message);
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
@@ -68,7 +69,12 @@ function recordId(kind, input) {
       /^https:\/\/osf\.io\/(?:(?:registrations|registries\/[a-z0-9_-]+)\/)?([a-z0-9]+)(?:\/overview)?\/?$/i,
     preprint: /^https:\/\/osf\.io\/(?:preprints\/[a-z0-9_-]+\/)?([a-z0-9_]+)\/?$/i,
   };
-  const id = paths[kind].exec(input)?.[1] ?? input;
+  const typed = /^https:\/\/api\.osf\.io\/v2\/(nodes|registrations|preprints)\/([a-z0-9_]+)\/?$/i.exec(input);
+  if (typed) check(typed[1].toLowerCase() === collections[kind], message);
+  const doi = kind === "registration"
+    ? /^(?:https:\/\/doi\.org\/)?10\.17605\/osf\.io\/([a-z0-9]{5,12})\/?$/i.exec(input)
+    : null;
+  const id = typed?.[2] ?? doi?.[1] ?? paths[kind].exec(input)?.[1] ?? input;
   check(valid(kind, id), message);
   return id.toLowerCase();
 }
