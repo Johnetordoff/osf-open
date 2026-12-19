@@ -305,7 +305,8 @@ export function makeHandler(upstream=fetch) {return {
         if (write) ctx.waitUntil(write.catch(() => {}));
         if (diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
-          return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
+          return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
+            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier exactly as returned by osf_search; check tools/list for optional fields."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
         }
       }
     }

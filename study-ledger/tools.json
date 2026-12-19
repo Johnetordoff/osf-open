@@ -72,7 +72,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         }
       },
       "required": [
@@ -114,7 +114,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "folder_id": {
           "type": "string",
@@ -174,7 +174,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "limit": {
           "type": "integer",
@@ -220,13 +220,13 @@
           "type": "string",
           "minLength": 5,
           "maxLength": 512,
-          "description": "Public registration ID or clean OSF link. Omit all private keys."
+          "description": "Public registration ID, clean OSF link, canonical typed OSF API URL or OSF registration DOI. Omit all private keys."
         },
         "preprint": {
           "type": "string",
           "minLength": 5,
           "maxLength": 512,
-          "description": "Public preprint ID or clean OSF link. Omit all private keys."
+          "description": "Exact public preprint ID (retain the version), clean OSF link or canonical typed OSF API URL. Omit all private keys."
         }
       },
       "required": [

@@ -534,3 +534,31 @@ test("valid dates on unrelated records are not an interpretable timeline", async
   const same=(await call("osf_compare",pair)).result.structuredContent;
   assert.equal(same.chronology_status,"same_calendar_day");
 });
+
+test("canonical typed API links and registration DOI resolve exact public records",async t=>{
+  const calls=fake(t,{data:record()},plan(),paper());
+  for(const [kind,identifier] of [["project","https://api.osf.io/v2/nodes/abc12/"],["registration","https://doi.org/10.17605/OSF.IO/abc12"],["preprint","https://api.osf.io/v2/preprints/ppr12_v2/"]]){
+    assert.equal((await call("osf_fetch",{kind,identifier})).result.isError,false);
+  }
+  assert.deepEqual(calls.map(c=>c.url),["https://api.osf.io/v2/nodes/abc12/","https://api.osf.io/v2/registrations/abc12/","https://api.osf.io/v2/preprints/ppr12_v2/"]);
+});
+test("wrong kind, unsafe API URLs and protected or missing records are never silently substituted",async t=>{
+  const calls=fake(t,...[401,403,404,410].map(status=>new Response("private fixture",{status})));
+  for(const identifier of ["https://api.osf.io/v2/preprints/abc12/","https://api.osf.io/v2/nodes/abc12/?view_only=secret","https://api.osf.io.evil/v2/nodes/abc12/"]){
+    assert.equal((await call("osf_fetch",{kind:"project",identifier})).result.isError,true);
+  }
+  assert.equal(calls.length,0);
+  for(let i=0;i<4;i++){
+    const r=(await call("osf_fetch",{kind:"project",identifier:"abc12"})).result;
+    assert.equal(r.isError,true);assert.equal(r._meta.diagnosticReason,"record_unavailable");assert.ok(!JSON.stringify(r).includes("private fixture"));
+  }
+  assert.equal(calls.length,4);
+});
+test("unavailable relationship and comparison stage returns corrective guidance",async t=>{
+  const missing=()=>new Response("private",{status:404});
+  fake(t,{data:record()},missing(),{data:record()},missing(),missing(),plan(),missing());
+  for(const [name,args,expected] of [["osf_files",ref,"directory"],["osf_contributors",ref,"contributor listing"],["osf_compare",pair,"registration for comparison"],["osf_compare",pair,"preprint for comparison"]]){
+    const r=(await call(name,args)).result;
+    assert.equal(r.isError,true);assert.equal(r._meta.diagnosticReason,"record_unavailable");assert.ok(r.content[0].text.includes(expected));
+  }
+});

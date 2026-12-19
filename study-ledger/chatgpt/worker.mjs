@@ -74,7 +74,7 @@ async function dispatch(req) {
       break;
     }
     default:
-      return error(-32601, "Method not found");
+      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call for the advertised read-only tools.");
   }
   return { jsonrpc: "2.0", id, result };
 }
