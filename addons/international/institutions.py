@@ -72,13 +72,15 @@ def get(url):
         raise ValueError("Unknown public metadata endpoint")
     req = Request(url, headers={"Accept": "application/json", "User-Agent": UA}, method="GET")
     try:
-        with build_opener(NoRedirect()).open(req, timeout=12) as response:
+        with build_opener(NoRedirect()).open(req, timeout=20 if root == PKU_FETCH else 12) as response:
             if response.status != 200:
                 raise AdapterError(f"Provider HTTP {response.status}")
             data = response.read(MAX_BYTES + 1)
     except HTTPError as e:
         raise AdapterError(f"Provider HTTP {e.code}; stop, do not retry or bypass") from None
-    except (URLError, TimeoutError, OSError):
+    except (URLError, OSError) as error:
+        if isinstance(getattr(error, "reason", error), TimeoutError):
+            raise AdapterError("Provider timed out; no retries") from None
         raise AdapterError("Provider unavailable; no retries") from None
     if len(data) > MAX_BYTES:
         raise AdapterError("Metadata response too large")
