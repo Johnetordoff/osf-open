@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.5
+# Open Scholarship Analytics 1.2.6
 Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -77,7 +77,7 @@ The gateway forwards server-sent events immediately. A separate observer reads t
 
 ## Hourly public tool checks (1.2.5)
 
-Apply `analytics/checks.sql` and the additive `analytics/checks-history.sql` once per D1 database. Deploy the Worker before replacing the daily trigger with a single `17 * * * *` trigger. All five tools run at minute 17 of each UTC hour. Only the 03:17 UTC tick runs the existing 35-day cleanup. The Worker accepts the original `17 3 * * *` trigger during rollout. Restore that daily trigger before rolling back to a version without hourly routing.
+Apply `analytics/checks.sql` and the additive `analytics/checks-history.sql` once per D1 database. Deploy the Worker before replacing the daily trigger with a `17 * * * *` trigger. All five tools run at minute 17 of each UTC hour. Only the 03:17 UTC tick runs the existing 35-day cleanup. The Worker accepts the original `17 3 * * *` trigger during rollout. Restore that daily trigger before rolling back to a version without hourly routing.
 
 Each hourly check writes a private `registry_check_history` entry containing its scheduled UTC time and five pass/fail flags. The table holds up to 168 slots, one per hour of the week. A later week reuses the slot. Duplicate deliveries for the same tick preserve its first result, and manual checks update only the latest public snapshot. Review failures in timestamp order and check for gaps. A missing hour is unverified. No raw content or user information enters the history table.
 
@@ -86,3 +86,11 @@ The scheduled job invokes the bundled registry handler in process. It checks mat
 `GET /checks.json` serves only the latest check time in UTC and five booleans. It never launches research queries. When the snapshot is missing or malformed, it returns HTTP 503 and six null fields. The public pages expire results after 90 minutes. A changed public record can fail a check. Review the original record before changing any fixture. The hourly job checks application behavior inside the Worker. Run the external probe below after a release to cover HTTP and client discovery as well.
 
 Run `bash scripts/check_offline.sh` with Node 24 and Python 3.12+. After deployment, run `python3 analytics/verify-registry.py`, then `python3 analytics/verify-recovery.py`. Verify the excluded traffic class and unchanged adoption counts. Keep the previous Worker deployment available for rollback. For a snapshot failure check the migration and trigger, then rerun the same public checks. Never set a successful result by hand or erase failed calls.
+
+## Framework checks (1.2.6)
+
+Apply `review.sql` and `framework.sql` in order. Keep the 17-minute registry trigger, then deploy and add `4,9,14,20 * * * *` as a second trigger. Roll back by removing only the second trigger and restoring the previous version. Never drop history on rollback.
+
+Each hour the worker checks Projects database readiness and its signed-out OAuth form, the OSF Open example and the Framework homepage. Every other gateway route gets discovery and a public record check using the same in-process dispatcher and rate limit as user requests. The legacy Pages endpoint receives those checks over HTTPS. After a release use `node analytics/verify-framework.mjs` to test the deployed routes over HTTPS outside the scheduled windows. Allow two lookup windows. This proves route behavior. Each host's native workflow, signed-in access and private file restoration require independent evidence.
+
+The private `framework_check_history` table retains seven days per integration. Check scheduled times, the expected set from `frameworkGroup` and the five registry results independently. The public tool panel reports the registry checks only. Neither a missing receipt nor a rejected permission request confers a passing result.

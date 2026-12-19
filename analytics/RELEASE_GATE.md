@@ -33,7 +33,7 @@ Every change to the native fetch adapter or measured routes must exercise a malf
 
 ## Failure review and regression coverage
 
-Run the content probes at minute 17 of each hour. The separate failure review starts at minute 25. Install the additive `checks.sql`, `checks-history.sql` and `review.sql` migrations in that order. The reviewer reads private `osf_review_pending`, `osf_review_run`, `registry_checks` and the scheduled history. Compare actual tool outcomes and diagnostics as well as check results. Audit gaps in either stream. The rolling history holds seven days. A missed or stale signal is unverified.
+Run the registry probes at minute 17 and the other integration probes at minutes 4, 9, 14 and 20 of each hour. The separate failure review starts at minute 25. Install the additive `checks.sql`, `checks-history.sql` `review.sql` and `framework.sql` migrations in that order. The reviewer reads private `osf_framework_pending`, `osf_review_run`, `registry_checks` and the scheduled history. Compare actual tool outcomes and diagnostics as well as check results. Audit gaps in either stream. The rolling history holds seven days. A missed or stale signal is unverified.
 
 * Use the `total` rows for the number of unsuccessful non-test tool calls. The other rows describe overlapping observations. Tool outcomes and diagnostics retain separate traffic classes. Transport rejections may have a diagnostic without a tool call. Check failures can include incorrect content in an otherwise successful response.
 * Diagnose new failures immediately. For each distinct failure add a deterministic regression case that fails before the fix, passes after it and runs in CI. For identical recurrences rerun that test and add coverage for any new variation. If the original inputs were never retained, use a sanitized equivalent and state the limitation. Assert rejection and valid recovery for necessary denials. Never test with private content or write research data.
@@ -41,7 +41,7 @@ Run the content probes at minute 17 of each hour. The separate failure review st
 * Record the review time and remaining signal groups after a successful scan. Preserve all raw counters. Never report a healthy service based solely on an empty queue.
 
 ```sql
-SELECT * FROM osf_review_pending ORDER BY day,source,client,operation;
+SELECT * FROM osf_framework_pending ORDER BY day,source,client,operation;
 -- Per verified signal only
 INSERT INTO osf_reviewed(signal,reviewed,evidence) VALUES (?,?,?)
 ON CONFLICT(signal) DO UPDATE SET
@@ -49,7 +49,18 @@ ON CONFLICT(signal) DO UPDATE SET
 WHERE osf_reviewed.reviewed < excluded.reviewed;
 
 INSERT INTO osf_review_run(id,checked_at,pending_groups)
-VALUES(1,CURRENT_TIMESTAMP,(SELECT COUNT(*) FROM osf_review_pending))
+VALUES(1,CURRENT_TIMESTAMP,(SELECT COUNT(*) FROM osf_framework_pending))
 ON CONFLICT(id) DO UPDATE SET
   checked_at=excluded.checked_at,pending_groups=excluded.pending_groups;
 ```
+
+## Hourly integration review
+
+At every review, inspect all scheduled results since the last completed scan with overlap. Reconcile the current catalog and deployment inventory. Include new integrations when they ship. Every new release must supply an excluded read-only probe, a deterministic offline test, a known failure and recovery case, a private receipt and explicit limits on what was tested.
+
+* Check the registry and all four groups from `framework.mjs`. Match names as well as counts. Investigate gaps immediately, including a missing latest result or an empty history for a deployed route. A missing result is never a pass. Compare with failure counters and check the affected route over HTTPS.
+* Check Projects readiness, sign-in page, privacy-safe Render response codes and deployment revision. Exercise GitHub, Harvard Dataverse, Zenodo and NYU through the actual Projects adapters with public fixtures in a disposable local workspace. Check private OAuth, automatic restoration and file access separately using authorized test evidence. Never retry a live write or reset an owner session.
+* Run `python3 -I -B analytics/provider_checks.py` for Zenodo and EU, OpenAIRE, Tokyo, Kyoto, the API Kit and OpenOSF public file metadata. Test both editors in sandbox mode only. Verify native app results and the dashboard access boundary. Keep offline coverage for local packages, prototypes, unavailable hosts and restricted operations. Respect upstream backoff.
+* Use the same per-defect test, fix, deployment, verification and acknowledgment rules for every integration. Keep failed and unverified results distinct. Carry unresolved failures forward even after the next check passes. Never persist payloads, identifiers, credentials or free-form provider errors.
+
+Additional reviewer checks can use the same history table with fixed labels prefixed by `projects-`, `provider-` or `native-`. Bind the name, UTC hour modulo 168, actual ISO UTC time, phase (adapter, sandbox or offline), HTTP code (0 when none), and fixed result (pass, http, network, schema, protocol, content or unverified). Use the first result per hour and never overwrite it on retry. Record the successful recovery as evidence in the review ledger.

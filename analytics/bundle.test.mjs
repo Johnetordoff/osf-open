@@ -4,6 +4,7 @@ import app from "./bundle.mjs";
 // Keep the Registry recoveries in both existing exact-bundle CI jobs.
 import "./registry-recovery.test.mjs";
 import "./checks.test.mjs";
+import "./framework.test.mjs";
 const writes=[];
 const env={QA_TOKEN:"test",DB:{prepare(sql){return {bind(...params){return {sql,params}}}},async batch(s){writes.push(...s)}}};
 async function call(method,params,id=1,client="registry"){

@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import app, {clients} from "./bundle.mjs?all-integrations";
+import {frameworkCron, frameworkGroup, checkIntegration} from "./framework.mjs";
+const tools = ["osf_search","osf_fetch","osf_contributors","osf_files","osf_compare"].map(name=>({
+  name, annotations:{readOnlyHint:true,destructiveHint:false}, inputSchema:{type:"object"}
+}));
+function reply(msg, transform = () => {}) {
+  const record = {id:"4827u",kind:"project",title:"fixture",withdrawn:false};
+  const obj = {jsonrpc:"2.0",id:msg.id,result:msg.method==="tools/list" ? {tools:structuredClone(tools)} :
+    {isError:false,structuredContent:record,content:[{type:"text",text:JSON.stringify(record)}]}};
+  transform(obj);
+  return Response.json(obj);
+}
+
+test("scheduled bundle checks every route once per hour and excludes checks from adoption",async t=>{
+  const history=[], writes=[], calls=[], pages=[];
+  const DB={async batch(rows){writes.push(...rows);},prepare(sql){return {bind:(...params)=>({
+    sql,params,run:async()=>{assert.match(sql,/INSERT INTO framework_check_history/);
+      assert.match(sql,/excluded.checked_at>framework_check_history.checked_at/);
+      history.push(params);}
+  })}}};
+  t.mock.method(globalThis,"fetch",async req=>{
+    if (!(req instanceof Request)) {
+      calls.push(req);
+      return Response.json({data:{id:"4827u",type:"nodes",attributes:{public:true,title:"fixture"}}});
+    }
+    pages.push([req.url,req.method]);
+    assert.equal(req.redirect,"manual");
+    assert.match(req.headers.get("user-agent"),/healthcheck/);
+    assert.equal(req.headers.has("authorization")||req.headers.has("cookie"),false);
+    if (req.url==="https://study-ledger-research.pages.dev/mcp") return reply(await req.json());
+    if (req.url==="https://osf.openscholarshipframework.org/healthz/") return new Response("OK\n");
+    if (req.url==="https://osf.openscholarshipframework.org/") return new Response(
+      '<form method="post" action="/oauth/start/"><input name="csrfmiddlewaretoken">Sign in with OSF UAT1 · Sign in without GitHub</form>');
+    if (req.url==="https://osf-open-research.johnetordoff.chatgpt.site/example")
+      return new Response("The preprint links to this registration. 18 calendar days");
+    if (req.url==="https://openscholarshipframework.org/") return new Response(
+      '<p id="checks-score">osf-open-research.johnetordoff.chatgpt.site/checks</p>');
+    throw Error("Unexpected route");
+  });
+  for(const minute of [4,9,14,20]){
+    const promises=[];
+    const scheduledTime=Date.UTC(2026,11,19,3,minute);
+    const group = frameworkGroup(clients,minute);
+    assert.ok(group.length<=5);
+    await app.scheduled({cron:frameworkCron,scheduledTime},{DB},{waitUntil:p=>promises.push(p)});
+    await Promise.all(promises);
+    const rows=history.filter(row=>row[2]===new Date(scheduledTime).toISOString());
+    assert.deepEqual(rows.map(row=>row[0]).sort(),group.sort());
+    for(const row of rows) assert.deepEqual(row.slice(4),[200,"pass"],row[0]);
+  }
+  assert.equal(history.length,19);
+  assert.equal(new Set(history.map(row=>row[0])).size,history.length);
+  assert.equal(pages.filter(([,method])=>method==="POST").length,2);
+  assert.equal(calls.length,14);
+  assert.ok(calls.every(url=>new URL(url).pathname==="/v2/nodes/4827u/"));
+  assert.ok(!writes.some(row=>row.sql.includes("DELETE ")));
+  const events=writes.filter(row=>row.sql.includes("INSERT INTO daily("));
+  assert.deepEqual(events.map(row=>row.params[2]).sort(),clients.filter(c=>c!=="registry").sort());
+  for(const row of events) assert.deepEqual(row.params.slice(3),["tool_call",0,0,0,1]);
+  assert.doesNotMatch(JSON.stringify({writes,history}),/fixture|4827u|csrfmiddlewaretoken/);
+});
+
+test("HTTP 200 cannot hide a broken discovery contract or a wrong record",async()=>{
+  for (const [phase,reason,mutate] of [
+    ["discovery","schema",o=>o.result.tools.pop()],
+    ["discovery","schema",o=>o.result.tools[0].annotations.readOnlyHint=false],
+    ["record","protocol",o=>o.id="wrong"],
+    ["record","protocol",o=>o.error={code:-32602}],
+    ["record","content",o=>o.result.isError=true],
+    ["record","content",o=>o.result.structuredContent.id="other"],
+    ["record","content",o=>o.result.content[0].text="unexpected"],
+  ]) {
+    const handler=async req=>reply(await req.json(),obj=>{if(obj.id==="framework-"+phase)mutate(obj);});
+    assert.deepEqual(await checkIntegration("codex",handler,{}),{name:"codex",phase,status:200,reason});
+  }
+  assert.equal((await checkIntegration("codex",async req=>reply(await req.json()),{})).reason,"pass");
+});
+
+test("Projects rejects redirects, outage pages and oversized or missing content and can recover",async()=>{
+  for (const [reason,respond] of [
+    ["http",()=>new Response(null,{status:302})],
+    ["http",()=>new Response("OK",{status:503})],
+    ["content",()=>new Response("<html>Unavailable</html>")],
+    ["content",()=>new Response("OK"+" ".repeat(256*1024))],
+    ["network",()=>{throw Error("private");}],
+    ["pass",()=>new Response("OK")],
+  ]) {
+    const outcome=await checkIntegration("projects-readiness",null,{},respond);
+    assert.equal(outcome.reason,reason);
+    assert.doesNotMatch(JSON.stringify(outcome),/private/);
+  }
+  const partial=await checkIntegration("projects-sign-in",null,{},()=>new Response('Sign in with OSF UAT1'));
+  assert.equal(partial.reason,"content");
+});

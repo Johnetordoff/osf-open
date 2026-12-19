@@ -1,0 +1,118 @@
+"""Offline regression tests. No provider connections, account access or file contents."""
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location("provider_checks", Path(__file__).with_name("provider_checks.py"))
+qa = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(qa)
+
+
+def indexed_work(url):
+    for work, source, landing in qa.WORKS.values():
+        if url == f"https://api.openalex.org/works/{work}?select=id%2Cdisplay_name%2Cpublication_year%2Clocations":
+            return {"id": "https://openalex.org/" + work, "display_name": "Example",
+                    "locations": [{"source": {"id": "https://openalex.org/" + source},
+                                   "landing_page_url": landing}]}
+    raise AssertionError("Unexpected upstream or query")
+
+
+class ProviderChecks(unittest.TestCase):
+    def setUp(self):
+        self.zenodo = self.enterContext(patch.object(qa.zenodo, "request_json", return_value={
+            "id": 25233199, "metadata": {"title": "Example", "doi": "10.5281/zenodo.25233199",
+                                          "communities": [{"id": "eu"}]}}))
+        self.graph = self.enterContext(patch.object(qa.openaire, "request_json", return_value={
+            "id": qa.GRAPH_ID, "mainTitle": "Example",
+            "pids": [{"scheme": "doi", "value": "10.5281/zenodo.13856044"}]}))
+        self.index = self.enterContext(patch.object(qa.institutions, "get", side_effect=indexed_work))
+        self.kit = self.enterContext(patch.object(qa.subprocess, "run", return_value=SimpleNamespace(
+            returncode=0, stdout=json.dumps({"id": "h79ws", "title": "Example", "kind": "registration",
+                                            "withdrawn": False, "date_registered": "2024-01-01"}))))
+        self.files = self.enterContext(patch.object(qa, "OSF"))
+        self.project = self.files.return_value.__enter__.return_value.project.return_value
+        self.project.id = "ezcuj"
+        self.project.attributes = {"public": True}
+        self.item = SimpleNamespace(id="553e69248c5e4a219919ea54", name="OSC2012.pdf",
+                                    provider="osfstorage", size=216945)
+        self.project.storage.return_value.resolve.return_value = self.item
+
+    def report(self, exit_code):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(qa.main(), exit_code)
+        self.assertNotIn("sensitive", output.getvalue())
+        return json.loads(output.getvalue())
+
+    def test_fixed_routes_and_separate_gates(self):
+        report = self.report(0)
+        self.assertEqual(report["live"], dict.fromkeys(
+            ("zenodo", "eu", "openaire", "utokyo", "kyoto", "api_kit", "openosf_files"), "passed"))
+        self.assertIn("pku", report["gated"])
+        self.zenodo.assert_called_once_with("https://zenodo.org/api/records/25233199")
+        self.graph.assert_called_once_with("https://api.openaire.eu/graph/v3/research-products/" + qa.GRAPH_ID)
+        self.assertEqual(self.index.call_count, 2)
+        self.assertEqual(self.kit.call_args.args[0][-4:], ["kit", "fetch", "registration", "h79ws"])
+        self.files.assert_called_once_with(api_only=True, max_requests=3, max_retries=0,
+                                           timeout=12, trust_env=True)
+        self.project.storage.return_value.resolve.assert_called_once_with("OSC2012.pdf")
+
+    def test_community_is_independent_and_dois_required(self):
+        self.zenodo.return_value["metadata"]["communities"] = []
+        self.graph.return_value["pids"] = []
+        checks = self.report(1)["live"]
+        self.assertEqual(checks["zenodo"], "passed")
+        self.assertEqual(checks["eu"], "failed_metadata")
+        self.assertEqual(checks["openaire"], "failed_metadata")
+
+    def test_wrong_record_or_wrong_repository_fails(self):
+        self.zenodo.return_value["id"] = 1
+        self.index.side_effect = lambda url: {**indexed_work(url), "locations": []}
+        checks = self.report(1)["live"]
+        for provider in ("zenodo", "eu", "utokyo", "kyoto"):
+            self.assertEqual(checks[provider], "failed_metadata")
+
+    def test_no_retry_or_response_leak_on_throttle(self):
+        self.zenodo.side_effect = qa.zenodo.AdapterError("Zenodo HTTP 429; Retry-After: sensitive")
+        self.index.side_effect = qa.institutions.AdapterError("Provider HTTP 429; sensitive")
+        checks = self.report(1)["live"]
+        self.zenodo.assert_called_once()
+        self.index.assert_called_once()
+        for provider in ("zenodo", "eu", "utokyo"):
+            self.assertEqual(checks[provider], "http_429")
+        self.assertEqual(checks["kyoto"], "skipped_upstream")
+        self.assertEqual(checks["api_kit"], "passed")
+
+    def test_challenge_and_kit_error_stop_sibling_calls(self):
+        self.index.side_effect = qa.institutions.AdapterError("Not JSON; possible access challenge")
+        self.kit.return_value = SimpleNamespace(returncode=2, stderr=b"OSF rate limit reached. sensitive")
+        checks = self.report(1)["live"]
+        self.assertEqual(checks["utokyo"], "possible_challenge")
+        self.assertEqual(checks["kyoto"], "skipped_upstream")
+        self.assertEqual(checks["api_kit"], "http_429")
+        self.assertEqual(checks["openosf_files"], "skipped_upstream")
+        self.files.assert_not_called()
+
+    def test_wrong_file_or_withdrawn_registration_is_not_a_pass(self):
+        self.item.id = "0" * 24
+        self.kit.return_value.stdout = self.kit.return_value.stdout.replace("false", "true")
+        checks = self.report(1)["live"]
+        self.assertEqual(checks["api_kit"], "failed_metadata")
+        self.assertEqual(checks["openosf_files"], "failed_metadata")
+
+    def test_nonpublic_parent_stops_before_listing(self):
+        self.project.attributes = {"public": False}
+        self.assertEqual(self.report(1)["live"]["openosf_files"], "failed_metadata")
+        self.project.storage.assert_not_called()
+
+    def test_timeout_and_unknown_error_stay_redacted(self):
+        self.graph.side_effect = TimeoutError("sensitive")
+        self.kit.side_effect = RuntimeError("sensitive")
+        checks = self.report(1)["live"]
+        self.assertEqual(checks["openaire"], "unavailable")
+        self.assertEqual(checks["api_kit"], "failed_adapter")
