@@ -43,6 +43,15 @@ test("production bundle records malformed JSON, rejected method, and registry un
  const pending=[];
  const invalid=await app.fetch(new Request("https://example.com/mcp/registry",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer test"},body:"{private"}),env,{waitUntil:p=>pending.push(p)});
  await Promise.all(pending);assert.equal(invalid.status,400);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","invalid_json",-32700,400]);
+ assert.deepEqual(await invalid.json(),{error:"Invalid JSON"});
+ assert.equal(writes.some(x=>x.sql.includes("quality_daily")||x.params.includes("tool_call")),false);
+ assert.ok(!JSON.stringify(writes).includes("{private"));
+ writes.length=0;
+ const corrected=await call("tools/list",{});
+ assert.equal(corrected.status,200);
+ assert.deepEqual(corrected.body.result.tools.map(t=>t.name).sort(),
+   ["osf_compare","osf_contributors","osf_fetch","osf_files","osf_search"]);
+ assert.equal(writes.some(x=>x.sql.includes("error_daily")||x.params.includes("tool_call")),false);
  writes.length=0;const missing=await call("fixture/unknown",{});assert.equal(missing.body.error.code,-32601);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_method",-32601,200]);
  writes.length=0;const unknown=await call("tools/call",{name:"private-fixture",arguments:{}});assert.equal(unknown.body.error.data.reason,"unknown_tool");assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_tool",-32602,200]);
 });

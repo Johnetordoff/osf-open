@@ -4,6 +4,7 @@ No credentials, searches, downloads, write calls or automatic retries. Report
 only check names and fixed status labels, never records, response text or URLs.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -140,7 +141,7 @@ def pku_status():
     return label.decode("ascii")
 
 
-def run(*, include_pku=False):
+def zenodo_profiles():
     results = {}
     # Share a single response and any transport failure across the two Zenodo profiles.
     try:
@@ -150,14 +151,26 @@ def run(*, include_pku=False):
     else:
         results["zenodo"] = check(zenodo_record, zenodo, payload)
         results["eu"] = check(zenodo_record, eu, payload)
-    results["openaire"] = check(graph_record)
-    results["utokyo"] = check(repository_work, "utokyo")
-    results["api_kit"] = check(api_kit)
-    # A challenge, outage or throttle is a stop signal for the shared upstream.
-    for first, second, operation in (("utokyo", "kyoto", lambda: repository_work("kyoto")),
-                                     ("api_kit", "openosf_files", file_metadata)):
-        results[second] = (check(operation) if results[first] in ("passed", "failed_metadata")
-                           else "skipped_upstream")
+    return results
+
+
+def same_host(first, second):
+    # A challenge, outage or throttle stops the second request on this host.
+    status = check(first)
+    return status, check(second) if status in ("passed", "failed_metadata") else "skipped_upstream"
+
+
+def run(*, include_pku=False):
+    # Overlap independent hosts only. Keep a single request for Zenodo and EU.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        osf = pool.submit(same_host, api_kit, file_metadata)
+        indexed = pool.submit(same_host, lambda: repository_work("utokyo"), lambda: repository_work("kyoto"))
+        shared = pool.submit(zenodo_profiles)
+        graph = pool.submit(check, graph_record)
+        results = shared.result()
+        results["openaire"] = graph.result()
+        results["utokyo"], results["kyoto"] = indexed.result()
+        results["api_kit"], results["openosf_files"] = osf.result()
     if include_pku:
         results["pku"] = pku_status()
     return results
