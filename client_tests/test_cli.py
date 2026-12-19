@@ -263,6 +263,18 @@ class CLI(unittest.TestCase):
         self.invoke("--config", "team.ini", "--alias", "missing", "ls", expect=1)
         self.assertEqual(self.ctor.call_count, 1)
 
+    def test_alias_requires_explicit_project_even_with_config_defaults(self):
+        Path("team.ini").write_text(
+            "[DEFAULT]\nlegacy=abc12\nshared=old12\nproject=def12\n"
+            "[osf]\n[projects]\nshared=new12\n")
+        args = ["--config", "team.ini"]
+        self.invoke(*args, "--alias", "legacy", "ls", expect=1)
+        self.ctor.assert_not_called()
+        self.invoke(*args, "--alias", "SHARED", "ls")
+        self.client.project.assert_called_once_with("new12")
+        self.invoke(*args, "ls")
+        self.client.project.assert_called_with("def12")
+
     def test_R15_select_folder(self):
         from client_tests.fixtures import TreeSession, API, GUID
         from openosf import OSF

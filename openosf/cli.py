@@ -72,11 +72,13 @@ def _setup_osf(args):
             if not path.is_file():
                 raise ValueError("Missing project configuration.")
             ini = _ini(path)
+            config = config_from_env(dict(ini["osf"]))
             if alias is not None:
+                # Preserve inherited settings above, but only [projects] can name aliases.
+                ini.defaults().clear()
                 if not ini.has_option("projects", alias) or getattr(args, "project", None):
                     raise ValueError("Select a single defined project alias.")
                 args.project = ini["projects"][alias]
-            config = config_from_env(dict(ini["osf"]))
         else:
             config = config_from_env(config_from_file())
         if (config.get("profile", profile) != profile or
