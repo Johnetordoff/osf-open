@@ -1,0 +1,52 @@
+"""A failed check remains actionable even if the next health check passes."""
+import sqlite3
+import unittest
+from pathlib import Path
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.row_factory = sqlite3.Row
+        for name in ["schema.sql", "checks-history.sql", "review.sql", "review.sql"]:
+            self.db.executescript(Path(__file__).with_name(name).read_text())
+
+    def pending(self):
+        return list(self.db.execute("SELECT * FROM osf_review_pending ORDER BY source,day"))
+
+    def test_recurrence_after_review_and_midnight(self):
+        self.db.execute("""INSERT INTO quality_daily VALUES(
+            '2026-12-19','openscholarshipframework.org','registry','osf_fetch',
+            'tool_error','lt250ms','normal',3)""")
+        row, = self.pending()
+        self.assertEqual(row["new_events"], 3)
+        # A fourth failure lands during triage. Acknowledge only the three seen.
+        self.db.execute("UPDATE quality_daily SET events=4")
+        self.db.execute("INSERT INTO osf_reviewed(signal,reviewed,evidence) VALUES(?,?,?)",
+                        (row["signal"], row["observed"], "fixture.test"))
+        next_row, = self.pending()
+        self.assertEqual(next_row["new_events"], 1)
+        self.db.execute("""INSERT INTO quality_daily SELECT '2026-12-20',domain,client,operation,
+                         outcome,latency,traffic,2 FROM quality_daily""")
+        self.assertEqual([r["new_events"] for r in self.pending()], [1, 2])
+
+    def test_sources_do_not_mix_traffic_or_domains(self):
+        for domain in ("openscholarshipframework.org", "vhsark.com"):
+            self.db.execute("INSERT INTO daily VALUES('2026-12-19',?,'registry','tool_call',23,6,4,8)",(domain,))
+            self.db.execute("INSERT INTO daily VALUES('2026-12-19',?,'registry','protocol_request',10,0,4,8)",(domain,))
+            for traffic in ("qa", "crawler", "normal"):
+                self.db.execute("""INSERT INTO error_daily VALUES('2026-12-19',?,'registry','other',?,
+                                  'unknown_method',-32601,200,2)""",(domain,traffic))
+        rows = self.pending()
+        self.assertEqual([r["new_events"] for r in rows if r["source"]=="total"],[17])
+        self.assertEqual(sorted(r["traffic"] for r in rows if r["source"]=="diagnostic"),
+                         ["crawler", "normal", "qa"])
+
+    def test_transient_check_is_visible_until_review(self):
+        self.db.execute("INSERT INTO registry_check_history VALUES(1,'2026-12-19T01:17:00.000Z',1,0,1,1,0)")
+        self.db.execute("INSERT INTO registry_check_history VALUES(2,'2026-12-19T02:17:00.000Z',1,1,1,1,1)")
+        self.assertEqual(sorted(r["operation"] for r in self.pending()),["osf_compare","osf_fetch"])
+        self.db.execute("""INSERT INTO osf_reviewed(signal,reviewed,evidence)
+                        SELECT signal,observed,'fixture.test' FROM osf_review_pending""")
+        self.assertEqual(self.pending(),[])

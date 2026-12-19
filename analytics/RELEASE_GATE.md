@@ -30,3 +30,26 @@ Before deployment test the gateway against the actual upstream dispatcher, not o
 
 ## Native OSF Open / Codex recovery regression (1.2.2)
 Every change to the native fetch adapter or measured routes must exercise a malformed identifier, inaccessible record, wrong returned record ID, unknown tool, tool discovery, successful corrected public fetch, failure telemetry and QA/adoption separation. Test the actual native Site artifact and exact gateway bundle; a valid negative test remains a rejected request. Native Site must emit only fixed categories to authenticated ingestion. Test after deploy using the actual OSF Open plugin and Codex HTTP route; use owner QA and health-check labels. Do not treat deliberately rejected requests as externally observed defects.
+
+## Failure review and regression coverage
+
+Run the content probes at minute 17 of each hour. The separate failure review starts at minute 25. Install the additive `checks.sql`, `checks-history.sql` and `review.sql` migrations in that order. The reviewer reads private `osf_review_pending`, `osf_review_run`, `registry_checks` and the scheduled history. Compare actual tool outcomes and diagnostics as well as check results. Audit gaps in either stream. The rolling history holds seven days. A missed or stale signal is unverified.
+
+* Use the `total` rows for the number of unsuccessful non-test tool calls. The other rows describe overlapping observations. Tool outcomes and diagnostics retain separate traffic classes. Transport rejections may have a diagnostic without a tool call. Check failures can include incorrect content in an otherwise successful response.
+* Diagnose new failures immediately. For each distinct failure add a deterministic regression case that fails before the fix, passes after it and runs in CI. For identical recurrences rerun that test and add coverage for any new variation. If the original inputs were never retained, use a sanitized equivalent and state the limitation. Assert rejection and valid recovery for necessary denials. Never test with private content or write research data.
+* Verify CI, the actual deployed artifact, the live affected route, and test exclusion before closure. Keep unresolved signals open. Record the captured signal, observed count and a short test/commit reference using bound parameters. Never acknowledge a later count that arrived while working. A pre-monitor baseline is historical context only.
+* Record the review time and remaining signal groups after a successful scan. Preserve all raw counters. Never report a healthy service based solely on an empty queue.
+
+```sql
+SELECT * FROM osf_review_pending ORDER BY day,source,client,operation;
+-- Per verified signal only
+INSERT INTO osf_reviewed(signal,reviewed,evidence) VALUES (?,?,?)
+ON CONFLICT(signal) DO UPDATE SET
+  reviewed=excluded.reviewed, evidence=excluded.evidence, checked_at=CURRENT_TIMESTAMP
+WHERE osf_reviewed.reviewed < excluded.reviewed;
+
+INSERT INTO osf_review_run(id,checked_at,pending_groups)
+VALUES(1,CURRENT_TIMESTAMP,(SELECT COUNT(*) FROM osf_review_pending))
+ON CONFLICT(id) DO UPDATE SET
+  checked_at=excluded.checked_at,pending_groups=excluded.pending_groups;
+```

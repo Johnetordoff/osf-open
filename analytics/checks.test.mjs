@@ -1,18 +1,24 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {runRegistryChecks} from "./checks.mjs";
-import app from "./bundle.mjs?daily-checks";
+import app from "./bundle.mjs?hourly-checks";
 
 const names = ["osf_search", "osf_fetch", "osf_files", "osf_contributors", "osf_compare"];
 const unknown = {checked_at: null, ...Object.fromEntries(names.map(name => [name, null]))};
+const hour = (h, cron = "17 * * * *") => ({cron, scheduledTime: Date.UTC(2026, 11, 19, h, 17)});
 function database() {
   return {
-    writes: [], statements: [], row: null,
+    writes: [], statements: [], history: [], row: null,
     async batch(rows) { this.statements.push(...rows); },
     prepare(sql) {
       return {
         first: async () => this.row,
         bind: (...params) => ({sql, params, run: async () => {
+          if (sql.includes("INSERT INTO registry_check_history")) {
+            assert.match(sql, /ON CONFLICT\(slot\) DO UPDATE/);
+            this.history.push(params);
+            return;
+          }
           assert.match(sql, /INSERT INTO registry_checks/);
           assert.match(sql, /ON CONFLICT\(id\) DO UPDATE/);
           this.writes.push(params);
@@ -24,7 +30,7 @@ function database() {
 }
 const snapshot = DB => app.fetch(new Request("https://example.org/checks.json"), {DB});
 
-test("daily production bundle verifies public tool results, excludes all five and still runs retention", async t => {
+test("hourly production bundle verifies public tool results, excludes all five and still runs retention", async t => {
   const DB = database();
   const project = {id: "4827u", type: "nodes", attributes: {public: true, title: "Reproducibility test"}};
   const reads = [];
@@ -45,7 +51,7 @@ test("daily production bundle verifies public tool results, excludes all five an
     return Response.json({data: routes[u.pathname]});
   });
   const tasks = [];
-  await app.scheduled({}, {DB}, {waitUntil: task => tasks.push(task)});
+  await app.scheduled(hour(3), {DB}, {waitUntil: task => tasks.push(task)});
   await Promise.all(tasks);
   assert.equal(reads.length, 8);
   assert.ok(reads.every(url => new URL(url).origin === "https://api.osf.io"));
@@ -53,12 +59,14 @@ test("daily production bundle verifies public tool results, excludes all five an
   const deletes = DB.statements.filter(row => row.sql.startsWith("DELETE FROM"));
   assert.deepEqual(deletes.map(row => row.sql.split(" ")[2]), ["installations", "account_daily", "feedback_vote"]);
   for (const row of deletes) {
-    assert.equal(row.params[0], new Date(Date.now() - 35 * 86400000).toISOString().slice(0, 10));
+    assert.equal(row.params[0], new Date(hour(3).scheduledTime - 35 * 86400000).toISOString().slice(0, 10));
   }
   const events = DB.statements.filter(row => row.sql.includes("INSERT INTO daily("));
   assert.equal(events.length, 5);
   for (const row of events) assert.deepEqual(row.params.slice(2), ["registry", "tool_call", 0, 0, 0, 1]);
   assert.deepEqual(DB.writes, [[DB.row.checked_at, 1, 1, 1, 1, 1]]);
+  assert.deepEqual(DB.history, [[Math.floor(hour(3).scheduledTime / 3600000) % 168,
+    "2026-12-19T03:17:00.000Z", 1, 1, 1, 1, 1]]);
   assert.equal(new Date(DB.row.checked_at).toISOString(), DB.row.checked_at);
   assert.doesNotMatch(JSON.stringify(DB), /4827u|Test Person|test.csv|h79ws|reproducibility|kqxy8/i);
   DB.row.other = "hidden data";
@@ -83,7 +91,7 @@ test("wrong record, bad ID, failed read and incorrect comparison cannot produce 
     if (params.name === "osf_files") throw Error("private upstream error");
     const data = {
       osf_search: {results: [{id: "abc12", kind: "project", title: "Reproducibility",
-        api_url: "https://api.osf.io/v2/nodes/abc12/"}]},
+        lookup: {kind: "project", identifier: "abc12"}, api_url: "https://api.osf.io/v2/nodes/abc12/"}]},
       osf_fetch: {kind: "project", id: "xyz12", title: "Wrong project", withdrawn: false},
       osf_contributors: {kind: "project", id: "4827u", results: [{name: "Person", bibliographic: true}]},
       osf_compare: {registration: {id: "h79ws"}, preprint: {id: "kqxy8_v1"},
@@ -94,6 +102,7 @@ test("wrong record, bad ID, failed read and incorrect comparison cannot produce 
   }, {DB});
   assert.deepEqual(requests, names.map(name => ["/mcp/registry", null, "OSF-regression-healthcheck/1.0", name]));
   assert.deepEqual(DB.writes, [[DB.row.checked_at, 0, 0, 0, 1, 0]]);
+  assert.equal(DB.history.length, 0, "manual probes cannot replace scheduled verdicts");
   const res = await snapshot(DB);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), {checked_at: DB.row.checked_at, osf_search: false, osf_fetch: false,
@@ -122,9 +131,47 @@ test("a failed snapshot write never blocks the original retention task", async t
   };
   t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
   const tasks = [];
-  await app.scheduled({}, {DB}, {waitUntil: task => tasks.push(task)});
+  await app.scheduled(hour(3), {DB}, {waitUntil: task => tasks.push(task)});
   const jobs = await Promise.allSettled(tasks);
   assert.equal(jobs.filter(job => job.status === "rejected").length, 1);
   assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
   assert.equal(DB.writes.length, 0);
+});
+
+test("hourly checks retain separate failed ticks and run cleanup only at 03:17 UTC", async t => {
+  const {default: worker} = await import("./bundle.mjs?multiple-hours");
+  const DB = database();
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
+  for (const h of [2, 3, 4]) {
+    const tasks = [];
+    await worker.scheduled(hour(h), {DB}, {waitUntil: task => tasks.push(task)});
+    await Promise.all(tasks);
+    assert.equal(tasks.length, h === 3 ? 2 : 1);
+  }
+  assert.equal(fetch.mock.callCount(), 15);
+  assert.equal(DB.writes.length, 3);
+  assert.deepEqual(DB.history, [2, 3, 4].map(h => [
+    Math.floor(hour(h).scheduledTime / 3600000) % 168, new Date(hour(h).scheduledTime).toISOString(), 0, 0, 0, 0, 0,
+  ]));
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
+  assert.equal(DB.statements.filter(row => row.sql.includes("INSERT INTO daily(")).length, 15);
+});
+
+test("only expected UTC triggers run checks, with backwards-compatible daily rollout", async t => {
+  const {default: worker} = await import("./bundle.mjs?trigger-routing");
+  const DB = database();
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
+  const tasks = [];
+  const ctx = {waitUntil: task => tasks.push(task)};
+  for (const event of [{}, hour(3, "0 * * * *"), hour(2, "17 3 * * *"),
+      {...hour(3), scheduledTime: hour(3).scheduledTime + 60000}]) {
+    await worker.scheduled(event, {DB}, ctx);
+  }
+  assert.equal(tasks.length, 0);
+  assert.equal(fetch.mock.callCount(), 0);
+  await worker.scheduled(hour(3, "17 3 * * *"), {DB}, ctx);
+  await Promise.all(tasks);
+  assert.equal(fetch.mock.callCount(), 5);
+  assert.equal(DB.history.length, 1);
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
 });
