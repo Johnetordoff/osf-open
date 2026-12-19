@@ -112,7 +112,15 @@ function record(item, kind, detail) {
     withdrawn: Boolean(a.withdrawn || a.date_withdrawn),
     truncated: false,
   };
-  if (safeLink(links.html) && links.html.startsWith("https://osf.io/")) data.url = links.html;
+  // Only cite a link that our own reader resolves to the exact same version.
+  if (safeLink(links.html) && links.html.startsWith("https://osf.io/")) {
+    try {
+      if (recordId(kind, links.html) === id.toLowerCase()) data.url = links.html;
+    } catch (e) {
+      if (!(e instanceof OSFError)) throw e; // Retain the canonical URL.
+    }
+  }
+  if (!detail) data.lookup = { kind, identifier: id };
   const sizes = {
     title: 512,
     description: detail ? 4000 : 400,
@@ -237,9 +245,19 @@ export async function execute(name, args) {
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
     const doc = await read(collections[kind] + "/?" + params);
-    return pageResult(doc, page, limit, (row) =>
-      row?.attributes?.public === true && !row.attributes.embargoed ? record(row, kind, false) : null,
-    );
+    let malformed = false;
+    const result = pageResult(doc, page, limit, row => {
+      if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
+      if (row.type !== collections[kind] || !valid(kind, row.id)) {
+        malformed = true;
+        return null;
+      }
+      return record(row, kind, false);
+    });
+    // Preserve usable hits with a visible omission count. A broken response
+    // without usable hits must not look like a successful empty search.
+    check(!malformed || result.results.length > 0);
+    return result;
   }
 
   const guid = recordId(kind, identifier);

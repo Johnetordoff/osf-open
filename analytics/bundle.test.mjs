@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import app from "./bundle.mjs";
+// Keep the Registry recoveries in both existing exact-bundle CI jobs.
+import "./registry-recovery.test.mjs";
+import "./checks.test.mjs";
 const writes=[];
 const env={QA_TOKEN:"test",DB:{prepare(sql){return {bind(...params){return {sql,params}}}},async batch(s){writes.push(...s)}}};
 async function call(method,params,id=1,client="registry"){
@@ -42,12 +45,40 @@ test("production bundle records malformed JSON, rejected method, and registry un
  writes.length=0;const missing=await call("fixture/unknown",{});assert.equal(missing.body.error.code,-32601);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_method",-32601,200]);
  writes.length=0;const unknown=await call("tools/call",{name:"private-fixture",arguments:{}});assert.equal(unknown.body.error.data.reason,"unknown_tool");assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["other","qa","unknown_tool",-32602,200]);
 });
-test("production bundle retains rate ceiling and records excluded rate limits",async()=>{
- let last;for(let i=0;i<20;i++){writes.length=0;last=await search({query:"fixture"});if(last.status===429)break;}
- assert.equal(last.status,429);assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["osf_search","qa","http_rate_limit",0,429]);
+test("invalid arguments never crowd out valid lookups, while call 16 still gets a 429", async t => {
+  const { default: gateway } = await import("./bundle.mjs?quota-test");
+  let reads = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    reads++;
+    return Response.json({data: [], links: {next: null}});
+  });
+  async function attempt(id, args) {
+    writes.length = 0;
+    const pending = [];
+    const req = new Request("https://example.com/mcp/registry", {
+      method: "POST", headers: {"content-type":"application/json", authorization:"Bearer test"},
+      body: JSON.stringify({jsonrpc:"2.0", id, method:"tools/call", params:{name:"osf_search", arguments:args}}),
+    });
+    const res = await gateway.fetch(req, env, {waitUntil: p => pending.push(p)});
+    await Promise.all(pending);
+    return res;
+  }
+  for (let i = 0; i < 16; i++) {
+    const rejected = await attempt(i, {query:"fixture"});
+    assert.equal((await rejected.json()).error.data.reason, "missing_kind");
+  }
+  assert.equal(reads, 0);
+  const args = {kind:"project", query:"fixture"};
+  for (let i = 16; i < 31; i++) {
+    assert.equal((await (await attempt(i, args)).json()).result.isError, false);
+  }
+  const last = await attempt(31, args);
+  assert.equal(last.status, 429);
+  assert.ok(last.headers.get("retry-after"));
+  assert.equal(reads, 15);
+  assert.deepEqual(writes.find(x=>x.sql.includes("error_daily")).params.slice(3),["osf_search","qa","http_rate_limit",0,429]);
 });
 
-// Isolate the dispatcher's per-minute budget from the rate-limit test above.
 test("bundled OSF failures count once per tool request and the next lookup can recover", async t => {
   const {default: gateway} = await import("./bundle.mjs?attempt-accounting");
   const replies = [

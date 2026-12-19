@@ -237,3 +237,68 @@ test("registration answer keys count against the budget and sensitive fragments 
   assert.equal(Object.entries(data.registration_responses).reduce((n,[k,v]) => n+k.length+v.length,0), 16000);
   assert.equal(data.truncated, true);
 });
+
+test("all four advertised examples reach their own public tool", async t => {
+  const { tools: list } = (await rpc("tools/list")).result;
+  const project = record("4827u", { title: "Reproducibility" });
+  const replies = {
+    osf_search: [{ data: [project] }],
+    osf_fetch: [{ data: project }],
+    osf_files: [{ data: project }, { data: [] }],
+    osf_contributors: [{ data: project }, { data: [] }],
+  };
+  assert.deepEqual(list.map(tool => tool.name).sort(), Object.keys(replies).sort());
+  const calls = fake(t, ...list.flatMap(tool => replies[tool.name]));
+  for (const tool of list) {
+    const args = JSON.parse(tool.description.split("Example arguments ")[1]);
+    const { result } = await call(tool.name, args);
+    assert.equal(result.isError, false);
+    const data = result.structuredContent;
+    if (tool.name === "osf_search") assert.equal(data.results[0].lookup.identifier, project.id);
+    else assert.equal(data.id, project.id);
+  }
+  assert.equal(calls.length, 6);
+});
+
+test("search preserves usable hits and reports malformed public responses", async t => {
+  const bad = [record("../bad"), { ...record(), type: "preprints" }];
+  const calls = fake(t, { data: bad }, { data: [...bad, record()], links: { next: "ignored" } },
+    { data: record() }, { data: record() }, { data: [] }, { data: record() }, { data: [] });
+  const args = { kind: "project", query: "Test" };
+  assert.equal((await call("osf_search", args)).result.isError, true);
+  const page = (await call("osf_search", args)).result.structuredContent;
+  assert.deepEqual([page.results.length, page.omitted, page.next_page], [1, 2, 2]);
+  const { lookup } = page.results[0];
+  assert.deepEqual(lookup, { kind: "project", identifier: "abc12" });
+  for (const name of ["osf_fetch", "osf_files", "osf_contributors"]) {
+    const { result } = await call(name, lookup);
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.id, "abc12");
+  }
+  assert.equal(calls.length, 7);
+});
+
+test("search links and lookup arguments preserve the exact public ID and version", async t => {
+  const cases = [
+    ["project", "nodes", "abc12", "https://osf.io/other/"],
+    ["registration", "registrations", "abc12", "https://osf.io/abc12/?share=secret"],
+    ["preprint", "preprints", "ppr12_v2", "https://osf.io/preprints/osf/ppr12/"],
+    ["preprint", "preprints", "ppr12_v2", "https://osf.io/preprints/osf/ppr12_v2/"],
+  ];
+  const calls = fake(t, ...cases.flatMap(([, type, id, html]) => {
+    const row = { ...record(id), type, links: { html } };
+    return [{ data: [row] }, { data: row }, { data: row }];
+  }));
+  for (const [kind, , id, html] of cases) {
+    const hit = (await call("osf_search", { kind, query: "Test" })).result.structuredContent.results[0];
+    assert.equal(hit.url, html.endsWith("ppr12_v2/") ? html : "https://osf.io/" + id + "/");
+    assert.deepEqual(hit.lookup, { kind, identifier: id });
+    for (const args of [hit.lookup, { kind, identifier: hit.url }]) {
+      const { result } = await call("osf_fetch", args);
+      assert.equal(result.structuredContent.id, id);
+      assert.equal(result.structuredContent.url, hit.url);
+      assert.equal(calls.at(-1).url, hit.api_url);
+    }
+  }
+  assert.equal(calls.length, cases.length * 3);
+});

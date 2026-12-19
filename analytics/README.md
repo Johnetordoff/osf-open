@@ -1,5 +1,5 @@
-# Open Scholarship Analytics 1.2.2
-Released 2026-12-18. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
+# Open Scholarship Analytics 1.2.4
+Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
 ## Domain dashboards
@@ -73,3 +73,12 @@ Count successful HTML page responses in the native OSF Open Site without cookies
 A gateway call earns success when the matching JSON-RPC reply contains Study Ledger's text content array and no error. A missing content array, malformed text block or invalid result type gets no adoption credit. Empty arrays remain valid. A successful HTTP status alone cannot establish success.
 
 The gateway forwards server-sent events immediately. A separate observer reads through progress notifications and unrelated IDs until the first complete matching reply. The observer stops after 1 MiB or five seconds on either transport. It records an unverified attempt with a fixed diagnostic at either limit, leaves delivery intact, and never saves event data. Successful discovery is excluded from adoption. Only JSON error replies can receive corrective hints.
+
+
+## Daily public tool checks (1.2.4)
+
+Apply the additive `analytics/checks.sql` migration once per D1 database. The existing daily 03:17 UTC retention trigger also runs five public research checks. The scheduled job invokes the bundled registry handler in process. It checks matching JSON-RPC IDs, the actual text and structured results, an exact project, usable search arguments, nonempty file and contributor lists, and an explicit registration link with an 18-day interval. Each call counts against the normal lookup budget and is marked as a health check. These are excluded from adoption. Malformed calls still have diagnostic receipts but do not exhaust the budget for valid lookups.
+
+`GET /checks.json` serves only the latest check time in UTC and five booleans. It never launches research queries. When the snapshot is missing or malformed, it returns HTTP 503 and six null fields. The public pages expire results after 30 hours. A changed public record can fail a check. Review the original record before changing any fixture. The daily job checks application behavior inside the Worker. Run the external probe below after a release to cover HTTP and client discovery as well.
+
+Run `bash scripts/check_offline.sh` with Node 24 and Python 3.12+. After deployment, run `python3 analytics/verify-registry.py`, then `python3 analytics/verify-recovery.py`. Verify the excluded traffic class and unchanged adoption counts. Keep the previous Worker deployment available for rollback. For a snapshot failure check the migration and trigger, then rerun the same public checks. Never set a successful result by hand or erase failed calls.

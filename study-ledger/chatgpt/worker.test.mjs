@@ -562,3 +562,102 @@ test("unavailable relationship and comparison stage returns corrective guidance"
     assert.equal(r.isError,true);assert.equal(r._meta.diagnosticReason,"record_unavailable");assert.ok(r.content[0].text.includes(expected));
   }
 });
+
+test("each discovered argument example runs through the advertised tool", async t => {
+  const { tools: list } = (await rpc("tools/list")).result;
+  const node = record("4827u", { title: "Reproducibility" });
+  const reg = plan(), pre = paper({ prereg_links: ["https://osf.io/h79ws/"] });
+  reg.data.id = "h79ws";
+  pre.data.id = "kqxy8_v1";
+  const replies = {
+    osf_search: [{ data: [node] }],
+    osf_fetch: [{ data: node }],
+    osf_files: [{ data: node }, { data: [] }],
+    osf_contributors: [{ data: node }, { data: [] }],
+    osf_compare: [reg, pre],
+  };
+  const calls = fake(t, ...list.flatMap(tool => replies[tool.name]));
+  assert.deepEqual(list.map(tool => tool.name).sort(), Object.keys(replies).sort());
+  for (const tool of list) {
+    const match = /Example arguments (\{.*\})$/.exec(tool.description);
+    assert.ok(match, tool.name);
+    const args = JSON.parse(match[1]);
+    const { result, error } = await call(tool.name, args);
+    assert.equal(error, undefined);
+    assert.equal(result.isError, false);
+    const data = result.structuredContent;
+    if (tool.name === "osf_search") assert.equal(data.results[0].lookup.identifier, node.id);
+    else if (tool.name === "osf_compare") assert.equal(data.link_status, "explicit");
+    else assert.equal(data.id, node.id);
+  }
+  assert.equal(calls.length, 8);
+});
+
+test("a malformed hit cannot hide good records or turn a broken page into a success", async t => {
+  const bad = [record("../bad"), { ...record("abc12"), type: "preprints" }];
+  const calls = fake(t, { data: bad }, { data: [...bad, record()], links: { next: "ignored" } });
+  const args = { kind: "project", query: "Test" };
+  const err = (await call("osf_search", args)).result;
+  assert.equal(err.isError, true);
+  assert.equal(err._meta.diagnosticReason, "invalid_response");
+  const page = (await call("osf_search", args)).result.structuredContent;
+  assert.deepEqual([page.results.length, page.omitted, page.next_page], [1, 2, 2]);
+  assert.deepEqual(page.results[0].lookup, { kind: "project", identifier: "abc12" });
+  assert.equal(calls.length, 2);
+});
+
+test("a hit always links to its own exact version and yields reusable lookup arguments", async t => {
+  const cases = [
+    ["project", record(), "https://osf.io/other/"],
+    ["registration", plan().data, "https://osf.io/abc12/?share=secret"],
+    ["preprint", paper().data, "https://osf.io/preprints/osf/ppr12/"],
+    ["preprint", paper().data, "https://osf.io/preprints/osf/ppr12_v2/"],
+  ];
+  const calls = fake(t, ...cases.flatMap(([, node, html]) => [
+    { data: [{ ...node, links: { html } }] }, { data: node }, { data: node },
+  ]));
+  for (const [kind, node, html] of cases) {
+    const page = (await call("osf_search", { kind, query: "Test" })).result.structuredContent;
+    const hit = page.results[0];
+    assert.equal(hit.url, html.endsWith("ppr12_v2/") ? html : "https://osf.io/" + node.id + "/");
+    assert.deepEqual(hit.lookup, { kind, identifier: node.id });
+    for (const args of [hit.lookup, { kind, identifier: hit.url }]) {
+      const { result } = await call("osf_fetch", args);
+      assert.equal(result.structuredContent.id, node.id);
+      assert.equal(calls.at(-1).url, hit.api_url);
+    }
+  }
+  assert.equal(calls.length, cases.length * 3);
+});
+
+test("rejected inputs and unavailable records recover through search without guessing IDs", async t => {
+  const missing = new Response("sensitive", { status: 404 });
+  const node = record();
+  const calls = fake(t, missing, { data: [node] }, { data: node },
+    { data: node }, { data: [] }, { data: node }, { data: [] });
+  for (const [name, args] of [
+    ["unknown", {}], ["osf_search", { query: "Test" }],
+    ["osf_search", { kind: "nodes", query: "Test" }],
+    ["osf_fetch", { kind: "project", id: "abc12" }],
+    ["osf_files", { ...ref, folder_id: "sensitive" }],
+  ]) {
+    const { error } = await call(name, args);
+    assert.equal(error.code, -32602);
+    assert.match(error.message, /tools\/list/);
+    assert.doesNotMatch(error.message, /sensitive/);
+  }
+  assert.equal(calls.length, 0);
+  const miss = (await call("osf_fetch", { kind: "project", identifier: "other" })).result;
+  assert.equal(miss.isError, true);
+  assert.equal(miss._meta.diagnosticReason, "record_unavailable");
+  assert.match(miss.content[0].text, /osf_search.*lookup/);
+  assert.doesNotMatch(miss.content[0].text, /sensitive/);
+  assert.equal(calls.length, 1);
+  const hit = (await call("osf_search", { kind: "project", query: "Test" })).result.structuredContent.results[0];
+  for (const name of ["osf_fetch", "osf_files", "osf_contributors"]) {
+    const { result } = await call(name, hit.lookup);
+    assert.equal(result.isError, false);
+    assert.equal(result.structuredContent.id, hit.id);
+  }
+  assert.equal(calls.length, 7);
+});
