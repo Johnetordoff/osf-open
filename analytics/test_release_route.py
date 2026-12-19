@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +14,22 @@ class ReleaseRouteTests(unittest.TestCase):
     def test_each_qualified_platform(self):
         for platform in gate.PLATFORMS:
             url = f"{gate.ORIGIN}/mcp/{platform}"
-            self.assertEqual(gate.check(platform, '{"url":"' + url + '"}'), url)
+            data = ({"mcpServers": {"study-ledger": {"httpUrl": url}}}
+                    if platform == "gemini-cli" else {"url": url})
+            self.assertEqual(gate.check(platform, json.dumps(data)), url)
+
+    def test_gemini_requires_the_configured_study_ledger_server(self):
+        url = f"{gate.ORIGIN}/mcp/gemini-cli"
+        for servers in (None, {}, [], {"other": {"httpUrl": url}},
+                        {"study-ledger": None}, {"study-ledger": {"url": url}},
+                        {"study-ledger": {"httpUrl": "https://example.org/other"}},
+                        {"study-ledger": {"httpUrl": url, "command": "python3"}}):
+            data = {"description": url, "mcpServers": servers}
+            with self.subTest(servers=servers), self.assertRaises(ValueError):
+                gate.check("gemini-cli", json.dumps(data))
+        for raw in (json.dumps({"description": url}), json.dumps([url]), '{"url":"' + url + '"'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                gate.check("gemini-cli", raw)
 
     def test_legacy_shared_aggregate_and_wrong_platform_fail(self):
         for url in (
@@ -44,7 +60,8 @@ class ReleaseRouteTests(unittest.TestCase):
             path = Path(tmp) / "release.zip"
             url = f"{gate.ORIGIN}/mcp/gemini-cli"
             with ZipFile(path, "w") as z:
-                z.writestr("gemini-extension.json", '{"httpUrl":"' + url + '"}')
+                z.writestr("gemini-extension.json",
+                           json.dumps({"mcpServers": {"study-ledger": {"httpUrl": url}}}))
             self.assertEqual(gate.check("gemini-cli", gate.read_configuration(str(path) + "::gemini-extension.json")), url)
 
 
