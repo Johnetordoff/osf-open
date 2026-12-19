@@ -272,6 +272,27 @@ test("canonical registration DOI is an explicit link, not a fetch target", async
   assert.ok(calls.every(r => r.url.startsWith("https://api.osf.io/v2/")));
 });
 
+test("bare registration DOI matches the public Python client", async t => {
+  const bare = "10.17605/OSF.IO/PG3NY";
+  const links = [bare, "10.17605/OSF.IO/PG3NA", bare + "?x=1", bare + "_v1", null];
+  const ids = {registration: "pg3ny", preprint: "paper_v1"};
+  const calls = fake(t, ...links.flatMap(link => {
+    const reg = plan({date_registered: "2026-01-01"});
+    const doc = paper({date_published: "2026-01-19", prereg_links: [link], data_links: [bare]});
+    reg.data.id = ids.registration;
+    doc.data.id = ids.preprint;
+    return [reg, doc];
+  }));
+  for (const link of links) {
+    const result = (await call("osf_compare", ids)).result.structuredContent;
+    assert.equal(result.link_status, link === bare ? "explicit" : "unconfirmed");
+    assert.equal(result.matching_prereg_link, link === bare ? "https://doi.org/" + bare : null);
+    assert.equal(result.publication_minus_registration_days, link === bare ? 18 : null);
+  }
+  assert.equal(calls.length, 2 * links.length);
+  assert.ok(calls.every(r => r.url.startsWith("https://api.osf.io/v2/")));
+});
+
 test("reject DOI lookalikes, alternate IDs and untrusted suffixes", async t => {
   const doi = "https://doi.org/10.17605/OSF.IO/abc12";
   fake(t, plan(), paper({prereg_links:[doi+".evil", doi+"?x=1", doi+"#x",

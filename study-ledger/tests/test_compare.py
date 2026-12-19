@@ -32,6 +32,22 @@ def run_pair(a, b):
 
 
 class Compare(unittest.TestCase):
+    def test_bare_registration_doi_matches_public_client(self):
+        bare = "10.17605/OSF.IO/PG3NY"
+        for link in (bare, bare[:-1] + "A", bare + "?x=1", bare + "_v1", None):
+            with self.subTest(link=link):
+                reg = plan(date_registered="2026-01-01")
+                reg["data"]["id"] = "pg3ny"
+                doc = paper(date_published="2026-01-19", prereg_links=[link], data_links=[bare])
+                doc["data"]["id"] = "paper_v1"
+                with patch("osf_api._read", side_effect=[reg, doc]) as read:
+                    result = osf_api.compare("pg3ny", "paper_v1")
+                self.assertEqual(read.call_count, 2)
+                self.assertEqual(result["link_status"], "explicit" if link == bare else "unconfirmed")
+                self.assertEqual(result["matching_prereg_link"],
+                                 "https://doi.org/" + bare if link == bare else None)
+                self.assertEqual(result["publication_minus_registration_days"], 18 if link == bare else None)
+
     def test_link_and_leap_day(self):
         out = run_pair(plan(), paper())
         self.assertEqual(out["publication_minus_registration_days"], 2)

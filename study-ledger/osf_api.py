@@ -133,6 +133,14 @@ def _link(value):
         return False
 
 
+def _prereg_link(value):
+    """Match the public client's OSF DOI normalization without following the link."""
+    if isinstance(value, str) and re.fullmatch(r"10\.17605/osf\.io/[a-z0-9]{5,12}/?",
+                                               value, re.ASCII | re.I):
+        return "https://doi.org/" + value
+    return value
+
+
 def _record(item, kind, *, detail):
     if not isinstance(item, dict) or item.get("type") != _ENDPOINTS[kind]:
         raise OSFError("Unexpected OSF record type.")
@@ -165,7 +173,10 @@ def _record(item, kind, *, detail):
         for key in ("data_links", "prereg_links"):
             values = attrs.get(key)
             if isinstance(values, list):
-                result[key] = [v for v in values[:10] if _link(v)]
+                candidates = values[:10]
+                if key == "prereg_links":
+                    candidates = [_prereg_link(v) for v in candidates]
+                result[key] = [v for v in candidates if _link(v)]
                 truncated |= len(result[key]) < len(values)
         answers = attrs.get("registration_responses")
         if isinstance(answers, dict):
