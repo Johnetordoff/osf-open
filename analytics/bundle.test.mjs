@@ -125,3 +125,64 @@ test("bundled OSF failures count once per tool request and the next lookup can r
     assert.doesNotMatch(JSON.stringify([body, writes]), /private timeout|private malformed provider body/);
   }
 });
+
+test("Editor Beta public read diagnostics keep QA exclusions and never infer a cause", async () => {
+  const site = { ...env, INGEST_TOKEN: "fixture-ingest" };
+  const failed = {
+    domain: "openscholarshipframework.org", client: "chatgpt-editor-beta",
+    kind: "tool_call", success: false, qa: true,
+    quality: {operation:"osf_fetch", outcome:"tool_error", latency:"lt250ms"}
+  };
+  const diagnostic = {reason:"invalid_identifier", code:0, status:200};
+  async function send(data, authorized = true) {
+    writes.length = 0;
+    const response = await app.fetch(new Request("https://example.org/record", {
+      method:"POST", headers: authorized ? {authorization:"Bearer fixture-ingest"} : {},
+      body: JSON.stringify(data)
+    }), site, {});
+    assert.equal(response.status, authorized ? 202 : 401);
+    assert.doesNotMatch(JSON.stringify(writes), /sensitive text/);
+    return writes.filter(row => row.sql.includes("INSERT INTO error_daily")).map(row => row.params.slice(2));
+  }
+  assert.deepEqual(await send(failed, false), []);
+  assert.equal(writes.length, 0);
+  for (const [input, reason, http] of [
+    [failed, "tool_error", 0], [{...failed, diagnostic}, "invalid_identifier", 200]
+  ]) {
+    assert.deepEqual(await send(input), [["chatgpt-editor-beta", "osf_fetch", "qa", reason, 0, http]]);
+    assert.equal(writes.length, 3);
+    assert.deepEqual(writes.find(row => row.sql.includes("INSERT INTO daily(")).params.slice(-4), [0,0,1,0]);
+    assert.deepEqual(writes.find(row => row.sql.includes("INSERT INTO quality_daily")).params.slice(3),
+      ["osf_fetch","tool_error","lt250ms","qa"]);
+  }
+  for (const change of [
+    {diagnostic:{...diagnostic, reason:"sensitive text"}}, {diagnostic:{...diagnostic, raw:"sensitive text"}},
+    {diagnostic:{...diagnostic, status:403}}, {diagnostic:null}, {client:"codex"},
+    {quality:{...failed.quality, operation:"osf_edit_apply"}}, {kind:"protocol_request"},
+    {success:true, quality:{...failed.quality, outcome:"success"}}
+  ]) assert.deepEqual(await send({...failed, ...change}), []);
+  assert.deepEqual(await send({...failed, qa:false, bot:true}),
+    [["chatgpt-editor-beta","osf_fetch","crawler","tool_error",0,0]]);
+  assert.deepEqual(await send({...failed, qa:false}),
+    [["chatgpt-editor-beta","osf_fetch","normal","tool_error",0,0]]);
+});
+
+test("registry GET event stream refusal and POST discovery stay separate from tool use", async () => {
+  const url = "https://example.org/mcp/registry";
+  const pending = [];
+  writes.length = 0;
+  const get = await app.fetch(new Request(url, {
+    headers: {accept:"text/event-stream", authorization:"Bearer test"}
+  }), env, {waitUntil: p => pending.push(p)});
+  await Promise.all(pending);
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get("allow"), "POST");
+  assert.deepEqual(writes.find(w => w.sql.includes("INSERT INTO daily(")).params.slice(2),
+    ["registry","protocol_request",0,0,1,0]);
+  assert.deepEqual(writes.find(w => w.sql.includes("INSERT INTO error_daily")).params.slice(3),
+    ["other","qa","method_not_allowed",0,405]);
+  const init = await call("initialize", {protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"fixture",version:"1"}});
+  assert.equal(init.body.result.protocolVersion, "2025-03-26");
+  assert.equal((await call("tools/list", {})).body.result.tools.length, 5);
+  assert.equal(writes.some(w => w.sql.includes("quality_daily") || w.params.includes("tool_call")), false);
+});
