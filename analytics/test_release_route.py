@@ -113,6 +113,28 @@ class ReleaseRouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.check("codex", '{"transport":"stdio"}')
 
+    def test_mixed_route_diagnostic_never_echoes_unexpected_urls(self):
+        data = configuration("codex", f"{gate.ORIGIN}/mcp/codex")
+        data["description"] = "https://example.org/mcp/other?diagnostic=sample-value"
+        with self.assertRaises(ValueError) as result:
+            gate.check("codex", json.dumps(data))
+        self.assertIn("codex", str(result.exception))
+        self.assertNotIn("example.org", str(result.exception))
+        self.assertNotIn("sample-value", str(result.exception))
+
+    def test_corrupt_zip_has_a_clean_cli_failure(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "incomplete.zip"
+            archive.write_bytes(b"truncated")
+            result = subprocess.run(
+                [sys.executable, "-B", gate.__file__, "--platform", "chatgpt",
+                 f"{archive}::mcp.json"], text=True, capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("FAIL", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_actual_zip_member(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "release.zip"
