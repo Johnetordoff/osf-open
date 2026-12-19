@@ -7,6 +7,7 @@ Pass each shipped runtime config; never pass documentation instead. This is a
 static check, not live transport or unique-installation verification.
 """
 import argparse
+import json
 import re
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,6 +25,15 @@ def check(platform, configuration):
     if platform not in PLATFORMS:
         raise ValueError("Platform not qualified for this gateway")
     expected = f"{ORIGIN}/mcp/{platform}"
+    if platform == "gemini-cli":
+        # A URL in a description does not connect Gemini to an MCP server.
+        manifest = json.loads(configuration)
+        servers = manifest.get("mcpServers") if isinstance(manifest, dict) else None
+        server = servers.get("study-ledger") if isinstance(servers, dict) else None
+        if (not isinstance(server, dict) or server.get("httpUrl") != expected
+                or "command" in server or "url" in server):
+            raise ValueError(f"Expected mcpServers.study-ledger.httpUrl to configure only {expected}")
+    # Also reject mixed routes, even if the expected field is present.
     urls = set(MCP_URL.findall(configuration))
     if urls != {expected}:
         raise ValueError(f"Expected only {expected}; found {sorted(urls)}")
