@@ -150,6 +150,25 @@ class CLI(unittest.TestCase):
         md = Path('out/.openosf-manifest.jsonl').read_text()
         self.assertIn(sha256(self.payload).hexdigest(),md)
 
+    def test_json_clone_reports_complete_only_after_manifest_commit(self):
+        args = ["-p", "abc12", "--json", "--quiet", "clone", "-U", "--manifest", "root"]
+        self.invoke(*args)
+        manifest = Path("root/.openosf-manifest.jsonl")
+        prior = manifest.read_bytes()
+        # The matching file is skipped, so only the manifest is staged.
+        for operation in ("fsync", "replace"):
+            with self.subTest(operation=operation), patch.object(
+                    os, operation, side_effect=OSError("manifest commit failed")):
+                out, err = self.invoke(*args, expect=1)
+                self.assertEqual([json.loads(x)["action"] for x in out.splitlines()], ["skipped"])
+                self.assertEqual(json.loads(err)["action"], "error")
+                self.assertEqual(manifest.read_bytes(), prior)
+        out, err = self.invoke(*args)
+        self.assertFalse(err)
+        events = list(map(json.loads, out.splitlines()))
+        self.assertEqual([event["action"] for event in events], ["skipped", "complete"])
+        self.assertEqual(events[-1], json.loads(manifest.read_text().splitlines()[-1]))
+
     def test_R17_R18_unsafe_paths(self):
         self.file.path='/../escape'
         self.invoke('-p','abc12','clone','root',expect=1)
