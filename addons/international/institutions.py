@@ -5,6 +5,7 @@ PKU: published dataset metadata via the institutional Dataverse API.
 No write requests, content downloads, private access, bulk harvesting or cache.
 """
 import argparse
+from http.client import HTTPException
 import json
 import re
 from urllib.error import HTTPError, URLError
@@ -78,7 +79,7 @@ def get(url):
             data = response.read(MAX_BYTES + 1)
     except HTTPError as e:
         raise AdapterError(f"Provider HTTP {e.code}; stop, do not retry or bypass") from None
-    except (URLError, OSError) as error:
+    except (URLError, OSError, HTTPException) as error:
         if isinstance(getattr(error, "reason", error), TimeoutError):
             raise AdapterError("Provider timed out; no retries") from None
         raise AdapterError("Provider unavailable; no retries") from None
@@ -151,6 +152,9 @@ def pku_fetch(identifier, transport):
     # Anonymous requests only; older PKU Dataverse exposes DOI components on the dataset.
     if not isinstance(version, dict) or version.get("versionState") != "RELEASED":
         raise AdapterError("No confirmed released version")
+    major, minor = version.get("versionNumber"), version.get("versionMinorNumber")
+    if not (re.fullmatch(r"[1-9][0-9]*", str(major)) and re.fullmatch(r"0|[1-9][0-9]*", str(minor))):
+        raise AdapterError("Missing or invalid release number")
     parts = [dataset.get("protocol"), dataset.get("authority"), dataset.get("identifier")]
     if not all(isinstance(part, str) for part in parts) or parts[0].lower() != "doi":
         raise AdapterError("Published DOI components not present")
@@ -163,7 +167,7 @@ def pku_fetch(identifier, transport):
     if not isinstance(fields, list):
         raise AdapterError("Missing public citation metadata")
     title = next((f.get("value") for f in fields if isinstance(f, dict) and f.get("typeName") == "title"), None)
-    if not isinstance(title, str) or not title:
+    if not isinstance(title, str) or not title.strip():
         raise AdapterError("Missing title")
     terms = version.get("termsOfUse")
     license_value = version.get("license")
@@ -171,7 +175,7 @@ def pku_fetch(identifier, transport):
         license_value.get("name") if isinstance(license_value, dict) else None)
     return {"institution": PROFILES["pku"]["institution"], "mode": "direct PKU Dataverse public metadata",
             "id": identifier, "title": title, "source": safe_doi_link(identifier),
-            "version": f"{version.get('versionNumber')}.{version.get('versionMinorNumber')}",
+            "version": f"{major}.{minor}",
             "license": lic, "terms_present": bool(terms),
             "reuse": "Review original dataset terms and restrictions; no file access"}
 

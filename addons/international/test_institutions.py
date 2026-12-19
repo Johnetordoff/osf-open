@@ -1,5 +1,6 @@
 import unittest
 import json
+from http.client import IncompleteRead
 from unittest.mock import patch
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlsplit
@@ -85,6 +86,36 @@ class InstitutionalTests(unittest.TestCase):
                 fetch("kyoto", WORK)
             read.assert_called_once()
             self.assertEqual(read.call_args.kwargs["timeout"], 12)
+
+    def test_pku_interrupted_body_stops_once_and_later_recovers(self):
+        with patch("institutions.build_opener") as opener:
+            read = opener.return_value.open
+            response = read.return_value.__enter__.return_value
+            response.status = 200
+            response.read.side_effect = [TimeoutError("sensitive"), IncompleteRead(b"sensitive"),
+                                         json.dumps(DATASET).encode()]
+            for count, reason in enumerate(("timed out", "unavailable"), 1):
+                with self.assertRaisesRegex(AdapterError, reason) as caught:
+                    fetch("pku", PKU_ID)
+                self.assertNotIn("sensitive", str(caught.exception))
+                self.assertEqual((read.call_count, response.read.call_count), (count, count))
+            recovered = fetch("pku", PKU_ID)
+            self.assertEqual((recovered["id"], recovered["version"]), (PKU_ID, "1.0"))
+            self.assertEqual(read.call_count, 3)
+
+    def test_pku_release_requires_version_numbers_and_title(self):
+        d = DATASET["data"]
+        good = d["latestVersion"]
+        for key, value in (("versionNumber", None), ("versionNumber", True),
+                           ("versionMinorNumber", -1), ("versionMinorNumber", "0.0"),
+                           ("versionMinorNumber", None), ("metadataBlocks", {"citation": {
+                               "fields": [{"typeName": "title", "value": "  "}]}})):
+            bad = {**good, key: value}
+            if value is None:
+                del bad[key]
+            with self.subTest(field=key, value=value), self.assertRaises(AdapterError):
+                fetch("pku", PKU_ID, transport=lambda _: {"status": "OK", "data": {**d, "latestVersion": bad}})
+        self.assertEqual(fetch("pku", PKU_ID, transport=lambda _: DATASET)["version"], "1.0")
 
     def test_pku_public_search_and_utf8(self):
         def tr(url):
