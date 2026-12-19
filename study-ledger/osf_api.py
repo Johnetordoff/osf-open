@@ -237,7 +237,9 @@ def _list(path, page, limit, convert):
     if not isinstance(data, list):
         raise OSFError("Expected a list of OSF records.")
     links = _mapping(payload.get("links"))
-    total = _mapping(links.get("meta")).get("total")
+    total = _count(_nested(payload, "meta", "total"))
+    if total is None:
+        total = _count(_nested(links, "meta", "total"))
     results = []
     for row in data[:limit]:
         item = convert(_mapping(row))
@@ -246,7 +248,7 @@ def _list(path, page, limit, convert):
     return {
         "results": results, "omitted": min(len(data), limit) - len(results), "page": page,
         "next_page": page + 1 if page < 1000 and links.get("next") else None,
-        "total": _count(total),
+        "total": total,
     }
 
 

@@ -1,0 +1,11 @@
+[
+  [{"meta": {"total": 7}}, 7],
+  [{"links": {"meta": {"total": 0}}}, 0],
+  [{"meta": {"total": true}, "links": {"meta": {"total": 3}}}, 3],
+  [{"meta": {"total": 7}, "links": {"meta": {"total": 4}}}, 7],
+  [{"meta": {"total": 0}, "links": {"meta": {"total": 9}}}, 0],
+  [{"meta": {"total": -1}, "links": {"meta": {"total": 5}}}, 5],
+  [{"meta": {"total": 9007199254740992}, "links": {"meta": {"total": 6}}}, 6],
+  [{"meta": null, "links": {"meta": {"total": "4"}}}, null],
+  [{}, null]
+]
