@@ -20,19 +20,40 @@ PLATFORMS = (
 )
 MCP_URL = re.compile(r"https?://[^\s\"'<>]+/mcp(?=/|[\s\"'<>]|$)(?:/[^\s\"'<>]*)?")
 
+# Actual packaged JSON paths. The DeepSeek rebuild also emits JSON for its .yml patch.
+ROUTES = {
+    "codex": (("mcpServers", "osf-open"), "url", {"type": "streamable-http"}),
+    "chatgpt": (("mcpServers", "study-ledger"), "url", {"type": "streamable-http"}),
+    "claude": (("mcpServers", "study-ledger"), "url", {"type": "http"}),
+    "claude-code": (("mcpServers", "study-ledger"), "url", {"type": "http"}),
+    "gemini-cli": (("mcpServers", "study-ledger"), "httpUrl", {}),
+    "registry": (("remotes", 0), "url", {"type": "streamable-http"}),
+    "deepseek": ((0, "insert", 0, "config"), "url",
+                 {"serverName": "study-ledger", "transport": "streamable-http"}),
+}
+
+
+def check_server(platform, configuration, expected):
+    path, field, required = ROUTES[platform]
+    server = json.loads(configuration)
+    try:
+        for key in path:
+            server = server[key]
+    except (KeyError, IndexError, TypeError):
+        raise ValueError(f"Missing {platform} server configuration") from None
+    other_field = "url" if field == "httpUrl" else "httpUrl"
+    if (not isinstance(server, dict) or server.get(field) != expected
+            or "command" in server or other_field in server
+            or any(server.get(k) != v for k, v in required.items())):
+        raise ValueError(f"Expected the {platform} server to configure only {expected}")
+
 
 def check(platform, configuration):
     if platform not in PLATFORMS:
         raise ValueError("Platform not qualified for this gateway")
     expected = f"{ORIGIN}/mcp/{platform}"
-    if platform == "gemini-cli":
-        # A URL in a description does not connect Gemini to an MCP server.
-        manifest = json.loads(configuration)
-        servers = manifest.get("mcpServers") if isinstance(manifest, dict) else None
-        server = servers.get("study-ledger") if isinstance(servers, dict) else None
-        if (not isinstance(server, dict) or server.get("httpUrl") != expected
-                or "command" in server or "url" in server):
-            raise ValueError(f"Expected mcpServers.study-ledger.httpUrl to configure only {expected}")
+    if platform in ROUTES:
+        check_server(platform, configuration, expected)
     # Also reject mixed routes, even if the expected field is present.
     urls = set(MCP_URL.findall(configuration))
     if urls != {expected}:
