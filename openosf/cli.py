@@ -547,10 +547,14 @@ def clone(args):
                             failures += 1
                             record(action="failed", project=guid, section=section, error=type(exc).__name__)
                             print(f"Incomplete {section} for {guid} ({type(exc).__name__}).", file=sys.stderr)
-            record(action="incomplete" if failures else "complete", project=project.id,
-                   files=files, bytes=total, failures=failures, components=include,
-                   folder=folder, include=getattr(args, "include", None),
-                   supplement=supplement, profile=getattr(args, "profile", "production"))
+            summary = dict(action="incomplete" if failures else "complete", project=project.id,
+                           files=files, bytes=total, failures=failures, components=include,
+                           folder=folder, include=getattr(args, "include", None),
+                           supplement=supplement, profile=getattr(args, "profile", "production"))
+            if journal is not None:
+                journal.write(_line({"schema": 1, **summary}))
+        # A completed transfer only becomes final once the manifest has been committed.
+        _json(args, **summary)
         if failures:
             raise OSFException(f"Incomplete clone. {failures} failure(s). Re-run with -U to retry.")
         _progress(args, f"Finished · {files} files · {total} bytes")
