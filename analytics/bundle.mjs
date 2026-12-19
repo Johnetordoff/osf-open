@@ -721,7 +721,6 @@ const feedbackRatings=["helpful","partly","not_helpful"];
 const feedbackIssues=["none","accuracy","missing_results","speed","usability","access","other"];
 const safeOperation=n=>qualityTools.includes(n)?n:"other";
 const safeLatency=ms=>!Number.isFinite(ms)||ms<0?"unknown":ms<250?"lt250ms":ms<1000?"250-999ms":ms<5000?"1-4.99s":"5s_plus";
-function qualityResult(name,result,elapsed){return {operation:safeOperation(name),outcome:result?.result?.isError===true?"tool_error":result?.error||!result?.result?"protocol_error":"success",latency:safeLatency(elapsed)};}
 function validQuality(q){return q&&typeof q==="object"&&[...qualityTools,"other"].includes(q.operation)&&qualityOutcomes.includes(q.outcome)&&qualityLatency.includes(q.latency);}
 
 // Fixed diagnostic categories only; never retain input, RPC IDs, messages or payloads.
@@ -746,18 +745,84 @@ function searchIssue(msg){
   return "invalid_params";
 }
 const searchHints={unknown_tool:"Unknown tool. Call tools/list and choose an advertised tool name.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind: project, registration or preprint.",invalid_kind:"kind must be project, registration or preprint.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
-function diagnose(msg,response,result,elapsed,parseFailed=false){
+// This gateway serves Study Ledger. Its tool results contain text blocks and
+// optionally structured output. Transport success alone is insufficient.
+function validToolResult(result) {
+  return (!Object.hasOwn(result, "isError") || typeof result.isError === "boolean")
+    && (!Object.hasOwn(result, "structuredContent") || object(result.structuredContent))
+    && Array.isArray(result.content)
+    && result.content.every(block => object(block) && block.type === "text" && typeof block.text === "string");
+}
+
+// Observe a bounded copy. Cancelling one tee branch may wait for the other
+// branch to finish, so never await cancellation of the telemetry reader.
+async function inspectReply(response, id, streaming) {
+  if (!response.ok) return {};
+  if (!response.body) return {problem:"missing_result"};
+  const limit = 1024 * 1024;
+  let reader, timer;
+  async function read() {
+    const decoder = new TextDecoder("utf-8", {fatal:true});
+    let size = 0, text = "", data = [], cr = false, mismatch = false;
+    for (;;) {
+      const {value,done} = await reader.read();
+      if (done) {
+        if (streaming) return {problem:mismatch ? "response_id_mismatch" : "missing_result"};
+        return {result:JSON.parse(text + decoder.decode())};
+      }
+      size += value.byteLength;
+      if (size > limit) return {problem:"inspection_limit"};
+      const chunk = decoder.decode(value, {stream:true});
+      if (!streaming) { text += chunk; continue; }
+      // Dispatch only complete SSE events. A stream may also carry comments,
+      // server requests, progress notifications and replies to other requests.
+      for (const ch of chunk) {
+        const skip = cr && ch === "\n";
+        cr = ch === "\r";
+        if (skip) continue;
+        if (!cr && ch !== "\n") { text += ch; continue; }
+        const line = text;
+        text = "";
+        if (line === "data" || line.startsWith("data:")) data.push(line.slice(5).replace(/^ /,""));
+        if (line || !data.length) continue;
+        const message = data.join("\n");
+        data = [];
+        if (!message) continue;
+        const result = JSON.parse(message);
+        if (!object(result) || Object.hasOwn(result,"method") || !Object.hasOwn(result,"id")) continue;
+        if (result.id === id) return {result};
+        mismatch = true;
+      }
+    }
+  }
+  try {
+    reader = response.clone().body.getReader();
+    const deadline = new Promise(resolve => {
+      timer = setTimeout(() => resolve({problem:"inspection_timeout"}), 5000);
+    });
+    return await Promise.race([read(), deadline]);
+  } catch {
+    return {problem:"invalid_json"};
+  } finally {
+    clearTimeout(timer);
+    if (reader) reader.cancel().catch(() => {});
+  }
+}
+
+function diagnose(msg,response,result,elapsed,problem){
   const quality={operation:safeOperation(msg?.params?.name),outcome:"protocol_error",latency:safeLatency(elapsed)};
   let reason="missing_result",code=0;
   const status=response?.status??0;
   if(!response){quality.outcome="unavailable";reason="upstream_network";}
   else if(!response.ok){quality.outcome=status===429?"rate_limited":"unavailable";reason=status===429?"http_rate_limit":"upstream_http";}
-  else if(parseFailed){reason="invalid_json";}
+  else if(problem){reason=problem;}
   else if(!object(result)||result.jsonrpc!=="2.0"){reason="invalid_envelope";}
   else if(result.id!==msg.id){reason="response_id_mismatch";if(result.id===null&&result.error?.code===-32600&&typeof msg.id!=="string"&&!Number.isSafeInteger(msg.id)){reason="invalid_request_id";code=-32600;}}
   else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):rpcReason(code);}
+  else if(Object.hasOwn(result,"error") || Object.hasOwn(result,"method")){reason="invalid_envelope";}
   else if(object(result.result)){
     if(result.result.isError===true){quality.outcome="tool_error";reason=toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
+    else if(!validToolResult(result.result)){reason="invalid_tool_result";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
   }
   return {quality,diagnostic:{reason,code,status}};
@@ -884,10 +949,11 @@ export function makeHandler(upstream=fetch) {return {
     const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
     const started=Date.now();
     // Rejected transport/protocol traffic is separate from tool adoption. No raw values.
-    const failure=(reason,status,code=0)=>{
+    const protocolFailure=(reason,status,code=0)=>{
       const quality={operation:"other",outcome:status===429?"rate_limited":"protocol_error",latency:safeLatency(Date.now()-started)};
-      ctx.waitUntil(record(env,{domain:OSF,client,kind:"protocol_request",success:false,qa,bot,quality,diagnostic:transportDiagnostic(reason,status,code)}).catch(()=>{}));
+      return record(env,{domain:OSF,client,kind:"protocol_request",success:false,qa,bot,quality,diagnostic:transportDiagnostic(reason,status,code)});
     };
+    const failure=(...args)=>ctx.waitUntil(protocolFailure(...args).catch(()=>{}));
     const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return json({error:message},status);};
     if(req.method!=="POST"){failure("method_not_allowed",405);return new Response(null,{status:405,headers:{...base,allow:"POST"}});}
     if(req.headers.get("origin")&&req.headers.get("origin")!==u.origin)return reject("origin_not_allowed",403,"Origin not allowed");
@@ -901,24 +967,42 @@ export function makeHandler(upstream=fetch) {return {
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
      let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
      catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success:false,qa,bot,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
-     if(actual){
-       let result,parseFailed=false;try{result=await response.clone().json();}catch{parseFailed=true;}
-       const {quality,diagnostic}=diagnose(msg,response,result,Date.now()-started,parseFailed);
-       const success=quality.outcome==="success";
-       // A telemetry write must never block the research result.
-       ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success,qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,account:claim,quality,diagnostic}).catch(()=>{}));
-       // Keep strict schema validation and JSON-RPC codes; give callers a safe, actionable correction.
-       if(diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)){
-         const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
-         return new Response(JSON.stringify({jsonrpc:"2.0",id:result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
-       }
-     }else if(response.status!==202){
-       // Successful handshake/list/ping are not adoption; only their failures count.
-       let result;try{result=await response.clone().json();}catch{}
-       if(!response.ok) failure(response.status===429?"http_rate_limit":"upstream_http",response.status);
-       else if(object(result?.error)){const code=rpcCodes.has(result.error.code)?result.error.code:0;failure(code===-32602?"invalid_params":rpcReason(code),response.status,code);}
-       else if(!object(result)||result.jsonrpc!=="2.0"||!object(result.result)||result.id!==msg.id)failure("invalid_envelope",response.status);
-     }
+    const streaming = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
+    const measure = ({result,problem}) => {
+      if (actual) {
+        const {quality,diagnostic} = diagnose(msg,response,result,Date.now()-started,problem);
+        const write = record(env,{domain:OSF,client,kind:"tool_call",success:quality.outcome==="success",
+          qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,
+          account:claim,quality,diagnostic});
+        return {write,diagnostic};
+      }
+      // Successful handshake/list/ping and notifications are not adoption.
+      if (!response.ok) return {write:protocolFailure(response.status===429?"http_rate_limit":"upstream_http",response.status)};
+      if (problem) return {write:protocolFailure(problem,response.status)};
+      if (object(result?.error)) {
+        const code=rpcCodes.has(result.error.code)?result.error.code:0;
+        return {write:protocolFailure(code===-32602?"invalid_params":rpcReason(code),response.status,code)};
+      }
+      if (!object(result)||result.jsonrpc!=="2.0"||!object(result.result)||result.id!==msg.id)
+        return {write:protocolFailure("invalid_envelope",response.status)};
+      return {};
+    };
+    if (actual || response.status !== 202) {
+      const inspection = inspectReply(response,msg.id,streaming);
+      if (streaming) {
+        // Return the original response immediately, even if the stream stays open.
+        ctx.waitUntil(inspection.then(reply => measure(reply).write).catch(() => {}));
+      } else {
+        // JSON errors can carry safe corrective hints. Never await a storage write.
+        const reply = await inspection;
+        const {write,diagnostic} = measure(reply);
+        if (write) ctx.waitUntil(write.catch(() => {}));
+        if (diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
+          const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
+          return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
+        }
+      }
+    }
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
   },
