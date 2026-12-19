@@ -148,3 +148,118 @@ for (const [label, upstream, http, outcome, reason, upstreamStatus] of [
     });
   }
 }
+
+const toolReply = {jsonrpc: "2.0", id: 1, result: {content: [{type: "text", text: "private response"}]}};
+const streamHeaders = {"content-type":"text/event-stream; charset=utf-8","mcp-session-id":"local-fixture"};
+const event = obj => "data: " + JSON.stringify(obj) + "\r\n\r\n";
+function resetRecords() {
+  writes = []; qualityWrites = []; errorWrites = [];
+}
+function verifyAttempt(success, reason) {
+  assert.equal(writes.length, 1);
+  assert.deepEqual(writes[0].params.slice(3), ["tool_call", 1, Number(success), 0, 0]);
+  assert.equal(qualityWrites.length, 1);
+  assert.deepEqual(errorWrites.map(x => x.params[5]), reason ? [reason] : []);
+  assert.doesNotMatch(JSON.stringify([writes,qualityWrites,errorWrites]), /private response|never stored/);
+}
+
+test("malformed tool replies never earn adoption credit", async () => {
+  for (const result of [{}, {content:"invalid"}, {content:[{}]}, {content:[{type:"text"}]},
+                        {content:[],isError:"false"}, {content:[],structuredContent:42}]) {
+    resetRecords();
+    const payload = {...toolReply, result};
+    const reply = await runGateway(makeHandler(() => Response.json(payload)), rpc("tools/call", "/mcp/claude", {
+      "x-analytics-opt-in":"1","x-analytics-installation":"a".repeat(32),
+      "x-osf-account-measurement":await signed("claude","synthetic-account"),
+    }));
+    assert.deepEqual(await reply.json(), payload);
+    verifyAttempt(false,"invalid_tool_result");
+  }
+});
+
+test("stream returns before EOF, counts one matching result and passes every byte through", {timeout:4000}, async t => {
+  resetRecords();
+  const pending = [];
+  let source;
+  const body = new ReadableStream({start(c) { source = c; }});
+  let closed = false;
+  t.after(() => { if (!closed) source.close(); });
+  const app = makeHandler(() => new Response(body, {headers:streamHeaders}));
+  const reply = await app.fetch(rpc("tools/call"),env,{waitUntil:x=>pending.push(x)});
+  assert.equal(reply.headers.get("mcp-session-id"),"local-fixture");
+  assert.match(reply.headers.get("content-type"), /^text\/event-stream/);
+  const readBack = reply.text();
+  const before = ": heartbeat\r\n\r\n" + event({jsonrpc:"2.0",method:"notifications/progress"})
+      + event({...toolReply,id:2}) + event({...toolReply,id:1,method:"ping"});
+  const message = 'event: message\r\ndata: {"jsonrpc":"2.0",\r\ndata: "id":1,"result":{"content":[{"type":"text","text":"☃"}]}}\r\n\r\n';
+  const send = s => source.enqueue(new TextEncoder().encode(s));
+  send(before);
+  // Split a multibyte character and the CRLF delimiters at byte boundaries.
+  for (const byte of new TextEncoder().encode(message)) source.enqueue(Uint8Array.of(byte));
+  await Promise.all(pending);
+  verifyAttempt(true);
+  const after = event(toolReply);
+  send(after);
+  source.close(); closed = true;
+  assert.equal(await readBack, before + message + after);
+  verifyAttempt(true);
+});
+
+test("stream errors, mismatched IDs and incomplete events earn no success", async () => {
+  for (const [data,reason] of [
+    [event({...toolReply,result:{...toolReply.result,isError:true}}),"tool_error"],
+    [event({...toolReply,id:2}),"response_id_mismatch"],
+    ["data: private response\n\n","invalid_json"],
+    [event(toolReply).trim(),"missing_result"],
+  ]) {
+    resetRecords();
+    const reply = await runGateway(makeHandler(() => new Response(data,{headers:streamHeaders})),rpc("tools/call"));
+    assert.equal(await reply.text(), data);
+    verifyAttempt(false,reason);
+  }
+});
+
+test("bounded JSON and SSE inspection preserves large upstream bodies", async () => {
+  const large = JSON.stringify({...toolReply,result:{content:[{type:"text", text:"x".repeat(1024*1024)}]}});
+  for (const [type,prefix] of [["application/json",""],["text/event-stream","data: "]]) {
+    resetRecords();
+    const text = prefix + large + "\n\n";
+    const reply = await runGateway(makeHandler(() => new Response(text,{headers:{"content-type":type}})),rpc("tools/call"));
+    assert.equal((await reply.text()) === text,true);
+    verifyAttempt(false,"inspection_limit");
+  }
+});
+
+test("long-lived discovery streams are forwarded without adoption counts", {timeout:4000}, async t => {
+  resetRecords();
+  const pending = [];
+  let source;
+  const body = new ReadableStream({start(c) { source=c; }});
+  t.after(() => source.close());
+  const app = makeHandler(() => new Response(body,{headers:streamHeaders}));
+  const reply = await app.fetch(rpc("tools/list"), env, {waitUntil:x=>pending.push(x)});
+  source.enqueue(new TextEncoder().encode(event({...toolReply,result:{tools:[]}})));
+  await Promise.all(pending);
+  assert.equal(writes.length,0);
+  assert.equal(errorWrites.length,0);
+  const reader = reply.body.getReader();
+  assert.equal((await reader.read()).done,false);
+  reader.releaseLock();
+});
+
+test("inspection deadline releases a stalled observer without cancelling delivery", {timeout:4000}, async t => {
+  const original = globalThis.setTimeout;
+  t.mock.method(globalThis,"setTimeout",(fn,ms,...args) => original(fn,ms===5000 ? 10 : ms,...args));
+  for (const [type,data] of [["application/json",JSON.stringify(toolReply)],["text/event-stream",event(toolReply)]]) {
+    resetRecords();
+    let source;
+    const body = new ReadableStream({start(c) { source = c; }});
+    const app = makeHandler(() => new Response(body,{headers:{"content-type":type}}));
+    const reply = await runGateway(app,rpc("tools/call"));
+    verifyAttempt(false,"inspection_timeout");
+    source.enqueue(new TextEncoder().encode(data));
+    source.close();
+    assert.equal(await reply.text(), data);
+    verifyAttempt(false,"inspection_timeout");
+  }
+});
