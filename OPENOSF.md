@@ -53,6 +53,8 @@ Use `storage.files` to walk files and `storage.resolve(path)` for a direct looku
 
 Use separate destinations for different export selections. A file manifest covers the files recorded in it. Read the failure and exclusion records before treating an export as complete. Wiki history, logs and metadata can be incomplete or unavailable and do not recreate an OSF project.
 
+Recursive uploads skip every `.openosf-record/` directory by default, including those in child projects. Review the exported metadata, logs and wiki history before deliberately including them with `upload --include-supplement`. This flag is also required when selecting a file or directory within the history directly. Check the plan with `--dry-run` first. Manifests remain blocked, so use `--exclude '.openosf-manifest.jsonl'` for a recursive upload of a clone with a manifest.
+
 The compatibility layer includes `osf`, `ls`, `rm`, `python -m osfclient` and common Python imports. Production reads use CLI settings, then `OSF_PROJECT`, `OSF_USERNAME`, `OSF_TOKEN` and finally the current directory’s `.osfcli.config`. Do not store new secrets in files or pass tokens as command arguments. Test profiles ignore production credentials and require explicit project IDs. Official hosts use bearer credentials. Password prompts and `OSF_PASSWORD` are disabled on these hosts. For machine output place `--json` before the verb. The client emits versioned JSON lines and keeps progress on stderr. Exit codes are 0 for success or help, 1 for operation failure, 2 for usage errors and 130 for interruption.
 
 ## Writes and transition safeguards

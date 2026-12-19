@@ -190,6 +190,50 @@ class CLI(unittest.TestCase):
         self.assertEqual((base/'wikis/wiki1/current.md').read_text(),'now')
         self.assertEqual((base/'wikis/wiki1/versions/1.md').read_text(),'old')
 
+    def test_supplement_upload_requires_opt_in_with_or_without_manifest(self):
+        self.project.attributes = {"title": "Sample"}
+        self.project.wikis = [{"id": "wiki1"}]
+        self.project.logs = [{"id": "log1"}]
+        self.project.wiki_versions = lambda wiki: [{"id": "1"}]
+        self.project.wiki_content = lambda wiki, version=None: b"history"
+        os.environ["OSF_TOKEN"] = "test"
+        for manifest in (False, True):
+            with self.subTest(manifest=manifest):
+                root = "journal/" if manifest else "plain/"
+                flags = ["--manifest"] if manifest else []
+                self.invoke("-p", "abc12", "clone", "--supplement", *flags, root)
+                args = ["upload", "-r", root, "out"]
+                if manifest:
+                    # Opting in to supplements never permits uploading the manifest.
+                    self.invoke(*args, "--include-supplement", "--dry-run", expect=1)
+                    args += ["--exclude", ".openosf-manifest.jsonl"]
+                out, _ = self.invoke(*args, "--dry-run")
+                self.assertEqual(out, "osfstorage/out/osfstorage/d/a.bin\t7\n")
+                self.store.create_file.reset_mock()
+                self.invoke("-p", "def12", "--allow-write", *args)
+                self.assertEqual([c.args[0] for c in self.store.create_file.call_args_list],
+                                 ["out/osfstorage/d/a.bin"])
+                out, _ = self.invoke(*args, "--dry-run", "--include-supplement")
+                self.assertEqual(out.count("/.openosf-record/"), 6)
+                self.assertIn("wikis/wiki1/versions/1.md", out)
+
+    def test_nested_supplement_and_explicit_sources(self):
+        base = Path("copy/child/.OPENOSF-RECORD/wikis")
+        base.mkdir(parents=True)
+        wiki = base / "current.md"
+        wiki.write_bytes(b"history")
+        Path("copy/child/.note").write_bytes(b"ok")
+        out, _ = self.invoke("upload", "--dry-run", "-r", "copy/", "out")
+        self.assertEqual(out, "osfstorage/out/child/.note\t2\n")
+        for source in (["-r", str(base.parent)], ["-r", str(base)], [str(wiki)]):
+            out, err = self.invoke("upload", "--dry-run", *source, "out", expect=1)
+            self.assertIn("--include-supplement", err)
+            self.assertEqual(out, "")
+            self.invoke("upload", "--dry-run", "--include-supplement", *source, "out")
+        with chdir(base):
+            self.invoke("upload", "--dry-run", "current.md", "out", expect=1)
+        self.ctor.assert_not_called()
+
     def test_A08_F10_alias_and_explicit_config(self):
         Path("team.ini").write_text("[osf]\nproject=other\n[projects]\nstudy=abc12\n")
         self.invoke("--config", "team.ini", "--alias", "study", "--trust-env", "ls")
@@ -316,7 +360,7 @@ class CLI(unittest.TestCase):
             ("fetch",): ["-U", "--update", "-f", "--force", "remote", "local"],
             ("geturl",): ["remote"],
             ("upload",): ["-r", "--recursive", "-f", "--force", "-U", "--update",
-                          "--dry-run", "--exclude"],
+                          "--dry-run", "--exclude", "--include-supplement"],
             ("rm",): ["target"],
         }
         for verb, options in flags.items():
