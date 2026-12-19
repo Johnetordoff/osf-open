@@ -9,11 +9,11 @@ class ReviewTests(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
         self.db.row_factory = sqlite3.Row
-        for name in ["schema.sql", "checks-history.sql", "review.sql", "review.sql"]:
+        for name in ["schema.sql", "checks-history.sql", "review.sql", "review.sql", "framework.sql", "framework.sql"]:
             self.db.executescript(Path(__file__).with_name(name).read_text())
 
     def pending(self):
-        return list(self.db.execute("SELECT * FROM osf_review_pending ORDER BY source,day"))
+        return list(self.db.execute("SELECT * FROM osf_framework_pending ORDER BY source,day"))
 
     def test_recurrence_after_review_and_midnight(self):
         self.db.execute("""INSERT INTO quality_daily VALUES(
@@ -48,5 +48,26 @@ class ReviewTests(unittest.TestCase):
         self.db.execute("INSERT INTO registry_check_history VALUES(2,'2026-12-19T02:17:00.000Z',1,1,1,1,1)")
         self.assertEqual(sorted(r["operation"] for r in self.pending()),["osf_compare","osf_fetch"])
         self.db.execute("""INSERT INTO osf_reviewed(signal,reviewed,evidence)
-                        SELECT signal,observed,'fixture.test' FROM osf_review_pending""")
+                        SELECT signal,observed,'fixture.test' FROM osf_framework_pending""")
         self.assertEqual(self.pending(),[])
+
+    def test_subdomains_keep_each_signal_and_exclude_unrelated_properties(self):
+        for prefix in ["osf.", "api.", "zenodo.", "git.", "other-"]:
+            domain = prefix + "openscholarshipframework.org"
+            self.db.execute("INSERT INTO daily VALUES('d',?,'website','tool_call',5,4,2,3)", (domain,))
+            self.db.execute("INSERT INTO error_daily VALUES('d',?,'website','other','normal','upstream_http',0,502,1)", (domain,))
+            self.db.execute("INSERT INTO quality_daily VALUES('d',?,'website','other','tool_error','lt250ms','normal',1)", (domain,))
+        rows = self.pending()
+        self.assertEqual(len(rows), 12)
+        self.assertEqual(len({r["signal"] for r in rows}), 12)
+        self.assertFalse(any(r["domain"].startswith("other-") for r in rows))
+
+    def test_framework_pass_after_failed_content_does_not_erase_failure(self):
+        for slot, result in [(1,"content"), (2,"pass"), (3,"content")]:
+            self.db.execute("INSERT INTO framework_check_history VALUES('projects-sign-in',?,?,'page',200,?)",
+                            (slot, f"2026-12-19T0{slot}:09:00.000Z", result))
+        first, second = self.pending()
+        self.assertEqual(first["domain"], "osf.openscholarshipframework.org")
+        self.assertEqual((first["source"], first["reason"], first["http_status"]), ("framework", "content", 200))
+        self.db.execute("INSERT INTO osf_reviewed(signal,reviewed,evidence) VALUES(?,1,'test')", (first["signal"],))
+        self.assertEqual(self.pending(), [second])

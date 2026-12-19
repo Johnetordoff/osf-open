@@ -748,6 +748,120 @@ async function localDispatch(_,options){
   try{const reply=await rpcDispatch.dispatch(msg);return reply===null?new Response(null,{status:202}):Response.json(reply);}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
+// Fixed read-only checks. Never accept a destination, identifier or headers from a caller.
+const frameworkCron = "4,9,14,20 * * * *";
+const probeMinutes = [4, 9, 14, 20];
+const qaAgent = "OSF-regression-healthcheck/1.0";
+const gatewayHost = "https://open-scholarship-analytics.john-e-tordoff.workers.dev";
+const projectsHost = "https://osf.openscholarshipframework.org";
+const toolNames = ["osf_search","osf_fetch","osf_contributors","osf_files","osf_compare"];
+const pagesToCheck = [
+  ["projects-readiness", projectsHost + "/healthz/", text => text.trim() === "OK"],
+  ["projects-sign-in", projectsHost + "/", text =>
+    text.includes('action="/oauth/start/"') && text.includes('method="post"') &&
+    text.includes('name="csrfmiddlewaretoken"') && text.includes("Sign in with OSF UAT1") &&
+    text.includes("Sign in without GitHub")],
+  ["osf-open-example","https://osf-open-research.johnetordoff.chatgpt.site/example",
+    text => text.includes("The preprint links to this registration.") && text.includes("18 calendar days")],
+  ["framework-home","https://openscholarshipframework.org/",
+    text => text.includes('id="checks-score"') && text.includes("osf-open-research.johnetordoff.chatgpt.site/checks")],
+];
+
+async function smallReply(response) {
+  const reader = response.body?.getReader();
+  if (!reader) throw Error("empty");
+  const decoder = new TextDecoder("utf-8",{fatal:true});
+  let remaining = 256 * 1024, text = "";
+  try {
+    for (;;) {
+      const {done,value} = await reader.read();
+      if (done) return text + decoder.decode();
+      remaining -= value.byteLength;
+      if (remaining < 0) { await reader.cancel(); throw Error("large"); }
+      text += decoder.decode(value, {stream:true});
+    }
+  } finally { reader.releaseLock(); }
+}
+
+// A route is usable only after successful discovery and a matching public record.
+async function checkIntegration(name, handle, env, external = fetch) {
+  let status = 0, phase = "page";
+  const outcome = reason => ({name, phase, status, reason});
+  const tasks = [];
+  try {
+    const page = pagesToCheck.find(([label]) => label === name);
+    if (page) {
+      const response = await external(new Request(page[1], {
+        redirect:"manual", headers:{"user-agent":qaAgent}, signal:AbortSignal.timeout(85000)
+      }));
+      status = response.status;
+      if (status !== 200) {await response.body?.cancel(); return outcome("http");}
+      return outcome(page[2](await smallReply(response)) ? "pass" : "content");
+    }
+    const legacy = name === "study-ledger-pages";
+    const target = legacy ? "https://study-ledger-research.pages.dev/mcp" : gatewayHost + "/mcp/" + name;
+    for (const method of ["tools/list","tools/call"]) {
+      phase = method === "tools/list" ? "discovery" : "record";
+      status = 0;
+      const id = "framework-" + phase;
+      const params = phase === "record" ?
+        {name:"osf_fetch",arguments:{kind:"project",identifier:"4827u"}} : {};
+      const request = new Request(target, {
+        method:"POST", redirect:"manual", signal:AbortSignal.timeout(25000),
+        headers:{"content-type":"application/json","accept":"application/json, text/event-stream",
+          "user-agent":qaAgent, "mcp-protocol-version":"2025-11-25"},
+        body:JSON.stringify({jsonrpc:"2.0",method,id,params})
+      });
+      const response = legacy ? await external(request) :
+        await handle(request,env,{waitUntil:job=>tasks.push(job)});
+      status = response.status;
+      if (status !== 200) {await response.body?.cancel();return outcome("http");}
+      const obj = JSON.parse(await smallReply(response));
+      if (obj?.jsonrpc !== "2.0" || obj.id !== id || "error" in obj || !obj.result) return outcome("protocol");
+      if (phase === "discovery") {
+        const list = obj.result.tools;
+        if (!Array.isArray(list) || list.length !== toolNames.length ||
+          !toolNames.every(tool => list.some(t=>t?.name === tool && t.annotations?.readOnlyHint === true &&
+            t.annotations?.destructiveHint === false && t.inputSchema?.type === "object")))
+          return outcome("schema");
+      } else {
+        const result = obj.result, record = result.structuredContent;
+        if (result.isError !== false || record?.kind !== "project" || record.id !== "4827u" ||
+            record.withdrawn !== false || typeof record.title !== "string" || !record.title.trim() ||
+            result.content?.[0]?.type !== "text" || result.content[0].text !== JSON.stringify(record))
+          return outcome("content");
+      }
+    }
+    return outcome("pass");
+  } catch { return outcome(status === 200 ? "content" : "network"); }
+  finally { await Promise.allSettled(tasks); }
+}
+
+function frameworkGroup(clients, minute) {
+  const index = probeMinutes.indexOf(minute);
+  if (index < 0) return [];
+  // Registry has its own five-operation run at :17. Exercise every other gateway
+  // route once, spreading requests across separate lookup windows.
+  const routes = clients.filter(name=>name!=="registry").concat("study-ledger-pages");
+  return [pagesToCheck[index][0], ...routes.filter((_,i)=> i % probeMinutes.length === index)];
+}
+
+async function runFrameworkGroup(handle,env,clients,scheduledTime) {
+  const time = new Date(scheduledTime);
+  const names = frameworkGroup(clients,time.getUTCMinutes());
+  const slot = Math.floor(scheduledTime/3600000) % 168;
+  await Promise.all(names.map(async name => {
+    const row = await checkIntegration(name,handle,env);
+    await env.DB.prepare(`
+      INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
+      VALUES (?,?,?,?,?,?)
+      ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,phase=excluded.phase,
+        http_status=excluded.http_status,reason=excluded.reason
+      WHERE excluded.checked_at>framework_check_history.checked_at
+    `).bind(name,slot,time.toISOString(),row.phase,row.status,row.reason).run();
+  }));
+}
+
 // Fixed, public fixtures only. Each tool gets its own verdict, independent of search order.
 const registryProject = {kind: "project", identifier: "4827u"};
 const registryListing = {...registryProject, limit: 2};
@@ -1059,7 +1173,7 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.5",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.6",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
@@ -1074,7 +1188,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.5"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.6"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -1175,6 +1289,10 @@ export function makeHandler(upstream=fetch) {
     const {cron, scheduledTime} = event;
     if (!Number.isSafeInteger(scheduledTime)) return;
     const tick = new Date(scheduledTime);
+    if (cron === frameworkCron) {
+      ctx.waitUntil(runFrameworkGroup(handler.fetch,env,clients,scheduledTime));
+      return;
+    }
     if (tick.getUTCMinutes() !== 17) return;
     const retention = tick.getUTCHours() === 3;
     // Accept the previous trigger while the hourly configuration propagates.

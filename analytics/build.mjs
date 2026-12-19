@@ -9,9 +9,13 @@ const marker="export default makeHandler();";
 if(collector.split(marker).length!==2)throw Error("Collector default transport insertion point missing");
 // Preserve the deployed self-contained dispatcher and 15-call/minute ceiling while
 // routing all results, including 429 and 503, through the shared diagnostics path.
+const framework=await read("analytics/framework.mjs");
+const frameworkImport='import {frameworkCron, runFrameworkGroup} from "./framework.mjs";';
+if(collector.split(frameworkImport).length!==2)throw Error("Framework checks insertion point missing");
 const checksImport='import {runRegistryChecks, readRegistryChecks} from "./checks.mjs";';
 if(collector.split(checksImport).length!==2)throw Error("Collector status module insertion point missing");
 const c=collector.replace(marker,"export default makeHandler(localDispatch);")
+  .replace(frameworkImport,()=>framework.replace(/^export /gm,""))
   .replace(checksImport,()=>checks.replace(/^export /gm,""));
 const bundle=`const rpcDispatch=(()=>{
 const tools=${tools.trim()};
