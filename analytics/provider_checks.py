@@ -3,6 +3,7 @@
 No credentials, searches, downloads, write calls or automatic retries. Report
 only check names and fixed status labels, never records, response text or URLs.
 """
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -50,6 +51,8 @@ def failure(error):
         return f"http_{status}"
     if "rate limit reached" in message:
         return "http_429"
+    if isinstance(error, institutions.AdapterError) and "timed out" in message:
+        return "timeout"
     if "unavailable" in message:
         return "unavailable"
     if "access challenge" in message:
@@ -112,7 +115,13 @@ def file_metadata():
                 and item.name == "OSC2012.pdf" and item.size == 216945)
 
 
-def run():
+def pku_record():
+    identifier = "doi:10.18170/DVN/SXBFQM"
+    item = institutions.fetch("pku", identifier, transport=institutions.get)
+    return identity(item, identifier) and item["version"] == "1.0"
+
+
+def run(*, include_pku=False):
     results = {}
     # Share a single response and any transport failure across the two Zenodo profiles.
     try:
@@ -130,16 +139,23 @@ def run():
                                      ("api_kit", "openosf_files", file_metadata)):
         results[second] = (check(operation) if results[first] in ("passed", "failed_metadata")
                            else "skipped_upstream")
+    if include_pku:
+        results["pku"] = check(pku_record)
     return results
 
 
-def main():
-    results = run()
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pku", action="store_true",
+                        help="Check one fixed public Dataverse citation. No file reads or retries.")
+    options = parser.parse_args(argv)
+    results = run(include_pku=options.pku)
+    gated = ["authenticated_writes"] if options.pku else ["pku", "authenticated_writes"]
     print(json.dumps({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                      "live": results, "gated": ["pku", "authenticated_writes"],
+                      "live": results, "gated": gated,
                       "offline_suite": "scripts/check_offline.sh"}, sort_keys=True))
     return int(any(value != "passed" for value in results.values()))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

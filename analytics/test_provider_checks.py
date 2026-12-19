@@ -49,6 +49,19 @@ class ProviderChecks(unittest.TestCase):
         self.assertNotIn("sensitive", output.getvalue())
         return json.loads(output.getvalue())
 
+    def test_explicit_pku_check_surfaces_timeout_and_preserves_other_profiles(self):
+        record = {"id":"doi:10.18170/DVN/SXBFQM", "title":"fixture", "version":"1.0"}
+        with patch.object(qa.institutions, "pku_fetch", side_effect=[
+                qa.institutions.AdapterError("Provider timed out; no retries"), record,
+                {**record, "id":"doi:10.18170/DVN/WRONG"}]) as read:
+            before = qa.run(include_pku=True)
+            self.assertEqual(before["pku"], "timeout")
+            self.assertTrue(all(v == "passed" for k,v in before.items() if k != "pku"))
+            read.assert_called_once()
+            self.assertEqual(qa.run(include_pku=True)["pku"], "passed")
+            self.assertEqual(qa.run(include_pku=True)["pku"], "failed_metadata")
+            self.assertEqual(read.call_count, 3)
+
     def test_fixed_routes_and_separate_gates(self):
         report = self.report(0)
         self.assertEqual(report["live"], dict.fromkeys(

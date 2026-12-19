@@ -1,4 +1,7 @@
 import unittest
+import json
+from unittest.mock import patch
+from urllib.error import URLError
 from urllib.parse import parse_qs, urlsplit
 from institutions import (AdapterError, NoRedirect, OA, PKU, PKU_FETCH, fetch,
                           get, indexed_record, search, write_status)
@@ -55,6 +58,33 @@ class InstitutionalTests(unittest.TestCase):
                          "https://hdl.handle.net/2433/282298")
         self.assertIsNone(landing_url("http://hdl.handle.net/2433/282298?token=x", ["hdl.handle.net"]))
         self.assertIsNone(landing_url("http://evil.example/2433/282298", ["hdl.handle.net"]))
+
+    def test_pku_timeout_is_bounded_private_and_recoverable(self):
+        with patch("institutions.build_opener") as op:
+            read = op.return_value.open
+            for problem in (TimeoutError("private"), URLError(TimeoutError("private"))):
+                read.reset_mock()
+                read.side_effect = problem
+                with self.assertRaisesRegex(AdapterError, "timed out") as exc:
+                    fetch("pku", PKU_ID)
+                self.assertNotIn("private", str(exc.exception))
+                read.assert_called_once()
+                self.assertEqual(read.call_args.kwargs["timeout"], 20)
+            read.reset_mock()
+            read.side_effect = None
+            data = read.return_value.__enter__.return_value
+            data.status = 200
+            data.read.return_value = json.dumps(DATASET).encode()
+            self.assertEqual(fetch("pku", PKU_ID)["id"], PKU_ID)
+            read.assert_called_once()
+            self.assertEqual(read.call_args.args[0].get_method(), "GET")
+            self.assertTrue(read.call_args.args[0].full_url.startswith(PKU_FETCH + "?"))
+            read.reset_mock()
+            read.side_effect = URLError("private")
+            with self.assertRaisesRegex(AdapterError, "unavailable"):
+                fetch("kyoto", WORK)
+            read.assert_called_once()
+            self.assertEqual(read.call_args.kwargs["timeout"], 12)
 
     def test_pku_public_search_and_utf8(self):
         def tr(url):
