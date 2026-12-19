@@ -19,10 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 transport = _load("public_test", ROOT / "openosf/public.py")
 
 
-def adapter(ledger=True):
+def adapter(ledger=True, *, public=True):
     source = ROOT / "study-ledger" if ledger else ROOT
     api = _load("osf_api", source / "osf_api.py")
-    transport.connect(api)
+    if public:
+        transport.connect(api)
     return api
 
 
@@ -36,21 +37,19 @@ def reply(data, **other):
 
 class PublicTests(unittest.TestCase):
     def test_K01_pagination_versions_without_following_links(self):
+        cases = json.loads((ROOT / "study-ledger/tests/pagination.json").read_text())
         for ledger in (True, False):
-            api = adapter(ledger)
-            with patch.object(api._http, "open") as get:
-                for fields, expected in [
-                    ({"meta": {"total": 2}}, 2),
-                    ({"links": {"meta": {"total": 0}}}, 0),
-                    ({"meta": {"total": True}, "links": {"meta": {"total": 3}}}, 3),
-                    ({"meta": {"total": 7}, "links": {"meta": {"total": 4}}}, 7),
-                ]:
-                    fields.setdefault("links", {})["next"] = "https://example.invalid/private"
-                    get.return_value = reply([], **fields)
-                    page = api.search("registration", "plan")
-                    self.assertEqual((page["total"], page["next_page"]), (expected, 2))
-                    self.assertNotIn("example.invalid", str(page))
-                self.assertEqual(get.call_count, 4)
+            for public in (True, False):
+                api = adapter(ledger, public=public)
+                for fields, expected in cases:
+                    with self.subTest(ledger=ledger, public=public, fields=fields):
+                        links = {**fields.get("links", {}), "next": "https://example.invalid/private"}
+                        response = reply([], **{**fields, "links": links})
+                        with patch.object(api._http, "open", return_value=response) as get:
+                            page = api.search("registration", "plan")
+                        self.assertEqual((page["total"], page["next_page"]), (expected, 2))
+                        self.assertNotIn("example.invalid", str(page))
+                        get.assert_called_once()
 
     def test_K03_registration_doi_normalization_and_withdrawal(self):
         api = adapter()

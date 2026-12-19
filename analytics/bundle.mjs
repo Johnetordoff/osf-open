@@ -485,13 +485,14 @@ function pageResult(doc, page, limit, select) {
   check(Array.isArray(doc.data));
   const rows = doc.data.slice(0, limit);
   const results = rows.map(select).filter(Boolean);
-  const total = doc.links?.meta?.total;
+  const total = [doc.meta?.total, doc.links?.meta?.total]
+    .find(n => Number.isSafeInteger(n) && n >= 0);
   return {
     results,
     omitted: rows.length - results.length,
     page,
     next_page: doc.links?.next && page < 1000 ? page + 1 : null,
-    total: Number.isSafeInteger(total) && total >= 0 ? total : null,
+    total: total ?? null,
   };
 }
 
