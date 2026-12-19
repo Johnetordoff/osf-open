@@ -73,7 +73,7 @@ const tools=[
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         }
       },
       "required": [
@@ -115,7 +115,7 @@ const tools=[
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "folder_id": {
           "type": "string",
@@ -175,7 +175,7 @@ const tools=[
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "limit": {
           "type": "integer",
@@ -221,13 +221,13 @@ const tools=[
           "type": "string",
           "minLength": 5,
           "maxLength": 512,
-          "description": "Public registration ID or clean OSF link. Omit all private keys."
+          "description": "Public registration ID, clean OSF link, canonical typed OSF API URL or OSF registration DOI. Omit all private keys."
         },
         "preprint": {
           "type": "string",
           "minLength": 5,
           "maxLength": 512,
-          "description": "Public preprint ID or clean OSF link. Omit all private keys."
+          "description": "Exact public preprint ID (retain the version), clean OSF link or canonical typed OSF API URL. Omit all private keys."
         }
       },
       "required": [
@@ -348,7 +348,13 @@ function recordId(kind, input) {
       /^https:\/\/osf\.io\/(?:(?:registrations|registries\/[a-z0-9_-]+)\/)?([a-z0-9]+)(?:\/overview)?\/?$/i,
     preprint: /^https:\/\/osf\.io\/(?:preprints\/[a-z0-9_-]+\/)?([a-z0-9_]+)\/?$/i,
   };
-  const id = paths[kind].exec(input)?.[1] ?? input;
+  // Accept only canonical, typed links on the already approved public API and
+  // OSF registration DOI namespace. Reconstruct the target, never fetch input.
+  const typedApi = /^https:\/\/api\.osf\.io\/v2\/(nodes|registrations|preprints)\/([a-z0-9_]+)\/?$/i.exec(input);
+  if (typedApi) check(typedApi[1].toLowerCase() === collections[kind],
+    "Record type does not match the public API link. Use the kind returned by osf_search.", "invalid_identifier");
+  const doi = kind === "registration" && /^(?:https:\/\/doi\.org\/)?10\.17605\/osf\.io\/([a-z0-9]{5,12})\/?$/i.exec(input);
+  const id = typedApi?.[2] ?? (doi ? doi[1] : undefined) ?? paths[kind].exec(input)?.[1] ?? input;
   check(valid(kind, id), message,"invalid_identifier");
   return id.toLowerCase();
 }
@@ -500,8 +506,16 @@ async function execute(name, args) {
   if (name === "osf_compare") {
     const registration = recordId("registration", args.registration);
     const preprint = recordId("preprint", args.preprint);
-    const plan = await execute("osf_fetch", { kind: "registration", identifier: registration });
-    const paper = await execute("osf_fetch", { kind: "preprint", identifier: preprint });
+    const lookup = async (kind, identifier) => {
+      try { return await execute("osf_fetch", {kind, identifier}); }
+      catch (e) {
+        if (e instanceof OSFError && e.reason === "record_unavailable")
+          throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
+        throw e;
+      }
+    };
+    const plan = await lookup("registration", registration);
+    const paper = await lookup("preprint", preprint);
     return compareRecords(plan, paper);
   }
   const { kind, identifier, query, folder_id, page = 1, limit = name === "osf_search" ? 5 : 10 } = args;
@@ -546,7 +560,15 @@ async function execute(name, args) {
   const files = name === "osf_files";
   const route = files ? "files/osfstorage/" + (folder_id ? folder_id + "/" : "") : "contributors/";
   const path = collections[kind] + "/" + id + "/" + route + "?" + params;
-  const data = await read(path);
+  let data;
+  try { data = await read(path); }
+  catch (e) {
+    if (e instanceof OSFError && e.reason === "record_unavailable")
+      throw new OSFError(files
+        ? "The public record was readable, but this OSF Storage directory is unavailable. Retry the root listing, then use a returned folder ID; not every record exposes storage."
+        : "The public record was readable, but its contributor listing is unavailable. Retry the exact public record and kind; not every record exposes this relationship.", e.reason);
+    throw e;
+  }
   return {
     id,
     kind,
@@ -683,7 +705,7 @@ async function dispatch(req) {
       break;
     }
     default:
-      return error(-32601, "Method not found");
+      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call for the advertised read-only tools.");
   }
   return { jsonrpc: "2.0", id, result };
 }
@@ -1007,7 +1029,8 @@ export function makeHandler(upstream=fetch) {return {
         if (write) ctx.waitUntil(write.catch(() => {}));
         if (diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
-          return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
+          return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
+            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier exactly as returned by osf_search; check tools/list for optional fields."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
         }
       }
     }
