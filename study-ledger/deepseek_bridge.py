@@ -33,7 +33,10 @@ def tool_message(call, *, approve):
     cid = _call_id(call)
 
     def reply(data):
-        return {"role": "tool", "tool_call_id": cid, "content": json.dumps(data)}
+        content = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        # Retain the JSON escape for unpaired surrogates from upstream records.
+        content = content.encode("utf-8", "backslashreplace").decode("utf-8")
+        return {"role": "tool", "tool_call_id": cid, "content": content}
 
     fn = call.get("function")
     if call.get("type") != "function" or not isinstance(fn, dict):

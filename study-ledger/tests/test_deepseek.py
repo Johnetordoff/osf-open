@@ -55,6 +55,24 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(send.call_count, 1)
         self.read.assert_not_called()
 
+    def test_compact_unicode_reply_preserves_lookup_and_approval(self):
+        row = {"id": "abcde", "title": "公共数据 — étude de cas", "tags": ["東京", "京都"]}
+        result = {"isError": False, "structuredContent": {"results": [row]}}
+        approval = Mock(return_value=True)
+        with patch.object(server, "dispatch", return_value={"result": result}) as dispatch:
+            message = bridge.tool_message(request(), approve=approval)
+        dispatch.assert_called_once()
+        approval.assert_called_once_with("osf_search", {"kind": "project", "query": "coastal"})
+        self.assertEqual(message["tool_call_id"], "call-1")
+        self.assertEqual(json.loads(message["content"]), result["structuredContent"])
+        self.assertLess(len(message["content"].encode()), len(json.dumps(result["structuredContent"]).encode()))
+
+    def test_unpaired_surrogate_stays_escaped_in_utf8_reply(self):
+        result = {"isError": False, "structuredContent": {"title": "\ud800"}}
+        with patch.object(server, "dispatch", return_value={"result": result}):
+            message = bridge.tool_message(request(), approve=lambda *_: True)
+        self.assertEqual(json.loads(message["content"].encode()), result["structuredContent"])
+
     def test_invalid_calls_never_dispatched(self):
         approve = Mock(return_value=True)
         for call in (request("shell"), request(raw=[]), request(raw="{"), request(raw="x"*8193),

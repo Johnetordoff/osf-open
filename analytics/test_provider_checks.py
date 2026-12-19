@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 import subprocess
+from threading import Barrier
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -99,6 +100,32 @@ class ProviderChecks(unittest.TestCase):
         self.files.assert_called_once_with(api_only=True, max_requests=3, max_retries=0,
                                            timeout=12, trust_env=True)
         self.project.storage.return_value.resolve.assert_called_once_with("OSC2012.pdf")
+
+    def test_independent_hosts_overlap_without_overlapping_sibling_reads(self):
+        rendezvous = Barrier(2, timeout=3)
+        events = []
+
+        def kit(*args, **kwargs):
+            rendezvous.wait()
+            events.append("kit")
+            return self.kit.return_value
+
+        def work(url):
+            if "W7166127860" in url:
+                rendezvous.wait()
+                events.append("utokyo")
+            else:
+                self.assertIn("utokyo", events)
+            return indexed_work(url)
+
+        self.kit.side_effect = kit
+        self.index.side_effect = work
+        with patch.object(qa, "file_metadata", side_effect=lambda: "kit" in events):
+            results = qa.run()
+        self.assertEqual(len(results), 7)
+        self.assertEqual(set(results.values()), {"passed"})
+        self.assertEqual(self.index.call_count, 2)
+        self.zenodo.assert_called_once()
 
     def test_community_is_independent_and_dois_required(self):
         self.zenodo.return_value["metadata"]["communities"] = []
