@@ -44,6 +44,18 @@ class TestRelease(unittest.TestCase):
             with ZipFile(cls.dist / name) as bundle:
                 bundle.extractall(cls.roots[name])
 
+    def test_readme_labels_match_the_pinned_plugin_downloads(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        prefix = "https://raw.githubusercontent.com/Johnetordoff/osf-open"
+        for client, archive, manifest in (
+            ("ChatGPT", CHAT, "plugin.json"),
+            ("Claude", CLAUDE, ".claude-plugin/plugin.json"),
+        ):
+            with self.subTest(client=client), ZipFile(ROOT / "downloads" / archive) as bundle:
+                version = json.loads(bundle.read(manifest))["version"]
+                url = f"{prefix}/v{version}/downloads/{archive}"
+                self.assertIn(f"[{client} ZIP (OSF Open {version})]({url})", readme)
+
     def test_digests_and_byte_reproducibility(self):
         second = self.base / "second build"
         build(second)
