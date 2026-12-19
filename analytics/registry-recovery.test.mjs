@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import worker from "./bundle.mjs";
+import worker from "./bundle.mjs?registry-validation";
 test("registry production bundle: reject invalid inputs, recover exact typed public ID, keep fixtures excluded",async t=>{
  const writes=[]; const env={QA_TOKEN:"fixture",DB:{prepare(sql){return{bind(...params){return{sql,params,run:async()=>{},all:async()=>({results:[]})}}}},batch:async rows=>writes.push(...rows)}};
  let requests=[];t.mock.method(globalThis,"fetch",async url=>{requests.push(url);return Response.json({data:{id:"abc12",type:"nodes",attributes:{public:true,title:"Public fixture"}}});});
@@ -20,4 +20,116 @@ test("registry production bundle: reject invalid inputs, recover exact typed pub
  assert.ok(writes.filter(x=>x.sql.includes("INSERT INTO daily")).length>0);
  for(const row of writes.filter(x=>x.sql.includes("INSERT INTO daily")))assert.deepEqual(row.params.slice(-4),[0,0,1,0]);
  assert.ok(!JSON.stringify(writes).includes("abc12"));
+});
+
+// A separate module instance gives each workflow its own 15-call budget.
+test("Registry healthcheck: all five tools recover with exact public links and zero adoption", async t => {
+  const {default: gateway} = await import("./bundle.mjs?registry-workflow");
+  const writes = [];
+  const env = {DB: {
+    prepare: sql => ({bind: (...params) => ({sql, params})}),
+    batch: async rows => writes.push(...rows),
+  }};
+  const project = {id: "abc12", type: "nodes", attributes: {public: true, title: "Fixture title"}};
+  const registration = {id: "reg12", type: "registrations", attributes: {
+    public: true, date_registered: "2026-01-10",
+  }};
+  const preprint = {id: "paper_v1", type: "preprints", attributes: {
+    public: true, date_published: "2026-01-28", prereg_links: ["10.17605/OSF.IO/REG12"],
+  }};
+  const file = {id: "1234567890abcdef12345678", type: "files", attributes: {
+    provider: "osfstorage", name: "fixture.csv", kind: "file",
+  }};
+  const person = {type: "contributors", attributes: {unregistered_contributor: "Fixture contributor"}};
+  const requests = [];
+  let replies;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    requests.push({url, method: options.method ?? "GET"});
+    const next = replies.shift();
+    return typeof next === "number"
+      ? new Response("Private upstream response", {status: next})
+      : Response.json({data: next});
+  });
+
+  let seq = 0;
+  async function run(name, args, upstream, reason = null, rpcCode = 0) {
+    const id = "fixture-request-" + (++seq);
+    const pending = [];
+    requests.length = writes.length = 0;
+    replies = [...upstream];
+    const response = await gateway.fetch(new Request("https://example.org/mcp/registry", {
+      method: "POST",
+      headers: {"content-type": "application/json", "user-agent": "OSF-regression-healthcheck/1.0"},
+      body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {name, arguments: args}}),
+    }), env, {waitUntil: job => pending.push(job)});
+    await Promise.all(pending);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.jsonrpc, "2.0");
+    assert.equal(body.id, id);
+    assert.equal(requests.length, upstream.length, name + " unexpected retry or missing public read");
+    for (const {url, method} of requests) {
+      assert.equal(method, "GET");
+      assert.equal(new URL(url).origin, "https://api.osf.io");
+    }
+
+    // Each MCP call, even a two-read comparison, gets exactly one quality receipt.
+    const rows = table => writes.filter(row => row.sql.includes("INSERT INTO " + table + "("))
+      .map(row => row.params.slice(2));
+    const outcome = rpcCode ? "protocol_error" : reason ? "tool_error" : "success";
+    assert.deepEqual(rows("daily"), [["registry", "tool_call", 0, 0, 0, 1]]);
+    assert.deepEqual(rows("quality_daily").map(([client, operation, result, , traffic]) =>
+      [client, operation, result, traffic]), [["registry", name, outcome, "crawler"]]);
+    assert.deepEqual(rows("error_daily"), reason ? [["registry", name, "crawler", reason, rpcCode, 200]] : []);
+    assert.equal(writes.length, reason ? 3 : 2);
+    assert.doesNotMatch(JSON.stringify(writes), /fixture|abc12|reg12|paper_v1|1234567890abcdef|private upstream/i);
+    assert.doesNotMatch(JSON.stringify(body), /Private upstream response/);
+    if (rpcCode) {
+      assert.equal(body.error.code, rpcCode);
+      assert.equal(body.error.data.reason, reason);
+      assert.equal(body.result, undefined);
+      return;
+    }
+    assert.equal(body.error, undefined);
+    assert.equal(body.result.isError, Boolean(reason));
+    if (reason) {
+      assert.equal(body.result._meta.diagnosticReason, reason);
+      assert.equal(body.result.structuredContent, undefined);
+      return;
+    }
+    assert.deepEqual(JSON.parse(body.result.content[0].text), body.result.structuredContent);
+    return body.result.structuredContent;
+  }
+
+  const keywords = {query: "Fixture title", limit: 1};
+  await run("osf_search", {...keywords, kind: "nodes"}, [], "invalid_kind", -32602);
+  const search = await run("osf_search", {...keywords, kind: "project"}, [[project]]);
+  const [hit] = search.results;
+  assert.equal(hit.api_url, "https://api.osf.io/v2/nodes/abc12/");
+  const target = {kind: hit.kind, identifier: hit.api_url};
+  await run("osf_fetch", {kind: "project"}, [], "invalid_params", -32602);
+  await run("osf_fetch", target, [404], "record_unavailable");
+  await run("osf_fetch", target, [{...project, id: "xyz34"}], "record_mismatch");
+  const record = await run("osf_fetch", target, [project]);
+  assert.equal(record.id, hit.id);
+  assert.equal(requests[0].url, hit.api_url);
+
+  await run("osf_files", {...target, folder_id: "bad"}, [], "invalid_params", -32602);
+  await run("osf_files", target, [project, 403], "record_unavailable");
+  const files = await run("osf_files", target, [project, [file]]);
+  assert.equal(files.results[0].name, file.attributes.name);
+  assert.equal(new URL(requests[1].url).pathname, "/v2/nodes/abc12/files/osfstorage/");
+
+  await run("osf_contributors", target, [project, 410], "record_unavailable");
+  const people = await run("osf_contributors", target, [project, [person]]);
+  assert.equal(people.results[0].name, "Fixture contributor");
+  assert.equal(new URL(requests[1].url).pathname, "/v2/nodes/abc12/contributors/");
+
+  const pair = {registration: "10.17605/OSF.IO/REG12", preprint: "https://api.osf.io/v2/preprints/paper_v1/"};
+  await run("osf_compare", pair, [401], "record_unavailable");
+  await run("osf_compare", pair, [registration, 404], "record_unavailable");
+  const comparison = await run("osf_compare", pair, [registration, preprint]);
+  assert.deepEqual(requests.map(row => row.url), ["https://api.osf.io/v2/registrations/reg12/", pair.preprint]);
+  assert.equal(comparison.link_status, "explicit");
+  assert.equal(comparison.publication_minus_registration_days, 18);
 });

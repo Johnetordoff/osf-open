@@ -29,7 +29,7 @@ check_route deepseek "$release/study-ledger-deepseek.zip::study-ledger-deepseek/
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/analytics" "$tmp/study-ledger/chatgpt"
-cp analytics/{build,collector}.mjs "$tmp/analytics/"
+cp analytics/{build,checks,collector}.mjs "$tmp/analytics/"
 cp study-ledger/chatgpt/{worker,osf}.mjs "$tmp/study-ledger/chatgpt/"
 cp study-ledger/tools.json "$tmp/study-ledger/"
 (cd "$tmp" && node analytics/build.mjs)

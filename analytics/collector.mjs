@@ -1,3 +1,4 @@
+import {runRegistryChecks, readRegistryChecks} from "./checks.mjs";
 const accountClients=["chatgpt","chatgpt-live","claude","claude-duet","claude-code","claude-desktop","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","unattributed"];
 const accountHex=x=>typeof x==="string" && /^[a-f0-9]{64}$/.test(x);
 async function accountHmac(secret,text){
@@ -50,7 +51,7 @@ function searchIssue(msg){
   if(Object.keys(a).some(k=>!["kind","query","limit","page"].includes(k)))return "unexpected_argument";
   return "invalid_params";
 }
-const searchHints={unknown_tool:"Unknown tool. Call tools/list and choose an advertised tool name.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind: project, registration or preprint.",invalid_kind:"kind must be project, registration or preprint.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
+const searchHints={unknown_tool:"Unknown tool. Call tools/list and choose osf_search, osf_fetch, osf_files, osf_contributors or osf_compare.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind with the public title query. Choose project, registration or preprint. See tools/list for examples.",invalid_kind:"kind must be project, registration or preprint. For OSF nodes use project. See tools/list for examples.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
 // This gateway serves Study Ledger. Its tool results contain text blocks and
 // optionally structured output. Transport success alone is insufficient.
 function validToolResult(result) {
@@ -210,14 +211,22 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.3",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.4",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
-export function makeHandler(upstream=fetch) {return {
+export function makeHandler(upstream=fetch) {
+ const handler = {
   async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
     const u=new URL(req.url),p=u.pathname;
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.3"});
+    if(p==="/checks.json"&&req.method==="GET") {
+      const snapshot = await readRegistryChecks(env);
+      const response = json(snapshot, snapshot.checked_at === null ? 503 : 200);
+      // Only this public six-field summary is readable by the project homepage.
+      response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
+      return response;
+    }
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.4"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -306,14 +315,24 @@ export function makeHandler(upstream=fetch) {return {
         if (diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
           return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
-            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier exactly as returned by osf_search; check tools/list for optional fields."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
+            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason}}}),{status:response.status,headers:h});
         }
       }
     }
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
   },
-  async scheduled(_,env,ctx){const cutoff=new Date(Date.now()-35*86400000).toISOString().slice(0,10);ctx.waitUntil(env.DB.batch([env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),env.DB.prepare("DELETE FROM feedback_vote WHERE day<?").bind(cutoff)]));}
-};}
+  async scheduled(_,env,ctx) {
+    // Keep the existing daily retention job independent of tool and snapshot failures.
+    ctx.waitUntil(runRegistryChecks(handler.fetch,env));
+    const cutoff=new Date(Date.now()-35*86400000).toISOString().slice(0,10);
+    ctx.waitUntil(env.DB.batch([
+      env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),
+      env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),
+      env.DB.prepare("DELETE FROM feedback_vote WHERE day<?").bind(cutoff),
+    ]));
+  }
+ };
+ return handler;
+}
 export default makeHandler();
-

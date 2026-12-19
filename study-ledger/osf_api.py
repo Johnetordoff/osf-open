@@ -157,14 +157,21 @@ def _record(item, kind, *, detail):
     if attrs.get("public") is not True or attrs.get("embargoed"):
         raise OSFError("Public OSF record unavailable.")
     links = item.get("links") if isinstance(item.get("links"), dict) else {}
-    url = links.get("html")
-    if not _link(url) or urlsplit(url).netloc != "osf.io":
-        url = f"https://osf.io/{guid}/"
+    url = f"https://osf.io/{guid}/"
+    html = links.get("html")
+    if _link(html) and html.startswith("https://osf.io/"):
+        try:
+            if _identifier(kind, html) == guid.lower():
+                url = html
+        except OSFError:
+            pass  # Retain the canonical URL for this exact record and version.
     result = {
         "id": guid, "kind": kind, "url": url,
         "api_url": f"{_BASE}{_ENDPOINTS[kind]}/{guid}/",
         "withdrawn": bool(attrs.get("withdrawn") or attrs.get("date_withdrawn")),
     }
+    if not detail:
+        result["lookup"] = {"kind": kind, "identifier": guid}
     truncated = False
     for field, size in (("title", 512), ("description", 4000 if detail else 400),
                         ("date_registered", 64), ("date_published", 64), ("date_modified", 64),
@@ -270,14 +277,23 @@ def search(kind, query, limit=5, page=1):
         raise OSFError("Enter 1 to 200 printable characters.")
     params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
 
+    malformed = False
+
     def summary(row):
+        nonlocal malformed
         # Withdrawn records may have only a tombstone with no public flag.
         attrs = _mapping(row.get("attributes"))
         if attrs.get("public") is not True or attrs.get("embargoed"):
             return None
+        if row.get("type") != endpoint or not _valid_id(kind, row.get("id")):
+            malformed = True
+            return None
         return _record(row, kind, detail=False)
 
-    return _list(f"{endpoint}/?{params}", page, limit, summary)
+    result = _list(f"{endpoint}/?{params}", page, limit, summary)
+    if malformed and not result["results"]:
+        raise OSFError("Malformed OSF search results.")
+    return result
 
 
 def fetch(kind, identifier):

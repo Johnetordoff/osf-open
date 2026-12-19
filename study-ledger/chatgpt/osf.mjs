@@ -64,7 +64,7 @@ async function read(path) {
         res = await fetch(api + path, options);
       }
     }
-    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
+    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
       await res.body?.cancel();
@@ -135,7 +135,7 @@ function record(item, kind, detail) {
     a = item?.attributes,
     links = item?.links ?? {};
   check(valid(kind, id) && item.type === collections[kind] && object(a));
-  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Verify the record type and public ID with osf_search.","record_unavailable");
+  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
   const data = {
     id,
     kind,
@@ -144,7 +144,15 @@ function record(item, kind, detail) {
     withdrawn: Boolean(a.withdrawn || a.date_withdrawn),
     truncated: false,
   };
-  if (safeLink(links.html) && links.html.startsWith("https://osf.io/")) data.url = links.html;
+  // Only cite a link that our own reader resolves to the exact same version.
+  if (safeLink(links.html) && links.html.startsWith("https://osf.io/")) {
+    try {
+      if (recordId(kind, links.html) === id.toLowerCase()) data.url = links.html;
+    } catch (e) {
+      if (!(e instanceof OSFError)) throw e; // Retain the canonical URL.
+    }
+  }
+  if (!detail) data.lookup = { kind, identifier: id };
   const sizes = {
     title: 512,
     description: detail ? 4000 : 400,
@@ -287,9 +295,19 @@ export async function execute(name, args) {
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
     const doc = await read(collections[kind] + "/?" + params);
-    return pageResult(doc, page, limit, (row) =>
-      row?.attributes?.public === true && !row.attributes.embargoed ? record(row, kind, false) : null,
-    );
+    let malformed = false;
+    const result = pageResult(doc, page, limit, row => {
+      if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
+      if (row.type !== collections[kind] || !valid(kind, row.id)) {
+        malformed = true;
+        return null;
+      }
+      return record(row, kind, false);
+    });
+    // Preserve usable hits with a visible omission count. A broken response
+    // without usable hits must not look like a successful empty search.
+    check(!malformed || result.results.length > 0);
+    return result;
   }
 
   const guid = recordId(kind, identifier);
