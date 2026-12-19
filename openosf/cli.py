@@ -415,7 +415,8 @@ def _supplement(project, root, record):
 
 
 def _verify(root, args):
-    count = 0
+    paths = set()
+    total = 0
     done = False
     with safe_local(root, _MANIFEST).open("rb") as fp:
         for line in fp:
@@ -423,8 +424,10 @@ def _verify(root, args):
             if not isinstance(row, dict) or row.get("schema") != 1 or done:
                 raise ValueError("Invalid manifest.")
             if row.get("action") == "complete":
-                if row.get("files") != count:
-                    raise IntegrityError("Wrong manifest count.")
+                if (type(row.get("files")) is not int or row["files"] != len(paths)
+                        or type(row.get("bytes")) is not int or row["bytes"] != total
+                        or type(row.get("failures")) is not int or row["failures"] != 0):
+                    raise IntegrityError("Inconsistent manifest totals.")
                 done = True
                 continue
             if row.get("action") not in ("downloaded", "skipped", "supplement"):
@@ -432,13 +435,19 @@ def _verify(root, args):
             if not isinstance(row.get("path"), str):
                 raise ValueError("Invalid manifest path.")
             path = safe_local(root, row["path"])
-            if not _regular(path) or checksum(path, "sha256") != row.get("sha256"):
+            key = _key(path.relative_to(root).as_posix())
+            if key in paths:
+                raise IntegrityError("Duplicate manifest path.")
+            info = _regular(path)
+            if (not info or type(row.get("size")) is not int or row["size"] != info[-1]
+                    or checksum(path, "sha256") != row.get("sha256")):
                 raise IntegrityError("Local file failed verification.")
-            count += 1
+            paths.add(key)
+            total += row["size"]
     if not done:
         raise IntegrityError("Missing completion record.")
-    if not _json(args, action="verified", files=count):
-        print(f"Verified {count} local files.")
+    if not _json(args, action="verified", files=len(paths)):
+        print(f"Verified {len(paths)} local files.")
 
 
 def _clone_store(args, project, store, root, record, folder=None):
