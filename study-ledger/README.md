@@ -18,7 +18,7 @@ If your account has the **OSF Open** plugin, select it in a new chat. Try one of
 - “Open https://osf.io/ywsdm/ and list the contributors and public folders. Which files are in the code folder?”
 - “Compare the primary outcomes in this registration with the manuscript I attached. Cite the registered fields and manuscript pages, and flag missing evidence.”
 
-Use the [public example](https://study-ledger-research.pages.dev/example) or add `https://study-ledger-research.pages.dev/mcp` as a custom MCP server without authentication where supported. The [hosted adapter](chatgpt/README.md) is designed for an owner-private ChatGPT Site. Each deployment has its own access policy. Cloning this repository gives you the code and local tools.
+Try the [public example](https://study-ledger-research.pages.dev/example). For a new ChatGPT connection, add `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/chatgpt` as a custom MCP server without authentication where supported. This route identifies the client platform. See the [installation guide](clients/INSTALL.md) for other clients and [optional measurement](clients/MEASURED_REMOTE.md). Existing shared connections continue to work. The [hosted adapter](chatgpt/README.md) has a separate access policy for each deployment.
 
 ## Tools in 0.3.0
 
