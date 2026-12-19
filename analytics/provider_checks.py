@@ -118,7 +118,26 @@ def file_metadata():
 def pku_record():
     identifier = "doi:10.18170/DVN/SXBFQM"
     item = institutions.fetch("pku", identifier, transport=institutions.get)
-    return identity(item, identifier) and item["version"] == "1.0"
+    return (identity(item, identifier) and item["version"] == "1.0"
+            and item["source"] == "https://doi.org/10.18170/DVN/SXBFQM"
+            and " ".join(item["title"].split()) == "Historical Monitoring Data Set of Air Pollution in Beijing")
+
+
+def pku_status():
+    # A socket timeout resets between reads. Bound the entire one-shot probe,
+    # including DNS, TLS and a slow response body. Never fall back to a second GET.
+    try:
+        proc = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve()), "--pku-worker"],
+                              stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+    except subprocess.TimeoutExpired:
+        return "timeout"
+    except OSError:
+        return "failed_adapter"
+    label = proc.stdout.strip()
+    if proc.returncode != int(label != b"passed") or not re.fullmatch(
+            rb"passed|timeout|unavailable|possible_challenge|failed_metadata|failed_adapter|http_[345][0-9]{2}", label):
+        return "failed_adapter"
+    return label.decode("ascii")
 
 
 def run(*, include_pku=False):
@@ -140,7 +159,7 @@ def run(*, include_pku=False):
         results[second] = (check(operation) if results[first] in ("passed", "failed_metadata")
                            else "skipped_upstream")
     if include_pku:
-        results["pku"] = check(pku_record)
+        results["pku"] = pku_status()
     return results
 
 
@@ -158,4 +177,8 @@ def main(argv=()):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--pku-worker"]:
+        status = check(pku_record)
+        print(status)
+        raise SystemExit(int(status != "passed"))
     raise SystemExit(main(sys.argv[1:]))

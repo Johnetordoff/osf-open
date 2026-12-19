@@ -3,6 +3,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -49,18 +50,42 @@ class ProviderChecks(unittest.TestCase):
         self.assertNotIn("sensitive", output.getvalue())
         return json.loads(output.getvalue())
 
-    def test_explicit_pku_check_surfaces_timeout_and_preserves_other_profiles(self):
-        record = {"id":"doi:10.18170/DVN/SXBFQM", "title":"fixture", "version":"1.0"}
+    def test_exact_pku_citation_and_recovery(self):
+        record = {"id": "doi:10.18170/DVN/SXBFQM", "version": "1.0",
+                  "source": "https://doi.org/10.18170/DVN/SXBFQM",
+                  "title": "Historical Monitoring Data Set of Air Pollution in Beijing"}
         with patch.object(qa.institutions, "pku_fetch", side_effect=[
-                qa.institutions.AdapterError("Provider timed out; no retries"), record,
-                {**record, "id":"doi:10.18170/DVN/WRONG"}]) as read:
-            before = qa.run(include_pku=True)
-            self.assertEqual(before["pku"], "timeout")
-            self.assertTrue(all(v == "passed" for k,v in before.items() if k != "pku"))
+                qa.institutions.AdapterError("Provider timed out; no retries"),
+                {**record, "id": "doi:10.18170/DVN/WRONG"}, {**record, "version": "2.0"},
+                {**record, "title": "Unrelated study"}, {**record, "source": "https://example.invalid/"},
+                record]) as read:
+            self.assertEqual(qa.check(qa.pku_record), "timeout")
             read.assert_called_once()
-            self.assertEqual(qa.run(include_pku=True)["pku"], "passed")
-            self.assertEqual(qa.run(include_pku=True)["pku"], "failed_metadata")
-            self.assertEqual(read.call_count, 3)
+            for key in ("id", "version", "title", "source"):
+                with self.subTest(field=key):
+                    self.assertEqual(qa.check(qa.pku_record), "failed_metadata")
+            self.assertEqual(qa.check(qa.pku_record), "passed")
+            self.assertEqual(read.call_count, 6)
+
+    def test_explicit_pku_check_surfaces_timeout_and_preserves_other_profiles(self):
+        kit = self.kit.return_value
+        self.kit.side_effect = [kit, subprocess.TimeoutExpired("sensitive", 20),
+                                kit, SimpleNamespace(returncode=0, stdout=b"passed\n")]
+        before = qa.run(include_pku=True)
+        self.assertEqual(before["pku"], "timeout")
+        self.assertTrue(all(v == "passed" for k, v in before.items() if k != "pku"))
+        self.assertEqual(self.kit.call_count, 2)
+        self.assertEqual(self.kit.call_args.kwargs["timeout"], 20)
+        self.assertEqual(qa.run(include_pku=True)["pku"], "passed")
+        self.assertEqual(self.kit.call_count, 4)
+
+    def test_pku_worker_cannot_turn_crashes_or_unexpected_output_into_success(self):
+        for code, body, status in ((1, b"passed", "failed_adapter"),
+                                   (0, b"sensitive\npassed", "failed_adapter"),
+                                   (1, b"http_429\n", "http_429"),
+                                   (1, b"possible_challenge\n", "possible_challenge")):
+            self.kit.side_effect = [self.kit.return_value, SimpleNamespace(returncode=code, stdout=body)]
+            self.assertEqual(qa.run(include_pku=True)["pku"], status)
 
     def test_fixed_routes_and_separate_gates(self):
         report = self.report(0)
