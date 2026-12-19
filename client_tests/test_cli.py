@@ -287,6 +287,33 @@ class CLI(unittest.TestCase):
         self.invoke("clone", "--verify-manifest", "root", expect=1)
         self.assertIn("incomplete", Path("root/.openosf-manifest.jsonl").read_text())
 
+    def test_manifest_rejects_repeated_paths_and_inconsistent_sizes(self):
+        other = SimpleNamespace(**vars(self.file))
+        other.id, other.path = "f2", "/d/b.bin"
+        self.store.files.append(other)
+        self.invoke("-p", "abc12", "clone", "--manifest", "root")
+        self.ctor.reset_mock()
+        verify = ["clone", "--verify-manifest", "root"]
+        self.assertIn("Verified 2", self.invoke(*verify)[0])
+        manifest = Path("root/.openosf-manifest.jsonl")
+        first, second, end = map(json.loads, manifest.read_text().splitlines())
+        for label, rows in (
+            ("row size", [first, dict(second, size=0), end]),
+            ("byte total", [first, second, dict(end, bytes=0)]),
+            ("failed transfer", [first, second, dict(end, failures=1)]),
+        ):
+            with self.subTest(label=label):
+                manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+                self.invoke(*verify, expect=1)
+
+        (manifest.parent / second["path"]).unlink()
+        for path in (first["path"], "./" + first["path"], first["path"].upper()):
+            with self.subTest(path=path):
+                rows = [first, dict(second, path=path), end]
+                manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+                self.assertIn("Duplicate manifest path", self.invoke(*verify, expect=1)[1])
+        self.ctor.assert_not_called()
+
     def test_W14_private_transfer_artifacts_never_upload(self):
         for filename in (".osfcli.config", ".openosf-manifest.jsonl",
                          ".OPENOSF-MANIFEST.JSONL", ".openosf-0123.part",
