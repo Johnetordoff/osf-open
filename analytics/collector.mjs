@@ -211,7 +211,7 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
   ]);
-  return {version:"1.2.4",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.5",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
@@ -226,7 +226,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.4"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.5"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -322,10 +322,18 @@ export function makeHandler(upstream=fetch) {
     const headers=new Headers(base);for(const k of ["content-type","retry-after","mcp-session-id","mcp-protocol-version"])if(response.headers.has(k))headers.set(k,response.headers.get(k));
     return new Response(response.body,{status:response.status,headers});
   },
-  async scheduled(_,env,ctx) {
-    // Keep the existing daily retention job independent of tool and snapshot failures.
-    ctx.waitUntil(runRegistryChecks(handler.fetch,env));
-    const cutoff=new Date(Date.now()-35*86400000).toISOString().slice(0,10);
+  async scheduled(event,env,ctx) {
+    // Cloudflare may dispatch later than scheduled. Use the original UTC tick for routing.
+    const {cron, scheduledTime} = event;
+    if (!Number.isSafeInteger(scheduledTime)) return;
+    const tick = new Date(scheduledTime);
+    if (tick.getUTCMinutes() !== 17) return;
+    const retention = tick.getUTCHours() === 3;
+    // Accept the previous trigger while the hourly configuration propagates.
+    if (cron !== "17 * * * *" && !(retention && cron === "17 3 * * *")) return;
+    ctx.waitUntil(runRegistryChecks(handler.fetch,env,scheduledTime));
+    if (!retention) return;
+    const cutoff=new Date(scheduledTime-35*86400000).toISOString().slice(0,10);
     ctx.waitUntil(env.DB.batch([
       env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),
       env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),

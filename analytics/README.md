@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.4
+# Open Scholarship Analytics 1.2.5
 Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -75,10 +75,14 @@ A gateway call earns success when the matching JSON-RPC reply contains Study Led
 The gateway forwards server-sent events immediately. A separate observer reads through progress notifications and unrelated IDs until the first complete matching reply. The observer stops after 1 MiB or five seconds on either transport. It records an unverified attempt with a fixed diagnostic at either limit, leaves delivery intact, and never saves event data. Successful discovery is excluded from adoption. Only JSON error replies can receive corrective hints.
 
 
-## Daily public tool checks (1.2.4)
+## Hourly public tool checks (1.2.5)
 
-Apply the additive `analytics/checks.sql` migration once per D1 database. The existing daily 03:17 UTC retention trigger also runs five public research checks. The scheduled job invokes the bundled registry handler in process. It checks matching JSON-RPC IDs, the actual text and structured results, an exact project, usable search arguments, nonempty file and contributor lists, and an explicit registration link with an 18-day interval. Each call counts against the normal lookup budget and is marked as a health check. These are excluded from adoption. Malformed calls still have diagnostic receipts but do not exhaust the budget for valid lookups.
+Apply `analytics/checks.sql` and the additive `analytics/checks-history.sql` once per D1 database. Deploy the Worker before replacing the daily trigger with a single `17 * * * *` trigger. All five tools run at minute 17 of each UTC hour. Only the 03:17 UTC tick runs the existing 35-day cleanup. The Worker accepts the original `17 3 * * *` trigger during rollout. Restore that daily trigger before rolling back to a version without hourly routing.
 
-`GET /checks.json` serves only the latest check time in UTC and five booleans. It never launches research queries. When the snapshot is missing or malformed, it returns HTTP 503 and six null fields. The public pages expire results after 30 hours. A changed public record can fail a check. Review the original record before changing any fixture. The daily job checks application behavior inside the Worker. Run the external probe below after a release to cover HTTP and client discovery as well.
+Each hourly check writes a private `registry_check_history` entry containing its scheduled UTC time and five pass/fail flags. The table holds up to 168 slots, one per hour of the week. A later week reuses the slot. Duplicate deliveries for the same tick preserve its first result, and manual checks update only the latest public snapshot. Review failures in timestamp order and check for gaps. A missing hour is unverified. No raw content or user information enters the history table.
+
+The scheduled job invokes the bundled registry handler in process. It checks matching JSON-RPC IDs, the actual text and structured results, an exact project, usable search arguments, nonempty file and contributor lists, and an explicit registration link with an 18-day interval. Each call counts against the normal lookup budget and is marked as a health check. These are excluded from adoption. Malformed calls still have diagnostic receipts but do not exhaust the budget for valid lookups.
+
+`GET /checks.json` serves only the latest check time in UTC and five booleans. It never launches research queries. When the snapshot is missing or malformed, it returns HTTP 503 and six null fields. The public pages expire results after 90 minutes. A changed public record can fail a check. Review the original record before changing any fixture. The hourly job checks application behavior inside the Worker. Run the external probe below after a release to cover HTTP and client discovery as well.
 
 Run `bash scripts/check_offline.sh` with Node 24 and Python 3.12+. After deployment, run `python3 analytics/verify-registry.py`, then `python3 analytics/verify-recovery.py`. Verify the excluded traffic class and unchanged adoption counts. Keep the previous Worker deployment available for rollback. For a snapshot failure check the migration and trigger, then rerun the same public checks. Never set a successful result by hand or erase failed calls.

@@ -26,7 +26,7 @@ const registryCases = [
 ];
 
 async function checkRegistryTool(handle, env, [name, args, accepts]) {
-  const id = "daily-" + name;
+  const id = "registry-check-" + name;
   const jobs = [];
   try {
     // Invoke the same handler in-process, including rate limits and healthcheck exclusion.
@@ -51,7 +51,7 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
   }
 }
 
-export async function runRegistryChecks(handle, env) {
+export async function runRegistryChecks(handle, env, scheduledTime) {
   const time = new Date().toISOString();
   const flags = [];
   for (const check of registryCases) flags.push((await checkRegistryTool(handle, env, check)) ? 1 : 0);
@@ -63,6 +63,18 @@ export async function runRegistryChecks(handle, env) {
       osf_files=excluded.osf_files, osf_contributors=excluded.osf_contributors, osf_compare=excluded.osf_compare
     WHERE excluded.checked_at > registry_checks.checked_at
   `).bind(time, ...flags).run();
+  // An ad hoc external verification can refresh the public snapshot without
+  // overwriting the scheduled result. Each UTC tick retains its first verdict.
+  if (scheduledTime === undefined) return;
+  const slot = Math.floor(scheduledTime / 3600000) % 168;
+  await env.DB.prepare(`
+    INSERT INTO registry_check_history(slot,checked_at,osf_search,osf_fetch,osf_files,osf_contributors,osf_compare)
+    VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT(slot) DO UPDATE SET
+      checked_at=excluded.checked_at, osf_search=excluded.osf_search, osf_fetch=excluded.osf_fetch,
+      osf_files=excluded.osf_files, osf_contributors=excluded.osf_contributors, osf_compare=excluded.osf_compare
+    WHERE excluded.checked_at > registry_check_history.checked_at
+  `).bind(slot, new Date(scheduledTime).toISOString(), ...flags).run();
 }
 
 export async function readRegistryChecks(env) {
