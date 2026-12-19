@@ -567,6 +567,9 @@ def _upload_plan(args, target):
     source = Path(args.source)
     if source.is_symlink() or source.is_junction():
         raise ValueError("Cannot upload a linked source.")
+    include_supplement = getattr(args, "include_supplement", False)
+    if not include_supplement and any(_key(p) == _RECORD for p in source.resolve().parts):
+        raise ValueError("Project history stays local by default. Review it before using --include-supplement.")
     if not getattr(args, "recursive", False):
         if _private_transfer_artifact(source.name):
             raise ValueError("Cannot upload client configuration or private transfer records.")
@@ -583,6 +586,9 @@ def _upload_plan(args, target):
         raise exc
 
     for folder, dirs, files in os.walk(source, onerror=failed):
+        # Prune before descending, including records in child project exports.
+        if not include_supplement:
+            dirs[:] = [name for name in dirs if _key(name) != _RECORD]
         dirs.sort()
         for sub in dirs:
             child = Path(folder) / sub
@@ -698,6 +704,8 @@ def _parser(prog):
     push.add_argument("destination")
     push.add_argument("-r", "--recursive", action="store_true")
     push.add_argument("--dry-run", action="store_true", help="Preview local upload plan without a request")
+    push.add_argument("--include-supplement", action="store_true",
+                      help="Include exported project metadata, logs and wiki history in .openosf-record")
     push.add_argument("--exclude", action="append", default=[], metavar="GLOB",
                       help="Skip matching files in recursive uploads")
     for sub in (take, push):
