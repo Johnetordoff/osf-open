@@ -10,13 +10,43 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 
+def configuration(platform, url):
+    if platform == "gemini-cli":
+        return {"mcpServers": {"study-ledger": {"httpUrl": url}}}
+    if platform == "registry":
+        return {"remotes": [{"type": "streamable-http", "url": url}]}
+    if platform == "deepseek":
+        return [{"insert": [{"config": {"serverName": "study-ledger",
+                                        "transport": "streamable-http", "url": url}}]}]
+    if platform in ("chatgpt", "codex", "claude", "claude-code"):
+        name = "osf-open" if platform == "codex" else "study-ledger"
+        transport = "http" if platform.startswith("claude") else "streamable-http"
+        return {"mcpServers": {name: {"type": transport, "url": url}}}
+    return {"url": url}
+
+
 class ReleaseRouteTests(unittest.TestCase):
     def test_each_qualified_platform(self):
         for platform in gate.PLATFORMS:
             url = f"{gate.ORIGIN}/mcp/{platform}"
-            data = ({"mcpServers": {"study-ledger": {"httpUrl": url}}}
-                    if platform == "gemini-cli" else {"url": url})
+            data = configuration(platform, url)
             self.assertEqual(gate.check(platform, json.dumps(data)), url)
+
+    def test_packaged_clients_reject_description_only_and_missing_servers(self):
+        for platform in ("codex", "chatgpt", "claude", "claude-code", "gemini-cli", "registry", "deepseek"):
+            url = f"{gate.ORIGIN}/mcp/{platform}"
+            for data in ({"description": url, "mcpServers": {}, "remotes": []},
+                         [{"description": url, "insert": []}], {"url": url}, None):
+                with self.subTest(platform=platform, data=data), self.assertRaises(ValueError):
+                    gate.check(platform, json.dumps(data))
+
+    def test_claude_code_requires_a_single_http_transport(self):
+        url = f"{gate.ORIGIN}/mcp/claude-code"
+        for change in ({"type": "stdio"}, {"command": "python3"}, {"httpUrl": url}):
+            data = configuration("claude-code", url)
+            data["mcpServers"]["study-ledger"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.check("claude-code", json.dumps(data))
 
     def test_gemini_requires_the_configured_study_ledger_server(self):
         url = f"{gate.ORIGIN}/mcp/gemini-cli"
@@ -41,15 +71,19 @@ class ReleaseRouteTests(unittest.TestCase):
             f"http://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude-code",
         ):
             with self.subTest(url=url), self.assertRaises(ValueError):
-                gate.check("claude-code", '{"url":"' + url + '"}')
+                gate.check("claude-code", json.dumps(configuration("claude-code", url)))
 
     def test_mixed_routes_fail(self):
+        data = configuration("deepseek", f"{gate.ORIGIN}/mcp/deepseek")
+        data[0]["description"] = "https://study-ledger-research.pages.dev/mcp"
         with self.assertRaises(ValueError):
-            gate.check("deepseek", f'["{gate.ORIGIN}/mcp/deepseek","https://study-ledger-research.pages.dev/mcp"]')
+            gate.check("deepseek", json.dumps(data))
 
     def test_schema_reference_is_not_a_remote_endpoint(self):
         url = f"{gate.ORIGIN}/mcp/chatgpt"
-        self.assertEqual(gate.check("chatgpt", '{"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json","url":"' + url + '"}'), url)
+        data = configuration("chatgpt", url)
+        data["$schema"] = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+        self.assertEqual(gate.check("chatgpt", json.dumps(data)), url)
 
     def test_missing_url_fails(self):
         with self.assertRaises(ValueError):
