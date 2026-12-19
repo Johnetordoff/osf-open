@@ -1,10 +1,10 @@
 name: Registry protocol regression
 on:
+  # Required checks must also report on docs-only PRs and merge queue candidates.
   pull_request:
-    paths: ['analytics/**', 'study-ledger/chatgpt/**', 'study-ledger/tools.json', '.github/workflows/registry-regression.yml']
+  merge_group:
   push:
     branches: [main]
-    paths: ['analytics/**', 'study-ledger/chatgpt/**', 'study-ledger/tools.json', '.github/workflows/registry-regression.yml']
   workflow_dispatch:
     inputs:
       live:
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: registry-regression-${{ github.ref }}
+  group: registry-regression-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   regression:
@@ -29,6 +29,7 @@ jobs:
           git init .
           git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Rebuild exact production worker and fail on stale bundle
         run: |
           node --version
