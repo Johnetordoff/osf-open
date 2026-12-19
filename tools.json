@@ -70,7 +70,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         }
       },
       "required": [
@@ -110,7 +110,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "folder_id": {
           "type": "string",
@@ -168,7 +168,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 5,
-          "description": "Public OSF ID, versioned preprint ID or clean https://osf.io/ link. Never include view-only keys, query strings, or credentials."
+          "description": "Exact public ID and matching kind from osf_search, a clean https://osf.io/ link, or canonical typed https://api.osf.io/v2/ record URL. Registration DOI accepted. Never include keys, queries or credentials."
         },
         "limit": {
           "type": "integer",

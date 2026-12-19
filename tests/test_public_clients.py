@@ -36,6 +36,47 @@ def reply(data, **other):
 
 
 class PublicTests(unittest.TestCase):
+    def test_canonical_references_resolve_identically_across_adapters(self):
+        base = "https://api.osf.io/v2/"
+        doi = "10.17605/OSF.IO/PG3NY"
+        cases = [
+            ("project", base + "nodes/abc12/", "nodes", "abc12"),
+            ("registration", base + "registrations/PG3NY", "registrations", "pg3ny"),
+            ("preprint", base + "preprints/paper_v1/", "preprints", "paper_v1"),
+            ("registration", doi, "registrations", "pg3ny"),
+            ("registration", "https://doi.org/" + doi, "registrations", "pg3ny"),
+        ]
+        for ledger in (False, True):
+            for public in (False, True):
+                api = adapter(ledger, public=public)
+                for kind, source, endpoint, guid in cases:
+                    with self.subTest(ledger=ledger, public=public, source=source):
+                        response = reply(record(endpoint, guid))
+                        with patch.object(api._http, "open", return_value=response) as get:
+                            result = api.fetch(kind, source)
+                        get.assert_called_once()
+                        self.assertEqual(get.call_args.args[0].full_url, f"{base}{endpoint}/{guid}/")
+                        self.assertEqual(result["id"], guid)
+
+    def test_invalid_references_never_send_requests(self):
+        link = "https://api.osf.io/v2/nodes/abc12/"
+        doi = "10.17605/OSF.IO/abc12"
+        for ledger in (False, True):
+            api = adapter(ledger, public=False)
+            with patch.object(api._http, "open") as get:
+                for kind, source in [
+                        ("registration", link), ("project", doi), ("preprint", doi),
+                        ("project", link + "?view_only=secret"), ("project", link + "#secret"),
+                        ("project", link.replace("api.", "user@api.")),
+                        ("project", link.replace("osf.io", "osf.io.example")),
+                        ("registration", doi + "_v1"), ("registration", doi + "?token=secret"),
+                        ("registration", doi.replace("17605", "31234"))]:
+                    with self.subTest(ledger=ledger, source=source):
+                        with self.assertRaises(api.OSFError) as err:
+                            api.fetch(kind, source)
+                        self.assertNotIn("secret", str(err.exception))
+                get.assert_not_called()
+
     def test_K01_pagination_versions_without_following_links(self):
         cases = json.loads((ROOT / "study-ledger/tests/pagination.json").read_text())
         for ledger in (True, False):

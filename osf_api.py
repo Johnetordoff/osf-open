@@ -9,6 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 _BASE = "https://api.osf.io/v2/"
 _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "preprints"}
+_REGISTRATION_DOI = r"10\.17605/osf\.io/([a-z0-9]{5,12})/?"
 _MAX_BYTES = 4 * 1024 * 1024
 _RECORD_PATHS = {
     "project": r"([a-z0-9]+)(?:/overview)?",
@@ -68,14 +69,20 @@ def _valid_id(kind, value):
 
 
 def _identifier(kind, value):
-    """Extract a GUID from an OSF record URL. Never request a supplied URL."""
+    """Extract a GUID from a public OSF reference. Never request a supplied URL."""
     if isinstance(value, str) and len(value) <= 512:
-        match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, re.ASCII | re.I)
+        flags = re.ASCII | re.I
+        match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, flags)
+        if not match:
+            match = re.fullmatch(re.escape(_BASE) + _ENDPOINTS[kind] + r"/([a-z0-9_]+)/?", value, flags)
+        if not match and kind == "registration":
+            match = re.fullmatch(r"(?:https://doi\.org/)?" + _REGISTRATION_DOI, value, flags)
         if match:
             value = match[1]
         if _valid_id(kind, value):
             return value.lower()
-    raise OSFError("Use an OSF ID or a public https://osf.io/ record link without query or fragment.")
+    raise OSFError("Use a public OSF ID, matching OSF record or API link, or OSF registration DOI. "
+                   "Omit credentials, queries and fragments.")
 
 
 def _link(value):
