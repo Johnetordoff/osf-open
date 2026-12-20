@@ -1,0 +1,16 @@
+name: AU and UIC public metadata diagnostic
+on:
+  push:
+    branches: [qa/au-uic-public-index-20261220]
+permissions: {}
+jobs:
+  probe:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: |
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - run: timeout 60s python3 -u institutional-finders/probe_au_uic.py
