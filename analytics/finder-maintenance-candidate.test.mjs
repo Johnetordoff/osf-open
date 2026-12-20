@@ -51,3 +51,36 @@ test("missing credentials means unknown and no fetch",async()=>{
  const results=await readFinderSources({}, {fetcher:()=>{throw Error("must not call")}});
  assert.equal(results.length,3);assert.ok(results.every(r=>r.status==="unknown"&&r.qa===null));
 });
+
+
+test("production round trip recognizes the deployed 1-4.99s bucket and deduplicates monthly accounts", async()=>{
+ const {DatabaseSync}=await import("node:sqlite");
+ const db=new DatabaseSync(":memory:");
+ db.exec(`CREATE TABLE finder_qa(day,product,operation,outcome,latency,traffic,calls);
+ CREATE TABLE finder_public_quality(day,product,operation,outcome,latency,traffic,calls);
+ CREATE TABLE finder_account_day(day,product,month,account_digest);
+ CREATE TABLE finder_measure_preferences(preference_digest,expires_ms);
+ INSERT INTO finder_qa VALUES('2026-12-20','earthdata','record','success','1-4.99s','owner_private_qa',5);
+ INSERT INTO finder_public_quality VALUES('2026-12-20','earthdata','record','success','1-4.99s','consented',3);
+ INSERT INTO finder_account_day VALUES('2026-12-19','earthdata','2026-12','fixture-a'),('2026-12-20','earthdata','2026-12','fixture-a'),('2026-12-20','earthdata','2026-12','fixture-b'),('2026-11-15','earthdata','2026-11','expired'),('2026-11-16','earthdata','2026-11','boundary');
+ INSERT INTO finder_measure_preferences VALUES('expired',1797746399999),('active',1797746401000);`);
+ const DB={prepare(sql){const st=db.prepare(sql);let args=[];return {bind(...values){args=values;return this},async all(){return {results:st.all(...args)}},async run(){return {success:true,meta:{changes:Number(st.run(...args).changes)}}}}},async batch(stmts){return Promise.all(stmts.map(s=>s.run()))}};
+ const handler=maintenanceHandler("earthdata",{clock:()=>now});
+ const env={DB,FINDER_MODE:"production",FINDER_OWNER_EMAIL:"owner@example.test",FINDER_ACCOUNT_SALT:secret,FINDER_MAINTENANCE_SECRET:secret};
+ const response=await handler(req("/internal/finder-metrics"),env);
+ assert.equal(response.status,200);
+ const value=await response.json();
+ assert.equal(value.qa.successes,5);
+ assert.deepEqual(value.public_quality,[{operation:"record",outcome:"success",latency:"1-4.99s",traffic:"consented",calls:3}]);
+ assert.deepEqual(value.consented_monthly_accounts,[{month:"2026-11",accounts:1},{month:"2026-12",accounts:2}]);
+ assert.doesNotMatch(JSON.stringify(value),/fixture-a|fixture-b|owner@example/);
+ const central=await readFinderSources({FINDER_EARTHDATA_MAINTENANCE_SECRET:secret,FINDER_EARTHDATA_SITE_SERVICE_TOKEN:"fixture"},{fetcher:async()=>Response.json(value)});
+ assert.equal(central[0].status,"verified");
+ assert.equal(central[0].public_quality[0].latency,"1-4.99s");
+ const purge=await handler(req("/internal/finder-retention","POST"),env);
+ assert.equal(purge.status,200);
+ const receipt=await purge.json();assert.equal(receipt.account_rows_deleted,1);assert.equal(receipt.preferences_deleted,1);
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM finder_account_day WHERE day='2026-11-16'").get().n,1);
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM finder_measure_preferences").get().n,1);
+ db.close();
+});
