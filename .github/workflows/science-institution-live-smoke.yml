@@ -1,0 +1,55 @@
+name: Science institution Finder live smoke (one-time PR 83)
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+    paths:
+      - '.github/workflows/science-institution-live-smoke.yml'
+      - 'addons/science-finders/live-smoke.mjs'
+permissions: {}
+concurrency:
+  group: science-institution-live-pr83
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false && github.event.pull_request.number == 83 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [earthdata, sciencebase, osti]
+    steps:
+      - name: Check out exact public branch commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Offline regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then
+              export PATH="$bin:$PATH"
+              break
+            fi
+          done
+          node --test addons/science-finders/finder.test.mjs
+      - name: Public read-only API smoke
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then
+              export PATH="$bin:$PATH"
+              break
+            fi
+          done
+          node --version
+          node addons/science-finders/live-smoke.mjs "$PROFILE"
