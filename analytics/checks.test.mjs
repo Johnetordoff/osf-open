@@ -64,7 +64,7 @@ test("hourly production bundle verifies public tool results, excludes all five a
   }
   const events = DB.statements.filter(row => row.sql.includes("INSERT INTO daily("));
   assert.equal(events.length, 5);
-  for (const row of events) assert.deepEqual(row.params.slice(2), ["registry", "tool_call", 0, 0, 0, 1]);
+  for (const row of events) assert.deepEqual(row.params.slice(2), ["registry", "tool_call", 0, 0, 1, 0]);
   assert.deepEqual(DB.writes, [[DB.row.checked_at, 1, 1, 1, 1, 1]]);
   assert.deepEqual(DB.history, [[Math.floor(hour(3).scheduledTime / 3600000) % 168,
     "2026-12-19T03:17:00.000Z", 1, 1, 1, 1, 1]]);
@@ -151,6 +151,9 @@ test("hourly checks retain separate failed ticks and run cleanup only at 03:17 U
   }
   assert.equal(fetch.mock.callCount(), 15);
   assert.equal(DB.writes.length, 3);
+  const errors = DB.statements.filter(row => row.sql.includes("INSERT INTO failure_hourly("));
+  assert.equal(errors.length,15);
+  assert.ok(errors.every(row => row.params.at(-1) === "verified_qa"));
   assert.deepEqual(DB.history, [2, 3, 4].map(h => [
     Math.floor(hour(h).scheduledTime / 3600000) % 168, new Date(hour(h).scheduledTime).toISOString(), 0, 0, 0, 0, 0,
   ]));

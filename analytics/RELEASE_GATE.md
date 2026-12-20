@@ -56,6 +56,15 @@ ON CONFLICT(id) DO UPDATE SET
 
 ## Hourly integration review
 
+For each error, compare the private `failure_hourly` rows by UTC hour, client, kind,
+operation and reason. The breakdown overlaps the daily counts. It starts with collector
+1.2.8. The internal scheduled gateway checks use verified QA from 1.2.9 onward.
+Report account evidence separately from anonymous requests, verified QA and possible
+automation. Never attribute an older event using a later probe. Never dismiss an error
+solely on the basis of a crawler or browser hint. For Projects use the masked route,
+actor, hint and reason from the Render access log when present. A sign-in attempt
+does not establish a completed login. Keep anonymous and unclassified failures visible.
+
 At every review, inspect all scheduled results since the last completed scan with overlap. Reconcile the current catalog and deployment inventory. Include new integrations when they ship. Every new release must supply an excluded read-only probe, a deterministic offline test, a known failure and recovery case, a private receipt and explicit limits on what was tested.
 
 * Check the registry and all four groups from `framework.mjs`. Match names as well as counts. Investigate gaps immediately, including a missing latest result or an empty history for a deployed route. A missing result is never a pass. Compare with failure counters and check the affected route over HTTPS.
