@@ -8,7 +8,8 @@ def rpc(i,method,**params):
 class Candidates(unittest.TestCase):
     def test_each_generated_plugin(self):
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(build(tmp),3)
+            self.assertEqual(build(tmp),len(PROFILES))
+            self.assertIn('northwestern-prism', PROFILES)
             for key,p in PROFILES.items():
                 with self.subTest(key=key):
                     root=Path(tmp)/p["slug"]
@@ -33,6 +34,7 @@ class Candidates(unittest.TestCase):
                     self.assertEqual(rows[3]["result"]["structuredContent"]["records"][0]["title"],"Synthetic institutional citation")
                     actual=rows[4]["result"]["structuredContent"]["record"]
                     self.assertEqual(actual["id"],record)
+                    self.assertTrue(actual["doi"].lower().startswith(p["prefix"]+"/"))
                     self.assertNotIn("do-not-return-filename",str(actual))
                     self.assertNotIn("never-return",str(actual))
                     for n in [5,6,8,9]:self.assertTrue(rows[n]["result"]["isError"],rows[n])

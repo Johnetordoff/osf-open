@@ -12,8 +12,8 @@ globalThis.fetch=async (input,options)=>{
      const requested=u.searchParams.get("persistentId");
      response={status:"OK",data:{datasetPersistentId:"doi:"+id,versionState:requested.endsWith("DRAFT1")?"DRAFT":"RELEASED",versionNumber:1,versionMinorNumber:0,metadataBlocks:{citation:{fields:[{typeName:"title",value:title}]}},files:[{restricted:true,label:"do-not-return-filename"}]}};
    }else throw Error("unexpected route");
- }else if(u.origin==="https://data.caltech.edu"){
-   const r={id:"abcde-fghij",is_published:true,access:{record:"public",files:"restricted"},metadata:{title,publication_date:"2026-01-01"},pids:{doi:{identifier:"10.22002/fixture"}},files:{entries:{private:"never-return"}}};
+ }else if(u.origin==="https://data.caltech.edu"||u.origin==="https://prism.northwestern.edu"){
+   const r={id:"abcde-fghij",is_published:true,access:{record:"public",files:"restricted"},metadata:{title,publication_date:"2026-01-01"},pids:{doi:{identifier:(u.origin==="https://prism.northwestern.edu"?"10.18131":"10.22002")+"/fixture"}},files:{entries:{private:"never-return"}}};
    if(u.pathname==="/api/records")response={hits:{hits:[r]}};
    else if(u.pathname==="/api/records/abcde-fghij")response=r;
    else if(u.pathname==="/api/records/draft-test1")response={...r,id:"draft-test1",is_published:false};
