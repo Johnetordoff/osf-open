@@ -1,6 +1,6 @@
 {
   "name": "finder-for-zenodo",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
   "author": {
     "name": "John Tordoff"
@@ -13,6 +13,13 @@
     "DOI",
     "datasets",
     "software",
-    "citation"
+    "citation",
+    "open science",
+    "research software",
+    "data citation",
+    "reproducibility",
+    "version DOI",
+    "concept DOI",
+    "BibTeX"
   ]
 }

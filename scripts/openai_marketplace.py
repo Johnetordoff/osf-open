@@ -19,6 +19,7 @@ def generate():
     files = {
         PLUGIN / "plugin.json": encode(manifest),
         PLUGIN / "LICENSE": read("LICENSE"),
+        **{PLUGIN / f"assets/{name}": read(f"assets/{name}") for name in ("icon.png", "icon-dark.png")},
         **{PLUGIN / path: data for path, data in skill_files().items()},
     }
     package_info = manifest["extensions"]["com.openai"]["interface"]

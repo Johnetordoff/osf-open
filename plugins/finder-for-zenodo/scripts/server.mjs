@@ -159,7 +159,7 @@ export function citation(raw, format='apa') {
   throw new TypeError('Choose apa, bibtex, or ris.');
 }
 
-const version = '1.0.1';
+const version = '1.0.2';
 const base = 'https://zenodo-finder.johnetordoff.chatgpt.site';
 const zenodo = 'https://zenodo.org/api/records';
 const ref = {type:'string',maxLength:140,minLength:1,description:'Production Zenodo record number, Zenodo record URL or 10.5281/zenodo.N DOI. Use a specific release for reproducible citations.'};

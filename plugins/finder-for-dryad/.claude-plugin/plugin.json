@@ -1,6 +1,6 @@
 {
   "name": "finder-for-dryad",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
   "author": {
     "name": "John Tordoff"
@@ -11,6 +11,13 @@
     "dryad",
     "public research",
     "DOI",
-    "datasets"
+    "datasets",
+    "open science",
+    "research data",
+    "data reuse",
+    "literature review",
+    "data availability",
+    "dataset citation",
+    "research data repository"
   ]
 }

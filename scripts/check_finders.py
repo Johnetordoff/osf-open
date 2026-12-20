@@ -1,6 +1,7 @@
 """Check both catalogs, packaged paths and each local MCP server without network I/O."""
 import json
 import subprocess
+import struct
 from pathlib import Path
 
 from repository_finders import ROOT, repository_entries
@@ -18,9 +19,16 @@ def check():
             name = entry["name"]
             root = ROOT / "plugins" / name
             meta = read(root / "plugin.json")["extensions"]["com.openai"]["interface"]
+            assert 0 < len(meta["shortDescription"]) <= 30
+            assert meta["brandColor"] == "#244F45" and meta["brandColorDark"] == "#8FD3BA"
+            assert meta["defaultPrompt"]
+            assert meta["logo"] != meta["logoDark"]
             for key in ("logo", "logoDark", "composerIcon", "composerIconDark"):
                 path = (root / meta[key]).resolve()
-                assert path.is_relative_to(root) and path.read_bytes().startswith(b"\x89PNG")
+                image = path.read_bytes()
+                assert path.is_relative_to(root) and image.startswith(b"\x89PNG")
+                assert struct.unpack(">II", image[16:24]) == (512, 512)
+                assert len(image) < 5 * 1024 * 1024
             cfg = read(root / (".mcp.json" if claude else "mcp.json"))["mcpServers"][name]
             var = "$"+"{"+("CLAUDE_" if claude else "")+"PLUGIN_ROOT}"
             assert cfg["command"] == "node" and cfg["args"] == [var+"/scripts/server.mjs"]

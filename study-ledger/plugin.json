@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "study-ledger",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
@@ -20,8 +20,23 @@
         "websiteURL": "https://study-ledger-research.pages.dev/",
         "privacyPolicyURL": "https://study-ledger-research.pages.dev/privacy",
         "termsOfServiceURL": "https://study-ledger-research.pages.dev/terms",
-        "supportURL": "https://study-ledger-research.pages.dev/support"
+        "supportURL": "https://study-ledger-research.pages.dev/support",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
       }
     }
-  }
+  },
+  "keywords": [
+    "preregistration",
+    "Open Science Framework",
+    "preprint",
+    "registered report",
+    "research transparency",
+    "evidence gaps",
+    "citation verification"
+  ]
 }
