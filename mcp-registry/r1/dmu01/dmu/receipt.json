@@ -1,0 +1,26 @@
+{
+  "key": "dmu",
+  "unitid": "154156",
+  "slug": "finder-for-des-moines-pa",
+  "title": "Des Moines University Physician Associate Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.dmu.edu/stu_pa/",
+  "description": "Beta: scoped public metadata for Des Moines University Physician Associate student works.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/dmu/mcp",
+  "finished_utc": "2026-12-20T19:45:14.475787+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.dmu.edu:stu_pa-1076",
+    "title": "Facilitating earlier identification of children with Autism",
+    "url": "https://digitalcommons.dmu.edu/stu_pa/80"
+  },
+  "qualified": true
+}
