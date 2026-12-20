@@ -1,5 +1,6 @@
 """Experimental, read-only repository-scoped MCP stdio adapter. Python standard library only."""
-import argparse, datetime as dt, json, os, re, sqlite3, sys, time, unicodedata
+import argparse, datetime as dt, json, re, sqlite3, sys, time, unicodedata
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -52,8 +53,17 @@ class Finder:
     def __init__(self,key,db=None,qa=False,transport=None):
         self.key=key;self.p=PROFILES[key];self.db=db;self.qa=qa;self.transport=transport
         self.next_request=0;self.blocked=False
+        self.provider_until=0
+        if self.db:
+            try:
+                with sqlite3.connect(self.db,timeout=2) as c:
+                    c.execute('CREATE TABLE IF NOT EXISTS cooldown(provider TEXT PRIMARY KEY, until_epoch REAL NOT NULL)')
+                    row=c.execute('SELECT until_epoch FROM cooldown WHERE provider=?',(key,)).fetchone()
+                    if row: self.provider_until=row[0]
+            except sqlite3.Error: pass
     def get(self,url,params=None,xml=False):
         if self.p.get('hold') or self.blocked: raise Failure('provider_hold')
+        if time.time()<self.provider_until: raise Failure('provider_cooldown')
         if time.monotonic()<self.next_request: raise Failure('local_cooldown')
         # Fixed provider endpoint, no client-selected URLs or redirects.
         if urlsplit(url).netloc!=urlsplit(self.p['endpoint']).netloc: raise Failure('source_scope')
@@ -66,7 +76,21 @@ class Finder:
                 with build_opener(NoRedirect()).open(req,timeout=15) as res:
                     raw=res.read(4_000_001)
             except HTTPError as e:
-                if e.code in (401,403,429): self.blocked=True
+                if e.code in (401,403): self.blocked=True
+                if e.code in (429,503):
+                    delay=900 if e.code==429 else 300
+                    retry=e.headers.get('Retry-After','')
+                    try: delay=max(delay,int(retry))
+                    except ValueError:
+                        if retry:
+                            try: delay=max(delay,parsedate_to_datetime(retry).timestamp()-time.time())
+                            except (ValueError,TypeError,OverflowError): pass
+                    self.provider_until=time.time()+delay
+                    if self.db:
+                        try:
+                            with sqlite3.connect(self.db,timeout=2) as c:
+                                c.execute('INSERT INTO cooldown VALUES(?,?) ON CONFLICT(provider) DO UPDATE SET until_epoch=MAX(until_epoch,excluded.until_epoch)',(self.key,self.provider_until))
+                        except sqlite3.Error: pass
                 raise Failure('http_'+str(e.code))
             except (URLError,TimeoutError,OSError): raise Failure('network')
         if len(raw)>4_000_000: raise Failure('response_too_large')
