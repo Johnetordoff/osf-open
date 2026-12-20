@@ -99,6 +99,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-university-repositories",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-university-repositories"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
     }
   ]
 }

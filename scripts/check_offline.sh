@@ -49,3 +49,7 @@ node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
 # Validate the direct, read-only repository plugins without sending requests.
 python3 -B scripts/check_finder_privacy.py
 python3 -B scripts/check_finders.py
+
+# Validate the local university directory and isolated per-repository candidates.
+node --test university/*.test.mjs
+python3 -B university/check.py

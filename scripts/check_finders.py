@@ -39,6 +39,18 @@ def check():
                 return json.dumps(dict(jsonrpc="2.0", id=num, method=method, params=params)) + "\n"
             data = rpc(1,"initialize",protocolVersion="2025-06-18") + rpc(2,"tools/list")
             data += rpc(3,"tools/call",name="delete_private_record",arguments={})
+            if name=="finder-for-university-repositories":
+                # The directory has three tools and its own per-provider fixtures.
+                data += rpc(4,"tools/call",name="university_record",arguments={"id":"?"})
+                data += rpc(5,"tools/call",name="find_repositories",arguments={"query":"S4306402624"})
+                proc = subprocess.run(["node","scripts/server.mjs"],cwd=root,input=data,
+                                      text=True,capture_output=True,check=True,timeout=12)
+                start, tools, denied, invalid, valid = map(json.loads,proc.stdout.splitlines())
+                assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
+                assert len(tools["result"]["tools"]) == 3
+                assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]
+                assert valid["result"]["structuredContent"]["results"][0]["name"] == "TUScholarShare"
+                continue
             data += rpc(4,"tools/call",name="inspect_zenodo_record" if name=="finder-for-zenodo" else name[11:].replace("-","_")+"_record",arguments={"record":"?"} if name=="finder-for-zenodo" else {"id":"?"})
             tool, args = {
                 "harvard-dataverse": ("harvard_dataverse_record", {"id": "10.7910/DVN/TJCLKP"}),

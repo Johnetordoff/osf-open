@@ -1,0 +1,30 @@
+id	slug	name	institution	country	term
+S4306400425	mit-dspace	DSpace@MIT	Massachusetts Institute of Technology	US	energy
+S4306402624	temple-scholarshare	TUScholarShare	Temple University	US	climate
+S7407052293	nyu-ultraviolet	NYU UltraViolet	New York University	US	data
+S4306402601	columbia-academic-commons	Columbia Academic Commons	Columbia University	US	education
+S4306402083	penn-scholarlycommons	ScholarlyCommons	University of Pennsylvania	US	education
+S4306401507	penn-state-scholarsphere	ScholarSphere	Pennsylvania State University	US	water
+S4306401540	harvard-dash	Digital Access to Scholarship at Harvard (DASH)	Harvard University	US	health
+S7407052831	stanford-digital-repository	Stanford Digital Repository	Stanford University	US	education
+S7407050845	caltechdata	CaltechDATA	California Institute of Technology	US	stars
+S4306402636	oxford-ora	Oxford University Research Archive	University of Oxford	GB	health
+S7407050737	cambridge-apollo	Apollo	University of Cambridge	GB	climate
+S7407050748	edinburgh-datashare	Edinburgh DataShare	University of Edinburgh	GB	climate
+S4306401281	zurich-zora	Zurich Open Repository and Archive	University of Zurich	CH	cancer
+S7407051236	eth-zurich-research-collection	ETH Zurich Research Collection	ETH Zurich	CH	water
+S4306400261	toronto-tspace	TSpace	University of Toronto	CA	education
+S4377196297	ubc-circle	cIRcle	University of British Columbia	CA	water
+S4306401454	kyoto-kurenai	KURENAI	Kyoto University	JP	科学
+S4306402154	utokyo-repository	UTokyo Repository	The University of Tokyo	JP	science
+S7407052290	nus-scholarbank	ScholarBank@NUS	National University of Singapore	SG	engineering
+S4377196259	melbourne-minerva-access	Minerva Access	University of Melbourne	AU	health
+S4377196481	unsworks	UNSWorks	UNSW Sydney	AU	climate
+S7407055463	auckland-researchspace	ResearchSpace	University of Auckland	NZ	education
+S4306402107	nairobi-research-archive	University of Nairobi Research Archive	University of Nairobi	KE	agriculture
+S4306401870	pretoria-upspace	UPSpace	University of Pretoria	ZA	agriculture
+S4306402101	cape-town-zivahub	ZivaHub	University of Cape Town	ZA	data
+S4306401729	tec-de-monterrey	Repositorio Institucional del Tecnológico de Monterrey	Tecnológico de Monterrey	MX	educación
+S7407161467	unam-tesis-digitales	Tesis Digitales	Universidad Nacional Autónoma de México	MX	educación
+S4306402562	uba-repositorio-digital	Repositorio Digital Institucional de la Universidad de Buenos Aires	Universidad de Buenos Aires	AR	salud
+uva	uva-libradata	LibraData	University of Virginia	US	climate

@@ -1,0 +1,19 @@
+{
+  "name": "finder-for-university-repositories",
+  "version": "0.1.0",
+  "description": "Find university repositories by institution or name and check public research citations within one selected source.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "university repositories",
+    "OpenAlex",
+    "OpenAIRE",
+    "Dataverse",
+    "DSpace",
+    "public metadata",
+    "research citations"
+  ]
+}

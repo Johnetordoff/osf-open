@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ("osf-open", "finder-for-zenodo", "finder-for-harvard-dataverse",
          "finder-for-figshare", "finder-for-dryad", "finder-for-pangaea",
-         "finder-for-mendeley-data")
+         "finder-for-mendeley-data", "finder-for-university-repositories")
 
 
 def read_json(path):
@@ -73,12 +73,14 @@ class CrossPlatformPreflight(unittest.TestCase):
                 self.assertEqual(entries[0]["version"], manifest["version"])
                 initialize, inventory = launch(name, [rpc(1, "initialize", {"protocolVersion": "2025-11-25"}),
                                                      rpc(2, "tools/list")])
-                expected = name if name in ("osf-open", "finder-for-zenodo") else name.removeprefix("finder-for-") + "-finder"
+                directory = name == "finder-for-university-repositories"
+                expected = name if directory or name in ("osf-open", "finder-for-zenodo") else name.removeprefix("finder-for-") + "-finder"
                 self.assertEqual(initialize["result"]["serverInfo"]["name"], expected)
                 self.assertEqual(initialize["result"]["serverInfo"]["version"], manifest["version"])
                 tools = inventory["result"]["tools"]
                 functions = function_tools(tools)
-                self.assertEqual(len(functions), 4 if name in ("osf-open", "finder-for-zenodo") else 2)
+                expected_count = 4 if name in ("osf-open", "finder-for-zenodo") else 2
+                self.assertEqual(len(functions), 3 if directory else expected_count)
                 self.assertEqual(len({t["function"]["name"] for t in functions}), len(functions))
                 self.assertTrue(all(t["function"]["parameters"]["type"] == "object" for t in functions))
                 # Empty arguments are invalid for this required-argument catalog;
