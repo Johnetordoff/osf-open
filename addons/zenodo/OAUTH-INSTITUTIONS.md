@@ -12,3 +12,18 @@ Reference record: https://sandbox.zenodo.org/records/666706, created through the
 
 ## Live automated publication — verified December 18
 A scoped sandbox personal access token (`deposit:write`, `deposit:actions`; no email scope) passed authenticated reference access. Actual automated deposit ID **666796**, https://sandbox.zenodo.org/records/666796, test DOI `10.5072/zenodo.666796`. First PUT returned HTTP 415; authenticated GET confirmed draft ID 666796 was unsubmitted with zero files. Corrected binary upload MIME to `application/octet-stream` and resumed the same draft. Add-on published by API, retrieved public record anonymously and verified downloaded 1,036-byte PDF exactly against SHA-256 `d83503fb19decae889998697f3dc9ae8ce65ecfd2f66ffeb3916810581389bef`. 17/17 regression tests passed after fix. This is live automated PAT-based API publication, not OAuth authorization-code exchange. Temporary runner credential removed after verification; durable runtime secret provisioning remains separate. No duplicate draft, no production write. Preserve both reference 666706 (browser) and 666796 (API), never create redundant acceptance deposits.
+
+## Recurring university QA
+
+Use the latest verified feature source, with no credentials. Run
+`env -i PATH="$PATH" python3 -B -m unittest discover` first. The approved public
+fixtures have a common one-operation runner: `python3 -I -B institution_qa.py
+--live --provider uva` (also `vcu`, `nyu`, `zenodo-sandbox`). Run only one
+eligible operation per provider window. UVA requires the exact released 1.0
+citation; VCU checks Identify only; NYU and Zenodo verify exact public InvenioRDM
+record and DOI. Coordinates with the Projects check on NYU. No private tests,
+downloads, bulk fetches, fallback searches, writes or retries. A 429 or 503
+with Retry-After yields a sanitized next-eligible UTC time. Preserve it in
+the reviewer checkpoint and continue independent checks. A failed check is
+unverified until the exact case recovers; offline success does not establish
+a live app or institutional approval.

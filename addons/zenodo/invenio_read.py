@@ -52,7 +52,8 @@ def normalize(provider, record):
     pid = pids.get("doi") if isinstance(pids, dict) else None
     published = pid.get("identifier") if isinstance(pid, dict) else None
     dois = [d for d in (record.get("doi"), m.get("doi"), published) if d is not None]
-    if (any(not isinstance(d, str) or not d.strip() for d in dois)
+    if (any(not isinstance(d, str) or not re.fullmatch(r"10\.[0-9]+/[^\s\x00-\x1f\x7f?#%<>\\]+", d)
+            or any(part in ("", ".", "..") for part in d.split("/")[1:]) for d in dois)
             or len({d.casefold() for d in dois}) > 1):
         raise AdapterError("Invalid or conflicting record DOI")
     doi = dois[0] if dois else None

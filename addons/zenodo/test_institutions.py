@@ -2,8 +2,8 @@ import unittest
 from institutions import *
 class Tests(unittest.TestCase):
     def test_uva(self):
-        f=lambda u: b'{"status":"OK","data":{"items":[{"global_id":"doi:10.1/test","name":"fixture"}]}}'
-        self.assertEqual(uva_search("test",1,f)[0]["id"],"doi:10.1/test")
+        f=lambda u: b'{"status":"OK","data":{"items":[{"global_id":"doi:10.18130/V3/TEST","name":"fixture"}]}}'
+        self.assertEqual(uva_search("test",1,f)[0]["id"],"doi:10.18130/V3/TEST")
     def test_limit(self):
         with self.assertRaises(ValueError): uva_search("x",26)
     def test_oai(self):
@@ -54,5 +54,29 @@ class Tests(unittest.TestCase):
             self.assertEqual(url, VCU + "?verb=Identify")
             return identify("VCU Scholars Compass")
         self.assertEqual(vcu_identify(answer)["name"], "VCU Scholars Compass")
+
+    def test_uva_ranked_citation_can_be_reused_by_exact_lookup(self):
+        row = {"global_id": "doi:10.18130/V3/TEST", "name": "Fixture"}
+        for pid in ("doi:10.7910/DVN/OTHER", "doi:10.18130/V3/../OTHER", "doi: 10.18130/V3/TEST"):
+            with self.subTest(pid=pid), self.assertRaises(AdapterError):
+                uva_search("fixture", 1, lambda _: json.dumps(
+                    {"status": "OK", "data": {"items": [{**row, "global_id": pid}]}}))
+        results = uva_search("fixture", 1, lambda _: json.dumps(
+            {"status": "OK", "data": {"items": [row]}}))
+        from test_uva_citation import release
+        item, = uva_search(results[0]["id"], 1, lambda _: release())
+        self.assertEqual(item["version"], "1.0")
+        self.assertEqual(results[0]["id"], row["global_id"])
+
+    def test_vcu_error_and_duplicate_identity_are_not_discovery_success(self):
+        head = '<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
+        tail = '</OAI-PMH>'
+        ok = '<Identify><repositoryName>VCU Scholars Compass</repositoryName></Identify>'
+        for body in (ok + '<error code="badVerb">error</error>', ok + ok,
+                     '<Identify><repositoryName>VCU Scholars Compass</repositoryName>'
+                     '<repositoryName>Other repository</repositoryName></Identify>'):
+            with self.subTest(body=body), self.assertRaises(AdapterError):
+                vcu_identify(lambda _: (head + body + tail).encode())
+        self.assertEqual(vcu_identify(lambda _: (head + ok + tail).encode())["name"], "VCU Scholars Compass")
 
 if __name__=="__main__": unittest.main()
