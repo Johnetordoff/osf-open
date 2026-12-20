@@ -94,7 +94,7 @@ export async function readFinderSources(env,{fetcher=fetch,operation="metrics"}=
           return {operation:r.operation,outcome:r.outcome,latency:r.latency,traffic:r.traffic,calls:r.calls};
         });
         result.consented_monthly_accounts=data.consented_monthly_accounts.map(r=>{
-          if(!/^\\d{4}-\\d{2}$/.test(r.month)||!Number.isSafeInteger(r.accounts)||r.accounts<0)throw Error("Invalid count");
+          if(!/^\d{4}-\d{2}$/.test(r.month)||!Number.isSafeInteger(r.accounts)||r.accounts<0)throw Error("Invalid count");
           return {month:r.month,accounts:r.accounts};
         });
       }
