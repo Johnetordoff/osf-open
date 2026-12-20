@@ -1,0 +1,206 @@
+{
+  "freiburg": {
+    "name": "FreiDok Plus",
+    "institution": "University of Freiburg",
+    "kind": "freidok",
+    "endpoint": "https://freidok.uni-freiburg.de/jsonApi/v1/publications",
+    "site": "https://freidok.uni-freiburg.de/",
+    "evidence": "https://freidok.uni-freiburg.de/_/site/interfaces",
+    "locales": [
+      "de",
+      "en"
+    ],
+    "terms": {
+      "de": "Klima",
+      "en": "climate"
+    }
+  },
+  "lund": {
+    "name": "Lund LUP",
+    "institution": "Lund University",
+    "kind": "lund",
+    "endpoint": "https://lup.lub.lu.se/search/publication",
+    "site": "https://lup.lub.lu.se/search/",
+    "evidence": "https://lup.lub.lu.se/search/doc/api",
+    "locales": [
+      "sv",
+      "en"
+    ],
+    "terms": {
+      "sv": "klimat",
+      "en": "climate"
+    }
+  },
+  "amsterdam": {
+    "name": "UvA-DARE",
+    "institution": "University of Amsterdam",
+    "kind": "openaire",
+    "endpoint": "https://api.openaire.eu/graph/v3/research-products",
+    "site": "https://dare.uva.nl/",
+    "prefix": "oai:dare.uva.nl:",
+    "format": "oai_dc",
+    "evidence": "https://netherlands.openaire.eu/search/dataprovider?datasourceId=eurocrisdris%3A%3A6843472268136d4e2321160af2ddf287",
+    "locales": [
+      "nl",
+      "en"
+    ],
+    "terms": {
+      "nl": "onderzoek",
+      "en": "research"
+    },
+    "direct_endpoint": "https://pure.uva.nl/ws/oai",
+    "source_id": "eurocrisdris::6843472268136d4e2321160af2ddf287",
+    "handle_prefixes": [
+      "11245.1/",
+      "11245/"
+    ],
+    "index_evidence": "https://graph.openaire.eu/docs/11.3.0/apis/graph-api/research-products/filtering/"
+  },
+  "barcelona": {
+    "name": "Dipòsit Digital",
+    "institution": "University of Barcelona",
+    "kind": "dspace",
+    "endpoint": "https://diposit.ub.edu/server/api",
+    "site": "https://diposit.ub.edu/",
+    "evidence": "https://crai.ub.edu/en/services-and-resources/publishing-in-ub-repositories",
+    "locales": [
+      "ca",
+      "es",
+      "en"
+    ],
+    "terms": {
+      "ca": "clima",
+      "es": "cambio climático",
+      "en": "climate"
+    }
+  },
+  "helsinki": {
+    "name": "Helda",
+    "institution": "University of Helsinki and Helda client organisations",
+    "kind": "dspace",
+    "endpoint": "https://helda.helsinki.fi/server/api",
+    "site": "https://helda.helsinki.fi/",
+    "evidence": "https://www.helsinki.fi/en/helsinki-university-library/library-researchers/helda-digital-repository",
+    "locales": [
+      "fi",
+      "sv",
+      "en"
+    ],
+    "terms": {
+      "fi": "ilmasto",
+      "sv": "klimat",
+      "en": "climate"
+    }
+  },
+  "heidelberg": {
+    "name": "heiDOK",
+    "institution": "Heidelberg University",
+    "kind": "openaire",
+    "endpoint": "https://api.openaire.eu/graph/v3/research-products",
+    "site": "https://archiv.ub.uni-heidelberg.de/volltextserver/",
+    "prefix": "oai:archiv.ub.uni-heidelberg.de:",
+    "format": "oai_dc",
+    "evidence": "https://www.ub.uni-heidelberg.de/helios/kataloge/datenschnittstellen.html",
+    "locales": [
+      "de",
+      "en"
+    ],
+    "terms": {
+      "de": "Forschung",
+      "en": "research"
+    },
+    "direct_endpoint": "https://archiv.ub.uni-heidelberg.de/volltextserver/cgi/oai2",
+    "source_id": "opendoar____::f770b62bc8f42a0b66751fe636fc6eb0",
+    "handle_prefixes": [],
+    "index_evidence": "https://graph.openaire.eu/docs/11.3.0/apis/graph-api/research-products/filtering/"
+  },
+  "trinity": {
+    "name": "Trinity TARA",
+    "institution": "Trinity College Dublin",
+    "kind": "openaire",
+    "endpoint": "https://api.openaire.eu/graph/v3/research-products",
+    "site": "https://www.tara.tcd.ie/",
+    "evidence": "https://netherlands.openaire.eu/search/dataprovider?datasourceId=opendoar____%3A%3A210f760a89db30aa72ca258a3483cc7f",
+    "locales": [
+      "en",
+      "ga"
+    ],
+    "terms": {
+      "en": "climate",
+      "ga": "aeráid"
+    },
+    "direct_endpoint": "https://www.tara.tcd.ie/tara8/server/api",
+    "source_id": "opendoar____::210f760a89db30aa72ca258a3483cc7f",
+    "handle_prefixes": [
+      "2262/"
+    ],
+    "index_evidence": "https://graph.openaire.eu/docs/11.3.0/apis/graph-api/research-products/filtering/",
+    "direct_hold": "HTTP 403 on anonymous search; no further requests until permitted access confirmed"
+  },
+  "leuven": {
+    "name": "Lirias",
+    "institution": "KU Leuven Association",
+    "kind": "dspace",
+    "endpoint": "https://lirias.kuleuven.be/server/api",
+    "site": "https://lirias.kuleuven.be/",
+    "evidence": "https://research.kuleuven.be/en/lirias",
+    "locales": [
+      "nl",
+      "fr",
+      "en"
+    ],
+    "terms": {
+      "nl": "klimaat",
+      "fr": "climat",
+      "en": "climate"
+    }
+  },
+  "milan": {
+    "name": "AIR/IRIS",
+    "institution": "University of Milan",
+    "kind": "openaire",
+    "endpoint": "https://api.openaire.eu/graph/v3/research-products",
+    "site": "https://air.unimi.it/",
+    "prefix": "oai:air.unimi.it:",
+    "format": "oai_openaire",
+    "evidence": "https://www.unimi.it/en/research/research-data-and-outputs/air/iris-institutional-research-repository",
+    "locales": [
+      "it",
+      "en"
+    ],
+    "terms": {
+      "it": "ricerca",
+      "en": "research"
+    },
+    "direct_endpoint": "https://air.unimi.it/oai/openaire4",
+    "source_id": "opendoar____::17326d10d511828f6b34fa6d751739e2",
+    "handle_prefixes": [
+      "2434/"
+    ],
+    "index_evidence": "https://graph.openaire.eu/docs/11.3.0/apis/graph-api/research-products/filtering/"
+  },
+  "leiden": {
+    "name": "Scholarly Publications",
+    "institution": "Leiden University and LUMC collections",
+    "kind": "openaire",
+    "endpoint": "https://api.openaire.eu/graph/v3/research-products",
+    "site": "https://scholarlypublications.universiteitleiden.nl/",
+    "prefix": "oai:scholarlypublications.universiteitleiden.nl:",
+    "format": "oai_dc",
+    "evidence": "https://netherlands.openaire.eu/search/dataprovider?datasourceId=opendoar____%3A%3A854d6fae5ee42911677c739ee1734486",
+    "locales": [
+      "nl",
+      "en"
+    ],
+    "terms": {
+      "nl": "onderzoek",
+      "en": "research"
+    },
+    "direct_endpoint": "https://scholarlypublications.universiteitleiden.nl/oai2",
+    "source_id": "opendoar____::854d6fae5ee42911677c739ee1734486",
+    "handle_prefixes": [
+      "1887/"
+    ],
+    "index_evidence": "https://graph.openaire.eu/docs/11.3.0/apis/graph-api/research-products/filtering/"
+  }
+}

@@ -63,3 +63,8 @@ node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs scr
 # Validate the local university directory and isolated per-repository candidates.
 node --test university/*.test.mjs
 python3 -B university/check.py
+
+# European localization candidates: no provider calls in CI.
+python3 -B european-finders/test_runtime.py
+python3 -B european-finders/build.py "$tmp/european-candidates"
+test "$(find "$tmp/european-candidates" -name plugin.json -type f | wc -l)" -eq 10
