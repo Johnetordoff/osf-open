@@ -1,0 +1,40 @@
+name: Finder live checks
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'public, all, a group or one Finder key (for example zenodo or r1-001)'
+        required: true
+        type: string
+        default: public
+permissions: {}
+concurrency:
+  group: finder-live
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Check out this public commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Search and verify pinned works
+        env:
+          TARGET: ${{ inputs.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then
+              export PATH="$bin:$PATH"
+              break
+            fi
+          done
+          python3 -I -B analytics/finder_smoke.py --summary "$GITHUB_STEP_SUMMARY" -- "$TARGET"
