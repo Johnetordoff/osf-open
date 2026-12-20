@@ -1,0 +1,388 @@
+{
+  "key": "wayne",
+  "campus_key": "182",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/wayne/mcp",
+  "query": "of",
+  "locale": "en",
+  "started_utc": "2026-12-20T14:21:23Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T14:21:23Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-wayne-state-digital-commons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T14:21:27Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T14:21:33Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of Wayne State Dissertations Finder for matching public titles. Not a complete collection search. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within Wayne State Dissertations Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "en"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T14:21:39Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Wayne State Dissertations Finder\",\"collection\":\"oa_dissertations\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1021\",\"title\":\"Creg1 And Its Enhancement Of P16ink4a-Induced Senescence\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/22\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1004\",\"title\":\"The Effects Of Web-Based Interactive Emotional Disclosure On Stress And Health: A Randomized, Controlled Study\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/5\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1011\",\"title\":\"The Cultural Memory Of German Victimhood In Post-1990 Popular German Literature And Television\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/12\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1007\",\"title\":\"Evaluating Outcomes And Response Profiles Of A Psychological Treatment For People With Chronic Pain\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/8\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1024\",\"title\":\"Synergistic Effects Of Garcinol And Gemcitabine In Enhancing Therapeutic Efficacy In Pancreatic Adenocarcinoma Cells And Its Effect On Microrna Profile\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/25\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"67f24862-bd9e-4742-a763-d96a34baf761\",\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Wayne State Dissertations Finder",
+            "collection": "oa_dissertations",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1021",
+                "title": "Creg1 And Its Enhancement Of P16ink4a-Induced Senescence",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1004",
+                "title": "The Effects Of Web-Based Interactive Emotional Disclosure On Stress And Health: A Randomized, Controlled Study",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/5",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1011",
+                "title": "The Cultural Memory Of German Victimhood In Post-1990 Popular German Literature And Television",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/12",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1007",
+                "title": "Evaluating Outcomes And Response Profiles Of A Psychological Treatment For People With Chronic Pain",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/8",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1024",
+                "title": "Synergistic Effects Of Garcinol And Gemcitabine In Enhancing Therapeutic Efficacy In Pancreatic Adenocarcinoma Cells And Its Effect On Microrna Profile",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/25",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "67f24862-bd9e-4742-a763-d96a34baf761",
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1021",
+            "locale": "en"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T14:21:49Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Wayne State Dissertations Finder\",\"collection\":\"oa_dissertations\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1021\",\"title\":\"Creg1 And Its Enhancement Of P16ink4a-Induced Senescence\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/22\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Wayne State Dissertations Finder",
+            "collection": "oa_dissertations",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1021",
+                "title": "Creg1 And Its Enhancement Of P16ink4a-Induced Senescence",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "en",
+            "continuation": "67f24862-bd9e-4742-a763-d96a34baf761"
+          }
+        }
+      },
+      "time": "2026-12-20T14:22:27Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Wayne State Dissertations Finder\",\"collection\":\"oa_dissertations\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1076\",\"title\":\"Argument Construction, Argument Evaluation, And Decision-Making: A Content Analysis Of Argumentation And Debate Textbooks\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/77\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1080\",\"title\":\"A Needs Assessment Of The Knowledge, Skills And Use Of Finance Competencies By Human Performance Technology Practitioners\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/81\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1086\",\"title\":\"Metabolic Targeting Of Malignant Glioma: Modulation Of Glycolytic Flux By Erythropoietic Factors\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/87\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1088\",\"title\":\"The Impact Of Mitochondria On Preimplantation Development In The Rhesus Macaque\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/89\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.wayne.edu:oa_dissertations-1089\",\"title\":\"Unraveling The Molecular Mechanisms Of Insect Diversity\",\"url\":\"https://digitalcommons.wayne.edu/oa_dissertations/90\",\"source\":\"Wayne State University\",\"collection\":\"oa_dissertations\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"97e92b35-122a-4a76-b289-89a7b78badac\",\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Wayne State Dissertations Finder",
+            "collection": "oa_dissertations",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1076",
+                "title": "Argument Construction, Argument Evaluation, And Decision-Making: A Content Analysis Of Argumentation And Debate Textbooks",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/77",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1080",
+                "title": "A Needs Assessment Of The Knowledge, Skills And Use Of Finance Competencies By Human Performance Technology Practitioners",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/81",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1086",
+                "title": "Metabolic Targeting Of Malignant Glioma: Modulation Of Glycolytic Flux By Erythropoietic Factors",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/87",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1088",
+                "title": "The Impact Of Mitochondria On Preimplantation Development In The Rhesus Macaque",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/89",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1089",
+                "title": "Unraveling The Molecular Mechanisms Of Insect Diversity",
+                "url": "https://digitalcommons.wayne.edu/oa_dissertations/90",
+                "source": "Wayne State University",
+                "collection": "oa_dissertations",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "97e92b35-122a-4a76-b289-89a7b78badac",
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:digitalcommons.wayne.edu:oa_dissertations-1021",
+    "title": "Creg1 And Its Enhancement Of P16ink4a-Induced Senescence",
+    "url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+    "source": "Wayne State University",
+    "collection": "oa_dissertations",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 301,
+    "url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+    "title_match": false,
+    "error": "HTTP Error 301: Moved Permanently"
+  },
+  "finished_utc": "2026-12-20T14:21:57Z",
+  "canonical_page_recheck": {
+    "http": 200,
+    "url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+    "resolved_url": "https://digitalcommons.wayne.edu/oa_dissertations/22/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "second_page_matches": 5
+}
