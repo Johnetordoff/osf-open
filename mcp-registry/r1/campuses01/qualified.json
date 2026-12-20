@@ -1,0 +1,44 @@
+[
+  {
+    "key": "acu",
+    "campus_key": "222178",
+    "name": "io.github.Johnetordoff/finder-for-acu-honors",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.acu.edu/honors/15",
+    "record_id": "oai:digitalcommons.acu.edu:honors-1025",
+    "record_title": "“Anyone Can Change the World”: An Ethnography of Design For Change",
+    "manifest_sha256": "bbd7719a111220f5e87d06e76a5f93883b81fefbf20116a9aff284e0b420c3e5",
+    "receipt_sha256": "bd7a275dc4ca93610158eeefd64d07e7665cc089211d5c28459b1744ce372a39"
+  },
+  {
+    "key": "mtsu",
+    "campus_key": "220978",
+    "name": "io.github.Johnetordoff/finder-for-mtsu-jewlscholar",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://jewlscholar.mtsu.edu/items/69c72327-192d-4016-a20c-863ff39a8fe1",
+    "record_id": "69c72327-192d-4016-a20c-863ff39a8fe1",
+    "record_title": "Identifying Components of a Hypothetical Assessment of Digital Literacy for Tennessee Students",
+    "manifest_sha256": "117aea8417103017cf71f54902ef8e56cfd58010be7e32fb3a9a193ed7d436f8",
+    "receipt_sha256": "50104fbc837001ea9092aa51a6dedf9b2dd1dba5ca099bc1c9ccc47532d61ef8"
+  },
+  {
+    "key": "oakland",
+    "campus_key": "171571",
+    "name": "io.github.Johnetordoff/finder-for-oakland-university-repository",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://our.oakland.edu/items/19c14e82-1963-4d62-a876-a3023f682d3e",
+    "record_id": "19c14e82-1963-4d62-a876-a3023f682d3e",
+    "record_title": "Developing Information Literacy Instruction for Honors Students at Oakland University: An Information Consulting Approach",
+    "manifest_sha256": "b5ef392f4f0a37ecd76e7d13d863db72a00f229dc05e56f3fc3778867b854a85",
+    "receipt_sha256": "4397e3d7563b1b5e779abd3c2393495a7558f5dd252f05e85129106433f1a846"
+  }
+]

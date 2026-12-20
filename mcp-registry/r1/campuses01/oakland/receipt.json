@@ -1,0 +1,26 @@
+{
+  "key": "oakland",
+  "unitid": "171571",
+  "slug": "finder-for-oakland-university-repository",
+  "title": "Oakland University Repository Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://our.oakland.edu/",
+  "description": "Search and verify public metadata with the Oakland University Repository Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/oakland/mcp",
+  "finished_utc": "2026-12-20T17:56:06+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "19c14e82-1963-4d62-a876-a3023f682d3e",
+    "title": "Developing Information Literacy Instruction for Honors Students at Oakland University: An Information Consulting Approach",
+    "url": "https://our.oakland.edu/items/19c14e82-1963-4d62-a876-a3023f682d3e"
+  },
+  "qualified": true
+}

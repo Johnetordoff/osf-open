@@ -1,0 +1,26 @@
+{
+  "key": "mtsu",
+  "unitid": "220978",
+  "slug": "finder-for-mtsu-jewlscholar",
+  "title": "Middle Tennessee State JEWLScholar Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://jewlscholar.mtsu.edu/",
+  "description": "Search and verify public metadata with the Middle Tennessee State JEWLScholar Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mtsu/mcp",
+  "finished_utc": "2026-12-20T17:55:41+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "69c72327-192d-4016-a20c-863ff39a8fe1",
+    "title": "Identifying Components of a Hypothetical Assessment of Digital Literacy for Tennessee Students",
+    "url": "https://jewlscholar.mtsu.edu/items/69c72327-192d-4016-a20c-863ff39a8fe1"
+  },
+  "qualified": true
+}

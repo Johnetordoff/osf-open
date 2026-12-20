@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-acu-honors",
+  "title": "Abilene Christian Honors Finder",
+  "description": "Search and verify public metadata with the Abilene Christian Honors Finder.",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.acu.edu/honors/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/acu/mcp"
+    }
+  ]
+}

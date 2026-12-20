@@ -1,0 +1,26 @@
+{
+  "key": "acu",
+  "unitid": "222178",
+  "slug": "finder-for-acu-honors",
+  "title": "Abilene Christian Honors Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.acu.edu/honors/",
+  "description": "Search and verify public metadata with the Abilene Christian Honors Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/acu/mcp",
+  "finished_utc": "2026-12-20T17:55:16+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.acu.edu:honors-1025",
+    "title": "“Anyone Can Change the World”: An Ethnography of Design For Change",
+    "url": "https://digitalcommons.acu.edu/honors/15"
+  },
+  "qualified": true
+}

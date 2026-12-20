@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-oakland-university-repository",
+  "title": "Oakland University Repository Finder",
+  "description": "Search and verify public metadata with the Oakland University Repository Finder.",
+  "version": "0.3.0",
+  "websiteUrl": "https://our.oakland.edu/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/oakland/mcp"
+    }
+  ]
+}
