@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-university-repositories",
+  "version": "0.1.0",
+  "description": "Find university repositories by institution or name and check public research citations within one selected source.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "university repositories",
+    "OpenAlex",
+    "OpenAIRE",
+    "Dataverse",
+    "DSpace",
+    "public metadata",
+    "research citations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for University Repositories",
+        "shortDescription": "Find research by repository",
+        "longDescription": "Find university repositories by institution or name and check public research citations within one selected source.\n\nIndependent read-only beta by John Tordoff. Index coverage can be partial. No sign-in, files, deposits or institutional endorsement.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find Temple University’s TUScholarShare, search for climate, then verify and cite the first record."
+        ],
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}
