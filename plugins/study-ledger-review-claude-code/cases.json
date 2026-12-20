@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Synthetic protocol A",
+    "plan": {"source":"Protocol A, p. 2", "primary":"Reading accuracy", "secondary":"Time to finish", "sample":120, "analysis":"linear regression"},
+    "report": {"source":"Report A, p. 5", "primary":"Time to finish", "secondary":"Reading accuracy", "sample":105, "analysis":"logistic regression"}
+  },
+  {
+    "label": "Synthetic protocol B",
+    "plan": {"source":"Protocol B, p. 1", "primary":"Score at week 4", "sample":80},
+    "report": {"source":"Report B, p. 3", "primary":"Score at week 4", "sample":80}
+  }
+]

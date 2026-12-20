@@ -29,6 +29,18 @@
       "category": "Scientific Research"
     },
     {
+      "name": "study-ledger-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/study-ledger-review-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
       "name": "finder-for-harvard-dataverse",
       "source": {
         "source": "local",

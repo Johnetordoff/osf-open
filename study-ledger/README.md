@@ -8,7 +8,7 @@ Explore public [Open Science Framework](https://osf.io/) research from ChatGPT o
 
 ## [Review one study or a batch](https://study-ledger-research.pages.dev/review)
 
-Compare primary and secondary outcomes, sample counts and statistical methods. Add a public OSF registration and a versioned preprint, supply excerpts locally, or combine both. Check public dataset identifiers through Finder and export an HTML or JSON report. See the [review guide](review/README.md) and [host builds](review/clients/README.md).
+Compare primary and secondary outcomes, sample counts and statistical methods. Add a public OSF registration and a versioned preprint, supply excerpts locally, or combine both. Check public dataset identifiers through Finder and export an HTML or JSON report. See the [review guide](review/README.md) and [tested client downloads](downloads/review-2026-12-20/).
 
 ## Try a real example
 

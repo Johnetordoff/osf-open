@@ -1,0 +1,16 @@
+{
+  "name": "study-ledger-review",
+  "version": "0.3.2",
+  "description": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "homepage": "https://study-ledger-research.pages.dev/review",
+  "privacyPolicyUrl": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/privacy",
+  "network": {
+    "hosts": [
+      "open-scholarship-analytics.john-e-tordoff.workers.dev"
+    ]
+  }
+}
