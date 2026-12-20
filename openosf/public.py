@@ -4,8 +4,11 @@ This module also ships alone. Never import a user session, config or transfer cl
 The adapters remain responsible for their public visibility and field projections.
 """
 
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 import json
+import math
 import re
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl
@@ -24,7 +27,26 @@ _DOI = re.compile(r"(?:https://doi\.org/)?10\.17605/osf\.io/([a-z0-9]{5,12})/?",
 
 
 class MetadataError(Exception):
-    """Only static, safe messages reach the caller."""
+    """Only fixed messages and normalized delay seconds reach the caller."""
+
+
+def _retry_hint(headers):
+    # This anonymous module ships independently. Never echo a server header.
+    value = (headers or {}).get("Retry-After")
+    if not isinstance(value, str) or len(value) > 80 or not value.isascii():
+        return None
+    value = value.strip()
+    try:
+        if value.isdecimal():
+            seconds = int(value)
+        else:
+            when = parsedate_to_datetime(value)
+            if when.tzinfo is None:
+                return None
+            seconds = math.ceil((when - datetime.now(timezone.utc)).total_seconds())
+        return f"Retry after {max(1, seconds)} seconds."
+    except (ValueError, TypeError, OverflowError):
+        return None
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -93,8 +115,10 @@ def read_metadata(path, *, open_get=None):
         exc.close()
         if exc.code in (401, 403, 404, 410):
             raise MetadataError("Public OSF record unavailable.") from None
-        if exc.code == 429:
-            raise MetadataError("OSF rate limit reached. Please try again later.") from None
+        if exc.code in (429, 503):
+            hint = _retry_hint(exc.headers) or "Please try again later."
+            prefix = "OSF rate limit reached." if exc.code == 429 else "OSF returned HTTP 503."
+            raise MetadataError(f"{prefix} {hint}") from None
         raise MetadataError(f"OSF returned HTTP {exc.code}.") from None
     except (OSError, HTTPException):
         raise MetadataError("Unable to reach OSF. Please try again later.") from None

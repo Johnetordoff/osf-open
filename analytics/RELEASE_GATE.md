@@ -130,6 +130,15 @@ including when checking a candidate archive. Preserve the original failure
 and treat skipped_cooldown as unverified. If there is no usable deadline, defer
 to the next eligible regular review. Respect any longer or shared cooldown
 and increase backoff after recurrence. Never retry within the run.
+
+Pass the latest safe UTC deadline for each affected host to the next provider
+check. Use `--openalex-not-before` for either Tokyo or Kyoto,
+`--zenodo-not-before` for either public Zenodo profile, `--openaire-not-before`
+for OpenAIRE, and `--pku-not-before` for the restricted citation. The last
+option does not enable PKU. Keep the sandbox deadline separate from public
+Zenodo. Store only fixed labels, statuses and UTC deadlines. Save the sanitized
+result before starting other checks, including when the runner exits nonzero.
+
 A corrected registration must match the exact record, type and canonical API
 URL, have a nonempty title, be unwithdrawn and agree with the text result.
 Only a separate approved native test can establish native client recovery.
