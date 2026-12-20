@@ -1,0 +1,462 @@
+{
+  "key": "und",
+  "campus_key": "154",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/und/mcp",
+  "query": "water",
+  "locale": "fr",
+  "started_utc": "2026-12-20T14:19:33Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T14:19:33Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-und-scholarly-commons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T14:19:37Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T14:19:40Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of UND Theses and Dissertations Finder for matching public titles. Not a complete collection search. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within UND Theses and Dissertations Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "water",
+            "locale": "fr"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T14:19:46Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"fr\",\"source\":\"UND Theses and Dissertations Finder\",\"collection\":\"theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:commons.und.edu:theses-1001\",\"title\":\"Geology and ground water resources of Burke, Divide, Mountrail, and Williams counties in North Dakota\",\"url\":\"https://commons.und.edu/theses/2\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1015\",\"title\":\"The effects of seismic blasting on shallow water wells and aquifers in western North Dakota\",\"url\":\"https://commons.und.edu/theses/16\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1038\",\"title\":\"The effect of waste stabilization pond seepage on groundwater quality of shallow aquifers in eastern North Dakota\",\"url\":\"https://commons.und.edu/theses/39\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1059\",\"title\":\"Estimation of a water budget for Agnes Marsh, Grand Forks County, North Dakota\",\"url\":\"https://commons.und.edu/theses/60\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1093\",\"title\":\"Groundwater-lake interactions, Wood Lake, Benson County, North Dakota\",\"url\":\"https://commons.und.edu/theses/94\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"50183c7e-4a4e-4c40-952f-0fbef5932ffe\",\"notice\":\"Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.\",\"privacy\":\"Utilisez uniquement des mots-clés publics, sans données sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "fr",
+            "source": "UND Theses and Dissertations Finder",
+            "collection": "theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:commons.und.edu:theses-1001",
+                "title": "Geology and ground water resources of Burke, Divide, Mountrail, and Williams counties in North Dakota",
+                "url": "https://commons.und.edu/theses/2",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1015",
+                "title": "The effects of seismic blasting on shallow water wells and aquifers in western North Dakota",
+                "url": "https://commons.und.edu/theses/16",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1038",
+                "title": "The effect of waste stabilization pond seepage on groundwater quality of shallow aquifers in eastern North Dakota",
+                "url": "https://commons.und.edu/theses/39",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1059",
+                "title": "Estimation of a water budget for Agnes Marsh, Grand Forks County, North Dakota",
+                "url": "https://commons.und.edu/theses/60",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1093",
+                "title": "Groundwater-lake interactions, Wood Lake, Benson County, North Dakota",
+                "url": "https://commons.und.edu/theses/94",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "50183c7e-4a4e-4c40-952f-0fbef5932ffe",
+            "notice": "Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.",
+            "privacy": "Utilisez uniquement des mots-clés publics, sans données sensibles."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:commons.und.edu:theses-1001",
+            "locale": "fr"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T14:19:56Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"fr\",\"source\":\"UND Theses and Dissertations Finder\",\"collection\":\"theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:commons.und.edu:theses-1001\",\"title\":\"Geology and ground water resources of Burke, Divide, Mountrail, and Williams counties in North Dakota\",\"url\":\"https://commons.und.edu/theses/2\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.\",\"privacy\":\"Utilisez uniquement des mots-clés publics, sans données sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "fr",
+            "source": "UND Theses and Dissertations Finder",
+            "collection": "theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:commons.und.edu:theses-1001",
+                "title": "Geology and ground water resources of Burke, Divide, Mountrail, and Williams counties in North Dakota",
+                "url": "https://commons.und.edu/theses/2",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.",
+            "privacy": "Utilisez uniquement des mots-clés publics, sans données sensibles."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:commons.und.edu:theses-1015",
+            "locale": "fr"
+          }
+        }
+      },
+      "time": "2026-12-20T14:26:41Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"fr\",\"source\":\"UND Theses and Dissertations Finder\",\"collection\":\"theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:commons.und.edu:theses-1015\",\"title\":\"The effects of seismic blasting on shallow water wells and aquifers in western North Dakota\",\"url\":\"https://commons.und.edu/theses/16\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.\",\"privacy\":\"Utilisez uniquement des mots-clés publics, sans données sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "fr",
+            "source": "UND Theses and Dissertations Finder",
+            "collection": "theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:commons.und.edu:theses-1015",
+                "title": "The effects of seismic blasting on shallow water wells and aquifers in western North Dakota",
+                "url": "https://commons.und.edu/theses/16",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.",
+            "privacy": "Utilisez uniquement des mots-clés publics, sans données sensibles."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "water",
+            "locale": "fr",
+            "continuation": "50183c7e-4a4e-4c40-952f-0fbef5932ffe"
+          }
+        }
+      },
+      "time": "2026-12-20T14:26:47Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"fr\",\"source\":\"UND Theses and Dissertations Finder\",\"collection\":\"theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:commons.und.edu:theses-1120\",\"title\":\"Groundwater flow in part of the Little Missouri River Basin, North Dakota\",\"url\":\"https://commons.und.edu/theses/121\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1126\",\"title\":\"The effects of groundwater seepage on stream regimen : a laboratory study\",\"url\":\"https://commons.und.edu/theses/127\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1172\",\"title\":\"Assessing recharge and discharge across the prairie pothole landscape: application of spatial hydrological data and statistical analysis in a groundwater flow model\",\"url\":\"https://commons.und.edu/theses/173\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1173\",\"title\":\"Septic tank nutrients in groundwater entering Lake Sallie, Minnesota\",\"url\":\"https://commons.und.edu/theses/174\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:commons.und.edu:theses-1205\",\"title\":\"The effect of oil-and-gas well drilling fluids on shallow groundwater in western North Dakota\",\"url\":\"https://commons.und.edu/theses/206\",\"source\":\"University of North Dakota\",\"collection\":\"theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"b2e94382-eb8d-4271-9f7e-18eb906f7e81\",\"notice\":\"Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.\",\"privacy\":\"Utilisez uniquement des mots-clés publics, sans données sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "fr",
+            "source": "UND Theses and Dissertations Finder",
+            "collection": "theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:commons.und.edu:theses-1120",
+                "title": "Groundwater flow in part of the Little Missouri River Basin, North Dakota",
+                "url": "https://commons.und.edu/theses/121",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1126",
+                "title": "The effects of groundwater seepage on stream regimen : a laboratory study",
+                "url": "https://commons.und.edu/theses/127",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1172",
+                "title": "Assessing recharge and discharge across the prairie pothole landscape: application of spatial hydrological data and statistical analysis in a groundwater flow model",
+                "url": "https://commons.und.edu/theses/173",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1173",
+                "title": "Septic tank nutrients in groundwater entering Lake Sallie, Minnesota",
+                "url": "https://commons.und.edu/theses/174",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:commons.und.edu:theses-1205",
+                "title": "The effect of oil-and-gas well drilling fluids on shallow groundwater in western North Dakota",
+                "url": "https://commons.und.edu/theses/206",
+                "source": "University of North Dakota",
+                "collection": "theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "b2e94382-eb8d-4271-9f7e-18eb906f7e81",
+            "notice": "Une seule page (100 notices au maximum) est examinée. D’autres pages peuvent exister. Métadonnées uniquement ; vérifiez la source.",
+            "privacy": "Utilisez uniquement des mots-clés publics, sans données sensibles."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:commons.und.edu:theses-1015",
+    "title": "The effects of seismic blasting on shallow water wells and aquifers in western North Dakota",
+    "url": "https://commons.und.edu/theses/16",
+    "source": "University of North Dakota",
+    "collection": "theses",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 200,
+    "url": "https://commons.und.edu/theses/16",
+    "resolved_url": "https://commons.und.edu/theses/16/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "finished_utc": "2026-12-20T14:20:12Z",
+  "alternate_sample": {
+    "id": "oai:commons.und.edu:theses-1015",
+    "title": "The effects of seismic blasting on shallow water wells and aquifers in western North Dakota",
+    "url": "https://commons.und.edu/theses/16",
+    "source": "University of North Dakota",
+    "collection": "theses",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "alternate_source_page": {
+    "http": 200,
+    "url": "https://commons.und.edu/theses/16",
+    "resolved_url": "https://commons.und.edu/theses/16/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "original_sample": {
+    "id": "oai:commons.und.edu:theses-1001",
+    "title": "Geology and ground water resources of Burke, Divide, Mountrail, and Williams counties in North Dakota",
+    "url": "https://commons.und.edu/theses/2",
+    "source": "University of North Dakota",
+    "collection": "theses",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "original_source_page": {
+    "http": null,
+    "url": "https://commons.und.edu/theses/2",
+    "title_match": false,
+    "error": "<urlopen error timed out>"
+  },
+  "second_page_matches": 5,
+  "resumed_utc": "2026-12-20T14:26:58Z"
+}
