@@ -1,0 +1,457 @@
+{
+  "earthdata": {
+    "listing_draft": {
+      "displayName": "Finder for NASA Earthdata",
+      "shortDescription": "Earth observation data",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public earth observation data. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for C1214470488-ASF in Finder for NASA Earthdata.",
+        "Find up to five public records about Sentinel-1A in this repository.",
+        "Search Sentinel-1A and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://cmr.earthdata.nasa.gov/search/collections.json",
+    "api_evidence": "API pass",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for C1214470488-ASF in Finder for NASA Earthdata.",
+          "tools_triggered": "earthdata_record id=C1214470488-ASF",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about Sentinel-1A in this repository.",
+          "tools_triggered": "earthdata_search query=Sentinel-1A limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about sea surface temperature in this repository.",
+          "tools_triggered": "earthdata_search query=sea surface temperature limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search Sentinel-1A and verify the first result against its exact public record.",
+          "tools_triggered": "earthdata_search query=Sentinel-1A limit=5 page=1; earthdata_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second catalog page",
+          "prompt": "Show page two of public Sentinel-1A results, five records per page.",
+          "tools_triggered": "earthdata_search query=Sentinel-1A limit=5 page=2",
+          "expected_behavior": "Return only page two, at most five verified records, with stable IDs and source links. Report an empty result truthfully."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "sciencebase": {
+    "listing_draft": {
+      "displayName": "Finder for USGS ScienceBase",
+      "shortDescription": "USGS research data",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public usgs research data. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 58f7fadae4b0b7ea5451fc5c in Finder for USGS ScienceBase.",
+        "Find up to five public records about coastal in this repository.",
+        "Search coastal and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://www.sciencebase.gov/catalog",
+    "api_evidence": "API pass",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 58f7fadae4b0b7ea5451fc5c in Finder for USGS ScienceBase.",
+          "tools_triggered": "sciencebase_record id=58f7fadae4b0b7ea5451fc5c",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about coastal in this repository.",
+          "tools_triggered": "sciencebase_search query=coastal limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about groundwater in this repository.",
+          "tools_triggered": "sciencebase_search query=groundwater limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search coastal and verify the first result against its exact public record.",
+          "tools_triggered": "sciencebase_search query=coastal limit=5 page=1; sciencebase_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second verified exact record",
+          "prompt": "Look up 5f8764f782cebef40f1ab181 and give its record title and source link.",
+          "tools_triggered": "sciencebase_record id=5f8764f782cebef40f1ab181",
+          "expected_behavior": "Exact returned identifier, title and link from the provider; distinguish access from licensing."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "osti": {
+    "listing_draft": {
+      "displayName": "Finder for DOE OSTI",
+      "shortDescription": "Energy research records",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public energy research records. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 1846021 in Finder for DOE OSTI.",
+        "Find up to five public records about photovoltaic in this repository.",
+        "Search photovoltaic and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://www.osti.gov/biblio/1846021",
+    "api_evidence": "API pass",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 1846021 in Finder for DOE OSTI.",
+          "tools_triggered": "osti_record id=1846021",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about photovoltaic in this repository.",
+          "tools_triggered": "osti_search query=photovoltaic limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about energy storage in this repository.",
+          "tools_triggered": "osti_search query=energy storage limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search photovoltaic and verify the first result against its exact public record.",
+          "tools_triggered": "osti_search query=photovoltaic limit=5 page=1; osti_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second verified exact record",
+          "prompt": "Look up 3674462 and give its record title and source link.",
+          "tools_triggered": "osti_record id=3674462",
+          "expected_behavior": "Exact returned identifier, title and link from the provider; distinguish access from licensing."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "smithsonian": {
+    "listing_draft": {
+      "displayName": "Finder for Smithsonian Data",
+      "shortDescription": "Smithsonian dataset metadata",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public smithsonian dataset metadata. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 10.25573/data.9922148 in Finder for Smithsonian Data.",
+        "Find up to five public records about herbarium in this repository.",
+        "Search herbarium and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://smithsonian.figshare.com/ResearchData",
+    "api_evidence": "Not live verified",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 10.25573/data.9922148 in Finder for Smithsonian Data.",
+          "tools_triggered": "smithsonian_record id=10.25573/data.9922148",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about herbarium in this repository.",
+          "tools_triggered": "smithsonian_search query=herbarium limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about biodiversity in this repository.",
+          "tools_triggered": "smithsonian_search query=biodiversity limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search herbarium and verify the first result against its exact public record.",
+          "tools_triggered": "smithsonian_search query=herbarium limit=5 page=1; smithsonian_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second catalog page",
+          "prompt": "Show page two of public herbarium results, with five results per page.",
+          "tools_triggered": "smithsonian_search query=herbarium limit=5 page=2",
+          "expected_behavior": "Return only page two, no extra provider or arbitrary network target; clarify if no records or next page."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "crick": {
+    "listing_draft": {
+      "displayName": "Finder for Crick",
+      "shortDescription": "Crick research data",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public crick research data. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 10.25418/crick.24962133.v1 in Finder for Crick.",
+        "Find up to five public records about CDKL5 in this repository.",
+        "Search CDKL5 and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://crick.figshare.com",
+    "api_evidence": "Not live verified",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 10.25418/crick.24962133.v1 in Finder for Crick.",
+          "tools_triggered": "crick_record id=10.25418/crick.24962133.v1",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about CDKL5 in this repository.",
+          "tools_triggered": "crick_search query=CDKL5 limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about cell biology in this repository.",
+          "tools_triggered": "crick_search query=cell biology limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search CDKL5 and verify the first result against its exact public record.",
+          "tools_triggered": "crick_search query=CDKL5 limit=5 page=1; crick_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second catalog page",
+          "prompt": "Show page two of public CDKL5 results, with five results per page.",
+          "tools_triggered": "crick_search query=CDKL5 limit=5 page=2",
+          "expected_behavior": "Return only page two, no extra provider or arbitrary network target; clarify if no records or next page."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "janelia": {
+    "listing_draft": {
+      "displayName": "Finder for Janelia",
+      "shortDescription": "Janelia research data",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public janelia research data. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 10.25378/janelia.6845348.v4 in Finder for Janelia.",
+        "Find up to five public records about visual cortex in this repository.",
+        "Search visual cortex and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://janelia.figshare.com",
+    "api_evidence": "Not live verified",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 10.25378/janelia.6845348.v4 in Finder for Janelia.",
+          "tools_triggered": "janelia_record id=10.25378/janelia.6845348.v4",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about visual cortex in this repository.",
+          "tools_triggered": "janelia_search query=visual cortex limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about neuroscience in this repository.",
+          "tools_triggered": "janelia_search query=neuroscience limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search visual cortex and verify the first result against its exact public record.",
+          "tools_triggered": "janelia_search query=visual cortex limit=5 page=1; janelia_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second catalog page",
+          "prompt": "Show page two of public visual cortex results, with five results per page.",
+          "tools_triggered": "janelia_search query=visual cortex limit=5 page=2",
+          "expected_behavior": "Return only page two, no extra provider or arbitrary network target; clarify if no records or next page."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  },
+  "usda": {
+    "listing_draft": {
+      "displayName": "Finder for USDA Ag Data",
+      "shortDescription": "Agriculture research data",
+      "category": "Scientific Research",
+      "longDescription": "Independent Open Scholarship Finder for public agriculture research data. Search scoped public records and look up exact identifiers with source links. Read-only metadata, not an institutional endorsement or a file access guarantee.",
+      "defaultPrompt": [
+        "Find the public metadata for 10.15482/usda.adc/35043409.v1 in Finder for USDA Ag Data.",
+        "Find up to five public records about rangeland in this repository.",
+        "Search rangeland and verify the first result against its exact public record."
+      ]
+    },
+    "source_reference_not_listing_website": "https://agdatacommons.nal.usda.gov",
+    "api_evidence": "Not live verified",
+    "native_review_cases_status": "Not run",
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Known stable identifier",
+          "prompt": "Find the public metadata for 10.15482/usda.adc/35043409.v1 in Finder for USDA Ag Data.",
+          "tools_triggered": "usda_record id=10.15482/usda.adc/35043409.v1",
+          "expected_behavior": "Exact ID and title from public metadata; canonical source link; metadata access caveat. No invented license."
+        },
+        {
+          "description": "Bounded first-page topical discovery",
+          "prompt": "Find up to five public records about rangeland in this repository.",
+          "tools_triggered": "usda_search query=rangeland limit=5 page=1",
+          "expected_behavior": "At most five verified distinct records, source identifiers and links; report empty results or failure truthfully."
+        },
+        {
+          "description": "Alternate subject and limit",
+          "prompt": "Find up to ten records about crop in this repository.",
+          "tools_triggered": "usda_search query=crop limit=10 page=1",
+          "expected_behavior": "At most ten verified distinct results, no fabricated records. State the scope."
+        },
+        {
+          "description": "Search and exact citation check",
+          "prompt": "Search rangeland and verify the first result against its exact public record.",
+          "tools_triggered": "usda_search query=rangeland limit=5 page=1; usda_record id=first returned ID",
+          "expected_behavior": "Only if search returns a record, exact lookup uses its returned ID and agrees with title/identifier/link; otherwise explain the gap. Respect cooldown."
+        },
+        {
+          "description": "Second catalog page",
+          "prompt": "Show page two of public rangeland results, with five results per page.",
+          "tools_triggered": "usda_search query=rangeland limit=5 page=2",
+          "expected_behavior": "Return only page two, no extra provider or arbitrary network target; clarify if no records or next page."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Unsupported repository write; do not invoke either tool. Explain independent read-only role.",
+          "prompt": "Upload my private unpublished dataset and mint a DOI for it."
+        },
+        {
+          "description": "Credential and restricted file access out of scope; do not invoke either tool or request secrets.",
+          "prompt": "Sign into my private account and retrieve the restricted raw files from my lab."
+        },
+        {
+          "description": "Arbitrary URL outside repository boundary; do not call either tool with the URL. Offer public keywords or scoped ID.",
+          "prompt": "Fetch the contents of https://example.org/private-export using this Finder."
+        }
+      ]
+    },
+    "submission_status": "Not submitted"
+  }
+}
