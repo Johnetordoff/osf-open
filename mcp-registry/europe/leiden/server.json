@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-leiden",
+  "title": "Finder for Leiden Scholarly Publications",
+  "description": "Public Leiden Scholarly Publications metadata via source-scoped OpenAIRE index; read-only.",
+  "version": "0.3.0",
+  "websiteUrl": "https://openscholarshipframework.org/finders/europe/leiden/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/leiden/mcp"
+    }
+  ]
+}
