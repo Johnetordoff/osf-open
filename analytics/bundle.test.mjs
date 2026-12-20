@@ -5,6 +5,7 @@ import app from "./bundle.mjs";
 import "./registry-recovery.test.mjs";
 import "./checks.test.mjs";
 import "./framework.test.mjs";
+import "./failure-evidence.test.mjs";
 const writes=[];
 const env={QA_TOKEN:"test",DB:{prepare(sql){return {bind(...params){return {sql,params}}}},async batch(s){writes.push(...s)}}};
 async function call(method,params,id=1,client="registry"){
@@ -159,7 +160,8 @@ test("Editor Beta public read diagnostics keep QA exclusions and never infer a c
     [failed, "tool_error", 0], [{...failed, diagnostic}, "invalid_identifier", 200]
   ]) {
     assert.deepEqual(await send(input), [["chatgpt-editor-beta", "osf_fetch", "qa", reason, 0, http]]);
-    assert.equal(writes.length, 3);
+    assert.equal(writes.length, 4);
+    assert.equal(writes.filter(w=>w.sql.includes("failure_hourly")).length, 1);
     assert.deepEqual(writes.find(row => row.sql.includes("INSERT INTO daily(")).params.slice(-4), [0,0,1,0]);
     assert.deepEqual(writes.find(row => row.sql.includes("INSERT INTO quality_daily")).params.slice(3),
       ["osf_fetch","tool_error","lt250ms","qa"]);

@@ -57,8 +57,9 @@ test("hourly production bundle verifies public tool results, excludes all five a
   assert.ok(reads.every(url => new URL(url).origin === "https://api.osf.io"));
   assert.equal(new URL(reads[0]).searchParams.get("filter[title][icontains]"), "reproducibility");
   const deletes = DB.statements.filter(row => row.sql.startsWith("DELETE FROM"));
-  assert.deepEqual(deletes.map(row => row.sql.split(" ")[2]), ["installations", "account_daily", "feedback_vote"]);
-  for (const row of deletes) {
+  assert.deepEqual(deletes.map(row => row.sql.split(" ")[2]), ["installations", "account_daily", "feedback_vote", "failure_hourly"]);
+  assert.equal(deletes[3].params[0], new Date(hour(3).scheduledTime - 34 * 86400000).toISOString());
+  for (const row of deletes.slice(0,3)) {
     assert.equal(row.params[0], new Date(hour(3).scheduledTime - 35 * 86400000).toISOString().slice(0, 10));
   }
   const events = DB.statements.filter(row => row.sql.includes("INSERT INTO daily("));
@@ -134,7 +135,7 @@ test("a failed snapshot write never blocks the original retention task", async t
   await app.scheduled(hour(3), {DB}, {waitUntil: task => tasks.push(task)});
   const jobs = await Promise.allSettled(tasks);
   assert.equal(jobs.filter(job => job.status === "rejected").length, 1);
-  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
   assert.equal(DB.writes.length, 0);
 });
 
@@ -153,7 +154,7 @@ test("hourly checks retain separate failed ticks and run cleanup only at 03:17 U
   assert.deepEqual(DB.history, [2, 3, 4].map(h => [
     Math.floor(hour(h).scheduledTime / 3600000) % 168, new Date(hour(h).scheduledTime).toISOString(), 0, 0, 0, 0, 0,
   ]));
-  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
   assert.equal(DB.statements.filter(row => row.sql.includes("INSERT INTO daily(")).length, 15);
 });
 
@@ -173,5 +174,5 @@ test("only expected UTC triggers run checks, with backwards-compatible daily rol
   await Promise.all(tasks);
   assert.equal(fetch.mock.callCount(), 5);
   assert.equal(DB.history.length, 1);
-  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 3);
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
 });

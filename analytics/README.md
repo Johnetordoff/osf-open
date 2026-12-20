@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.6
+# Open Scholarship Analytics 1.2.8
 Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -94,3 +94,27 @@ Apply `review.sql` and `framework.sql` in order. Keep the 17-minute registry tri
 Each hour the worker checks Projects database readiness and its signed-out OAuth form, the OSF Open example and the Framework homepage. Every other gateway route gets discovery and a public record check using the same in-process dispatcher and rate limit as user requests. The legacy Pages endpoint receives those checks over HTTPS. After a release use `node analytics/verify-framework.mjs` to test the deployed routes over HTTPS outside the scheduled windows. Allow two lookup windows. This proves route behavior. Each host's native workflow, signed-in access and private file restoration require independent evidence.
 
 The private `framework_check_history` table retains seven days per integration. Check scheduled times, the expected set from `frameworkGroup` and the five registry results independently. The public tool panel reports the registry checks only. Neither a missing receipt nor a rejected permission request confers a passing result.
+
+
+## Failure attribution (1.2.8)
+
+Run `analytics/failure-evidence.sql` on the existing D1 database before upgrading the Worker.
+The migration only adds an empty aggregate table. Keep it in place if rolling the code back.
+The earlier daily counts cannot be attributed retroactively.
+
+The private `/stats` response includes `failure_evidence` for up to 35 UTC days. These
+rows describe failures already in the request totals. Never add them to those totals.
+Inspect the hourly category, integration, standard HTTP and RPC method, operation,
+status and reason. A status of 0 means the status was unavailable. A reason of
+`unspecified` covers missing or rejected diagnostics from older senders.
+
+- `verified_qa` covers trusted owner or test flags and signed test credentials.
+- `automation_hint` is an unverified crawler or health-check marker.
+- `native_account` and `linked_account` indicate account evidence from trusted Site
+  ingestion or an unexpired, route-specific measurement token. A program can also use an account.
+- `unknown` includes anonymous, opted-out and unverifiable callers. Do not infer people from this count.
+
+The SQL checks the existing opt-out preference without storing a digest in failure rows.
+Failures never add active accounts or installations. A signed test with a crawler marker
+counts only as QA. Retention runs with the existing daily cleanup. Use Node 24 and run
+`node --test analytics/bundle.test.mjs analytics/collector.test.mjs` after rebuilding the bundle.
