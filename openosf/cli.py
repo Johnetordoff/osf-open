@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 from . import __version__
 from .api import OSF
-from .exceptions import IntegrityError, OSFException, UnauthorizedException
+from .exceptions import IntegrityError, OSFException, RateLimitError, UnauthorizedException
 from .utils import KNOWN_PROVIDERS, checksum, norm_remote_path, safe_local, safe_remote, split_storage
 
 _CONFIG = Path(".osfcli.config")
@@ -397,7 +397,7 @@ def _supplement(project, root, record):
                 digest.update(block)
             size = fp.tell()
         record(action="supplement", path=path, sha256=digest.hexdigest(),
-               size=size, verification="local_only", project=project.id)
+               size=size, verification="local_only")
 
     def encoded(rows):
         return (_line(_clean_record(row)) for row in rows)
@@ -452,8 +452,7 @@ def _verify(root, args):
         print(f"Verified {len(paths)} local files.")
 
 
-def _clone_store(args, project, store, root, record, folder=None):
-    failures = 0
+def _clone_store(args, store, root, record, attempt, folder):
     prefix = _segment(store.name)
     if _key(prefix) in {_RECORD, _MANIFEST}:
         raise ValueError("Storage name collides with client records.")
@@ -472,18 +471,11 @@ def _clone_store(args, project, store, root, record, folder=None):
             raise ValueError("Conflicting names after Unicode or case normalization.")
         names.add(key)
         path = safe_local(root, f"{prefix}/{rel}")
-        try:
+        result = None
+        with attempt(path=path, provider=store.provider):
             result = _download(entry, path, replace=True, update=getattr(args, "update", False))
-        except (UnauthorizedException, BrokenPipeError):
-            raise
-        except _FAILURES as exc:
-            failures += 1
-            record(action="failed", path=path, project=project.id, provider=store.provider,
-                   error=type(exc).__name__)
-            print(f"Could not download {prefix}/{rel} ({type(exc).__name__}).", file=sys.stderr)
-        else:
-            record(path=path, project=project.id, provider=store.provider, **result)
-    return failures
+        if result is not None:
+            record(path=path, provider=store.provider, **result)
 
 
 @might_need_auth
@@ -507,10 +499,15 @@ def clone(args):
         failures = files = total = 0
         with (_atomic(safe_local(output, _MANIFEST)) if manifest else nullcontext()) as journal:
             def record(*, action, path=None, **data):
-                nonlocal files, total
+                nonlocal files, total, failures
+                data["project"] = guid
                 if path is not None:
                     data["path"] = path.relative_to(output).as_posix()
-                if action in ("downloaded", "skipped", "supplement"):
+                if action == "failed":
+                    failures += 1
+                    target = data.get("path") or data["section"]
+                    print(f"Incomplete {target} in {guid} ({data['error']}).", file=sys.stderr)
+                else:
                     files += 1
                     total += data["size"]
                     if files == 1 or files % 100 == 0:
@@ -519,6 +516,15 @@ def clone(args):
                     journal.write(_line({"schema": 1, "action": action, **data}))
                 _json(args, action=action, **data)
 
+            @contextmanager
+            def attempt(**where):
+                try:
+                    yield
+                except (UnauthorizedException, RateLimitError, BrokenPipeError):
+                    raise
+                except _FAILURES as exc:
+                    record(action="failed", error=type(exc).__name__, **where)
+
             while queue:
                 node = queue.pop()
                 guid = _segment(node.id)
@@ -526,38 +532,21 @@ def clone(args):
                     continue
                 seen.add(guid)
                 root = safe_local(output, guid) if include else output
-                try:
-                    stores = [node.storage(provider)] if folder is not None else list(_storages(node, args))
-                    if len({_key(s.name) for s in stores}) != len(stores):
+                stores = ()
+                with attempt(section="providers"):
+                    found = [node.storage(provider)] if folder is not None else list(_storages(node, args))
+                    if len({_key(s.name) for s in found}) != len(found):
                         raise ValueError("Ambiguous storage names. Select one using --provider.")
-                except _FAILURES as exc:
-                    failures += 1
-                    record(action="failed", project=guid, section="providers", error=type(exc).__name__)
-                    print(f"Provider discovery failed for {guid} ({type(exc).__name__}).", file=sys.stderr)
-                    stores = []
+                    stores = found
                 for store in stores:
-                    try:
-                        failures += _clone_store(args, node, store, root, record, folder)
-                    except (UnauthorizedException, BrokenPipeError):
-                        raise
-                    except _FAILURES as exc:
-                        failures += 1
-                        record(action="failed", project=guid, section="files",
-                               provider=store.provider, error=type(exc).__name__)
-                        print(f"Incomplete store in {guid} ({type(exc).__name__}).", file=sys.stderr)
-                for enabled, section, run in (
-                    (supplement, "supplement", lambda: _supplement(node, root, record)),
-                    (include, "components", lambda: queue.extend(node.children)),
-                ):
-                    if enabled:
-                        try:
-                            run()
-                        except (UnauthorizedException, BrokenPipeError):
-                            raise
-                        except _FAILURES as exc:
-                            failures += 1
-                            record(action="failed", project=guid, section=section, error=type(exc).__name__)
-                            print(f"Incomplete {section} for {guid} ({type(exc).__name__}).", file=sys.stderr)
+                    with attempt(section="files", provider=store.provider):
+                        _clone_store(args, store, root, record, attempt, folder)
+                if supplement:
+                    with attempt(section="supplement"):
+                        _supplement(node, root, record)
+                if include:
+                    with attempt(section="components"):
+                        queue.extend(node.children)
             summary = dict(action="incomplete" if failures else "complete", project=project.id,
                            files=files, bytes=total, failures=failures, components=include,
                            folder=folder, include=getattr(args, "include", None),

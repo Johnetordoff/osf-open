@@ -90,6 +90,9 @@ class CLI(unittest.TestCase):
         self.ctor.assert_not_called()
 
     def test_A07_O01_unauthorized(self):
+        self.project.storage.side_effect = UnauthorizedException()
+        args = ["-p", "abc12", "--provider", "osfstorage", "clone"]
+        self.assertIn("Not authorized", self.invoke(*args, expect=1)[1])
         self.client.project.side_effect = UnauthorizedException()
         self.assertIn('authorized', self.invoke('-p', 'abc12', 'ls', expect=1)[1])
         with self.assertRaises(SystemExit):
@@ -295,9 +298,12 @@ class CLI(unittest.TestCase):
         self.invoke("clone", "--verify-manifest", "root", expect=1)
         self.ctor.assert_not_called()
         self.file.write_to.side_effect = OSError("write failed")
+        self.store.files.append(self.file)  # Duplicate path after the first failed write.
         self.invoke("-p", "abc12", "clone", "--manifest", "root", expect=1)
         self.invoke("clone", "--verify-manifest", "root", expect=1)
-        self.assertIn("incomplete", Path("root/.openosf-manifest.jsonl").read_text())
+        rows = list(map(json.loads, Path("root/.openosf-manifest.jsonl").read_text().splitlines()))
+        self.assertEqual([row["action"] for row in rows], ["failed", "failed", "incomplete"])
+        self.assertEqual(rows[-1]["failures"], 2)
 
     def test_manifest_rejects_repeated_paths_and_inconsistent_sizes(self):
         other = SimpleNamespace(**vars(self.file))
@@ -438,8 +444,8 @@ class CLI(unittest.TestCase):
 
     def test_F01_A09_rate_limit_stderr_human_and_json(self):
         from openosf.exceptions import RateLimitError
-        self.client.project.side_effect = RateLimitError(
-            "Server cooldown in effect", status=429, operation="GET", retry_after=12.25)
+        cooldown = RateLimitError("Server cooldown in effect", status=429, operation="GET", retry_after=12.25)
+        self.client.project.side_effect = cooldown
         out, err = self.invoke("-p", "abc12", "ls", expect=1)
         self.assertEqual(out, "")
         self.assertIn("Retry in 13 seconds.", err)
@@ -451,6 +457,11 @@ class CLI(unittest.TestCase):
         self.assertEqual((record["status"], record["retry_after"]), (429, 12.25))
         self.assertIn("Retry in 13 seconds.", record["message"])
         self.assertEqual(self.client.project.call_count, 2)
+        self.file.write_to.side_effect = cooldown
+        self.client.project.side_effect = None
+        out, err = self.invoke("--json", "--quiet", "-p", "abc12", "clone", "--manifest", expect=1)
+        self.assertEqual((out, json.loads(err)), ("", record))
+        self.assertFalse(Path("abc12/.openosf-manifest.jsonl").exists())
 
     def test_R16_F07_disk_exhaustion_and_permission_denial(self):
         dest = Path("Test Drive") / "prior copy"
