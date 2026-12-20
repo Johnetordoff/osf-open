@@ -1,0 +1,26 @@
+{
+  "key": "iu",
+  "unitid": "151111",
+  "slug": "finder-for-r1-iu-indianapolis",
+  "title": "IU Indianapolis Kelley School of Business Works Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarworks.indianapolis.iu.edu/collections/d3822ee8-6188-444d-a7fd-49e36c52423a",
+  "description": "Search and verify public metadata with the IU Indianapolis Kelley School of Business Works Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/iu/mcp",
+  "finished_utc": "2026-12-20T17:54:56+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "ae65a715-be1e-4d25-8ba7-a756d9311e40",
+    "title": "Emerging economy sourcing: Implications of supplier social practices for firm performance",
+    "url": "https://scholarworks.indianapolis.iu.edu/items/ae65a715-be1e-4d25-8ba7-a756d9311e40"
+  },
+  "qualified": true
+}

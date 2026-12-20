@@ -1,0 +1,16 @@
+[
+  {
+    "key": "iu",
+    "campus_key": "151111",
+    "name": "io.github.Johnetordoff/finder-for-r1-iu-indianapolis",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarworks.indianapolis.iu.edu/items/ae65a715-be1e-4d25-8ba7-a756d9311e40",
+    "record_id": "ae65a715-be1e-4d25-8ba7-a756d9311e40",
+    "record_title": "Emerging economy sourcing: Implications of supplier social practices for firm performance",
+    "manifest_sha256": "fb8519a42a19fb59bf8b1d9a82a2c58f284a684d9afde94d2721348ce393f93d",
+    "receipt_sha256": "5c53be878aec3c0273b2c5c05a6bde8160d72a0a55c975dc972ca21f3ee48877"
+  }
+]
