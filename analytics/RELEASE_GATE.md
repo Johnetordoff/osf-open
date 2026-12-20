@@ -73,3 +73,7 @@ At every review, inspect all scheduled results since the last completed scan wit
 * Use the same per-defect test, fix, deployment, verification and acknowledgment rules for every integration. Keep failed and unverified results distinct. Carry unresolved failures forward even after the next check passes. Never persist payloads, identifiers, credentials or free-form provider errors.
 
 Additional reviewer checks can use the same history table with fixed labels prefixed by `projects-`, `provider-` or `native-`. Bind the name, UTC hour modulo 168, actual ISO UTC time, phase (adapter, sandbox or offline), HTTP code (0 when none), and fixed result (pass, http, network, schema, protocol, content or unverified). Use the first result per hour and never overwrite it on retry. Record the successful recovery as evidence in the review ledger.
+
+## Public page and release file review
+
+Use `analytics/site_checks.py` with the downloaded bytes, status and the exact Site build in memory. Use `html=True` only for public HTML pages. Scripts, ZIP archives and other release files require an exact match. A `review-script` result is a discrepancy, never an automatic pass. Confirm the deployment, verify all original page bytes and required links, and independently identify the inserted script before recording evidence. Leave unfamiliar changes unresolved. Stop on throttling or access challenges. Do not execute, remove or bypass hosted controls.
