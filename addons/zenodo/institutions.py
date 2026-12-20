@@ -65,7 +65,8 @@ def uva_search(query,size=5,transport=get):
         results = []
         for item in items:
             pid, title = item["global_id"], item["name"]
-            if (not isinstance(pid, str) or not re.fullmatch(r"doi:10\.\d+/(?:[a-z0-9][\w.-]*/)*[a-z0-9][\w.-]*", pid, re.ASCII | re.I)
+            if (not isinstance(pid, str) or not pid.lower().startswith("doi:")
+                    or not UVA_DOI.fullmatch(pid[4:]) or UVA_DOI.fullmatch(pid[4:]).group(1) != pid[4:]
                     or not isinstance(title, str) or not title.strip()):
                 raise ValueError
             resolver = "https://doi.org/" + pid[4:]
@@ -87,7 +88,11 @@ def vcu_identify(transport=get):
     except ET.ParseError:
         raise AdapterError("Invalid repository identification response.") from None
     if root.tag!="{http://www.openarchives.org/OAI/2.0/}OAI-PMH": raise AdapterError("Not OAI-PMH")
-    name=root.findtext("o:Identify/o:repositoryName",namespaces=NS)
+    identities = root.findall("o:Identify", NS)
+    if root.findall("o:error", NS) or len(identities) != 1:
+        raise AdapterError("Missing or ambiguous repository identification")
+    names = identities[0].findall("o:repositoryName", NS)
+    name = names[0].text if len(names) == 1 else None
     if not name or not re.search(r"\b(?:VCU|Virginia Commonwealth University)\b", name, re.I):
         raise AdapterError("Repository identity missing or mismatched")
     return {"provider":"vcu-scholars-compass","name":name,"base_url":VCU,"mode":"public metadata harvesting"}

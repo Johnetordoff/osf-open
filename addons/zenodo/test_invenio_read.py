@@ -38,4 +38,13 @@ class Tests(unittest.TestCase):
         row = fetch("ultraviolet","synthetic-id",lambda _:record)
         self.assertEqual(row["doi"], "10.1234/example")
 
+    def test_doi_must_be_a_clean_identifier(self):
+        fixture = {"id": "synthetic-id", "metadata": {"title": "Fixture"}}
+        for value in ("not a DOI", "https://private.invalid/item?token=x",
+                      "10.58153/../other", "10.58153/example?private=x"):
+            with self.subTest(value=value), self.assertRaises(AdapterError):
+                fetch("ultraviolet", "synthetic-id", lambda _: {**fixture, "doi": value})
+        self.assertEqual(fetch("ultraviolet", "synthetic-id",
+            lambda _: {**fixture, "doi": "10.58153/synthetic-id"})["doi"], "10.58153/synthetic-id")
+
 if __name__=="__main__": unittest.main()
