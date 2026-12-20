@@ -51,6 +51,21 @@ class PublicTests(unittest.TestCase):
                 self.assertEqual(result["prereg_links"], ["https://doi.org/" + doi])
                 self.assertTrue(result["truncated"])
 
+    def test_malformed_metadata_fails_cleanly_then_recovers(self):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            for invalid in (None, "synthetic", 42, []):
+                item = record("nodes", "abc12")
+                item["attributes"] = invalid
+                with self.subTest(ledger=ledger, invalid=invalid), patch.object(api._http, "open") as get:
+                    get.side_effect = [reply(invalid), reply(item), reply(record("nodes", "abc12"))]
+                    for _ in range(2):
+                        with self.assertRaises(api.OSFError) as error:
+                            api.fetch("project", "abc12")
+                        self.assertNotIn("synthetic", str(error.exception))
+                    self.assertEqual(api.fetch("project", "abc12")["id"], "abc12")
+                    self.assertEqual(get.call_count, 3)
+
     def test_sensitive_links_are_omitted_in_direct_and_packaged_reads(self):
         safe = "https://doi.org/10.1234/test"
         for ledger in (True, False):

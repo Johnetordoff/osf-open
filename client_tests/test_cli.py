@@ -112,16 +112,18 @@ class CLI(unittest.TestCase):
 
     def test_listing_only_reads_fields_needed_for_the_output(self):
         self.project.storages.insert(0, SimpleNamespace(name=None, files=[]))
-        self.store.files = [SimpleNamespace(path="/résultats/./雪.csv")]
-        self.assertEqual(self.invoke("-p", "abc12", "ls")[0], "osfstorage/résultats/雪.csv\n")
+        self.file.path = "/résultats/./雪.csv"
+        name = "osfstorage/résultats/雪.csv"
+        self.store.files = [SimpleNamespace(path=self.file.path)]
+        self.assertEqual(self.invoke("-p", "abc12", "ls")[0], name + "\n")
 
         self.file.download += "?token=hidden"
         self.store.files = [self.file]
         with patch.object(cli, "_safe_url", wraps=cli._safe_url) as checked:
-            self.assertEqual(self.invoke("-p", "abc12", "ls", "-l")[0], "osfstorage/d/a.bin,fil01,\n")
+            self.assertEqual(self.invoke("-p", "abc12", "ls", "-l")[0], name + ",fil01,\n")
             checked.assert_called_once_with(self.file.download)
         row = json.loads(self.invoke("--json", "-p", "abc12", "list", "--long")[0])
-        self.assertEqual(row, dict(schema=1, action="listed", path="osfstorage/d/a.bin",
+        self.assertEqual(row, dict(schema=1, action="listed", path=name,
                                    guid="fil01", size=len(self.payload), download=None))
 
     def test_listing_rejects_unsafe_names_in_each_mode(self):

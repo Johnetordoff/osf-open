@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import io
 import unittest
+from contextlib import nullcontext
 from copy import deepcopy
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -262,6 +263,30 @@ class Models(unittest.TestCase):
         self.store.create_file("a", SimpleNamespace(read=io.BytesIO(b"third").read), update=True)
         self.assertEqual(self.store.last_action, "skipped")
         self.assertEqual(self.mock.calls, [("GET", "ls/")])
+
+    def test_create_conflict_only_skips_equal_unforced_updates(self):
+        winner = resource("/a")
+        winner["attributes"]["extra"]["hashes"] = {
+            "md5": hashlib.md5(b"data", usedforsecurity=False).hexdigest()}
+
+        def race(*args, **kwargs):
+            self.mock.rows["ls/"] = page([winner])
+            return response(status=409)
+
+        for data, options, expected in [
+            (b"data", {"update": True}, "skipped"),
+            (b"oops", {"update": True}, None),
+            (b"data", {"update": True, "force": True}, None),
+            (b"data", {}, None),
+        ]:
+            with self.subTest(data=data, options=options):
+                self.mock.rows["ls/"] = page([])
+                pipe = SimpleNamespace(read=io.BytesIO(data).read)
+                with patch.object(self.mock, "put", side_effect=race) as put:
+                    with self.assertRaises(FileExistsError) if expected is None else nullcontext():
+                        self.store.create_file("a", pipe, **options)
+                    put.assert_called_once()
+                self.assertEqual(self.store.last_action, expected)
 
     def test_upload_readback_hashes_once_and_checks_both_digests(self):
         row = resource("/a")
