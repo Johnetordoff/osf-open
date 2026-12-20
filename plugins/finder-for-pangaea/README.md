@@ -8,7 +8,7 @@ Find PANGAEA dataset titles indexed by DataCite by searching a public title phra
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
-**Development candidate 1.1.0:** the expanded tools below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
+**Development candidate 1.1.0:** the expanded tools, local draft editing and optional record refresh below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
 
 **Source:** DataCite public DOI metadata (PANGAEA client) · **Access:** public metadata, read-only · **Cost:** free independent software
 
@@ -34,6 +34,7 @@ These are example prompts, not saved search results. If a record is unavailable,
 | `pangaea_record` | `id` (required) | Detailed public metadata for one record |
 | `pangaea_cite` | `id` (required), `format` (`json` or `apa`; default json) | Citation metadata or APA-style draft, access fields and completeness warnings |
 | `pangaea_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
+| `pangaea_edit_draft` | `id`, `changes` (required), optional `refresh` | Local citation / note preview, original metadata, field-level diff, APA-style draft and reset instructions |
 
 Example search arguments:
 
@@ -58,6 +59,28 @@ Keep the same page size and query for later pages. A full page does not establis
 ## Build a citation and compare evidence
 
 Ask for a structured citation with the exact record identifier, then request the APA-style draft if useful. Preserve reported creator names and verify attribution, dates, versions and license at the source; a draft is not a verified formal reference. To compare two records, provide both exact public identifiers and ask which reported fields differ, agree or remain unknown. Matching metadata does not prove identical datasets, files or version families. The comparison stops on a failed lookup rather than silently substituting another record.
+
+## Edit a research draft (without changing the repository)
+
+Preview suggested changes to a title, creator list, publication date, version, publisher or local note. The original metadata, source link, identifier, DOI, access and reported license are preserved separately. The tool returns the proposed draft, field-by-field differences and an explicitly unverified APA-style draft. It does not store a draft, upload a file or modify a deposited record.
+
+Example preview arguments:
+
+```json
+{
+  "id": "10.1594/PANGAEA.865017",
+  "changes": {
+    "title": "Proposed citation title",
+    "notes": "Verify this title against the source before citing."
+  }
+}
+```
+
+To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
+
+## Faster repeated record workflows
+
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt` and `ageMs`. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

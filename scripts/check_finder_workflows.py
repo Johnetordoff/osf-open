@@ -26,6 +26,7 @@ def check(name):
     cite = "cite_zenodo_record" if zen else key + "_cite"
     compare = "compare_zenodo_records" if zen else key + "_compare"
     record_key = "record" if zen else "id"
+    edit = "edit_draft_zenodo" if zen else key + "_edit_draft"
     calls = []
 
     def add(label, tool, args, expect="ok"):
@@ -44,6 +45,14 @@ def check(name):
         add("brief", "research_brief_zenodo", {"record": first})
     add("compare", compare, {"first": first, "second": second})
     add("same", compare, {"first": first, "second": first})
+    add("edit", edit, {record_key: first, "changes": {"title": "Proposed title", "publicationDate": "2024-04-05", "creators": ["Draft Author"], "notes": "Public fixture note"}})
+    add("reset", edit, {record_key: first, "changes": {}})
+    add("source unchanged", record, {record_key: first})
+    add("refresh", record, {record_key: first, "refresh": True})
+    add("immutable DOI", edit, {record_key: first, "changes": {"doi": "10.0000/changed"}}, "error")
+    add("invalid draft date", edit, {record_key: first, "changes": {"publicationDate": "2024-02-30"}}, "error")
+    add("private draft", edit, {record_key: first, "changes": {"notes": "token: secret"}}, "error")
+    add("invalid refresh", record, {record_key: first, "refresh": "true"}, "error")
     add("invalid format", cite, {record_key: first, "format": "executable"}, "error")
     add("invalid second", compare, {"first": first, "second": "?"}, "error")
     add("private query", search, {"query": "https://example.invalid/?token=secret"}, "error")
@@ -51,6 +60,7 @@ def check(name):
     add("unknown action", "delete_record", {}, "rpc_error")
     add("rate limit", search, {"query": "rate limit test"}, "error")
     add("cooldown", search, {"query": query}, "error")
+    add("no cached bypass", record, {record_key: first}, "error")
 
     fixtures = ROOT / "scripts/finder_fixture.mjs"
     env = dict(os.environ, FINDER_RECEIPT="1")
@@ -64,7 +74,7 @@ def check(name):
     assert len(result) == len(frames), (name, "response count")
     inventory = result[0]["result"]["tools"]
     returned = {t["name"] for t in inventory}
-    assert set([search, record, cite, compare]) <= returned
+    assert set([search, record, cite, compare, edit]) <= returned
     assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
     out = {}
     for i, ((label, _, _, expect), msg) in enumerate(zip(calls, result[1:]), 2):
@@ -94,6 +104,21 @@ def check(name):
         assert out["citation"]["access"]["filesPartial"] is None
     elif zen:
         assert r["doi"] == "10.5281/zenodo.10916799" and r["conceptDoi"] == "10.5281/zenodo.4000"
+    assert out["inspect"]["lookup"]["cacheHit"] is False
+    assert out["citation"]["lookup"]["cacheHit"] is True
+    assert out["formatted"]["lookup"]["cacheHit"] is True
+    assert out["compare"]["lookup"]["first"]["cacheHit"] is True
+    assert out["compare"]["lookup"]["second"]["cacheHit"] is False
+    e = out["edit"]
+    assert e["mode"] == "local_preview_only" and e["lookup"]["cacheHit"] is True
+    assert e["source"]["citation"]["title"] == "Test citation"
+    assert e["draft"]["title"] == "Proposed title" and e["draft"]["creators"] == ["Draft Author"]
+    assert e["draft"]["doi"] == e["source"]["citation"]["doi"] and e["draft"]["url"] == e["source"]["citation"]["url"]
+    assert {x["field"] for x in e["changedFields"]} == {"title", "publicationDate", "creators", "notes"}
+    assert e["resetChanges"] == {} and "Proposed title" in e["apaStyleDraft"]
+    assert out["reset"]["changedFields"] == [] and out["reset"]["draft"]["title"] == "Test citation"
+    assert out["source unchanged"]["record"]["title"] == "Test citation" and out["source unchanged"]["lookup"]["cacheHit"] is True
+    assert out["refresh"]["lookup"]["cacheHit"] is False
     assert out["compare"]["first"] and out["compare"]["second"]
     assert "Test citation" in out["formatted"]["citation"]
     if zen:
@@ -103,7 +128,7 @@ def check(name):
         assert "same" in out["compare"]["relationship"].lower()
         assert out["compare"]["files"]["changed"] == ["data.csv"]
         assert "same release" in out["same"]["relationship"]
-        expected_requests = 11
+        expected_requests = 6
     else:
         assert out["citation"]["citation"]["title"] == "Test citation"
         assert out["citation"]["citation"]["creators"] == ["Sample Author"]
@@ -114,17 +139,17 @@ def check(name):
         assert out["compare"]["relationship"] == "distinct_returned_identifiers_version_family_unconfirmed"
         assert out["same"]["relationship"] == "same_returned_identifier"
         assert any("metadata" in s.lower() for s in out["compare"]["limitations"])
-        expected_requests = 9
+        expected_requests = 6
     assert "fixture_requests=" + str(expected_requests) in run.stderr.splitlines(), (name, run.stderr)
-    return name, len(calls), len(inventory)
+    return name, len(calls), len(inventory), expected_requests
 
 
 def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(check, CASES))
-    for name, count, tools in results:
-        print(name, count, "workflow checks passed;", tools, "read-only tools")
-    print("Total:", sum(count for _, count, _ in results), "fixture-backed workflow checks across six Finders.")
+    for name, count, tools, requests in results:
+        print(name, count, "workflow checks passed;", tools, "read-only tools;", requests, "fixture requests")
+    print("Total:", sum(count for _, count, _, _ in results), "fixture-backed workflow checks across six Finders;", sum(requests for _, _, _, requests in results), "fixture requests.")
 
 
 if __name__ == "__main__":

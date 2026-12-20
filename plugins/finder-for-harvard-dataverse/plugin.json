@@ -21,14 +21,17 @@
     "data citation",
     "research comparison",
     "bibliographic metadata",
-    "citation"
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Harvard Dataverse",
         "shortDescription": "Discover datasets and reuse terms",
-        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
+        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.\n\nPreview reversible citation and research-note edits locally. The original public record, DOI, access and license remain unchanged; source repository editing requires a separate authenticated workflow.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

@@ -1,4 +1,4 @@
-import { researchBrief } from "./evidence.mjs";
+import { researchBrief, createRecordCache, refreshOption, draftChangesSchema, validateDraftChanges, editDraft } from "./evidence.mjs";
 // Zenodo's legacy JSON and InvenioRDM's published record format.
 // Treat metadata as untrusted plain text. Never forward arbitrary upstream links.
 const list = x => Array.isArray(x) ? x : [];
@@ -121,8 +121,7 @@ function apaName({name,org}) {
 }
 
 // Cite the version's DOI. A concept DOI can point to different data over time.
-export function citation(raw, format='apa') {
-  const v = recordView(raw,true);
+export function citation(raw, format='apa', v=recordView(raw,true)) {
   const creators = list(raw.metadata?.creators ?? raw.creators);
   const row = x => ({name:creator(x), org:x?.person_or_org?.type === 'organizational'});
   const names = creators.slice(0,100).map(row).filter(x=>x.name);
@@ -178,10 +177,11 @@ export const tools = [
     limit:{type:'integer',minimum:1,maximum:10,default:5},page:{type:'integer',minimum:1,maximum:100,default:1},
     all_versions:{type:'boolean',default:false,description:'Include earlier releases alongside the latest.'}
   },['query']),
-  makeTool('inspect_zenodo_record','Check a Zenodo record','Check an exact record’s version, DOI, license, access, citation completeness, and public file manifest with reported checksums. No file contents are read.',{record:ref},['record']),
-  makeTool('cite_zenodo_record','Cite a Zenodo release','Create a version-specific APA-style, BibTeX or RIS citation from published metadata, with a warning if the DOI or authors are absent.',{record:ref,format:choose(['apa','bibtex','ris'])},['record','format']),
-  makeTool('research_brief_zenodo','Prepare a Zenodo evidence brief','Return a citation-ready summary, reported access, missing metadata and version checks for a public release. No files are read.',{record:ref},['record']),
-  makeTool('compare_zenodo_records','Compare two Zenodo releases','Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.',{first:ref,second:ref},['first','second'])
+  makeTool('inspect_zenodo_record','Check a Zenodo record','Check an exact record’s version, DOI, license, access, citation completeness, and public file manifest with reported checksums. No file contents are read.',{record:ref,refresh:refreshOption},['record']),
+  makeTool('cite_zenodo_record','Cite a Zenodo release','Create a version-specific APA-style, BibTeX or RIS citation from published metadata, with a warning if the DOI or authors are absent.',{record:ref,format:choose(['apa','bibtex','ris']),refresh:refreshOption},['record','format']),
+  makeTool('research_brief_zenodo','Prepare a Zenodo evidence brief','Return a citation-ready summary, reported access, missing metadata and version checks for a public release. No files are read.',{record:ref,refresh:refreshOption},['record']),
+  makeTool('compare_zenodo_records','Compare two Zenodo releases','Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.',{first:ref,second:ref,refresh:refreshOption},['first','second']),
+  makeTool('edit_draft_zenodo','Edit a local Zenodo research draft','Preview citation or note edits without writing to the repository. The original source record and DOI stay intact.',{record:ref,changes:draftChangesSchema,refresh:refreshOption},['record','changes'])
 ];
 export class PublicError extends Error {}
 const fail = m=>{throw new PublicError(m)};
@@ -291,6 +291,18 @@ function compare(a,b){
   const changes=fields.filter(k=>a[k]!==b[k]).map(field=>({field,first:a[field],second:b[field]}));
   return {first:brief(a),second:brief(b),relationship,changes,files:diffFiles(a,b)};
 }
+const zenodoCache=createRecordCache();
+async function readZenodoRecord(id,refresh=false){
+  checkLimit();
+  return zenodoCache.get(id,async()=>{
+    const raw=await getRecord(id),view=recordView(raw,true),exports={};
+    for(const format of ["apa","bibtex","ris"]){
+      try{exports[format]={citation:citation(raw,format,view)};}
+      catch(e){exports[format]={error:e instanceof RangeError?e.message:"Citation metadata could not be prepared."};}
+    }
+    return {view,exports};
+  },refresh);
+}
 export async function runTool(name,args){
   const t=tools.find(x=>x.name===name);
   if(!t)fail('Unknown tool.');
@@ -310,15 +322,19 @@ export async function runTool(name,args){
   }
   if(name==='compare_zenodo_records'){
     const left=recordId(args.first),right=recordId(args.second);
-    const a=recordView(await getRecord(left),true);
-    const b=left===right?a:recordView(await getRecord(right),true);
-    return compare(a,b);
+    const a=await readZenodoRecord(left,args.refresh),b=left===right?a:await readZenodoRecord(right,args.refresh);
+    return {...compare(a.value.view,b.value.view),lookup:{first:a.lookup,second:b.lookup}};
   }
-  const id=recordId(args.record),raw=await getRecord(id),v=recordView(raw,true);
-  if(name==='inspect_zenodo_record')return {record:v,checks:checks(v,id)};
-  if(name==='research_brief_zenodo')return {...researchBrief(v,"Zenodo"),conceptDoi:v.conceptDoi,checks:checks(v,id)};
-  try{return {citation:citation(raw,args.format),format:args.format,record:brief(v),checks:checks(v,id)}}
-  catch(e){if(e instanceof RangeError)fail(e.message);throw e}
+  if(name==='edit_draft_zenodo'){
+    try{validateDraftChanges(args.changes);}catch{fail('Use only allowed bounded draft fields. DOI, source, access and license are immutable.');}
+  }
+  const id=recordId(args.record),hit=await readZenodoRecord(id,args.refresh),v=hit.value.view;
+  if(name==='inspect_zenodo_record')return {record:v,checks:checks(v,id),lookup:hit.lookup};
+  if(name==='research_brief_zenodo')return {...researchBrief(v,"Zenodo"),conceptDoi:v.conceptDoi,checks:checks(v,id),lookup:hit.lookup};
+  if(name==='edit_draft_zenodo')return {...editDraft(v,"Zenodo",args.changes),conceptDoi:v.conceptDoi,checks:checks(v,id),lookup:hit.lookup};
+  const exported=hit.value.exports[args.format];
+  if(exported.error)fail(exported.error);
+  return {citation:exported.citation,format:args.format,record:brief(v),checks:checks(v,id),lookup:hit.lookup};
 }
 
 const info={name:'finder-for-zenodo',version,title:'Finder for Zenodo'};

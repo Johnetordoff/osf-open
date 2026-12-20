@@ -8,7 +8,7 @@ Discover public research outputs, inspect a specific deposit, distinguish versio
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
-**Development candidate 1.1.0:** the expanded tools below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
+**Development candidate 1.1.0:** the expanded tools, local draft editing and optional record refresh below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
 
 **Source:** Zenodo public records API · **Access:** public metadata, read-only · **Cost:** free independent software
 
@@ -38,6 +38,7 @@ These are example prompts, not saved search results. If a record is unavailable,
 | `compare_zenodo_records` | `first`, `second` | Version relationship, metadata changes and reported file differences |
 | `cite_zenodo_record` | `record`, `format` (`apa`, `bibtex`, `ris`) | Citation and completeness warnings |
 | `research_brief_zenodo` | `record` | Compact citation-ready evidence packet with reported access, missing fields and version checks |
+| `edit_draft_zenodo` | `record`, `changes` (required), optional `refresh` | Local citation / note preview, original metadata, field-level diff, APA-style draft and reset instructions |
 
 Search options include `type`, `sort` (`bestmatch` or `mostrecent`), `limit` (1–10), `page` (1–100) and `all_versions` (default false). Keep the same search parameters for later pages.
 
@@ -62,6 +63,28 @@ Example citation arguments:
 ## Build a research evidence brief
 
 Ask for a compact evidence brief for an exact release. Include the citation metadata, license and access fields, missing metadata, release versus concept DOI, and any warnings. Keep the brief in a research notebook and verify those facts on the original record before using the data.
+
+## Edit a research draft (without changing the repository)
+
+Preview suggested changes to a title, creator list, publication date, version, publisher or local note. The original metadata, source link, identifier, DOI, access and reported license are preserved separately. The tool returns the proposed draft, field-by-field differences and an explicitly unverified APA-style draft. It does not store a draft, upload a file or modify a deposited record.
+
+Example preview arguments:
+
+```json
+{
+  "record": "10.5281/zenodo.10916799",
+  "changes": {
+    "title": "Proposed citation title",
+    "notes": "Verify this title against the source before citing."
+  }
+}
+```
+
+To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
+
+## Faster repeated record workflows
+
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt` and `ageMs`. Use `refresh: true` with exact lookup, citation, comparison or draft preview, or the evidence brief, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

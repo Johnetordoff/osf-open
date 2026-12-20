@@ -47,7 +47,7 @@ def check():
             start, tools, denied, invalid, valid = map(json.loads,p.stdout.splitlines())
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
-            assert len(inventory) == (5 if name=="finder-for-zenodo" else 4)
+            assert len(inventory) == (6 if name=="finder-for-zenodo" else 5)
             assert (root / "scripts/evidence.mjs").read_bytes() == (ROOT / "scripts/finder_evidence.mjs").read_bytes()
             assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
             assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]

@@ -21,14 +21,17 @@
     "environmental data",
     "research comparison",
     "bibliographic metadata",
-    "citation"
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for PANGAEA",
         "shortDescription": "Explore Earth science dataset records",
-        "longDescription": "Bring a little more of the planet’s shared research record into view.\n\nSearch PANGAEA titles indexed by DataCite or look up a public DOI. Inspect available dataset titles, creators, dates and source links. DataCite coverage may be incomplete; verify the original record before using its data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by PANGAEA.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
+        "longDescription": "Bring a little more of the planet’s shared research record into view.\n\nSearch PANGAEA titles indexed by DataCite or look up a public DOI. Inspect available dataset titles, creators, dates and source links. DataCite coverage may be incomplete; verify the original record before using its data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by PANGAEA.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.\n\nPreview reversible citation and research-note edits locally. The original public record, DOI, access and license remain unchanged; source repository editing requires a separate authenticated workflow.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

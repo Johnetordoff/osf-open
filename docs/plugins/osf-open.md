@@ -31,6 +31,10 @@ These are example prompts, not saved search results. Do not infer findings from 
 
 Ask for a research shortlist or citation audit: one row per confirmed public record, showing title, record kind, source URL, DOI, version, publication or registration date, and any gaps. Identify the exact lookup object before fetching. When comparing records, use the evidence on both sides and report unavailable or truncated fields rather than silently filling them. This is an expanded review workflow using the existing four tools (not a new server endpoint).
 
+## Preview citation or evidence corrections
+
+Prepare a local before/after proposal using the reported source record and separate user-suggested fields. Keep source DOI, identifiers, links, dates, license/access where available and evidence provenance intact. Label every change unverified and reversible. Do not claim that a proposal updates OSF; the public four-tool adapter has no authenticated write tools. For persistent changes use a separately authorized and qualified editor instead.
+
 ## Tool reference
 
 | Tool | Required inputs | Result |

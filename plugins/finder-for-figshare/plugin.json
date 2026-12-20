@@ -22,14 +22,17 @@
     "research data",
     "research comparison",
     "bibliographic metadata",
-    "citation"
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Figshare",
         "shortDescription": "Trace research outputs to the source",
-        "longDescription": "Make every research output easier to find, verify and cite.\n\nSearch public Figshare articles and datasets, then check the DOI, authors, version, license and available file metadata. Follow the original record to verify the version and reuse terms.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Figshare.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
+        "longDescription": "Make every research output easier to find, verify and cite.\n\nSearch public Figshare articles and datasets, then check the DOI, authors, version, license and available file metadata. Follow the original record to verify the version and reuse terms.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Figshare.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.\n\nPreview reversible citation and research-note edits locally. The original public record, DOI, access and license remain unchanged; source repository editing requires a separate authenticated workflow.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
