@@ -1,0 +1,332 @@
+{
+  "key": "mst",
+  "campus_key": "050",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mst/mcp",
+  "query": "water",
+  "locale": "en",
+  "started_utc": "2026-12-20T14:18:38Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T14:18:38Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-mst-scholars-mine",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T14:18:41Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T14:18:44Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of Missouri S&T Masters Theses Finder for matching public titles. Not a complete collection search. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within Missouri S&T Masters Theses Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "water",
+            "locale": "en"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T14:18:49Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Missouri S&T Masters Theses Finder\",\"collection\":\"masters_theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":1,\"records\":[{\"id\":\"oai:scholarsmine.mst.edu:masters_theses-9095\",\"title\":\"Study of contamination resulting from historical mining within the Old Lead Belt: Mineral Fork Watershed, 2021-2022\",\"url\":\"https://scholarsmine.mst.edu/masters_theses/8092\",\"source\":\"Missouri University of Science and Technology\",\"collection\":\"masters_theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"1bfea405-1322-4ee1-a084-33cf5e03c673\",\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Missouri S&T Masters Theses Finder",
+            "collection": "masters_theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:scholarsmine.mst.edu:masters_theses-9095",
+                "title": "Study of contamination resulting from historical mining within the Old Lead Belt: Mineral Fork Watershed, 2021-2022",
+                "url": "https://scholarsmine.mst.edu/masters_theses/8092",
+                "source": "Missouri University of Science and Technology",
+                "collection": "masters_theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "1bfea405-1322-4ee1-a084-33cf5e03c673",
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:scholarsmine.mst.edu:masters_theses-9095",
+            "locale": "en"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T14:18:59Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Missouri S&T Masters Theses Finder\",\"collection\":\"masters_theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:scholarsmine.mst.edu:masters_theses-9095\",\"title\":\"Study of contamination resulting from historical mining within the Old Lead Belt: Mineral Fork Watershed, 2021-2022\",\"url\":\"https://scholarsmine.mst.edu/masters_theses/8092\",\"source\":\"Missouri University of Science and Technology\",\"collection\":\"masters_theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Missouri S&T Masters Theses Finder",
+            "collection": "masters_theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:scholarsmine.mst.edu:masters_theses-9095",
+                "title": "Study of contamination resulting from historical mining within the Old Lead Belt: Mineral Fork Watershed, 2021-2022",
+                "url": "https://scholarsmine.mst.edu/masters_theses/8092",
+                "source": "Missouri University of Science and Technology",
+                "collection": "masters_theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "water",
+            "locale": "en",
+            "continuation": "1bfea405-1322-4ee1-a084-33cf5e03c673"
+          }
+        }
+      },
+      "time": "2026-12-20T14:22:09Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Missouri S&T Masters Theses Finder\",\"collection\":\"masters_theses\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":2,\"records\":[{\"id\":\"oai:scholarsmine.mst.edu:masters_theses-1909\",\"title\":\"Trichloroethylene contaminated groundwater in Elkhart, Indiana\",\"url\":\"https://scholarsmine.mst.edu/masters_theses/910\",\"source\":\"Missouri University of Science and Technology\",\"collection\":\"masters_theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:scholarsmine.mst.edu:masters_theses-9147\",\"title\":\"INTEGRATING REMOTE SENSING AND MODEL-BASED DATASETS IN A MACHINE LEARNING MODEL TO MAP GLOBAL SUBSIDENCE ASSOCIATED WITH GROUNDWATER WITHDRAWAL\",\"url\":\"https://scholarsmine.mst.edu/masters_theses/8144\",\"source\":\"Missouri University of Science and Technology\",\"collection\":\"masters_theses\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"711c09ff-45d7-41da-a1f0-8f3412284c4a\",\"notice\":\"Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Missouri S&T Masters Theses Finder",
+            "collection": "masters_theses",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 2,
+            "records": [
+              {
+                "id": "oai:scholarsmine.mst.edu:masters_theses-1909",
+                "title": "Trichloroethylene contaminated groundwater in Elkhart, Indiana",
+                "url": "https://scholarsmine.mst.edu/masters_theses/910",
+                "source": "Missouri University of Science and Technology",
+                "collection": "masters_theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:scholarsmine.mst.edu:masters_theses-9147",
+                "title": "INTEGRATING REMOTE SENSING AND MODEL-BASED DATASETS IN A MACHINE LEARNING MODEL TO MAP GLOBAL SUBSIDENCE ASSOCIATED WITH GROUNDWATER WITHDRAWAL",
+                "url": "https://scholarsmine.mst.edu/masters_theses/8144",
+                "source": "Missouri University of Science and Technology",
+                "collection": "masters_theses",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "711c09ff-45d7-41da-a1f0-8f3412284c4a",
+            "notice": "Only one page (up to 100 records) is scanned. More pages may exist. Metadata only; verify the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:scholarsmine.mst.edu:masters_theses-9095",
+    "title": "Study of contamination resulting from historical mining within the Old Lead Belt: Mineral Fork Watershed, 2021-2022",
+    "url": "https://scholarsmine.mst.edu/masters_theses/8092",
+    "source": "Missouri University of Science and Technology",
+    "collection": "masters_theses",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 301,
+    "url": "https://scholarsmine.mst.edu/masters_theses/8092",
+    "title_match": false,
+    "error": "HTTP Error 301: Moved Permanently"
+  },
+  "finished_utc": "2026-12-20T14:19:06Z",
+  "canonical_page_recheck": {
+    "http": 200,
+    "url": "https://scholarsmine.mst.edu/masters_theses/8092",
+    "resolved_url": "https://scholarsmine.mst.edu/masters_theses/8092/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "second_page_matches": 2
+}
