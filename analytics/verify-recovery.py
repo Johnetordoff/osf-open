@@ -1,13 +1,14 @@
 """Read-only synthetic health-check against measured routes; native plugin separately tested as owner QA."""
-import json
-import subprocess
-BASE = "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/"
-def call(client,method,params,ident):
-    p=subprocess.run(["curl","-fsS","--max-time","25","-A","OSF-regression-healthcheck/1.0","-H","Content-Type: application/json","-H","Accept: application/json, text/event-stream","--data-binary",json.dumps({"jsonrpc":"2.0","id":ident,"method":method,"params":params}),BASE+client],check=True,capture_output=True,text=True)
-    value=json.loads(p.stdout)
-    assert value["jsonrpc"]=="2.0" and value["id"]==ident
-    return value
+from pathlib import Path
+from runpy import run_path
+
+# Resolve the sibling explicitly so the probes work under python -I.
+call = run_path(str(Path(__file__).with_name("probe_transport.py")))["call"]
+
+
 def main():
+    if not __debug__:
+        raise SystemExit("Run without Python optimization so regression checks are enabled.")
     err=call("codex","tools/call",{"name":"osf_regression_unknown","arguments":{}},"unknown")
     assert err["error"]["code"]==-32602 and err["error"]["data"]["reason"]=="unknown_tool"
     assert "tools/list" in err["error"]["message"]

@@ -163,6 +163,19 @@ class ProviderChecks(unittest.TestCase):
         self.assertEqual(checks["openosf_files"], "skipped_upstream")
         self.files.assert_not_called()
 
+    def test_file_metadata_throttle_stops_after_kit_and_recovers_next_window(self):
+        from openosf.exceptions import RateLimitError
+
+        resolve = self.project.storage.return_value.resolve
+        resolve.side_effect = [RateLimitError("sensitive", status=429, retry_after=60), self.item]
+        live = self.report(1)["live"]
+        self.assertEqual(live["api_kit"], "passed")
+        self.assertEqual(live["openosf_files"], "http_429")
+        resolve.assert_called_once_with("OSC2012.pdf")
+        self.assertEqual(self.files.call_args.kwargs["max_retries"], 0)
+        self.assertEqual(self.report(0)["live"]["openosf_files"], "passed")
+        self.assertEqual(resolve.call_count, 2)
+
     def test_wrong_file_or_withdrawn_registration_is_not_a_pass(self):
         self.item.id = "0" * 24
         self.kit.return_value.stdout = self.kit.return_value.stdout.replace("false", "true")
