@@ -138,7 +138,12 @@ evidence that an upstream server or a ChatGPT listing is operational.
 | `janelia` | Janelia Figshare through DataCite | DOI scope 10.25378/janelia.*, exact repository host. |
 | `usda` | USDA Ag Data Commons through DataCite | DOI scope 10.15482/usda.adc/*, exact repository host. |
 
-Run `node --test finder.test.mjs next-profiles.test.mjs` (79 tests).
+Run `node --test finder.test.mjs next-profiles.test.mjs` (90 tests).
+NOAA station, BLM folder and BLS survey searches filter a directory locally.
+Each removes duplicate and unusable entries before matching and pagination,
+reports their count in `skippedCatalogCount`, and supplies `nextPage` only
+when additional matches exist within the page limit. Other searches use the
+provider's page boundaries, even when some results are omitted.
 All eight require live schema/identity verification; shared DataCite calls must
 be staggered under the existing upstream cooldown. No additional paid resources.
 Native end-to-end, review, remote distinct privacy-preserving analytics and
