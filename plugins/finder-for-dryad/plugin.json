@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-dryad",
+  "version": "1.0.1",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
+  "license": "MIT",
+  "homepage": "https://dryad-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "dryad",
+    "public research",
+    "DOI",
+    "datasets"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Dryad",
+        "shortDescription": "Find datasets by topic or DOI",
+        "longDescription": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Dryad. It cannot sign in to your repository account, read private data or modify records.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find up to three Dryad datasets for “soil” and link to each result.",
+          "Give me a citation for Dryad dataset 10.5061/dryad.j1fd7 with authors, title, publication date and version.",
+          "Find the first Dryad result for “forest ecology”. Check its current curation status and license, and link to it."
+        ],
+        "websiteURL": "https://dryad-finder.johnetordoff.chatgpt.site/",
+        "privacyPolicyURL": "https://dryad-finder.johnetordoff.chatgpt.site/privacy",
+        "supportURL": "https://dryad-finder.johnetordoff.chatgpt.site/support",
+        "termsOfServiceURL": "https://dryad-finder.johnetordoff.chatgpt.site/terms",
+        "brandColor": "#12304A",
+        "brandColorDark": "#62E3D5",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

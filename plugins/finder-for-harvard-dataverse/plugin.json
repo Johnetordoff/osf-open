@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-harvard-dataverse",
+  "version": "1.0.1",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
+  "license": "MIT",
+  "homepage": "https://harvard-dataverse-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "harvard dataverse",
+    "public research",
+    "DOI",
+    "datasets",
+    "dataverse"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Harvard Dataverse",
+        "shortDescription": "Find datasets and licenses",
+        "longDescription": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Harvard Dataverse. It cannot sign in to your repository account, read private data or modify records.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find up to three Harvard Dataverse datasets for “elections” and link to each result.",
+          "Which version of Harvard Dataverse dataset 10.7910/DVN/TJCLKP is published? Give the title, release date and citation link.",
+          "Search Harvard Dataverse for “migration”. Look up the first dataset and give its license and any terms of use."
+        ],
+        "websiteURL": "https://harvard-dataverse-finder.johnetordoff.chatgpt.site/",
+        "privacyPolicyURL": "https://harvard-dataverse-finder.johnetordoff.chatgpt.site/privacy",
+        "supportURL": "https://harvard-dataverse-finder.johnetordoff.chatgpt.site/support",
+        "termsOfServiceURL": "https://harvard-dataverse-finder.johnetordoff.chatgpt.site/terms",
+        "brandColor": "#12304A",
+        "brandColorDark": "#62E3D5",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

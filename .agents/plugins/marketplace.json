@@ -27,6 +27,78 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-harvard-dataverse",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-harvard-dataverse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-figshare",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-figshare"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-dryad",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-dryad"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-zenodo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-zenodo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-pangaea",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-pangaea"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-mendeley-data",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finder-for-mendeley-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
     }
   ]
 }

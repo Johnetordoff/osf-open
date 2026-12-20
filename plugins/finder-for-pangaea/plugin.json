@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-pangaea",
+  "version": "1.0.3",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
+  "license": "MIT",
+  "homepage": "https://pangaea-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "pangaea",
+    "public research",
+    "DOI",
+    "datasets"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for PANGAEA",
+        "shortDescription": "Find geoscience data by DOI",
+        "longDescription": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with PANGAEA. It cannot sign in to your repository account, read private data or modify records.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find three PANGAEA records for “sea surface temperature” in DataCite. Include titles and DOI links.",
+          "Cite PANGAEA DOI 10.1594/PANGAEA.865017 using DataCite. Include its authors, year and version if available.",
+          "For PANGAEA record https://doi.org/10.1594/PANGAEA.865017, summarize the DataCite abstract and name the publisher."
+        ],
+        "websiteURL": "https://pangaea-finder.johnetordoff.chatgpt.site/",
+        "privacyPolicyURL": "https://pangaea-finder.johnetordoff.chatgpt.site/privacy",
+        "supportURL": "https://pangaea-finder.johnetordoff.chatgpt.site/support",
+        "termsOfServiceURL": "https://pangaea-finder.johnetordoff.chatgpt.site/terms",
+        "brandColor": "#12304A",
+        "brandColorDark": "#62E3D5",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

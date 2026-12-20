@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-figshare",
+  "version": "1.0.1",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata.",
+  "license": "MIT",
+  "homepage": "https://figshare-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "figshare",
+    "public research",
+    "DOI",
+    "datasets",
+    "articles",
+    "versions"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Figshare",
+        "shortDescription": "Check articles and versions",
+        "longDescription": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Figshare. It cannot sign in to your repository account, read private data or modify records.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find up to three Figshare records for “Global Aridity Index” and link to each result.",
+          "Check Figshare record 7504448.v3. Give the cited version, title, publication date and link.",
+          "Look up the first Figshare result for “urban heat” and report its authors and license with a source link."
+        ],
+        "websiteURL": "https://figshare-finder.johnetordoff.chatgpt.site/",
+        "privacyPolicyURL": "https://figshare-finder.johnetordoff.chatgpt.site/privacy",
+        "supportURL": "https://figshare-finder.johnetordoff.chatgpt.site/support",
+        "termsOfServiceURL": "https://figshare-finder.johnetordoff.chatgpt.site/terms",
+        "brandColor": "#12304A",
+        "brandColorDark": "#62E3D5",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

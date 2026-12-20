@@ -6,8 +6,10 @@ import json
 from zipfile import ZipFile
 
 if __package__:
+    from .repository_finders import repository_entries
     from .package import ROOT, claude_plugin, encode, read
 else:
+    from repository_finders import repository_entries
     from package import ROOT, claude_plugin, encode, read
 
 CATALOG = ROOT / ".claude-plugin/marketplace.json"
@@ -49,7 +51,7 @@ def generate():
     catalog = {
         "name": "osf-open-plugins",
         "owner": plugin["author"],
-        "description": "Independent tools for exploring public Open Science Framework research.",
+        "description": "Independent tools for public Open Science Framework research and research data repositories.",
         "plugins": [{
             "name": plugin["name"],
             "description": plugin["description"],
@@ -58,6 +60,7 @@ def generate():
         }],
     }
     catalog["plugins"].append(study_ledger_source(repo))
+    catalog["plugins"].extend(repository_entries(claude=True))
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 

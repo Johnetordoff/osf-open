@@ -1,0 +1,16 @@
+{
+  "name": "finder-for-pangaea",
+  "version": "1.0.3",
+  "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "pangaea",
+    "public research",
+    "DOI",
+    "datasets"
+  ]
+}

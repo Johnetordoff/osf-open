@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-zenodo",
+  "version": "1.0.1",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
+  "license": "MIT",
+  "homepage": "https://zenodo-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "zenodo",
+    "public research",
+    "DOI",
+    "datasets",
+    "software",
+    "citation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Zenodo",
+        "shortDescription": "Compare and cite releases",
+        "longDescription": "Which release did you use? Finder for Zenodo helps researchers check a version before citing it. Compare two published records to see if they belong to the same release family. Review differences in license, dates, file sizes and reported checksums. Finder flags incomplete file lists and missing citation metadata.\n\nSearch by topic, title or author, or paste a Zenodo DOI or record link. Export an APA-style reference, BibTeX or RIS using the specific release DOI when available. View source records and open public files on Zenodo.\n\nFree, independent software by John Tordoff. Uses public metadata only. No Zenodo login, uploads, private drafts or changes to records. Finder is independent of Zenodo and CERN.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Compare Zenodo records 8347255 and 10916799. Which files changed between these Matplotlib releases?",
+          "Find three public Zenodo datasets about coastal erosion and show their licenses.",
+          "Give me BibTeX for 10.5281/zenodo.10916799 and explain which version the DOI identifies."
+        ],
+        "websiteURL": "https://zenodo-finder.johnetordoff.chatgpt.site/",
+        "privacyPolicyURL": "https://zenodo-finder.johnetordoff.chatgpt.site/privacy",
+        "supportURL": "https://zenodo-finder.johnetordoff.chatgpt.site/support",
+        "termsOfServiceURL": "https://zenodo-finder.johnetordoff.chatgpt.site/terms",
+        "brandColor": "#12304A",
+        "brandColorDark": "#62E3D5",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

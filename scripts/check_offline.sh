@@ -45,3 +45,6 @@ for provider in zenodo international openaire; do
 done
 node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
     analytics/collector.test.mjs analytics/bundle.test.mjs
+
+# Validate the direct, read-only repository plugins without sending requests.
+python3 -B scripts/check_finders.py
