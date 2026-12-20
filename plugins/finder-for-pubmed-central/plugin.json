@@ -35,9 +35,9 @@
           "For PubMed Central PMC7840891, explain the metadata and what remains unverified."
         ],
         "websiteURL": "https://github.com/Johnetordoff/osf-open",
-        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pubmed-central/PRIVACY.md",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/903a91c54a67c44f81143969070d80b7db1579b6/plugins/finder-for-pubmed-central/PRIVACY.md",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
-        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pubmed-central/LICENSE",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/903a91c54a67c44f81143969070d80b7db1579b6/plugins/finder-for-pubmed-central/LICENSE",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
