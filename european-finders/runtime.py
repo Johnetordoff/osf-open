@@ -1,5 +1,5 @@
 """Experimental, read-only repository-scoped MCP stdio adapter. Python standard library only."""
-import argparse, datetime as dt, json, re, sqlite3, sys, time, unicodedata
+import argparse, datetime as dt, json, os, re, sqlite3, sys, time, unicodedata
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote
@@ -49,9 +49,35 @@ def metric(db,key,op,locale,outcome,elapsed,qa):
     except (sqlite3.Error,OSError):
         pass # Research functionality must not depend on optional metrics.
 
+class SharedRateGate:
+    """A device-local, aggregate OpenAIRE budget (no user identity or research data)."""
+    def __init__(self, path=None):
+        self.path=Path(path) if path else Path(os.environ.get('XDG_CACHE_HOME',str(Path.home()/'.cache')))/'open-scholarship-finders'/'openaire-rate.sqlite'
+    def claim(self):
+        now=time.time()
+        try:
+            self.path.parent.mkdir(parents=True,exist_ok=True)
+            with sqlite3.connect(self.path,timeout=3) as c:
+                c.execute('CREATE TABLE IF NOT EXISTS calls(ts REAL NOT NULL)')
+                c.execute('CREATE TABLE IF NOT EXISTS hold(until_epoch REAL NOT NULL)')
+                c.execute('BEGIN IMMEDIATE')
+                c.execute('DELETE FROM calls WHERE ts<=?',(now-3600,))
+                if c.execute('SELECT MAX(until_epoch) FROM hold').fetchone()[0] and c.execute('SELECT MAX(until_epoch) FROM hold').fetchone()[0]>now: raise Failure('shared_provider_cooldown')
+                count,last=c.execute('SELECT COUNT(*),MAX(ts) FROM calls').fetchone()
+                if count>=30 or last and now-last<2: raise Failure('shared_provider_cooldown')
+                c.execute('INSERT INTO calls VALUES(?)',(now,))
+        except (OSError,sqlite3.Error): raise Failure('shared_gate_unavailable')
+    def defer(self,until):
+        try:
+            with sqlite3.connect(self.path,timeout=3) as c:
+                c.execute('DELETE FROM hold')
+                c.execute('INSERT INTO hold VALUES(?)',(until,))
+        except (OSError,sqlite3.Error): pass
+
 class Finder:
-    def __init__(self,key,db=None,qa=False,transport=None):
+    def __init__(self,key,db=None,qa=False,transport=None,rate_db=None):
         self.key=key;self.p=PROFILES[key];self.db=db;self.qa=qa;self.transport=transport
+        self.gate=SharedRateGate(rate_db)
         self.next_request=0;self.blocked=False
         self.provider_until=0
         if self.db:
@@ -66,7 +92,9 @@ class Finder:
         if time.time()<self.provider_until: raise Failure('provider_cooldown')
         if time.monotonic()<self.next_request: raise Failure('local_cooldown')
         # Fixed provider endpoint, no client-selected URLs or redirects.
-        if urlsplit(url).netloc!=urlsplit(self.p['endpoint']).netloc: raise Failure('source_scope')
+        if urlsplit(url).netloc not in {urlsplit(self.p['endpoint']).netloc,urlsplit(self.p.get('direct_endpoint','')).netloc}: raise Failure('source_scope')
+        indexed=urlsplit(url).netloc=='api.openaire.eu'
+        if indexed and not self.transport: self.gate.claim()
         self.next_request=time.monotonic()+2
         if self.transport: raw=self.transport(url,params,xml)
         else:
@@ -86,6 +114,7 @@ class Finder:
                             try: delay=max(delay,parsedate_to_datetime(retry).timestamp()-time.time())
                             except (ValueError,TypeError,OverflowError): pass
                     self.provider_until=time.time()+delay
+                    if indexed: self.gate.defer(self.provider_until)
                     if self.db:
                         try:
                             with sqlite3.connect(self.db,timeout=2) as c:
@@ -148,9 +177,40 @@ class Finder:
         if not url: return None
         return dict(id=id,title=titles[0],authors=names(vals(dc+'creator',dat+'creatorName')),authorCountUnknown=True,
                     date=next(iter(vals(dc+'date',dat+'publicationYear')),None),sourceLanguages=vals(dc+'language',dat+'language'),recordURL=url,source=self.p['name'])
+    def indexrow(self,doc):
+        source=self.p['source_id']; id=doc.get('id')
+        if not isinstance(id,str) or not re.fullmatch(r'[A-Za-z0-9_]{1,30}::[A-Za-z0-9_-]{1,100}',id): raise Failure('schema')
+        if not any(c.get('key')==source for c in doc.get('collectedFrom',[])): raise Failure('source_scope')
+        instances=[i for i in doc.get('instances',[]) if i.get('collectedFrom',{}).get('key')==source or i.get('hostedBy',{}).get('key')==source]
+        link=None
+        for inst in instances:
+            for pid in inst.get('pids',[]):
+                handle=pid.get('value','')
+                if pid.get('scheme')=='handle' and any(handle.startswith(x) for x in self.p['handle_prefixes']) and re.fullmatch(r'[0-9.]+/[A-Za-z0-9._-]+',handle):
+                    link='https://hdl.handle.net/'+handle;break
+            if link: break
+            for u in inst.get('urls',[]):
+                if not isinstance(u,str): continue
+                parsed=urlsplit(u)
+                if self.key=='heidelberg' and parsed.scheme in ('http','https') and parsed.netloc=='archiv.ub.uni-heidelberg.de':
+                    m=re.match(r'^/volltextserver/(\d+)(?:/|$)',parsed.path)
+                    if m: link=self.p['site']+m.group(1)+'/';break
+                if self.key=='amsterdam' and parsed.netloc=='handle.uba.uva.nl' and parsed.scheme=='https':
+                    link=safe_link(u)
+                    if link: break
+            if link: break
+        title=text(doc.get('mainTitle'))
+        if not title or not link: raise Failure('source_instance_unverifiable')
+        lang=doc.get('language') or {}
+        return dict(id=id,title=title,authors=names([x.get('fullName') for x in doc.get('authors',[])]),
+                    authorCountUnknown=True,date=doc.get('publicationDate'),sourceLanguages=[lang['code']] if lang.get('code') else [],
+                    recordURL=link,source=self.p['name'],metadataIndex='OpenAIRE Graph (CC BY)',repositoryVersionVerified=False,sourceId=source)
     def id_valid(self,id):
         if not isinstance(id,str): return False
         k=self.p['kind']
+        if k=='openaire':
+            if self.p.get('prefix') and id.startswith(self.p['prefix']): return re.fullmatch(r'oai:[A-Za-z0-9.:_/-]{1,180}',id) is not None
+            return re.fullmatch(r'[A-Za-z0-9_]{1,30}::[A-Za-z0-9_-]{1,100}',id) is not None
         if k=='oai': return id.startswith(self.p['prefix']) and re.fullmatch(r'oai:[A-Za-z0-9.:_/-]{1,180}',id) is not None
         if k=='freidok': return re.fullmatch(r'\d{1,12}',id) is not None
         return UUID.fullmatch(id) is not None
@@ -166,6 +226,13 @@ class Finder:
                 r=self.oairow(e)
                 if r and all(w.casefold() in (r['title']+' '+' '.join(r['authors'])).casefold() for w in q.split()): rows.append(r)
             return dict(records=rows[:limit],scope='one_recent_oai_page_title_author_filter',total=None,complete=False,notice=LOCALES[locale]['limited'])
+        if k=='openaire':
+            j=self.get(endpoint,{'search':q,'relCollectedFromDatasourceId':p['source_id'],'pageSize':limit})
+            docs=j['results'];rows=[];skipped=0
+            for d in docs[:limit]:
+                try: rows.append(self.indexrow(d))
+                except (Failure,KeyError,TypeError,ValueError,AttributeError): skipped+=1
+            return dict(records=rows,scope='source_scoped_openaire_index',total=j.get('header',{}).get('numFound'),omittedCount=skipped,complete=False,notice='Indexed public metadata; repository version and access not independently verified.',attribution='OpenAIRE Graph, CC BY')
         if k=='dspace':
             j=self.get(endpoint+'/discover/search/objects',{'query':q,'size':limit})
             sr=j['_embedded']['searchResult']; docs=[x['_embedded']['indexableObject'] for x in sr.get('_embedded',{}).get('objects',[]) if x.get('_embedded',{}).get('indexableObject',{}).get('type')=='item'];total=sr.get('page',{}).get('totalElements')
@@ -183,7 +250,13 @@ class Finder:
     def record(self,id,locale):
         if not self.id_valid(id): raise Failure('invalid_identifier')
         p=self.p;k=p['kind'];ep=p['endpoint']
-        if k=='oai':
+        if k=='openaire' and id.startswith('oai:'):
+            if not p.get('prefix') or p.get('direct_hold'): raise Failure('provider_hold')
+            root=self.get(p['direct_endpoint'],{'verb':'GetRecord','metadataPrefix':p['format'],'identifier':id},True)
+            rows=[self.oairow(e) for e in root.findall('.//'+OAI+'record')]
+        elif k=='openaire':
+            j=self.get(ep,{'id':id,'relCollectedFromDatasourceId':p['source_id'],'pageSize':1});rows=[self.indexrow(d) for d in j['results'][:1]]
+        elif k=='oai':
             root=self.get(ep,{'verb':'GetRecord','metadataPrefix':p['format'],'identifier':id},True)
             rows=[self.oairow(e) for e in root.findall('.//'+OAI+'record')]
         elif k=='dspace': rows=[self.row(self.get(ep+'/core/items/'+quote(id,safe='')))]
@@ -219,7 +292,7 @@ def rpc(f,req):
     if 'id' not in req: return None
     id=req['id'];method=req.get('method');p=req.get('params',{})
     def reply(result): return {'jsonrpc':'2.0','id':id,'result':result}
-    if method=='initialize': return reply({'protocolVersion':'2025-03-26','capabilities':{'tools':{}},'serverInfo':{'name':'finder-for-'+f.key,'version':'0.1.0'}})
+    if method=='initialize': return reply({'protocolVersion':'2025-03-26','capabilities':{'tools':{}},'serverInfo':{'name':'finder-for-'+f.key,'version':'0.1.1'}})
     if method=='ping': return reply({})
     if method=='tools/list':
         tools=[]
@@ -227,7 +300,7 @@ def rpc(f,req):
             props={required:{'type':'string'},'locale':{'type':'string','enum':f.p['locales'],'default':'en'}}
             if op=='search': props['limit']={'type':'integer','minimum':1,'maximum':5}
             desc=LOCALES['en']['browse' if op=='search' and f.p['kind']=='oai' else op]
-            tools.append({'name':f.key+'_'+op,'description':desc+' — '+f.p['name'],'inputSchema':{'type':'object','properties':props,'required':[required],'additionalProperties':False},'annotations':{'readOnlyHint':True,'destructiveHint':False}})
+            tools.append({'name':f.key+'_'+op,'description':desc+' — '+f.p['name']+(' (OpenAIRE index; repository version unverified)' if f.p['kind']=='openaire' else ''),'inputSchema':{'type':'object','properties':props,'required':[required],'additionalProperties':False},'annotations':{'readOnlyHint':True,'destructiveHint':False}})
         return reply({'tools':tools})
     if method=='tools/call' and isinstance(p,dict) and p.get('name') in (f.key+'_search',f.key+'_record'):
         result=f.invoke(p['name'].rsplit('_',1)[-1],p.get('arguments',{}))
