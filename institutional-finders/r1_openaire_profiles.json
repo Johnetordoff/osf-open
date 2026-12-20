@@ -1,0 +1,82 @@
+[
+  {
+    "key": "005",
+    "institution": "Baylor University",
+    "repo": "BEARdocs",
+    "source": "opendoar____::afe434653a898da20044041262b3ac74",
+    "host": "https://baylor-ir.tdl.org/",
+    "slug": "finder-for-baylor-beardocs"
+  },
+  {
+    "key": "007",
+    "institution": "Boston College",
+    "repo": "University Repository at Boston College",
+    "source": "opendoar____::192fc044e74dffea144f9ac5dc9f3395",
+    "host": "https://ur.bc.edu/",
+    "slug": "finder-for-boston-college-urbc"
+  },
+  {
+    "key": "009",
+    "institution": "Brandeis University",
+    "repo": "Brandeis ScholarWorks",
+    "source": "fairsharing_::bd33f02c4e28615b5af2d24703e066d5",
+    "host": "https://scholarworks.brandeis.edu/esploro/",
+    "slug": "finder-for-brandeis-scholarworks"
+  },
+  {
+    "key": "016",
+    "institution": "Colorado School of Mines",
+    "repo": "Mines Repository",
+    "source": "opendoar____::441d9b1d721e29971edc93bca39bf497",
+    "host": "https://repository.mines.edu/home",
+    "slug": "finder-for-mines-repository"
+  },
+  {
+    "key": "021",
+    "institution": "Dartmouth College",
+    "repo": "Dartmouth Digital Commons",
+    "source": "opendoar____::60495b4e033e9f60b32a6607b587aadd",
+    "host": "https://digitalcommons.dartmouth.edu/",
+    "slug": "finder-for-dartmouth-digital-commons"
+  },
+  {
+    "key": "022",
+    "institution": "Drexel University",
+    "repo": "Drexel Research Discovery",
+    "source": "opendoar____::2190834cf569ffab46854f84b2124104",
+    "host": "https://researchdiscovery.drexel.edu/",
+    "slug": "finder-for-drexel-research-discovery"
+  },
+  {
+    "key": "025",
+    "institution": "Emory University",
+    "repo": "OpenEmory",
+    "source": "opendoar____::532b81fa223a1b1ec74139a5b8151d12",
+    "host": "https://open.library.emory.edu/",
+    "slug": "finder-for-openemory"
+  },
+  {
+    "key": "033",
+    "institution": "Georgia State University",
+    "repo": "ScholarWorks@GSU",
+    "source": "opendoar____::bb1662b7c5f22a0f905fd59e718ca05e",
+    "host": "https://scholarworks.gsu.edu/",
+    "slug": "finder-for-gsu-scholarworks"
+  },
+  {
+    "key": "042",
+    "institution": "Lehigh University",
+    "repo": "Lehigh Preserve",
+    "source": "opendoar____::a8166da05c5a094f7dc03724b41886e5",
+    "host": "https://preserve.lehigh.edu/",
+    "slug": "finder-for-lehigh-preserve"
+  },
+  {
+    "key": "046",
+    "institution": "Medical University of South Carolina",
+    "repo": "MEDICA@MUSC",
+    "source": "opendoar____::0ae0bdb82228b0a7815175d8b8cd4b80",
+    "host": "https://medica-musc.researchcommons.org/",
+    "slug": "finder-for-musc-medica"
+  }
+]
