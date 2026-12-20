@@ -1,0 +1,102 @@
+[
+  {
+    "key": "open-new-york",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "9uuk-x7vh",
+      "title": "State Park Facility Points",
+      "url": "https://data.ny.gov/d/9uuk-x7vh"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-open-new-york",
+      "title": "Finder for Open New York State",
+      "description": "Statewide New York Socrata public dataset metadata (beta).",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/open-new-york/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "d7cfe05f48e4df392e8a30d3809fb82924f39ca1d131b56efb2e01d873a81e66"
+  },
+  {
+    "key": "connecticut-open-data",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "a2dg-ei3x",
+      "title": "CTFastrak North Bound Alignment",
+      "url": "https://data.ct.gov/d/a2dg-ei3x"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-connecticut-open-data",
+      "title": "Finder for Connecticut Open Data",
+      "description": "Connecticut statewide Socrata public dataset metadata (beta).",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/connecticut-open-data/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "39cf02b72dd11928d8833ca90e85acf47c95c88bf4978013c3da24a146cf626a"
+  },
+  {
+    "key": "delaware-open-data",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "uf6s-32ap",
+      "title": "BRIDGES",
+      "url": "https://data.delaware.gov/d/uf6s-32ap"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-delaware-open-data",
+      "title": "Finder for Delaware Open Data",
+      "description": "Delaware statewide Socrata public dataset metadata (beta).",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/delaware-open-data/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "f54b1225c26dda5ee0f040f139ca108580d9c83c2b73086df9d6edfe40a445ff"
+  },
+  {
+    "key": "new-jersey-open-data",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "k9xb-zgh4",
+      "title": "Municipalities of New Jersey",
+      "url": "https://data.nj.gov/d/k9xb-zgh4"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-new-jersey-open-data",
+      "title": "Finder for New Jersey Open Data",
+      "description": "New Jersey statewide Socrata public dataset metadata (beta).",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/new-jersey-open-data/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "f504af6d80807d5d0b40d1e06eb3b5facc9c09ee7374c3fc6675e432410f1603"
+  }
+]
