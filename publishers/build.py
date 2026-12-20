@@ -1,4 +1,4 @@
-"""Build three private draft-preparation plugins from shared standard-library code."""
+"""Build private draft-preparation plugins from shared standard-library code."""
 import argparse
 import hashlib
 import json
@@ -8,12 +8,14 @@ from publisher_core import PROVIDERS
 
 ROOT = Path(__file__).resolve().parent
 OWL_SHA256 = "052928257b6d02b97af1711ab7a6f64dc9320c4adbbd5bf498d293649f81d93c"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 AUTHOR = {"name": "John Tordoff", "email": "john.e.tordoff@gmail.com"}
 URL = "https://github.com/Johnetordoff/osf-open"
 DETAILS = {
     "osf-preprints": ("Prepare a community preprint submission draft", "https://help.osf.io/article/691-preprint-moderation-policies"),
     "osf-registrations": ("Prepare a registration or preregistration draft", "https://help.osf.io/article/330-create-a-preregistration"),
+    "harvard-dataverse": ("Prepare a dataset deposit draft", "https://guides.dataverse.org/en/latest/api/native-api.html"),
+    "figshare": ("Prepare a Figshare research output draft", "https://docs.figshare.com/v2/"),
     "zenodo": ("Prepare a research output deposit draft", "https://developers.zenodo.org/"),
 }
 

@@ -18,6 +18,19 @@ PROVIDERS = MappingProxyType({
         "notes": ["Check the exact registry and registration schema; this packet is not a completed schema response.",
                   "Check embargo, anonymization, contributors and files before submission. Registration is an archival commitment."],
     },
+    "harvard-dataverse": {
+        "title": "Harvard Dataverse", "docs": "https://guides.dataverse.org/en/latest/api/native-api.html",
+        "required": ("title", "authors", "description", "subjects", "dataverse_collection", "contact", "file_names", "visibility"),
+        "notes": ["Verify collection alias and deposit rights at Harvard Dataverse; other Dataverse installations are separate.",
+                  "Check required metadata and file restrictions in the selected collection. Creation is not publication.",
+                  "Do not provide access tokens or upload files here."],
+    },
+    "figshare": {
+        "title": "Figshare", "docs": "https://docs.figshare.com/v2/",
+        "required": ("title", "authors", "description", "resource_type", "license", "subjects", "file_names", "visibility"),
+        "notes": ["Verify account and institution-specific article creation and publish permissions.",
+                  "Check item type, categories, license, access/embargo and file rights; a private article is not a published record."],
+    },
     "zenodo": {
         "title": "Zenodo", "docs": "https://developers.zenodo.org/",
         "required": ("title", "authors", "description", "resource_type", "license", "file_names", "visibility"),
@@ -26,7 +39,7 @@ PROVIDERS = MappingProxyType({
     },
 })
 COMMON = frozenset(("title", "authors", "abstract", "community", "subjects", "license", "file_names",
-                    "registry", "registration_template", "research_plan", "visibility", "description",
+                    "registry", "registration_template", "research_plan", "visibility", "description", "dataverse_collection", "contact",
                     "resource_type", "related_identifiers", "study_ledger_reference",
                     "rights_confirmed", "contributors_confirmed", "destination_confirmed"))
 CONFIRMATIONS = ("rights_confirmed", "contributors_confirmed", "destination_confirmed")

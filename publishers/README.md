@@ -4,7 +4,7 @@
 
 For each supported provider, preserve the existing read-only **Finder for [provider]**, offer a separate authenticated **Publisher for [provider]**, and eventually a combined **Finder & Publisher for [provider]** composed from shared adapters. Independently usable; optional Study Ledger project link. Do not prompt for write authorization during Finder use, install, or metadata preparation. Combined editions do not inherit write visibility or tokens.
 
-The first beta source here prepares a local publication packet for OSF Preprints, OSF Registrations and Zenodo, checks explicitly supplied rights/contributor/destination confirmations, and guides the author to the official submission workflow. It has **no network or write tools**. No claim of authenticated deposit, native end-to-end qualification, automatic Study Ledger linking, or provider acceptance. User review is required; synthetic data only in tests.
+The first beta source here prepares a local publication packet for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare, checks explicitly supplied rights/contributor/destination confirmations, and guides the author to the official submission workflow. It has **no network or write tools**. No claim of authenticated deposit, native end-to-end qualification, automatic Study Ledger linking, or provider acceptance. User review is required; synthetic data only in tests.
 
 | Provider | Standalone Publisher next step | Combined edition |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ python3 -B -m unittest -v test_publisher_core
 python3 -B build.py --out /tmp/publisher-beta
 ```
 
-Build uses the approved parent owl bytes from the existing brand catalog, checks SHA-256, and produces three separate private-beta ZIPs from one generator and one standard-library validator. No runtime dependencies. Author-facing metadata never goes to the provider in this edition. No provider credentials, network endpoints or mutation tool declarations are packaged. Public registry/directory publication requires the existing release gates and actual native QA. Never auto-publish or retry uncertain mutations; do not treat a moderator queue as published.
+Build uses the approved parent owl bytes from the existing brand catalog, checks SHA-256, and produces five separate private-beta ZIPs from one generator and one standard-library validator. The initial three v0.1.0 registrations use the original source commit; v0.1.1 adds the two documented data-deposit providers without changing existing registrations. No runtime dependencies. Author-facing metadata never goes to the provider in this edition. No provider credentials, network endpoints or mutation tool declarations are packaged. Public registry/directory publication requires the existing release gates and actual native QA. Never auto-publish or retry uncertain mutations; do not treat a moderator queue as published.
 
 The existing Research Add-on Factory owns adapters; Study Ledger Development owns optional authorized project references, consent UX and release coordination; hourly QA verifies permissions and source status; support/analytics must distinguish Finder, Publisher and combined routes, exclude QA/owner/bots and retain no content.
 
