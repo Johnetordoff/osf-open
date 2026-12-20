@@ -15,6 +15,22 @@ class ProbeTransport(unittest.TestCase):
         args = ("tools/call", {"name":"fixture", "arguments":{"value":"private-test"}}, "opaque-test")
         return probe(*args) if probe is registry else probe("codex", *args)
 
+    @patch("time.sleep")
+    @patch("subprocess.run")
+    def test_optional_discovery_stops_on_throttle_before_other_probes(self, run, pause):
+        main = runpy.run_path(str(Path(__file__).with_name("verify-registry.py")))["main"]
+        hello = {"jsonrpc": "2.0", "id": "init",
+                 "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}}}
+        run.side_effect = [
+            subprocess.CompletedProcess([], 0, json.dumps(hello).encode() + b"\n200", b""),
+            subprocess.CompletedProcess([], 0, b"private\n429", b""),
+        ]
+        with self.assertRaisesRegex(RuntimeError, "^probe HTTP 429$"):
+            main()
+        self.assertEqual([json.loads(call.kwargs["input"])["method"] for call in run.call_args_list],
+                         ["initialize", "resources/list"])
+        self.assertEqual(pause.call_count, 2)
+
     @patch("subprocess.run")
     def test_http_failure_keeps_code_without_request_or_response(self, run):
         for probe in (registry, recovery):

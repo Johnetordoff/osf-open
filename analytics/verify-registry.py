@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from runpy import run_path
+from time import sleep
 
 # Resolve the sibling explicitly so the probes work under python -I.
 transport = run_path(str(Path(__file__).with_name("probe_transport.py")))
@@ -10,6 +11,8 @@ NAMES = {"osf_search", "osf_fetch", "osf_files", "osf_contributors", "osf_compar
 
 
 def request(method, params, rpc_id):
+    # Pace exclusions as well as lookups. Each fixture still has a single attempt.
+    sleep(2)
     return call("registry", method, params, rpc_id)
 
 
@@ -28,14 +31,20 @@ def main():
         raise SystemExit("Run without Python optimization so regression checks are enabled.")
     init = {"protocolVersion": "2025-11-25", "capabilities": {},
             "clientInfo": {"name": "osf-regression-healthcheck", "version": "1"}}
-    assert request("initialize", init, "init")["result"]["protocolVersion"] == init["protocolVersion"]
+    hello = request("initialize", init, "init")["result"]
+    assert hello["protocolVersion"] == init["protocolVersion"]
+    assert "tools" in hello["capabilities"]
+    for category in ("resources", "prompts"):
+        assert category not in hello["capabilities"]
+        error = request(category + "/list", {}, category)["error"]
+        assert error["code"] == -32601 and "tools/list" in error["message"]
     tools = request("tools/list", {}, "list")["result"]["tools"]
     assert len(tools) == len(NAMES) and {t["name"] for t in tools} == NAMES
     assert all(t["annotations"]["readOnlyHint"] is True and
                t["annotations"]["destructiveHint"] is False for t in tools)
     schema = next(t["inputSchema"] for t in tools if t["name"] == "osf_search")
     assert set(schema["required"]) == {"kind", "query"} and schema["properties"]["limit"]["type"] == "integer"
-    print("PASS initialize and discover five read-only tools", flush=True)
+    print("PASS unsupported resources/list and prompts/list, recovered five read-only tools", flush=True)
 
     for message, reason in [
         ({"query": "coastal"}, "missing_kind"),
