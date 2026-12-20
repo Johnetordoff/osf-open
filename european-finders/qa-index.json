@@ -1,0 +1,112 @@
+[
+  {
+    "provider": "amsterdam",
+    "localeResults": {
+      "nl": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Zoek openbare records"
+      },
+      "en": {
+        "matches": 2,
+        "scope": "source_scoped_openaire_index",
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "match": true,
+      "id": "dedup_wf_002::69311966f0004ac5ceef65e5fd64ecfd",
+      "title": "Klimaat",
+      "recordURL": "https://hdl.handle.net/11245/1.226220",
+      "repositoryVersionVerified": false
+    }
+  },
+  {
+    "provider": "heidelberg",
+    "localeResults": {
+      "de": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Öffentliche Datensätze suchen"
+      },
+      "en": {
+        "matches": 2,
+        "scope": "source_scoped_openaire_index",
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "match": true,
+      "id": "doi_dedup___::ab03b3f6eb6c6cb65ac11a1fbfb4a74c",
+      "title": "Klimawandel",
+      "recordURL": "https://archiv.ub.uni-heidelberg.de/volltextserver/31288/",
+      "repositoryVersionVerified": false
+    }
+  },
+  {
+    "provider": "milan",
+    "localeResults": {
+      "it": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Cerca record pubblici"
+      },
+      "en": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "match": true,
+      "id": "dedup_wf_002::a0c2b3367d498a26d1ab01dac67fef96",
+      "title": "Forme organizzative temporanee : verso un nuovo modello di clima organizzativo",
+      "recordURL": "https://hdl.handle.net/2434/793791",
+      "repositoryVersionVerified": false
+    }
+  },
+  {
+    "provider": "leiden",
+    "localeResults": {
+      "nl": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Zoek openbare records"
+      },
+      "en": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "match": true,
+      "id": "dedup_wf_002::6ca9cc2e1f7b0294c7ef0d74b06d0659",
+      "title": "Moreel klimaat van scholen voor voortgezet onderwijs: De perceptie van de leerlingen",
+      "recordURL": "https://hdl.handle.net/1887/10282",
+      "repositoryVersionVerified": false
+    }
+  },
+  {
+    "provider": "trinity",
+    "localeResults": {
+      "ga": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Cuardaigh taifid phoiblí"
+      },
+      "en": {
+        "matches": 3,
+        "scope": "source_scoped_openaire_index",
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "match": true,
+      "id": "dedup_wf_002::b6069237277e90affeb4dbc27cc8a39b",
+      "title": "Í a Labhairt: Cúrsa Gaeilge Idirmheánach do Mhúinteoirí Bunscoile.",
+      "recordURL": "https://hdl.handle.net/2262/102535",
+      "repositoryVersionVerified": false
+    }
+  }
+]
