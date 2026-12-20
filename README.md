@@ -21,6 +21,9 @@ Each Finder is a separate local plugin. Install the one you need. The local tool
 | Dryad | [finder-for-dryad](plugins/finder-for-dryad/README.md) | Dataset DOI, authors, publication date and keywords |
 | PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea/README.md) | Title phrases and public DOI metadata indexed by DataCite |
 | Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data/README.md) | Public DOIs and dataset citations indexed by DataCite |
+| University repositories | [finder-for-university-repositories](plugins/finder-for-university-repositories/README.md) | Local directory, source-specific public metadata search and record checks (beta) |
+
+[University Finder candidates](university/README.md) include separate local builds for individual repositories. Index coverage varies. Directory entries and unverified candidates do not imply a public listing or live access.
 
 ### Install in Codex
 
