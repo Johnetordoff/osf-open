@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FINDERS = ("harvard-dataverse", "figshare", "dryad", "zenodo", "pangaea", "mendeley-data")
+FINDERS = ("harvard-dataverse", "figshare", "dryad", "zenodo", "pangaea", "mendeley-data", "arxiv", "pubmed-central")
 
 
 def repository_entries(claude=False):

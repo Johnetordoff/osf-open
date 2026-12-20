@@ -1,0 +1,16 @@
+{
+  "name": "finder-for-arxiv",
+  "version": "1.0.0",
+  "description": "Search arXiv preprint titles indexed by DataCite or check an arXiv ID or DOI. Public metadata only; the original paper and exact revision are not retrieved.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "arXiv",
+    "public research",
+    "preprints",
+    "citation"
+  ]
+}

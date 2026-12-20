@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-arxiv",
+  "version": "1.0.0",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search arXiv preprint titles indexed by DataCite or check an arXiv ID or DOI. Public metadata only; the original paper and exact revision are not retrieved.",
+  "license": "MIT",
+  "homepage": "https://github.com/Johnetordoff/osf-open",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "arXiv",
+    "public research",
+    "preprints",
+    "citation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for arXiv",
+        "shortDescription": "Find arXiv preprints by title or DOI",
+        "longDescription": "Search arXiv preprint titles indexed by DataCite or check an arXiv ID or DOI. Public metadata only; the original paper and exact revision are not retrieved. Free independent research tool by John Tordoff. No affiliation or endorsement. No private access, write actions or file downloads.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find up to three arXiv records about attention; link each source.",
+          "Inspect arXiv 1706.03762 and provide its citation metadata.",
+          "For arXiv 1706.03762, explain the metadata and what remains unverified."
+        ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-arxiv/PRIVACY.md",
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-arxiv/LICENSE",
+        "brandColor": "#8C2633",
+        "brandColorDark": "#FF9DA7",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

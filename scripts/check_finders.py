@@ -39,6 +39,8 @@ def check():
                 "zenodo": ("inspect_zenodo_record", {"record": "10916799"}),
                 "pangaea": ("pangaea_search", {"query": "sea surface temperature", "limit": 1}),
                 "mendeley-data": ("mendeley_data_search", {"query": "wind speed", "limit": 1}),
+                "arxiv": ("arxiv_record", {"id": "1706.03762"}),
+                "pubmed-central": ("pubmed_central_record", {"id": "PMC7840891"}),
             }[name.removeprefix("finder-for-")]
             data += rpc(5, "tools/call", name=tool, arguments=args)
             fixture = ROOT / "scripts/finder_fixture.mjs"
@@ -58,3 +60,5 @@ def check():
 
 if __name__ == "__main__":
     check()
+    from check_new_finders import check as check_new
+    check_new()

@@ -56,6 +56,18 @@
       "source": "./plugins/finder-for-mendeley-data",
       "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
       "version": "1.0.1"
+    },
+    {
+      "name": "finder-for-arxiv",
+      "source": "./plugins/finder-for-arxiv",
+      "description": "Search arXiv preprint titles indexed by DataCite or check an arXiv ID or DOI. Public metadata only; the original paper and exact revision are not retrieved.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-pubmed-central",
+      "source": "./plugins/finder-for-pubmed-central",
+      "description": "Search PubMed Central articles by public keywords or inspect a PMCID using NCBI E-utilities. Returns citation metadata and links, not full text or medical advice.",
+      "version": "1.0.0"
     }
   ]
 }

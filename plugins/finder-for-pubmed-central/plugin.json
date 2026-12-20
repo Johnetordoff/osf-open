@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-pubmed-central",
+  "version": "1.0.0",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "description": "Search PubMed Central articles by public keywords or inspect a PMCID using NCBI E-utilities. Returns citation metadata and links, not full text or medical advice.",
+  "license": "MIT",
+  "homepage": "https://github.com/Johnetordoff/osf-open",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "PubMed Central",
+    "public research",
+    "articles",
+    "citation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for PubMed Central",
+        "shortDescription": "Find PMC articles by topic or PMCID",
+        "longDescription": "Search PubMed Central articles by public keywords or inspect a PMCID using NCBI E-utilities. Returns citation metadata and links, not full text or medical advice. Free independent research tool by John Tordoff. No affiliation or endorsement. No private access, write actions or file downloads.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find up to three PubMed Central records about cell biology; link each source.",
+          "Inspect PubMed Central PMC7840891 and provide its citation metadata.",
+          "For PubMed Central PMC7840891, explain the metadata and what remains unverified."
+        ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pubmed-central/PRIVACY.md",
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pubmed-central/LICENSE",
+        "brandColor": "#124A78",
+        "brandColorDark": "#91D8FF",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

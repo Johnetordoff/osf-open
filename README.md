@@ -17,6 +17,8 @@ Each Finder is a separate local plugin. Install the one you need. The local tool
 | Dryad | [finder-for-dryad](plugins/finder-for-dryad) | Dataset DOI, authors, publication date and keywords |
 | PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea) | Title phrases and public DOI metadata indexed by DataCite |
 | Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data) | Public DOIs and dataset citations indexed by DataCite |
+| arXiv | [finder-for-arxiv](plugins/finder-for-arxiv) | DataCite-indexed preprints and unversioned arXiv DOIs |
+| PubMed Central | [finder-for-pubmed-central](plugins/finder-for-pubmed-central) | Public NCBI PMC citation metadata by PMCID |
 
 ### Install in Codex
 
