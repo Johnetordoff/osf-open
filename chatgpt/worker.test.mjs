@@ -194,6 +194,45 @@ test("file listing uses the resolved preprint version and safe links", async (t)
   assert.ok(!JSON.stringify(result).includes("bad.example"));
 });
 
+test("public metadata omits private links and preserves safe anchors on recovery", async (t) => {
+  const safe = "https://doi.org/10.1234/test";
+  const preprint = (attrs, doi) => ({
+    data: { ...record("paper_v1", attrs), type: "preprints", links: { preprint_doi: doi } },
+  });
+  fake(t, preprint({
+    data_links: [safe + "#key=synthetic", safe + "#access_token%3Dsynthetic", safe + "#methods"],
+    prereg_links: [safe + "?refresh_token=synthetic", safe + "?client_secret=synthetic",
+      safe + "?apiKey=synthetic"],
+  }, safe + "?%69d_token=synthetic"), preprint({ prereg_links: [safe] }, safe));
+  const args = { kind: "preprint", identifier: "paper_v1" };
+  const { result } = await call("osf_fetch", args);
+  assert.doesNotMatch(JSON.stringify(result), /synthetic/);
+  assert.deepEqual(result.structuredContent.data_links, [safe + "#methods"]);
+  assert.deepEqual(result.structuredContent.prereg_links, []);
+  assert.equal(result.structuredContent.preprint_doi, undefined);
+  assert.equal(result.structuredContent.truncated, true);
+  const fixed = (await call("osf_fetch", args)).result.structuredContent;
+  assert.equal(fixed.id, "paper_v1");
+  assert.equal(fixed.preprint_doi, safe);
+  assert.deepEqual(fixed.prereg_links, [safe]);
+});
+
+test("contributor identity conflicts are omitted until corrected", async (t) => {
+  const user = { type: "users", id: "def34", attributes: { full_name: "A. Example" } };
+  const row = (id) => ({
+    type: "contributors",
+    attributes: { bibliographic: true },
+    embeds: { users: { data: user } },
+    relationships: { users: { data: { type: "users", id } } },
+  });
+  fake(t, { data: record() }, { data: [row("xyz99"), row({}), row("DEF34")] });
+  const { result } = await call("osf_contributors", ref);
+  assert.equal(result.structuredContent.omitted, 2);
+  assert.deepEqual(result.structuredContent.results, [
+    { id: "def34", name: "A. Example", bibliographic: true, url: "https://osf.io/def34/" },
+  ]);
+});
+
 test("contributors expose names and citation credit without private fields", async (t) => {
   const user = { id: "j4567", attributes: { full_name: "Casey Q", email: "private@example.org" } };
   const calls = fake(

@@ -161,6 +161,10 @@ def pku_fetch(identifier, transport):
     returned = "doi:" + parts[1] + "/" + parts[2]
     if catalog_doi(returned).lower() != identifier.lower():
         raise AdapterError("Published DOI mismatch")
+    # Older Dataverse versions omit this field. A supplied release ID must agree.
+    nested = version.get("datasetPersistentId", identifier)
+    if not isinstance(nested, str) or nested.lower() != identifier.lower():
+        raise AdapterError("Release DOI mismatch")
     blocks = version.get("metadataBlocks")
     citation = blocks.get("citation") if isinstance(blocks, dict) else None
     fields = citation.get("fields") if isinstance(citation, dict) else None
@@ -203,10 +207,11 @@ def indexed_record(provider, rec):
     if not isinstance(rec, dict):
         raise AdapterError("Invalid indexed work")
     rid = rec.get("id")
-    if not isinstance(rid, str) or not rid.startswith("https://openalex.org/") or not WORK.fullmatch(rid.split("/")[-1]):
+    prefix = "https://openalex.org/"
+    if not isinstance(rid, str) or not rid.startswith(prefix) or not WORK.fullmatch(rid[len(prefix):]):
         raise AdapterError("Invalid OpenAlex work ID")
     title = rec.get("display_name")
-    if not isinstance(title, str) or not title:
+    if not isinstance(title, str) or not title.strip():
         raise AdapterError("Missing indexed title")
     locations = rec.get("locations")
     if not isinstance(locations, list):
@@ -224,7 +229,7 @@ def indexed_record(provider, rec):
         raise AdapterError("No verified institution repository location")
     return {"institution": p["institution"], "mode": "indirect OpenAlex repository index",
             "metadata_license": "OpenAlex CC0; source content terms remain",
-            "source_id": p["source_id"], "id": rid.split("/")[-1], "title": title,
+            "source_id": p["source_id"], "id": rid[len(prefix):], "title": title,
             "source": rid, "repository_locations": matches,
             "publication_year": rec.get("publication_year"),
             "reuse": "No full text, files, or direct university harvesting"}

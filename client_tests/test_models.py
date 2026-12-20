@@ -153,6 +153,22 @@ class Models(unittest.TestCase):
         with self.assertRaises(OSFException):
             self.api.login()
 
+    def test_guid_rejects_a_different_project_then_accepts_a_corrected_response(self):
+        for kind in ("nodes", "registrations"):
+            with self.subTest(kind=kind):
+                row = self.mock.rows["guids/abc12"]["data"]
+                row.update(type=kind, id="other")
+                self.mock.calls.clear()
+                with self.assertRaises(IntegrityError):
+                    self.api.guid("abc12")
+                with self.assertRaises(IntegrityError):
+                    self.api.project("abc12")
+                self.assertEqual(self.mock.calls, [("GET", "guids/abc12")] * 2)
+                row["id"] = "abc12"
+                self.assertEqual(self.api.guid("abc12"), kind)
+                del row["id"]
+                self.assertEqual(self.api.guid("abc12"), kind)
+
     def test_P02_types(self):
         self.mock.rows["guids/abc12"]["data"]["type"] = "registrations"
         self.mock.rows["registrations/abc12"] = {"data": dict(

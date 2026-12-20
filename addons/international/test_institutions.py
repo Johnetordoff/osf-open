@@ -178,5 +178,27 @@ class InstitutionalTests(unittest.TestCase):
             search("unknown", "public")
 
 
+    def test_pku_nested_release_identity_must_agree_when_present(self):
+        def version_response(pid):
+            data = DATASET["data"]
+            version = {**data["latestVersion"], "datasetPersistentId": pid}
+            return {"status": "OK", "data": {**data, "latestVersion": version}}
+
+        for pid in ("doi:10.18170/DVN/OTHER", 123):
+            with self.subTest(pid=pid), self.assertRaises(AdapterError):
+                fetch("pku", PKU_ID, transport=lambda _: version_response(pid))
+        result = fetch("pku", PKU_ID, transport=lambda _: version_response(PKU_ID.lower()))
+        self.assertEqual((result["id"], result["version"]), (PKU_ID, "1.0"))
+
+    def test_indexed_work_requires_exact_record_link_and_substantive_title(self):
+        for changed in ({"id": "https://openalex.org/other/" + WORK},
+                        {"id": "https://openalex.org/?placeholder=/" + WORK},
+                        {"display_name": "   "}):
+            with self.subTest(changed=changed), self.assertRaises(AdapterError):
+                fetch("utokyo", WORK, transport=lambda _: {**INDEXED, **changed})
+        row = fetch("utokyo", WORK, transport=lambda _: INDEXED)
+        self.assertEqual((row["source"], row["title"]), (INDEXED["id"], INDEXED["display_name"]))
+
+
 if __name__ == "__main__":
     unittest.main()
