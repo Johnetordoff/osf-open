@@ -1,20 +1,20 @@
 {
   "endpoint": "https://r1-research-finder.johnetordoff.chatgpt.site/all/mcp",
-  "version": "1.0.0",
-  "tested_at": "2026-12-20T14:19:08.277814+00:00",
-  "search": {
-    "id": "dc:10.5281/zenodo.25334980",
-    "url": "https://doi.org/10.5281/zenodo.25334980",
-    "title": "The role of non-CO2 greenhouse gas emissions in future climate scenarios for ScenarioMIP-CMIP7"
-  },
-  "lookup": {
-    "id": "dc:10.5281/zenodo.25334980",
-    "url": "https://doi.org/10.5281/zenodo.25334980",
-    "title": "The role of non-CO2 greenhouse gas emissions in future climate scenarios for ScenarioMIP-CMIP7"
-  },
+  "version": "1.0.1",
+  "tested_at": "2026-12-20T15:50:40.567430+00:00",
   "requested": 187,
   "queried": 187,
   "failed": [],
   "target": "es",
-  "source": "DataCite"
+  "source": "DataCite",
+  "search": {
+    "id": "dc:10.5281/zenodo.25334980",
+    "title": "The role of non-CO2 greenhouse gas emissions in future climate scenarios for ScenarioMIP-CMIP7",
+    "url": "https://doi.org/10.5281/zenodo.25334980"
+  },
+  "lookup": {
+    "id": "dc:10.5281/zenodo.25334980",
+    "title": "The role of non-CO2 greenhouse gas emissions in future climate scenarios for ScenarioMIP-CMIP7",
+    "url": "https://doi.org/10.5281/zenodo.25334980"
+  }
 }

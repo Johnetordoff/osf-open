@@ -3,7 +3,7 @@
   "name": "io.github.Johnetordoff/finder-for-r1-universities",
   "title": "R1 Research Finder",
   "description": "Search public research across 187 US R1 universities or selected campuses and verify citations.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://r1-research-finder.johnetordoff.chatgpt.site/",
   "remotes": [
     {
