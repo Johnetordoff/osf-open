@@ -1,0 +1,69 @@
+[
+  {
+    "key": "world-bank-documents",
+    "url": "https://search.worldbank.org/api/v3/wds?format=json&id=11831032&fl=id,display_title,url&rows=1",
+    "checked_utc": "2026-12-20T13:59:45Z",
+    "expected_identifier": "11831032",
+    "http": 200,
+    "record": {
+      "id": "11831032",
+      "display_title": "Mexico - Wind Umbrella (La Venta II) Project",
+      "url": "http://documents.worldbank.org/curated/en/995361468056343658"
+    },
+    "match": true
+  },
+  {
+    "key": "un-sdg",
+    "url": "https://unstats.un.org/SDGAPI/v1/sdg/Goal/1",
+    "checked_utc": "2026-12-20T13:59:45Z",
+    "expected_identifier": "1",
+    "error": "HTTP Error 404: Not Found",
+    "http": 404
+  },
+  {
+    "key": "un-thesaurus",
+    "url": "https://metadata.un.org/skosmos/rest/v1/thesaurus/data?uri=http%3A%2F%2Fmetadata.un.org%2Fthesaurus%2F1001029&format=application%2Fld%2Bjson",
+    "checked_utc": "2026-12-20T13:59:45Z",
+    "expected_identifier": "1001029",
+    "http": 200,
+    "record": {
+      "exact_uri_present": true
+    },
+    "match": true
+  },
+  {
+    "key": "ocha-hdx",
+    "url": "https://data.humdata.org/api/3/action/package_show?id=81b649eb-3a9e-400c-a172-d7047b60f03b",
+    "checked_utc": "2026-12-20T13:59:45Z",
+    "expected_identifier": "81b649eb-3a9e-400c-a172-d7047b60f03b",
+    "http": 200,
+    "record": {
+      "id": "81b649eb-3a9e-400c-a172-d7047b60f03b",
+      "name": "ethiopia-rainfall-anomaly",
+      "title": "Ethiopia: Rainfall Anomaly",
+      "private": false,
+      "state": "active",
+      "is_requestdata_type": false
+    },
+    "match": true
+  },
+  {
+    "key": "world-bank-indicators",
+    "url": "https://api.worldbank.org/v2/indicator?format=json&per_page=5",
+    "checked_utc": "2026-12-20T13:59:45Z",
+    "expected_identifier": "catalog",
+    "http": 200,
+    "record": {
+      "page": 1,
+      "count": 5,
+      "sample": [
+        {
+          "id": "1.0.HCount.1.90usd",
+          "title": "Poverty Headcount ($1.90 a day)"
+        }
+      ]
+    },
+    "match": false,
+    "note": "Catalog page verified, no keyword search or exact round trip."
+  }
+]
