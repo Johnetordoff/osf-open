@@ -1124,34 +1124,73 @@ async function digest(id,domain,client,env) {
   const signed=await crypto.subtle.sign("HMAC",key,data);
   return [...new Uint8Array(signed)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
-function qualityStatement(env,{domain,client,qa=false,bot=false,quality}) {
+function qualityStatement(env,day,{domain,client,qa=false,bot=false,quality}) {
   if(!validQuality(quality))return null;
-  return env.DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal");
+  return env.DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(day,domain,client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal");
 }
 // Trusted native Site ingestion; reject arbitrary text, extra dimensions, and contradictory outcomes.
 function nativeDiagnostic(x){
   const d=x.diagnostic,q=x.quality;
   if(x.domain!==OSF || x.success || !validQuality(q) || !["tool_call","protocol_request"].includes(x.kind))return null;
-  if(x.client==="chatgpt-editor-beta"){
-    // Only the five public reads. Older senders omit the reason and HTTP status.
-    if(x.kind!=="tool_call" || !publicTools.has(q.operation) || q.outcome!=="tool_error")return null;
-    if(!Object.hasOwn(x,"diagnostic"))return {reason:"tool_error",code:0,status:0};
-  }else if(x.client!=="chatgpt-live")return null;
-  if(!object(d)||Object.keys(d).length!==3||!Number.isInteger(d.status)||!Object.hasOwn(d,"reason")||!Object.hasOwn(d,"code"))return null;
-  if(x.kind==="protocol_request"&&q.operation==="other"&&(d.code===0||d.reason==="invalid_json"&&d.code===-32700)&&transportReasons[d.reason]===d.status)return {reason:d.reason,code:d.code,status:d.status};
+  const beta=x.client==="chatgpt-editor-beta";
+  if(!beta && x.client!=="chatgpt-live")return null;
+  // Earlier Beta senders omitted status and reason for failed public reads.
+  if(beta && x.kind==="tool_call" && publicTools.has(q.operation) && q.outcome==="tool_error" &&
+     !Object.hasOwn(x,"diagnostic"))return {reason:"tool_error",code:0,status:0};
+  if(!object(d)||Object.keys(d).length!==3||!Number.isInteger(d.status)||typeof d.reason!=="string"||!Object.hasOwn(d,"code"))return null;
+  if(x.kind==="protocol_request" && q.operation==="other" && d.code===0){
+    if(q.outcome==="rate_limited" && d.reason==="http_rate_limit" && d.status===429)
+      return {reason:d.reason,code:0,status:429};
+    if(beta && q.outcome==="unavailable" && d.reason==="internal_error" && d.status===500)
+      return {reason:d.reason,code:0,status:500};
+  }
+  if(x.kind==="protocol_request" && q.operation==="other" && q.outcome==="protocol_error"){
+    const transport=Object.hasOwn(transportReasons,d.reason) && transportReasons[d.reason]===d.status;
+    const access=beta && d.reason==="unauthorized" && d.status===401;
+    const validCode=d.code===0 || (d.reason==="invalid_json" && d.code===-32700) ||
+      (d.reason==="invalid_message" && d.code===-32600);
+    if((transport||access) && validCode)return {reason:d.reason,code:d.code,status:d.status};
+  }
   if(x.kind==="protocol_request"&&d.status===200&&q.operation==="other"&&q.outcome==="protocol_error"&&(d.code===0||rpcCodes.has(d.code))&&(d.reason===rpcReason(d.code)||d.code===-32602&&d.reason==="invalid_params"))return {reason:d.reason,code:d.code,status:200};
   if(x.kind!=="tool_call"||d.status!==200)return null;
+  if(beta && !publicTools.has(q.operation) && q.outcome==="tool_error" && d.reason!=="tool_error")return null;
   if(q.outcome==="tool_error"&&toolReasons.has(d.reason)&&d.code===0)return {reason:d.reason,code:0,status:200};
   if(q.outcome==="protocol_error"&&d.reason==="rpc_error"&&(d.code===0||rpcCodes.has(d.code)))return {reason:"rpc_error",code:d.code,status:200};
   return null;
 }
-function diagnosticStatement(env,{domain,client,qa=false,bot=false,quality,diagnostic}){
+function diagnosticStatement(env,day,{domain,client,qa=false,bot=false,quality,diagnostic}){
   if(!diagnostic)return null;
-  return env.DB.prepare("INSERT INTO error_daily(day,domain,client,operation,traffic,reason,rpc_code,http_status,events) VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,traffic,reason,rpc_code,http_status) DO UPDATE SET events=events+1").bind(now(),domain,client,quality.operation,qa?"qa":bot?"crawler":"normal",diagnostic.reason,diagnostic.code,diagnostic.status);
+  return env.DB.prepare("INSERT INTO error_daily(day,domain,client,operation,traffic,reason,rpc_code,http_status,events) VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,traffic,reason,rpc_code,http_status) DO UPDATE SET events=events+1").bind(day,domain,client,quality.operation,qa?"qa":bot?"crawler":"normal",diagnostic.reason,diagnostic.code,diagnostic.status);
 }
-async function record(env,{domain,client,kind,success,qa=false,bot=false,install=null,account=null,quality=null,diagnostic=null}) {
+const httpMethods = new Set(["GET","HEAD","POST","DELETE","OPTIONS","PUT","PATCH"]);
+const rpcMethods = new Set(["tools/call","tools/list","ping","initialize","server/discover",
+  "resources/list","resources/templates/list","prompts/list","notifications/initialized"]);
+const bucket = (values, value) => values.has(value) ? value : value == null || value === "unknown" ? "unknown" : "other";
+
+// These are overlapping details of a failed attempt, never extra attempts or distinct people.
+// Keep only an hourly count. A verified digest participates solely in the opt-out predicate.
+function failureStatement(env, event, hour) {
+  const {domain,client,kind,quality,diagnostic,qa,bot,account,method,rpc} = event;
+  const source = qa ? "verified_qa" : bot ? "automation_hint" :
+    account?.source === "native" ? "native_account" :
+    account?.source === "linked" ? "linked_account" : "unknown";
+  const checkOptOut = source === "native_account" || source === "linked_account";
+  return env.DB.prepare(`INSERT INTO failure_hourly(
+      hour,domain,client,kind,operation,reason,http_status,rpc_code,method,rpc,evidence,events)
+    VALUES(?,?,?,?,?,?,?,?,?,?,
+      CASE WHEN EXISTS(SELECT 1 FROM account_opt_out WHERE client=? AND digest=?)
+        THEN 'unknown' ELSE ? END,1)
+    ON CONFLICT DO UPDATE SET events=events+1`).bind(
+      hour,domain,client,kind,safeOperation(quality?.operation),diagnostic?.reason ?? "unspecified",
+      diagnostic?.status ?? 0,diagnostic?.code ?? 0,bucket(httpMethods,method),bucket(rpcMethods,rpc),
+      client,checkOptOut ? account.digest : null,source);
+}
+async function record(env,event) {
+  const {domain,client,kind,success,qa=false,install=null,account=null,quality=null,diagnostic=null}=event;
+  // A signed QA request can also carry a health-check user agent. Count it only once.
+  const bot=!qa && event.bot===true;
   if (!domains.includes(domain)||!clients.includes(client)&&client!=="website"&&client!=="chatgpt-editor"&&client!=="chatgpt-editor-beta"||!kinds.includes(kind)) throw Error("invalid dimension");
-  const day=now();
+  const timestamp=new Date().toISOString(),day=timestamp.slice(0,10);
   const statements=[env.DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,domain,client,kind,qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0)];
   // Explicit opt-in only. Monthly rotation avoids indefinite cross-period identity.
   if(!qa&&!bot&&success&&kind==="tool_call"&&install){
@@ -1163,25 +1202,28 @@ async function record(env,{domain,client,kind,success,qa=false,bot=false,install
     const traffic=qa?"qa":"normal";
     statements.push(env.DB.prepare("INSERT INTO account_daily(day,domain,client,digest,source,traffic,calls) SELECT ?,?,?,?,?,?,1 WHERE NOT EXISTS (SELECT 1 FROM account_opt_out WHERE client=? AND digest=?) ON CONFLICT(day,domain,client,digest,source,traffic) DO UPDATE SET calls=calls+1").bind(day,domain,client,account.digest,account.source,traffic,client,account.digest));
   }
-  const q=qualityStatement(env,{domain,client,qa,bot,quality});if(q&&kind==="tool_call")statements.push(q);
-  const d=diagnosticStatement(env,{domain,client,qa,bot,quality,diagnostic});if(d&&["tool_call","protocol_request"].includes(kind))statements.push(d);
+  const q=qualityStatement(env,day,{domain,client,qa,bot,quality});if(q&&kind==="tool_call")statements.push(q);
+  const d=diagnosticStatement(env,day,{domain,client,qa,bot,quality,diagnostic});if(d&&["tool_call","protocol_request"].includes(kind))statements.push(d);
+  if(!success && (kind==="tool_call" || kind==="protocol_request"))
+    statements.push(failureStatement(env,event,timestamp.slice(0,13)+":00:00Z"));
   await env.DB.batch(statements);
 }
 async function stats(env,days) {
   const from=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const month=now().slice(0,7)+"-01";const since=from>month?from:month;
   const accountFrom=[from,new Date(Date.now()-34*86400000).toISOString().slice(0,10)].sort().at(-1);
-  const [daily,active,accounts,quality,feedback,errors]=await Promise.all([
+  const [daily,active,accounts,quality,feedback,errors,evidence]=await Promise.all([
     env.DB.prepare("SELECT day,domain,client,kind,attempts,successes,qa,known_bots FROM daily WHERE day>=? ORDER BY day,domain,client,kind").bind(from).all(),
     env.DB.prepare("SELECT domain,client,COUNT(*) AS active_installations,SUM(CASE WHEN days>1 THEN 1 ELSE 0 END) AS repeat_installations FROM (SELECT domain,client,digest,COUNT(DISTINCT day) AS days FROM installations WHERE day>=? GROUP BY domain,client,digest) GROUP BY domain,client").bind(since).all(),
     env.DB.prepare("SELECT domain,client,source,traffic,COUNT(DISTINCT digest) AS distinct_accounts,SUM(calls) AS account_calls FROM account_daily WHERE day>=? GROUP BY domain,client,source,traffic").bind(accountFrom).all(),
     env.DB.prepare("SELECT domain,client,operation,outcome,latency,traffic,SUM(events) AS events FROM quality_daily WHERE day>=? GROUP BY domain,client,operation,outcome,latency,traffic").bind(from).all(),
     env.DB.prepare("SELECT domain,client,purpose,rating,issue,traffic,COUNT(*) AS votes FROM feedback_vote WHERE day>=? GROUP BY domain,client,purpose,rating,issue,traffic").bind(accountFrom).all(),
-    env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all()
+    env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all(),
+    env.DB.prepare("SELECT hour,domain,client,kind,operation,reason,http_status,rpc_code,method,rpc,evidence,events FROM failure_hourly WHERE hour>=? ORDER BY hour DESC,domain,client,kind,operation,reason,evidence").bind(accountFrom+"T00:00:00Z").all()
   ]);
-  return {version:"1.2.7",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.8",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {
  const handler = {
@@ -1194,7 +1236,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.7"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.8"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -1222,7 +1264,7 @@ export function makeHandler(upstream=fetch) {
       if(!auth(req,env.INGEST_TOKEN)) return json({error:"Unauthorized"},401);
       let x;try{x=await body(req,2048);if(!x||typeof x.success!=="boolean"||x.qa!==undefined&&typeof x.qa!=="boolean")throw Error();
         const native=["chatgpt-live","chatgpt-editor-beta"].includes(x.client)&&x.domain===OSF&&accountHex(x.accountDigest)?{digest:x.accountDigest,source:"native"}:null;
-        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native,quality:validQuality(x.quality)?x.quality:null,diagnostic:nativeDiagnostic(x)});
+        await record(env,{domain:x.domain,client:x.client,kind:x.kind,success:x.success,qa:x.qa===true,bot:x.bot===true,install:x.optIn===true?x.installation:null,account:native,method:x.method,rpc:x.rpc,quality:validQuality(x.quality)?x.quality:null,diagnostic:nativeDiagnostic(x)});
         return json({ok:true},202);
       }catch{return json({error:"Invalid or unavailable record"},400);}
     }
@@ -1231,10 +1273,11 @@ export function makeHandler(upstream=fetch) {
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
     const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
     const started=Date.now();
+    const context={domain:OSF,client,qa,bot,account:claim,method:req.method};
     // Rejected transport/protocol traffic is separate from tool adoption. No raw values.
     const protocolFailure=(reason,status,code=0)=>{
       const quality={operation:"other",outcome:status===429?"rate_limited":"protocol_error",latency:safeLatency(Date.now()-started)};
-      return record(env,{domain:OSF,client,kind:"protocol_request",success:false,qa,bot,quality,diagnostic:transportDiagnostic(reason,status,code)});
+      return record(env,{...context,kind:"protocol_request",success:false,quality,diagnostic:transportDiagnostic(reason,status,code)});
     };
     const failure=(...args)=>ctx.waitUntil(protocolFailure(...args).catch(()=>{}));
     const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return json({error:message},status);};
@@ -1243,20 +1286,21 @@ export function makeHandler(upstream=fetch) {
     if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return reject("unsupported_media_type",415,"Expected JSON");
     let msg;try{msg=await body(req);}catch(e){return e?.message==="too large"?reject("oversized_message",413,"Oversized JSON"):reject("invalid_json",400,"Invalid JSON",-32700);}
     if(!object(msg))return reject("invalid_message",400,"Invalid message",-32600);
+    context.rpc=bucket(rpcMethods,msg.method);
     const actual=msg.method==="tools/call"&&msg.jsonrpc==="2.0"&&Object.hasOwn(msg,"id");
      const forwarded={"content-type":"application/json","accept":"application/json, text/event-stream"};
      for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
      // Synthetic health checks remain excluded at both gateway and upstream.
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
      let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
-     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{domain:OSF,client,kind:"tool_call",success:false,qa,bot,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
+     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{...context,kind:"tool_call",success:false,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
     const streaming = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
     const measure = ({result,problem}) => {
       if (actual) {
         const {quality,diagnostic} = diagnose(msg,response,result,Date.now()-started,problem);
-        const write = record(env,{domain:OSF,client,kind:"tool_call",success:quality.outcome==="success",
-          qa,bot,install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,
-          account:claim,quality,diagnostic});
+        const write = record(env,{...context,kind:"tool_call",success:quality.outcome==="success",
+          install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,
+          quality,diagnostic});
         return {write,diagnostic};
       }
       // Successful handshake/list/ping and notifications are not adoption.
@@ -1310,6 +1354,8 @@ export function makeHandler(upstream=fetch) {
       env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),
       env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),
       env.DB.prepare("DELETE FROM feedback_vote WHERE day<?").bind(cutoff),
+      // Daily cleanup keeps at most 35 days, including the interval to the next run.
+      env.DB.prepare("DELETE FROM failure_hourly WHERE hour<?").bind(new Date(scheduledTime-34*86400000).toISOString()),
     ]));
   }
  };
