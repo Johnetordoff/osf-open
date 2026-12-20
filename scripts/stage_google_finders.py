@@ -68,8 +68,15 @@ def make_configs(root):
         portable["suggestedPrompts"] = prompts[:3]
     if (root / "assets/icon.png").is_file():
         portable["logo"] = "assets/icon.png"
+    native_args = [validate_relative(a,root,"${PLUGIN_ROOT}") for a in args]
+    university_runtime = root / "scripts/server.mjs"
+    if (name != "finder-for-university-repositories" and
+            (root / "data/sources.json.gz").is_file() and
+            university_runtime.is_file() and
+            "--antigravity-tool-aliases" in university_runtime.read_text(encoding="utf-8")):
+        native_args.append("--antigravity-tool-aliases")
     mcp = {"mcpServers":{"r":{"command":server["command"],
-        "args":[validate_relative(a,root,"${PLUGIN_ROOT}") for a in args],"cwd":"${PLUGIN_ROOT}"}}}
+        "args":native_args,"cwd":"${PLUGIN_ROOT}"}}}
     return name, gemini, portable, mcp
 
 def stage(root, output):
@@ -95,6 +102,15 @@ def stage(root, output):
     dump(target / "gemini-extension.json", gemini)
     dump(target / "plugin.json", portable)
     dump(target / "mcp_config.json", mcp)
+    if "--antigravity-tool-aliases" in mcp["mcpServers"]["r"]["args"]:
+        note = ("\n\nGoogle compatibility: Antigravity exposes the short names "
+                "`repo_search` and `repo_record` for these same read-only actions. "
+                "Gemini CLI continues to use the canonical names; consult tools/list. "
+                "No source scope, inputs, outputs or permissions change.\n")
+        for guide in [target / "README.md", *target.glob("skills/*/SKILL.md")]:
+            if guide.is_file():
+                with guide.open("a", encoding="utf-8") as stream:
+                    stream.write(note)
     (target / "STAGING.md").write_text(
         "# Development candidate — not approved for a gallery\n\n"
         "This package keeps local stdio and the original public-source tools. "
