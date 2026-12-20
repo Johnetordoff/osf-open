@@ -7,25 +7,362 @@
 <meta property="og:title" content="Open Scholarship — Knowledge belongs in the light">
 <meta property="og:description" content="Independent research tools for the shared record of science. Explore seven repository-specific public metadata plugins.">
 <meta name="color-scheme" content="light dark">
-<title>Open Scholarship · Research plugins</title>
+<title data-i18n="title">Open Scholarship · Research plugins</title>
 <style>
 :root { color-scheme: light dark; --paper:#F7F4E9;--surface:#FFFDF6;--ink:#173A34;--muted:#465D55;--green:#244F45;--gold:#8C6429;--rule:#D5CEBC;--button:#244F45;--buttonText:#FFFFFF; }
 @media (prefers-color-scheme: dark){:root{--paper:#102A25;--surface:#173A33;--ink:#F7F4E9;--muted:#D1E0D5;--green:#8FD3BA;--gold:#E4C48A;--rule:#44655B;--button:#8FD3BA;--buttonText:#102A25;}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}h1,h2,h3{font-family:Georgia,serif;line-height:1.14;font-weight:normal;margin:0}h1{font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-.045em;max-width:12ch}h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.025em}h3{font-size:1.42rem;font-weight:bold}p{margin:.65rem 0 0}header,main,footer{max-width:1160px;padding:0 clamp(1rem,5vw,3rem);margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:1.25rem 0}.wordmark{font:bold 1.13rem Georgia,serif;letter-spacing:.02em}.masthead a{font-size:.9rem}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(1rem,6vw,4rem);align-items:end;padding:clamp(3rem,8vw,7rem) 0;border-bottom:1px solid var(--rule)}.hero-copy{max-width:50ch;color:var(--muted);font-size:1.15rem}.principle{border-inline-start:1px solid var(--rule);padding-inline-start:1.5rem}.principle strong{display:block;font:normal 1.45rem/1.3 Georgia,serif;color:var(--gold)}.principle p{color:var(--muted)}.button{background:var(--button);color:var(--buttonText);display:inline-block;border-radius:4px;padding:.8rem 1.2rem;margin-top:1.5rem;text-decoration:none;font-weight:650}.section{padding:3rem 0}.section-intro{max-width:63ch;color:var(--muted);margin-bottom:1.5rem}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.entry{display:grid;grid-template-columns:58px minmax(0,1fr);gap:1rem;background:var(--surface);padding:1.4rem;border:1px solid var(--rule);border-radius:6px}.entry img{display:block;border-radius:12px}.entry p{color:var(--muted)}.entry details{margin:.8rem 0}.entry summary{color:var(--green);font-size:.9rem;cursor:pointer}.prompt{font:italic 1rem/1.5 Georgia,serif}.link{font-weight:650;font-size:.94rem}.note{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.4rem;max-width:75ch;color:var(--muted)}footer{padding-bottom:2rem}footer div{border-top:1px solid var(--rule);padding-top:1rem;color:var(--muted);font-size:.875rem}@media(max-width:740px){.hero{grid-template-columns:1fr}.principle{border-inline-start:0;border-top:1px solid var(--rule);padding:1rem 0 0}.catalog{grid-template-columns:1fr}.entry{padding:1.1rem}}
+*{box-sizing:border-box}
+body{overflow-wrap:anywhere;margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.14;font-weight:normal;margin:0}
+h1{font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-.045em;max-width:12ch}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.025em}
+h3{font-size:1.42rem;font-weight:bold}
+p{margin:.65rem 0 0}
+header,main,footer{max-width:1160px;padding:0 clamp(1rem,5vw,3rem);margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:1.25rem 0}
+.wordmark{font:bold 1.13rem Georgia,serif;letter-spacing:.02em}
+.masthead a{font-size:.9rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,6vw,4rem);align-items:end;padding:clamp(3rem,8vw,7rem) 0;border-bottom:1px solid var(--rule)}
+.hero-copy{max-width:50ch;color:var(--muted);font-size:1.15rem}
+.principle{border-top:1px solid var(--rule);padding-top:1rem}
+.principle strong{display:block;font:normal 1.45rem/1.3 Georgia,serif;color:var(--gold)}
+.principle p{color:var(--muted)}
+.button{background:var(--button);color:var(--buttonText);display:inline-block;border-radius:4px;padding:.75rem;margin-top:1.5rem;text-decoration:none;font-weight:650}
+.section{padding:3rem 0}
+.section-intro{max-width:63ch;color:var(--muted);margin-bottom:1.5rem}
+.catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;background:var(--surface);padding:1rem;border:1px solid var(--rule);border-radius:6px}
+.entry img{display:block;border-radius:12px}
+.entry p{color:var(--muted)}
+.entry details{margin:.8rem 0}
+.entry summary{color:var(--green);font-size:.9rem;cursor:pointer}
+.prompt{font:italic 1rem/1.5 Georgia,serif}
+.link{font-weight:650;font-size:.94rem}
+.note{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.4rem;max-width:75ch;color:var(--muted)}
+footer{padding-bottom:2rem}
+footer div{border-top:1px solid var(--rule);padding-top:1rem;color:var(--muted);font-size:.875rem}
+
+.masthead>*,.hero>*,.catalog>*,.entry>*{min-inline-size:0}
+.button,.entry img{max-inline-size:100%}
+.link,.masthead a{display:inline-block;padding-block:.5rem;min-block-size:44px}
+.entry summary{padding-block:.6rem;min-block-size:44px}
+.language{max-inline-size:100%}
+.language:not([hidden]){display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.language select{font:inherit;min-inline-size:0;max-inline-size:100%;min-block-size:44px;color:var(--ink);background:var(--surface);border:1px solid var(--muted);padding:.3rem;border-radius:.25rem}
+.language select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:lang(ar) :is(h1,h2,h3,.prompt){font-family:system-ui,sans-serif;letter-spacing:normal;line-height:1.5;font-style:normal}
+@media(min-width:28em){
+  .entry{grid-template-columns:58px minmax(0,1fr);padding:1.1rem}
+  .button{padding:.8rem 1.2rem}
+}
+@media(min-width:49em){
+  .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+  .principle{border-top:0;border-inline-start:1px solid var(--rule);padding:0;padding-inline-start:1.5rem}
+  .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry{padding:1.4rem}
+}
 </style>
 </head>
 <body>
-<header><div class="masthead"><span class="wordmark">Open Scholarship</span><a href="https://github.com/Johnetordoff/osf-open">Open-source project</a></div></header>
+<header><div class="masthead"><span class="wordmark" lang="en" dir="ltr">Open Scholarship</span><a href="https://github.com/Johnetordoff/osf-open" data-i18n="project">Open-source project</a>
+<label class="language" hidden><span data-i18n="language">Language</span>
+<select id="language">
+<option value="en" lang="en">English</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="es" lang="es">Español</option>
+<option value="fr" lang="fr">Français</option>
+<option value="ru" lang="ru">Русский</option>
+<option value="zh-Hans" lang="zh-Hans">简体中文</option>
+</select></label>
+</div></header>
 <main>
-<section class="hero"><div><h1>Knowledge belongs in the light.</h1><p class="hero-copy">Independent AI research tools for the shared record of science. Discover public studies and datasets, trace persistent identifiers, and follow the evidence back to its source.</p><a class="button" href="#catalog">Explore research plugins</a></div><div class="principle"><strong>Find the record.<br>Verify the evidence.</strong><p>Designed for researchers, students, librarians and anyone pursuing a better question.</p></div></section>
-<section class="section" id="catalog"><h2>Choose your repository</h2><p class="section-intro">Seven independent tools, each focused on a specific research repository. The public source catalog is available now; ChatGPT directory availability is separate and should be confirmed before installation.</p><div class="catalog"><article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/icon-dark.png"><img src="../assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>OSF Open</h3><p>Explore projects, registrations and preprints.</p><details><summary>Example question</summary><p class="prompt">Find public OSF preprints on memory and link to their source records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/osf-open.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/osf-open-chat">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-zenodo/assets/icon-dark.png"><img src="../plugins/finder-for-zenodo/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for Zenodo</h3><p>Compare releases and cite the exact version.</p><details><summary>Example question</summary><p class="prompt">Compare two public Zenodo releases and tell me which version DOI to cite.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-zenodo/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-zenodo">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-harvard-dataverse/assets/icon-dark.png"><img src="../plugins/finder-for-harvard-dataverse/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for Harvard Dataverse</h3><p>Find published datasets and inspect reuse terms.</p><details><summary>Example question</summary><p class="prompt">Find Harvard Dataverse datasets on elections and link to their published records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-harvard-dataverse/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-harvard-dataverse">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-figshare/assets/icon-dark.png"><img src="../plugins/finder-for-figshare/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for Figshare</h3><p>Check articles, datasets, versions and licenses.</p><details><summary>Example question</summary><p class="prompt">Find public Figshare records on urban heat and check the first record’s DOI and license.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-figshare/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-figshare">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-dryad/assets/icon-dark.png"><img src="../plugins/finder-for-dryad/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for Dryad</h3><p>Discover public data behind the literature.</p><details><summary>Example question</summary><p class="prompt">Find public Dryad datasets on forest ecology and link to their records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-dryad/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-dryad">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-pangaea/assets/icon-dark.png"><img src="../plugins/finder-for-pangaea/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for PANGAEA</h3><p>Discover Earth science datasets indexed by DataCite.</p><details><summary>Example question</summary><p class="prompt">Find PANGAEA records on sea surface temperature in DataCite and include their DOI links.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pangaea/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-pangaea">View plugin source <span aria-hidden="true">↗</span></a></div></article>
-<article class="entry"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-mendeley-data/assets/icon-dark.png"><img src="../plugins/finder-for-mendeley-data/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3>Finder for Mendeley Data</h3><p>Find DataCite-indexed records and DOI metadata.</p><details><summary>Example question</summary><p class="prompt">Find Mendeley Data records about wind speed in DataCite and include DOI links.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-mendeley-data/README.md">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-mendeley-data">View plugin source <span aria-hidden="true">↗</span></a></div></article></div><p class="note"><strong>Research with confidence, not certainty.</strong> These tools read public metadata, do not change repository records, and link to original sources. Check versions, file restrictions and reuse terms at the source. They are independent software maintained by John Tordoff, not official repository products or institutional endorsements.</p><a class="button" href="https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md">Read the research plugin field guide</a></section>
-</main><footer><div>Free, independent research tools · <a href="https://github.com/Johnetordoff/osf-open/issues">Support and feedback</a> · <a href="https://github.com/Johnetordoff/osf-open/blob/main/LICENSE">MIT software license</a></div>
-<p>We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/">About the Open Scholarship Framework</a></p></footer>
+<section class="hero"><div><h1 data-i18n="headline">Knowledge belongs in the light.</h1><p class="hero-copy" data-i18n="intro">Independent AI research tools for the shared record of science. Discover public studies and datasets, trace persistent identifiers, and follow the evidence back to its source.</p><a class="button" href="#catalog" data-i18n="explore">Explore research plugins</a></div><div class="principle"><strong><span data-i18n="find">Find the record.</span><br><span data-i18n="verify">Verify the evidence.</span></strong><p data-i18n="audience">Designed for researchers, students, librarians and anyone pursuing a better question.</p></div></section>
+<section class="section" id="catalog"><h2 data-i18n="choose">Choose your repository</h2><p class="section-intro" data-i18n="status">Seven independent tools, each focused on a specific research repository. The public source catalog is available now. ChatGPT directory availability is separate and should be confirmed before installation.</p><div class="catalog">
+<article class="entry" data-tool="osf"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/icon-dark.png"><img src="../assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">OSF Open</h3><p data-i18n="osf">Explore projects, registrations and preprints.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="osfPrompt">Find public OSF preprints on memory and link to their source records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/osf-open.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/osf-open-chat"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="zenodo"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-zenodo/assets/icon-dark.png"><img src="../plugins/finder-for-zenodo/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for Zenodo</h3><p data-i18n="zenodo">Compare releases and cite the exact version.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="zenodoPrompt">Compare two public Zenodo releases and tell me which version DOI to cite.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-zenodo/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-zenodo"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="harvard"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-harvard-dataverse/assets/icon-dark.png"><img src="../plugins/finder-for-harvard-dataverse/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for Harvard Dataverse</h3><p data-i18n="harvard">Find published datasets and inspect reuse terms.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="harvardPrompt">Find Harvard Dataverse datasets on elections and link to their published records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-harvard-dataverse/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-harvard-dataverse"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="figshare"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-figshare/assets/icon-dark.png"><img src="../plugins/finder-for-figshare/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for Figshare</h3><p data-i18n="figshare">Check articles, datasets, versions and licenses.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="figsharePrompt">Find public Figshare records on urban heat and check the first record’s DOI and license.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-figshare/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-figshare"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="dryad"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-dryad/assets/icon-dark.png"><img src="../plugins/finder-for-dryad/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for Dryad</h3><p data-i18n="dryad">Discover public data behind the literature.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="dryadPrompt">Find public Dryad datasets on forest ecology and link to their records.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-dryad/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-dryad"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="pangaea"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-pangaea/assets/icon-dark.png"><img src="../plugins/finder-for-pangaea/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for PANGAEA</h3><p data-i18n="pangaea">Discover Earth science datasets indexed by DataCite.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="pangaeaPrompt">Find PANGAEA records on sea surface temperature in DataCite and include their DOI links.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-pangaea/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-pangaea"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="entry" data-tool="mendeley"><picture><source media="(prefers-color-scheme: dark)" srcset="../plugins/finder-for-mendeley-data/assets/icon-dark.png"><img src="../plugins/finder-for-mendeley-data/assets/icon.png" alt="" width="58" height="58" loading="lazy"></picture><div><h3 lang="en" dir="ltr">Finder for Mendeley Data</h3><p data-i18n="mendeley">Find DataCite-indexed records and DOI metadata.</p><details><summary data-i18n="question">Example question</summary><p class="prompt" data-i18n="mendeleyPrompt">Find Mendeley Data records about wind speed in DataCite and include DOI links.</p></details><a class="link" href="https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-mendeley-data/README.md" data-i18n="guide">Field guide</a> · <a class="link" href="https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-mendeley-data"><span data-i18n="source">View plugin source</span> <span aria-hidden="true">↗</span></a></div></article></div>
+<p class="note"><strong data-i18n="caution">Check the original record.</strong> <span data-i18n="notice">These tools read public metadata, do not change repository records, and link to original sources. Check versions, file restrictions and reuse terms at the source. They are independent software maintained by John Tordoff, not official repository products or institutional endorsements.</span></p><a class="button" href="https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md" data-i18n="overview">Read the research plugin field guide</a></section>
+</main><footer><div><span data-i18n="tagline">Free, independent research tools</span> · <a href="https://github.com/Johnetordoff/osf-open/issues" data-i18n="support">Support and feedback</a> · <a href="https://github.com/Johnetordoff/osf-open/blob/main/LICENSE" data-i18n="license">MIT software license</a></div>
+<p id="independence"><span data-i18n="independence">We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative.</span> <a href="https://openscholarshipframework.org/about/">About the Open Scholarship Framework</a></p></footer>
+<script type="application/json" id="translations">
+{
+  "ar": {
+    "title": "Open Scholarship · إضافات البحث العلمي",
+    "project": "مشروع مفتوح المصدر",
+    "language": "اللغة",
+    "headline": "المعرفة حق للجميع.",
+    "intro": "أدوات بحث مستقلة تستخدم الذكاء الاصطناعي لاستكشاف الإنتاج العلمي المشترك. ابحث عن الدراسات ومجموعات البيانات المتاحة للجمهور، وتتبّع المعرّفات الدائمة، وارجع إلى مصادر الأدلة.",
+    "explore": "استكشف إضافات البحث",
+    "find": "اعثر على السجل.",
+    "verify": "تحقّق من الأدلة.",
+    "audience": "للباحثين والطلاب وأمناء المكتبات ولكل من يسعى إلى طرح أسئلة أفضل.",
+    "choose": "اختر مستودعًا",
+    "status": "سبع أدوات مستقلة تتخصص كل منها في مستودع بحثي واحد. فهرس الشيفرة المصدرية متاح للجميع. تحقّق بشكل منفصل من توفّر الإضافة في دليل ChatGPT قبل التثبيت.",
+    "osf": "استكشف المشاريع والتسجيلات والمسودات البحثية قبل النشر.",
+    "question": "مثال على سؤال",
+    "osfPrompt": "ابحث عن المسودات البحثية العامة حول الذاكرة على OSF وأدرج روابط لسجلاتها الأصلية.",
+    "guide": "دليل الاستخدام",
+    "source": "عرض شفرة الإضافة",
+    "zenodo": "قارن الإصدارات واستشهد بالإصدار المحدد.",
+    "zenodoPrompt": "قارن بين إصدارين متاحين للجمهور على Zenodo وحدد معرّف DOI الخاص بالإصدار الذي ينبغي أن أستشهد به.",
+    "harvard": "ابحث عن مجموعات البيانات المنشورة وراجع شروط إعادة استخدامها.",
+    "harvardPrompt": "ابحث في Harvard Dataverse عن مجموعات بيانات تتناول الانتخابات وأدرج روابط لسجلاتها المنشورة.",
+    "figshare": "راجع المقالات ومجموعات البيانات والإصدارات والتراخيص.",
+    "figsharePrompt": "ابحث في Figshare عن سجلات عامة حول الحرارة في المدن، وتحقّق من معرّف DOI والترخيص للسجل الأول.",
+    "dryad": "اكتشف البيانات العامة التي تستند إليها الأبحاث المنشورة.",
+    "dryadPrompt": "ابحث في Dryad عن مجموعات بيانات عامة حول بيئة الغابات وأدرج روابط لسجلاتها.",
+    "pangaea": "اكتشف مجموعات بيانات علوم الأرض المفهرسة في DataCite.",
+    "pangaeaPrompt": "ابحث في DataCite عن سجلات PANGAEA حول درجة حرارة سطح البحر وأدرج روابط DOI الخاصة بها.",
+    "mendeley": "ابحث عن السجلات المفهرسة في DataCite والبيانات الوصفية لمعرّفات DOI.",
+    "mendeleyPrompt": "ابحث في DataCite عن سجلات Mendeley Data المتعلقة بسرعة الرياح وأدرج روابط DOI.",
+    "caution": "راجع السجل الأصلي.",
+    "notice": "تقرأ هذه الأدوات البيانات الوصفية العامة وتوفّر روابط للمصادر الأصلية دون تعديل سجلات المستودعات. تحقّق من الإصدارات والقيود على الملفات وشروط إعادة الاستخدام لدى المصدر. يتولى John Tordoff صيانة هذه الأدوات المستقلة. وهي ليست منتجات رسمية للمستودعات ولا تحظى بتأييد مؤسسي.",
+    "overview": "اقرأ دليل استخدام إضافات البحث",
+    "tagline": "أدوات بحث مجانية ومستقلة",
+    "support": "الدعم والملاحظات",
+    "license": "رخصة MIT للبرمجيات",
+    "independence": "نحن مستقلون عن Center for Open Science (COS). لا يدير المركز هذه المبادرة ولا يزكّيها.",
+    "about": "نبذة عن Open Scholarship Framework"
+  },
+  "de": {
+    "title": "Open Scholarship · Forschungsplugins",
+    "project": "Open-Source-Projekt",
+    "language": "Sprache",
+    "headline": "Wissen gehört ans Licht.",
+    "intro": "Unabhängige KI-Werkzeuge für die gemeinsame wissenschaftliche Arbeit. Finden Sie öffentliche Studien und Datensätze, folgen Sie dauerhaften Kennungen und prüfen Sie die Belege an der Quelle.",
+    "explore": "Forschungsplugins entdecken",
+    "find": "Eintrag finden.",
+    "verify": "Belege prüfen.",
+    "audience": "Für Forschende, Studierende, Bibliotheksfachleute und alle, die bessere Fragen stellen wollen.",
+    "choose": "Repositorium auswählen",
+    "status": "Sieben unabhängige Werkzeuge für jeweils ein Forschungsrepositorium. Der Quellcode ist öffentlich zugänglich. Prüfen Sie vor der Installation gesondert, ob das Plugin im ChatGPT-Verzeichnis verfügbar ist.",
+    "osf": "Projekte, Registrierungen und Preprints erkunden.",
+    "question": "Beispielfrage",
+    "osfPrompt": "Finde öffentliche OSF-Preprints zum Gedächtnis und verlinke die Originaleinträge.",
+    "guide": "Leitfaden",
+    "source": "Plugin-Quellcode ansehen",
+    "zenodo": "Versionen vergleichen und die genaue Fassung zitieren.",
+    "zenodoPrompt": "Vergleiche zwei öffentliche Versionen auf Zenodo und nenne mir die zu zitierende Versions-DOI.",
+    "harvard": "Veröffentlichte Datensätze finden und Bedingungen für die Nachnutzung prüfen.",
+    "harvardPrompt": "Finde Datensätze zu Wahlen in Harvard Dataverse und verlinke die veröffentlichten Einträge.",
+    "figshare": "Artikel, Datensätze, Versionen und Lizenzen prüfen.",
+    "figsharePrompt": "Finde öffentliche Einträge zur Hitze in Städten auf Figshare und prüfe DOI und Lizenz des ersten Eintrags.",
+    "dryad": "Öffentliche Daten zu Fachpublikationen entdecken.",
+    "dryadPrompt": "Finde öffentliche Dryad-Datensätze zur Waldökologie und verlinke die Einträge.",
+    "pangaea": "Von DataCite indexierte geowissenschaftliche Datensätze entdecken.",
+    "pangaeaPrompt": "Finde PANGAEA-Einträge zur Meeresoberflächentemperatur in DataCite und gib die DOI-Links an.",
+    "mendeley": "In DataCite indexierte Einträge und DOI-Metadaten finden.",
+    "mendeleyPrompt": "Finde in DataCite Einträge von Mendeley Data zur Windgeschwindigkeit und gib die DOI-Links an.",
+    "caution": "Prüfen Sie den Originaleintrag.",
+    "notice": "Diese Werkzeuge lesen öffentliche Metadaten, verändern keine Einträge und verlinken die Originalquellen. Prüfen Sie dort Versionen, Dateibeschränkungen und Nutzungsbedingungen. John Tordoff betreut diese unabhängige Software. Sie ist weder ein offizielles Produkt der Repositorien noch eine institutionelle Empfehlung.",
+    "overview": "Leitfaden für Forschungsplugins lesen",
+    "tagline": "Kostenlose unabhängige Forschungswerkzeuge",
+    "support": "Hilfe und Feedback",
+    "license": "MIT-Softwarelizenz",
+    "independence": "Wir sind unabhängig vom Center for Open Science (COS). COS betreibt diese Initiative nicht und spricht keine Empfehlung für sie aus.",
+    "about": "Über das Open Scholarship Framework"
+  },
+  "zh-Hans": {
+    "title": "Open Scholarship · 科研插件",
+    "project": "开源项目",
+    "language": "语言",
+    "headline": "让知识走到阳光下。",
+    "intro": "借助独立的人工智能科研工具，探索共享的科学成果。查找公开研究和数据集，追踪持久标识符，回到原始来源核实证据。",
+    "explore": "探索科研插件",
+    "find": "找到记录。",
+    "verify": "核实证据。",
+    "audience": "为研究人员、学生、图书馆员和所有想要提出更好问题的人而设计。",
+    "choose": "选择存储库",
+    "status": "七款独立工具，每款对应一个科研存储库。源代码目录现已公开。安装前，请另行确认相应插件是否已在 ChatGPT 目录中上架。",
+    "osf": "探索项目、注册记录和预印本。",
+    "question": "示例问题",
+    "osfPrompt": "请在 OSF 上查找有关记忆的公开预印本，并提供原始记录的链接。",
+    "guide": "使用指南",
+    "source": "查看插件源代码",
+    "zenodo": "比较不同版本，准确引用相应版本。",
+    "zenodoPrompt": "请比较 Zenodo 上的两个公开版本，告诉我应该引用哪个版本的 DOI。",
+    "harvard": "查找已发布的数据集并检查再利用条款。",
+    "harvardPrompt": "请在 Harvard Dataverse 中查找关于选举的数据集，并提供已发布记录的链接。",
+    "figshare": "查看文章、数据集、版本和许可协议。",
+    "figsharePrompt": "请在 Figshare 中查找有关城市高温的公开记录，并核实第一条记录的 DOI 和许可协议。",
+    "dryad": "探索文献背后的公开数据。",
+    "dryadPrompt": "请在 Dryad 中查找森林生态学相关的公开数据集，并提供记录链接。",
+    "pangaea": "探索 DataCite 收录的地球科学数据集。",
+    "pangaeaPrompt": "请在 DataCite 中查找 PANGAEA 关于海表温度的记录，并提供 DOI 链接。",
+    "mendeley": "查找 DataCite 收录的记录及 DOI 元数据。",
+    "mendeleyPrompt": "请在 DataCite 中查找 Mendeley Data 关于风速的记录，并提供 DOI 链接。",
+    "caution": "核对原始记录。",
+    "notice": "这些工具读取公开元数据、提供原始来源的链接，不会更改存储库记录。请在来源网站核实版本、文件访问限制和再利用条款。这些工具是由 John Tordoff 维护的独立软件，并非存储库的官方产品，也不代表机构的认可。",
+    "overview": "阅读科研插件使用指南",
+    "tagline": "免费、独立的科研工具",
+    "support": "支持与反馈",
+    "license": "MIT 软件许可证",
+    "independence": "我们独立于 Center for Open Science（COS）。本项目并非由 COS 运营，也未获其认可。",
+    "about": "关于 Open Scholarship Framework"
+  },
+  "es": {
+    "title": "Open Scholarship · Complementos de investigación",
+    "project": "Proyecto de código abierto",
+    "language": "Idioma",
+    "headline": "El conocimiento merece salir a la luz.",
+    "intro": "Herramientas de IA independientes para explorar el conocimiento científico compartido. Descubre estudios y conjuntos de datos públicos, rastrea identificadores persistentes y consulta las fuentes originales.",
+    "explore": "Explorar los complementos",
+    "find": "Encuentra el registro.",
+    "verify": "Verifica las pruebas.",
+    "audience": "Para investigadores, estudiantes, bibliotecarios y cualquier persona que busque formular mejores preguntas.",
+    "choose": "Elige un repositorio",
+    "status": "Siete herramientas independientes, cada una centrada en un repositorio de investigación. El catálogo de código fuente ya es público. Antes de instalar un complemento, comprueba por separado si está disponible en el directorio de ChatGPT.",
+    "osf": "Explora proyectos, registros y prepublicaciones.",
+    "question": "Pregunta de ejemplo",
+    "osfPrompt": "Busca prepublicaciones públicas sobre la memoria en OSF e incluye enlaces a sus registros originales.",
+    "guide": "Guía de uso",
+    "source": "Ver el código fuente",
+    "zenodo": "Compara versiones y cita la versión exacta.",
+    "zenodoPrompt": "Compara dos versiones públicas de Zenodo y dime qué DOI de versión debo citar.",
+    "harvard": "Busca conjuntos de datos publicados y consulta sus condiciones de reutilización.",
+    "harvardPrompt": "Busca conjuntos de datos sobre elecciones en Harvard Dataverse e incluye enlaces a sus registros publicados.",
+    "figshare": "Comprueba artículos, conjuntos de datos, versiones y licencias.",
+    "figsharePrompt": "Busca registros públicos sobre el calor urbano en Figshare y comprueba el DOI y la licencia del primer registro.",
+    "dryad": "Descubre los datos públicos que sustentan las publicaciones científicas.",
+    "dryadPrompt": "Busca conjuntos de datos públicos sobre ecología forestal en Dryad y enlaza sus registros.",
+    "pangaea": "Descubre conjuntos de datos de ciencias de la Tierra indexados en DataCite.",
+    "pangaeaPrompt": "Busca en DataCite registros de PANGAEA sobre la temperatura de la superficie del mar e incluye los enlaces DOI.",
+    "mendeley": "Encuentra registros indexados en DataCite y metadatos de DOI.",
+    "mendeleyPrompt": "Busca en DataCite registros de Mendeley Data sobre la velocidad del viento e incluye los enlaces DOI.",
+    "caution": "Comprueba el registro original.",
+    "notice": "Estas herramientas leen metadatos públicos, enlazan las fuentes originales y no modifican los registros. Comprueba las versiones, las restricciones de los archivos y las condiciones de reutilización en la fuente. John Tordoff mantiene este software independiente. No es un producto oficial de los repositorios ni cuenta con su aval institucional.",
+    "overview": "Leer la guía de los complementos de investigación",
+    "tagline": "Herramientas de investigación gratuitas e independientes",
+    "support": "Ayuda y comentarios",
+    "license": "Licencia de software MIT",
+    "independence": "Somos independientes del Center for Open Science (COS). El COS no gestiona ni avala esta iniciativa.",
+    "about": "Acerca de Open Scholarship Framework"
+  },
+  "fr": {
+    "title": "Open Scholarship · Extensions de recherche",
+    "project": "Projet à code source ouvert",
+    "language": "Langue",
+    "headline": "Le savoir mérite la lumière.",
+    "intro": "Des outils indépendants qui utilisent l’IA pour explorer les connaissances scientifiques communes. Trouvez des études et des jeux de données publics, suivez les identifiants pérennes et remontez aux sources.",
+    "explore": "Découvrir les extensions",
+    "find": "Trouvez la notice.",
+    "verify": "Vérifiez les preuves.",
+    "audience": "Pour les scientifiques, les étudiants, les bibliothécaires et toutes les personnes qui souhaitent poser de meilleures questions.",
+    "choose": "Choisissez votre entrepôt",
+    "status": "Sept outils indépendants, chacun consacré à un entrepôt de recherche. Le catalogue du code source est public. Avant toute installation, vérifiez séparément la disponibilité de l’extension dans le répertoire de ChatGPT.",
+    "osf": "Explorez les projets, les enregistrements et les prépublications.",
+    "question": "Exemple de question",
+    "osfPrompt": "Trouve des prépublications publiques sur la mémoire dans OSF et ajoute les liens vers leurs notices originales.",
+    "guide": "Guide pratique",
+    "source": "Voir le code source",
+    "zenodo": "Comparez les versions et citez la version exacte.",
+    "zenodoPrompt": "Compare deux versions publiques sur Zenodo et indique le DOI de la version à citer.",
+    "harvard": "Trouvez les jeux de données publiés et vérifiez leurs conditions de réutilisation.",
+    "harvardPrompt": "Trouve dans Harvard Dataverse des jeux de données sur les élections et ajoute les liens vers leurs notices publiées.",
+    "figshare": "Vérifiez les articles, les jeux de données, les versions et les licences.",
+    "figsharePrompt": "Trouve dans Figshare des notices publiques sur la chaleur en ville et vérifie le DOI et la licence de la première.",
+    "dryad": "Découvrez les données publiques qui étayent les travaux publiés.",
+    "dryadPrompt": "Trouve des jeux de données publics sur l’écologie forestière dans Dryad et ajoute les liens vers leurs notices.",
+    "pangaea": "Découvrez les jeux de données en sciences de la Terre indexés dans DataCite.",
+    "pangaeaPrompt": "Trouve dans DataCite les notices de PANGAEA sur la température à la surface de la mer et ajoute leurs liens DOI.",
+    "mendeley": "Trouvez les notices indexées par DataCite et les métadonnées des DOI.",
+    "mendeleyPrompt": "Trouve dans DataCite les notices de Mendeley Data sur la vitesse du vent et ajoute les liens DOI.",
+    "caution": "Consultez la notice d’origine.",
+    "notice": "Ces outils lisent les métadonnées publiques et renvoient aux sources d’origine sans modifier les notices des entrepôts. Vérifiez les versions, les restrictions d’accès aux fichiers et les conditions de réutilisation à la source. John Tordoff assure la maintenance de ces logiciels indépendants. Il ne s’agit pas de produits officiels des entrepôts et ils ne bénéficient d’aucun soutien institutionnel.",
+    "overview": "Consulter le guide des extensions de recherche",
+    "tagline": "Outils de recherche gratuits et indépendants",
+    "support": "Aide et commentaires",
+    "license": "Licence logicielle MIT",
+    "independence": "Nous sommes indépendants du Center for Open Science (COS). Le COS ne dirige pas cette initiative et ne lui accorde pas son aval.",
+    "about": "À propos d’Open Scholarship Framework"
+  },
+  "ru": {
+    "title": "Open Scholarship · Плагины для исследований",
+    "project": "Проект с открытым исходным кодом",
+    "language": "Язык",
+    "headline": "Знания должны быть открыты.",
+    "intro": "Независимые инструменты с ИИ для работы с научными материалами. Находите открытые исследования и наборы данных, отслеживайте постоянные идентификаторы и проверяйте доказательства по первоисточникам.",
+    "explore": "Посмотреть плагины",
+    "find": "Найдите запись.",
+    "verify": "Проверьте доказательства.",
+    "audience": "Для исследователей, студентов, библиотекарей и всех, кто хочет точнее сформулировать вопрос.",
+    "choose": "Выберите репозиторий",
+    "status": "Семь независимых инструментов для работы с разными научными репозиториями. Каталог исходного кода уже открыт. Перед установкой отдельно проверьте доступность плагина в каталоге ChatGPT.",
+    "osf": "Исследуйте проекты, регистрации и препринты.",
+    "question": "Пример вопроса",
+    "osfPrompt": "Найди в OSF открытые препринты о памяти и дай ссылки на исходные записи.",
+    "guide": "Руководство",
+    "source": "Открыть исходный код",
+    "zenodo": "Сравнивайте версии и ссылайтесь на нужную версию.",
+    "zenodoPrompt": "Сравни две открытые версии в Zenodo и укажи DOI той версии, на которую нужно сослаться.",
+    "harvard": "Найдите опубликованные наборы данных и изучите условия повторного использования.",
+    "harvardPrompt": "Найди в Harvard Dataverse наборы данных о выборах и дай ссылки на опубликованные записи.",
+    "figshare": "Проверяйте статьи, наборы данных, версии и лицензии.",
+    "figsharePrompt": "Найди в Figshare открытые записи о жаре в городах и проверь DOI и лицензию первой записи.",
+    "dryad": "Найдите открытые данные, лежащие в основе публикаций.",
+    "dryadPrompt": "Найди в Dryad открытые наборы данных об экологии леса и дай ссылки на записи.",
+    "pangaea": "Найдите наборы данных по наукам о Земле, проиндексированные в DataCite.",
+    "pangaeaPrompt": "Найди в DataCite записи PANGAEA о температуре поверхности моря и добавь ссылки DOI.",
+    "mendeley": "Ищите записи в индексе DataCite и метаданные DOI.",
+    "mendeleyPrompt": "Найди в DataCite записи Mendeley Data о скорости ветра и добавь ссылки DOI.",
+    "caution": "Проверьте исходную запись.",
+    "notice": "Эти инструменты читают открытые метаданные и дают ссылки на первоисточники, не изменяя записи репозиториев. Проверяйте версии, ограничения доступа к файлам и условия использования в первоисточнике. Это независимое ПО поддерживает Джон Тордофф. Оно не является официальным продуктом репозиториев и не подразумевает одобрения со стороны организаций.",
+    "overview": "Прочитать руководство по плагинам для исследований",
+    "tagline": "Бесплатные независимые инструменты для исследований",
+    "support": "Помощь и отзывы",
+    "license": "Лицензия MIT",
+    "independence": "Мы независимы от Center for Open Science (COS). COS не управляет этой инициативой и не выступает в её поддержку.",
+    "about": "Об Open Scholarship Framework"
+  }
+}
+</script>
+<script>
+(() => {
+  const picker = document.getElementById("language");
+  const copy = JSON.parse(document.getElementById("translations").textContent);
+  const about = document.querySelector("#independence a");
+  about.dataset.i18n = "about";
+  const nodes = document.querySelectorAll("[data-i18n]");
+  copy.en = Object.fromEntries(Array.from(nodes, el => [el.dataset.i18n, el.textContent]));
+
+  function preferred(languages) {
+    for (const language of languages) {
+      const base = language.toLowerCase().split("-")[0];
+      if (base === "zh") {
+        if (!/-(hant|hk|mo|tw)(-|$)/i.test(language)) return "zh-Hans";
+      } else if (Object.hasOwn(copy, base)) {
+        return base;
+      }
+    }
+    return "en";
+  }
+
+  function render(code) {
+    const strings = copy[code];
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    for (const el of nodes) el.textContent = strings[el.dataset.i18n];
+    about.pathname = ["es", "fr"].includes(code) ? "/" + code + "/about/" : "/about/";
+    picker.value = code;
+  }
+
+  picker.addEventListener("change", () => render(picker.value));
+  render(preferred(navigator.languages || [navigator.language]));
+  picker.closest("label").hidden = false;
+})();
+</script>
 </body>
 </html>
