@@ -1,0 +1,170 @@
+{
+  "uri": {
+    "http": 200,
+    "url": "https://digitalcommons.uri.edu/do/oai/?verb=ListRecords&metadataPrefix=oai_dc&set=publication%3Atheses",
+    "records": 100,
+    "sample": [
+      {
+        "id": "oai:digitalcommons.uri.edu:ma_etds-1025",
+        "sets": [
+          "publication:theses",
+          "publication:ma_rpts",
+          "publication:cels",
+          "publication:ma_etds"
+        ],
+        "title": "Traditional Small Craft: Motivations for Renewed Interest",
+        "links": [
+          "https://digitalcommons.uri.edu/ma_etds/25",
+          "https://digitalcommons.uri.edu/context/ma_etds/article/1025/viewcontent/Boragine__1982__D_.pdf"
+        ]
+      },
+      {
+        "id": "oai:digitalcommons.uri.edu:ma_etds-1028",
+        "sets": [
+          "publication:theses",
+          "publication:ma_rpts",
+          "publication:cels",
+          "publication:ma_etds"
+        ],
+        "title": "A Study of the Second and Third Committees of the Third United Nations Conference on the Law of the Sea",
+        "links": [
+          "https://digitalcommons.uri.edu/ma_etds/28",
+          "https://digitalcommons.uri.edu/context/ma_etds/article/1028/viewcontent/Bridgman__1977__D_.pdf"
+        ]
+      },
+      {
+        "id": "oai:digitalcommons.uri.edu:ma_etds-1029",
+        "sets": [
+          "publication:theses",
+          "publication:ma_rpts",
+          "publication:cels",
+          "publication:ma_etds"
+        ],
+        "title": "A National Approach for Marine Scientific Research in Exclusive Economic Zones",
+        "links": [
+          "https://digitalcommons.uri.edu/ma_etds/29",
+          "https://digitalcommons.uri.edu/context/ma_etds/article/1029/viewcontent/Brillat__1978__D_.pdf"
+        ]
+      },
+      {
+        "id": "oai:digitalcommons.uri.edu:ma_etds-1036",
+        "sets": [
+          "publication:theses",
+          "publication:ma_rpts",
+          "publication:cels",
+          "publication:ma_etds"
+        ],
+        "title": "A Survey of Recreational Boating in Newport Harbor",
+        "links": [
+          "https://digitalcommons.uri.edu/ma_etds/35",
+          "https://digitalcommons.uri.edu/context/ma_etds/article/1036/viewcontent/Burrage__1983.pdf"
+        ]
+      },
+      {
+        "id": "oai:digitalcommons.uri.edu:ma_etds-1037",
+        "sets": [
+          "publication:theses",
+          "publication:ma_rpts",
+          "publication:cels",
+          "publication:ma_etds"
+        ],
+        "title": "The Effects of Regulation on Aquaculture Development",
+        "links": [
+          "https://digitalcommons.uri.edu/ma_etds/36",
+          "https://digitalcommons.uri.edu/context/ma_etds/article/1037/viewcontent/Busby__1984.pdf"
+        ]
+      }
+    ],
+    "term_of_matches": 70,
+    "provider_error": null
+  },
+  "washu": {
+    "http": 200,
+    "url": "https://repository.library.washu.edu/do/oai/?verb=ListRecords&metadataPrefix=oai_dc&set=publication%3Aetd",
+    "records": 100,
+    "sample": [
+      {
+        "id": "oai:repository.library.washu.edu:law_etds-1001",
+        "sets": [
+          "publication:law",
+          "publication:etds",
+          "publication:etd",
+          "publication:student_pub",
+          "publication:schools",
+          "publication:law_etds"
+        ],
+        "title": "International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues",
+        "links": [
+          "https://repository.library.washu.edu/law_etds/2",
+          "https://repository.library.washu.edu/context/law_etds/article/1001/viewcontent/021_00002.pdf"
+        ]
+      },
+      {
+        "id": "oai:repository.library.washu.edu:law_etds-1012",
+        "sets": [
+          "publication:law",
+          "publication:etds",
+          "publication:etd",
+          "publication:student_pub",
+          "publication:schools",
+          "publication:law_etds"
+        ],
+        "title": "The Twilight Zone of International Refugee Law: The Problems of North Korean Escapees",
+        "links": [
+          "https://repository.library.washu.edu/law_etds/13",
+          "https://repository.library.washu.edu/context/law_etds/article/1012/viewcontent/021_00014.pdf"
+        ]
+      },
+      {
+        "id": "oai:repository.library.washu.edu:law_etds-1000",
+        "sets": [
+          "publication:law",
+          "publication:etds",
+          "publication:etd",
+          "publication:student_pub",
+          "publication:schools",
+          "publication:law_etds"
+        ],
+        "title": "The Interface Between Intellectual Property Law and Competition: A New Commercial Law for a Balanced Use of Information in Korea",
+        "links": [
+          "https://repository.library.washu.edu/law_etds/1",
+          "https://repository.library.washu.edu/context/law_etds/article/1000/viewcontent/021_00001.pdf"
+        ]
+      },
+      {
+        "id": "oai:repository.library.washu.edu:law_etds-1011",
+        "sets": [
+          "publication:law",
+          "publication:etds",
+          "publication:etd",
+          "publication:student_pub",
+          "publication:schools",
+          "publication:law_etds"
+        ],
+        "title": "Competitive Self-Regulation: A Model for Regulating Alternative Medicine Practitioners",
+        "links": [
+          "https://repository.library.washu.edu/law_etds/12",
+          "https://repository.library.washu.edu/context/law_etds/article/1011/viewcontent/021_00013.pdf"
+        ]
+      },
+      {
+        "id": "oai:repository.library.washu.edu:law_etds-1004",
+        "sets": [
+          "publication:law",
+          "publication:etds",
+          "publication:etd",
+          "publication:student_pub",
+          "publication:schools",
+          "publication:law_etds"
+        ],
+        "title": "The New Partnership for Africa's Development and the Africa Peer Review Mechanism: A Means of Good Goverance and Development?: the Ghana Case",
+        "links": [
+          "https://repository.library.washu.edu/law_etds/5",
+          "https://repository.library.washu.edu/context/law_etds/article/1004/viewcontent/021_00006.pdf"
+        ]
+      }
+    ],
+    "term_of_matches": 63,
+    "provider_error": null
+  }
+}
