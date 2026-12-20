@@ -23,6 +23,14 @@ test("production bundle discovery and failure/recovery use local dispatcher, not
  }
  writes.length=0;const good=await search({kind:"project",query:"fixture",limit:1});assert.equal(good.body.result.isError,false);assert.equal(writes.some(x=>x.sql.includes("error_daily")),false);
 });
+test("private title text never reaches OSF, the response or diagnostics", async t => {
+  const send = t.mock.method(globalThis, "fetch", async () => Response.json({data: []}));
+  writes.length = 0;
+  const response = await search({kind:"project", query:"API-Key: synthetic-private-value"});
+  assert.equal(response.body.result.isError, true);
+  assert.equal(send.mock.callCount(), 0);
+  assert.doesNotMatch(JSON.stringify([response, writes]), /synthetic-private-value/);
+});
 test("Codex unknown tool error is actionable without storing its name, then discovered fetch succeeds",async t=>{
  writes.length=0;
  const unknown=await call("tools/call",{name:"unknown-private-fixture",arguments:{}},1,"codex");
