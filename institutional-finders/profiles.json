@@ -1,0 +1,38 @@
+{
+  "yale-dataverse": {
+    "key": "yale_dataverse",
+    "name": "Yale Dataverse",
+    "origin": "https://dataverse.yale.edu",
+    "prefix": "10.60600",
+    "kind": "dataverse",
+    "example": "10.60600/YU/7XU4QB",
+    "evidence": "https://dataverse.yale.edu/dataset.xhtml?persistentId=doi%3A10.60600%2FYU%2F7XU4QB",
+    "slug": "finder-for-yale-dataverse",
+    "title": "Finder for Yale Dataverse",
+    "idHelp": "A public Yale Dataverse DOI beginning 10.60600/; DOI or DOI resolver link."
+  },
+  "ucla-dataverse": {
+    "key": "ucla_dataverse",
+    "name": "UCLA Dataverse",
+    "origin": "https://dataverse.ucla.edu",
+    "prefix": "10.25346",
+    "kind": "dataverse",
+    "example": "10.25346/S6/ZSW7UN",
+    "evidence": "https://www.library.ucla.edu/help/services-resources/ucla-dataverse/",
+    "slug": "finder-for-ucla-dataverse",
+    "title": "Finder for UCLA Dataverse",
+    "idHelp": "A public UCLA Dataverse DOI beginning 10.25346/; DOI or DOI resolver link."
+  },
+  "caltechdata": {
+    "key": "caltechdata",
+    "name": "CaltechDATA",
+    "origin": "https://data.caltech.edu",
+    "kind": "invenio",
+    "example": "872we-3hn80",
+    "evidence": "https://data.caltech.edu/records/872we-3hn80",
+    "slug": "finder-for-caltechdata",
+    "title": "Finder for CaltechDATA",
+    "idHelp": "A public CaltechDATA InvenioRDM record ID, for example 872we-3hn80."
+  }
+}
+
