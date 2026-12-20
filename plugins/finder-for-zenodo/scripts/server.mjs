@@ -362,7 +362,7 @@ async function invoke(tool,args){
   }
   let draft;
   if(name==='edit_draft_zenodo'){
-    try{draft=prepareDraft(args.changes);}catch{fail('Use only allowed bounded draft fields. DOI, source, access and license are immutable.');}
+    try{draft=prepareDraft(args.changes);}catch{fail('Use public text in editable draft fields only. Remove credentials, signed links and email addresses. DOI, source, access and license are immutable.');}
   }
   const id=recordId(args.record),hit=await readZenodoRecord(id,args.refresh),v=hit.value.view;
   if(name==='inspect_zenodo_record')return {record:v,checks:checks(v,id),lookup:hit.lookup};

@@ -3,6 +3,7 @@ import json
 import subprocess
 from urllib.parse import quote
 
+from check_finder_workflows import CASES
 from repository_finders import FINDERS, ROOT
 
 QUERIES = (
@@ -11,6 +12,14 @@ QUERIES = (
     "private-fixture@example.invalid", "https://example.invalid/private-fixture",
     "X-Amz-Signature=private-fixture",
 )
+DRAFT_CASES = (
+    {"notes": "client_secret=private-fixture"},
+    {"publisher": "view-only: private-fixture"},
+    {"title": "https://example.invalid/a?X-Amz-Signature=private-fixture"},
+    {"creators": ["Public Name", "private-fixture@example.invalid"]},
+    {"version": "https://user:private-fixture@localhost/a"},
+)
+
 # A generic transport error also produces isError. Fail the child independently
 # if a request was attempted, even when the plugin catches the exception.
 OFFLINE = """
@@ -29,6 +38,12 @@ def check(provider):
                     "params": {"name": tool, "arguments": {"query": query}}})
         for i, query in enumerate(QUERIES, 1)
     ]
+    edit = "edit_draft_zenodo" if provider == "zenodo" else provider.replace("-", "_") + "_edit_draft"
+    key = "record" if provider == "zenodo" else "id"
+    for changes in DRAFT_CASES:
+        args = {key: CASES[provider][1], "changes": changes}
+        frames.append(json.dumps({"jsonrpc": "2.0", "id": len(frames) + 1, "method": "tools/call",
+                                  "params": {"name": edit, "arguments": args}}))
     preload = "data:text/javascript," + quote(OFFLINE)
     run = subprocess.run(["node", "--import", preload, "scripts/server.mjs"], cwd=folder,
                          input="\n".join(frames) + "\n", text=True, capture_output=True, timeout=15)
@@ -43,4 +58,5 @@ def check(provider):
 if __name__ == "__main__":
     for provider in FINDERS:
         check(provider)
-    print(len(QUERIES) * len(FINDERS), "private queries rejected locally without echo or fetch")
+    print(len(QUERIES) * len(FINDERS), "private queries and", len(DRAFT_CASES) * len(FINDERS),
+          "private draft edits rejected locally without echo or fetch")

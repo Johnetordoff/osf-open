@@ -27,6 +27,15 @@ test('record cache bounds memory and evicts least recently used records',async()
   assert.equal((await cache.get('big',big)).lookup.cacheHit,false);
   assert.equal((await cache.get('big',big)).lookup.cacheHit,false);
 });
+test('public draft references remain usable and contact details stay out of exports',()=>{
+  validateDraftChanges({notes:'Compare https://doi.org/10.1234/example with the previous edition.'});
+  for (const value of ['name@example.invalid', 'view_only: private', 'client-secret=private',
+                       'https://example.invalid/file?X-Amz-Signature=private']) {
+    assert.throws(()=>validateDraftChanges({creators:['Public Name',value]}),/invalid/);
+    assert.throws(()=>validateDraftChanges({notes:value}),/invalid/);
+  }
+});
+
 test('draft edits are reversible proposals; source identity, attribution and access remain intact',()=>{
   const record={id:'fixture',title:'Original',doi:'10.1234/fixture',url:'https://doi.org/10.1234/fixture',authors:['Source Author'],authorCount:2,published:'2024-01-01',license:'CC0',version:'2'};
   const before=JSON.stringify(record);

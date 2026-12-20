@@ -121,6 +121,8 @@ function errorHandler({idHelp, name}) {
     redirect: 'The repository redirected the lookup. No redirect was followed.',
     format: 'The repository did not return readable JSON. Try later.',
     busy: 'Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.',
+    privateQuery: 'Use public keywords without credentials, email addresses or URLs. Use the record tool for identifiers.',
+    draft: 'Use public text in editable draft fields only. Remove credentials, signed links and email addresses. Keep the original DOI, access and license.',
     invalid: 'Use public keywords, a limit of 1–10 and page 1–25 for search; id for lookup; id and optional json, apa, bibtex or ris format for citation; first and second for comparison; id and allowed changes for a local draft preview. ' + idHelp,
     unavailable: 'A public record could not be confirmed. Check its identifier and publication status in ' + name + '.',
     schema: 'The repository response could not be verified. Check the original record before citing.',
@@ -150,7 +152,7 @@ export function repositoryOptions(provider) {
     if (operation === 'search') {
       const {limit = 5, page = 1} = args;
       const query = args.query.trim();
-      if (privateQuery(query)) throw new Error('invalid');
+      if (privateQuery(query)) throw new Error('privateQuery');
       const response = await search(requestJSON, query, limit, page);
       return {repository: name, ...searchPage(response, page, limit)};
     }
@@ -158,7 +160,11 @@ export function repositoryOptions(provider) {
       const {first, second, lookup} = await readPair(args, normalize, readRecord);
       return {...compareRecords(first, second, name), lookup};
     }
-    const draft = operation === 'edit_draft' ? prepareDraft(args.changes) : null;
+    let draft;
+    if (operation === 'edit_draft') {
+      try { draft = prepareDraft(args.changes); }
+      catch { throw new Error('draft'); }
+    }
     const {value, lookup} = await readRecord(normalize(args.id), args.refresh);
     switch (operation) {
       case 'record': return {repository: name, record: value, lookup};

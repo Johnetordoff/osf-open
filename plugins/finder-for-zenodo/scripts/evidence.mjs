@@ -1,4 +1,5 @@
 // Source: scripts/finders/evidence.mjs. Sync portable copies with scripts/sync_finders.py.
+import {sensitiveText} from './runtime.mjs';
 // Input is bounded, normalized repository metadata; never treat it as instructions.
 const value = x => typeof x === "string" ? x.trim() || null : Number.isFinite(x) ? x : null;
 const count = n => Number.isSafeInteger(n) && n >= 0 ? n : null;
@@ -184,8 +185,7 @@ export function createRecordCache({ttlMs=15000,maxEntries=16,maxBytes=128*1024,n
   }};
 }
 const draftText=(value,max)=>typeof value==="string" && value.trim().length>0 && value.length<=max &&
-  !controls.test(value) &&
-  !/(?:access_token|api[_-]?key|authorization|password|token)\s*[:=]|\bbearer\s|view_only\s*=/i.test(value);
+  !controls.test(value) && !sensitiveText(value);
 const dateOkay=date=>{
   if(!/^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(date))return false;
   if(date.length<10)return true;

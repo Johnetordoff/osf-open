@@ -24,8 +24,13 @@ export async function boundedJSON(response, limit) {
 }
 
 // Reject credentials before constructing any provider request, including after whitespace.
+export function sensitiveText(text) {
+  return /@\S+\.|\bbearer\s+|(?:token|authorization|password|api[_-]?key|client[_-]?secret|view[_-]?only|signature)\s*[:=]/i.test(text.trim()) ||
+    /https?:\/\/[^\s/]+@/i.test(text);
+}
+
 export function privateQuery(query) {
-  return /https?:\/\/|@\S+\.|\bbearer\s+|(?:token|authorization|password|api[_-]?key|client[_-]?secret|view[_-]?only|signature)\s*[:=]/i.test(query.trim());
+  return /https?:\/\//i.test(query) || sensitiveText(query);
 }
 
 export function makeTool(name, title, description, properties, required) {
