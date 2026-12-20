@@ -75,3 +75,92 @@ class ProbeTransport(unittest.TestCase):
         err = {"jsonrpc":"2.0", "id":"opaque-test", "error":{"code":-32602}}
         run.return_value = subprocess.CompletedProcess([], 0, json.dumps(err).encode()+b"\n200", b"")
         self.assertEqual(self.request(registry), err)
+
+
+class RecoveryIntegrity(unittest.TestCase):
+    def setUp(self):
+        import copy
+        self.copy = copy.deepcopy
+        self.main = runpy.run_path(str(Path(__file__).with_name("verify-recovery.py")))["main"]
+        self.tools = json.loads((Path(__file__).parents[1] / "study-ledger" / "tools.json").read_text())
+        self.record = {"kind": "registration", "id": "h79ws", "withdrawn": False,
+                       "title": "Synthetic", "api_url": "https://api.osf.io/v2/registrations/h79ws/"}
+        self.good = {"result": {"isError": False, "structuredContent": self.record,
+                                "content": [{"type": "text", "text": json.dumps(self.record)}]}}
+        self.replies = [{"error": {"code": -32602, "data": {"reason": "unknown_tool"},
+                                   "message": "Use tools/list"}},
+                        {"result": {"tools": self.tools}}, self.good,
+                        {"result": {"isError": True, "_meta": {"diagnosticReason": "invalid_identifier"},
+                                    "content": [{"type": "text", "text": "Rejected"}]}}, self.copy(self.good)]
+
+    def trace(self, replies):
+        import contextlib
+        import io
+        from unittest.mock import Mock
+        call = Mock(side_effect=replies)
+        with patch.dict(self.main.__globals__, call=call), contextlib.redirect_stdout(io.StringIO()):
+            self.main()
+        self.assertEqual(call.call_count, 5)
+
+    def test_incomplete_or_unsafe_discovery_blocks_recovery(self):
+        for variant in ("missing", "duplicate", "destructive", "input"):
+            replies = self.copy(self.replies)
+            tools = replies[1]["result"]["tools"]
+            if variant == "missing":
+                tools[:] = [t for t in tools if t["name"] == "osf_fetch"]
+            elif variant == "duplicate":
+                tools.append(tools[0])
+            elif variant == "destructive":
+                tools[0]["annotations"]["destructiveHint"] = True
+            else:
+                tools[0]["inputSchema"]["type"] = "string"
+            with self.subTest(variant=variant), self.assertRaises((AssertionError, ValueError)):
+                self.trace(replies)
+        self.trace(self.replies)
+
+    def test_same_id_is_insufficient_on_both_routes_and_refusal_carries_no_data(self):
+        for index in (2, 4):
+            for field, value in [("withdrawn", True), ("kind", "project"), ("title", " "),
+                                 ("api_url", "https://example.invalid/"), ("text", "{}")]:
+                replies = self.copy(self.replies)
+                result = replies[index]["result"]
+                if field == "text":
+                    result["content"][0]["text"] = value
+                else:
+                    result["structuredContent"][field] = value
+                    result["content"][0]["text"] = json.dumps(result["structuredContent"])
+                with self.subTest(index=index, field=field), self.assertRaises((AssertionError, ValueError)):
+                    self.trace(replies)
+        replies = self.copy(self.replies)
+        replies[3]["result"]["structuredContent"] = self.record
+        with self.assertRaises((AssertionError, ValueError)):
+            self.trace(replies)
+        self.trace(self.replies)
+
+    @patch("subprocess.run")
+    def test_header_and_http_200_tool_throttle_are_redacted_and_stop(self, run):
+        throttled = {"jsonrpc": "2.0", "id": "probe", "result": {"isError": True,
+                     "_meta": {"rateLimited": True, "retryAfterSeconds": 3600}}}
+        for raw, pattern in [(b"private\n429\tSun, 02 Jan 2050 04:00:00 GMT", "2050-01-02T04:00:00"),
+                             (b"private\n429\t3600", "retry_not_before="),
+                             (b"private\n429\tinvalid private", "^probe HTTP 429$"),
+                             (json.dumps(throttled).encode()+b"\n200\t", "tool throttle.*retry_not_before=")]:
+            run.reset_mock()
+            run.return_value = subprocess.CompletedProcess([], 0, raw, b"private")
+            with self.subTest(pattern=pattern), self.assertRaisesRegex(RuntimeError, pattern) as err:
+                recovery("codex", "tools/list", {}, "probe")
+            self.assertNotIn("private", str(err.exception))
+            run.assert_called_once()
+
+    def test_cli_never_calls_during_cooldown_or_echoes_unexpected_errors(self):
+        from unittest.mock import Mock
+        entry = recovery.__globals__["run_cli"]
+        main = Mock(side_effect=KeyError("private"))
+        with patch("sys.argv", ["probe", "--not-before", "2099-01-01T00:00:00Z"]):
+            with self.assertRaisesRegex(SystemExit, "^probe skipped_cooldown$"):
+                entry(main)
+        main.assert_not_called()
+        with patch("sys.argv", ["probe", "--not-before", "2020-01-01T00:00:00Z"]):
+            with self.assertRaisesRegex(SystemExit, "^probe content or protocol failed$"):
+                entry(main)
+        main.assert_called_once()

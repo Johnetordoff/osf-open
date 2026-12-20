@@ -117,3 +117,19 @@ member; its four public profiles use that exact checkout, while PKU remains
 maintainer-only in the separate source subprocess. Do not run the same provider
 checks again in the window. Then compare the exact published archive and verify
 the release page and download. Keep the public PKU gate in every build.
+
+### Recovery and throttling
+
+For an eligible check only, use curl 7.84+ with the one-shot registry and
+recovery scripts. Their CLI suppresses response details, stops on HTTP
+throttles and recognizes a tool throttle inside a successful HTTP envelope.
+Keep any safe UTC `retry_not_before` in the private checkpoint and supply it
+as `--not-before ISO_UTC` on the affected probe. With provider_checks.py use
+`--osf-not-before ISO_UTC` for the shared OSF API Kit and file metadata pair,
+including when checking a candidate archive. Preserve the original failure
+and treat skipped_cooldown as unverified. If there is no usable deadline, defer
+to the next eligible regular review. Respect any longer or shared cooldown
+and increase backoff after recurrence. Never retry within the run.
+A corrected registration must match the exact record, type and canonical API
+URL, have a nonempty title, be unwithdrawn and agree with the text result.
+Only a separate approved native test can establish native client recovery.

@@ -10,12 +10,14 @@ import json
 import importlib.util
 from pathlib import Path
 import re
+from runpy import run_path
 import subprocess
 import sys
 import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+cooldown = run_path(str(Path(__file__).with_name("cooldown.py")))
 # Import only this checkout's adapters, including the sibling used by eu.py.
 sys.path[:0] = [str(ROOT), *(str(ROOT / "addons" / d) for d in
                            ("zenodo", "openaire", "international"))]
@@ -37,22 +39,32 @@ WORKS = {
 }
 
 
-def check(operation, *args):
+def check(operation, *args, deadlines=None, label=None):
     """Keep checking independent providers. Never print an exception or response."""
     try:
         return "passed" if operation(*args) else "failed_metadata"
     except Exception as error:
-        return failure(error)
+        result = failure(error)
+        if result in ("http_429", "http_503") and deadlines is not None and label:
+            delay = getattr(error, "retry_after", None)
+            if delay is None and getattr(error, "headers", None):
+                delay = error.headers.get("Retry-After")
+            deadline = cooldown["utc_deadline"](delay)
+            if deadline:
+                deadlines[label] = deadline
+        return result
 
 
 def failure(error):
+    status = getattr(error, "status", None)
+    if type(status) is int and 300 <= status < 600:
+        return f"http_{status}"
     if isinstance(error, (OSError, TransportError, subprocess.TimeoutExpired)):
         return "unavailable"
     message = str(error)
     match = re.search(r"\bHTTP ([345]\d\d)\b", message)
-    status = int(match[1]) if match else getattr(error, "status", None)
-    if type(status) is int and 300 <= status < 600:
-        return f"http_{status}"
+    if match:
+        return f"http_{int(match[1])}"
     if "rate limit reached" in message:
         return "http_429"
     if isinstance(error, institutions.AdapterError) and "timed out" in message:
@@ -114,7 +126,10 @@ def file_metadata():
         project = client.project("ezcuj", kind="nodes")
         if project.id != "ezcuj" or project.attributes.get("public") is not True:
             return False
-        item = project.storage().resolve("OSC2012.pdf")
+        try:
+            item = project.storage().resolve("OSC2012.pdf")
+        except (FileNotFoundError, IsADirectoryError):
+            return False
         return (item.id == "553e69248c5e4a219919ea54" and item.provider == "osfstorage"
                 and item.name == "OSC2012.pdf" and item.size == 216945)
 
@@ -157,29 +172,35 @@ def zenodo_profiles():
     return results
 
 
-def same_host(first, second):
+def same_host(first, second, *, labels=(None, None), deadlines=None):
     # A challenge, outage or throttle stops the second request on this host.
-    status = check(first)
-    return status, check(second) if status in ("passed", "failed_metadata") else "skipped_upstream"
+    status = check(first, label=labels[0], deadlines=deadlines)
+    if status not in ("passed", "failed_metadata"):
+        return status, "skipped_upstream"
+    return status, check(second, label=labels[1], deadlines=deadlines)
 
 
-def run(*, include_pku=False):
+def run(*, include_pku=False, osf_not_before=None, deadlines=None):
     # Overlap independent hosts only. Keep a single request for Zenodo and EU.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        osf = pool.submit(same_host, api_kit, file_metadata)
+        osf = None
+        if osf_not_before is None or osf_not_before <= datetime.now(timezone.utc):
+            osf = pool.submit(same_host, api_kit, file_metadata,
+                              labels=("api_kit", "openosf_files"), deadlines=deadlines)
         indexed = pool.submit(same_host, lambda: repository_work("utokyo"), lambda: repository_work("kyoto"))
         shared = pool.submit(zenodo_profiles)
         graph = pool.submit(check, graph_record)
         results = shared.result()
         results["openaire"] = graph.result()
         results["utokyo"], results["kyoto"] = indexed.result()
-        results["api_kit"], results["openosf_files"] = osf.result()
+        results["api_kit"], results["openosf_files"] = (
+            osf.result() if osf is not None else ("skipped_cooldown", "skipped_cooldown"))
     if include_pku:
         results["pku"] = pku_status()
     return results
 
 
-def run_packaged(path, commit, *, include_pku=False):
+def run_packaged(path, commit, *, include_pku=False, **window):
     """Use the exact candidate public download for its four profiles.
 
     Build and compare in a disposable directory before importing any archive
@@ -212,7 +233,7 @@ def run_packaged(path, commit, *, include_pku=False):
                 sys.modules[name] = module
                 spec.loader.exec_module(module)
                 globals()[name] = module
-            return run(include_pku=include_pku)
+            return run(include_pku=include_pku, **window)
         finally:
             globals().update(previous_globals)
             for name, module in previous_imports.items():
@@ -228,19 +249,23 @@ def main(argv=()):
                         help="Check one fixed public Dataverse citation. No file reads or retries.")
     parser.add_argument("--international-beta", type=Path, help="Exact newly built candidate public beta ZIP")
     parser.add_argument("--source-commit", help="Verified source commit matching that candidate")
+    parser.add_argument("--osf-not-before", type=cooldown["parse_utc"],
+                        help="Defer the shared OSF API Kit and file checks until this UTC instant.")
     options = parser.parse_args(argv)
+    deadlines = {}
+    window = dict(include_pku=options.pku, osf_not_before=options.osf_not_before, deadlines=deadlines)
     if bool(options.international_beta) != bool(options.source_commit):
         parser.error("Supply both --international-beta and --source-commit")
     if options.international_beta:
         try:
-            results = run_packaged(options.international_beta, options.source_commit, include_pku=options.pku)
+            results = run_packaged(options.international_beta, options.source_commit, **window)
         except (ValueError, OSError):
             parser.exit(1, "Candidate beta release verification blocked by archive mismatch. No alternate probe.\n")
     else:
-        results = run(include_pku=options.pku)
+        results = run(**window)
     gated = ["authenticated_writes"] if options.pku else ["pku", "authenticated_writes"]
     print(json.dumps({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                      "live": results, "gated": gated,
+                      "live": results, "gated": gated, "retry_not_before": deadlines,
                       "offline_suite": "scripts/check_offline.sh"}, sort_keys=True))
     return int(any(value != "passed" for value in results.values()))
 
