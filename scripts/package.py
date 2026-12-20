@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("review-study", "guess-the-study")
+SKILLS = ("review-study",)
 SERVER = ("tools.json", "server.py", "osf_api.py", "plugin.json")
 
 

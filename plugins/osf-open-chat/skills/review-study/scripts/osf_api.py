@@ -85,6 +85,9 @@ def _link(value):
     try:
         parts = urlsplit(value)
         sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key"}
+        sensitive.update({"refresh_token", "id_token", "client_secret"})
+        if parts.fragment and ("=" in parts.fragment or "%" in parts.fragment):
+            return False
         if any(k.lower() in sensitive for k, _ in parse_qsl(parts.query, keep_blank_values=True)):
             return False
         return (parts.scheme == "https" and parts.hostname and parts.username is None
@@ -139,10 +142,10 @@ def _record(item, kind, *, detail):
                 # File attachments and nested metadata are out of scope.
                 if isinstance(value, list) and all(isinstance(x, str) for x in value):
                     value = "\n".join(value)
-                if not isinstance(value, str) or len(key) > 128:
+                if not isinstance(value, str) or len(key) > 128 or len(key) >= remaining:
                     truncated = True
                     continue
-                excerpt = value[:min(remaining, 2000)]
+                excerpt = value[:min(remaining - len(key), 2000)]
                 selected[key] = excerpt
                 remaining -= len(key) + len(excerpt)
                 truncated |= len(excerpt) < len(value)
@@ -186,7 +189,10 @@ def _list(path, page, limit, convert):
     if not isinstance(data, list):
         raise OSFError("Expected a list of OSF records.")
     links = _mapping(payload.get("links"))
-    total = _mapping(links.get("meta")).get("total")
+    # OSF moved pagination metadata out of links in API 2.1.
+    total = _count(_nested(payload, "meta", "total"))
+    if total is None:
+        total = _count(_nested(links, "meta", "total"))
     results = []
     for row in data[:limit]:
         item = convert(_mapping(row))
@@ -195,11 +201,18 @@ def _list(path, page, limit, convert):
     return {
         "results": results, "omitted": min(len(data), limit) - len(results), "page": page,
         "next_page": page + 1 if page < 1000 and links.get("next") else None,
-        "total": _count(total),
+        "total": total,
     }
 
 
-def search(kind, query, limit=5, page=1):
+# Only the fields consumed by a registration search result. A detail fetch still
+# requests the complete registration and bounds the excerpts as before.
+_REGISTRATION_FIELDS = ("title,public,description,date_modified,withdrawn,embargoed,"
+                        "date_withdrawn,date_registered,registration_supplement,"
+                        "article_doi,doi,date_published")
+
+
+def search(kind, query, limit=5, page=1, *, compact=False):
     """Search public titles by case-insensitive substring, returning one page."""
     endpoint = _endpoint(kind)
     if not isinstance(query, str):
@@ -207,7 +220,12 @@ def search(kind, query, limit=5, page=1):
     query = query.strip()
     if not 1 <= len(query) <= 200 or not query.isprintable():
         raise OSFError("Enter 1 to 200 printable characters.")
-    params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
+    fields = {"filter[title][icontains]": query, **_page_params(limit, page)}
+    if type(compact) is not bool or (compact and kind != "registration"):
+        raise OSFError("Compact mode is available for registration searches only.")
+    if compact:
+        fields["fields[registrations]"] = _REGISTRATION_FIELDS
+    params = urlencode(fields)
 
     def summary(row):
         # Withdrawn records may have only a tombstone with no public flag.
@@ -232,9 +250,9 @@ def fetch(kind, identifier):
     return record
 
 
-def _related(kind, identifier, relation, params, page, limit, convert):
-    # Resolve unversioned preprints and verify the public parent before listing.
-    parent = fetch(kind, identifier)
+def _related(parent, relation, params, page, limit, convert):
+    """Use a freshly fetched public parent, including the resolved preprint version."""
+    kind = parent["kind"]
     if parent["withdrawn"]:
         raise OSFError("Listings are unavailable for withdrawn records.")
     path = f"{_endpoint(kind)}/{parent['id']}/{relation}/?{urlencode(params)}"
@@ -277,7 +295,7 @@ def files(kind, identifier, limit=10, page=1, folder_id=None):
         if not isinstance(folder_id, str) or not re.fullmatch(r"[0-9a-f]{24}", folder_id):
             raise OSFError("Use a folder ID returned by osf_files.")
         relation += "/" + folder_id
-    return _related(kind, identifier, relation, params, page, limit, _file)
+    return _related(fetch(kind, identifier), relation, params, page, limit, _file)
 
 
 def _contributor(row, _parent_id):
@@ -299,4 +317,20 @@ def _contributor(row, _parent_id):
 def contributors(kind, identifier, limit=10, page=1):
     """List public names and citation credit, excluding unrelated profile details."""
     params = {"embed": "users", **_page_params(limit, page)}
-    return _related(kind, identifier, "contributors", params, page, limit, _contributor)
+    return _related(fetch(kind, identifier), "contributors", params, page, limit, _contributor)
+
+
+def study(kind, identifier, limit=3):
+    """Read a record and first pages of contributors and root files in three GETs.
+
+    Share a single parent check within this call. If either listing fails,
+    raise OSFError instead of presenting an incomplete study as complete.
+    """
+    params = _page_params(limit, 1)
+    parent = fetch(kind, identifier)
+    return {
+        "record": parent,
+        "contributors": _related(parent, "contributors", {"embed": "users", **params},
+                                 1, limit, _contributor),
+        "files": _related(parent, "files/osfstorage", params, 1, limit, _file),
+    }

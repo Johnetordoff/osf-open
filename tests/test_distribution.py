@@ -1,6 +1,7 @@
 """Exercise the actual release files from an unrelated directory without network access."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -17,7 +18,7 @@ CHAT = "osf-open-chat.zip"
 DESKTOP = "osf-open.mcpb"
 TOOLS = json.loads((ROOT / "tools.json").read_text())
 PLUGIN = json.loads((ROOT / "plugin.json").read_text())
-SKILLS = ("guess-the-study", "review-study")
+SKILLS = ("review-study",)
 
 
 def build(folder):
@@ -43,6 +44,29 @@ class TestRelease(unittest.TestCase):
             cls.roots[name] = cls.base / name
             with ZipFile(cls.dist / name) as bundle:
                 bundle.extractall(cls.roots[name])
+
+    def test_current_installation_docs_exclude_retired_archives_and_prompts(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        install = (ROOT / "clients/INSTALL.md").read_text(encoding="utf-8")
+        for text in (readme, install):
+            self.assertNotIn("Guess the Study", text)
+            for archive in (PORTABLE, CLAUDE, CHAT):
+                self.assertNotIn("/downloads/" + archive, text)
+
+    def test_marketplaces_match_the_local_review_skill_and_pinned_archives(self):
+        for script in ("marketplace.py", "openai_marketplace.py"):
+            with self.subTest(script=script):
+                result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / script), "--check"],
+                                        cwd=self.base, text=True, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_documented_local_guides_exist(self):
+        for doc in ("README.md", "clients/INSTALL.md", "chatgpt/README.md", "claude/README.md"):
+            page = ROOT / doc
+            for link in re.findall(r"\]\(([^\s)#]+)", page.read_text(encoding="utf-8")):
+                if "://" not in link and not link.startswith(("mailto:", "/")):
+                    with self.subTest(doc=doc, link=link):
+                        self.assertTrue((page.parent / link).exists())
 
     def test_digests_and_byte_reproducibility(self):
         second = self.base / "second build"
@@ -79,15 +103,17 @@ class TestRelease(unittest.TestCase):
         self.assertEqual(manifest["version"], PLUGIN["version"])
         self.assertTrue((root / ".claude-plugin/icon.png").is_file())
 
-    def test_chat_plugins_have_both_skills_and_citations(self):
+    def test_chat_plugins_have_only_the_research_review_skill(self):
         for name in (PORTABLE, CLAUDE, CHAT):
-            for skill in SKILLS:
-                path = Path("skills", skill, "SKILL.md")
-                content = (self.roots[name] / path).read_text()
-                self.assertTrue(content.startswith((ROOT / path).read_text()))
-                if skill == "guess-the-study":
-                    for identifier in ("zq7gv_v1", "ysphn_v2", "5g364_v1"):
-                        self.assertIn("https://osf.io/preprints/psyarxiv/" + identifier + "/", content)
+            paths = {p.relative_to(self.roots[name]).as_posix()
+                     for p in self.roots[name].rglob("*") if p.is_file()}
+            self.assertFalse(any("guess-the-study" in path for path in paths))
+            path = Path("skills/review-study/SKILL.md")
+            self.assertTrue((self.roots[name] / path).read_text().startswith(
+                (ROOT / path).read_text()))
+            for file in paths:
+                data = (self.roots[name] / file).read_bytes().lower()
+                self.assertNotIn(b"guess the study", data)
 
     def launch(self, name, messages):
         root = self.roots[name]
@@ -128,7 +154,7 @@ class TestRelease(unittest.TestCase):
 
     def test_cloud_helpers_reject_unsafe_requests(self):
         for name in (CLAUDE, CHAT):
-            script = self.roots[name] / "skills/guess-the-study/scripts/osf.py"
+            script = self.roots[name] / "skills/review-study/scripts/osf.py"
             for raw in ("{", "x" * 65537, '{"name":"write","arguments":{}}',
                         '{"name":"osf_fetch","arguments":{"kind":"project","identifier":"../secret"}}'):
                 response = subprocess.run([sys.executable, str(script)], cwd=self.base, input=raw,

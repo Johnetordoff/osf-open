@@ -18,8 +18,8 @@ The first command uses offline fixtures. The second bundles the definitions and 
 1. Create a private ChatGPT Site that uses a Worker ES module, or open the existing Site for an update. Keep the Site ID and any hosting credentials outside this public repository.
 2. Build the Worker into the Site's `worker/` folder. Preserve its hosting manifest and add `"mcp"` to the `capabilities` array in `.openai/hosting.json`. The Site build must emit `dist/server/index.js`.
 3. Publish to the intended private audience. Sites handles ChatGPT identity and access before forwarding requests. The Worker never forwards caller credentials to OSF. If you run the Worker elsewhere, provide access control and rate limits at the host.
-4. Select the plugin created for the Site under **Plugins → Created by you**. Install or connect if prompted. Open a fresh chat with OSF Open and try a public record. Verify the source links against OSF. Add [Guess the Study](../skills/guess-the-study/SKILL.md) and [Review Study](../skills/review-study/SKILL.md) as skills on the connected plugin for conversational play and study comparisons. An MCP deployment by itself provides only the four tools.
-5. In chat, ask “Use OSF Open to find the preprint zq7gv_v1 and cite its description.” In [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice), ask “Use OSF Open to play Guess the Study. One clue at a time.” Pause for a hint, then ask for the source in chat. Review any on-screen prompts before proceeding.
+4. Select the plugin created for the Site under **Plugins → Created by you**. Install or connect if prompted. Open a fresh chat with OSF Open and try a public record. Verify the source links against OSF. Add [Review Study](../skills/review-study/SKILL.md) for structured study comparisons. An MCP deployment by itself provides only the four tools.
+5. In chat or [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice), ask “Use OSF Open to find the preprint zq7gv_v1 and cite its description.” Review any on-screen prompts before proceeding.
 
 ## Protocol
 
