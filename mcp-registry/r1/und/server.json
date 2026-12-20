@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-und-scholarly-commons",
+  "title": "UND Theses and Dissertations Finder",
+  "description": "Read-only UND Theses and Dissertations public titles; bounded OAI pages and exact lookup.",
+  "version": "0.3.0",
+  "websiteUrl": "https://commons.und.edu/theses/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/und/mcp"
+    }
+  ]
+}
