@@ -89,11 +89,12 @@ function page(title, body) {
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Study Ledger</title>
+<link rel="icon" type="image/png" href="/osf-owl.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f9f8f3;color:#193952;font:1.07rem/1.6 system-ui,sans-serif}
 main{margin:auto;width:min(89%,45rem);padding:5vh 0}header,footer,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 header,footer{font-size:.94rem;padding:1rem 0}header{border-bottom:1px solid #b7c9cc;justify-content:space-between}
-header a{display:flex;align-items:center;gap:.75rem;font-weight:bold;text-decoration:none;letter-spacing:-.025em;font-size:1.3rem}
+header .framework-owl{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:7px;flex:none}header a{display:flex;align-items:center;gap:.75rem;font-weight:bold;text-decoration:none;letter-spacing:-.025em;font-size:1.3rem}
 h1,h2{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}h1{font:normal clamp(2.35rem,6vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:2.75rem 0 1.25rem}
 h2{font-size:1.3rem;margin-top:2rem}p{margin:.75rem 0 1.2rem}a{color:#075e62;text-underline-offset:.2em}
 blockquote{margin:1.5rem 0 1rem;padding:1.4rem;border-left:3px solid #288a7d;background:#e5f1ec;font-size:1.15rem}
@@ -105,7 +106,7 @@ a:focus-visible{outline:3px solid #b34200;outline-offset:4px}.cta{display:inline
 .diagnostic button:disabled{opacity:.7;cursor:wait}#cancel{background:transparent;color:#193952}
 #clock{font-variant-numeric:tabular-nums}#steps{margin-bottom:0;padding-left:1.5rem}
 #steps li[aria-current]{font-weight:650;color:#075e62}
-</style></head><body><main><header><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" width="42" height="42" fill="#fff"><rect width="40" height="40" rx="9" fill="#193952"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M20 6 34 15 29 32H11L6 15Z M20 6L11 32 34 15H6L29 32Z"/><circle cx="20" cy="6" r="3.5"/><circle cx="34" cy="15" r="3.5"/><circle cx="29" cy="32" r="3.5"/><circle cx="11" cy="32" r="3.5"/><circle cx="6" cy="15" r="3.5"/></svg>Study Ledger</a>
+</style></head><body><main><header><a href="/"><img class="framework-owl" src="/osf-owl.png" width="42" height="42" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" width="42" height="42" fill="#fff"><rect width="40" height="40" rx="9" fill="#193952"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M20 6 34 15 29 32H11L6 15Z M20 6L11 32 34 15H6L29 32Z"/><circle cx="20" cy="6" r="3.5"/><circle cx="34" cy="15" r="3.5"/><circle cx="29" cy="32" r="3.5"/><circle cx="11" cy="32" r="3.5"/><circle cx="6" cy="15" r="3.5"/></svg>Study Ledger</a>
 <span>Open research · v0.3.1</span></header>${body}
 <footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><div style="margin-top:.6rem;font-size:14px;line-height:1.55;overflow-wrap:anywhere">We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/" rel="noreferrer" style="text-decoration:underline;text-underline-offset:.16em">About the Open Scholarship Framework</a></div></footer>
 <small>John Tordoff · Independent project using the <a href="https://developer.osf.io/">Open Science Framework API</a>. No affiliation with the Center for Open Science.</small>
@@ -329,7 +330,7 @@ export default {
     const html = (status, body, retryAfter) => new Response(body, { status, headers: {
       ...(retryAfter ? {"Retry-After":String(retryAfter)} : {}),
       ...headers, "Content-Type":"text/html; charset=utf-8",
-      "Content-Security-Policy":"default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+      "Content-Security-Policy":"default-src 'none'; img-src 'self'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
     }});
     let wait = 60;
     const busy = () => new Response("Rate limit reached. Retry in " + wait + " seconds.", {
@@ -341,6 +342,9 @@ export default {
         if (Number.isSafeInteger(quota.retryAfter) && quota.retryAfter > 0) wait = quota.retryAfter;
         return quota.success === true;
       } catch { return false; }
+    }
+    if (pathname === "/osf-owl.png" && ["GET", "HEAD"].includes(request.method)) {
+      return new Response(request.method === "HEAD" ? null : Uint8Array.from(atob("__OSF_CANONICAL_OWL_B64__"), c => c.charCodeAt(0)), {headers: {...headers, "Content-Type": "image/png", "Cache-Control": "public, max-age=86400"}});
     }
     if (request.method === "GET") {
       if (pathname === "/check.js") return new Response(trial, {
