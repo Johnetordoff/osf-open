@@ -1,0 +1,388 @@
+{
+  "key": "usf",
+  "campus_key": "164",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/usf/mcp",
+  "query": "of",
+  "locale": "zh",
+  "started_utc": "2026-12-20T14:20:32Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T14:20:32Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-usf-digital-commons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T14:20:37Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T14:20:40Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of USF Tampa Theses and Dissertations Finder for matching public titles. Not a complete collection search. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within USF Tampa Theses and Dissertations Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "zh"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T14:20:46Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"zh\",\"source\":\"USF Tampa Theses and Dissertations Finder\",\"collection\":\"etd\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.usf.edu:etd-6811\",\"title\":\"Quantitative Proteomic Methodology Use and Development to Characterize Ethanol Modulation of Microglial Function\",\"url\":\"https://digitalcommons.usf.edu/etd/5620\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-6813\",\"title\":\"High Dimensional Non-Linear Optimization of Molecular Models\",\"url\":\"https://digitalcommons.usf.edu/etd/5618\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-7015\",\"title\":\"Individual Differences in the Dopaminergic Reward System: The Effect of Genetic Risk on Neural Reward Sensitivity and Risky Choice\",\"url\":\"https://digitalcommons.usf.edu/etd/5816\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-7044\",\"title\":\"Biosynthesis of Long-chain Fatty Acid Amides\",\"url\":\"https://digitalcommons.usf.edu/etd/5850\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-8451\",\"title\":\"Arranging Stories: The Implications of Narrative Decision in Short Story Collections by Southern Women Writers, 1894-1944\",\"url\":\"https://digitalcommons.usf.edu/etd/7254\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"eaacd712-b184-4ed8-8409-178ea4f3249b\",\"notice\":\"仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。\",\"privacy\":\"仅使用公开关键词，不要发送敏感数据。\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "zh",
+            "source": "USF Tampa Theses and Dissertations Finder",
+            "collection": "etd",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-6811",
+                "title": "Quantitative Proteomic Methodology Use and Development to Characterize Ethanol Modulation of Microglial Function",
+                "url": "https://digitalcommons.usf.edu/etd/5620",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-6813",
+                "title": "High Dimensional Non-Linear Optimization of Molecular Models",
+                "url": "https://digitalcommons.usf.edu/etd/5618",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-7015",
+                "title": "Individual Differences in the Dopaminergic Reward System: The Effect of Genetic Risk on Neural Reward Sensitivity and Risky Choice",
+                "url": "https://digitalcommons.usf.edu/etd/5816",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-7044",
+                "title": "Biosynthesis of Long-chain Fatty Acid Amides",
+                "url": "https://digitalcommons.usf.edu/etd/5850",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-8451",
+                "title": "Arranging Stories: The Implications of Narrative Decision in Short Story Collections by Southern Women Writers, 1894-1944",
+                "url": "https://digitalcommons.usf.edu/etd/7254",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "eaacd712-b184-4ed8-8409-178ea4f3249b",
+            "notice": "仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。",
+            "privacy": "仅使用公开关键词，不要发送敏感数据。"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:digitalcommons.usf.edu:etd-6811",
+            "locale": "zh"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T14:20:57Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"zh\",\"source\":\"USF Tampa Theses and Dissertations Finder\",\"collection\":\"etd\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:digitalcommons.usf.edu:etd-6811\",\"title\":\"Quantitative Proteomic Methodology Use and Development to Characterize Ethanol Modulation of Microglial Function\",\"url\":\"https://digitalcommons.usf.edu/etd/5620\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。\",\"privacy\":\"仅使用公开关键词，不要发送敏感数据。\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "zh",
+            "source": "USF Tampa Theses and Dissertations Finder",
+            "collection": "etd",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-6811",
+                "title": "Quantitative Proteomic Methodology Use and Development to Characterize Ethanol Modulation of Microglial Function",
+                "url": "https://digitalcommons.usf.edu/etd/5620",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。",
+            "privacy": "仅使用公开关键词，不要发送敏感数据。"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "zh",
+            "continuation": "eaacd712-b184-4ed8-8409-178ea4f3249b"
+          }
+        }
+      },
+      "time": "2026-12-20T14:22:19Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"zh\",\"source\":\"USF Tampa Theses and Dissertations Finder\",\"collection\":\"etd\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.usf.edu:etd-1094\",\"title\":\"Power-Performance Tradeoffs in Database Systems\",\"url\":\"https://digitalcommons.usf.edu/etd/95\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-1020\",\"title\":\"ReLife: Transitional Housing for Victims of Natural Disaster\",\"url\":\"https://digitalcommons.usf.edu/etd/21\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-1022\",\"title\":\"Striving and Surviving: The Phenomenology of the First-Year Teaching Experience\",\"url\":\"https://digitalcommons.usf.edu/etd/23\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-1069\",\"title\":\"The Participation Of NGOs In Healthcare: The Case Of Pediatric Cancer Treatment In Argentina\",\"url\":\"https://digitalcommons.usf.edu/etd/70\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.usf.edu:etd-1086\",\"title\":\"Comparing Reef Bioindicators on Benthic Environments off Southeast Florida\",\"url\":\"https://digitalcommons.usf.edu/etd/87\",\"source\":\"University of South Florida\",\"collection\":\"etd\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":\"bc2a0101-473a-4f87-9dae-63ed0cbecd91\",\"notice\":\"仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。\",\"privacy\":\"仅使用公开关键词，不要发送敏感数据。\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "zh",
+            "source": "USF Tampa Theses and Dissertations Finder",
+            "collection": "etd",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-1094",
+                "title": "Power-Performance Tradeoffs in Database Systems",
+                "url": "https://digitalcommons.usf.edu/etd/95",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-1020",
+                "title": "ReLife: Transitional Housing for Victims of Natural Disaster",
+                "url": "https://digitalcommons.usf.edu/etd/21",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-1022",
+                "title": "Striving and Surviving: The Phenomenology of the First-Year Teaching Experience",
+                "url": "https://digitalcommons.usf.edu/etd/23",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-1069",
+                "title": "The Participation Of NGOs In Healthcare: The Case Of Pediatric Cancer Treatment In Argentina",
+                "url": "https://digitalcommons.usf.edu/etd/70",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.usf.edu:etd-1086",
+                "title": "Comparing Reef Bioindicators on Benthic Environments off Southeast Florida",
+                "url": "https://digitalcommons.usf.edu/etd/87",
+                "source": "University of South Florida",
+                "collection": "etd",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": "bc2a0101-473a-4f87-9dae-63ed0cbecd91",
+            "notice": "仅扫描一页（最多 100 条记录）。可能还有更多页面。仅提供元数据，请核实来源。",
+            "privacy": "仅使用公开关键词，不要发送敏感数据。"
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:digitalcommons.usf.edu:etd-6811",
+    "title": "Quantitative Proteomic Methodology Use and Development to Characterize Ethanol Modulation of Microglial Function",
+    "url": "https://digitalcommons.usf.edu/etd/5620",
+    "source": "University of South Florida",
+    "collection": "etd",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 301,
+    "url": "https://digitalcommons.usf.edu/etd/5620",
+    "title_match": false,
+    "error": "HTTP Error 301: Moved Permanently"
+  },
+  "finished_utc": "2026-12-20T14:21:03Z",
+  "canonical_page_recheck": {
+    "http": 200,
+    "url": "https://digitalcommons.usf.edu/etd/5620",
+    "resolved_url": "https://digitalcommons.usf.edu/etd/5620/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "second_page_matches": 5
+}
