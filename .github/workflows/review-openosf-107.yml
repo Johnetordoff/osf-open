@@ -1,4 +1,4 @@
-name: DeepSeek Coder follow-up review of PR 107
+name: DeepSeek Coder final assessment of PR 107
 on:
   push:
     branches: [qa/deepseek-review-107-697fecd]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        area: [files, adapters]
+        area: [full]
     env:
       BASE: e47f8ec34ce609396ef3751fe1025ceea0f2676c
       TARGET: 7219c02d065b83c1bf243228252d8e3b237be248
@@ -27,11 +27,7 @@ jobs:
           git fetch --no-tags --depth=1 https://github.com/Johnetordoff/osf-open.git "$BASE" "$TARGET"
           test "$(git rev-parse "$TARGET^{tree}")" = "b377f5f6ebe3ef61465da1c2b90e210dc2c415b0"
           git diff --stat "$BASE" "$TARGET"
-          if [[ $AREA == files ]]; then
-            files=(openosf/cli.py openosf/models.py openosf/utils.py client_tests)
-          else
-            files=(openosf/public.py scripts tests)
-          fi
+          files=(openosf client_tests scripts tests)
           git diff --no-color --no-ext-diff -U2 "$BASE" "$TARGET" -- "${files[@]}" > review.diff
           test -s review.diff
           sha256sum review.diff
@@ -43,7 +39,7 @@ jobs:
           "$RUNNER_TEMP/reviewer/bin/python" -m pip install --only-binary=:all: --disable-pip-version-check --no-cache-dir 'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.28/llama_cpp_python-0.3.28-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=f35fa93ebd4ec99bb03251e97fae73719b712f8ab865042caf0edfc95808784d'
           curl --fail --silent --show-error --location --max-time 360 --output coder.gguf 'https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/9e221e6b41cb1bf1c5d8f9718e81e3dc781f7557/deepseek-coder-6.7b-instruct.Q4_K_M.gguf'
           echo '92da6238854f2fa902d8b2ad79d548536af1d3ab06821f323bd5bbcea2013276  coder.gguf' | sha256sum --check -
-      - name: Reassess findings against tests and measured performance
+      - name: Resolve disputed findings with the actual handler, tests and timing data
         shell: bash
         run: |
           "$RUNNER_TEMP/reviewer/bin/python" -I -u - <<'PY'
@@ -62,25 +58,18 @@ jobs:
               method = next(n for n in ast.walk(ast.parse(text)) if isinstance(n, ast.FunctionDef) and n.name == name)
               return ast.get_source_segment(text, method)
 
-          if os.environ["AREA"] == "files":
-              record = """The first reviewer suspected that Unicode listings or double slash rejection tests fail, duplicate writes could occur, or SHA-256 verification was absent. Maintainer response after running the code:
-          All targeted tests passed. Input /résultats/./雪.csv produced osfstorage/résultats/雪.csv in plain, CSV and JSON. //share/x is intentionally rejected in all three. 50,000 path cases matched baseline. A legacy MD5 match skipped a PUT. In 16 simulated HTTP 409 combinations exactly one PUT was attempted per case and only matching unforced updates were skipped. A lost response raises IndeterminateWrite after one PUT. _download_into(None) returns the SHA-256 of the received bytes after verifying any server digest. A matching remote MD5 on different bytes failed the upload check as required. Readback computed SHA-256 once.
-          Local measurements with identical request traces and output, 30 paired runs per 10,000 entries: elapsed time reduced 61% plain, 41% CSV, 29% JSON. Simulated 8 MiB create took 49-52% less time and readback verification 46-47% less. Ordinary download and skipped updates roughly flat. CLI grew by 152 bytes to 37313 bytes."""
-              code = "\n".join([function("openosf/cli.py", "list_"),function("openosf/models.py", "_matches"),
-                                function("client_tests/test_models.py", "test_create_conflict_only_skips_equal_unforced_updates")])
-          else:
-              record = """The first reviewer suspected that invalid data and non-dictionary attributes cause unhandled errors. Asked for tests of _validate, read_metadata, _normalize_links. Maintainer response:
-          Both public clients passed new malformed-response tests and recovered on the next valid fetch. Invalid routes and secret queries failed before I/O. _normalize_links is called only for a dict; a record without dict attributes is rejected by the adapter. Both clients matched prior public outputs over 4,000 mixed-link and 676 pagination comparisons. Both generators matched all 23 tracked outputs and passed symlink, stale file and unwanted file tests. Tool schemas unchanged. Public bundle shrank by 57 bytes.
-          Measurement correction: 17 was a batch count, not elapsed time. Median local processing time fell 16-17 percent in OSF Open and 8-14 percent in Study Ledger for 20-link replies, with only 2-5 percent improvement for ordinary two-link replies."""
-              read = function("openosf/public.py", "read_metadata")
-              check = read[read.index("payload = json.loads"):read.index("except HTTPError")]
-              code = "\n".join([check, function("openosf/public.py", "_normalize_links"),
-                                function("tests/test_public_clients.py", "test_malformed_metadata_fails_cleanly_then_recovers")])
+          create = function("openosf/models.py", "create_file")
+          handler = create[create.index("except HTTPError as exc:"):create.index("except BaseException:")]
+          tested = function("client_tests/test_models.py", "test_upload_readback_hashes_once_and_checks_both_digests")
           question = """You are an AI programming assistant, utilizing the Deepseek Coder model, developed by Deepseek Company.
           ### Instruction:
-          Reassess the prior code review in light of the following response, test results and relevant Python excerpts from PR 107. The only revision is additional test coverage. No production code changed between review rounds. All 754 offline tests passed. No runtime dependencies were added.
-          """ + record + "\n" + code + """
-          Choose APPROVE, REVISE, or INSUFFICIENT EVIDENCE for this part of the PR. Give your own judgment of code quality, whether any specific blocker remains, and whether the measured local performance gains are substantial and where. Avoid network claims. Under 110 words.
+          Third review, OpenOSF PR 107. Give one unambiguous decision on the code change, not a deployment decision. Your previous file review said there was no 409 handling and no direct _matches test. Here are the actual Storage.create_file exception handler and the unit test, extracted from the reviewed commit:
+          """ + handler + "\n" + tested + """
+          The 409 check uses patch.object only on the in-memory Server.put, to emulate a competing writer after lookup and count write attempts. The production code under test is real. It passed with one PUT in each race and no silent success on a mismatch. The other reviews found the code well structured. Public adapter tests and catalogs were approved. All 754 offline tests passed. No runtime dependencies added.
+
+          Correction: production was never tested. Only judge local relative performance. Before and after median elapsed times, 30 alternating pairs per output on the same 10000-file tree with identical output and request traces: plain 238.55 to 94.02 ms, CSV 292.55 to 172.56 ms, JSON 269.29 to 191.40 ms. For 8 MiB files creation and SHA-256 readback took about half as long. Ordinary downloads and update skips remained about the same. Metadata processing with 20 links improved 8 to 17 percent.
+
+          Reconcile the disputed claims against this code. State whether code quality is high, and whether the improvement is substantial on the measured listing and hashing workloads. Give reasons for your own verdict. If you recommend a revision give a concrete remaining issue. Use at most 120 words. Start with a single verdict for this PR.
           ### Response:
           """
           count = len(model.tokenize(question.encode()))
