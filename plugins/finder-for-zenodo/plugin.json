@@ -15,14 +15,18 @@
     "DOI",
     "datasets",
     "software",
-    "citation"
+    "citation",
+    "open science",
+    "research software",
+    "data citation",
+    "reproducibility"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Zenodo",
-        "shortDescription": "Compare and cite releases",
-        "longDescription": "Which release did you use? Finder for Zenodo helps researchers check a version before citing it. Compare two published records to see if they belong to the same release family. Review differences in license, dates, file sizes and reported checksums. Finder flags incomplete file lists and missing citation metadata.\n\nSearch by topic, title or author, or paste a Zenodo DOI or record link. Export an APA-style reference, BibTeX or RIS using the specific release DOI when available. View source records and open public files on Zenodo.\n\nFree, independent software by John Tordoff. Uses public metadata only. No Zenodo login, uploads, private drafts or changes to records. Finder is independent of Zenodo and CERN.",
+        "shortDescription": "Compare releases. Cite precisely.",
+        "longDescription": "Give reproducible research a precise reference point.\n\nSearch public Zenodo records by topic, title or author, or paste a DOI. Compare published releases, inspect available file metadata and check license, dates and reported checksums. Get APA-style, RIS or BibTeX citations for the specific release when available. Follow the source record to verify details; missing metadata is flagged.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Zenodo or CERN.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
@@ -34,8 +38,8 @@
         "privacyPolicyURL": "https://zenodo-finder.johnetordoff.chatgpt.site/privacy",
         "supportURL": "https://zenodo-finder.johnetordoff.chatgpt.site/support",
         "termsOfServiceURL": "https://zenodo-finder.johnetordoff.chatgpt.site/terms",
-        "brandColor": "#12304A",
-        "brandColorDark": "#62E3D5",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",
         "composerIcon": "./assets/icon.png",
