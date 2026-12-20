@@ -1,15 +1,14 @@
 """Reproduce the Claude marketplace and directory from current reviewed source."""
 
-import argparse
 import hashlib
 import json
 from zipfile import ZipFile
 
 if __package__:
-    from .repository_finders import repository_entries
+    from .repository_finders import catalog_entries, marketplace_main
     from .package import ROOT, claude_plugin, encode, read
 else:
-    from repository_finders import repository_entries
+    from repository_finders import catalog_entries, marketplace_main
     from package import ROOT, claude_plugin, encode, read
 
 CATALOG = ROOT / ".claude-plugin/marketplace.json"
@@ -60,25 +59,12 @@ def generate():
         }],
     }
     catalog["plugins"].append(study_ledger_source(repo))
-    catalog["plugins"].extend(repository_entries(claude=True))
+    catalog["plugins"].extend(catalog_entries(claude=True))
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check the generated files without writing.")
-    args = parser.parse_args()
-    generated = generate()
-    for path in DIRECTORY.rglob("*"):
-        if path.is_symlink() or (path.is_file() and path not in generated and "__pycache__" not in path.parts):
-            raise SystemExit(f"Unexpected plugin file. Review {path.relative_to(ROOT)} before regenerating.")
-    for path, data in generated.items():
-        if path.is_file() and path.read_bytes() == data:
-            continue
-        if args.check:
-            raise SystemExit(f"Stale {path.relative_to(ROOT)}. Run python3 scripts/marketplace.py.")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
+    marketplace_main(__doc__, DIRECTORY, generate)
 
 
 if __name__ == "__main__":

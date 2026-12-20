@@ -25,7 +25,8 @@ _SECRET = re.compile(
     r"(?:view[_-]?only|token|api[_-]?key|client[_-]?secret|authorization|password|signature)\s*[:=]",
     re.I,
 )
-_DOI = re.compile(r"(?:https://doi\.org/)?10\.17605/osf\.io/([a-z0-9]{5,12})/?", re.ASCII | re.I)
+_BARE_DOI = re.compile(r"10\.17605/osf\.io/[a-z0-9]{5,12}/?", re.ASCII | re.I)
+_PRIVATE_LINK = re.compile(r"[?&](?:client_secret|refresh_token|id_token)=|#.*[=%]", re.I)
 
 
 class MetadataError(Exception):
@@ -62,6 +63,8 @@ def _validate(path):
     route, _, query = path.partition("?")
     if not _PATH.fullmatch(route):
         raise MetadataError("Expected a public metadata route.")
+    if not query:
+        return
     seen = set()
     for key, value in parse_qsl(query, strict_parsing=True, keep_blank_values=True,
                                 max_num_fields=6, errors="strict"):
@@ -128,20 +131,8 @@ def read_metadata(path, *, open_get=None):
         raise MetadataError("Invalid OSF response.") from None
 
 
-def _project_listing(payload):
-    # Older Study Ledger adapters look for the total only in links.meta.
-    # Normalize this one response locally. Never follow returned links.
-    total = total_count(payload)
-    if total is not None:
-        links = payload.get("links")
-        links = links if isinstance(links, dict) else {}
-        meta = links.get("meta")
-        payload["links"] = {**links, "meta": {
-            **(meta if isinstance(meta, dict) else {}), "total": total}}
-
-
 def _normalize_links(item):
-    attrs = item.get("attributes") if isinstance(item, dict) else None
+    attrs = item.get("attributes")
     if not isinstance(attrs, dict):
         return
     for key in ("prereg_links", "data_links"):
@@ -151,10 +142,13 @@ def _normalize_links(item):
         for i, link in enumerate(links[:10]):
             if not isinstance(link, str):
                 continue
-            if key == "prereg_links" and link.startswith("10.") and _DOI.fullmatch(link):
+            # Match both adapters' length bound before any pattern scans.
+            # Keep the slot so the consumer still signals omission.
+            if len(link) > 1024:
+                links[i] = None
+            elif key == "prereg_links" and link.startswith("10.") and _BARE_DOI.fullmatch(link):
                 links[i] = "https://doi.org/" + link
-            elif re.search(r"(?:[?&](?:client_secret|refresh_token|id_token)=)|#.*[=%]", link, re.I):
-                # Keep the slot so the consumer still signals omission.
+            elif ("=" in link or "%" in link) and _PRIVATE_LINK.search(link):
                 links[i] = None
 
 
@@ -176,9 +170,8 @@ def connect(adapter):
             payload = read_metadata(path, open_get=opener)
         except MetadataError as error:
             raise adapter.OSFError(str(error)) from None
-        if isinstance(payload["data"], list):
-            _project_listing(payload)
-        else:
+        # Both adapters already read meta.total with a links.meta.total fallback.
+        if isinstance(payload["data"], dict):
             _normalize_links(payload["data"])
         return payload
 

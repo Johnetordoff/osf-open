@@ -37,6 +37,35 @@ def reply(data, **other):
 
 
 class PublicTests(unittest.TestCase):
+    def test_link_bounds_preserve_omissions_and_bare_doi(self):
+        longest = "https://example.org/".ljust(1024, "a")
+        doi = "10.17605/OSF.IO/PG3NY"
+        item = record("preprints", "paper_v1",
+                      data_links=[longest, longest + "a"],
+                      prereg_links=[doi] + [longest + "?id_token=synthetic"] * 9 + [longest])
+        for ledger in (True, False):
+            api = adapter(ledger)
+            with self.subTest(ledger=ledger), patch.object(api._http, "open", return_value=reply(item)):
+                result = api.fetch("preprint", "paper_v1")
+                self.assertEqual(result["data_links"], [longest])
+                self.assertEqual(result["prereg_links"], ["https://doi.org/" + doi])
+                self.assertTrue(result["truncated"])
+
+    def test_malformed_metadata_fails_cleanly_then_recovers(self):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            for invalid in (None, "synthetic", 42, []):
+                item = record("nodes", "abc12")
+                item["attributes"] = invalid
+                with self.subTest(ledger=ledger, invalid=invalid), patch.object(api._http, "open") as get:
+                    get.side_effect = [reply(invalid), reply(item), reply(record("nodes", "abc12"))]
+                    for _ in range(2):
+                        with self.assertRaises(api.OSFError) as error:
+                            api.fetch("project", "abc12")
+                        self.assertNotIn("synthetic", str(error.exception))
+                    self.assertEqual(api.fetch("project", "abc12")["id"], "abc12")
+                    self.assertEqual(get.call_count, 3)
+
     def test_sensitive_links_are_omitted_in_direct_and_packaged_reads(self):
         safe = "https://doi.org/10.1234/test"
         for ledger in (True, False):
@@ -137,6 +166,15 @@ class PublicTests(unittest.TestCase):
                         self.assertEqual((page["total"], page["next_page"]), (expected, 2))
                         self.assertNotIn("example.invalid", str(page))
                         get.assert_called_once()
+
+    def test_transport_keeps_original_pagination_metadata(self):
+        fields = {"meta": {"total": 7}, "links": {"meta": {"total": 4}}}
+        for ledger in (True, False):
+            api = adapter(ledger)
+            with self.subTest(ledger=ledger), patch.object(api._http, "open", return_value=reply([], **fields)):
+                payload = api._read("nodes/")
+                self.assertEqual(payload, {"data": [], **fields})
+                self.assertEqual(transport.total_count(payload), 7)
 
     def test_K03_registration_doi_normalization_and_withdrawal(self):
         api = adapter()

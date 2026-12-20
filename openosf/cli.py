@@ -253,10 +253,13 @@ def _remote(args, raw, *, directory=False):
         return raw[:-1], ""
     if not directory and raw.endswith("/"):
         raise IsADirectoryError("A file path is required.")
-    path = safe_remote(norm_remote_path(raw))
     if explicit:
-        return explicit, path
-    return split_storage(path)
+        provider, path = explicit, norm_remote_path(raw)
+    else:
+        provider, path = split_storage(raw)
+    if not path:
+        raise ValueError("Expected a name")
+    return provider, path
 
 
 def _safe_url(value):
@@ -277,15 +280,20 @@ def _storages(project, args):
 @might_need_auth
 def list_(args):
     """List paths in storage order. Long mode adds GUIDs and unsigned download URLs."""
-    writer = csv.writer(sys.stdout, lineterminator="\n")
+    as_json = getattr(args, "json", False)
+    as_csv = not as_json and getattr(args, "long", False)
+    writer = csv.writer(sys.stdout, lineterminator="\n") if as_csv else None
     with _project(args) as project:
         for store in _storages(project, args):
+            prefix = None
             for entry in store.files:
-                name = _segment(store.name) + "/" + safe_remote(norm_remote_path(entry.path))
-                if _json(args, action="listed", path=name, guid=entry.guid,
-                         download=_safe_url(entry.download), size=entry.size):
-                    continue
-                if getattr(args, "long", False):
+                if prefix is None:
+                    prefix = _segment(store.name) + "/"
+                name = prefix + safe_remote(entry.path, allow_root_marker=True)
+                if as_json:
+                    _json(args, action="listed", path=name, guid=entry.guid,
+                          download=_safe_url(entry.download), size=entry.size)
+                elif writer is not None:
                     writer.writerow([name, entry.guid, _safe_url(entry.download)])
                 else:
                     print(name)
@@ -461,7 +469,7 @@ def _clone_store(args, store, root, record, attempt, folder):
     for entry in entries:
         if not isinstance(entry.path, str):
             raise IntegrityError("Missing file path in directory.")
-        rel = safe_remote(norm_remote_path(entry.path))
+        rel = safe_remote(entry.path, allow_root_marker=True)
         if folder and not rel.startswith(folder + "/"):
             raise IntegrityError("File lies outside the requested folder.")
         if getattr(args, "include", None) and not any(Path(rel).match(p) for p in args.include):
