@@ -11,6 +11,8 @@ spec.loader.exec_module(gate)
 
 
 def configuration(platform, url):
+    if platform == "antigravity":
+        return {"mcpServers": {"study-ledger": {"serverUrl": url}}}
     if platform == "gemini-cli":
         return {"mcpServers": {"study-ledger": {"httpUrl": url}}}
     if platform == "registry":
@@ -33,7 +35,7 @@ class ReleaseRouteTests(unittest.TestCase):
             self.assertEqual(gate.check(platform, json.dumps(data)), url)
 
     def test_packaged_clients_reject_description_only_and_missing_servers(self):
-        for platform in ("codex", "chatgpt", "claude", "claude-code", "gemini-cli", "registry", "deepseek"):
+        for platform in ("codex", "chatgpt", "claude", "claude-code", "gemini-cli", "antigravity", "registry", "deepseek"):
             url = f"{gate.ORIGIN}/mcp/{platform}"
             for data in ({"description": url, "mcpServers": {}, "remotes": []},
                          [{"description": url, "insert": []}], {"url": url}, None):

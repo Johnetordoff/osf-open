@@ -1,7 +1,7 @@
 {
   "name": "study-ledger",
   "displayName": "Study Ledger",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Find public Open Science Framework records and compare registered plans with preprint evidence.",
   "author": {
     "name": "John Tordoff"

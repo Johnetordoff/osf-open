@@ -3,7 +3,7 @@
   "name": "io.github.Johnetordoff/study-ledger",
   "title": "Study Ledger",
   "description": "Check registration links, compare preprint dates and find public OSF evidence with citations.",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "repository": {
     "url": "https://github.com/Johnetordoff/osf-open",
     "source": "github",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://study-ledger-research.pages.dev/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/registry"
     }
   ]
 }

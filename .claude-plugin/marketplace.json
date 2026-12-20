@@ -22,6 +22,12 @@
       }
     },
     {
+      "name": "study-ledger-review",
+      "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
+      "version": "0.3.2",
+      "source": "./plugins/study-ledger-review-claude-code"
+    },
+    {
       "name": "finder-for-harvard-dataverse",
       "source": "./plugins/finder-for-harvard-dataverse",
       "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
