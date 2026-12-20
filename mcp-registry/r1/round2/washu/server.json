@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-washu-scholarly-repository",
+  "title": "WashU School of Law Dissertations Finder",
+  "description": "Public titles from WashU School of Law dissertations; bounded OAI search and exact lookup.",
+  "version": "0.3.0",
+  "websiteUrl": "https://repository.library.washu.edu/law_etds/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/washu/mcp"
+    }
+  ]
+}
