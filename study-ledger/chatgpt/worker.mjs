@@ -107,7 +107,7 @@ a:focus-visible{outline:3px solid #b34200;outline-offset:4px}.cta{display:inline
 #steps li[aria-current]{font-weight:650;color:#075e62}
 </style></head><body><main><header><a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" width="42" height="42" fill="#fff"><rect width="40" height="40" rx="9" fill="#193952"/><path fill="none" stroke="#fff" stroke-width="1.8" d="M20 6 34 15 29 32H11L6 15Z M20 6L11 32 34 15H6L29 32Z"/><circle cx="20" cy="6" r="3.5"/><circle cx="34" cy="15" r="3.5"/><circle cx="29" cy="32" r="3.5"/><circle cx="11" cy="32" r="3.5"/><circle cx="6" cy="15" r="3.5"/></svg>Study Ledger</a>
 <span>Open research · v0.3.1</span></header>${body}
-<footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<footer><a href="${repo}">Source</a><a href="/support">Support</a><a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><div style="margin-top:.6rem;font-size:14px;line-height:1.55;overflow-wrap:anywhere">We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/" rel="noreferrer" style="text-decoration:underline;text-underline-offset:.16em">About the Open Scholarship Framework</a></div></footer>
 <small>John Tordoff · Independent project using the <a href="https://developer.osf.io/">Open Science Framework API</a>. No affiliation with the Center for Open Science.</small>
 </main></body></html>`;
 }

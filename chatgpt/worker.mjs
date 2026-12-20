@@ -100,7 +100,7 @@ footer{border-top:1px solid #dae3ec;margin-top:1.6rem;padding-top:1rem;color:#47
 <blockquote>Find two OSF registrations with “coastal” in the title. Summarize the first study’s planned methods and cite its registration.</blockquote>
 <h2>Available tools</h2>
 <ul><li><code>osf_search</code> finds records by title.</li><li><code>osf_fetch</code> retrieves a record by ID or public link.</li><li><code>osf_contributors</code> lists names and citation credits.</li><li><code>osf_files</code> browses OSF Storage files and folders.</li></ul>
-<footer>Read-only access through the <a href="https://developer.osf.io/">OSF API</a>. OSF receives your search terms and record IDs. Keep sensitive details out of queries. This independent tool does not read file contents or change OSF records.</footer>
+<footer>Read-only access through the <a href="https://developer.osf.io/">OSF API</a>. OSF receives your search terms and record IDs. Keep sensitive details out of queries. This independent tool does not read file contents or change OSF records.<div style="margin-top:.6rem;font-size:14px;line-height:1.55;overflow-wrap:anywhere">We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/" rel="noreferrer" style="text-decoration:underline;text-underline-offset:.16em">About the Open Scholarship Framework</a></div></footer>
 </main></body></html>`;
 
 export default {
