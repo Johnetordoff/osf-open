@@ -1,0 +1,315 @@
+{
+  "key": "uri",
+  "campus_key": "161",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/uri/mcp",
+  "query": "of",
+  "locale": "ar",
+  "started_utc": "2026-12-20T15:29:37Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T15:29:37Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-uri-digitalcommons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T15:29:41Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T15:29:44Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of URI Marine Affairs Theses and Major Papers Finder for matching public titles. The response shows matchedOnPage, hasMoreOnPage and nextOffset. Repeat with the same query and incoming continuation, using nextOffset as offset, to see additional matches in that page. Advance via the returned continuation only after finishing that page. Each request rereads one source page. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99,
+                    "default": 0
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 5
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within URI Marine Affairs Theses and Major Papers Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "ar"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T15:29:49Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"ar\",\"source\":\"URI Marine Affairs Theses and Major Papers Finder\",\"collection\":\"ma_etds\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1000\",\"title\":\"Legal Status of Developed Tidelands in the Northeast: A Three-State Sampling\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/1\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1004\",\"title\":\"Impact of UNCLOS III on U. S. Naval Operations\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/3\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1005\",\"title\":\"Very Large Crude Carriers (VLCCs) and Rules of the Road for the Prevention of Collisions\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/5\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1003\",\"title\":\"On the Management of Blue Marlin and White Marlin in the Atlantic: Implications for Foreign Longlining and Domestic Sportsfishing\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/4\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1006\",\"title\":\"Obstacles to Economic Progress in Ethiopia's Red Sea Coast and Gulf of Aden\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/6\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"matchedOnPage\":61,\"hasMoreOnPage\":true,\"nextOffset\":5,\"hasNextSourcePage\":true,\"continuation\":null,\"notice\":\"يُفحص صفحة واحدة فقط (حتى ١٠٠ سجل). قد توجد صفحات إضافية. بيانات وصفية فقط؛ تحقق من المصدر.\",\"privacy\":\"استخدم كلمات عامة فقط ولا ترسل بيانات حساسة.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "ar",
+            "source": "URI Marine Affairs Theses and Major Papers Finder",
+            "collection": "ma_etds",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1000",
+                "title": "Legal Status of Developed Tidelands in the Northeast: A Three-State Sampling",
+                "url": "https://digitalcommons.uri.edu/ma_etds/1",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1004",
+                "title": "Impact of UNCLOS III on U. S. Naval Operations",
+                "url": "https://digitalcommons.uri.edu/ma_etds/3",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1005",
+                "title": "Very Large Crude Carriers (VLCCs) and Rules of the Road for the Prevention of Collisions",
+                "url": "https://digitalcommons.uri.edu/ma_etds/5",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1003",
+                "title": "On the Management of Blue Marlin and White Marlin in the Atlantic: Implications for Foreign Longlining and Domestic Sportsfishing",
+                "url": "https://digitalcommons.uri.edu/ma_etds/4",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1006",
+                "title": "Obstacles to Economic Progress in Ethiopia's Red Sea Coast and Gulf of Aden",
+                "url": "https://digitalcommons.uri.edu/ma_etds/6",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "matchedOnPage": 61,
+            "hasMoreOnPage": true,
+            "nextOffset": 5,
+            "hasNextSourcePage": true,
+            "continuation": null,
+            "notice": "يُفحص صفحة واحدة فقط (حتى ١٠٠ سجل). قد توجد صفحات إضافية. بيانات وصفية فقط؛ تحقق من المصدر.",
+            "privacy": "استخدم كلمات عامة فقط ولا ترسل بيانات حساسة."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:digitalcommons.uri.edu:ma_etds-1000",
+            "locale": "ar"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T15:29:56Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"ar\",\"source\":\"URI Marine Affairs Theses and Major Papers Finder\",\"collection\":\"ma_etds\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:digitalcommons.uri.edu:ma_etds-1000\",\"title\":\"Legal Status of Developed Tidelands in the Northeast: A Three-State Sampling\",\"url\":\"https://digitalcommons.uri.edu/ma_etds/1\",\"source\":\"University of Rhode Island\",\"collection\":\"ma_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"يُفحص صفحة واحدة فقط (حتى ١٠٠ سجل). قد توجد صفحات إضافية. بيانات وصفية فقط؛ تحقق من المصدر.\",\"privacy\":\"استخدم كلمات عامة فقط ولا ترسل بيانات حساسة.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "ar",
+            "source": "URI Marine Affairs Theses and Major Papers Finder",
+            "collection": "ma_etds",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:digitalcommons.uri.edu:ma_etds-1000",
+                "title": "Legal Status of Developed Tidelands in the Northeast: A Three-State Sampling",
+                "url": "https://digitalcommons.uri.edu/ma_etds/1",
+                "source": "University of Rhode Island",
+                "collection": "ma_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "يُفحص صفحة واحدة فقط (حتى ١٠٠ سجل). قد توجد صفحات إضافية. بيانات وصفية فقط؛ تحقق من المصدر.",
+            "privacy": "استخدم كلمات عامة فقط ولا ترسل بيانات حساسة."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:digitalcommons.uri.edu:ma_etds-1000",
+    "title": "Legal Status of Developed Tidelands in the Northeast: A Three-State Sampling",
+    "url": "https://digitalcommons.uri.edu/ma_etds/1",
+    "source": "University of Rhode Island",
+    "collection": "ma_etds",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 200,
+    "url": "https://digitalcommons.uri.edu/ma_etds/1",
+    "resolved_url": "https://digitalcommons.uri.edu/ma_etds/1/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "note": "No continuation supplied by source.",
+  "finished_utc": "2026-12-20T15:30:12Z"
+}
