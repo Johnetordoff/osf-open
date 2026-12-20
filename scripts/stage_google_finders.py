@@ -12,7 +12,7 @@ NAME = re.compile(r"finder-for-[a-z0-9]+(?:-[a-z0-9]+)*$")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?$")
 ALLOWED_COMMAND = {"node", "python3"}
 RUNTIME_NAMES = ("scripts", "data", "assets", "skills", "runtime.py",
-                 "profiles.json", "locales.json", "README.md")
+                 "profiles.json", "locales.json", "README.md", "LICENSE")
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -54,12 +54,21 @@ def make_configs(root):
     gemini = {"name":name,"version":version,"description":desc,"mcpServers":{name:{
         "command":server["command"],"args":[validate_relative(a,root,"${extensionPath}") for a in args],
         "cwd":"${extensionPath}"}}}
-    # Antigravity uses the portable Agent Plugins manifest / MCP schema.
-    portable = {"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    # Native Antigravity config works even when portable-plugin support is off.
+    # A short server key prevents doubled namespaces from hiding long tools.
+    portable = {"$schema":"https://antigravity.google/schemas/v1/plugin.json",
         "name":name,"version":version,"description":desc,"author":{"name":"John Tordoff"},
         "license":"MIT","repository":"https://github.com/Johnetordoff/osf-open"}
-    mcp = {"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-        "mcpServers":{name:{"type":"stdio","command":server["command"],
+    if "extensions" in meta:
+        portable["extensions"] = meta["extensions"]
+    interface = meta.get("extensions",{}).get("com.openai",{}).get("interface",{})
+    portable["displayName"] = interface.get("displayName", name)
+    prompts = interface.get("defaultPrompt", [])
+    if isinstance(prompts, list) and prompts:
+        portable["suggestedPrompts"] = prompts[:3]
+    if (root / "assets/icon.png").is_file():
+        portable["logo"] = "assets/icon.png"
+    mcp = {"mcpServers":{"r":{"command":server["command"],
         "args":[validate_relative(a,root,"${PLUGIN_ROOT}") for a in args],"cwd":"${PLUGIN_ROOT}"}}}
     return name, gemini, portable, mcp
 
@@ -85,7 +94,7 @@ def stage(root, output):
         raise ValueError("Missing user guide")
     dump(target / "gemini-extension.json", gemini)
     dump(target / "plugin.json", portable)
-    dump(target / "mcp.json", mcp)
+    dump(target / "mcp_config.json", mcp)
     (target / "STAGING.md").write_text(
         "# Development candidate — not approved for a gallery\n\n"
         "This package keeps local stdio and the original public-source tools. "
@@ -108,3 +117,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
