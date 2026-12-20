@@ -297,7 +297,7 @@ function retrySeconds(value, now = Date.now()) {
   return Math.max(1, Math.ceil((ms - now) / 1000));
 }
 
-async function read(path) {
+async function read(path, allowShortRetry) {
   try {
     const deadline = Date.now() + 10000;
     const options = {
@@ -311,7 +311,7 @@ async function read(path) {
     let res = await fetch(api + path, options);
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      if (delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
+      if (allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
         await res.body?.cancel();
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
@@ -516,12 +516,12 @@ function pageResult(doc, page, limit, select) {
   };
 }
 
-async function execute(name, args) {
+async function execute(name, args, allowShortRetry = true) {
   if (name === "osf_compare") {
     const registration = recordId("registration", args.registration);
     const preprint = recordId("preprint", args.preprint);
     const lookup = async (kind, identifier) => {
-      try { return await execute("osf_fetch", {kind, identifier}); }
+      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
           throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
@@ -553,7 +553,7 @@ async function execute(name, args) {
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -570,7 +570,7 @@ async function execute(name, args) {
   }
 
   const guid = recordId(kind, identifier);
-  const doc = await read(collections[kind] + "/" + guid + "/");
+  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry);
   const source = record(doc.data, kind, true);
   const actual = source.id.toLowerCase();
   check(
@@ -585,7 +585,7 @@ async function execute(name, args) {
   const route = files ? "files/osfstorage/" + (folder_id ? folder_id + "/" : "") : "contributors/";
   const path = collections[kind] + "/" + id + "/" + route + "?" + params;
   let data;
-  try { data = await read(path); }
+  try { data = await read(path, allowShortRetry); }
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files
@@ -678,7 +678,7 @@ function validArgs(schema, args) {
   });
 }
 
-async function dispatch(req) {
+async function dispatch(req, allowShortRetry = true) {
   let id = null;
   const error = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
@@ -715,7 +715,7 @@ async function dispatch(req) {
       if (!validArgs(spec.inputSchema, params.arguments))
         return error(-32602, "Check tools/list for required fields and types. " + spec.description);
       try {
-        const data = await execute(spec.name, params.arguments);
+        const data = await execute(spec.name, params.arguments, allowShortRetry);
         result = {
           content: [{ type: "text", text: JSON.stringify(data) }],
           structuredContent: data,
@@ -751,7 +751,9 @@ async function localDispatch(_,options){
   const msg=JSON.parse(options.body);
   const actual=rpcDispatch.spendsBudget(msg);
   if(actual&&!capacity())return Response.json({error:"Research lookup capacity reached"},{status:429,headers:{"retry-after":"60"}});
-  try{const reply=await rpcDispatch.dispatch(msg);return reply===null?new Response(null,{status:202}):Response.json(reply);}
+  // Only the gateway sets this internal marker. An excluded check is one-shot.
+  const allowShortRetry=options.headers?.["user-agent"]!=="OSF-gateway-healthcheck/1.0";
+  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry);return reply===null?new Response(null,{status:202}):Response.json(reply);}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
 // Fixed read-only checks. Never accept a destination, identifier or headers from a caller.
@@ -824,6 +826,12 @@ async function checkIntegration(name, handle, env, external = fetch) {
       if (status !== 200) {await response.body?.cancel();return outcome("http");}
       const obj = JSON.parse(await smallReply(response));
       if (obj?.jsonrpc !== "2.0" || obj.id !== id || "error" in obj || !obj.result) return outcome("protocol");
+      const meta = obj.result._meta;
+      if (meta?.rateLimited === true || meta?.diagnosticReason === "tool_rate_limit") {
+        const retry = meta.retryAfterSeconds;
+        return {...outcome("content"), throttled:true,
+          ...(Number.isSafeInteger(retry) && retry >= 0 ? {retryAfterSeconds:retry} : {})};
+      }
       if (phase === "discovery") {
         const list = obj.result.tools;
         if (!Array.isArray(list) || list.length !== toolNames.length ||
@@ -906,9 +914,12 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
       body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {name, arguments: args}}),
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
+    if (response.status === 429) return {throttle: 429};
     if (response.status !== 200) return false;
     const reply = await response.json();
     const result = reply?.result;
+    if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
+      return {throttle: 200};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
       result?.isError === false && Array.isArray(result.content) && result.content.length === 1 &&
       result.content[0]?.type === "text" &&
@@ -924,7 +935,24 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
 async function runRegistryChecks(handle, env, scheduledTime) {
   const time = new Date().toISOString();
   const flags = [];
-  for (const check of registryCases) flags.push((await checkRegistryTool(handle, env, check)) ? 1 : 0);
+  for (const check of registryCases) {
+    const result = await checkRegistryTool(handle, env, check);
+    if (result?.throttle) {
+      // A partial run cannot fill a five-boolean snapshot. Preserve the actual
+      // throttle privately and leave the missing scheduled slot visible.
+      const at = scheduledTime ?? Date.parse(time);
+      await env.DB.prepare(`
+        INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
+        VALUES (?,?,?,?,?,?)
+        ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
+          phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
+        WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
+      `).bind("native-registry-"+check[0]+"-throttle",Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",result.throttle,result.throttle===429?"http":"content").run();
+      return;
+    }
+    flags.push(result ? 1 : 0);
+  }
   await env.DB.prepare(`
     INSERT INTO registry_checks(id,checked_at,osf_search,osf_fetch,osf_files,osf_contributors,osf_compare)
     VALUES (1,?,?,?,?,?,?)
@@ -1227,7 +1255,7 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all(),
     env.DB.prepare("SELECT hour,domain,client,kind,operation,reason,http_status,rpc_code,method,rpc,evidence,events FROM failure_hourly WHERE hour>=? ORDER BY hour DESC,domain,client,kind,operation,reason,evidence").bind(accountFrom+"T00:00:00Z").all()
   ]);
-  return {version:"1.2.10",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.11",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
@@ -1246,7 +1274,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.10"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.11"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);

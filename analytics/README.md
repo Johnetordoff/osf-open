@@ -1,4 +1,10 @@
-# Open Scholarship Analytics 1.2.10
+# Open Scholarship Analytics 1.2.11
+
+Health checks make no automatic second GET on an upstream throttle. A registry
+run stops on a transport 429 or a tool throttle inside HTTP 200. Keep its fixed
+private throttle receipt and the last complete public snapshot. A partial run
+cannot write a five-operation tick. Wait for the next eligible window or longer
+backoff and verify the missing paths independently before acknowledging them.
 Updated 2026-12-20. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 

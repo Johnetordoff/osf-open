@@ -23,7 +23,7 @@ function validArgs(schema, args) {
   });
 }
 
-async function dispatch(req) {
+async function dispatch(req, allowShortRetry = true) {
   let id = null;
   const error = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
@@ -60,7 +60,7 @@ async function dispatch(req) {
       if (!validArgs(spec.inputSchema, params.arguments))
         return error(-32602, "Check tools/list for required fields and types. " + spec.description);
       try {
-        const data = await execute(spec.name, params.arguments);
+        const data = await execute(spec.name, params.arguments, allowShortRetry);
         result = {
           content: [{ type: "text", text: JSON.stringify(data) }],
           structuredContent: data,

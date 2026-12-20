@@ -36,9 +36,12 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
       body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {name, arguments: args}}),
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
+    if (response.status === 429) return {throttle: 429};
     if (response.status !== 200) return false;
     const reply = await response.json();
     const result = reply?.result;
+    if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
+      return {throttle: 200};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
       result?.isError === false && Array.isArray(result.content) && result.content.length === 1 &&
       result.content[0]?.type === "text" &&
@@ -54,7 +57,24 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
 export async function runRegistryChecks(handle, env, scheduledTime) {
   const time = new Date().toISOString();
   const flags = [];
-  for (const check of registryCases) flags.push((await checkRegistryTool(handle, env, check)) ? 1 : 0);
+  for (const check of registryCases) {
+    const result = await checkRegistryTool(handle, env, check);
+    if (result?.throttle) {
+      // A partial run cannot fill a five-boolean snapshot. Preserve the actual
+      // throttle privately and leave the missing scheduled slot visible.
+      const at = scheduledTime ?? Date.parse(time);
+      await env.DB.prepare(`
+        INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
+        VALUES (?,?,?,?,?,?)
+        ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
+          phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
+        WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
+      `).bind("native-registry-"+check[0]+"-throttle",Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",result.throttle,result.throttle===429?"http":"content").run();
+      return;
+    }
+    flags.push(result ? 1 : 0);
+  }
   await env.DB.prepare(`
     INSERT INTO registry_checks(id,checked_at,osf_search,osf_fetch,osf_files,osf_contributors,osf_compare)
     VALUES (1,?,?,?,?,?,?)

@@ -44,7 +44,7 @@ function retrySeconds(value, now = Date.now()) {
   return Math.max(1, Math.ceil((ms - now) / 1000));
 }
 
-async function read(path) {
+async function read(path, allowShortRetry) {
   try {
     const deadline = Date.now() + 10000;
     const options = {
@@ -58,7 +58,7 @@ async function read(path) {
     let res = await fetch(api + path, options);
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      if (delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
+      if (allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
         await res.body?.cancel();
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
@@ -263,12 +263,12 @@ function pageResult(doc, page, limit, select) {
   };
 }
 
-export async function execute(name, args) {
+export async function execute(name, args, allowShortRetry = true) {
   if (name === "osf_compare") {
     const registration = recordId("registration", args.registration);
     const preprint = recordId("preprint", args.preprint);
     const lookup = async (kind, identifier) => {
-      try { return await execute("osf_fetch", {kind, identifier}); }
+      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
           throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
@@ -300,7 +300,7 @@ export async function execute(name, args) {
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -317,7 +317,7 @@ export async function execute(name, args) {
   }
 
   const guid = recordId(kind, identifier);
-  const doc = await read(collections[kind] + "/" + guid + "/");
+  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry);
   const source = record(doc.data, kind, true);
   const actual = source.id.toLowerCase();
   check(
@@ -332,7 +332,7 @@ export async function execute(name, args) {
   const route = files ? "files/osfstorage/" + (folder_id ? folder_id + "/" : "") : "contributors/";
   const path = collections[kind] + "/" + id + "/" + route + "?" + params;
   let data;
-  try { data = await read(path); }
+  try { data = await read(path, allowShortRetry); }
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files

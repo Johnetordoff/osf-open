@@ -14,5 +14,5 @@ for (const name of names) {
   console.log(JSON.stringify(row));
   if (clients.includes(name)) lookups++;
   if (row.reason !== "pass") process.exitCode = 1;
-  if (row.status === 429) break;
+  if (row.status === 429 || row.throttled) break;
 }

@@ -198,3 +198,33 @@ test("registry GET event stream refusal and POST discovery stay separate from to
   assert.equal((await call("tools/list", {})).body.result.tools.length, 5);
   assert.equal(writes.some(w => w.sql.includes("quality_daily") || w.params.includes("tool_call")), false);
 });
+
+test("excluded recovery stops on the first 429, then verifies a corrected registration in a separate check",async t=>{
+  const gateway = (await import("./bundle.mjs?single-attempt")).default;
+  let calls = 0;
+  t.mock.method(globalThis,"fetch",async()=>{
+    if (++calls === 1) return new Response(null,{status:429,headers:{"Retry-After":"1"}});
+    return Response.json({data:{id:"h79ws",type:"registrations",attributes:{public:true,title:"Synthetic"}}});
+  });
+  const read=async()=>{
+    const pending=[];
+    const req=new Request("https://example.org/mcp/codex",{method:"POST",headers:{
+      "content-type":"application/json","user-agent":"OSF-regression-healthcheck/1.0"},
+      body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"osf_fetch",
+        arguments:{kind:"registration",identifier:"h79ws"}}})});
+    const res=await gateway.fetch(req,env,{waitUntil:p=>pending.push(p)});
+    await Promise.all(pending);
+    assert.equal(res.status,200);
+    return (await res.json()).result;
+  };
+  const first=await read();
+  assert.equal(calls,1);
+  assert.equal(first.isError,true);
+  assert.equal(first._meta.diagnosticReason,"tool_rate_limit");
+  assert.equal(first._meta.retryAfterSeconds,1);
+  const next=await read();
+  assert.equal(calls,2);
+  assert.equal(next.isError,false);
+  assert.equal(next.structuredContent.id,"h79ws");
+  assert.equal(next.structuredContent.kind,"registration");
+});
