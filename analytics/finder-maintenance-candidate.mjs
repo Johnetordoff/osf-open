@@ -55,7 +55,7 @@ export function maintenanceHandler(key,{clock=Date.now}={}){
       if(!publicEnabled)return json({product:key,kind:"metrics",checked_at:new Date(now).toISOString(),from,to,mode:"staging",qa,public_quality:null,consented_monthly_accounts:null});
       const external=await grouped(db,"SELECT operation,outcome,latency,traffic,SUM(calls) AS calls FROM finder_public_quality WHERE product=? AND day>=? AND day<=? GROUP BY operation,outcome,latency,traffic",[key,from,to]);
       const quality=external.map(row=>{
-        if(!["search","record"].includes(row.operation)||!["success","error"].includes(row.outcome)||!["lt250ms","250-999ms","1-4s","1-4.999s","1-4.9s","5s_plus"].includes(row.latency)||!["anonymous","signed_in_unmeasured","consented"].includes(row.traffic)||!Number.isSafeInteger(row.calls)||row.calls<0)throw Error("Unexpected fixed category");
+        if(!["search","record"].includes(row.operation)||!["success","error"].includes(row.outcome)||!["lt250ms","250-999ms","1-4.99s","5s_plus"].includes(row.latency)||!["anonymous","signed_in_unmeasured","consented"].includes(row.traffic)||!Number.isSafeInteger(row.calls)||row.calls<0)throw Error("Unexpected fixed category");
         return {operation:row.operation,outcome:row.outcome,latency:row.latency,traffic:row.traffic,calls:row.calls};
       });
       const months=await grouped(db,"SELECT month,COUNT(DISTINCT account_digest) AS accounts FROM finder_account_day WHERE product=? AND day>=? AND day<=? GROUP BY month",[key,from,to]);
@@ -90,7 +90,7 @@ export async function readFinderSources(env,{fetcher=fetch,operation="metrics"}=
       if(data.mode==="production"){
         if(!Array.isArray(data.public_quality)||!Array.isArray(data.consented_monthly_accounts))throw Error("Invalid aggregate");
         result.public_quality=data.public_quality.map(r=>{
-          if(!["search","record"].includes(r.operation)||!["success","error"].includes(r.outcome)||!["lt250ms","250-999ms","1-4s","1-4.999s","1-4.9s","5s_plus"].includes(r.latency)||!["anonymous","signed_in_unmeasured","consented"].includes(r.traffic)||!Number.isSafeInteger(r.calls)||r.calls<0)throw Error("Invalid fixed category");
+          if(!["search","record"].includes(r.operation)||!["success","error"].includes(r.outcome)||!["lt250ms","250-999ms","1-4.99s","5s_plus"].includes(r.latency)||!["anonymous","signed_in_unmeasured","consented"].includes(r.traffic)||!Number.isSafeInteger(r.calls)||r.calls<0)throw Error("Invalid fixed category");
           return {operation:r.operation,outcome:r.outcome,latency:r.latency,traffic:r.traffic,calls:r.calls};
         });
         result.consented_monthly_accounts=data.consented_monthly_accounts.map(r=>{
@@ -102,3 +102,4 @@ export async function readFinderSources(env,{fetcher=fetch,operation="metrics"}=
     }catch{return {key:s.key,name:s.name,status:"unknown",mode:null,qa:null,public_quality:null,consented_monthly_accounts:null};}
   }));
 }
+
