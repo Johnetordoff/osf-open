@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-unk-art-papers",
+  "title": "Nebraska Kearney Art 895 Research Papers Finder",
+  "description": "Find and verify public Art 895 research papers from the University of Nebraska at Kearney.",
+  "version": "0.3.0",
+  "websiteUrl": "https://openspaces.unk.edu/art-etd-895/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/unk/mcp"
+    }
+  ]
+}

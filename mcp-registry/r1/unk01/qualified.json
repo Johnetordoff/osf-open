@@ -1,0 +1,16 @@
+[
+  {
+    "key": "unk",
+    "campus_key": "181215",
+    "name": "io.github.Johnetordoff/finder-for-unk-art-papers",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://openspaces.unk.edu/art-etd-895/50",
+    "record_id": "oai:openspaces.unk.edu:art-etd-895-1044",
+    "record_title": "Creative Aging: Living Well Through the Arts",
+    "manifest_sha256": "9d69db0d8361f2fe3e32197cc651a9f1c3cd1a8495357f9d119daeac0044d6fd",
+    "receipt_sha256": "02a83018f352580b163602642e50ce1f459652aa336d6f413ca1ac3259f9cb02"
+  }
+]

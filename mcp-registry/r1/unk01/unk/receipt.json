@@ -1,0 +1,26 @@
+{
+  "key": "unk",
+  "unitid": "181215",
+  "slug": "finder-for-unk-art-papers",
+  "title": "Nebraska Kearney Art 895 Research Papers Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://openspaces.unk.edu/art-etd-895/",
+  "description": "Find and verify public Art 895 research papers from the University of Nebraska at Kearney.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/unk/mcp",
+  "finished_utc": "2026-12-20T23:56:16.535394+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:openspaces.unk.edu:art-etd-895-1044",
+    "title": "Creative Aging: Living Well Through the Arts",
+    "url": "https://openspaces.unk.edu/art-etd-895/50"
+  },
+  "qualified": true
+}
