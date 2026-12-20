@@ -1,0 +1,100 @@
+[
+  {
+    "key": "amsterdam",
+    "tested_at": "2026-12-20T13:44:04Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "nl",
+    "record": {
+      "id": "dedup_wf_002::c0b574e95e4cdcde287b013120ca7f88",
+      "title": "Kwalitatief onderzoek en kwalitatief onderzoek is twee. Reactie op P. J. M. Verschuren, Kwalitatief onderzoek in Nederland; paradigma of methodologie?",
+      "url": "https://hdl.handle.net/11245/1.256136"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "205e4cb55a562b5d1cbff9fae94be3be52897b055cdc2e8ecfef5cb469643e1e"
+  },
+  {
+    "key": "barcelona",
+    "tested_at": "2026-12-20T13:43:26Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "ca",
+    "record": {
+      "id": "a4a1648f-181b-4309-9c45-399317b2f1d4",
+      "title": "El clima social en els centres residencials d’infància i adolescència",
+      "url": "https://hdl.handle.net/2445/134318"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "5297de12a6767ec18e4d3887845188f542a7f6ced8cb1fed0350891fd69183d5"
+  },
+  {
+    "key": "freiburg",
+    "tested_at": "2026-12-20T13:43:26Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "de",
+    "record": {
+      "id": "71443",
+      "title": "Klima",
+      "url": "https://freidok.uni-freiburg.de/data/71443"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "0cb74cdc17087213eeece1eadd2a3908ac8e754c76af5d541fd0d90ff3ba5481"
+  },
+  {
+    "key": "heidelberg",
+    "tested_at": "2026-12-20T13:44:51Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "de",
+    "record": {
+      "id": "doi_dedup___::ab03b3f6eb6c6cb65ac11a1fbfb4a74c",
+      "title": "Klimawandel",
+      "url": "https://archiv.ub.uni-heidelberg.de/volltextserver/31288/"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "394aa9686dbf65f4e5db8791b8ae9e5cf22d1cfec4d32dd976d2db6d20311ac1"
+  },
+  {
+    "key": "helsinki",
+    "tested_at": "2026-12-20T13:43:46Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "fi",
+    "record": {
+      "id": "ed0f11dd-111e-450d-9214-feef43e0bcfd",
+      "title": "Suoluontotyyppien uhanalaisuus",
+      "url": "https://hdl.handle.net/10138/336023"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "c493256e00378afcfc72d2a134f4271c4d1111999dbc77a993074c133eb481e9"
+  },
+  {
+    "key": "leuven",
+    "tested_at": "2026-12-20T13:43:47Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "nl",
+    "record": {
+      "id": "083e3b08-28c7-47c1-a666-3afff1a2a420",
+      "title": "Klimaat, milieu en allergie (editoriaal)",
+      "url": "https://hdl.handle.net/20.500.12942/751438"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "936dd3eab153fa7a741e5e868d44425d3bc5f04da77d3eec6438260dfd8e9ae2"
+  },
+  {
+    "key": "lund",
+    "tested_at": "2026-12-20T13:43:26Z",
+    "protocol": "2025-11-25",
+    "version": "0.3.0",
+    "locale": "sv",
+    "record": {
+      "id": "f001cec4-f5b6-4a77-af84-d66973b0b51d",
+      "title": "Ett samtal med Rickard Länta : Renskötsel, industrier, och klimat",
+      "url": "https://lup.lub.lu.se/search/publication/f001cec4-f5b6-4a77-af84-d66973b0b51d"
+    },
+    "search_and_lookup_match": true,
+    "manifest_sha256": "6dbeee9dbb1c0156bc1dd37626a50ed9cbed978eb7ca6988b9f6b541322089a3"
+  }
+]
