@@ -1,0 +1,48 @@
+import unittest,json,tempfile,sqlite3
+from pathlib import Path
+from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure
+class Tests(unittest.TestCase):
+    def test_profiles_and_locales(self):
+        self.assertEqual(len(PROFILES),10)
+        for k,p in PROFILES.items():
+            f=Finder(k)
+            for locale in p['locales']:
+                self.assertEqual(set(LOCALES[locale]),{'search','record','browse','limited','guide'})
+                self.assertEqual(public_query(p['terms'][locale]),p['terms'][locale])
+                tools=rpc(f,{'id':1,'method':'tools/list'})['result']['tools']
+                self.assertEqual(tools[0]['inputSchema']['properties']['locale']['enum'],p['locales'])
+    def test_privacy(self):
+        def no_fetch(*args): self.fail('private or invalid input reached transport')
+        for key in PROFILES:
+            f=Finder(key,transport=no_fetch)
+            for q in ['Bearer private-fixture','client_secret=private-fixture','view_only: private-fixture','api-key:private-fixture','Authorization: Basic private-fixture','password = private-fixture','private-fixture@example.invalid','https://example.invalid/private-fixture','X-Amz-Signature=private-fixture']:
+                self.assertEqual(f.invoke('search',{'query':q})['error'],'invalid_public_keyword')
+            self.assertIn('error',f.invoke('record',{'id':'https://foo.invalid'}))
+            self.assertIn('error',f.invoke('search',{'query':'climate','locale':'zz'}))
+    def test_fixture_and_metrics(self):
+        doc={'uuid':'12345678-1234-1234-1234-123456789abc','handle':'123/456','type':'item','name':'Synthetic title','metadata':{'dc.contributor.author':[{'value':'Example Author'}]}}
+        payload=json.dumps({'_embedded':{'searchResult':{'_embedded':{'objects':[{'_embedded':{'indexableObject':doc}}]},'page':{'totalElements':1}}}}).encode()
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/'counts.sqlite'
+            f=Finder('barcelona',db,True,lambda *_:payload)
+            r=f.invoke('search',{'query':'clima','locale':'ca'})
+            self.assertEqual(r['data']['records'][0]['id'],doc['uuid']);self.assertEqual(r['label'], LOCALES['ca']['search'])
+            f.next_request=0
+            f.transport=lambda *_:json.dumps(doc).encode()
+            self.assertEqual(f.invoke('record',{'id':doc['uuid'],'locale':'es'})['data']['title'],doc['name'])
+            f.next_request=0
+            self.assertEqual(f.invoke('record',{'id':'12345678-1234-1234-1234-123456789abd'})['error'],'identity_mismatch_or_missing')
+            with sqlite3.connect(db) as c:
+                rows=c.execute('select provider,operation,locale,outcome,traffic,n from metrics').fetchall()
+                self.assertEqual(len(rows),3);self.assertTrue(all(r[4]=='local_qa' for r in rows))
+                columns=[r[1] for r in c.execute('pragma table_info(metrics)')]
+                self.assertEqual(columns,['day','provider','operation','locale','outcome','latency','traffic','n'])
+    def test_oai_subsumption(self):
+        f=Finder('heidelberg',transport=lambda *_:b'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><ListRecords/></OAI-PMH>')
+        a=f.invoke('search',{'query':'Forschung','locale':'de'})
+        self.assertFalse(a['data']['complete']);self.assertEqual(a['data']['scope'],'one_recent_oai_page_title_author_filter')
+        self.assertEqual(a['data']['notice'],LOCALES['de']['limited'])
+    def test_trinity_hold(self):
+        f=Finder('trinity',transport=lambda *_:self.fail('hold reached transport'))
+        self.assertEqual(f.invoke('search',{'query':'climate'})['error'],'provider_hold')
+if __name__=='__main__': unittest.main()
