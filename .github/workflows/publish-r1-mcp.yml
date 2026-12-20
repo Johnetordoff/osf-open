@@ -1,22 +1,22 @@
 name: Publish qualified R1 research MCP server
 on:
   push:
-    branches: [publish-combined-r1-research-finder-v1-0-0]
+    branches: [publish-combined-r1-research-finder-v1-0-1]
     paths: ['.github/workflows/publish-r1-mcp.yml']
 permissions: {}
 concurrency:
-  group: publish-publish-combined-r1-research-finder-v1-0-0
+  group: publish-combined-r1-research-finder-v1-0-1
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/publish-combined-r1-research-finder-v1-0-0'
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/publish-combined-r1-research-finder-v1-0-1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       id-token: write
     env:
       MCP_PUBLISHER_VERSION: v1.8.37
-      RECEIPT_COMMIT: 155b02df11e22e7bce866d37826ba0e2b5ff1080
+      RECEIPT_COMMIT: 1a15e8bae2625701838b37ccbee8e59206de029d
     steps:
       - name: Verify exact pinned release and read-only transport
         shell: bash
@@ -26,8 +26,8 @@ jobs:
           for f in server.json qualification.json; do
             curl -fsSL --retry 3 --retry-all-errors "$base/$f" -o "$f"
           done
-          echo "44b3959e3d9442b07077c859f3ae16a5293b98481929f1f0490926e83573bf0b  server.json" | sha256sum -c -
-          echo "a745fa964102db3cf6f2ba51e2e60f1b6961fff70eae261c7376b511c1a5ae1a  qualification.json" | sha256sum -c -
+          echo "063678ae3c71002b85d789f7c0e7d044ec9b3300104aa333e14a4831695a72ca  server.json" | sha256sum -c -
+          echo "caf3d330b574d6971026f49fcc75055d6d45b30a469ab68656c01daa98c697f1  qualification.json" | sha256sum -c -
           url=$(jq -er '.remotes[0].url' server.json)
           version=$(jq -er '.version' server.json)
           jq -e --arg url "$url" --arg ver "$version" '.endpoint == $url and .version == $ver and .requested == 187 and .queried == 187 and (.failed|length==0) and .search.id==.lookup.id and .search.title==.lookup.title and .search.url==.lookup.url and (.search.id|length>0)' qualification.json
