@@ -1,10 +1,13 @@
 """Check both catalogs, packaged paths and each local MCP server without network I/O."""
 import json
+import shutil
 import subprocess
 import struct
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from repository_finders import ROOT, repository_entries
+from sync_finders import sync
 
 
 def read(path):
@@ -12,6 +15,7 @@ def read(path):
 
 
 def check():
+    sync(check=True)
     for claude, catalog in [(False, ".agents/plugins/marketplace.json"), (True, ".claude-plugin/marketplace.json")]:
         index = read(ROOT / catalog)["plugins"]
         for entry in repository_entries(claude):
@@ -50,13 +54,15 @@ def check():
             }[name.removeprefix("finder-for-")]
             data += rpc(5, "tools/call", name=tool, arguments=args)
             fixture = ROOT / "scripts/finder_fixture.mjs"
-            p = subprocess.run(["node","--import",str(fixture),"scripts/server.mjs"],cwd=root,input=data,
-                               text=True,capture_output=True,check=True,timeout=8)
+            # Launch an isolated install. A relative import outside the plugin must fail.
+            with TemporaryDirectory() as tmp:
+                install = shutil.copytree(root, Path(tmp) / name)
+                p = subprocess.run(["node", "--import", str(fixture), str(install / "scripts/server.mjs")],
+                                   cwd=tmp, input=data, text=True, capture_output=True, check=True, timeout=8)
             start, tools, denied, invalid, valid = map(json.loads,p.stdout.splitlines())
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
             assert len(inventory) == (6 if name=="finder-for-zenodo" else 5)
-            assert (root / "scripts/evidence.mjs").read_bytes() == (ROOT / "scripts/finder_evidence.mjs").read_bytes()
             assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
             assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]
             content = valid["result"]["structuredContent"]

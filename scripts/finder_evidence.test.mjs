@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {createRecordCache,editDraft,validateDraftChanges} from './finder_evidence.mjs';
+import {createRecordCache,editDraft,validateDraftChanges} from './finders/evidence.mjs';
 
 test('record cache hits, exact expiry, explicit refresh, and failed refresh invalidate the cached value',async()=>{
   let tick=1000,n=0;

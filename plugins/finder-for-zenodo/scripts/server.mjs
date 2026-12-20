@@ -1,4 +1,7 @@
-import { researchBrief, createRecordCache, refreshOption, draftChangesSchema, validateDraftChanges, editDraft } from "./evidence.mjs";
+import {boundedJSON, fail, makeTool, privateQuery, PublicError, serve, validate} from './runtime.mjs';
+import { researchBrief, createRecordCache, refreshOption, draftChangesSchema, prepareDraft, readPair } from "./evidence.mjs";
+export {PublicError};
+
 // Zenodo's legacy JSON and InvenioRDM's published record format.
 // Treat metadata as untrusted plain text. Never forward arbitrary upstream links.
 const list = x => Array.isArray(x) ? x : [];
@@ -122,26 +125,37 @@ function apaName({name,org}) {
 
 // Cite the version's DOI. A concept DOI can point to different data over time.
 export function citation(raw, format='apa', v=recordView(raw,true)) {
+  return formatCitation(citationFields(raw,v),format);
+}
+
+function citationFields(raw,v) {
   const creators = list(raw.metadata?.creators ?? raw.creators);
   const row = x => ({name:creator(x), org:x?.person_or_org?.type === 'organizational'});
-  const names = creators.slice(0,100).map(row).filter(x=>x.name);
+  const rows = creators.slice(0,100).map(row);
+  // APA uses the actual final author, including for lists too long to export.
+  const last = creators.length > 100 ? row(creators.at(-1)) : rows.at(-1);
+  const names = rows.filter(x=>x.name);
   const year = v.date?.match(/^\d{4}/)?.[0];
   const title = v.title || '[Zenodo record '+v.id+']';
   const publisher = v.publisher || 'Zenodo';
   const link = v.doiUrl || v.url;
   const kind = v.type?.toLowerCase() || '';
+  return {v,names,last,creatorCount:creators.length,year,title,publisher,link,kind};
+}
+
+function formatCitation({v,names,last,creatorCount,year,title,publisher,link,kind},format) {
   if (format === 'apa') {
     const label = kind === 'dataset' ? 'Data set' : kind === 'software' ? 'Computer software' : v.type;
-    const last = creator(creators.at(-1));
-    const people = names.map(apaName);
-    const authors = people.length > 20 && last ? people.slice(0,19).join(', ')+', … '+apaName(row(creators.at(-1)))
+    const shorten = names.length > 20 && last?.name;
+    const people = (shorten ? names.slice(0,19) : names).map(apaName);
+    const authors = shorten ? people.join(', ')+', … '+apaName(last)
       : people.length > 1 ? people.slice(0,-1).join(', ')+', & '+people.at(-1) : people[0];
     const work = end(title+(v.version ? ' (Version '+v.version+')' : '')+(label ? ' ['+label+']' : ''));
     const date = '('+(year || 'n.d.')+').';
     return [authors ? end(authors)+' '+date+' '+work : work+' '+date,end(publisher),link].join(' ');
   }
   // Avoid producing a silently incomplete export for exceptionally large author lists.
-  if (creators.length > 100) throw new RangeError('Over 100 creators. Download the full citation from '+v.url);
+  if (creatorCount > 100) throw new RangeError('Over 100 creators. Download the full citation from '+v.url);
   if (format === 'bibtex') {
     const fields = {
       title:'{'+tex(title)+'}',
@@ -164,11 +178,6 @@ const base = 'https://zenodo-finder.johnetordoff.chatgpt.site';
 const zenodo = 'https://zenodo.org/api/records';
 const ref = {type:'string',maxLength:140,minLength:1,description:'Production Zenodo record number, Zenodo record URL or 10.5281/zenodo.N DOI. Use a specific release for reproducible citations.'};
 const choose = values => ({type:'string',enum:values});
-const makeTool = (name,title,description,properties,required) => ({
-  name,title,description,inputSchema:{type:'object',properties,required,additionalProperties:false},
-  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true,idempotentHint:true},
-  securitySchemes:[{type:'noauth'}]
-});
 export const tools = [
   makeTool('search_zenodo','Search Zenodo','Find public Zenodo research by topic, author or title. Returns compact metadata and links. Use public search terms only, without confidential information.',{
     query:{type:'string',minLength:1,maxLength:200,description:'Plain keywords, author name or title. Search phrases may use double quotes.'},
@@ -183,21 +192,6 @@ export const tools = [
   makeTool('compare_zenodo_records','Compare two Zenodo releases','Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.',{first:ref,second:ref,refresh:refreshOption},['first','second']),
   makeTool('edit_draft_zenodo','Edit a local Zenodo research draft','Preview citation or note edits without writing to the repository. The original source record and DOI stay intact.',{record:ref,changes:draftChangesSchema,refresh:refreshOption},['record','changes'])
 ];
-export class PublicError extends Error {}
-const fail = m=>{throw new PublicError(m)};
-function validate(t,a) {
-  if(!a || typeof a!=='object' || Array.isArray(a))fail('Supply a JSON object of tool arguments.');
-  const {properties,required} = t.inputSchema;
-  for(const key of required)if(!Object.hasOwn(a,key))fail('Missing '+key+'.');
-  for(const [key,val] of Object.entries(a)){
-    if(!Object.hasOwn(properties,key))fail('Unrecognized argument. Use only the listed tool inputs.');
-    const s=properties[key];
-    if(s.enum && !s.enum.includes(val))fail('Choose '+key+' from '+s.enum.join(', ')+'.');
-    if(s.type==='integer' && (!Number.isInteger(val)||val<s.minimum||val>s.maximum))fail(key+' must be an integer between '+s.minimum+' and '+s.maximum+'.');
-    if(s.type==='boolean' && typeof val!=='boolean')fail(key+' must be true or false.');
-    if(s.type==='string' && (typeof val!=='string'||!val.trim()||val.length>s.maxLength||/[\u0000-\u001f\u007f]/.test(val)))fail('Provide a valid '+key+' on one line.');
-  }
-}
 export function recordId(input){
   const match=input.trim().match(/^(?:(?:https?:\/\/(?:www\.)?zenodo\.org\/(?:api\/)?records?\/)|(?:(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)?10\.5281\/zenodo\.))?([1-9]\d{0,14})\/?$/i);
   if(!match)fail('Use a numeric Zenodo record ID, a zenodo.org/records/ URL without parameters, or a 10.5281/zenodo.N DOI.');
@@ -214,18 +208,19 @@ function throttle(headers) {
 function checkLimit(){
   if(resumeAt>Date.now())fail('Zenodo rate limit reached. Wait at least '+Math.ceil((resumeAt-Date.now())/1000)+' seconds before trying again.');
 }
+const headers = {Accept: 'application/json', 'User-Agent': 'FinderForZenodo/'+version+' (+'+base+'/support)'};
 async function fromZenodo(path) {
   checkLimit();
   let r;
   try{
     r=await fetch(zenodo+path,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(12000),
-      headers:{'Accept':'application/json','User-Agent':'FinderForZenodo/'+version+' (+'+base+'/support)'}});
+      headers});
     // Follow only the repository's redirect from a concept to a concrete version.
     if([301,302,303,307,308].includes(r.status)){
       const target=new URL(r.headers.get('location')||'',zenodo+path);
       if(target.origin!=='https://zenodo.org'||!/^\/api\/records\/[1-9]\d{0,14}\/?$/.test(target.pathname)||target.search||target.username||target.password)
         fail('Zenodo returned a redirect. Use the numeric ID of a specific published version.');
-      r=await fetch(target.href,{redirect:'manual',signal:AbortSignal.timeout(9000),headers:{'Accept':'application/json','User-Agent':'FinderForZenodo/'+version+' (+'+base+'/support)'}});
+      r=await fetch(target.href,{redirect:'manual',signal:AbortSignal.timeout(9000),headers});
     }
     if(r.status===429||r.headers.get('x-ratelimit-remaining')==='0') throttle(r.headers);
     if(r.status===429)checkLimit();
@@ -233,12 +228,12 @@ async function fromZenodo(path) {
     if(r.status===400||r.status===422)fail('Zenodo rejected this request. Try simpler keywords or a specific record number.');
     if(r.status===401||r.status===403)fail('Zenodo denied access to the request. No private data was retrieved.');
     if(!r.ok)fail('Zenodo returned HTTP '+r.status+'. Try again later.');
-    if(Number(r.headers.get('content-length'))>8*1024*1024) fail('This record is too large to display. Open it directly in Zenodo.');
-    const data=await r.json();
+    const data=await boundedJSON(r, 8*1024*1024);
     if(!data||typeof data!=='object')fail('Unexpected Zenodo response. Please try again.');
     return data;
   }catch(e){
     if(e instanceof PublicError)throw e;
+    if(e.message==='too large')fail('This record is too large to display. Open it directly in Zenodo.');
     fail(e.name==='TimeoutError'?'Zenodo timed out. Please try again later.':'Zenodo could not be reached or returned an unreadable response. Please try again later.');
   }
 }
@@ -296,8 +291,9 @@ async function readZenodoRecord(id,refresh=false){
   checkLimit();
   return zenodoCache.get(id,async()=>{
     const raw=await getRecord(id),view=recordView(raw,true),exports={};
+    const fields=citationFields(raw,view);
     for(const format of ["apa","bibtex","ris"]){
-      try{exports[format]={citation:citation(raw,format,view)};}
+      try{exports[format]={citation:formatCitation(fields,format)};}
       catch(e){exports[format]={error:e instanceof RangeError?e.message:"Citation metadata could not be prepared."};}
     }
     return {view,exports};
@@ -306,11 +302,15 @@ async function readZenodoRecord(id,refresh=false){
 export async function runTool(name,args){
   const t=tools.find(x=>x.name===name);
   if(!t)fail('Unknown tool.');
-  validate(t,args);
+  return invoke(t,args);
+}
+async function invoke(tool,args){
+  validate(tool,args);
+  const {name}=tool;
   if(name==='search_zenodo'){
     const {query,limit=5,page=1,type,sort='bestmatch',all_versions=false}=args;
     const q=query.trim();
-    if(/(?:access_token|api_key|authorization|password)\s*[=:]|https?:\/\/|@\S+\./i.test(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
+    if(privateQuery(q) || /@\S+\./.test(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
     const params=new URLSearchParams({q,size:String(limit),page:String(page),sort,all_versions:String(all_versions)});
     if(type)params.set('type',type);
     const data=await fromZenodo('?'+params);
@@ -321,87 +321,25 @@ export async function runTool(name,args){
     return {records,total:Number.isSafeInteger(total)?total:null,totalRelation:data.hits.total?.relation||null,page,limit,source:'https://zenodo.org/search?'+params};
   }
   if(name==='compare_zenodo_records'){
-    const left=recordId(args.first),right=recordId(args.second);
-    const a=await readZenodoRecord(left,args.refresh),b=left===right?a:await readZenodoRecord(right,args.refresh);
-    return {...compare(a.value.view,b.value.view),lookup:{first:a.lookup,second:b.lookup}};
+    const {first, second, lookup} = await readPair(args, recordId, readZenodoRecord);
+    return {...compare(first.view, second.view), lookup};
   }
+  let draft;
   if(name==='edit_draft_zenodo'){
-    try{validateDraftChanges(args.changes);}catch{fail('Use only allowed bounded draft fields. DOI, source, access and license are immutable.');}
+    try{draft=prepareDraft(args.changes);}catch{fail('Use only allowed bounded draft fields. DOI, source, access and license are immutable.');}
   }
   const id=recordId(args.record),hit=await readZenodoRecord(id,args.refresh),v=hit.value.view;
   if(name==='inspect_zenodo_record')return {record:v,checks:checks(v,id),lookup:hit.lookup};
   if(name==='research_brief_zenodo')return {...researchBrief(v,"Zenodo"),conceptDoi:v.conceptDoi,checks:checks(v,id),lookup:hit.lookup};
-  if(name==='edit_draft_zenodo')return {...editDraft(v,"Zenodo",args.changes),conceptDoi:v.conceptDoi,checks:checks(v,id),lookup:hit.lookup};
+  if(name==='edit_draft_zenodo')return {...draft(v,"Zenodo"),conceptDoi:v.conceptDoi,checks:checks(v,id),lookup:hit.lookup};
   const exported=hit.value.exports[args.format];
   if(exported.error)fail(exported.error);
   return {citation:exported.citation,format:args.format,record:brief(v),checks:checks(v,id),lookup:hit.lookup};
 }
 
-const info={name:'finder-for-zenodo',version,title:'Finder for Zenodo'};
-const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
-const caps={tools:{}};
-const common={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store'};
-const json = (body,status=200)=>Response.json(body,{status,headers:common});
-const rpcError=(id,code,message,status=200)=>json({jsonrpc:'2.0',id,error:{code,message}},status);
-async function handleRpc(req) {
-  if(req.method!=='POST')return new Response(null,{status:405,headers:{Allow:'POST'}});
-  const origin=req.headers.get('Origin');
-  if(origin && ![new URL(req.url).origin,base,'https://chatgpt.com','https://platform.openai.com'].includes(origin))return new Response('Origin not permitted',{status:403});
-  if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return rpcError(null,-32600,'Use application/json.',415);
-  if(Number(req.headers.get('content-length'))>32768)return rpcError(null,-32600,'Request too large.',413);
-  let msg;
-  try{
-    const reader=req.body.getReader(), decoder=new TextDecoder();
-    let source='',len=0;
-    for(;;){
-      const {value,done}=await reader.read();
-      if(done)break;
-      len+=value.byteLength;
-      if(len>32768){await reader.cancel();return rpcError(null,-32600,'Request too large.',413)}
-      source+=decoder.decode(value,{stream:true});
-    }
-    msg=JSON.parse(source+decoder.decode());
-  }catch{return rpcError(null,-32700,'Invalid JSON.',400)}
-  if(!msg||msg.jsonrpc!=='2.0'||typeof msg.method!=='string'||('id' in msg && !['number','string'].includes(typeof msg.id)))return rpcError(null,-32600,'Invalid JSON-RPC request.',400);
-  const {id,method,params={}}=msg;
-  if(id===undefined)return new Response(null,{status:202});
-  const respond=result=>json({jsonrpc:'2.0',id,result});
-  switch(method){
-    case 'server/discover':return respond({supportedVersions:versions,capabilities:caps,serverInfo:info});
-    case 'initialize':return respond({protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:'2025-11-25',serverInfo:info,capabilities:caps});
-    case 'ping':return respond({});
-    case 'tools/list':return respond({tools});
-    case 'resources/list':return respond({resources:[]});
-    case 'resources/templates/list':return respond({resourceTemplates:[]});
-    case 'prompts/list':return respond({prompts:[]});
-    case 'tools/call':{
-      if(!tools.some(t=>t.name===params?.name))return rpcError(id,-32602,'Unknown tool.');
-      try{
-        const data=await runTool(params.name,params.arguments);
-        return respond({content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data});
-      }catch(e){
-        const message=e instanceof PublicError?e.message:'Zenodo returned unexpected metadata. Check the source record directly.';
-        return respond({isError:true,content:[{type:'text',text:message}]});
-      }
-    }
-    default:return rpcError(id,-32601,'Method not found.');
-  }
-}
-
-async function dispatch(input){
-  const res=await handleRpc(new Request(base+'/api/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}));
-  return res.status===202?null:res.json();
-}
-
-// Local stdio transport. One bounded JSON-RPC message per line.
-import {createInterface} from 'node:readline';
-for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
-  let out;
-  try{
-    if(Buffer.byteLength(line)>24576) throw new Error('size');
-    out=await dispatch(JSON.parse(line),false);
-  }catch{
-    out={jsonrpc:"2.0",id:null,error:{code:-32700,message:"Invalid or oversized input."}};
-  }
-  if(out)process.stdout.write(JSON.stringify(out)+'\n');
-}
+await serve({
+  serverInfo: {name: 'finder-for-zenodo', version, title: 'Finder for Zenodo'},
+  zenodo: true, tools, invoke,
+  errorMessage: error => error instanceof PublicError ? error.message :
+    'Zenodo returned unexpected metadata. Check the source record directly.'
+});
