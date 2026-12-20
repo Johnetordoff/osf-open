@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-mendeley-data",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -17,14 +17,17 @@
     "open science",
     "DataCite",
     "research data",
-    "data citation"
+    "data citation",
+    "research comparison",
+    "bibliographic metadata",
+    "citation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Mendeley Data",
         "shortDescription": "Trace and cite dataset records",
-        "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.",
+        "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

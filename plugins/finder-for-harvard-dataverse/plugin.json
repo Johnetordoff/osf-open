@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-harvard-dataverse",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -18,14 +18,17 @@
     "open science",
     "research data",
     "data reuse",
-    "data citation"
+    "data citation",
+    "research comparison",
+    "bibliographic metadata",
+    "citation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Harvard Dataverse",
         "shortDescription": "Discover datasets and reuse terms",
-        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.",
+        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

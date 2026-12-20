@@ -1,3 +1,4 @@
+import { researchBrief } from "./evidence.mjs";
 // Zenodo's legacy JSON and InvenioRDM's published record format.
 // Treat metadata as untrusted plain text. Never forward arbitrary upstream links.
 const list = x => Array.isArray(x) ? x : [];
@@ -159,7 +160,7 @@ export function citation(raw, format='apa') {
   throw new TypeError('Choose apa, bibtex, or ris.');
 }
 
-const version = '1.0.1';
+const version = '1.1.0';
 const base = 'https://zenodo-finder.johnetordoff.chatgpt.site';
 const zenodo = 'https://zenodo.org/api/records';
 const ref = {type:'string',maxLength:140,minLength:1,description:'Production Zenodo record number, Zenodo record URL or 10.5281/zenodo.N DOI. Use a specific release for reproducible citations.'};
@@ -179,6 +180,7 @@ export const tools = [
   },['query']),
   makeTool('inspect_zenodo_record','Check a Zenodo record','Check an exact record’s version, DOI, license, access, citation completeness, and public file manifest with reported checksums. No file contents are read.',{record:ref},['record']),
   makeTool('cite_zenodo_record','Cite a Zenodo release','Create a version-specific APA-style, BibTeX or RIS citation from published metadata, with a warning if the DOI or authors are absent.',{record:ref,format:choose(['apa','bibtex','ris'])},['record','format']),
+  makeTool('research_brief_zenodo','Prepare a Zenodo evidence brief','Return a citation-ready summary, reported access, missing metadata and version checks for a public release. No files are read.',{record:ref},['record']),
   makeTool('compare_zenodo_records','Compare two Zenodo releases','Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.',{first:ref,second:ref},['first','second'])
 ];
 export class PublicError extends Error {}
@@ -314,6 +316,7 @@ export async function runTool(name,args){
   }
   const id=recordId(args.record),raw=await getRecord(id),v=recordView(raw,true);
   if(name==='inspect_zenodo_record')return {record:v,checks:checks(v,id)};
+  if(name==='research_brief_zenodo')return {...researchBrief(v,"Zenodo"),conceptDoi:v.conceptDoi,checks:checks(v,id)};
   try{return {citation:citation(raw,args.format),format:args.format,record:brief(v),checks:checks(v,id)}}
   catch(e){if(e instanceof RangeError)fail(e.message);throw e}
 }

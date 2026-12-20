@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-figshare",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -19,14 +19,17 @@
     "open science",
     "research outputs",
     "data citation",
-    "research data"
+    "research data",
+    "research comparison",
+    "bibliographic metadata",
+    "citation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Figshare",
         "shortDescription": "Trace research outputs to the source",
-        "longDescription": "Make every research output easier to find, verify and cite.\n\nSearch public Figshare articles and datasets, then check the DOI, authors, version, license and available file metadata. Follow the original record to verify the version and reuse terms.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Figshare.",
+        "longDescription": "Make every research output easier to find, verify and cite.\n\nSearch public Figshare articles and datasets, then check the DOI, authors, version, license and available file metadata. Follow the original record to verify the version and reuse terms.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Figshare.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

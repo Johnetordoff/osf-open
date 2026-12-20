@@ -48,3 +48,6 @@ node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
 
 # Validate the direct, read-only repository plugins without sending requests.
 python3 -B scripts/check_finders.py
+
+# Cover documented research, citation, comparison, rate-limit and recovery workflows.
+python3 -B scripts/check_finder_workflows.py

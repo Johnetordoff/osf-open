@@ -41,6 +41,12 @@ codex plugin add finder-for-zenodo@osf-open-plugins
 
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
 
+## Expanded evidence workflows
+
+[Workflow coverage and verification matrix](WORKFLOW-COVERAGE.md)
+
+The development candidate adds citation preparation and two-record reported-metadata comparison to the five two-tool Finders, plus a compact Zenodo evidence brief. Zenodo retains version-specific citation exports and release comparisons. OSF Open adds a citation-audit and evidence-packet workflow using its existing tools. All new workflows remain read-only; metadata agreement is not evidence that source files or scientific findings are identical. Native installations and the public directory are not updated by source changes alone.
+
 ## A reproducible research habit
 
 1. **Discover:** choose a repository and search with a focused public query.

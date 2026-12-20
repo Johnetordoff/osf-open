@@ -8,6 +8,8 @@ Discover public research outputs, inspect a specific deposit, distinguish versio
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
+**Development candidate 1.1.0:** the expanded tools below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
+
 **Source:** Zenodo public records API · **Access:** public metadata, read-only · **Cost:** free independent software
 
 ## Start with a research question
@@ -35,6 +37,7 @@ These are example prompts, not saved search results. If a record is unavailable,
 | `inspect_zenodo_record` | `record` | Version, access, citation warnings and reported public file manifest |
 | `compare_zenodo_records` | `first`, `second` | Version relationship, metadata changes and reported file differences |
 | `cite_zenodo_record` | `record`, `format` (`apa`, `bibtex`, `ris`) | Citation and completeness warnings |
+| `research_brief_zenodo` | `record` | Compact citation-ready evidence packet with reported access, missing fields and version checks |
 
 Search options include `type`, `sort` (`bestmatch` or `mostrecent`), `limit` (1–10), `page` (1–100) and `all_versions` (default false). Keep the same search parameters for later pages.
 
@@ -55,6 +58,10 @@ Example citation arguments:
   "format": "bibtex"
 }
 ```
+
+## Build a research evidence brief
+
+Ask for a compact evidence brief for an exact release. Include the citation metadata, license and access fields, missing metadata, release versus concept DOI, and any warnings. Keep the brief in a research notebook and verify those facts on the original record before using the data.
 
 ## What the record can—and cannot—tell you
 

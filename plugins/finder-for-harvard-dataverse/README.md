@@ -8,6 +8,8 @@ Build a shortlist of public research datasets, then inspect the latest published
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
+**Development candidate 1.1.0:** the expanded tools below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
+
 **Source:** Harvard Dataverse Search and Native APIs · **Access:** public metadata, read-only · **Cost:** free independent software
 
 ## Start with a research question
@@ -30,6 +32,8 @@ These are example prompts, not saved search results. If a record is unavailable,
 | --- | --- | --- |
 | `harvard_dataverse_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
 | `harvard_dataverse_record` | `id` (required) | Detailed public metadata for one record |
+| `harvard_dataverse_cite` | `id` (required), `format` (`json` or `apa`; default json) | Citation metadata or APA-style draft, access fields and completeness warnings |
+| `harvard_dataverse_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
 
 Example search arguments:
 
@@ -50,6 +54,10 @@ Example record arguments:
 ```
 
 Keep the same page size and query for later pages. A full page does not establish the total number of matches.
+
+## Build a citation and compare evidence
+
+Ask for a structured citation with the exact record identifier, then request the APA-style draft if useful. Preserve reported creator names and verify attribution, dates, versions and license at the source; a draft is not a verified formal reference. To compare two records, provide both exact public identifiers and ask which reported fields differ, agree or remain unknown. Matching metadata does not prove identical datasets, files or version families. The comparison stops on a failed lookup rather than silently substituting another record.
 
 ## What the record can—and cannot—tell you
 

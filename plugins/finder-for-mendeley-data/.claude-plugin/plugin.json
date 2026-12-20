@@ -1,6 +1,6 @@
 {
   "name": "finder-for-mendeley-data",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
   "author": {
     "name": "John Tordoff"
