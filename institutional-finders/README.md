@@ -1,6 +1,6 @@
 # Institutional Finder development cohort (22 products)
 
-The owner-approved queue is in QUEUE.md. Three candidates have a shared bounded public metadata MCP runtime, with separate tool namespaces, fixed repository origins, independently generated manifests and skills. The other 19 queue entries have no direct API adapter here. Nine of the 22 entries overlap the earlier university cohort. CaltechDATA is one product with an additional adapter. See the reconciliation in [QUEUE.md](QUEUE.md) before counting products.
+The owner-approved queue is in QUEUE.md. Four candidates have a shared bounded public metadata MCP runtime, with separate tool namespaces, fixed repository origins, independently generated manifests and skills. The other 18 queue entries have no direct API adapter here. Nine of the 22 entries overlap the earlier university cohort. CaltechDATA is one product with an additional adapter. See the reconciliation in [QUEUE.md](QUEUE.md) before counting products.
 
 ## Build and offline verification
 
@@ -9,13 +9,13 @@ From this directory, using Python 3.12+ and Node 22+:
     python build.py /tmp/institutional-finder-dev
     python -m unittest -v test_candidates
 
-Five offline tests cover the queue, generated tools, privacy, pagination and provider failures for each candidate. The harness launches each local MCP entry point with a simulated clock and a fetch stub. It checks that 15 invalid inputs per profile make zero provider requests, uses different records on page two, and checks 429 cooldowns, redirects, oversized responses, unpublished records and mismatched identifiers.
+Six offline tests cover the queue, generated tools, privacy, pagination and provider failures for each candidate. The harness launches each local MCP entry point with a simulated clock and a fetch stub. It checks that 15 invalid inputs per profile make zero provider requests, uses different records on page two, and checks 429 cooldowns, redirects, oversized responses, unpublished records and mismatched identifiers.
 
 ## Interpreting results
 
 - Search returns verified records plus the page's `count`, `omittedCount` and `warnings`. The latter two describe entries dropped for invalid metadata, duplicate identity or repository mismatch. A nonempty page with no verifiable entries raises an error. A genuinely empty page returns an empty result list.
 - `reportedTotal` is the provider's count before filtering. `totalIsExact` indicates whether the reported value is exact. A lower bound can establish that more results exist. It cannot establish that you reached the last page. A null `hasMore` means the next page remains unknown.
-- Dataverse searches explicitly request published datasets and exact lookups require a released version matching the requested DOI. CaltechDATA requires a published public record and the configured DOI scope. Missing creator counts and file restrictions stay unknown. Only the source can confirm the terms of reuse.
+- Dataverse searches explicitly request published datasets and exact lookups require a released version matching the requested DOI. CaltechDATA and Northwestern Prism require a published public record and their own DOI scope. Cross-institution fixtures verify rejection and recovery. Missing creator counts and file restrictions stay unknown. Only the source can confirm the terms of reuse.
 
 ## Sources and qualification
 
@@ -25,4 +25,6 @@ Five offline tests cover the queue, generated tools, privacy, pagination and pro
 - CaltechDATA: https://software.library.caltech.edu/caltechdata_api/ ; InvenioRDM migration evidence and sample public record at https://data.caltech.edu/records/872we-3hn80 ; REST endpoint documented at https://www.re3data.org/repository/r3d100012384.
 - Berkeley scopes Dryad to institutional records; https://researchdataportal.berkeley.edu/faq-page. Princeton must use current Data Commons rather than DataSpace; https://datacommons.princeton.edu/discovery/about.
 
-Actual API calls could not be confirmed through the available external source fetch path. No live passes, native installs, release archives, public marketplace changes, hosted deployment or directory publication are claimed. The generated local manifests are preliminary, with no icon files or final listing. Before packaging, add and verify separate light/dark branding, provider terms, actual anonymous request shapes, exact public record provenance, native client workflows and the mandatory analytics/RELEASE_GATE.md (including platform routes, privacy, and free tier). Keep writes disabled. Do not modify established Finder versions.
+Northwestern Prism: official public record https://prism.northwestern.edu/records/y6xxv-wsh49; dedicated InvenioRDM origin and DOI scope 10.18131. Offline fixture qualification only; no upstream claim yet.
+
+The earlier CaltechDATA, Yale and UCLA cohort passed eight anonymous live retrieval/search tool calls in https://github.com/Johnetordoff/osf-open/actions/runs/50587758838. The current patch has only been tested offline. QA calls do not measure adoption. Their private hosted candidates were deployed with isolated quality tables; native calls, persisted production events, central dashboard and directory approval remain unverified. The generated local manifests are preliminary, with no icon files or final listing. Before packaging, add and verify separate light/dark branding, provider terms, actual anonymous request shapes, exact public record provenance, native client workflows and the mandatory analytics/RELEASE_GATE.md (including platform routes, privacy, and free tier). Keep writes disabled. Do not modify established Finder versions.

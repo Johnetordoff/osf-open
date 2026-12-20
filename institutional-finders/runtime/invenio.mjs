@@ -1,14 +1,14 @@
-// CaltechDATA InvenioRDM public records. No file or draft endpoints.
+// Institution-scoped InvenioRDM public records. No file or draft endpoints.
 function normalize(id){
   if(typeof id!=="string" || !/^[a-z0-9]{5}-[a-z0-9]{5}$/i.test(id)) throw new Error("invalid");
   return id.toLowerCase();
 }
-function caltechRecord(row){
+function invenioRecord(row){
   const id=normalize(row?.id);
   const m=row?.metadata;
   if(!m || row?.is_published!==true || row?.access?.record!=="public" || !clean(m.title,450)) throw new Error("unavailable");
   const doi=row.pids?.doi?.identifier;
-  if(typeof doi!=="string"||doi.length>200||!/^10\.22002\/[A-Z0-9][A-Z0-9._/-]+$/i.test(doi)||doi.split("/").some(p=>!p||p==="."||p==="..")) throw new Error("schema");
+  if(typeof doi!=="string"||doi.length>200||!doi.toLowerCase().startsWith(provider.prefix.toLowerCase()+"/")||!/^10\.\d{4,9}\/[A-Z0-9][A-Z0-9._/-]+$/i.test(doi)||doi.split("/").some(p=>!p||p==="."||p==="..")) throw new Error("schema");
   const names=Array.isArray(m.creators)?m.creators:[];
   const creator=x=>{
     const person=x?.person_or_org;
@@ -24,12 +24,12 @@ async function search(query,limit,page){
   const data=await requestJSON(provider.origin+"/api/records?"+new URLSearchParams({q:query,size:String(limit),page:String(page)}));
   if(!Array.isArray(data?.hits?.hits)||data.hits.hits.length>limit)throw new Error("schema");
   const total=data.hits.total;
-  return {rows:data.hits.hits,parse:caltechRecord,total:total?.value??total,
+  return {rows:data.hits.hits,parse:invenioRecord,total:total?.value??total,
     exact:typeof total==="number"||total?.relation==="eq"};
 }
 async function record(input){
   const id=normalize(input);
-  const row=caltechRecord(await requestJSON(provider.origin+"/api/records/"+id));
+  const row=invenioRecord(await requestJSON(provider.origin+"/api/records/"+id));
   if(row.id!==id)throw new Error("schema");
   return row;
 }

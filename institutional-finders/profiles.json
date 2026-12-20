@@ -32,7 +32,19 @@
     "evidence": "https://data.caltech.edu/records/872we-3hn80",
     "slug": "finder-for-caltechdata",
     "title": "Finder for CaltechDATA",
-    "idHelp": "A public CaltechDATA InvenioRDM record ID, for example 872we-3hn80."
+    "idHelp": "A public CaltechDATA InvenioRDM record ID, for example 872we-3hn80.",
+    "prefix": "10.22002"
+  },
+  "northwestern-prism": {
+    "key": "northwestern_prism",
+    "name": "Northwestern Prism",
+    "origin": "https://prism.northwestern.edu",
+    "prefix": "10.18131",
+    "kind": "invenio",
+    "example": "y6xxv-wsh49",
+    "evidence": "https://prism.northwestern.edu/records/y6xxv-wsh49",
+    "slug": "finder-for-northwestern-prism",
+    "title": "Finder for Northwestern Prism",
+    "idHelp": "A public Prism InvenioRDM record ID, for example y6xxv-wsh49."
   }
 }
-
