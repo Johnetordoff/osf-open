@@ -2,7 +2,7 @@ import unittest,json,tempfile,sqlite3
 from unittest.mock import patch
 from urllib.error import HTTPError
 from pathlib import Path
-from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure
+from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure,SharedRateGate
 class Tests(unittest.TestCase):
     def test_profiles_and_locales(self):
         self.assertEqual(len(PROFILES),10)
@@ -41,6 +41,7 @@ class Tests(unittest.TestCase):
                 self.assertEqual(columns,['day','provider','operation','locale','outcome','latency','traffic','n'])
     def test_oai_subsumption(self):
         f=Finder('heidelberg',transport=lambda *_:b'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><ListRecords/></OAI-PMH>')
+        f.p={**f.p,'kind':'oai','endpoint':f.p['direct_endpoint']}
         a=f.invoke('search',{'query':'Forschung','locale':'de'})
         self.assertFalse(a['data']['complete']);self.assertEqual(a['data']['scope'],'one_recent_oai_page_title_author_filter')
         self.assertEqual(a['data']['notice'],LOCALES['de']['limited'])
@@ -54,7 +55,26 @@ class Tests(unittest.TestCase):
                 self.assertEqual(f.invoke('search',{'query':'climate','locale':'en'})['error'],'provider_cooldown')
                 self.assertEqual(Finder('helsinki',db,True).invoke('search',{'query':'climate','locale':'en'})['error'],'provider_cooldown')
                 self.assertEqual(opener.return_value.open.call_count,1)
-    def test_trinity_hold(self):
-        f=Finder('trinity',transport=lambda *_:self.fail('hold reached transport'))
-        self.assertEqual(f.invoke('search',{'query':'climate'})['error'],'provider_hold')
+    def test_index_scope_and_exact(self):
+        p=PROFILES['trinity'];source=p['source_id'];id='dedup_wf_002::abcd'
+        doc={'id':id,'mainTitle':'Synthetic climate title','authors':[{'fullName':'Example Author'}],'collectedFrom':[{'key':source}],'instances':[{'collectedFrom':{'key':source},'pids':[{'scheme':'handle','value':'2262/1234'}]}]}
+        f=Finder('trinity',transport=lambda *_:json.dumps({'results':[doc],'header':{'numFound':1}}).encode())
+        res=f.invoke('search',{'query':'climate','locale':'ga'})
+        self.assertEqual(res['data']['records'][0]['recordURL'],'https://hdl.handle.net/2262/1234')
+        self.assertFalse(res['data']['records'][0]['repositoryVersionVerified'])
+        f.next_request=0
+        self.assertEqual(f.invoke('record',{'id':id})['data']['id'],id)
+        doc['collectedFrom']=[{'key':'other'}];f.next_request=0
+        self.assertEqual(f.invoke('record',{'id':id})['error'],'source_scope')
+    def test_shared_rate_gate(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'rate.sqlite'
+            SharedRateGate(path).claim()
+            with self.assertRaises(Failure): SharedRateGate(path).claim()
+            SharedRateGate(path).defer(9999999999)
+            with self.assertRaises(Failure): SharedRateGate(path).claim()
+    def test_trinity_direct_not_called(self):
+        f=Finder('trinity',transport=lambda *_:self.fail('direct reached transport'))
+        self.assertIn('error',f.invoke('record',{'id':'oai:trinity:123'}))
+
 if __name__=='__main__': unittest.main()
