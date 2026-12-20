@@ -1,6 +1,6 @@
 {
   "name": "finder-for-pubmed-central",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search PubMed Central articles by public keywords or inspect a PMCID using NCBI E-utilities. Returns citation metadata and links, not full text or medical advice.",
   "author": {
     "name": "John Tordoff"
@@ -11,6 +11,12 @@
     "PubMed Central",
     "public research",
     "articles",
-    "citation"
+    "citation",
+    "open science",
+    "PMCID",
+    "NCBI",
+    "biomedical literature",
+    "research articles",
+    "bibliographic metadata"
   ]
 }

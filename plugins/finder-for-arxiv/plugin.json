@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-arxiv",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "John Tordoff"
   },
@@ -13,13 +13,18 @@
     "arXiv",
     "public research",
     "preprints",
-    "citation"
+    "citation",
+    "open science",
+    "DataCite",
+    "preprint DOI",
+    "research papers",
+    "bibliographic metadata"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for arXiv",
-        "shortDescription": "Find arXiv preprints by title or DOI",
+        "shortDescription": "Find and cite arXiv preprints",
         "longDescription": "Search arXiv preprint titles indexed by DataCite or check an arXiv ID or DOI. Public metadata only; the original paper and exact revision are not retrieved. Free independent research tool by John Tordoff. No affiliation or endorsement. No private access, write actions or file downloads.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
