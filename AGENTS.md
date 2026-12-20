@@ -21,6 +21,10 @@ This is an independent public research-tools repository, not the official OSF ba
 - Live mutations require explicit authorization, the correct environment, verified role/scope and a disposable sandbox. Never automatically retry uncertain writes. Never publish to production as a test.
 - Preserve upstream attribution, pinned releases, checksums, and provenance. Rebuild release archives only when intended; do not casually change generated artifacts.
 
+## Current product-family naming (owner 2026-12-20)
+
+The independent Open Scholarship Framework has three product families: **Study Ledger** (flagship research organization, including its research-comparison tools), **Finders** (optional discovery plugins) and **Publishers** (optional, provider-authorized publishing/deposit plugins). Finders/Publishers can be used independently or with Study Ledger projects. A project is a workspace, not a separate product brand. OSF Open remains this public integrations repository and existing technical identifiers/releases remain stable. The public Study Ledger MCP component stays read-only; this naming consolidation is not proof of combined deployment or new write permissions. Follow the [brand catalog](marketing/BRAND-CATALOG.md) and existing review gates; coordinate changes with the owning release maintainer rather than creating duplicate workstreams.
+
 ## Framework-wide branding
 
 Follow the [brand catalog](marketing/BRAND-CATALOG.md) and the [Finder logo release gate](marketing/finder-logos/README.md) for every new or revised user-facing OSF product and Finder. Use the approved owl parent brand, preserve third-party motifs and maintain independent identity. Distinguish verified website, packaged and native directory presentation; never claim one from another.

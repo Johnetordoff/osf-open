@@ -2,7 +2,7 @@
 
 # OSF Open
 
-Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
+Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This public repository is **not** the official OSF service and does not itself provide the flagship research workspace. The independent Open Scholarship Framework has three product families: **Study Ledger** (flagship research organization and comparison), **Finders** (optional discovery) and **Publishers** (optional, provider-authorized publication/deposit). Finders and Publishers can be used independently or with Study Ledger projects. The former OSF Projects brand is now Study Ledger; technical identifiers and the public read-only comparison integration remain unchanged.
 
 > **Knowledge belongs in the light.** Discover public research records, trace persistent identifiers, and follow evidence back to its source.
 >
@@ -51,7 +51,7 @@ Ask “Which published version of Harvard Dataverse DOI 10.7910/DVN/TJCLKP is av
 | Explore external research repositories | Independent Zenodo add-on prototype | [Public metadata guide](addons/zenodo/README.md), [sandbox guide](addons/zenodo/SANDBOX.md) |
 | Contribute or use an AI coding agent | Source checkout | [AGENTS.md](AGENTS.md) |
 
-**Maturity and permissions:** the public metadata clients and Study Ledger are read-only. The OpenOSF file-client alpha has a separate, expressly authorized write path; live authenticated writes and OAuth are not yet qualified according to its [validation record](OPENOSF.md). The Zenodo add-on is experimental; sandbox experiments are distinct from production publishing. Do not interpret the existence of a tool, package or offline test as proof of live deployment or official endorsement.
+**Maturity and permissions:** the public metadata clients and the Study Ledger MCP integration in this repository are read-only. The OpenOSF file-client alpha has a separate, expressly authorized write path; live authenticated writes and OAuth are not yet qualified according to its [validation record](OPENOSF.md). The Zenodo add-on is experimental; sandbox experiments are distinct from production publishing. Do not interpret the existence of a tool, package or offline test as proof of live deployment or official endorsement.
 
 ### Quick local discovery (Python 3.12+, standard library)
 
@@ -78,7 +78,7 @@ The [Claude package](https://github.com/Johnetordoff/osf-open/tree/main/plugins/
 
 Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both records and compare the dates.” A match supports a link between the records. Check the study methods and outcomes separately.
 
-To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. Study Ledger is an AI research integration for comparing public records. It does not include a game.
+To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. This Study Ledger integration compares public research records; it is one component of the broader Study Ledger product. It does not include a game.
 
 OSF Open can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
 
