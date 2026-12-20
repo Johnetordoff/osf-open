@@ -1,4 +1,4 @@
-import json, subprocess, tempfile, unittest
+import json, re, subprocess, tempfile, unittest
 from pathlib import Path
 from build import ROOT, PROFILES, build
 
@@ -9,7 +9,7 @@ class Candidates(unittest.TestCase):
     def test_each_generated_plugin(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(build(tmp),len(PROFILES))
-            self.assertIn('northwestern-prism', PROFILES)
+            self.assertIn("northwestern-prism", PROFILES)
             for key,p in PROFILES.items():
                 with self.subTest(key=key):
                     root=Path(tmp)/p["slug"]
@@ -34,10 +34,116 @@ class Candidates(unittest.TestCase):
                     self.assertEqual(rows[3]["result"]["structuredContent"]["records"][0]["title"],"Synthetic institutional citation")
                     actual=rows[4]["result"]["structuredContent"]["record"]
                     self.assertEqual(actual["id"],record)
-                    self.assertTrue(actual["doi"].lower().startswith(p["prefix"]+"/"))
+                    self.assertTrue(actual["doi"].lower().startswith(p["prefix"] + "/"))
+                    self.assertIsNone(actual["authorCount"])
+                    self.assertEqual(out.stderr.strip(), "fixture_requests=4")
+                    if p["kind"]=="dataverse":
+                        self.assertEqual(actual["restrictedFileCount"],1)
+                        self.assertIsNone(actual["terms"])
+                    else:
+                        self.assertEqual(actual["fileAccess"],"restricted")
                     self.assertNotIn("do-not-return-filename",str(actual))
                     self.assertNotIn("never-return",str(actual))
                     for n in [5,6,8,9]:self.assertTrue(rows[n]["result"]["isError"],rows[n])
                     self.assertEqual(rows[7]["error"]["code"],-32602)
 
-if __name__=="__main__":unittest.main()
+
+    def test_catalog_and_queue(self):
+        queue = re.findall(r"^\| \d+ \| [^|]+ \| [^|]+ \| ([a-z0-9-]+) \|", (ROOT / "QUEUE.md").read_text(), re.M)
+        self.assertGreaterEqual(len(queue), 22)
+        self.assertEqual(len(set(queue)), len(queue))
+        self.assertEqual(len({p["key"] for p in PROFILES.values()}), len(PROFILES))
+        with tempfile.TemporaryDirectory() as tmp:
+            build(tmp)
+            self.assertEqual({p.name for p in Path(tmp).iterdir()}, {p["slug"] for p in PROFILES.values()})
+            for key, p in PROFILES.items():
+                with self.subTest(profile=key):
+                    self.assertIn(p["slug"], queue)
+                    self.assertEqual(p["slug"], "finder-for-" + key)
+                    self.assertEqual(p["key"], key.replace("-", "_"))
+                    self.assertRegex(p["origin"], r"^https://[a-z0-9.-]+\.edu$")
+                    guide = (Path(tmp) / p["slug"] / "README.md").read_text()
+                    for op in ("_search", "_record"):
+                        self.assertIn(p["key"] + op, guide)
+
+    def exercise(self, p, calls, requests):
+        lines = "".join(rpc(i, "tools/call", name=p["key"] + "_" + op, arguments=args)
+                        for i, (op, args) in enumerate(calls))
+        with tempfile.TemporaryDirectory() as tmp:
+            build(tmp)
+            run = subprocess.run(["node", "--import", str(ROOT / "fixture.mjs"), "scripts/server.mjs"],
+                                 cwd=Path(tmp)/p["slug"], input=lines, text=True, capture_output=True,
+                                 timeout=12, check=True)
+        self.assertEqual(run.stderr.strip(), f"fixture_requests={requests}")
+        for marker in ["never-return", "do-not-return-filename", "secret.example"]:
+            self.assertNotIn(marker, run.stdout)
+        rows = [json.loads(line) for line in run.stdout.splitlines()]
+        self.assertEqual([r["id"] for r in rows], list(range(len(calls))))
+        for r in rows:
+            result = r["result"]
+            if "structuredContent" in result:
+                self.assertEqual(json.loads(result["content"][0]["text"]), result["structuredContent"])
+        return [r["result"] for r in rows]
+
+    def test_search_omissions_and_page_two(self):
+        for key, p in PROFILES.items():
+            with self.subTest(profile=key):
+                calls = [("search", dict(query=q, page=n, limit=4)) for q,n in
+                         [("empty fixture",1), ("invalid fixture",1), ("climate",1), ("climate",2)]]
+                empty, invalid, first, second = self.exercise(p, calls, 4)
+                self.assertEqual(empty["structuredContent"]["records"], [])
+                self.assertTrue(invalid["isError"])
+                first, second = first["structuredContent"], second["structuredContent"]
+                self.assertTrue(first["hasMore"])
+                self.assertEqual(second["count"], 1)
+                self.assertEqual(second["omittedCount"], 3)
+                self.assertTrue(second["warnings"])
+                row = second["records"][0]
+                self.assertNotEqual(first["records"][0]["id"], row["id"])
+                self.assertEqual(row["title"], "Second citation")
+                if p["kind"] == "invenio":
+                    self.assertIsNone(second["hasMore"])
+                    self.assertEqual(row["fileAccess"], "embargoed")
+                    self.assertEqual(row["authors"], ["A Researcher"])
+                else:
+                    self.assertFalse(second["hasMore"])
+
+    def test_private_or_invalid_inputs_never_reach_provider(self):
+        for key, p in PROFILES.items():
+            with self.subTest(profile=key):
+                calls = [("search", {"query":q}) for q in [
+                    "  Bearer secret.example", "client_secret=secret.example", "api_key: secret.example",
+                    "view_only = secret.example", "authorization: secret.example", "test@secret.example",
+                    "https://secret.example", "title\u202e", "x" * 161, "  "]]
+                calls += [("search", dict(query="climate", page=0)),
+                          ("search", dict(query="climate", limit=11)),
+                          ("record", dict(id="https://secret.example/private")),
+                          ("record", dict(id="10.9999/OTHER/12345")),
+                          ("record", dict(id=p["example"], extra=True))]
+                self.assertTrue(all(r["isError"] for r in self.exercise(p, calls, 0)))
+
+    def test_invenio_institutional_doi_isolation(self):
+        for key, p in PROFILES.items():
+            if p["kind"] != "invenio":
+                continue
+            with self.subTest(profile=key):
+                calls = [("record", dict(id=identifier)) for identifier in ("wrong-scope", "abcde-fghij")]
+                foreign, own = self.exercise(p, calls, 2)
+                self.assertTrue(foreign["isError"])
+                record = own["structuredContent"]["record"]
+                self.assertEqual(record["doi"], p["prefix"] + "/fixture")
+                self.assertEqual(record["url"], p["origin"] + "/records/abcde-fghij")
+
+    def test_network_failures_and_cooldown(self):
+        for key, p in PROFILES.items():
+            with self.subTest(profile=key):
+                calls = [("search", {"query":q + " fixture"}) for q in
+                         ("redirect", "huge", "unreadable", "limit", "climate")]
+                rows = self.exercise(p, calls, 4)
+                self.assertTrue(all(r["isError"] for r in rows))
+                for row, phrase in zip(rows, ("redirected", "size limit", "readable JSON", "cooldown", "cooldown"), strict=True):
+                    self.assertIn(phrase, row["content"][0]["text"])
+
+
+if __name__ == "__main__":
+    unittest.main()
