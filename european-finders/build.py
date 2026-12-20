@@ -7,7 +7,9 @@ def build(out):
     for key,p in PROFILES.items():
         slug='finder-for-'+key
         root=out/slug;root.mkdir()
-        for f in ['runtime.py','profiles.json','locales.json']: shutil.copyfile(ROOT/f,root/f)
+        shutil.copyfile(ROOT/'runtime.py',root/'runtime.py')
+        (root/'profiles.json').write_text(json.dumps({key:p},ensure_ascii=False,indent=2)+'\n')
+        (root/'locales.json').write_text(json.dumps({l:LOCALES[l] for l in p['locales']},ensure_ascii=False,indent=2)+'\n')
         desc=f"Read-only public metadata from {p['name']}. "+('Search one recent metadata page, not the whole repository.' if p['kind']=='oai' else 'Search the repository and inspect exact citation metadata.')
         if p.get('hold'): desc+=' Provider access on hold.'
         meta={'$schema':'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json','name':slug,'version':'0.1.0','description':desc,'author':{'name':'John Tordoff'},'license':'MIT','repository':'https://github.com/Johnetordoff/osf-open','extensions':{'com.openai':{'requires_local_executor':True,'interface':{'displayName':'Finder for '+p['name'],'shortDescription':'Public research metadata','longDescription':desc+' Independent development candidate; no affiliation.','developerName':'John Tordoff','category':'Scientific Research','defaultPrompt':[f"Search {p['name']} for {p['terms']['en']} and verify one returned ID."],'supportURL':'https://github.com/Johnetordoff/osf-open/issues'}}}}
