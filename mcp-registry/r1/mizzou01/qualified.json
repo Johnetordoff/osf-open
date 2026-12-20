@@ -1,0 +1,16 @@
+[
+  {
+    "key": "mizzou",
+    "campus_key": "178396",
+    "name": "io.github.Johnetordoff/finder-for-r1-mizzou",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://mospace.umsystem.edu/items/41d5018e-0cb1-45d1-854d-c2f8bc542559",
+    "record_id": "41d5018e-0cb1-45d1-854d-c2f8bc542559",
+    "record_title": "Reducing chip count with a programmable system on chip in personnel detection using signal scavenging",
+    "manifest_sha256": "396aeb4df0e7e524a1f8ecf0e5df0ca71da57d87026db24cf03584c38f95ec2a",
+    "receipt_sha256": "fe4bfad5ea134b0984996b0e2dd95d2f33b9263449d383d030e6da741e02a751"
+  }
+]

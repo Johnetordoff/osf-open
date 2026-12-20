@@ -1,0 +1,26 @@
+{
+  "key": "mizzou",
+  "unitid": "178396",
+  "slug": "finder-for-r1-mizzou",
+  "title": "University of Missouri-Columbia MOspace Theses Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://mospace.umsystem.edu/home",
+  "description": "Search and verify public metadata with the University of Missouri-Columbia MOspace Theses Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mizzou/mcp",
+  "finished_utc": "2026-12-20T18:17:01+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "41d5018e-0cb1-45d1-854d-c2f8bc542559",
+    "title": "Reducing chip count with a programmable system on chip in personnel detection using signal scavenging",
+    "url": "https://mospace.umsystem.edu/items/41d5018e-0cb1-45d1-854d-c2f8bc542559"
+  },
+  "qualified": true
+}
