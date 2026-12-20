@@ -1,0 +1,26 @@
+{
+  "key": "osubme",
+  "unitid": "204796",
+  "slug": "finder-for-r1-ohio-state-bme",
+  "title": "Ohio State Biomedical Engineering Honors Theses Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://kb.osu.edu/collections/fa8a5fef-6af3-5e07-bf57-b65567147b69",
+  "description": "Search and verify public metadata with the Ohio State Biomedical Engineering Honors Theses Finder.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/osubme/mcp",
+  "finished_utc": "2026-12-20T18:54:35.827394+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "d32b2719-0f89-5a76-bbbd-13f793a6368e",
+    "title": "Migratory Variations in Glioblastoma Subtypes",
+    "url": "https://kb.osu.edu/items/d32b2719-0f89-5a76-bbbd-13f793a6368e"
+  },
+  "qualified": true
+}

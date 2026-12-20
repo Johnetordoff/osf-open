@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-ohio-state-bme",
+  "title": "Ohio State Biomedical Engineering Honors Theses Finder",
+  "description": "Search and verify public metadata with the Ohio State Biomedical Engineering Honors Theses Finder.",
+  "version": "0.3.0",
+  "websiteUrl": "https://kb.osu.edu/collections/fa8a5fef-6af3-5e07-bf57-b65567147b69",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/osubme/mcp"
+    }
+  ]
+}

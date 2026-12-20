@@ -1,0 +1,16 @@
+[
+  {
+    "key": "osubme",
+    "campus_key": "204796",
+    "name": "io.github.Johnetordoff/finder-for-r1-ohio-state-bme",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://kb.osu.edu/items/d32b2719-0f89-5a76-bbbd-13f793a6368e",
+    "record_id": "d32b2719-0f89-5a76-bbbd-13f793a6368e",
+    "record_title": "Migratory Variations in Glioblastoma Subtypes",
+    "manifest_sha256": "09a016196867ec9103a5e256a77a9d0325d2a8a4e78e9d21fc56fe6f950dce7f",
+    "receipt_sha256": "103d02b1430e3713e912f22b47d23af791d1fe3867a08f98f153d1f723062178"
+  }
+]
