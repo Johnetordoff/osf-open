@@ -1,0 +1,16 @@
+[
+  {
+    "key": "umkc",
+    "campus_key": "178402",
+    "name": "io.github.Johnetordoff/finder-for-r1-umkc",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://mospace.umsystem.edu/items/45f384b2-aa33-4845-ab77-517f08aa5caa",
+    "record_id": "45f384b2-aa33-4845-ab77-517f08aa5caa",
+    "record_title": "Fringes",
+    "manifest_sha256": "4509a146ab01cda6cd690aed336162ed61e96657ed7b671ffed9c39f47ff4954",
+    "receipt_sha256": "747dd73892f6312c170b56e772a35c9b0dfc27604106628e8ca8094da9e4c6fb"
+  }
+]
