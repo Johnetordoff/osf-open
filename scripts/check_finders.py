@@ -7,7 +7,7 @@ import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from repository_finders import ROOT, repository_entries
+from repository_finders import DIRECTORY, ROOT, repository_entries
 from sync_finders import sync
 
 
@@ -70,7 +70,13 @@ def check():
                 return json.dumps(dict(jsonrpc="2.0", id=num, method=method, params=params)) + "\n"
             data = rpc(1,"initialize",protocolVersion="2025-06-18") + rpc(2,"tools/list")
             data += rpc(3,"tools/call",name="delete_private_record",arguments={})
-            data += rpc(4,"tools/call",name="inspect_zenodo_record" if name=="finder-for-zenodo" else name[11:].replace("-","_")+"_record",arguments={"record":"?"} if name=="finder-for-zenodo" else {"id":"?"})
+            provider = name.removeprefix("finder-for-")
+            directory = provider == DIRECTORY
+            record = "university_record" if directory else provider.replace("-", "_") + "_record"
+            if provider == "zenodo":
+                data += rpc(4, "tools/call", name="inspect_zenodo_record", arguments={"record": "?"})
+            else:
+                data += rpc(4, "tools/call", name=record, arguments={"id": "?"})
             tool, args = {
                 "harvard-dataverse": ("harvard_dataverse_record", {"id": "10.7910/DVN/TJCLKP"}),
                 "figshare": ("figshare_record", {"id": "7504448.v3"}),
@@ -78,10 +84,12 @@ def check():
                 "zenodo": ("inspect_zenodo_record", {"record": "10916799"}),
                 "pangaea": ("pangaea_search", {"query": "sea surface temperature", "limit": 1}),
                 "mendeley-data": ("mendeley_data_search", {"query": "wind speed", "limit": 1}),
-            }[name.removeprefix("finder-for-")]
+                DIRECTORY: ("find_repositories", {"query": "S4306402624"}),
+            }[provider]
             data += rpc(5, "tools/call", name=tool, arguments=args)
             guide = (root / "README.md").read_text(encoding="utf-8")
-            cases = list(examples(name, guide))
+            # university/check.py exercises the directory's provider-specific examples.
+            cases = [] if directory else list(examples(name, guide))
             for i, (example_tool, inputs) in enumerate(cases, 6):
                 data += rpc(i, "tools/call", name=example_tool, arguments=inputs)
             fixture = ROOT / "scripts/finder_fixture.mjs"
@@ -93,7 +101,7 @@ def check():
             start, tools, denied, invalid, valid, *previews = map(json.loads,p.stdout.splitlines())
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
-            assert len(inventory) == (6 if name=="finder-for-zenodo" else 5)
+            assert len(inventory) == (3 if directory else 6 if provider == "zenodo" else 5)
             for item in inventory:
                 assert f"`{item['name']}`" in guide, (name, item["name"], "missing tool reference")
             for i, ((example_tool, inputs), response) in enumerate(zip(cases, previews, strict=True), 6):
@@ -107,6 +115,11 @@ def check():
             assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
             assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]
             content = valid["result"]["structuredContent"]
+            if directory:
+                assert content["total"] == 1 and content["results"][0]["name"] == "TUScholarShare"
+                assert content["results"][0]["id"] == args["query"]
+                print(name, len(inventory), "tools, exact directory lookup passed, unknown action and incomplete record request rejected")
+                continue
             hit = content["record"] if "record" in content else content["records"][0]
             assert hit["title"] == "Test citation"
             print(name, len(inventory), "tools,", len(cases), "guide examples passed, unknown action and malformed identifier rejected")

@@ -56,6 +56,12 @@
       "source": "./plugins/finder-for-mendeley-data",
       "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
       "version": "1.1.0"
+    },
+    {
+      "name": "finder-for-university-repositories",
+      "source": "./plugins/finder-for-university-repositories",
+      "description": "Find university repositories by institution or name and check public research citations within one selected source.",
+      "version": "0.1.0"
     }
   ]
 }

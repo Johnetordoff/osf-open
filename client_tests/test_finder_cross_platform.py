@@ -12,7 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ("osf-open", "finder-for-zenodo", "finder-for-harvard-dataverse",
          "finder-for-figshare", "finder-for-dryad", "finder-for-pangaea",
-         "finder-for-mendeley-data")
+         "finder-for-mendeley-data", "finder-for-university-repositories")
 
 
 def read_json(path):
@@ -73,13 +73,16 @@ class CrossPlatformPreflight(unittest.TestCase):
                 self.assertEqual(entries[0]["version"], manifest["version"])
                 initialize, inventory = launch(name, [rpc(1, "initialize", {"protocolVersion": "2025-11-25"}),
                                                      rpc(2, "tools/list")])
-                expected = name if name in ("osf-open", "finder-for-zenodo") else name.removeprefix("finder-for-") + "-finder"
+                directory = name == "finder-for-university-repositories"
+                expected = name if directory or name in ("osf-open", "finder-for-zenodo") else name.removeprefix("finder-for-") + "-finder"
                 self.assertEqual(initialize["result"]["serverInfo"]["name"], expected)
                 self.assertEqual(initialize["result"]["serverInfo"]["version"], manifest["version"])
                 tools = inventory["result"]["tools"]
                 functions = function_tools(tools)
                 if name == "osf-open":
                     expected_tools = {"osf_search", "osf_fetch", "osf_files", "osf_contributors"}
+                elif directory:
+                    expected_tools = {"find_repositories", "university_search", "university_record"}
                 elif name == "finder-for-zenodo":
                     expected_tools = {"search_zenodo", "inspect_zenodo_record", "cite_zenodo_record",
                                       "compare_zenodo_records", "research_brief_zenodo", "edit_draft_zenodo"}

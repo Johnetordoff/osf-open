@@ -1,7 +1,7 @@
 """Keep each Finder independently installable with deterministic, byte-identical modules."""
 import argparse
 
-from repository_finders import FINDERS, ROOT
+from repository_finders import EVIDENCE_FINDERS, ROOT
 
 SOURCE = ROOT / "scripts" / "finders"
 
@@ -17,7 +17,7 @@ def modules(provider):
 
 def sync(*, check):
     stale = []
-    for provider in FINDERS:
+    for provider in EVIDENCE_FINDERS:
         folder = ROOT / "plugins" / ("finder-for-" + provider) / "scripts"
         for name in modules(provider):
             source = (SOURCE / name).read_bytes()
