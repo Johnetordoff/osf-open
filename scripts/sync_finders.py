@@ -22,6 +22,8 @@ def sync(*, check):
         for name in modules(provider):
             source = (SOURCE / name).read_bytes()
             target = folder / name
+            if target.is_symlink() or not target.resolve().is_relative_to(folder.resolve()):
+                raise ValueError("Expected a portable module in " + str(folder))
             if target.is_file() and target.read_bytes() == source:
                 continue
             if check:

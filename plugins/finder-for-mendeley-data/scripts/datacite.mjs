@@ -4,7 +4,7 @@ import {clean, serveRepository} from './repository.mjs';
 
 const origin = 'https://api.datacite.org';
 
-export function serveDataCite({client, prefix, pattern, canonical, titleOnly = false, ...provider}) {
+export function dataCiteProvider({client, prefix, pattern, canonical, titleOnly = false, ...provider}) {
   function normalize(id) {
     if (typeof id !== 'string' || id.length > 320) throw new Error('invalid');
     const doi = id.trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, '');
@@ -31,7 +31,7 @@ export function serveDataCite({client, prefix, pattern, canonical, titleOnly = f
       metadataUrl: origin + '/dois/' + id,
       authors: authors.slice(0, requested ? 40 : 5)
         .map(c => clean(c?.name || [c?.givenName, c?.familyName].filter(Boolean).join(' '), 160)).filter(Boolean),
-      authorCount: authors.length, published: Number.isInteger(a.publicationYear) ? String(a.publicationYear) : null,
+      authorCount: Array.isArray(a.creators) ? authors.length : null, published: Number.isInteger(a.publicationYear) ? String(a.publicationYear) : null,
       version: clean(a.version, 48) || null,
       license: clean(a.rightsList?.[0]?.rights || a.rightsList?.[0]?.rightsUri, 250) || null
     };
@@ -44,14 +44,16 @@ export function serveDataCite({client, prefix, pattern, canonical, titleOnly = f
   }
 
   async function search(requestJSON, query, limit, page) {
+    const phrase = titleOnly ? query.replace(/["\\]/g, ' ').trim() : query;
+    if (!phrase) throw new Error('invalid');
     const params = new URLSearchParams({
       'client-id': client, prefix,
-      query: titleOnly ? 'titles.title:"' + query.replace(/["\\]/g, ' ').trim() + '"' : query,
+      query: titleOnly ? 'titles.title:"' + phrase + '"' : query,
       'page[number]': String(page), 'page[size]': String(limit), 'disable-facets': 'true'
     });
     const response = await requestJSON(origin + '/dois?' + params);
     if (!Array.isArray(response?.data)) throw new Error('schema');
-    return response.data.slice(0, limit).map(item => indexedMetadata(item));
+    return {rows: response.data, parse: item => indexedMetadata(item), total: response.meta?.total};
   }
 
   async function record(requestJSON, doi) {
@@ -60,5 +62,7 @@ export function serveDataCite({client, prefix, pattern, canonical, titleOnly = f
   }
 
   const searchBy = 'indexed by DataCite by ' + (titleOnly ? 'a public title phrase' : 'public keywords');
-  return serveRepository({...provider, origin, searchBy, normalize, search, record});
+  return {...provider, origin, searchBy, normalize, search, record};
 }
+
+export const serveDataCite = options => serveRepository(dataCiteProvider(options));

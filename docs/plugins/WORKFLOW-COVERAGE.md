@@ -1,14 +1,14 @@
 # Research workflow coverage
 
-The 1.1.0 development candidate includes six local Finders and the expanded OSF review skill. On Node 24 and Python 3.12, all 140 workflow checks and 10 runtime, cache and draft tests passed. The workflows made 36 simulated provider requests before and after the shared runtime refactor. The earlier, pre-cache suite made 56. Live provider and native client qualification remain open.
+The 1.1.0 development candidate includes six local Finders and the expanded OSF review skill. On Node 24 and Python 3.12, all 164 workflow checks and 29 unit and regression tests passed. The expanded suite made 36 simulated requests, the same number as the earlier 140-check suite. These figures measure request counts in fixtures only. Live provider and native client qualification remain open.
 
 | Plugin | Core documented paths | Added research path | Offline verification |
 | --- | --- | --- | --- |
-| Harvard Dataverse | Keyword search, exact DOI, latest published version, license and file restriction metadata | Citation metadata / APA-style draft; two-record metadata comparison | Actual local server with synthetic provider responses |
-| Figshare | Public search, version-pinned record, license, available file metadata | Citation metadata / APA-style draft; two-record metadata comparison | Actual local server; pinned versions and embargoed manifest fixture |
-| Dryad | Dataset search, DOI lookup, authors, publication date, status, version and keywords | Citation metadata / APA-style draft; two-record metadata comparison | Actual local server; public dataset fixtures |
-| PANGAEA | DataCite title phrase, exact DOI, indexed metadata | Citation metadata / APA-style draft; two-record metadata comparison | Actual local server; DataCite client and title-phrase validation |
-| Mendeley Data | DataCite keyword search, version DOI and available citation fields | Citation metadata / APA-style draft; two-record metadata comparison | Actual local server; DataCite client and version suffix |
+| Harvard Dataverse | Keyword search, exact DOI, latest published version, license and file restriction metadata | APA-style, BibTeX and RIS citations, local draft edits and two-record comparisons | Actual local server with synthetic provider responses |
+| Figshare | Public search, version-pinned record, license, available file metadata | APA-style, BibTeX and RIS citations, local draft edits and two-record comparisons | Actual local server; pinned versions and embargoed manifest fixture |
+| Dryad | Dataset search, DOI lookup, authors, publication date, status, version and keywords | APA-style, BibTeX and RIS citations, local draft edits and two-record comparisons | Actual local server; public dataset fixtures |
+| PANGAEA | DataCite title phrase, exact DOI, indexed metadata | APA-style, BibTeX and RIS citations, local draft edits and two-record comparisons | Actual local server; DataCite client and title-phrase validation |
+| Mendeley Data | DataCite keyword search, version DOI and available citation fields | APA-style, BibTeX and RIS citations, local draft edits and two-record comparisons | Actual local server; DataCite client and version suffix |
 | Zenodo | Search, inspect specific release, compare versions/checksums, APA/BibTeX/RIS export | Compact evidence brief with concept/release DOI, warnings, and reported access | Actual local server; synthetic releases and reported checksum changes |
 | OSF Open | Search, fetch, public contributor credit and file metadata; compare study evidence using the review workflow | Research evidence packet and citation audit using existing four tools | Existing Python and Worker regression suites; agent workflow documented, native persona response still unverified |
 
@@ -23,9 +23,15 @@ Run `python3 -B scripts/sync_finders.py` after a shared change and commit the up
 ```sh
 python3 -B scripts/check_finders.py
 python3 -B scripts/check_finder_workflows.py
-node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
+node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs scripts/zenodo_regression.test.mjs
 python3 -B -m unittest discover -s client_tests -p test_finder_cross_platform.py
 ```
+
+### Search and import checks
+
+Each second-page fixture contains an unusable row and a different verified record. Tests check the new ID, omission count and warning. Further cases cover wrong DataCite accounts and DOIs, an ambiguous Figshare URL, an empty PANGAEA phrase, restricted Zenodo files and changes in creator order. Citation tests check source identifiers, draft labels, omitted notes, missing attribution and escaping for import.
+
+The isolated install check verifies every Finder tool appears in its own guide. The cross-platform test launches seven local manifests and checks 35 read-only names and function schemas, including four OSF Open tools. These checks run locally without a hosted AI client.
 
 ### Editing and performance checks
 

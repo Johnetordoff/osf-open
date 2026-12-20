@@ -41,15 +41,24 @@ codex plugin add finder-for-zenodo@osf-open-plugins
 
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
 
-## Expanded evidence workflows
+## From a search result to a citation
 
-[Workflow coverage and verification matrix](WORKFLOW-COVERAGE.md)
+The six Finder 1.1 candidates support the following workflows. Check your connected app’s tool list for availability. [See the test results and release limits](WORKFLOW-COVERAGE.md).
 
-The development candidate adds citation preparation and two-record reported-metadata comparison to the five two-tool Finders, plus a compact Zenodo evidence brief. Zenodo retains version-specific citation exports and release comparisons. OSF Open adds a citation-audit and evidence-packet workflow using its existing tools. All new workflows remain read-only; metadata agreement is not evidence that source files or scientific findings are identical. Native installations and the public directory are not updated by source changes alone.
+| What you need | What to ask for |
+| --- | --- |
+| A record you can verify | “Find three public datasets. Show the version, DOI, source link and any results you skipped.” |
+| A second page | “Keep the query and page size. Show the next page and tell me if the total is unknown.” |
+| A release comparison | “Compare these two identifiers. Check author order, version, reported license and access. Keep unknown fields visible.” |
+| A citation to import | “Export this exact release as RIS for my reference manager, or BibTeX for my paper. Flag any incomplete author list.” |
+| A proposed correction | “Preview the revised title beside the source. Show only the changes, then give me the draft citation without my notes.” |
+| A fresh check | “Refresh the exact record and tell me when the repository was checked.” |
 
-## Local editing and faster research workflows
+### Local editing and faster research workflows
 
-All six Finder candidates can preview citation/metadata proposals and research notes, show original source fields alongside changes, and reset the local draft. They never store draft edits or write the repository. Successful bounded public record lookups can be reused for up to 15 seconds; use explicit refresh whenever current metadata is required. OSF Open's review workflow supports a separate local evidence/citation proposal. See each field guide for exact tool inputs.
+A draft keeps the original record separate from suggested changes. Each call starts from the source. Omit one change to undo it, or pass `changes: {}` to reset. Draft exports carry an unverified label. Check attribution and the exact version before importing. OSF Open supports a separate citation audit through its review skill.
+
+The Finders can reuse public records for up to 15 seconds in memory. Use `refresh: true` for current metadata. Searches and changes are never cached. Provider cooldowns apply even to stored records.
 
 ## A reproducible research habit
 

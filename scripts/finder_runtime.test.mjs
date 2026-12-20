@@ -105,7 +105,119 @@ test('draft and citation formatting agree after normalization and preserve the s
   const draft = prepareDraft({creators: [' Author '], title: ' Title '})(record, 'Example');
   assert.deepEqual(draft.changedFields, []);
   assert.equal(draft.source.citation.creatorCount, 4);
-  assert.equal(draft.draft.creatorCount, 1);
+  // A no-op change to a truncated list cannot establish a complete author list.
+  assert.equal(draft.draft.creatorCount, 4);
+  assert.equal(draft.draftExports.bibtex, null);
   assert.equal(draft.apaStyleDraft, citeRecord(record, 'Example', 'apa').citation);
   assert.throws(() => prepareDraft({notes: '  Bearer example'}), /invalid/);
+});
+
+import {repositoryOptions, searchPage} from "./finders/repository.mjs";
+import {dataCiteProvider} from "./finders/datacite.mjs";
+
+const provider = {name:"PANGAEA",key:"pangaea",client:"pangaea.repository",
+  prefix:"10.1594",origin:"https://api.datacite.org",interval:0,pattern:/^10\.1594\/pangaea\.\d{1,12}$/i,canonical:s=>s.toUpperCase(),titleOnly:true};
+const id = "10.1594/PANGAEA.865017";
+function fixture() {
+  return {type:"dois", id, attributes:{state:"findable",doi:id,titles:[{title:"Fixture"}]},
+    relationships:{client:{data:{id:provider.client,type:"clients"}}}};
+}
+function client(adapter = dataCiteProvider(provider)) {
+  const dispatch = createDispatcher(repositoryOptions({...provider,...adapter}));
+  return async (operation, args) => {
+    const {result} = await dispatch({jsonrpc:"2.0",id:9,method:"tools/call",
+      params:{name:"pangaea_"+operation,arguments:args}});
+    return result;
+  };
+}
+
+test("a genuinely empty page stays distinct from an unverifiable page", () => {
+  const parse = x=>x;
+  const empty = searchPage({rows:[],parse,total:0}, 1, 3);
+  assert.equal(empty.hasMore, false);
+  assert.equal(empty.count, 0);
+  assert.throws(()=>searchPage({rows:[null,{},false],parse},1,3),/schema/);
+  const ok = {id, title:"Fixture", url:"https://doi.org/"+id};
+  const partial = searchPage({rows:[null,ok],parse},1,3);
+  assert.equal(partial.hasMore,null);
+  assert.equal(partial.omittedCount,1);
+  assert.equal(searchPage({rows:[ok],parse,total:5},1,3).hasMore,true);
+  assert.equal(searchPage({rows:[ok],parse,total:5},2,3).hasMore,false);
+});
+
+test("wrong account, mismatched DOI and inaccessible data cannot populate the record cache",async t=>{
+  const call = client();
+  const wrongAccount = fixture(), wrongId = fixture(), hidden = fixture();
+  wrongAccount.relationships.client.data.id = "other.client";
+  wrongId.attributes.doi = "10.1594/PANGAEA.23";
+  hidden.attributes.state = "registered";
+  const responses = [wrongAccount,wrongId,hidden,fixture()];
+  const fetch = t.mock.method(globalThis,"fetch",async()=>Response.json({data:responses.shift()}));
+  for (let i=0;i<3;i++) assert.equal((await call("record",{id})).isError,true);
+  const good = (await call("record",{id})).structuredContent;
+  assert.equal(good.record.id,id);
+  assert.equal(good.record.authorCount,null);
+  assert.equal(good.lookup.cacheHit,false);
+  const alternate = (await call("record",{id:"https://doi.org/"+id.toLowerCase()})).structuredContent;
+  assert.equal(alternate.lookup.cacheHit,true);
+  assert.equal(fetch.mock.callCount(),4);
+});
+
+test("bad comparison and edit arguments perform zero lookups, including a fresh first ID",async t=>{
+  const call = client();
+  const fetch = t.mock.method(globalThis,"fetch",async()=>{throw new Error("unexpected request")});
+  for (const [action,args] of [
+    ["compare",{first:id,second:"?"}],
+    ["cite",{id,format:null}],
+    ["edit_draft",{id,changes:{url:"https://example.invalid"}}],
+    ["edit_draft",{id,changes:{notes:"   Bearer example"}}],
+    ["search",{query:"authorization: example"}],
+    ["search",{query:"\u202eprivate"}],
+    ["search",{query:"\u0000"}],
+    ["search",{query:"\"\""}],
+    ["record",{id,refresh:"yes"}]
+  ]) assert.equal((await call(action,args)).isError,true);
+  assert.equal(fetch.mock.callCount(),0);
+});
+
+test("unexpected hosts, methods and redirects are refused",async t=>{
+  const fetch = t.mock.method(globalThis,"fetch",async()=>new Response(null,{
+    status:302,headers:{location:"https://example.invalid"}}));
+  for (const [url, method] of [
+    ["https://example.invalid/","GET"],[provider.origin+"/dois","POST"],
+    [provider.origin+"/dois","PUT"],[provider.origin+"/dois","GET"]
+  ]) {
+    const call = client({normalize:x=>x,record:request=>request(url,{method})});
+    assert.equal((await call("record",{id})).isError,true);
+  }
+  assert.equal(fetch.mock.callCount(),1);
+  assert.equal(fetch.mock.calls[0].arguments[1].redirect,"manual");
+});
+
+test("oversized, unreadable and error responses are never served as cached metadata",async t=>{
+  const call = client();
+  const responses = [
+    new Response("{}",{headers:{"content-length":"8000001"}}),
+    new Response("broken JSON"), new Response(null,{status:404}),
+    Response.json({data:fixture()})
+  ];
+  const fetch = t.mock.method(globalThis,"fetch",async()=>responses.shift());
+  for (let i=0;i<3;i++) assert.equal((await call("record",{id})).isError,true);
+  assert.equal((await call("record",{id})).structuredContent.record.id,id);
+  assert.equal(fetch.mock.callCount(),4);
+});
+
+test("long Retry-After intervals suppress new work until the deadline and recover",async t=>{
+  const call = client();
+  let tick = 2000000;
+  t.mock.method(Date,"now",()=>tick);
+  const responses = [new Response(null,{status:503,headers:{"Retry-After":"90"}}),Response.json({data:fixture()})];
+  const fetch = t.mock.method(globalThis,"fetch",async()=>responses.shift());
+  assert.equal((await call("record",{id})).isError,true);
+  tick+=89999;
+  assert.equal((await call("record",{id,refresh:true})).isError,true);
+  assert.equal(fetch.mock.callCount(),1);
+  tick++;
+  assert.equal((await call("record",{id})).structuredContent.record.id,id);
+  assert.equal(fetch.mock.callCount(),2);
 });

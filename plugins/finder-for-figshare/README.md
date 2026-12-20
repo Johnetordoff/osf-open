@@ -2,7 +2,7 @@
 
 # Finder for Figshare
 
-*Trace research outputs to the source.*
+*Find and cite research outputs.*
 
 Find public articles and datasets, then inspect a particular published record or version for a DOI, authors, date, type, license and available file metadata.
 
@@ -23,8 +23,12 @@ These are example prompts, not saved search results. If a record is unavailable,
 ## A research workflow
 
 1. **Discover:** search the public index with a focused keyword or phrase.
-2. **Inspect:** copy an exact identifier from a result into the record lookup. A bare article ID requests the current record. An ID with a .v suffix requests that specific version. Record lookup reports up to 25 file names and sizes if available, and flags confidential, embargoed or unreported files.
+2. **Inspect:** copy an exact identifier from a result into the record lookup. Use a bare article ID for the current record. If a link ends in two ambiguous numbers, use an explicit ID such as `7504448.v3`. An ID with a .v suffix requests that specific version. Record lookup reports up to 25 file names and sizes if available, and flags confidential, embargoed or unreported files.
 3. **Cite:** report the title, creators, source link, DOI, version and publication date where available. Flag missing fields and partial author or file lists.
+
+## Reading search results
+
+Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
 
 ## Tool reference
 
@@ -32,9 +36,9 @@ These are example prompts, not saved search results. If a record is unavailable,
 | --- | --- | --- |
 | `figshare_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
 | `figshare_record` | `id` (required) | Detailed public metadata for one record |
-| `figshare_cite` | `id` (required), `format` (`json` or `apa`; default json) | Citation metadata or APA-style draft, access fields and completeness warnings |
+| `figshare_cite` | `id` (required), `format` (`json`, `apa`, `bibtex`, `ris`, default `json`) | Structured metadata or formatted citation with warnings |
 | `figshare_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
-| `figshare_edit_draft` | `id`, `changes` (required), optional `refresh` | Local citation / note preview, original metadata, field-level diff, APA-style draft and reset instructions |
+| `figshare_edit_draft` | `id`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
 
 Example search arguments:
 
@@ -58,11 +62,13 @@ Keep the same page size and query for later pages. A full page does not establis
 
 ## Build a citation and compare evidence
 
-Ask for a structured citation with the exact record identifier, then request the APA-style draft if useful. Preserve reported creator names and verify attribution, dates, versions and license at the source; a draft is not a verified formal reference. To compare two records, provide both exact public identifiers and ask which reported fields differ, agree or remain unknown. Matching metadata does not prove identical datasets, files or version families. The comparison stops on a failed lookup rather than silently substituting another record.
+Ask for `json` to check the reported metadata, `apa` for a formatted draft, or `bibtex` or `ris` for import. A missing title or incomplete creator list prevents import. Check the warnings and open the original record before citing.
 
-## Edit a research draft (without changing the repository)
+## Preview a correction
 
-Preview suggested changes to a title, creator list, publication date, version, publisher or local note. The original metadata, source link, identifier, DOI, access and reported license are preserved separately. The tool returns the proposed draft, field-by-field differences and an explicitly unverified APA-style draft. It does not store a draft, upload a file or modify a deposited record.
+Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+
+The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
 
 Example preview arguments:
 
@@ -80,7 +86,7 @@ To undo a field, omit it from the next `changes` object; use `changes: {}` to re
 
 ## Faster repeated record workflows
 
-Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt` and `ageMs`. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

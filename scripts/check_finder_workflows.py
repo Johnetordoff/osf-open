@@ -38,10 +38,11 @@ def check(name):
     add("search", search, query_args)
     add("page 2", search, dict(query_args, page=2))
     add("inspect", record, {record_key: first})
-    add("citation", cite, {record_key: first, "format": "bibtex" if zen else "json"})
-    add("formatted", cite, {record_key: first, "format": "apa"})
+    if not zen:
+        add("citation", cite, {record_key: first, "format": "json"})
+    for fmt in ("apa", "bibtex", "ris"):
+        add(fmt, cite, {record_key: first, "format": fmt})
     if zen:
-        add("ris", cite, {record_key: first, "format": "ris"})
         add("brief", "research_brief_zenodo", {"record": first})
     add("compare", compare, {"first": first, "second": second})
     add("same", compare, {"first": first, "second": first})
@@ -56,6 +57,12 @@ def check(name):
     add("invalid format", cite, {record_key: first, "format": "executable"}, "error")
     add("invalid second", compare, {"first": first, "second": "?"}, "error")
     add("private query", search, {"query": "https://example.invalid/?token=secret"}, "error")
+    add("leading whitespace credential", search, {"query": "  Bearer fixture-only"}, "error")
+    add("view-only token", search, {"query": "view_only=fixture-only"}, "error")
+    if name == "figshare":
+        add("ambiguous article link", record, {"id": "https://figshare.com/articles/dataset/7504448/3"}, "error")
+    elif name == "pangaea":
+        add("empty quoted title", search, {"query": '""'}, "error")
     add("invalid paging", search, {"query": query, "limit": 11}, "error")
     add("unknown action", "delete_record", {}, "rpc_error")
     add("rate limit", search, {"query": "rate limit test"}, "error")
@@ -86,8 +93,14 @@ def check(name):
         else:
             assert not msg["result"].get("isError"), (name, label, msg)
             out[label] = msg["result"]["structuredContent"]
-    assert out["search"]["records"][0]["title"] == "Test citation"
-    assert out["page 2"]["page"] == 2 and out["page 2"]["limit"] == 3
+    first_hit = out["search"]["records"][0]
+    assert first_hit["title"] == "Test citation"
+    page = out["page 2"]
+    assert page["page"] == 2 and page["limit"] == 3
+    assert page["count"] == len(page["records"]) == 1 and page["omittedCount"] == 1, (name, page)
+    assert page["warnings"] and "Excluded fixture" not in json.dumps(page)
+    assert page["records"][0]["title"] == "Second fixture citation"
+    assert page["records"][0]["id"] != first_hit["id"]
     r = out["inspect"]["record"]
     assert r["title"] == "Test citation"
     if name == "harvard-dataverse":
@@ -105,8 +118,12 @@ def check(name):
     elif zen:
         assert r["doi"] == "10.5281/zenodo.10916799" and r["conceptDoi"] == "10.5281/zenodo.4000"
     assert out["inspect"]["lookup"]["cacheHit"] is False
-    assert out["citation"]["lookup"]["cacheHit"] is True
-    assert out["formatted"]["lookup"]["cacheHit"] is True
+    for fmt in ("apa", "bibtex", "ris"):
+        exported = out[fmt]
+        assert exported["lookup"]["cacheHit"] is True and exported["format"] == fmt
+        assert "Test citation" in exported["citation"] and "Proposed title" not in exported["citation"]
+    assert out["bibtex"]["citation"].startswith("@") and r["doi"] in out["bibtex"]["citation"]
+    assert out["ris"]["citation"].startswith("TY  -") and "DO  - " + r["doi"] in out["ris"]["citation"]
     assert out["compare"]["lookup"]["first"]["cacheHit"] is True
     assert out["compare"]["lookup"]["second"]["cacheHit"] is False
     e = out["edit"]
@@ -116,20 +133,24 @@ def check(name):
     assert e["draft"]["doi"] == e["source"]["citation"]["doi"] and e["draft"]["url"] == e["source"]["citation"]["url"]
     assert {x["field"] for x in e["changedFields"]} == {"title", "publicationDate", "creators", "notes"}
     assert e["resetChanges"] == {} and "Proposed title" in e["apaStyleDraft"]
+    for fmt, prefix in (("bibtex", "@"), ("ris", "TY  -")):
+        draft = e["draftExports"][fmt]
+        assert draft.startswith(prefix) and "Proposed title" in draft and "Draft Author" in draft
+        assert r["doi"] in draft and "Public fixture note" not in draft
+        assert "Test citation" in out["reset"]["draftExports"][fmt]
     assert out["reset"]["changedFields"] == [] and out["reset"]["draft"]["title"] == "Test citation"
     assert out["source unchanged"]["record"]["title"] == "Test citation" and out["source unchanged"]["lookup"]["cacheHit"] is True
     assert out["refresh"]["lookup"]["cacheHit"] is False
     assert out["compare"]["first"] and out["compare"]["second"]
-    assert "Test citation" in out["formatted"]["citation"]
     if zen:
-        assert "10916799" in out["citation"]["citation"] and "TY  -" in out["ris"]["citation"]
+        assert "10916799" in out["bibtex"]["citation"]
         assert out["brief"]["citation"]["doi"] == "10.5281/zenodo.10916799"
         assert out["brief"]["conceptDoi"] == "10.5281/zenodo.4000"
         assert "same" in out["compare"]["relationship"].lower()
         assert out["compare"]["files"]["changed"] == ["data.csv"]
         assert "same release" in out["same"]["relationship"]
-        expected_requests = 6
     else:
+        assert out["citation"]["lookup"]["cacheHit"] is True
         assert out["citation"]["citation"]["title"] == "Test citation"
         assert out["citation"]["citation"]["creators"] == ["Sample Author"]
         assert out["citation"]["format"] == "json"
@@ -139,7 +160,8 @@ def check(name):
         assert out["compare"]["relationship"] == "distinct_returned_identifiers_version_family_unconfirmed"
         assert out["same"]["relationship"] == "same_returned_identifier"
         assert any("metadata" in s.lower() for s in out["compare"]["limitations"])
-        expected_requests = 6
+    # Only the two searches, two exact identifiers, refresh and 429 may reach fetch.
+    expected_requests = 6
     assert "fixture_requests=" + str(expected_requests) in run.stderr.splitlines(), (name, run.stderr)
     return name, len(calls), len(inventory), expected_requests
 

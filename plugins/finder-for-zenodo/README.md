@@ -2,7 +2,7 @@
 
 # Finder for Zenodo
 
-*Compare releases. Cite precisely.*
+*Compare and cite releases.*
 
 Discover public research outputs, inspect a specific deposit, distinguish version DOIs from concept DOIs, and compare two published releases. Export an APA-style, BibTeX or RIS reference from the available metadata.
 
@@ -29,6 +29,10 @@ These are example prompts, not saved search results. If a record is unavailable,
 3. **Compare:** use two exact record identifiers in the requested order. Confirm whether the records share a version family. Treat unavailable lists or checksums as unknown, not unchanged.
 4. **Cite:** export the requested citation format for the particular release. A concept DOI represents a release family, not necessarily the exact artifact used.
 
+## Reading search results
+
+Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
+
 ## Tool reference
 
 | Tool | Required inputs | Useful result |
@@ -38,7 +42,7 @@ These are example prompts, not saved search results. If a record is unavailable,
 | `compare_zenodo_records` | `first`, `second` | Version relationship, metadata changes and reported file differences |
 | `cite_zenodo_record` | `record`, `format` (`apa`, `bibtex`, `ris`) | Citation and completeness warnings |
 | `research_brief_zenodo` | `record` | Compact citation-ready evidence packet with reported access, missing fields and version checks |
-| `edit_draft_zenodo` | `record`, `changes` (required), optional `refresh` | Local citation / note preview, original metadata, field-level diff, APA-style draft and reset instructions |
+| `edit_draft_zenodo` | `record`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
 
 Search options include `type`, `sort` (`bestmatch` or `mostrecent`), `limit` (1–10), `page` (1–100) and `all_versions` (default false). Keep the same search parameters for later pages.
 
@@ -64,9 +68,11 @@ Example citation arguments:
 
 Ask for a compact evidence brief for an exact release. Include the citation metadata, license and access fields, missing metadata, release versus concept DOI, and any warnings. Keep the brief in a research notebook and verify those facts on the original record before using the data.
 
-## Edit a research draft (without changing the repository)
+## Preview a correction
 
-Preview suggested changes to a title, creator list, publication date, version, publisher or local note. The original metadata, source link, identifier, DOI, access and reported license are preserved separately. The tool returns the proposed draft, field-by-field differences and an explicitly unverified APA-style draft. It does not store a draft, upload a file or modify a deposited record.
+Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+
+The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
 
 Example preview arguments:
 
@@ -84,7 +90,7 @@ To undo a field, omit it from the next `changes` object; use `changes: {}` to re
 
 ## Faster repeated record workflows
 
-Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt` and `ageMs`. Use `refresh: true` with exact lookup, citation, comparison or draft preview, or the evidence brief, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, or the evidence brief, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

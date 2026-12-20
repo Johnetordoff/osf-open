@@ -25,7 +25,7 @@ export async function boundedJSON(response, limit) {
 
 // Reject credentials before constructing any provider request, including after whitespace.
 export function privateQuery(query) {
-  return /https?:\/\/|(?:token|authorization|password|api[_-]?key)\s*[:=]|^bearer\s|view_only=/i.test(query.trim());
+  return /https?:\/\/|(?:token|authorization|password|api[_-]?key|view[_-]?only|signature)\s*[:=]|\bbearer\s/i.test(query.trim());
 }
 
 export function makeTool(name, title, description, properties, required) {
@@ -57,7 +57,7 @@ export function validate(tool, args, {trimIds = false} = {}) {
       const text = typeof value === 'string' ? value.trim() : '';
       // Keep accepting copied DOIs with surrounding whitespace in the five DOI/ID adapters.
       const input = trimIds && ['id', 'first', 'second'].includes(key) ? text : value;
-      if (!text || value.length > rule.maxLength || /[\u0000-\u001f\u007f]/.test(input))
+      if (!text || value.length > rule.maxLength || /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/.test(input))
         fail('Provide a valid ' + key + ' on one line.');
     }
   }

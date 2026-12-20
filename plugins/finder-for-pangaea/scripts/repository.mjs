@@ -6,13 +6,36 @@ import {
 } from './evidence.mjs';
 
 // All repository responses are untrusted data.
-export function clean(value, max = 300) {
-  if (typeof value !== 'string') return '';
-  return value.replace(/<[^>]{1,600}>/g, ' ')
-    .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;/g, "'")
-    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
-    .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ')
-    .replace(/\s+/g, ' ').trim().slice(0, max);
+export const clean = (value, n = 300) => (typeof value === "string" ? value : "")
+  .slice(0, n * 8)
+  .replace(/<(script|style)\b[^>]{0,512}>[\s\S]*?(?:<\/\1\s*>|$)/gi, " ")
+  .replace(/<!--[\s\S]*?(?:-->|$)|<\/?[a-z][^<>]{0,1024}>/gi, " ")
+  .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;/g, "'")
+  .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&nbsp;/gi, " ")
+  .replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, " ")
+  .replace(/\s+/g, " ").trim().slice(0, n).replace(/[\ud800-\udbff]$/, "");
+
+// A malformed hit should not discard valid neighbors. Never present a failed
+// verification as a successful empty search, or count omissions as results.
+export function searchPage({rows, parse, total}, page, limit) {
+  if (!Array.isArray(rows)) throw new Error("schema");
+  const records = [], warnings = [];
+  const sample = rows.slice(0, limit);
+  for (const row of sample) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) continue;
+    try {
+      const result = parse(row);
+      if (result?.title && result.id && result.url) records.push(result);
+    } catch (error) {
+      if (!["invalid", "schema", "unavailable"].includes(error.message)) throw error;
+    }
+  }
+  const omittedCount = sample.length - records.length;
+  if (omittedCount && !records.length) throw new Error("schema");
+  if (omittedCount) warnings.push("Unverified results omitted from this page (" + omittedCount + ").");
+  const reportedTotal = Number.isSafeInteger(total) && total >= 0 ? total : null;
+  const hasMore = reportedTotal === null ? null : page * limit < reportedTotal;
+  return {page, limit, count:records.length, records, omittedCount, warnings, reportedTotal, hasMore};
 }
 
 function createClient({origin, key, interval = 1100, timeout = 12000}) {
@@ -39,7 +62,7 @@ function createClient({origin, key, interval = 1100, timeout = 12000}) {
         method, redirect: 'manual', body: post ? body : undefined, signal: AbortSignal.timeout(timeout),
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'OpenScholarshipFinder/1.0 (+https://github.com/Johnetordoff/osf-open)',
+          'User-Agent': 'OpenScholarshipFinder/1.1 (+https://github.com/Johnetordoff/osf-open)',
           ...(post ? {'Content-Type': 'application/json'} : {})
         }
       });
@@ -47,6 +70,7 @@ function createClient({origin, key, interval = 1100, timeout = 12000}) {
       throw new Error('network');
     }
     const {status} = response;
+    if (!response.ok) await response.body?.cancel().catch(() => {});
     if (status >= 300 && status < 400) throw new Error('redirect');
     if (status === 429 || status === 503) {
       const retry = response.headers.get('Retry-After');
@@ -67,7 +91,7 @@ function createClient({origin, key, interval = 1100, timeout = 12000}) {
 
 function repositoryTools({key, name, idHelp, searchBy = 'by public keywords'}) {
   const id = {type: 'string', minLength: 1, maxLength: 320, description: idHelp};
-  const format = {type: 'string', enum: ['json', 'apa'], default: 'json'};
+  const format = {type: 'string', enum: ['json', 'apa', 'bibtex', 'ris'], default: 'json'};
   const refresh = refreshOption;
   return [
     makeTool(key + '_search', 'Search ' + name,
@@ -80,13 +104,13 @@ function repositoryTools({key, name, idHelp, searchBy = 'by public keywords'}) {
       'Read one published record. ' + idHelp + ' Cite only returned metadata. No file downloads.',
       {id, refresh}, ['id']),
     makeTool(key + '_cite', 'Prepare a ' + name + ' citation',
-      'Prepare a structured citation and metadata completeness warnings, or an APA-style draft. No files are read.',
+      'Get structured metadata, an APA-style draft, BibTeX or RIS. Check completeness warnings before importing.',
       {id, format, refresh}, ['id']),
     makeTool(key + '_compare', 'Compare two ' + name + ' records',
       'Compare reported metadata of two public records. Missing fields stay unknown; this does not compare file contents or establish a shared version family.',
       {first: id, second: id, refresh}, ['first', 'second']),
     makeTool(key + '_edit_draft', 'Edit a local ' + name + ' research draft',
-      'Preview reversible edits to a citation or notes without changing the repository. The source DOI, access, license and original fields stay intact.',
+      'Preview reversible edits to a citation or notes with APA-style, BibTeX and RIS drafts. The source DOI, access, license and original fields stay intact.',
       {id, changes: draftChangesSchema, refresh}, ['id', 'changes'])
   ];
 }
@@ -97,7 +121,7 @@ function errorHandler({idHelp, name}) {
     redirect: 'The repository redirected the lookup. No redirect was followed.',
     format: 'The repository did not return readable JSON. Try later.',
     busy: 'Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.',
-    invalid: 'Use public keywords, a limit of 1–10 and page 1–25 for search; id for lookup; id and optional json/apa format for citation; first and second for comparison; id and allowed changes for a local draft preview. ' + idHelp,
+    invalid: 'Use public keywords, a limit of 1–10 and page 1–25 for search; id for lookup; id and optional json, apa, bibtex or ris format for citation; first and second for comparison; id and allowed changes for a local draft preview. ' + idHelp,
     unavailable: 'A public record could not be confirmed. Check its identifier and publication status in ' + name + '.',
     schema: 'The repository response could not be verified. Check the original record before citing.',
     'too large': 'Record metadata exceeds the safe size limit. Open the record on the repository.'
@@ -110,7 +134,7 @@ function errorHandler({idHelp, name}) {
   };
 }
 
-export function serveRepository(provider) {
+export function repositoryOptions(provider) {
   const {key, name, normalize, record, search} = provider;
   const {requestJSON, checkLimit} = createClient(provider);
   const cache = createRecordCache();
@@ -127,8 +151,8 @@ export function serveRepository(provider) {
       const {limit = 5, page = 1} = args;
       const query = args.query.trim();
       if (privateQuery(query)) throw new Error('invalid');
-      const records = await search(requestJSON, query, limit, page);
-      return {repository: name, page, limit, count: records.length, records};
+      const response = await search(requestJSON, query, limit, page);
+      return {repository: name, ...searchPage(response, page, limit)};
     }
     if (operation === 'compare') {
       const {first, second, lookup} = await readPair(args, normalize, readRecord);
@@ -144,8 +168,10 @@ export function serveRepository(provider) {
     }
   }
 
-  return serve({
+  return {
     serverInfo: {name: key.replaceAll('_', '-') + '-finder', title: 'Finder for ' + name, version: '1.1.0'},
     tools: repositoryTools(provider), invoke, errorMessage: errorHandler(provider)
-  });
+  };
 }
+
+export const serveRepository = provider => serve(repositoryOptions(provider));

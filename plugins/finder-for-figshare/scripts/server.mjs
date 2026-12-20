@@ -15,8 +15,11 @@ function normalize(id) {
   if (parts.some(s => !s || s === "." || s === ".." || /%(?:2f|5c|2e)/i.test(s))) throw new Error("invalid");
   // Current links end in /type/slug/id[/version]. Older links omit type and/or slug.
   if (parts.length > 2 && /^\d+$/.test(parts[0])) throw new Error("invalid");
-  const oldVersion = parts.length === 3 && /^\d+$/.test(parts[1]) &&
+  const numericTail = parts.length === 3 && /^\d+$/.test(parts[1]);
+  const oldVersion = numericTail &&
     !/^(?:dataset|figure|media|fileset|poster|paper|presentation|thesis|code|metadata|preprint|journal_contribution|software|book|report|online_resource|other)$/i.test(parts[0]);
+  // A type followed by two numbers can be a numeric slug or an omitted slug.
+  if (numericTail && !oldVersion) throw new Error("invalid");
   const pinned = oldVersion || parts.length === 4 || (parts.length === 2 && /^\d+$/.test(parts[0]));
   const v = pinned ? parts.pop() : null;
   const key = parts.pop();
@@ -25,10 +28,11 @@ function normalize(id) {
   return key + (v ? ".v" + v : "");
 }
 function figshareArticle(item, requested) {
-  const key = String(item?.id);
+  if (typeof item?.id !== "string" && !Number.isSafeInteger(item?.id)) throw new Error("schema");
+  const key = String(item.id);
   const title = typeof item?.title === "string" ? clean(item.title, 400) : "";
   if (!/^[1-9]\d{0,14}$/.test(key) || !title || item.is_public === false ||
-      item.status === "draft" || item.is_active === false) throw new Error("unavailable");
+      /^(?:draft|private|withdrawn)$/i.test(item.status) || item.is_active === false) throw new Error("unavailable");
   const [expected, pin] = (requested || key).split(".v");
   if (key !== expected || (pin && String(item.version) !== pin)) throw new Error("unavailable");
   const id = requested || key;
@@ -39,7 +43,7 @@ function figshareArticle(item, requested) {
       if (normalize(link) === id) { url = link; break; }
     } catch { /* Keep the verified API link if the publisher uses a custom domain. */ }
   }
-  const doi = /^10\.\d{4,9}\/[^\s?#<>]{1,200}$/i.test(item.doi) ? item.doi : null;
+  const doi = typeof item.doi === "string" && /^10\.\d{4,9}\/[-A-Za-z0-9._;()/:+]{1,200}$/i.test(item.doi) ? item.doi : null;
   if (doi && /^10\.6084\/m9\.figshare\.\d+(?:\.v\d+)?$/i.test(doi)) {
     const [doiKey, doiVersion] = normalize(doi).split(".v");
     if (doiKey !== key || (doiVersion && item.version && doiVersion !== String(item.version))) throw new Error("unavailable");
@@ -53,7 +57,7 @@ async function search(requestJSON, query, limit, page) {
     method: "POST", body: JSON.stringify({search_for: query, page_size: limit, page})
   });
   if (!Array.isArray(rows)) throw new Error("unavailable");
-  return rows.slice(0, limit).map(item => figshareArticle(item));
+  return {rows, parse:item => figshareArticle(item)};
 }
 async function record(requestJSON, requested) {
   const [key, pin] = requested.split(".v");
@@ -63,7 +67,7 @@ async function record(requestJSON, requested) {
   const files = !item.is_confidential && !item.is_embargoed && Array.isArray(item.files) ? item.files : null;
   return {...citation,
     authors: writers.slice(0, 30).map(a => clean(a?.full_name || "", 120)).filter(Boolean),
-    authorCount: writers.length, version: Number.isSafeInteger(item.version) ? item.version : null,
+    authorCount: Array.isArray(item.authors) ? writers.length : null, version: Number.isSafeInteger(item.version) ? item.version : null,
     modified: clean(item.modified_date || "", 40) || null,
     license: clean(item.license?.name || "", 160) || null,
     summary: clean(item.description || "", 1400) || null,
@@ -80,7 +84,7 @@ async function record(requestJSON, requested) {
 await serveRepository({
   key: 'figshare',
   name: 'Figshare',
-  idHelp: 'A Figshare article ID as a string, or a public Figshare article link.',
+  idHelp: 'Use an article ID, a .v version suffix, a Figshare DOI or an unambiguous article link.',
   origin: 'https://api.figshare.com',
   normalize, search, record
 });

@@ -63,6 +63,9 @@ def check():
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
             assert len(inventory) == (6 if name=="finder-for-zenodo" else 5)
+            guide = (root / "README.md").read_text(encoding="utf-8")
+            for item in inventory:
+                assert chr(96) + item["name"] + chr(96) in guide, (name, item["name"], "missing tool reference")
             assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
             assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]
             content = valid["result"]["structuredContent"]

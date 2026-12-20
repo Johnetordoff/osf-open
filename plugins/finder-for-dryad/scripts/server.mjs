@@ -21,11 +21,11 @@ function dryadMetadata(row, detail) {
   if (!title) throw new Error("schema");
   const names = Array.isArray(row.authors) ? row.authors : [];
   const authors = names.slice(0, detail ? 40 : 5).map(a =>
-    clean([a?.firstName, a?.lastName].filter(v => typeof v === "string").join(" "), 160)
+    clean([a?.firstName, a?.lastName].filter(v => typeof v === "string").join(" ").trim() || a?.name || a?.organization, 160)
   ).filter(Boolean);
   const result = {
     id, title, doi: id, url: "https://doi.org/" + id,
-    authors, authorCount: names.length,
+    authors, authorCount: Array.isArray(row.authors) ? names.length : null,
     date: clean(row.publicationDate || "", 32) || null,
     version: Number.isSafeInteger(row.versionNumber) && row.versionNumber > 0 ? row.versionNumber : null,
     status: clean(row.curationStatus || "", 40) || null,
@@ -44,7 +44,7 @@ async function search(requestJSON, query, limit, page) {
   const data = await requestJSON("https://datadryad.org/api/v2/search?" + params);
   const rows = data?._embedded?.["stash:datasets"];
   if (!Array.isArray(rows)) throw new Error("schema");
-  return rows.slice(0, limit).map(row => dryadMetadata(row, false));
+  return {rows, parse:row => dryadMetadata(row, false), total:data.total};
 }
 
 async function record(requestJSON, doi) {
