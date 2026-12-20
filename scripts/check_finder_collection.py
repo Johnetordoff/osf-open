@@ -26,6 +26,13 @@ def packages(directory, kind):
     for folder in sorted(directory.glob("finder-for-*")):
         if folder.is_dir():
             if not (folder / "plugin.json").is_file():
+                # Stable public policy URLs for two separately distributed plugins.
+                # Only these exact documentation-only folders are allowed; a real package
+                # missing its manifest or containing any other file still fails closed.
+                if (kind == "package" and folder.name in {"finder-for-arxiv", "finder-for-pubmed-central"}
+                        and {p.name for p in folder.iterdir()} == {"PRIVACY.md", "LICENSE"}
+                        and all(p.is_file() and p.stat().st_size > 0 for p in folder.iterdir())):
+                    continue
                 raise ValueError("Missing manifest in " + folder.name)
             yield Target(folder.name, kind, folder / "scripts/server.mjs")
 
