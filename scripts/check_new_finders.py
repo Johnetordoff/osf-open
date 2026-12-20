@@ -23,7 +23,7 @@ def run(case):
        input=request,text=True,capture_output=True,timeout=15,check=True,
        env={**os.environ,"FINDER_FIXTURE":scenario})
     replies=[json.loads(x) for x in p.stdout.splitlines()]
-    assert replies[0]["result"]["serverInfo"]["version"]=="1.0.0"
+    assert replies[0]["result"]["serverInfo"]["version"]=="1.0.1"
     assert len(replies[1]["result"]["tools"])==2
     assert all(x["annotations"]["readOnlyHint"] for x in replies[1]["result"]["tools"])
     result=replies[2]["result"]
