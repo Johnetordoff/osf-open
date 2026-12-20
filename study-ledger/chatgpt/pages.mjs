@@ -1,3 +1,4 @@
+import {bundleReview} from "../review/bundle.mjs";
 // Package a Cloudflare Pages advanced-mode entry point, with no private Site metadata.
 // Run build.mjs first. Only the public worker bundle and a static fallback are copied.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -5,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const src = await readFile(dist + "server/index.js","utf8");
-const worker = src.replace("export default {", "const handler = {") + `
+const worker = await bundleReview() + "\n" + src.replace("export default {", "const handler = {") + `
 // Shared per runtime instance. No user keys, IPs or external stores.
 let ends = 0, reads = 0;
 const limiter = { async limit() {
@@ -29,14 +30,16 @@ export default {
     }
     const record = async (success,quality) => {
       if (!env?.ANALYTICS_DB) return;
-      const qa = !!env.ANALYTICS_QA_TOKEN && request.headers.get("x-osf-analytics-qa") === env.ANALYTICS_QA_TOKEN;
+      const qa = u.hostname.endsWith(".study-ledger-research.pages.dev") || !!env.ANALYTICS_QA_TOKEN && request.headers.get("x-osf-analytics-qa") === env.ANALYTICS_QA_TOKEN;
       const bot = /\\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\\b/i.test(request.headers.get("user-agent") || "");
       const day = new Date().toISOString().slice(0,10);
       const usage = env.ANALYTICS_DB.prepare("INSERT INTO daily(day,domain,client,kind,attempts,successes,qa,known_bots) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,kind) DO UPDATE SET attempts=attempts+excluded.attempts,successes=successes+excluded.successes,qa=qa+excluded.qa,known_bots=known_bots+excluded.known_bots").bind(day,"study-ledger-research.pages.dev",client,"tool_call",qa||bot?0:1,qa||bot||!success?0:1,qa?1:0,bot?1:0).run().catch(()=>{});
-      const operation=validQuality(quality)?env.ANALYTICS_DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(day,"study-ledger-research.pages.dev",client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal").run().catch(()=>{}):Promise.resolve();
+      const operation=(validQuality(quality)||["review_finder","review_pair"].includes(quality?.operation))?env.ANALYTICS_DB.prepare("INSERT INTO quality_daily(day,domain,client,operation,outcome,latency,traffic,events) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,domain,client,operation,outcome,latency,traffic) DO UPDATE SET events=events+1").bind(day,"study-ledger-research.pages.dev",client,quality.operation,quality.outcome,quality.latency,qa?"qa":bot?"crawler":"normal").run().catch(()=>{}):Promise.resolve();
       const receipt=Promise.all([usage,operation]);
       if(ctx?.waitUntil) ctx.waitUntil(receipt); else await receipt;
     };
+    if(u.pathname==="/review" || u.pathname.startsWith("/review/"))
+      return reviewRoute(request,limiter,record);
     return handler.fetch(request, {PUBLIC_HOST:"1", LOOKUPS:limiter,
       OPENAI_CHALLENGE:env?.OPENAI_CHALLENGE, ANALYTICS:record});
   }

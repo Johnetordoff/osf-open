@@ -70,7 +70,7 @@ class ClientTests(unittest.TestCase):
             ]:
                 with self.subTest(manifest=manifest):
                     self.assertEqual(read(manifest)["name"], "study-ledger")
-                    self.assertEqual(read(manifest)["version"], "0.3.0")
+                    self.assertEqual(read(manifest)["version"], "0.3.2")
                     launch = read(manifest)["mcpServers"]["osf-open"]
                     self.assertEqual(launch, {"command": "python3", "args": [variable + "/server.py"]})
                     launch["args"] = [launch["args"][0].replace(variable, str(install))]

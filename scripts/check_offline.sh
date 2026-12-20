@@ -31,6 +31,9 @@ trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/analytics" "$tmp/study-ledger/chatgpt"
 cp analytics/{build,checks,collector,framework}.mjs "$tmp/analytics/"
 cp study-ledger/chatgpt/{worker,osf}.mjs "$tmp/study-ledger/chatgpt/"
+mkdir -p "$tmp/study-ledger/review"
+cp study-ledger/review/engine.mjs "$tmp/study-ledger/review/"
+node --test study-ledger/review/*.test.mjs
 cp study-ledger/tools.json "$tmp/study-ledger/"
 (cd "$tmp" && node analytics/build.mjs)
 cmp analytics/bundle.mjs "$tmp/analytics/bundle.mjs"

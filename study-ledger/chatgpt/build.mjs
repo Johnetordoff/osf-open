@@ -17,7 +17,9 @@ const worker =
   "const tools = " +
   JSON.stringify(tools) +
   ";\n" +
-  client.replace(/^export /gm, "") +
+  "const compareEvidence=(()=>{" + (await source("../review/engine.mjs")).replace(/^export /gm,"") +
+  "\nreturn compareEvidence;})();\n" +
+  client.replace(/^import .*$/gm,"").replace(/^export /gm, "") +
   "\n" +
   handler.replace(/^import .*$/gm, "").replace("__OSF_CANONICAL_OWL_B64__", owl.toString("base64"));
 const mod = await import("data:text/javascript;base64," + Buffer.from(worker).toString("base64"));
