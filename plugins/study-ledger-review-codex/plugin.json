@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "study-ledger-review",
+  "version": "0.3.2",
+  "description": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review.",
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Study Ledger Review",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "shortDescription": "Compare study plans and papers",
+        "longDescription": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review. The companion browser and local tools screen outcomes, sample sizes and analyses, check Finder identifiers and export cited batch reports.",
+        "defaultPrompt": "Check whether preprint kqxy8_v1 links to registration h79ws and compare their dates.",
+        "websiteURL": "https://study-ledger-research.pages.dev/review",
+        "privacyPolicyURL": "https://study-ledger-research.pages.dev/privacy",
+        "termsOfServiceURL": "https://study-ledger-research.pages.dev/terms",
+        "supportURL": "https://study-ledger-research.pages.dev/support",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      }
+    }
+  },
+  "keywords": [
+    "preregistration",
+    "Open Science Framework",
+    "preprint",
+    "registered report",
+    "research transparency",
+    "evidence gaps",
+    "citation verification"
+  ]
+}
