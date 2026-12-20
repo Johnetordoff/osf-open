@@ -1,0 +1,402 @@
+{
+  "key": "penn",
+  "campus_key": "159",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/penn/mcp",
+  "query": "education",
+  "locale": "en",
+  "started_utc": "2026-12-20T15:34:39Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T15:34:39Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-penn-scholarlycommons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T15:34:42Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T15:34:47Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of Penn ScholarlyCommons Finder for matching public titles. The response shows matchedOnPage, hasMoreOnPage and nextOffset. Repeat with the same query and incoming continuation, using nextOffset as offset, to see additional matches in that page. Advance via the returned continuation only after finishing that page. Each request rereads one source page. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99,
+                    "default": 0
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 5
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within Penn ScholarlyCommons Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "education",
+            "locale": "en"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T15:34:51Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Penn ScholarlyCommons Finder\",\"collection\":\"ScholarlyCommons\",\"searchScope\":\"bounded_dspace_item_metadata\",\"scanned\":5,\"count\":5,\"records\":[{\"id\":\"3c39ed16-ed73-47f5-bbfb-1acb88647b9a\",\"title\":\"Behavioral Problems, Depression, And Their Mutual Relationships With Educational Outcomes: Evidence From China\",\"url\":\"https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"92b58226-2217-4fda-a255-26355c2406f3\",\"title\":\"OPPORTUNITY LOST: THE COSTS OF EDUCATION FOR ECONOMIC MOBILITY\",\"url\":\"https://repository.upenn.edu/items/92b58226-2217-4fda-a255-26355c2406f3\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"5cbf97ee-9f6d-4398-b845-b300c9169ef1\",\"title\":\"\\\"Faultlines\\\" Shaping Higher Education Policy and Opportunity in California: Executive Summary\",\"url\":\"https://repository.upenn.edu/items/5cbf97ee-9f6d-4398-b845-b300c9169ef1\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"cc6b60b0-bf6b-4a2c-bc8f-45be83bc7638\",\"title\":\"A Tangled Web: The Reciprocal Relationship between Depression and Educational Outcomes in China\",\"url\":\"https://repository.upenn.edu/items/cc6b60b0-bf6b-4a2c-bc8f-45be83bc7638\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"e68cbb4c-0108-4115-82cd-dd5921acbfa8\",\"title\":\"Education and Childhood in Japan: Lessons to be Learned? Review of Merry White, The Japanese Educational Challenge: A Commitment to Children, and Harold W. Stevenson, Hiroshi Azuma, and Kenji Hakuta (Eds.), Child Development and Education in Japan\",\"url\":\"https://repository.upenn.edu/items/e68cbb4c-0108-4115-82cd-dd5921acbfa8\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"matchedOnPage\":5,\"hasMoreOnPage\":false,\"nextOffset\":null,\"hasNextSourcePage\":true,\"continuation\":\"115522bc-1952-4234-bf8c-6bf828b07dd7\",\"notice\":\"Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Penn ScholarlyCommons Finder",
+            "collection": "ScholarlyCommons",
+            "searchScope": "bounded_dspace_item_metadata",
+            "scanned": 5,
+            "count": 5,
+            "records": [
+              {
+                "id": "3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+                "title": "Behavioral Problems, Depression, And Their Mutual Relationships With Educational Outcomes: Evidence From China",
+                "url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "92b58226-2217-4fda-a255-26355c2406f3",
+                "title": "OPPORTUNITY LOST: THE COSTS OF EDUCATION FOR ECONOMIC MOBILITY",
+                "url": "https://repository.upenn.edu/items/92b58226-2217-4fda-a255-26355c2406f3",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "5cbf97ee-9f6d-4398-b845-b300c9169ef1",
+                "title": "\"Faultlines\" Shaping Higher Education Policy and Opportunity in California: Executive Summary",
+                "url": "https://repository.upenn.edu/items/5cbf97ee-9f6d-4398-b845-b300c9169ef1",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "cc6b60b0-bf6b-4a2c-bc8f-45be83bc7638",
+                "title": "A Tangled Web: The Reciprocal Relationship between Depression and Educational Outcomes in China",
+                "url": "https://repository.upenn.edu/items/cc6b60b0-bf6b-4a2c-bc8f-45be83bc7638",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "e68cbb4c-0108-4115-82cd-dd5921acbfa8",
+                "title": "Education and Childhood in Japan: Lessons to be Learned? Review of Merry White, The Japanese Educational Challenge: A Commitment to Children, and Harold W. Stevenson, Hiroshi Azuma, and Kenji Hakuta (Eds.), Child Development and Education in Japan",
+                "url": "https://repository.upenn.edu/items/e68cbb4c-0108-4115-82cd-dd5921acbfa8",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "matchedOnPage": 5,
+            "hasMoreOnPage": false,
+            "nextOffset": null,
+            "hasNextSourcePage": true,
+            "continuation": "115522bc-1952-4234-bf8c-6bf828b07dd7",
+            "notice": "Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+            "locale": "en"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T15:34:56Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Penn ScholarlyCommons Finder\",\"collection\":\"ScholarlyCommons\",\"searchScope\":\"bounded_dspace_item_metadata\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"3c39ed16-ed73-47f5-bbfb-1acb88647b9a\",\"title\":\"Behavioral Problems, Depression, And Their Mutual Relationships With Educational Outcomes: Evidence From China\",\"url\":\"https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Penn ScholarlyCommons Finder",
+            "collection": "ScholarlyCommons",
+            "searchScope": "bounded_dspace_item_metadata",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+                "title": "Behavioral Problems, Depression, And Their Mutual Relationships With Educational Outcomes: Evidence From China",
+                "url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "education",
+            "locale": "en",
+            "continuation": "115522bc-1952-4234-bf8c-6bf828b07dd7"
+          }
+        },
+        "id": 6
+      },
+      "time": "2026-12-20T15:35:06Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"en\",\"source\":\"Penn ScholarlyCommons Finder\",\"collection\":\"ScholarlyCommons\",\"searchScope\":\"bounded_dspace_item_metadata\",\"scanned\":5,\"count\":5,\"records\":[{\"id\":\"1b5f4ce4-4582-4ad4-a2c1-be1e6ad8391b\",\"title\":\"Core Values and the Road to Change\",\"url\":\"https://repository.upenn.edu/items/1b5f4ce4-4582-4ad4-a2c1-be1e6ad8391b\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"52700de0-133a-4f7a-8d4a-10d75e4c5482\",\"title\":\"The Economics of Education\",\"url\":\"https://repository.upenn.edu/items/52700de0-133a-4f7a-8d4a-10d75e4c5482\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"0f4daf14-a194-4986-b04e-35062989b438\",\"title\":\"SUPPORTING SEXUALITY EDUCATION PEDAGOGY: A CROSS-CURRICULAR ANALYSIS OF MIDDLE SCHOOL CLASSROOMS\",\"url\":\"https://repository.upenn.edu/items/0f4daf14-a194-4986-b04e-35062989b438\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"882e8aa1-a753-4c74-b253-72b2dc331677\",\"title\":\"Higher Education Internationalization in the Context of Ongoing Economic-Political Transitions: Insights from Former Soviet and Eastern Bloc Nations\",\"url\":\"https://repository.upenn.edu/items/882e8aa1-a753-4c74-b253-72b2dc331677\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"c89f8d05-1885-465b-a7fb-23cac3f487fa\",\"title\":\"A Story of Decline: Performance and Policy in Illinois Higher Education\",\"url\":\"https://repository.upenn.edu/items/c89f8d05-1885-465b-a7fb-23cac3f487fa\",\"source\":\"University of Pennsylvania\",\"collection\":\"ScholarlyCommons\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"matchedOnPage\":5,\"hasMoreOnPage\":false,\"nextOffset\":null,\"hasNextSourcePage\":true,\"continuation\":\"4577c549-d3a4-4ff6-a7f0-f89fbf2b747f\",\"notice\":\"Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.\",\"privacy\":\"Use only public keywords; do not send sensitive data.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "en",
+            "source": "Penn ScholarlyCommons Finder",
+            "collection": "ScholarlyCommons",
+            "searchScope": "bounded_dspace_item_metadata",
+            "scanned": 5,
+            "count": 5,
+            "records": [
+              {
+                "id": "1b5f4ce4-4582-4ad4-a2c1-be1e6ad8391b",
+                "title": "Core Values and the Road to Change",
+                "url": "https://repository.upenn.edu/items/1b5f4ce4-4582-4ad4-a2c1-be1e6ad8391b",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "52700de0-133a-4f7a-8d4a-10d75e4c5482",
+                "title": "The Economics of Education",
+                "url": "https://repository.upenn.edu/items/52700de0-133a-4f7a-8d4a-10d75e4c5482",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "0f4daf14-a194-4986-b04e-35062989b438",
+                "title": "SUPPORTING SEXUALITY EDUCATION PEDAGOGY: A CROSS-CURRICULAR ANALYSIS OF MIDDLE SCHOOL CLASSROOMS",
+                "url": "https://repository.upenn.edu/items/0f4daf14-a194-4986-b04e-35062989b438",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "882e8aa1-a753-4c74-b253-72b2dc331677",
+                "title": "Higher Education Internationalization in the Context of Ongoing Economic-Political Transitions: Insights from Former Soviet and Eastern Bloc Nations",
+                "url": "https://repository.upenn.edu/items/882e8aa1-a753-4c74-b253-72b2dc331677",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "c89f8d05-1885-465b-a7fb-23cac3f487fa",
+                "title": "A Story of Decline: Performance and Policy in Illinois Higher Education",
+                "url": "https://repository.upenn.edu/items/c89f8d05-1885-465b-a7fb-23cac3f487fa",
+                "source": "University of Pennsylvania",
+                "collection": "ScholarlyCommons",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "matchedOnPage": 5,
+            "hasMoreOnPage": false,
+            "nextOffset": null,
+            "hasNextSourcePage": true,
+            "continuation": "4577c549-d3a4-4ff6-a7f0-f89fbf2b747f",
+            "notice": "Returns at most five public item metadata records per result page. Continue for additional pages; verify citations at the source.",
+            "privacy": "Use only public keywords; do not send sensitive data."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "title": "Behavioral Problems, Depression, And Their Mutual Relationships With Educational Outcomes: Evidence From China",
+    "url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "source": "University of Pennsylvania",
+    "collection": "ScholarlyCommons",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 200,
+    "url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "resolved_url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "second_page_matches": 5,
+  "finished_utc": "2026-12-20T15:35:10Z"
+}
