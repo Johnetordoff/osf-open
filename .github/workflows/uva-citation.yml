@@ -21,4 +21,4 @@ jobs:
       - name: Test the institutional prototype with synthetic fixtures
         working-directory: addons/zenodo
         run: |
-          env -i PATH="$PATH" python3 -B -m unittest -v test_uva_citation test_institutions
+          env -i PATH="$PATH" python3 -B -m unittest -v test_uva_citation test_institutions test_invenio_read

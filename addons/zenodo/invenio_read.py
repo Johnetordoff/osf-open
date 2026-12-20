@@ -34,8 +34,14 @@ def valid_id(provider, value):
 def normalize(provider, record):
     origin=base(provider)
     if not isinstance(record,dict): raise AdapterError("Invalid record")
-    value=str(record.get("id","")); m=record.get("metadata")
+    if type(record.get("id")) not in (str, int):
+        raise AdapterError("Invalid record ID")
+    value=str(record["id"]); m=record.get("metadata")
     if not valid_id(provider,value) or not isinstance(m,dict): raise AdapterError("Invalid record identity or metadata")
+    if not isinstance(m.get("title"), str) or not m["title"].strip():
+        raise AdapterError("Missing record title")
+    if not isinstance(m.get("creators", []), list):
+        raise AdapterError("Invalid creator metadata")
     people=[]
     for c in m.get("creators",[]):
         if not isinstance(c,dict): continue
@@ -43,8 +49,13 @@ def normalize(provider, record):
         name=c.get("name") or (p.get("name") if isinstance(p,dict) else None)
         if isinstance(name,str): people.append(name)
     pids=record.get("pids",{})
-    doi=record.get("doi") or m.get("doi")
-    if not doi and isinstance(pids,dict) and isinstance(pids.get("doi"),dict): doi=pids["doi"].get("identifier")
+    pid = pids.get("doi") if isinstance(pids, dict) else None
+    published = pid.get("identifier") if isinstance(pid, dict) else None
+    dois = [d for d in (record.get("doi"), m.get("doi"), published) if d is not None]
+    if (any(not isinstance(d, str) or not d.strip() for d in dois)
+            or len({d.casefold() for d in dois}) > 1):
+        raise AdapterError("Invalid or conflicting record DOI")
+    doi = dois[0] if dois else None
     return {"provider":provider,"id":value,"source":origin.replace("/api/records","/records")+"/"+value,
         "title":m.get("title"),"doi":doi,"creators":people,"publication_date":m.get("publication_date")}
 
@@ -61,7 +72,8 @@ def search(provider,query,size=5,transport=get_json):
         raise ValueError("Invalid public query or result limit")
     d=transport(origin+"?"+urlencode({"q":query,"size":size}))
     h=d.get("hits") if isinstance(d,dict) else None
-    if not isinstance(h,dict) or not isinstance(h.get("hits"),list): raise AdapterError("Unexpected search response")
+    if not isinstance(h, dict) or not isinstance(h.get("hits"), list) or len(h["hits"]) > size:
+        raise AdapterError("Unexpected search response")
     return [normalize(provider,v) for v in h["hits"]]
 
 def main():
