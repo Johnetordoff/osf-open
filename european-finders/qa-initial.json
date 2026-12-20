@@ -1,0 +1,508 @@
+{
+  "testedAt": "2026-12-20T12:08:54Z",
+  "mode": "local MCP stdio, real repository calls; not native ChatGPT",
+  "results": [
+    {
+      "provider": "freiburg",
+      "kind": "freidok",
+      "scope": "provider search",
+      "locales": {
+        "de": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Öffentliche Datensätze suchen"
+        },
+        "en": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Search public records"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "71443",
+        "title": "Klima",
+        "url": "https://freidok.uni-freiburg.de/data/71443"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "lund",
+      "kind": "lund",
+      "scope": "provider search",
+      "locales": {
+        "sv": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Sök offentliga poster"
+        },
+        "en": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Search public records"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "f001cec4-f5b6-4a77-af84-d66973b0b51d",
+        "title": "Ett samtal med Rickard Länta : Renskötsel, industrier, och klimat",
+        "url": "https://lup.lub.lu.se/search/publication/f001cec4-f5b6-4a77-af84-d66973b0b51d"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "amsterdam",
+      "kind": "oai",
+      "scope": "recent page only",
+      "locales": {
+        "nl": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Doorzoek één pagina recente metadata"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "oai:dare.uva.nl:openaire_cris_publications/afbcb695-5058-4ae9-a0c5-08b6659b59f1",
+        "title": "De novo induction of resistance against voriconazole in Aspergillus fumigatus",
+        "url": "https://handle.uba.uva.nl/personal/pure/en/publications/de-novo-induction-of-resistance-against-voriconazole-in-aspergillus-fumigatus(afbcb695-5058-4ae9-a0c5-08b6659b59f1).html"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "barcelona",
+      "kind": "dspace",
+      "scope": "provider search",
+      "locales": {
+        "ca": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Cerca registres públics"
+        },
+        "es": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Buscar registros públicos"
+        },
+        "en": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Search public records"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "a4a1648f-181b-4309-9c45-399317b2f1d4",
+        "title": "El clima social en els centres residencials d’infància i adolescència",
+        "url": "https://hdl.handle.net/2445/134318"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "helsinki",
+      "kind": "dspace",
+      "scope": "provider search",
+      "locales": {
+        "fi": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Hae julkisia tietueita"
+        },
+        "sv": {
+          "outcome": "http_503"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "ed0f11dd-111e-450d-9214-feef43e0bcfd",
+        "title": "Suoluontotyyppien uhanalaisuus",
+        "url": "https://hdl.handle.net/10138/336023"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "heidelberg",
+      "kind": "oai",
+      "scope": "recent page only",
+      "locales": {
+        "de": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Eine Seite aktueller Metadaten durchsuchen"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "oai:archiv.ub.uni-heidelberg.de:36875",
+        "title": "Somatotope Repräsentation nozizeptiver und taktiler Reize \r\nin der Inselrinde des Menschen",
+        "url": "https://archiv.ub.uni-heidelberg.de/volltextserver/36875/"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "trinity",
+      "kind": "dspace",
+      "scope": "provider search",
+      "locales": {},
+      "record": null,
+      "protocol": "0.1.0",
+      "hold": "provider_hold",
+      "privacyGuard": true
+    },
+    {
+      "provider": "leuven",
+      "kind": "dspace",
+      "scope": "provider search",
+      "locales": {
+        "nl": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Zoek openbare records"
+        },
+        "fr": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Rechercher des notices publiques"
+        },
+        "en": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Search public records"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "083e3b08-28c7-47c1-a666-3afff1a2a420",
+        "title": "Klimaat, milieu en allergie (editoriaal)",
+        "url": "https://hdl.handle.net/20.500.12942/751438"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "milan",
+      "kind": "oai",
+      "scope": "recent page only",
+      "locales": {
+        "it": {
+          "outcome": "match",
+          "count": 1,
+          "label": "Cerca in una pagina di metadati recenti"
+        }
+      },
+      "record": {
+        "outcome": "match",
+        "id": "oai:air.unimi.it:2434/955958",
+        "title": "Effectiveness of a Novel Food Composed of Leucine, Omega-3 Fatty Acids and Probiotic Lactobacillus paracasei PS23 for the Treatment of Sarcopenia in Elderly Subjects: A 2-Month Randomized Double-Blind Placebo-Controlled Trial",
+        "url": "https://hdl.handle.net/2434/955958"
+      },
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    },
+    {
+      "provider": "leiden",
+      "kind": "oai",
+      "scope": "recent page only",
+      "locales": {
+        "nl": {
+          "outcome": "no_match",
+          "count": 0,
+          "label": "Doorzoek één pagina recente metadata"
+        }
+      },
+      "record": null,
+      "protocol": "0.1.0",
+      "privacyGuard": true
+    }
+  ],
+  "aggregateLocalQA": [
+    [
+      "amsterdam",
+      "record",
+      "nl",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "amsterdam",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "amsterdam",
+      "search",
+      "nl",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "barcelona",
+      "record",
+      "ca",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "barcelona",
+      "search",
+      "ca",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "barcelona",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "barcelona",
+      "search",
+      "en",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "barcelona",
+      "search",
+      "es",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "freiburg",
+      "record",
+      "de",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "freiburg",
+      "search",
+      "de",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "freiburg",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "freiburg",
+      "search",
+      "en",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "heidelberg",
+      "record",
+      "de",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "heidelberg",
+      "search",
+      "de",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "heidelberg",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "helsinki",
+      "record",
+      "fi",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "helsinki",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "helsinki",
+      "search",
+      "fi",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "helsinki",
+      "search",
+      "sv",
+      "http_503",
+      "local_qa",
+      1
+    ],
+    [
+      "leiden",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "leiden",
+      "search",
+      "nl",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "leuven",
+      "record",
+      "nl",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "leuven",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "leuven",
+      "search",
+      "en",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "leuven",
+      "search",
+      "fr",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "leuven",
+      "search",
+      "nl",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "lund",
+      "record",
+      "sv",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "lund",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "lund",
+      "search",
+      "en",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "lund",
+      "search",
+      "sv",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "milan",
+      "record",
+      "it",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "milan",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "milan",
+      "search",
+      "it",
+      "success",
+      "local_qa",
+      1
+    ],
+    [
+      "trinity",
+      "search",
+      "en",
+      "invalid_public_keyword",
+      "local_qa",
+      1
+    ],
+    [
+      "trinity",
+      "search",
+      "en",
+      "provider_hold",
+      "local_qa",
+      1
+    ]
+  ],
+  "productionAnalytics": "not deployed",
+  "publicPublication": "not submitted"
+}
