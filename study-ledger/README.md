@@ -1,5 +1,7 @@
 # Study Ledger
 
+This read-only public-record comparison integration is a component of the independent Open Scholarship Framework's flagship Study Ledger research organization product. Finders and Publishers are optional standalone or Study Ledger-connected integrations. The existing plugin's scope, identifiers, and permissions remain unchanged; workspace or publishing features are not implied by this package.
+
 **Free, MIT-licensed research software by John Tordoff.** [Install](clients/INSTALL.md) · [Platform and Live documentation](docs/PLATFORMS.md) · [Contribute](CONTRIBUTING.md)
 
 Does a preprint link to the registration you found? Study Ledger checks the exact public identifiers, compares the reported dates, and flags missing evidence. A missing link is inconclusive. Compare methods and outcomes with the original manuscript before drawing conclusions.
