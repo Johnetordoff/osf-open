@@ -2,31 +2,7 @@
 
 # OSF Open
 
-Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
-
-## Start here
-
-| I want to… | Use | Documentation |
-| --- | --- | --- |
-| Search projects, registrations, preprints and contributors | OSF Open (read-only MCP) | [Client installation](clients/INSTALL.md) |
-| Compare a registration with a preprint | Study Ledger (read-only MCP) | [Study Ledger](study-ledger/README.md) |
-| Query public records from Python or the shell | Public API Kit | [Checks and examples](CHECKS.md), [anonymous client guide](PUBLIC-CLIENTS.md) |
-| List, download or export OSF files; assess migration workflows | OpenOSF file client (alpha) | [OpenOSF guide and validation status](OPENOSF.md) |
-| Explore external research repositories | Independent Zenodo add-on prototype | [Public metadata guide](addons/zenodo/README.md), [sandbox guide](addons/zenodo/SANDBOX.md) |
-| Contribute or use an AI coding agent | Source checkout | [AGENTS.md](AGENTS.md) |
-
-**Maturity and permissions:** the public metadata clients and Study Ledger are read-only. The OpenOSF file-client alpha has a separate, expressly authorized write path; live authenticated writes and OAuth are not yet qualified according to its [validation record](OPENOSF.md). The Zenodo add-on is experimental; sandbox experiments are distinct from production publishing. Do not interpret the existence of a tool, package or offline test as proof of live deployment or official endorsement.
-
-### Quick local discovery (Python 3.12+, standard library)
-
-```sh
-git clone https://github.com/Johnetordoff/osf-open.git
-cd osf-open
-python3 -I -B openosf_public.py kit -h
-python3 -B -m unittest discover -s tests -v
-```
-
-See [PUBLIC-CLIENTS.md](PUBLIC-CLIENTS.md) for the separate anonymous distribution, and the guides above for other workflows.
+This branch contains experimental [repository adapters](addons/zenodo/README.md). See the [sandbox guide](addons/zenodo/SANDBOX.md) for limits on testing and the [public API Kit](CHECKS.md) for read-only checks.
 
 ## Study Ledger · public research comparison
 
@@ -45,10 +21,6 @@ Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both r
 To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. Study Ledger is an AI research integration for comparing public records. It does not include a game.
 
 OSF Open can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
-
-## Usage analytics and measured connections
-
-[Analytics and platform-specific MCP connection routes](analytics/README.md) are available as an optional, privacy-preserving measurement release. Distribution does not imply installation or individual user counts; existing connectors and local clients remain unmeasured unless explicitly connected to a supported measurement route. No paid analytics services are required.
 
 ## Install OSF Open
 
@@ -89,9 +61,7 @@ python3 osf_check.py check
 | `osf_contributors` | `kind`, `identifier` | Contributor names in OSF order, profile links where available and bibliographic credit. |
 | `osf_files` | `kind`, `identifier` | OSF Storage file and folder metadata. Pass a returned `folder_id` to browse a subfolder. |
 
-Use `project`, `registration`, or `preprint` for `kind`. Supply a public OSF ID, a versioned preprint ID such as `6sbgu_v2`, or a clean OSF record link. Cite the returned preprint version.
-
-In the current source checkout, you can also pass a search result’s `api_url` directly to `osf_fetch`, `osf_files`, or `osf_contributors`. Keep the same `kind`. For a registration, you can paste an OSF DOI such as `10.17605/OSF.IO/H79WS` or its `https://doi.org/` link. Omit credentials, query strings and fragments. Older downloads may require the record ID.
+Use `project`, `registration`, or `preprint` for `kind`. Supply an OSF ID, versioned preprint ID such as `6sbgu_v2`, or clean public OSF URL as the identifier. Omit query strings and fragments. An unversioned preprint can resolve to a specific version. Cite the returned version.
 
 Lists accept `limit` from 1 to 10 and `page` from 1 to 1,000. Search defaults to five results and the other lists default to ten. Continue with `next_page` and keep the other arguments unchanged. `total` is OSF's count when available. `omitted` counts unavailable or skipped records on the returned page. Pages can change as OSF updates.
 

@@ -2,7 +2,6 @@ name: UVA prototype regression
 on:
   pull_request:
     branches: [feature/zenodo-addon-r01]
-    paths: ['addons/zenodo/**', '.github/workflows/uva-citation.yml']
 
 permissions: {}
 jobs:
@@ -18,7 +17,11 @@ jobs:
           git fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach -q FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify the packaged clients, marketplace mirrors and local documentation
+        run: |
+          set -eu
+          env -i PATH="$PATH" python3 -B -m unittest discover -s tests -p test_distribution.py -v
       - name: Test the institutional prototype with synthetic fixtures
         working-directory: addons/zenodo
         run: |
-          env -i PATH="$PATH" python3 -B -m unittest -v test_uva_citation test_institutions test_invenio_read test_institution_qa
+          env -i PATH="$PATH" python3 -B -m unittest discover -s . -v

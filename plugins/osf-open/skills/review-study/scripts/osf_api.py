@@ -9,7 +9,6 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 _BASE = "https://api.osf.io/v2/"
 _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "preprints"}
-_REGISTRATION_DOI = r"10\.17605/osf\.io/([a-z0-9]{5,12})/?"
 _MAX_BYTES = 4 * 1024 * 1024
 _RECORD_PATHS = {
     "project": r"([a-z0-9]+)(?:/overview)?",
@@ -69,20 +68,14 @@ def _valid_id(kind, value):
 
 
 def _identifier(kind, value):
-    """Extract a GUID from a public OSF reference. Never request a supplied URL."""
+    """Extract a GUID from an OSF record URL. Never request a supplied URL."""
     if isinstance(value, str) and len(value) <= 512:
-        flags = re.ASCII | re.I
-        match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, flags)
-        if not match:
-            match = re.fullmatch(re.escape(_BASE) + _ENDPOINTS[kind] + r"/([a-z0-9_]+)/?", value, flags)
-        if not match and kind == "registration":
-            match = re.fullmatch(r"(?:https://doi\.org/)?" + _REGISTRATION_DOI, value, flags)
+        match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, re.ASCII | re.I)
         if match:
             value = match[1]
         if _valid_id(kind, value):
             return value.lower()
-    raise OSFError("Use a public OSF ID, matching OSF record or API link, or OSF registration DOI. "
-                   "Omit credentials, queries and fragments.")
+    raise OSFError("Use an OSF ID or a public https://osf.io/ record link without query or fragment.")
 
 
 def _link(value):
@@ -91,7 +84,7 @@ def _link(value):
         return False
     try:
         parts = urlsplit(value)
-        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key", "apikey"}
+        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key"}
         sensitive.update({"refresh_token", "id_token", "client_secret"})
         if parts.fragment and ("=" in parts.fragment or "%" in parts.fragment):
             return False
@@ -113,21 +106,14 @@ def _record(item, kind, *, detail):
     if attrs.get("public") is not True or attrs.get("embargoed"):
         raise OSFError("Public OSF record unavailable.")
     links = item.get("links") if isinstance(item.get("links"), dict) else {}
-    url = f"https://osf.io/{guid}/"
-    html = links.get("html")
-    if _link(html) and html.startswith("https://osf.io/"):
-        try:
-            if _identifier(kind, html) == guid.lower():
-                url = html
-        except OSFError:
-            pass  # Retain the canonical URL for this exact record and version.
+    url = links.get("html")
+    if not _link(url) or urlsplit(url).netloc != "osf.io":
+        url = f"https://osf.io/{guid}/"
     result = {
         "id": guid, "kind": kind, "url": url,
         "api_url": f"{_BASE}{_ENDPOINTS[kind]}/{guid}/",
         "withdrawn": bool(attrs.get("withdrawn") or attrs.get("date_withdrawn")),
     }
-    if not detail:
-        result["lookup"] = {"kind": kind, "identifier": guid}
     truncated = False
     for field, size in (("title", 512), ("description", 4000 if detail else 400),
                         ("date_registered", 64), ("date_published", 64), ("date_modified", 64),
@@ -241,23 +227,14 @@ def search(kind, query, limit=5, page=1, *, compact=False):
         fields["fields[registrations]"] = _REGISTRATION_FIELDS
     params = urlencode(fields)
 
-    malformed = False
-
     def summary(row):
-        nonlocal malformed
         # Withdrawn records may have only a tombstone with no public flag.
         attrs = _mapping(row.get("attributes"))
         if attrs.get("public") is not True or attrs.get("embargoed"):
             return None
-        if row.get("type") != endpoint or not _valid_id(kind, row.get("id")):
-            malformed = True
-            return None
         return _record(row, kind, detail=False)
 
-    result = _list(f"{endpoint}/?{params}", page, limit, summary)
-    if malformed and not result["results"]:
-        raise OSFError("Malformed OSF search results.")
-    return result
+    return _list(f"{endpoint}/?{params}", page, limit, summary)
 
 
 def fetch(kind, identifier):
@@ -327,13 +304,7 @@ def _contributor(row, _parent_id):
         return None
     person = _mapping(_nested(row, "embeds", "users", "data"))
     name = _nested(person, "attributes", "full_name") or attrs.get("unregistered_contributor")
-    embedded = person.get("id")
-    related = _nested(row, "relationships", "users", "data", "id")
-    if (embedded is not None and related is not None
-            and (not _valid_id("user", embedded) or not _valid_id("user", related)
-                 or embedded.lower() != related.lower())):
-        return None  # Never assign credit to a conflicting profile.
-    guid = embedded if embedded is not None else related
+    guid = person.get("id") or _nested(row, "relationships", "users", "data", "id")
     if (not _plain(name) or not name.strip() or len(name) > 512
             or (guid is not None and not _valid_id("user", guid))):
         return None

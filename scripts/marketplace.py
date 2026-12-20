@@ -16,10 +16,10 @@ DIRECTORY = ROOT / "plugins/osf-open"
 
 def study_ledger_source(repo):
     # The public catalog uses the identical ZIP as a direct Claude upload.
-    revision = "3f9e3a454bce7344b6df91e92a542cacad68f00c"
-    archive = ROOT / "study-ledger/downloads/0.3.2/study-ledger-claude-code.zip"
+    revision = "8ef8c725120a308a5863628c98f5803a545557cd"
+    archive = ROOT / "study-ledger/downloads/study-ledger-claude.zip"
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    if digest != "4db3d817d549a84769db97977bf0f9bfa7f3b76fd610a7e10c5942c05502662d":
+    if digest != "b10c72c49f4a351b771c12d240cb19690ff0983018193034f936ca2591852c8e":
         raise SystemExit("Publish the new Claude archive and pin its revision and hash.")
     mirror = ROOT / "plugins/study-ledger-claude"
     with ZipFile(archive) as package:
@@ -34,7 +34,7 @@ def study_ledger_source(repo):
         "description": manifest["description"],
         "source": {
             "source": "archive",
-            "url": f"https://raw.githubusercontent.com/{repo}/{revision}/study-ledger/downloads/0.3.2/{archive.name}",
+            "url": f"https://raw.githubusercontent.com/{repo}/{revision}/study-ledger/downloads/{archive.name}",
             "sha256": digest,
         },
     }

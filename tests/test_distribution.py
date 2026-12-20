@@ -1,6 +1,7 @@
 """Exercise the actual release files from an unrelated directory without network access."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -51,6 +52,21 @@ class TestRelease(unittest.TestCase):
             self.assertNotIn("Guess the Study", text)
             for archive in (PORTABLE, CLAUDE, CHAT):
                 self.assertNotIn("/downloads/" + archive, text)
+
+    def test_marketplaces_match_the_local_review_skill_and_pinned_archives(self):
+        for script in ("marketplace.py", "openai_marketplace.py"):
+            with self.subTest(script=script):
+                result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / script), "--check"],
+                                        cwd=self.base, text=True, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_documented_local_guides_exist(self):
+        for doc in ("README.md", "clients/INSTALL.md", "chatgpt/README.md", "claude/README.md"):
+            page = ROOT / doc
+            for link in re.findall(r"\]\(([^\s)#]+)", page.read_text(encoding="utf-8")):
+                if "://" not in link and not link.startswith(("mailto:", "/")):
+                    with self.subTest(doc=doc, link=link):
+                        self.assertTrue((page.parent / link).exists())
 
     def test_digests_and_byte_reproducibility(self):
         second = self.base / "second build"
