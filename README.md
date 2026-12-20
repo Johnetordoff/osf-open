@@ -204,4 +204,8 @@ The [OSF developer documentation](https://developer.osf.io/) and [machine-readab
 - Withdrawn records can be stubs. The tools verify the public parent and resolve the preprint version before listing files or contributors. File listings cover OSF Storage only. They do not read file contents.
 - The `truncated` flag indicates excerpts or skipped fields. Registration answers are limited to 2,000 characters each and a combined budget of 16,000 characters. Structured attachments are omitted. An abstract cannot establish that a study followed its full plan.
 
-The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of the Center for Open Science, OpenAI and Anthropic.
+The [MIT license](LICENSE) covers this software. Source records retain their own terms. This project is independent of OpenAI and Anthropic.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

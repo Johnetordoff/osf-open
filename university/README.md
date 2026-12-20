@@ -50,3 +50,7 @@ Review changes to source IDs, organization associations, policies and aliases be
 Keep published packages and existing Finder names intact. Harvard Dataverse retains its own Finder. Peking's data portal and VCU Scholars Compass remain directory-only. Japan uses indirect OpenAlex access. No private records or automated repository writes. Respect shared quotas and [release checks](../analytics/RELEASE_GATE.md). Future profiles need authority and terms checks, exact IDs, one bounded search and lookup, negative and recovery coverage, verified native execution and a separate release decision.
 
 See the [directory credits and license links](../plugins/finder-for-university-repositories/README.md#coverage-and-attribution) for the registry sources.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

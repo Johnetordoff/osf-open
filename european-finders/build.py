@@ -2,6 +2,9 @@
 import argparse,json,shutil
 from pathlib import Path
 from runtime import PROFILES,LOCALES,ROOT
+
+FOOTERS = json.loads((ROOT.parent / "docs/finders/footer.json").read_text(encoding="utf-8"))
+
 def build(out):
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     for key,p in PROFILES.items():
@@ -29,7 +32,8 @@ Pilot locale messages (draft translations, not independent native-speaker-review
         for l in p['locales']:
             guide+=f"\n- {l}: {LOCALES[l]['guide']} Example: {p['terms'][l]}"
         guide+="\n\nMetrics disabled by default. Explicit local QA: python3 runtime.py "+key+" --qa --metrics /private/path/qa.sqlite. Explicit voluntary local counters: --opt-in --metrics /private/path/local.sqlite. Local aggregate counts only; not unique people or centrally deployed analytics. No content, IDs, or IPs stored; daily rows expire after 35 days. Remove your local database to delete it.\n\nPublic release BLOCKED until approved icon, independently reviewed localization, public links and policies matching service access, actual native deployment/metrics, and publisher approval verified.\n"
-        (root/'README.md').write_text(guide)
+        footer = "\n\n".join(FOOTERS[locale] for locale in p['locales'])
+        (root/'README.md').write_text(guide + "\n---\n\n" + footer + "\n", encoding="utf-8")
         (skill/'SKILL.md').write_text('---\nname: '+slug+'\ndescription: '+json.dumps(desc,ensure_ascii=False)+'\n---\n\n'+guide)
     return len(PROFILES)
 if __name__=='__main__':

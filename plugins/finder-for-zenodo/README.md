@@ -114,3 +114,7 @@ Other local MCP hosts may launch `node` with the absolute path to [scripts/serve
 Maintained independently by John Tordoff; not an official Zenodo or CERN product. It reads public Zenodo metadata without a repository account. No uploads, changes to deposits, private drafts or file downloads. Your AI client and provider may log activity. The [MIT software license](LICENSE) does not license source records.
 
 [All open-science plugins](../../docs/plugins/README.md)
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

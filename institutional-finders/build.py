@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 
 ROOT = Path(__file__).resolve().parent
+FOOTER = json.loads((ROOT.parent / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
 PROFILES = json.loads((ROOT / "profiles.json").read_text())
 
 def build(output):
@@ -55,6 +56,10 @@ A lookup does not download files or change a deposit. Keep private text and cred
 [Source profile]({profile['evidence']}) · [Report a problem](https://github.com/Johnetordoff/osf-open/issues)
 
 Run locally with Node 22+ using `node scripts/server.mjs`. Live repository and native client tests, branded icons, analytics checks and distribution approval remain pending.
+
+---
+
+{FOOTER}
 """)
     return len(PROFILES)
 

@@ -20,3 +20,7 @@ The 20 December 2026 directory contains 15,341 source entries. Of these, 8,373 a
 - The compilation normalizes fields, shortens labels, excludes unsafe links and includes manually reviewed profiles. Source terms remain in effect. MIT covers the code. No affiliation, public directory approval or platform compatibility implied.
 
 [Source and validation notes](https://github.com/Johnetordoff/osf-open/tree/feature/university-repository-finders/university) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)
