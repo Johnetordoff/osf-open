@@ -17,6 +17,8 @@ if (!rows.length || sources.size!==rows.length || (!directory && (rows.length!==
 const read=transport();
 const object=v=>v!==null && typeof v==="object" && !Array.isArray(v);
 const query={type:"string",minLength:1,maxLength:120,description:"Short public keywords. No URLs, emails, passwords or unpublished material."};
+const directoryQuery={type:"string",minLength:1,maxLength:300,description:"Public repository or institution name, bare hostname, source ID or local Finder name. Omit schemes, paths and private information."};
+const hostname=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const limit={type:"integer",minimum:1,maximum:3,default:3};
 const scope=directory?{source:{type:"string",minLength:1,maxLength:200,description:"Exact source ID returned by find_repositories."}}:{};
 const prefix=directory?"university":meta.name.slice(11).replaceAll("-","_");
@@ -26,7 +28,7 @@ function tool(name,description,properties,required,remote=true) {
 }
 const tools=[
   ...(directory?[tool("find_repositories","Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. Check institution, country and coverage before choosing.",
-    {query,country:{type:"string",pattern:"^[a-zA-Z]{2}$"},page:{type:"integer",minimum:1,maximum:5000,default:1}},["query"],false)]:[]),
+    {query:directoryQuery,country:{type:"string",pattern:"^[a-zA-Z]{2}$"},page:{type:"integer",minimum:1,maximum:5000,default:1}},["query"],false)]:[]),
   tool(prefix+"_search","Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
     {...scope,query,limit},[...Object.keys(scope),"query"]),
   tool(prefix+"_record","Check one exact ID from a search against the same repository. Cite the returned record link.",
@@ -44,10 +46,14 @@ const failure={
 };
 function valid(value,spec) {
   if(spec.type==="integer") return Number.isSafeInteger(value)&&value>=spec.minimum&&value<=spec.maximum;
-  if(typeof value!=="string" || value.length<(spec.minLength??1) || value.length>(spec.maxLength??2)
-      || /[\p{Cc}\p{Cf}]/u.test(value))return false;
+  if(typeof value!=="string" || /[\p{Cc}\p{Cf}]/u.test(value))return false;
+  const length=spec===directoryQuery?[...value].length:value.length;
+  if(length<(spec.minLength??1) || length>(spec.maxLength??2))return false;
   if(spec.pattern&&!new RegExp(spec.pattern).test(value))return false;
-  return spec!==query || (/[\p{L}\p{N}]/u.test(value) && !privateText(value));
+  if(spec!==query && spec!==directoryQuery)return true;
+  // Only local directory lookups may include a bare www hostname.
+  if(spec===directoryQuery && value.trim().length<=253 && hostname.test(value.trim()))return true;
+  return /[\p{L}\p{N}]/u.test(value) && !privateText(value);
 }
 const fold=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 // Only normalize the public directory once. Never store a user's queries.
@@ -55,9 +61,10 @@ let searchable;
 function searchIndex() {
   return searchable ??= rows.map(row=>{
     const name=fold(row.name), org=fold(row.institution);
+    const host=row.url.split("/",3)[2]?.toLowerCase();
     const slug=fold(row.slug?.replace(/^finder-for-/,"") || "");
     const index=[name,org,slug,fold([row.aliases,row.url,row.id].join(" "))].join(" ");
-    return {row,name,org,slug,index};
+    return {row,name,org,host,slug,index};
   });
 }
 function summary(row) {
@@ -66,16 +73,16 @@ function summary(row) {
 }
 function lookup({query,country,page=1}) {
   const raw=query.trim(), code=country?.toUpperCase();
-  const key=fold(raw);
+  const key=fold(raw), lower=raw.toLowerCase();
   if(!key)throw Error("invalid");
   const words=key.split(" ");
   const matches=[];
   const exact=sources.get(raw);
   if (exact) {
     if (!code || exact.country===code) matches.push([0,exact]);
-  } else for(const {row,name,org,slug,index} of searchIndex()) {
+  } else for(const {row,name,org,host,slug,index} of searchIndex()) {
     if(code && row.country!==code)continue;
-    const fixed=row.slug && (raw.toLowerCase()===row.slug||key===slug);
+    const fixed=host===lower || (row.slug && (lower===row.slug||key===slug));
     if(!fixed&&!words.every(w=>index.includes(w)))continue;
     // Match initials as whole terms first: "MIT" should beat "Mitchell".
     const tokens=words.every(w=>(" "+index+" ").includes(" "+w+" "));

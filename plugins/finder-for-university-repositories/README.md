@@ -2,8 +2,8 @@
 
 An independent local beta by John Tordoff. Node.js 22 or later runs the MCP server over stdio with `node scripts/server.mjs`. No account, keys, external packages or telemetry.
 
-1. Run `find_repositories` with public keywords such as “Temple University” and optionally a two-letter country code. Pages contain up to ten directory records. Check the repository and institution before choosing its exact source ID. You can also enter an exact ID or a local Finder name such as `finder-for-mit-dspace`. A `localFinder` value identifies the source package. It does not confirm installation or publication. Check `hasMore` before asking for another page.
-2. Use `university_search` with that source ID, public keywords and a limit of one to three. With TUScholarShare, try source `S4306402624` and query “climate”.
+1. Run `find_repositories` with a name such as “Temple University”, a bare hostname such as `www.aiddata.org`, an exact source ID or a local Finder name such as `finder-for-mit-dspace`. Directory queries accept up to 300 characters. Omit URL schemes and paths. You can filter by two-letter country code. Check the repository and institution before choosing a source. Each page lists up to ten entries. Check `hasMore` before requesting another page. A `localFinder` value identifies the source package. It does not confirm installation or publication.
+2. Use `university_search` with that source ID, public keywords up to 120 characters and a limit of one to three. With TUScholarShare, try source `S4306402624` and query “climate”.
 3. If some matches cannot be verified, inspect `omittedCount` and `warnings`. A page with no verifiable matches returns an error when an index supplied records. A successful empty page means the index found no results.
 4. Verify the exact returned ID with `university_record` and the same source. Cite the public record URL. Titles, dates and up to twelve names are metadata. A null `authorCount` means author information is unavailable. A count above the number shown means the list is incomplete. Confirm findings and usage rights separately.
 

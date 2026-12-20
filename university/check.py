@@ -13,7 +13,7 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def run(root, key):
+def run(root, key, sources=None):
     meta = read(root/'plugin.json')
     name = root.name
     mirror=read(root/'.claude-plugin/plugin.json')
@@ -47,12 +47,18 @@ def run(root, key):
         call('find_repositories',query='TUScholarShare',country='US')
         call('university_search',query='test',source='S4377196340')
     private=['private@example.org','client_secret=sample','  Bearer sample','X-Amz-Signature=sample',
-             'api-key=sample','view_only: sample','https://example.invalid/','access_token=sample']
+             'api-key=sample','view_only: sample','https://example.invalid/','access_token=sample',
+             'https://www.aiddata.org','www.aiddata.org/path','www.aiddata.org?token=sample',
+             'www.aiddata.org:443','user@www.aiddata.org','www..aiddata.org']
     first_denial=len(payload)
     for value in private:
         call(prefix+'_search',query=value,**scope)
         if common:
             call('find_repositories',query=value)
+    call(prefix+'_search',query='www.aiddata.org',**scope)
+    call(prefix+'_search',query='a'*121,**scope)
+    if common:
+        call('find_repositories',query='a'*301)
     after_denials=len(payload)
     if common:
         for profile in profiles():
@@ -62,6 +68,16 @@ def run(root, key):
             call('find_repositories',query=query)
         for page in [1,2]:
             call('find_repositories',query='University',page=page)
+        directory_cases={
+            'www.aiddata.org':'fairsharing_::a33f5792b2a9a51ddd0111b3ac6e0e76',
+            'WWW.ABDN.AC.UK':'re3data_____::e0a115538333d6754bf725f5744684f7',
+            sources['S4306402498']['name']:'S4306402498',
+            sources['S4306513423']['name']:'S4306513423',
+            'ETH Zu\u0308rich':'S7407051236',
+        }
+        for value in directory_cases:
+            call('find_repositories',query=value)
+        call('find_repositories',query='𐐀'*300)
     proc=subprocess.run(['node','--import',str(HERE/'fixture.mjs'),'scripts/server.mjs'],
         cwd=root,input=''.join(json.dumps(q)+'\n' for q in payload),text=True,capture_output=True,
         check=True,timeout=20,env={**os.environ,'FIXTURE_SOURCE':key})
@@ -86,6 +102,8 @@ def run(root, key):
     assert hit['records'][0]['url']==record['record']['url']
     assert record['record']['authorCount'] is None
     if common:
+        queries={t['name']:t['inputSchema']['properties']['query'] for t in tools if 'query' in t['inputSchema']['properties']}
+        assert queries['find_repositories']['maxLength']==300 and queries['university_search']['maxLength']==120
         extra=iter(row['result']['structuredContent'] for row in out[after_denials:])
         for profile in profiles():
             by_slug,by_key=next(extra),next(extra)
@@ -96,6 +114,9 @@ def run(root, key):
         first,second=next(extra),next(extra)
         assert first['hasMore'] and first['total']==second['total']
         assert len({r['id'] for page in [first,second] for r in page['results']})==20
+        for expected_id in directory_cases.values():
+            assert next(extra)['results'][0]['id']==expected_id,expected_id
+        assert next(extra)['total']==0
         assert out[8]['result']['structuredContent']['results'][0]['id']==key
         assert out[9]['result']['isError']
 
@@ -106,7 +127,7 @@ if __name__=='__main__':
     assert len(rows)==len(sources)>10000
     assert all(r['route']=='Directory only' for r in rows if 'opendata.pku.edu.cn' in r['url'])
     assert sources['S4377196806']['slug']=='finder-for-harvard-dataverse'
-    run(ROOT,'S4306402624')
+    run(ROOT,'S4306402624',sources)
     with tempfile.TemporaryDirectory() as d:
         out=Path(d)/'market'
         generate(out)
