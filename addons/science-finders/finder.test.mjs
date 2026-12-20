@@ -102,6 +102,17 @@ for(const [key,row] of Object.entries(rows)){
     assert.deepEqual(requests,[500,1600]);
     assert.deepEqual(waits,[1100]);
   });
+  test(key+' a timer waking one millisecond early keeps pacing without a false queue error',async()=>{
+    let time=500;
+    const requests=[],waits=[];
+    const app=createFinder(key,{now:()=>time,sleep:async ms=>{waits.push(ms);time+=ms-1;},
+      fetcher:async()=>{requests.push(time);return Response.json(wrap(key,row,requests.length===1));}});
+    await app.call(key+'_search',{query:'coastal'});
+    const exact=await app.call(key+'_record',{id});
+    assert.equal(exact.structuredContent.record.id,id);
+    assert.deepEqual(requests,[500,1600]);
+    assert.deepEqual(waits,[1100,2]);
+  });
   test(key+' rechecks queued calls after a throttle and honors an HTTP date',async()=>{
     let time=Date.UTC(2026,0,1),calls=0;
     const until=new Date(time+7_200_000).toUTCString();
