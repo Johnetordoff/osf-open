@@ -1,0 +1,77 @@
+<img src="../../assets/icon.png" width="76" alt="">
+
+# Open Scholarship · Research plugin field guide
+
+> **Knowledge belongs in the light.** Find the public record. Verify the source. Cite with care.
+
+Independent, repository-specific AI research tools maintained by John Tordoff. Start with the repository that holds the research, rather than assuming every search engine covers every dataset.
+
+[Plugin campaign](../../marketing/index.html) · [Project source](../../README.md) · [Support](https://github.com/Johnetordoff/osf-open/issues)
+
+## Find the right tool
+
+| Repository | Best for | Field guide |
+| --- | --- | --- |
+| Open Science Framework (OSF) | Projects, preprints and registered study plans | [OSF Open](osf-open.md) |
+| Zenodo | Version-specific citations and release comparisons | [Finder for Zenodo](../../plugins/finder-for-zenodo/README.md) |
+| Harvard Dataverse | Published datasets, licenses and restrictions | [Finder for Harvard Dataverse](../../plugins/finder-for-harvard-dataverse/README.md) |
+| Figshare | Article identifiers, versions and file metadata | [Finder for Figshare](../../plugins/finder-for-figshare/README.md) |
+| Dryad | Dataset metadata, publication dates and reuse information | [Finder for Dryad](../../plugins/finder-for-dryad/README.md) |
+| PANGAEA | Earth science dataset title phrases and DOI records in DataCite | [Finder for PANGAEA](../../plugins/finder-for-pangaea/README.md) |
+| Mendeley Data | DataCite-indexed dataset citations and versioned DOI lookup | [Finder for Mendeley Data](../../plugins/finder-for-mendeley-data/README.md) |
+
+Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these seven plugins edits a source repository.
+
+## Connect your tools
+
+| Where you work | How to use the catalog |
+| --- | --- |
+| ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
+| ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
+| Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
+| Claude Code | Add the same source marketplace and select the desired Finder. Native Finder compatibility is pending verification. |
+| Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The six Finders require Node.js 22 or newer; the OSF Open Python server requires Python 3.12 or newer. |
+
+Example for Codex:
+
+```sh
+codex plugin marketplace add Johnetordoff/osf-open
+codex plugin add finder-for-zenodo@osf-open-plugins
+```
+
+A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
+
+## A reproducible research habit
+
+1. **Discover:** choose a repository and search with a focused public query.
+2. **Inspect:** take the exact DOI, record ID or version from a result and inspect it.
+3. **Check:** confirm the authors, publication date, version, reported license, accessible files and limitations. If a field is missing, mark it unknown.
+4. **Cite:** record title, creators, date, version, DOI or source link and date checked. Distinguish claims supported by metadata from claims that require reading the study or analysing its data.
+
+Example evidence note for a research notebook (illustrative template, not a live result):
+
+| Field | What to record |
+| --- | --- |
+| Source | Repository and metadata API/index |
+| Record | Exact title and DOI or identifier |
+| Version | Reported version or “not supplied” |
+| Date | Publication date and date checked |
+| Reuse | Reported license and restrictions; original source checked separately |
+| Evidence gap | Missing fields, inaccessible files, truncated lists or incomplete index coverage |
+
+## Troubleshooting
+
+| What happened | What to do |
+| --- | --- |
+| No match | Use a shorter public query or an exact identifier. No match is not proof that a record does not exist. |
+| Wrong version | Preserve a version suffix or exact ID; confirm the reported version against the source. |
+| Access denied or private record | Stop; do not supply tokens or attempt to bypass controls. |
+| Rate limited | Stop and respect the provider's cooldown or Retry-After guidance before retrying. |
+| Missing license, file list or citation fields | Mark them unknown and check the original record; do not guess. |
+| Connection or install error | Verify the selected client, runtime and network permissions. Report a sanitized public example and client version using [GitHub Issues](https://github.com/Johnetordoff/osf-open/issues). |
+
+## Privacy and attribution
+
+The local tools query only public metadata and do not persist search histories themselves. The AI host and provider may retain logs. Keep unpublished content, account credentials, private links and personal information out of tool inputs and support issues. These independent tools have no institutional affiliation or endorsement. The [MIT software license](../../LICENSE) does not grant rights to repository content.
+
+For operators, see the [release analytics gate](../../analytics/RELEASE_GATE.md) and [ChatGPT OSF adapter guide](../../chatgpt/README.md). This handbook documents source workflows, not a new release or live qualification.

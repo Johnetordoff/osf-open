@@ -6,7 +6,7 @@ Independent research tooling for the Open Science Framework (OSF), maintained by
 
 > **Knowledge belongs in the light.** Discover public research records, trace persistent identifiers, and follow evidence back to its source.
 >
-> [Explore the research plugin campaign](marketing/index.html) · [Campaign copy and visual identity](marketing/CAMPAIGN.md)
+> [Research plugin field guide](docs/plugins/README.md) · [Explore the research plugin campaign](marketing/index.html) · [Campaign copy and visual identity](marketing/CAMPAIGN.md)
 
 ## Search by repository
 
@@ -14,13 +14,13 @@ Each Finder is a separate local plugin. Install the one you need. The local tool
 
 | Repository | Plugin in this marketplace | What it checks |
 | --- | --- | --- |
-| Harvard Dataverse | [finder-for-harvard-dataverse](plugins/finder-for-harvard-dataverse) | Dataset DOI, published version, file restrictions and license |
-| Figshare | [finder-for-figshare](plugins/finder-for-figshare) | Public articles, versioned DOI and file metadata |
-| Open Science Framework (OSF) | [osf-open](plugins/osf-open-chat) | Public projects, registrations and preprints using the existing OSF tools |
-| Zenodo | [finder-for-zenodo](plugins/finder-for-zenodo) | Release comparisons and APA-style, RIS and BibTeX citations |
-| Dryad | [finder-for-dryad](plugins/finder-for-dryad) | Dataset DOI, authors, publication date and keywords |
-| PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea) | Title phrases and public DOI metadata indexed by DataCite |
-| Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data) | Public DOIs and dataset citations indexed by DataCite |
+| Harvard Dataverse | [finder-for-harvard-dataverse](plugins/finder-for-harvard-dataverse/README.md) | Dataset DOI, published version, file restrictions and license |
+| Figshare | [finder-for-figshare](plugins/finder-for-figshare/README.md) | Public articles, versioned DOI and file metadata |
+| Open Science Framework (OSF) | [osf-open](docs/plugins/osf-open.md) | Public projects, registrations and preprints using the existing OSF tools |
+| Zenodo | [finder-for-zenodo](plugins/finder-for-zenodo/README.md) | Release comparisons and APA-style, RIS and BibTeX citations |
+| Dryad | [finder-for-dryad](plugins/finder-for-dryad/README.md) | Dataset DOI, authors, publication date and keywords |
+| PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea/README.md) | Title phrases and public DOI metadata indexed by DataCite |
+| Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data/README.md) | Public DOIs and dataset citations indexed by DataCite |
 
 ### Install in Codex
 

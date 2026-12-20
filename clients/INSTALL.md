@@ -1,5 +1,7 @@
 # Install OSF Open
 
+> **Find the record. Verify the source. Cite with care.** For the six independent repository Finders and OSF Open, use the [Open Scholarship research plugin field guide](../docs/plugins/README.md), with installation steps, example questions, exact tool references and troubleshooting.
+
 ## Study Ledger · public research comparison
 
 [Try the live example](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
