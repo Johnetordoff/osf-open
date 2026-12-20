@@ -61,7 +61,7 @@ async function invoke(which,args){
     if(which===tools[0].name){
       if(Object.keys(args).some(k=>!["query","limit","page"].includes(k)))return failure("invalid");
       const {query,limit=5,page=1}=args;
-      if(typeof query!=="string"||!query.trim()||query.length>160||/https?:\/\/|[\u0000-\u001f]|(?:token|password|api[_-]?key)\s*[:=]|^bearer\s/i.test(query)||!Number.isInteger(limit)||limit<1||limit>10||!Number.isInteger(page)||page<1||page>25)return failure("invalid");
+      if(typeof query!=="string"||!query.trim()||query.length>160||/[\u0000-\u001f]|https?:\/\/|@\S+\.|\bbearer\s+|(?:token|authorization|password|api[_-]?key|client[_-]?secret|view[_-]?only|signature)\s*[:=]/i.test(query)||!Number.isInteger(limit)||limit<1||limit>10||!Number.isInteger(page)||page<1||page>25)return failure("invalid");
       const records=await search(query.trim(),limit,page);
       output={repository:provider.name,page,limit,count:records.length,records};
     }else{

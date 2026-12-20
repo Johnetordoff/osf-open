@@ -296,7 +296,7 @@ export async function runTool(name,args){
   if(name==='search_zenodo'){
     const {query,limit=5,page=1,type,sort='bestmatch',all_versions=false}=args;
     const q=query.trim();
-    if(/(?:access_token|api_key|authorization|password)\s*[=:]|https?:\/\/|@\S+\./i.test(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
+    if(/https?:\/\/|@\S+\.|\bbearer\s+|(?:token|authorization|password|api[_-]?key|client[_-]?secret|view[_-]?only|signature)\s*[:=]/i.test(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
     const params=new URLSearchParams({q,size:String(limit),page:String(page),sort,all_versions:String(all_versions)});
     if(type)params.set('type',type);
     const data=await fromZenodo('?'+params);
