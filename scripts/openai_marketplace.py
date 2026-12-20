@@ -1,11 +1,13 @@
-"""Generate and check the skills-only OpenAI catalog from current reviewed source."""
+"""Generate and check the OpenAI catalog from current reviewed source."""
 
 import argparse
 import json
 
 if __package__:
+    from .repository_finders import repository_entries
     from .package import ROOT, encode, read, skill_files
 else:
+    from repository_finders import repository_entries
     from package import ROOT, encode, read, skill_files
 
 CATALOG = ROOT / ".agents/plugins/marketplace.json"
@@ -36,6 +38,7 @@ def generate():
         "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
         "category": "Scientific Research",
     })
+    catalog["plugins"].extend(repository_entries())
     files[CATALOG] = encode(catalog)
     return files
 

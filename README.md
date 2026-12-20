@@ -4,6 +4,35 @@
 
 Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
 
+## Search by repository
+
+Each Finder is a separate local plugin. Install the one you need. The local tools run on Node.js 22 or later, read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.
+
+| Repository | Plugin in this marketplace | What it checks |
+| --- | --- | --- |
+| Harvard Dataverse | [finder-for-harvard-dataverse](plugins/finder-for-harvard-dataverse) | Dataset DOI, published version, file restrictions and license |
+| Figshare | [finder-for-figshare](plugins/finder-for-figshare) | Public articles, versioned DOI and file metadata |
+| Open Science Framework (OSF) | [osf-open](plugins/osf-open-chat) | Public projects, registrations and preprints using the existing OSF tools |
+| Zenodo | [finder-for-zenodo](plugins/finder-for-zenodo) | Release comparisons and APA-style, RIS and BibTeX citations |
+| Dryad | [finder-for-dryad](plugins/finder-for-dryad) | Dataset DOI, authors, publication date and keywords |
+| PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea) | Title phrases and public DOI metadata indexed by DataCite |
+| Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data) | Public DOIs and dataset citations indexed by DataCite |
+
+### Install in Codex
+
+Add the repository once, then use the desired plugin name from the table. If you already added this marketplace, refresh it in your client.
+
+```shell
+codex plugin marketplace add Johnetordoff/osf-open
+codex plugin add finder-for-harvard-dataverse@osf-open-plugins
+```
+
+In Claude Code, use `/plugin marketplace add Johnetordoff/osf-open` and then `/plugin install finder-for-figshare@osf-open-plugins`. Claude Code compatibility is pending a native test. Other local MCP clients can launch `node` with the absolute path of the chosen Finder’s `scripts/server.mjs`.
+
+Ask “Which published version of Harvard Dataverse DOI 10.7910/DVN/TJCLKP is available? Link to the record and list its first three files.” Check the original before reusing data. No Finder downloads files or changes deposits. The independent tools in this repository have no institutional endorsement. An entry here is separate from approval in the public ChatGPT directory.
+
+[Report a defect](https://github.com/Johnetordoff/osf-open/issues) using a public example. Omit sensitive material and credentials.
+
 ## Start here
 
 | I want to… | Use | Documentation |
