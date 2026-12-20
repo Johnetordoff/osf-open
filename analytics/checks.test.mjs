@@ -179,3 +179,47 @@ test("only expected UTC triggers run checks, with backwards-compatible daily rol
   assert.equal(DB.history.length, 1);
   assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
 });
+
+test("scheduled registry stops on a short upstream throttle without retrying or fabricating a full slot", async t => {
+  const DB = database(), receipts = [], tasks = [];
+  const original = DB.prepare.bind(DB);
+  DB.prepare = sql => sql.includes("INSERT INTO framework_check_history")
+    ? {bind:(...values)=>({run:async()=>receipts.push(values)})} : original(sql);
+  let requests = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    requests++;
+    if (requests === 1) return new Response(null,{status:429,headers:{"Retry-After":"1"}});
+    return new Response(null,{status:503});
+  });
+  await app.scheduled(hour(8), {DB}, {waitUntil: task => tasks.push(task)});
+  await Promise.all(tasks);
+  assert.equal(requests, 1);
+  assert.equal(DB.history.length, 0);
+  assert.equal(DB.writes.length, 0);
+  assert.equal(receipts.length, 1);
+  assert.equal(receipts[0][0], "native-registry-osf_search-throttle");
+  assert.deepEqual(receipts[0].slice(3), ["adapter",200,"content"]);
+  assert.ok(DB.statements.some(row=>row.sql.includes("error_daily") && row.params.includes("tool_rate_limit")));
+});
+
+test("a transport 429 halts registry validation and recovery requires a separate run", async () => {
+  const DB = database(), receipts = [];
+  const original = DB.prepare.bind(DB);
+  DB.prepare = sql => sql.includes("INSERT INTO framework_check_history")
+    ? {bind:(...values)=>({run:async()=>receipts.push(values)})} : original(sql);
+  let calls = 0;
+  await runRegistryChecks(async () => {
+    calls++;
+    return new Response(null,{status:429});
+  }, {DB}, hour(9).scheduledTime);
+  assert.equal(calls,1);
+  assert.deepEqual(receipts[0].slice(3), ["adapter",429,"http"]);
+  assert.equal(DB.history.length,0);
+  assert.equal(DB.writes.length,0);
+  await runRegistryChecks(async () => {
+    calls++;
+    return new Response(null,{status:500});
+  }, {DB}, hour(10).scheduledTime);
+  assert.equal(calls,6);
+  assert.deepEqual(DB.history[0].slice(2), [0,0,0,0,0]);
+});

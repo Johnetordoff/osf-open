@@ -36,7 +36,9 @@ async function localDispatch(_,options){
   const msg=JSON.parse(options.body);
   const actual=rpcDispatch.spendsBudget(msg);
   if(actual&&!capacity())return Response.json({error:"Research lookup capacity reached"},{status:429,headers:{"retry-after":"60"}});
-  try{const reply=await rpcDispatch.dispatch(msg);return reply===null?new Response(null,{status:202}):Response.json(reply);}
+  // Only the gateway sets this internal marker. An excluded check is one-shot.
+  const allowShortRetry=options.headers?.["user-agent"]!=="OSF-gateway-healthcheck/1.0";
+  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry);return reply===null?new Response(null,{status:202}):Response.json(reply);}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
 ${c}`;

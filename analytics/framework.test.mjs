@@ -109,3 +109,16 @@ test("a throttled Projects sign-in page stops after one GET and requires the ful
   assert.equal((await run()).reason, "pass");
   assert.equal(calls, 2);
 });
+
+test("the rollout detects a tool throttle under HTTP 200 and returns only its safe delay",async()=>{
+  let reads=0;
+  const report=await checkIntegration("codex",async req=>{
+    reads++;
+    const msg=await req.json();
+    return reply(msg,o=>{if(msg.method==="tools/call")o.result={
+      isError:true,_meta:{rateLimited:true,retryAfterSeconds:3600,detail:"private"}
+    };});
+  },{});
+  assert.equal(reads,2);
+  assert.deepEqual(report,{name:"codex",phase:"record",status:200,reason:"content",throttled:true,retryAfterSeconds:3600});
+});

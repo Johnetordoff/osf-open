@@ -68,6 +68,12 @@ export async function checkIntegration(name, handle, env, external = fetch) {
       if (status !== 200) {await response.body?.cancel();return outcome("http");}
       const obj = JSON.parse(await smallReply(response));
       if (obj?.jsonrpc !== "2.0" || obj.id !== id || "error" in obj || !obj.result) return outcome("protocol");
+      const meta = obj.result._meta;
+      if (meta?.rateLimited === true || meta?.diagnosticReason === "tool_rate_limit") {
+        const retry = meta.retryAfterSeconds;
+        return {...outcome("content"), throttled:true,
+          ...(Number.isSafeInteger(retry) && retry >= 0 ? {retryAfterSeconds:retry} : {})};
+      }
       if (phase === "discovery") {
         const list = obj.result.tools;
         if (!Array.isArray(list) || list.length !== toolNames.length ||
