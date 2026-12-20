@@ -4,7 +4,7 @@
   "author": {
     "name": "John Tordoff"
   },
-  "description": "Explore public OSF research, trace a study to its source, or play Guess the Study in chat.",
+  "description": "Explore public OSF research and trace a study to its source.",
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "network": {
