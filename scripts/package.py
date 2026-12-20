@@ -39,7 +39,7 @@ def read(name):
 
 
 def portable():
-    files = (*SERVER, "mcp.json", "LICENSE", "README.md", "assets/icon.png",
+    files = (*SERVER, "mcp.json", "LICENSE", "README.md", "assets/icon.png", "assets/icon-dark.png",
              *(f"skills/{name}/SKILL.md" for name in SKILLS))
     return {name: read(name) for name in files}
 
@@ -95,7 +95,8 @@ def build(destination, release=False):
         checks += write_zip(target / "osf-open-claude.zip", claude_plugin(plugin))
         checks += write_zip(target / "osf-open.mcpb", desktop(plugin))
         checks += write_zip(target / "osf-open-chat.zip", {
-            "plugin.json": encode(plugin), "LICENSE": read("LICENSE"), **skill_files()
+            "plugin.json": encode(plugin), "LICENSE": read("LICENSE"),
+            "assets/icon.png": read("assets/icon.png"), "assets/icon-dark.png": read("assets/icon-dark.png"), **skill_files()
         })
         (target / "SHA256SUMS").write_text(checks, encoding="utf-8")
 

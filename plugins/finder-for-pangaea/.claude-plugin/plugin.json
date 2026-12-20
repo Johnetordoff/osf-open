@@ -1,6 +1,6 @@
 {
   "name": "finder-for-pangaea",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
   "author": {
     "name": "John Tordoff"
@@ -11,6 +11,14 @@
     "pangaea",
     "public research",
     "DOI",
-    "datasets"
+    "datasets",
+    "open science",
+    "earth science",
+    "geoscience",
+    "DataCite",
+    "environmental data",
+    "oceanography",
+    "climate data",
+    "geoscience datasets"
   ]
 }

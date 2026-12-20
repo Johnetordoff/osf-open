@@ -11,7 +11,7 @@
 - Warm ivory paper, deep botanical green, restrained brass, engraved editorial typography and generous margins; a public reading room, not a luxury university brand.
 - Light: paper #F7F4E9, ink #173A34, action #244F45, brass #8C6429.
 - Dark: paper #102A25, ink #F7F4E9, action #8FD3BA, brass #E4C48A.
-- Pair Georgia-style serif headlines with readable system sans-serif body text. Retain existing light/dark icons; use them to distinguish specific independent tools.
+- Pair Georgia-style serif headlines with readable system sans-serif body text. Use original reading-room arch and open-book marks, with distinct repository-specific symbols and high-contrast light/dark variants. Keep approved prompts and actual source capability limits intact.
 - Future photography direction: sunlit open library, accessible collaborative worktables, botanical courtyards, daylight and human-scale architecture. Avoid university crests, institutional logos and imagery implying institutional endorsement.
 - Use the exact repository name in every listing name. Use the user's actual terms (DOI, dataset, citation, preprint, research data, open science) naturally, not as keyword stuffing.
 - Preserve the source and directory status distinction. Use “View plugin source” now; use “Open in ChatGPT” only after confirming a public directory URL actually opens.
