@@ -260,13 +260,17 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all(),
     env.DB.prepare("SELECT hour,domain,client,kind,operation,reason,http_status,rpc_code,method,rpc,evidence,events FROM failure_hourly WHERE hour>=? ORDER BY hour DESC,domain,client,kind,operation,reason,evidence").bind(accountFrom+"T00:00:00Z").all()
   ]);
-  return {version:"1.2.8",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.2.9",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
 const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {
+ // Only our own scheduler can supply this in-process marker. Never send QA
+ // credentials to an external target or trust a caller-provided header as proof.
+ const scheduledProbe = Symbol();
+ const probe = (req,env,ctx) => handler.fetch(req,env,ctx,scheduledProbe);
  const handler = {
-  async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})}) {
+  async fetch(req,env,ctx={waitUntil:p=>p.catch(()=>{})},source) {
     const u=new URL(req.url),p=u.pathname;
     if(p==="/checks.json"&&req.method==="GET") {
       const snapshot = await readRegistryChecks(env);
@@ -275,7 +279,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.8"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.9"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -310,7 +314,7 @@ export function makeHandler(upstream=fetch) {
     if(!p.startsWith("/mcp/")||!clients.includes(p.slice(5)))return json({error:"Not found"},404);
     const client=p.slice(5);
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
-    const qa=auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
+    const qa=source===scheduledProbe||auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
     const started=Date.now();
     const context={domain:OSF,client,qa,bot,account:claim,method:req.method};
     // Rejected transport/protocol traffic is separate from tool adoption. No raw values.
@@ -379,14 +383,14 @@ export function makeHandler(upstream=fetch) {
     if (!Number.isSafeInteger(scheduledTime)) return;
     const tick = new Date(scheduledTime);
     if (cron === frameworkCron) {
-      ctx.waitUntil(runFrameworkGroup(handler.fetch,env,clients,scheduledTime));
+      ctx.waitUntil(runFrameworkGroup(probe,env,clients,scheduledTime));
       return;
     }
     if (tick.getUTCMinutes() !== 17) return;
     const retention = tick.getUTCHours() === 3;
     // Accept the previous trigger while the hourly configuration propagates.
     if (cron !== "17 * * * *" && !(retention && cron === "17 3 * * *")) return;
-    ctx.waitUntil(runRegistryChecks(handler.fetch,env,scheduledTime));
+    ctx.waitUntil(runRegistryChecks(probe,env,scheduledTime));
     if (!retention) return;
     const cutoff=new Date(scheduledTime-35*86400000).toISOString().slice(0,10);
     ctx.waitUntil(env.DB.batch([
