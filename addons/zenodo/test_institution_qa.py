@@ -1,6 +1,7 @@
 """Offline regression checks for the exact institution-probe contracts."""
 from datetime import datetime, timezone
 from email.message import Message
+from io import BytesIO
 import json
 import subprocess
 import unittest
@@ -60,6 +61,28 @@ class InstitutionQATests(unittest.TestCase):
         self.assertNotIn("private", json.dumps(result).lower())
         self.assertEqual(qa.retry_not_before("Sun, 20 Dec 2026 05:00:00 GMT", clock()), "2026-12-20T05:00:00+00:00")
         self.assertIsNone(qa.retry_not_before("private", clock()))
+
+    def test_sandbox_throttle_without_deadline_stops_until_a_separate_check(self):
+        name = "zenodo-sandbox"
+        provider, identifier, doi = qa.RECORDS[name]
+        endpoint = qa.invenio_read.base(provider) + "/" + identifier
+        clock = lambda: datetime(2026, 12, 20, 3, 55, tzinfo=timezone.utc)
+        later = lambda: datetime(2026, 12, 20, 4, 25, tzinfo=timezone.utc)
+        good = {"id": int(identifier), "doi": doi, "metadata": {"title": "Synthetic example"}}
+        with patch.object(qa.invenio_read, "build_opener") as create:
+            get = create.return_value.open
+            get.side_effect = [HTTPError(endpoint, 429, "private", Message(), None),
+                               BytesIO(json.dumps(good).encode())]
+            first = qa.outcome(name, clock)
+            self.assertEqual(first, {"integration": "provider-invenio-sandbox", "phase": "adapter",
+                                     "reason": "http", "http_status": 429, "checked_at": clock().isoformat()})
+            self.assertEqual(get.call_count, 1)
+            recovered = qa.outcome(name, later)
+            self.assertEqual((recovered["http_status"], recovered["reason"]), (200, "pass"))
+            self.assertEqual(get.call_count, 2)
+            for args, _ in get.call_args_list:
+                self.assertEqual((args[0].get_method(), args[0].full_url), ("GET", endpoint))
+                self.assertFalse(args[0].has_header("Authorization"))
 
     def test_isolated_timeout_or_invalid_reply_never_retried(self):
         for failure in (subprocess.TimeoutExpired("fake", 22), OSError("private")):
