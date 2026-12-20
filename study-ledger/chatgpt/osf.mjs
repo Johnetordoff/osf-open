@@ -115,8 +115,9 @@ function safeLink(link) {
       !u.port &&
       !u.username &&
       !u.password &&
+      !/[=%]/.test(u.hash) &&
       ![...u.searchParams.keys()].some((k) =>
-        /^(view_only|viewonly|key|token|access_token|api_key)$/i.test(k),
+        /^(view_only|viewonly|key|token|access_token|api_?key|refresh_token|id_token|client_secret)$/i.test(k),
       )
     );
   } catch {
@@ -230,7 +231,12 @@ function file(row, parent) {
 function contributor(row) {
   if (row?.type !== "contributors" || !object(row.attributes)) return null;
   const person = row.embeds?.users?.data;
-  const id = person?.id ?? row.relationships?.users?.data?.id ?? null;
+  const embedded = person?.id;
+  const related = row.relationships?.users?.data?.id;
+  if (embedded != null && related != null &&
+      (!valid("project", embedded) || !valid("project", related) ||
+       embedded.toLowerCase() !== related.toLowerCase())) return null;
+  const id = embedded ?? related ?? null;
   const name = person?.attributes?.full_name || row.attributes.unregistered_contributor;
   if (!plain(name) || !name.trim() || name.length > 512 || (id !== null && !valid("project", id)))
     return null;

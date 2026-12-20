@@ -131,7 +131,10 @@ def _link(value):
         return False
     try:
         parts = urlsplit(value)
-        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key"}
+        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key", "apikey"}
+        sensitive.update({"refresh_token", "id_token", "client_secret"})
+        if parts.fragment and ("=" in parts.fragment or "%" in parts.fragment):
+            return False
         if any(k.lower() in sensitive for k, _ in parse_qsl(parts.query, keep_blank_values=True)):
             return False
         return (parts.scheme == "https" and parts.hostname and parts.username is None
@@ -363,7 +366,13 @@ def _contributor(row, _parent_id):
         return None
     person = _mapping(_nested(row, "embeds", "users", "data"))
     name = _nested(person, "attributes", "full_name") or attrs.get("unregistered_contributor")
-    guid = person.get("id") or _nested(row, "relationships", "users", "data", "id")
+    embedded = person.get("id")
+    related = _nested(row, "relationships", "users", "data", "id")
+    if (embedded is not None and related is not None
+            and (not _valid_id("user", embedded) or not _valid_id("user", related)
+                 or embedded.lower() != related.lower())):
+        return None  # Never assign credit to a conflicting profile.
+    guid = embedded if embedded is not None else related
     if (not _plain(name) or not name.strip() or len(name) > 512
             or (guid is not None and not _valid_id("user", guid))):
         return None

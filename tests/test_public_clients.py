@@ -36,6 +36,49 @@ def reply(data, **other):
 
 
 class PublicTests(unittest.TestCase):
+    def test_sensitive_links_are_omitted_in_direct_and_packaged_reads(self):
+        safe = "https://doi.org/10.1234/test"
+        for ledger in (True, False):
+            for public in (True, False):
+                api = adapter(ledger, public=public)
+                with self.subTest(ledger=ledger, public=public):
+                    item = record("preprints", "paper_v1",
+                                  data_links=[safe + "#key=synthetic", safe + "#access_token%3Dsynthetic",
+                                              safe + "#methods"],
+                                  prereg_links=[safe + "?refresh_token=synthetic", safe + "?client_secret=synthetic",
+                                                safe + "?apiKey=synthetic"])
+                    item["links"] = {"preprint_doi": safe + "?%69d_token=synthetic"}
+                    fixed = record("preprints", "paper_v1", prereg_links=[safe])
+                    fixed["links"] = {"preprint_doi": safe}
+                    with patch.object(api._http, "open", side_effect=[reply(item), reply(fixed)]) as get:
+                        result = api.fetch("preprint", "paper_v1")
+                        self.assertNotIn("synthetic", json.dumps(result))
+                        self.assertTrue(result["truncated"])
+                        self.assertEqual(result["data_links"], [safe + "#methods"])
+                        self.assertEqual(result["prereg_links"], [])
+                        self.assertNotIn("preprint_doi", result)
+                        restored = api.fetch("preprint", "paper_v1")
+                        self.assertEqual(restored["id"], "paper_v1")
+                        self.assertEqual(restored["preprint_doi"], safe)
+                        self.assertEqual(restored["prereg_links"], [safe])
+                        self.assertEqual(get.call_count, 2)
+
+    def test_conflicting_contributor_references_never_misattribute_credit(self):
+        for ledger in (True, False):
+            api = adapter(ledger)
+            user = {"type": "users", "id": "def34", "attributes": {"full_name": "A. Example"}}
+            def row(guid):
+                return {"type": "contributors", "attributes": {"bibliographic": True},
+                        "embeds": {"users": {"data": user}},
+                        "relationships": {"users": {"data": {"type": "users", "id": guid}}}}
+
+            with self.subTest(ledger=ledger), patch.object(api._http, "open", side_effect=[
+                    reply(record("nodes", "abc12")), reply([row("xyz99"), row({}), row("DEF34")])]):
+                page = api.contributors("project", "abc12")
+                self.assertEqual(page["omitted"], 2)
+                self.assertEqual(page["results"], [
+                    {"id": "def34", "name": "A. Example", "bibliographic": True, "url": "https://osf.io/def34/"}])
+
     def test_canonical_references_resolve_identically_across_adapters(self):
         base = "https://api.osf.io/v2/"
         doi = "10.17605/OSF.IO/PG3NY"

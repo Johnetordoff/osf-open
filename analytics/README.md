@@ -1,5 +1,5 @@
-# Open Scholarship Analytics 1.2.9
-Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
+# Open Scholarship Analytics 1.2.10
+Updated 2026-12-20. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
 ## Domain dashboards

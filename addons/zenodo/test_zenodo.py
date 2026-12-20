@@ -43,5 +43,20 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(AdapterError, "429"):
             search("x", transport=blocked)
 
+    def test_search_preserves_requested_bound(self):
+        def results(records):
+            return search("test", size=1, transport=lambda _: {"hits": {"hits": records}})
+        with self.assertRaises(AdapterError):
+            results([RECORD, RECORD])
+        self.assertEqual(results([RECORD])["records"][0]["id"], "1234")
+
+    def test_missing_title_or_conflicting_dois_fail_then_recover(self):
+        for changed in ({"metadata": {"title": "  "}}, {"metadata": {"title": 1}},
+                        {"doi": "10.5281/zenodo.1111"}):
+            with self.subTest(changed=changed), self.assertRaises(AdapterError):
+                fetch("1234", lambda _: {**RECORD, **changed})
+        row = fetch("1234", lambda _: {**RECORD, "doi": RECORD["metadata"]["doi"].upper()})
+        self.assertEqual((row["title"], row["doi"]), ("Example", "10.5281/zenodo.1234"))
+
 if __name__ == "__main__":
     unittest.main()

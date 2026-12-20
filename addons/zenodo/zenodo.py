@@ -41,11 +41,18 @@ def normalize(record):
     meta = record.get("metadata")
     if not isinstance(meta, dict):
         raise AdapterError("Missing record metadata")
+    title = meta.get("title")
+    if not isinstance(title, str) or not title.strip():
+        raise AdapterError("Missing record title")
+    dois = [d for d in (meta.get("doi"), record.get("doi")) if d is not None]
+    if (any(not isinstance(d, str) or not d.strip() for d in dois)
+            or len({d.casefold() for d in dois}) > 1):
+        raise AdapterError("Invalid or conflicting record DOI")
     creators = meta.get("creators", [])
     if not isinstance(creators, list):
         raise AdapterError("Invalid creators")
     return {"provider": "zenodo", "id": rid, "source": f"https://zenodo.org/records/{rid}",
-        "title": meta.get("title"), "doi": meta.get("doi") or record.get("doi"),
+        "title": title, "doi": dois[0] if dois else None,
         "publication_date": meta.get("publication_date"),
         "creators": [c["name"] for c in creators if isinstance(c, dict) and isinstance(c.get("name"), str)]}
 
@@ -56,7 +63,7 @@ def search(query, page=1, size=10, transport=request_json):
         raise ValueError("Invalid page or size")
     data = transport(BASE + "?" + urlencode({"q": query, "page": page, "size": size}))
     hits = data.get("hits") if isinstance(data, dict) else None
-    if not isinstance(hits, dict) or not isinstance(hits.get("hits"), list):
+    if not isinstance(hits, dict) or not isinstance(hits.get("hits"), list) or len(hits["hits"]) > size:
         raise AdapterError("Unexpected search response")
     total = hits.get("total")
     if isinstance(total, dict):

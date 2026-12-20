@@ -52,6 +52,8 @@ class OSF(OSFCore):
         kind = item.get("type")
         if not isinstance(kind, str) or not kind:
             raise IntegrityError("GUID response has no record type.")
+        if kind in Project._types and item.get("id", guid) != guid:
+            raise IntegrityError("GUID response does not match requested project.")
         return kind, item
 
     def guid(self, guid):
@@ -68,8 +70,6 @@ class OSF(OSFCore):
             raise OSFException("Expected a project, component or registration.")
         # Some API versions resolve GUIDs directly to a complete node.
         # Keep the second request for sparse or type-only responses.
-        if data.get("id", project_id) != project_id:
-            raise IntegrityError("GUID response does not match requested project.")
         attrs = data.get("attributes")
         if not (data.get("id") and isinstance(attrs, dict) and "title" in attrs
                 and "current_user_permissions" in attrs and _related(data)):
