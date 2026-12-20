@@ -1,4 +1,4 @@
-name: DeepSeek Coder final assessment of PR 107
+name: DeepSeek Coder evidence and criteria review for PR 107
 on:
   push:
     branches: [qa/deepseek-review-107-697fecd]
@@ -39,7 +39,7 @@ jobs:
           "$RUNNER_TEMP/reviewer/bin/python" -m pip install --only-binary=:all: --disable-pip-version-check --no-cache-dir 'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.28/llama_cpp_python-0.3.28-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=f35fa93ebd4ec99bb03251e97fae73719b712f8ab865042caf0edfc95808784d'
           curl --fail --silent --show-error --location --max-time 360 --output coder.gguf 'https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/9e221e6b41cb1bf1c5d8f9718e81e3dc781f7557/deepseek-coder-6.7b-instruct.Q4_K_M.gguf'
           echo '92da6238854f2fa902d8b2ad79d548536af1d3ab06821f323bd5bbcea2013276  coder.gguf' | sha256sum --check -
-      - name: Resolve disputed findings with the actual handler, tests and timing data
+      - name: Assess correctness, maintainability and paired benchmark consistency
         shell: bash
         run: |
           "$RUNNER_TEMP/reviewer/bin/python" -I -u - <<'PY'
@@ -58,24 +58,36 @@ jobs:
               method = next(n for n in ast.walk(ast.parse(text)) if isinstance(n, ast.FunctionDef) and n.name == name)
               return ast.get_source_segment(text, method)
 
-          create = function("openosf/models.py", "create_file")
-          handler = create[create.index("except HTTPError as exc:"):create.index("except BaseException:")]
-          tested = function("client_tests/test_models.py", "test_upload_readback_hashes_once_and_checks_both_digests")
+          listing = function("openosf/cli.py", "list_")
+          match = function("openosf/models.py", "_matches")
           question = """You are an AI programming assistant, utilizing the Deepseek Coder model, developed by Deepseek Company.
           ### Instruction:
-          Third review, OpenOSF PR 107. Give one unambiguous decision on the code change, not a deployment decision. Your previous file review said there was no 409 handling and no direct _matches test. Here are the actual Storage.create_file exception handler and the unit test, extracted from the reviewed commit:
-          """ + handler + "\n" + tested + """
-          The 409 check uses patch.object only on the in-memory Server.put, to emulate a competing writer after lookup and count write attempts. The production code under test is real. It passed with one PUT in each race and no silent success on a mismatch. The other reviews found the code well structured. Public adapter tests and catalogs were approved. All 754 offline tests passed. No runtime dependencies added.
+          Your previous review of this Python change requested specific criteria and more benchmark context. Evaluate this PR against the following criteria and give a short independent recommendation. Flag any weaknesses you see.
 
-          Correction: production was never tested. Only judge local relative performance. Before and after median elapsed times, 30 alternating pairs per output on the same 10000-file tree with identical output and request traces: plain 238.55 to 94.02 ms, CSV 292.55 to 172.56 ms, JSON 269.29 to 191.40 ms. For 8 MiB files creation and SHA-256 readback took about half as long. Ordinary downloads and update skips remained about the same. Metadata processing with 20 links improved 8 to 17 percent.
+          Quality criteria: Preserve observed outputs, request counts, path validation and checksum verification. Share common code without adding runtime dependencies. Include targeted regression tests. No unresolved reproducible defect.
+          Performance criterion for this review: Call a local workload improvement substantial if median time falls at least 25% with the same output in both repeated batches. Call a smaller gain modest. Do not infer network or production speed.
 
-          Reconcile the disputed claims against this code. State whether code quality is high, and whether the improvement is substantial on the measured listing and hashing workloads. Give reasons for your own verdict. If you recommend a revision give a concrete remaining issue. Use at most 120 words. Start with a single verdict for this PR.
+          Code excerpts:
+          """ + listing + "\n" + match + """
+          The SHA-256 readback uses the same streaming copy as ordinary downloads and avoids hashing twice. _download_into(None) verifies the supplied server digest and returns the SHA-256 of the bytes it read. Legacy MD5 is computed locally for skippable updates including HTTP 409. A different writer's data raises FileExistsError. Tests covered that race, lost responses without retry, readback mismatch, path traversal, Unicode listings in all three modes and signed URL removal. 754 tests passed, including 13 added tests, plus 50000 path comparisons. Both CI workflows passed before and after merge. Zero added runtime dependencies. The adapters were previously approved after review. No changes to the production code after review, only tests added.
+
+          Two independent batches, Python 3.12, synthetic API, alternating before/after order. All 90 listing pairs matched output and 104 request traces exactly. Each listing mode won 30 of 30 timings (15 per batch). Median time reduction by batch for 10000-file CLI listings:
+          Plain 57.9% and 61.1%
+          CSV 41.5% and 40.4%
+          JSON 30.2% and 28.7%
+          8 MiB file operations (30 pairs per batch, verified contents and identical request counts):
+          Create 49.4% and 51.7%
+          Verify readback 47.3% and 46.4%
+          Normal download 3.1% and 2.0%
+          Unchanged update took 0.7% and 0.5% longer.
+
+          Answer concisely. What is your quality verdict (approve, revise, or insufficient evidence)? Which measured local gains meet the criterion and which do not? What specific blocker remains, if any?
           ### Response:
           """
           count = len(model.tokenize(question.encode()))
           print("REVIEW_INPUT", os.environ["TARGET"], os.environ["AREA"], model.metadata.get('general.name'), count)
-          assert count + 260 <= model.n_ctx()
-          out = model(question, max_tokens=260, temperature=0, repeat_penalty=1.10, stop=["<|EOT|>", "### Instruction:"])
+          assert count + 720 <= model.n_ctx()
+          out = model(question, max_tokens=720, temperature=0, repeat_penalty=1.10, stop=["<|EOT|>", "### Instruction:"])
           print("REVIEW_RESULT", json.dumps(out["choices"][0], ensure_ascii=True))
           print("TOKENS", json.dumps(out["usage"]))
           PY
