@@ -9,7 +9,7 @@ from http.client import HTTPException
 import json
 import re
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 UA = "OSF-Open-Addons/0.1 (+https://github.com/Johnetordoff/osf-open)"
@@ -112,7 +112,7 @@ def catalog_doi(value):
         raise ValueError("Use a PKU DOI")
     if value.lower().startswith("doi:"):
         value = value[4:]
-    if not DOI.fullmatch(value):
+    if not DOI.fullmatch(value) or any(part in ("", ".", "..") for part in value.split("/")[1:]):
         raise ValueError("Use a PKU DOI (10.18170/...)")
     return "doi:" + value
 
@@ -130,11 +130,15 @@ def pku_search(query, size, transport):
         raise AdapterError("Invalid result list")
     results = []
     for item in items:
-        if not isinstance(item, dict) or item.get("type") != "dataset" or not item.get("published_at"):
+        if (not isinstance(item, dict) or item.get("type") != "dataset"
+                or not isinstance(item.get("published_at"), str) or not item["published_at"].strip()):
             raise AdapterError("Result not a confirmed published dataset")
-        identifier = catalog_doi(item.get("global_id"))
+        try:
+            identifier = catalog_doi(item.get("global_id"))
+        except ValueError:
+            raise AdapterError("Invalid published dataset DOI") from None
         title = item.get("name")
-        if not isinstance(title, str) or not title:
+        if not isinstance(title, str) or not title.strip():
             raise AdapterError("Missing dataset title")
         results.append({"institution": PROFILES["pku"]["institution"], "mode": "direct PKU Dataverse public metadata",
                         "id": identifier, "title": title, "source": safe_doi_link(identifier),
@@ -170,9 +174,10 @@ def pku_fetch(identifier, transport):
     fields = citation.get("fields") if isinstance(citation, dict) else None
     if not isinstance(fields, list):
         raise AdapterError("Missing public citation metadata")
-    title = next((f.get("value") for f in fields if isinstance(f, dict) and f.get("typeName") == "title"), None)
-    if not isinstance(title, str) or not title.strip():
-        raise AdapterError("Missing title")
+    titles = [f.get("value") for f in fields if isinstance(f, dict) and f.get("typeName") == "title"]
+    if len(titles) != 1 or not isinstance(titles[0], str) or not titles[0].strip():
+        raise AdapterError("Missing or ambiguous title")
+    title = titles[0]
     terms = version.get("termsOfUse")
     license_value = version.get("license")
     lic = license_value if isinstance(license_value, str) else (
@@ -187,7 +192,18 @@ def pku_fetch(identifier, transport):
 def landing_url(value, hosts):
     if not isinstance(value, str) or len(value) > 1024:
         return None
-    u = urlsplit(value)
+    # urlsplit may silently discard tabs/newlines or raise on malformed hosts.
+    # In either case the location is not evidence. Keep checking other locations.
+    if any(ord(ch) < 32 or ord(ch) == 127 or ch.isspace() for ch in value):
+        return None
+    try:
+        u = urlsplit(value)
+        path = unquote(u.path)
+    except ValueError:
+        return None
+    if (any(ord(ch) < 32 or ord(ch) == 127 for ch in path)
+            or "\\" in path or any(part in (".", "..") for part in path.split("/"))):
+        return None
     # The canonical resolver accepts HTTPS for a legacy HTTP handle link.
     # Only normalize a plain, recognized Handle identifier on its exact host;
     # never upgrade or follow arbitrary university, signed or third-party URLs.

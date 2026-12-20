@@ -77,3 +77,38 @@ Additional reviewer checks can use the same history table with fixed labels pref
 ## Public page and release file review
 
 Use `analytics/site_checks.py` with the downloaded bytes, status and the exact Site build in memory. Use `html=True` only for public HTML pages. Scripts, ZIP archives and other release files require an exact match. A `review-script` result is a discrepancy, never an automatic pass. Confirm the deployment, verify all original page bytes and required links, and independently identify the inserted script before recording evidence. Leave unfamiliar changes unresolved. Stop on throttling or access challenges. Do not execute, remove or bypass hosted controls.
+
+### Institution-specific regression coverage
+
+Review the named institutions against the actual catalog and each exact source
+revision. The same identity, refusal, recovery, and receipt rules apply to
+every row. Keep the Projects and Research Add-on Factory checks coordinated.
+A public citation probe does not qualify signed-in access, a write, a native
+client, or a production release. Do not call a university directly when its
+prototype is restricted to an indirect index.
+
+| Institution | Qualified check and regression suite |
+| --- | --- |
+| Harvard Dataverse | Projects pinned public version, refresh and correct public file links; pinned Projects runner and storage/reopen/retry regressions. Private restoration separately verified by authorized owner evidence. |
+| NYU UltraViolet | Projects exact public record and fixture tests; feature branch direct InvenioRDM prototype uses the separate fixed public DOI fixture and its regression suite. Share the host's cooldown. |
+| University of Virginia | Feature branch exact public LibraData citation and release 1.0, ranked-result identity and recovery tests. |
+| Virginia Commonwealth University | Feature branch OAI-PMH Identify only; require repository identity and reject errors/duplicate Identify elements. Never harvest records through this check. |
+| University of Tokyo, Kyoto University | Main indirect OpenAlex fixed work ID, repository-specific source and landing link. Test malformed locations, wrong IDs and valid recovery for each. No direct repository traffic. |
+| Peking University | Main maintainer-only exact public citation and published release, one fixed lookup, no fallback. Public download and application execution remain disabled. |
+
+Run the exact feature branch's `addons/zenodo/test_institution_qa.py` as part of
+its offline suite. Its one-shot `institution_qa.py --live --provider NAME`
+accepts uva, vcu, nyu and zenodo-sandbox. Use a fresh eligible window, read only,
+record fixed receipt labels such as provider-invenio-nyu, and honor a sanitized
+retry_not_before returned with a throttle or unavailable response. Omit a call
+if its exact case was already verified in that window. Stop on backoff, never
+switch clients to bypass it. Add newly qualified institutional paths at launch.
+
+The public international beta is a local download with an explicit PKU gate.
+Build a new archive from the verified main source using
+`python3 -I -B scripts/build_international_beta.py --commit EXACT_SHA --output NEW_VERSION.zip`.
+The offline suite tests its actual extracted adapter, checksum manifest, PKU
+refusal and Tokyo/Kyoto provenance. Keep historical archive URLs and bytes
+immutable. Before changing the current Site download link require current
+eligible provider evidence, compare the exact published archive and verify
+the release page and download. Keep the public PKU gate in every build.

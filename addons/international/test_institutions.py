@@ -199,6 +199,42 @@ class InstitutionalTests(unittest.TestCase):
         row = fetch("utokyo", WORK, transport=lambda _: INDEXED)
         self.assertEqual((row["source"], row["title"]), (INDEXED["id"], INDEXED["display_name"]))
 
+    def test_pku_rejects_ambiguous_path_before_request(self):
+        for identifier in ("10.18170/../EXAMPLE", "10.18170/DVN/../EXAMPLE",
+                           "10.18170/DVN//EXAMPLE", "10.18170/DVN/"):
+            with self.subTest(identifier=identifier), self.assertRaises(ValueError):
+                fetch("pku", identifier, transport=lambda _: self.fail("unsafe lookup"))
+
+    def test_pku_search_rejects_empty_title_or_invalid_publication_marker(self):
+        for bad in ({"name": "   "}, {"published_at": True}, {"published_at": []},
+                    {"published_at": " "}, {"global_id": "doi:10.18170/DVN/../OTHER"}):
+            with self.subTest(bad=bad), self.assertRaises(AdapterError):
+                search("pku", "data", transport=lambda _: {"status": "OK", "data": {"items": [{**ITEM, **bad}]}})
+        found, = search("pku", "data", transport=lambda _: {"status": "OK", "data": {"items": [ITEM]}})
+        self.assertEqual(found["source"], "https://doi.org/10.18170/DVN/EXAMPLE")
+
+    def test_pku_release_refuses_multiple_title_fields(self):
+        dataset = DATASET["data"]
+        version = dict(dataset["latestVersion"], metadataBlocks={"citation": {"fields": [
+            {"typeName": "title", "value": "First"},
+            {"typeName": "title", "value": "Conflicting"}]}})
+        with self.assertRaises(AdapterError):
+            fetch("pku", PKU_ID, transport=lambda _: {"status": "OK", "data": {**dataset, "latestVersion": version}})
+        self.assertEqual(fetch("pku", PKU_ID, transport=lambda _: DATASET)["title"], "气候研究")
+
+    def test_both_indexed_institutions_keep_verified_link_when_bad_neighbor_exists(self):
+        for provider, source, canonical in (
+            ("utokyo", TOKYO_SOURCE, "https://doi.org/10.1234/example"),
+            ("kyoto", "https://openalex.org/S4306401454", "https://hdl.handle.net/2433/282298"),
+        ):
+            for invalid in ("https://[", "https://doi.org/10.1234/test\nother",
+                            "https://doi.org/10.1234/test%0Aother", "https://doi.org/.."):
+                good = {"source": {"id": source}, "landing_page_url": canonical}
+                rec = {**INDEXED, "locations": [{**good, "landing_page_url": invalid}, good]}
+                with self.subTest(provider=provider, invalid=invalid):
+                    row = fetch(provider, WORK, transport=lambda _: rec)
+                    self.assertEqual([item["repository_link"] for item in row["repository_locations"]], [canonical])
+
 
 if __name__ == "__main__":
     unittest.main()
