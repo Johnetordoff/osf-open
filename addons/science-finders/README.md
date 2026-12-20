@@ -119,3 +119,41 @@ Evidence and scope:
 
 No institute-specific credentials, restricted access, personal data, provider
 data writes, publication, new spending, or official endorsement.
+
+
+## Wave 2 — eight additional, source-specific prototypes
+
+These are independent tool scopes sharing the transport, not official institution
+apps. The fixture tests exercise adapters and local stdio discovery; they are not
+evidence that an upstream server or a ChatGPT listing is operational.
+
+| Scope | Initial public coverage | Discovery and record limitations |
+| --- | --- | --- |
+| `epa` | [EPA TRI facility directory](https://data.epa.gov/) | Facility-name search and exact TRI ID; no chemical quantities, discharge estimates or risk conclusions. |
+| `noaa` | [NOAA CO-OPS metadata](https://api.tidesandcurrents.noaa.gov/mdapi/prod/) | Water-level station name/state/ID and exact station metadata; no measurements yet. |
+| `blm` | [BLM National GIS](https://www.blm.gov/services/geospatial/GISData) | Search national catalog folder names; list folder services, look up exact service metadata. No GIS feature export. Uses the migrated national endpoint, not legacy ArcGIS. |
+| `bls` | [BLS Public Data API v2](https://www.bls.gov/developers/api_signature_v2.htm) | Survey catalog search, survey metadata and up to 12 published observations for supplied series ID. Units, seasonal adjustment and conclusions are not inferred. |
+| `smithsonian` | [Smithsonian research data](https://smithsonian.figshare.com/ResearchData) through DataCite | DOI scope 10.25573/data.*, findable metadata only. Distinct from keyed Open Access collections API. |
+| `crick` | Crick Figshare through DataCite | DOI scope 10.25418/crick.*, exact repository host. |
+| `janelia` | Janelia Figshare through DataCite | DOI scope 10.25378/janelia.*, exact repository host. |
+| `usda` | USDA Ag Data Commons through DataCite | DOI scope 10.15482/usda.adc/*, exact repository host. |
+
+Run `node --test finder.test.mjs next-profiles.test.mjs` (79 tests).
+All eight require live schema/identity verification; shared DataCite calls must
+be staggered under the existing upstream cooldown. No additional paid resources.
+Native end-to-end, review, remote distinct privacy-preserving analytics and
+approval submission remain separate gates.
+
+### Next agency dataset scopes (discovery queue, not implemented)
+
+EPA: AQS air quality, NEI emissions, EJScreen where available, ECHO,
+Water Quality Portal, SDWIS, Superfund, RCRAInfo, greenhouse gas inventory.
+NOAA: NCEI climate/weather/ocean archives and Search Service, CO-OPS
+observations, NDBC buoys, ERDDAP, Fisheries datasets, public weather data.
+BLM: national programs, cadastral PLSS, National Landscape,
+land use and wildfire GIS, other official catalog endpoints.
+BLS: CPI/PPI, employment and unemployment, occupational wages, productivity,
+employment projections, consumer expenditures and time use; use official series
+identifiers, documented time series access limits and publication metadata.
+Verify current endpoint, terms, identity, query bounds and coverage before
+implementing each sub-source. Not every agency dataset is open or accessible by API.

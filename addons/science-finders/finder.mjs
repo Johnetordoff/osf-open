@@ -4,6 +4,7 @@ import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
+import {createNextProfiles} from './next-profiles.mjs';
 
 const plain=v=>v!==null && typeof v==='object' && !Array.isArray(v);
 const controls=/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u;
@@ -63,6 +64,7 @@ function ostiRow(r){
     summary:clean(r.description,1200),license:null,access:'metadata only; full-text access not checked'};
 }
 export const profiles=Object.freeze({
+  ...createNextProfiles({clean,titled}),
   earthdata:{title:'NASA Earthdata',origin:new URL(NASA_BASE).origin,pattern:NASA,
     searchURL:(q,n,p)=>queryURL(NASA_BASE,{keyword:q,page_size:n,page_num:p}),
     recordURL:id=>queryURL(NASA_BASE,{concept_id:id,page_size:1}),
@@ -131,7 +133,7 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
   let tail=Promise.resolve();
   const annotations={readOnlyHint:true,openWorldHint:true,destructiveHint:false,idempotentHint:true};
   const tools=[
-    {name:key+'_search',description:'Search public '+profile.title+' metadata. Limit 5 or 10; public keywords only.',
+    {name:key+'_search',description:(profile.searchHelp||'Search public '+profile.title+' metadata.')+' Limit 5 or 10; public keywords only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{query:{type:'string',minLength:1,maxLength:160},limit:{type:'integer',enum:[5,10],default:5},page:{type:'integer',minimum:1,maximum:25,default:1}},required:['query']},annotations},
     {name:key+'_record',description:'Read exactly one public record. ID: '+profile.help+'. Metadata only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{id:{type:'string',maxLength:100,minLength:1}},required:['id']},annotations}];
@@ -172,11 +174,11 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
         const {query,limit=5,page=1}=args;
         if(badQuery(query)||![5,10].includes(limit)||!Number.isInteger(page)||page<1||page>25)throw new Error('invalid');
         const data=await request(profile.searchURL(query.trim(),limit,page));
-        result=searchPage(profile,profile.rows(data),limit,page);
+        result=searchPage(profile,(profile.searchRows?profile.searchRows(data,query.trim(),limit,page):profile.rows(data)),limit,page);
       }else if(name===tools[1].name){
         if(Object.keys(args).length!==1)throw new Error('invalid');
-        const id=idFor(args.id,profile.pattern),data=await request(profile.recordURL(id));
-        const rows=(profile.recordRows||profile.rows)(data);
+        const id=idFor(profile.normalizeID?profile.normalizeID(args.id):args.id,profile.pattern),data=await request(profile.recordURL(id));
+        const rows=(profile.recordRows||profile.rows)(data,id);
         if(rows.length!==1)throw new Error('unavailable');
         const record=profile.map(rows[0]);if(record.id!==id)throw new Error('unavailable');
         result={repository:profile.title,record};
