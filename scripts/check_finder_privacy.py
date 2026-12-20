@@ -24,6 +24,8 @@ globalThis.fetch = async () => {
 def check(provider):
     folder = ROOT / "plugins" / ("finder-for-" + provider)
     tool = "search_zenodo" if provider == "zenodo" else provider.replace("-", "_") + "_search"
+    if provider == "university-repositories":
+        tool = "find_repositories"
     frames = [
         json.dumps({"jsonrpc": "2.0", "id": i, "method": "tools/call",
                     "params": {"name": tool, "arguments": {"query": query}}})
@@ -37,7 +39,7 @@ def check(provider):
     replies = [json.loads(line) for line in run.stdout.splitlines()]
     assert len(replies) == len(frames), provider
     for i, reply in enumerate(replies, 1):
-        assert reply["id"] == i and reply["result"]["isError"] is True, (provider, i)
+        assert reply["id"] == i and reply.get("result", {}).get("isError") is True, (provider, i)
 
 
 if __name__ == "__main__":
