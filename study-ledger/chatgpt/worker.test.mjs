@@ -170,6 +170,24 @@ test("file listing uses the resolved preprint version and safe links", async (t)
   assert.ok(!JSON.stringify(result).includes("bad.example"));
 });
 
+test("private title searches stay local and do not echo the input", async (t) => {
+  const calls = fake(t, { data: [] });
+  for (const query of [
+    "https://osf.io/abc12/?view_only=synthetic", "view_only=synthetic", "Bearer synthetic",
+    "Authorization: Basic synthetic", "client_secret=synthetic", "private API-Key: synthetic",
+    "PASSWORD = synthetic", "X-Amz-Signature=synthetic", "contact synthetic@example.org",
+    "id_token:synthetic", "refresh-token=synthetic",
+  ]) {
+    const { result } = await call("osf_search", { kind: "project", query });
+    assert.equal(result.isError, true);
+    assert.doesNotMatch(JSON.stringify(result), /synthetic/);
+  }
+  assert.equal(calls.length, 0);
+  const { result } = await call("osf_search", { kind: "project", query: "password security & token pricing" });
+  assert.equal(result.isError, false);
+  assert.equal(calls.length, 1);
+});
+
 test("public metadata omits private links and preserves safe anchors on recovery", async (t) => {
   const safe = "https://doi.org/10.1234/test";
   const preprint = (attrs, doi) => ({
@@ -178,7 +196,8 @@ test("public metadata omits private links and preserves safe anchors on recovery
   fake(t, preprint({
     data_links: [safe + "#key=synthetic", safe + "#access_token%3Dsynthetic", safe + "#methods"],
     prereg_links: [safe + "?refresh_token=synthetic", safe + "?client_secret=synthetic",
-      safe + "?apiKey=synthetic"],
+      safe + "?apiKey=synthetic", safe + "?api-key=synthetic", safe + "?X-Amz-Signature=synthetic",
+      safe + "?SIG=synthetic", safe + "?x-goog-%73ignature=synthetic", safe + "?password=synthetic"],
   }, safe + "?%69d_token=synthetic"), preprint({ prereg_links: [safe] }, safe));
   const args = { kind: "preprint", identifier: "paper_v1" };
   const { result } = await call("osf_fetch", args);
