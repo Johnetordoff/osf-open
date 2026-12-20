@@ -1,7 +1,7 @@
 """Institution-specific public metadata adapters; no institutional writes."""
 import argparse,json,xml.etree.ElementTree as ET
 import re
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode
 from urllib.request import Request,build_opener
 from urllib.error import HTTPError,URLError
 from zenodo import NoRedirect, AdapterError, MAX_BYTES
@@ -56,16 +56,40 @@ def uva_search(query,size=5,transport=get):
         return [_published_citation(match.group(1), transport)]
     if re.match(r"^(?:doi:|https?://|10\.\d{4,})", text, re.I):
         raise ValueError("Use a clean UVA DOI, its https://doi.org/ link, or public keywords.")
-    data=json.loads(transport(UVA+"?"+urlencode({"q":query,"type":"dataset","per_page":size})))
-    if data.get("status")!="OK": raise AdapterError("Dataverse query failed")
-    return [{"provider":"uva-libradata","id":v.get("global_id"),"title":v.get("name"),"source":v.get("url"),
-             "creators":v.get("authors",[]),"publication_date":v.get("published_at")} for v in data["data"]["items"]]
+    raw = transport(UVA + "?" + urlencode({"q": query, "type": "dataset", "per_page": size}))
+    try:
+        data = json.loads(raw)
+        items = data["data"]["items"]
+        if data["status"] != "OK" or not isinstance(items, list) or len(items) > size:
+            raise ValueError
+        results = []
+        for item in items:
+            pid, title = item["global_id"], item["name"]
+            if (not isinstance(pid, str) or not re.fullmatch(r"doi:10\.\d+/(?:[a-z0-9][\w.-]*/)*[a-z0-9][\w.-]*", pid, re.ASCII | re.I)
+                    or not isinstance(title, str) or not title.strip()):
+                raise ValueError
+            resolver = "https://doi.org/" + pid[4:]
+            source = item.get("url", resolver)
+            native = "https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=" + pid
+            if not isinstance(source, str) or unquote(source).lower() not in (resolver.lower(), native.lower()):
+                raise ValueError
+            results.append({"provider": "uva-libradata", "id": pid, "title": title,
+                            "source": resolver, "creators": item.get("authors", []),
+                            "publication_date": item.get("published_at")})
+        return results
+    except (ValueError, TypeError, KeyError):
+        raise AdapterError("Invalid Dataverse search response.") from None
+
 
 def vcu_identify(transport=get):
-    root=ET.fromstring(transport(VCU+"?verb=Identify"))
+    try:
+        root = ET.fromstring(transport(VCU + "?verb=Identify"))
+    except ET.ParseError:
+        raise AdapterError("Invalid repository identification response.") from None
     if root.tag!="{http://www.openarchives.org/OAI/2.0/}OAI-PMH": raise AdapterError("Not OAI-PMH")
     name=root.findtext("o:Identify/o:repositoryName",namespaces=NS)
-    if not name: raise AdapterError("Repository identity missing")
+    if not name or not re.search(r"\b(?:VCU|Virginia Commonwealth University)\b", name, re.I):
+        raise AdapterError("Repository identity missing or mismatched")
     return {"provider":"vcu-scholars-compass","name":name,"base_url":VCU,"mode":"public metadata harvesting"}
 
 def main():

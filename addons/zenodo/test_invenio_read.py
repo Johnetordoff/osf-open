@@ -19,4 +19,23 @@ class Tests(unittest.TestCase):
         with self.assertRaises(AdapterError): fetch("zenodo-sandbox","1",lambda _:{"id":2,"metadata":{}})
     def test_invalid_limit(self):
         with self.assertRaises(ValueError): search("zenodo-sandbox","x",26)
+    def test_ultraviolet_search_checks_bounds_and_record_types(self):
+        good = {"id": "synthetic-id", "metadata":{"title":"Fixture"}}
+        for rows in ([good, good], [dict(good, id=None)], [dict(good, id=True)],
+                     [dict(good, metadata={"title":" "})],
+                     [dict(good, metadata={"title":"Fixture", "creators":None})]):
+            with self.subTest(rows=rows), self.assertRaises(AdapterError):
+                search("ultraviolet", "data", 1, lambda _: {"hits":{"hits":rows}})
+        item, = search("ultraviolet", "data", 1, lambda _: {"hits":{"hits":[good]}})
+        self.assertEqual(item["source"], "https://ultraviolet.library.nyu.edu/records/synthetic-id")
+
+    def test_conflicting_invenio_dois_rejected(self):
+        record = {"id":"synthetic-id", "metadata":{"title":"Example", "doi":"10.1234/example"},
+                  "pids":{"doi":{"identifier":"10.1234/other"}}}
+        with self.assertRaises(AdapterError):
+            fetch("ultraviolet","synthetic-id",lambda _:record)
+        record["pids"]["doi"]["identifier"] = "10.1234/EXAMPLE"
+        row = fetch("ultraviolet","synthetic-id",lambda _:record)
+        self.assertEqual(row["doi"], "10.1234/example")
+
 if __name__=="__main__": unittest.main()
