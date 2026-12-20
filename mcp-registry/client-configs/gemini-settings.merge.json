@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "finder-for-amsterdam": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/amsterdam/mcp"
+    },
+    "finder-for-barcelona": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/barcelona/mcp"
+    },
+    "finder-for-freiburg": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/freiburg/mcp"
+    },
+    "finder-for-heidelberg": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/heidelberg/mcp"
+    },
+    "finder-for-helsinki": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/helsinki/mcp"
+    },
+    "finder-for-leuven": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/leuven/mcp"
+    },
+    "finder-for-lund": {
+      "httpUrl": "https://european-mcp-finders.johnetordoff.chatgpt.site/lund/mcp"
+    }
+  }
+}
