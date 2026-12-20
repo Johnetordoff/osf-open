@@ -65,7 +65,11 @@ class DiscoveryTests(unittest.TestCase):
                 server = json.loads(z.read(manifest))["mcpServers"]["study-ledger"]
                 self.assertEqual(server["url"], p["endpoint"]["url"])
         if KIT != ROOT:
-            pinned = read(ROOT / "study-ledger/server.json")
+            # Validate the exact historical release described in the immutable kit.
+            pinned = read(ROOT / "study-ledger/releases/0.3.0/server.json")
+            active = read(ROOT / "study-ledger/server.json")
+            self.assertEqual(active, read(ROOT / "study-ledger/releases/0.3.2/server.json"))
+            self.assertEqual(active["version"], read(ROOT / "study-ledger/plugin.json")["version"])
             self.assertEqual(pinned["version"], p["version"])
             self.assertEqual(pinned["remotes"], [{"type": p["endpoint"]["transport"],
                                                   "url": p["endpoint"]["url"]}])

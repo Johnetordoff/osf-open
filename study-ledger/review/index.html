@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/osf-owl.png">
+<title>Review studies · Study Ledger</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#075e4b;--ink:#173931;--sub:#435e56;--line:#c8d8ce;--paper:#fcfbf6}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Arial,sans-serif}
+header,main,footer{max-width:65rem;margin:auto;padding:1.35rem clamp(1rem,4vw,3rem)}
+header,nav,.row,.actions,summary{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-block:1rem}
+a{color:var(--green);text-underline-offset:.21em}
+header>a{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.27rem;letter-spacing:-.03em;text-decoration:none}
+h1,h2,h3,p{margin:.35rem 0 .8rem}
+h1{font:normal clamp(2.4rem,5.2vw,4rem)/1.06 Georgia,serif;letter-spacing:-.04em;max-width:45rem}
+h2{font-size:1.28rem;letter-spacing:-.02em}h3{font-size:1.05rem}
+.hero{padding-block:1.2rem 1rem;max-width:47rem}.eyebrow{font-size:.75rem;color:var(--green);letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+small,.sub,.note{font-size:.92rem;color:var(--sub)}.note{margin-block:.65rem}
+.grid,dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem;margin:.5rem 0}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;background:#fff;border:1px solid #8da79c;border-radius:.5rem;padding:.58rem .8rem}
+button,select,summary{cursor:pointer;min-height:44px}select{padding:.35rem}button{font-weight:bold}button:hover{background:#eaf3ed}
+button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.6;cursor:progress}
+label,dt{font-weight:600}input,textarea{width:100%;display:block;margin-top:.25rem;font-weight:400}
+textarea{min-height:6rem;resize:vertical}textarea#batch{min-height:16rem;font-family:monospace;line-height:1.4}
+:focus-visible{outline:3px solid #c27016;outline-offset:3px}
+.panel,article{padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--line);border-radius:.9rem;margin:1rem 0;background:white;overflow-wrap:anywhere}
+summary{font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary:before{content:'+';font-size:1.4rem;color:var(--green)}details[open]>summary:before{content:'−'}
+details{border-top:1px solid var(--line);margin-top:.85rem;padding-top:.4rem}
+fieldset{padding:0;margin:0;min-width:0;border:0}
+#status{display:block;color:var(--green);font-weight:bold;min-height:1.5rem;margin-top:.75rem}
+.actions{margin-top:.8rem}nav{gap:.4rem}
+[hidden]{display:none!important}dd{margin:0;white-space:pre-line}dd small{display:block;margin-block:.35rem}
+article section{border-top:1px solid var(--line);padding:1rem 0}
+.badge{display:inline-block;font-size:.88rem;line-height:1.45;border-radius:.4rem;padding:.2rem .6rem;background:#e8eeeb}
+.match{background:#d7f2df;color:#16422a}.different,.blocked,.error{background:#ffeac9;color:#70330a}
+footer{margin-top:2rem;border-top:1px solid var(--line);color:var(--sub);font-size:.92rem;padding-bottom:2.4rem}
+@media(max-width:620px){.grid,dl{grid-template-columns:minmax(0,1fr)}header img{width:38px;height:38px}.hero{padding-block:.55rem}header{gap:.3rem}.actions button{flex:auto}nav button{flex-grow:1}}
+@media print{header select,.hero,nav,#controls,.actions,#status,footer{display:none}article{padding:0;border:0}article section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/osf-owl.png" width="50" height="50" alt="">Study Ledger</a>
+<div class="row"><small>v0.3.2</small><select aria-label="Language / Idioma" id="language"><option value="en">English</option><option value="es">Español</option></select></div></header>
+<main>
+<div class="hero"><div class="eyebrow" data-i="eyebrow">Research review</div><h1 data-i="title">Compare the plan with the paper</h1>
+<p data-i="intro">Check what changed in the outcomes, sample size and analysis. Trace the evidence and export a cited report.</p></div>
+<fieldset id="controls">
+<nav><button id="one" aria-pressed="true" data-i="single">One study</button><button id="many" aria-pressed="false" data-i="multiple">Batch review</button></nav>
+<div id="solo" class="panel">
+<h2 data-i="sources">Start with public OSF records or your own excerpts</h2>
+<div class="grid"><label><span data-i="registration">Registration ID</span><input id="registration" placeholder="h79ws" autocomplete="off" spellcheck="false" maxlength="12"></label>
+<label><span data-i="preprint">Preprint ID and version</span><input id="preprint" placeholder="kqxy8_v1" maxlength="20" autocomplete="off" spellcheck="false"></label></div>
+<div class="actions"><button id="real" data-i="real">Use a public example</button><button id="demo" data-i="demo">Try sample excerpts</button></div>
+<p class="note" data-i="lock">Only public IDs go online. A pair without an explicit link is held for review. Leave both IDs blank to work from excerpts alone.</p>
+<details id="textpanel" open><summary data-i="evidence">Plan and report excerpts</summary>
+<div class="grid" id="excerpts"></div>
+<p class="note" data-i="local">Pasted text stays on this device. Each excerpt replaces that side’s public text. Automatic extraction uses English labels. You can enter individual fields in any language.</p>
+</details>
+<details id="manual"><summary data-i="manual">Specify outcomes, counts or methods</summary>
+<p class="note" data-i="priority">These values override automatic extraction. Use the same population and unit on both sides.</p>
+<div class="grid" id="fields"></div></details>
+<details id="finder"><summary data-i="finder">Check repository records with Finder</summary>
+<p data-i="finderHelp">Enter up to five public references, one per line. The preprint DOI is the default for comparison. To verify a dataset, enter its expected DOI.</p>
+<label><span data-i="refs">Finder references</span><textarea autocomplete="off" spellcheck="false" id="refs" maxlength="1650" placeholder="zenodo:10916799&#10;figshare:35443633.v2&#10;dataverse:10.7910/DVN/RV80FW&#10;doi:10.5281/zenodo.10916799&#10;crossref:10.31235/osf.io/kqxy8_v1"></textarea></label>
+<label><span data-i="expected">Expected DOI (optional)</span><input id="doi" autocomplete="off" maxlength="260" placeholder="10.5281/zenodo.10916799"></label>
+</details></div>
+<div id="multi" class="panel" hidden><h2 data-i="multiple">Batch review</h2>
+<p data-i="batchHelp">Load a JSON array with up to 50 studies (2 MB total). Row errors are isolated and repeated IDs are reused within this run.</p>
+<div class="actions"><button id="template" data-i="template">Load two sample cases</button><button id="saveTemplate" data-i="saveTemplate">Download template</button></div>
+<label><span data-i="file">Choose a local JSON file</span><input type="file" accept="application/json,.json" id="file"></label>
+<label><span data-i="cases">Cases</span><textarea id="batch" autocomplete="off" maxlength="2000000" placeholder="[]" spellcheck="false"></textarea></label></div>
+<div class="actions"><button id="go" class="primary" data-i="go">Run review</button><button id="clear" data-i="clear">Clear</button></div>
+</fieldset>
+<button id="stop" hidden data-i="stop">Stop after this case</button>
+<output id="status" role="status" aria-live="polite"></output>
+<section id="output" hidden><h2 id="headline" tabindex="-1"></h2>
+<p class="sub" data-i="warn">Check the source text and amendments. Differences may reflect wording or legitimate changes. No verdict on misconduct or adherence is implied.</p>
+<div class="actions"><button id="html" class="primary" data-i="html">Download HTML report</button><button id="json" data-i="json">Download JSON</button><button id="print" data-i="print">Print / PDF</button></div>
+<p class="note" data-i="redact">Reports include excerpts and source labels. Redact sensitive details before sharing.</p>
+<div id="results"></div></section>
+<noscript>Enable JavaScript to compare evidence locally.</noscript>
+</main>
+<footer><nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://osf-open-research.johnetordoff.chatgpt.site/feedback?client=unattributed">Feedback</a></nav>
+<p>The Open Scholarship Framework is a privately funded initiative from John Edward Tordoff, a former lead contributor to the Open Science Framework.</p>
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/">About the Open Scholarship Framework</a></footer>
+<script type="module" src="/review/app.mjs"></script></body></html>

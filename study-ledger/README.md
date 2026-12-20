@@ -6,6 +6,10 @@ Does a preprint link to the registration you found? Study Ledger checks the exac
 
 Explore public [Open Science Framework](https://osf.io/) research from ChatGPT or another Model Context Protocol (MCP) client. Search by title, read a registration, check a preprint version, identify contributors, and find shared research materials. Each result includes source links.
 
+## [Review one study or a batch](https://study-ledger-research.pages.dev/review)
+
+Compare primary and secondary outcomes, sample counts and statistical methods. Add a public OSF registration and a versioned preprint, supply excerpts locally, or combine both. Check public dataset identifiers through Finder and export an HTML or JSON report. See the [review guide](review/README.md) and [host builds](review/clients/README.md).
+
 ## Try a real example
 
 Ask “Does preprint kqxy8_v1 link to registration h79ws? Cite both and tell me how many days apart they are.” The [preprint](https://osf.io/preprints/socarxiv/kqxy8_v1/) lists the [registration](https://osf.io/h79ws/) in its preregistration links. The recorded dates are November 27 and December 15, 2026, an 18-day interval. The check compares calendar dates, independent of clock time. Negative intervals mean the supplied preprint date comes first.
@@ -20,7 +24,7 @@ If your account has the **OSF Open** plugin, select it in a new chat. Try one of
 
 Try the [public example](https://study-ledger-research.pages.dev/example). For a new ChatGPT connection, add `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/chatgpt` as a custom MCP server without authentication where supported. This route identifies the client platform. See the [installation guide](clients/INSTALL.md) for other clients and [optional measurement](clients/MEASURED_REMOTE.md). Existing shared connections continue to work. The [hosted adapter](chatgpt/README.md) has a separate access policy for each deployment.
 
-## Tools in 0.3.0
+## Tools in 0.3.2
 
 | Tool | Required inputs | Result |
 | --- | --- | --- |
@@ -60,7 +64,7 @@ For local HTTP clients, run `python3 server.py --http --port 8765` and send a JS
 ## Check client packages offline
 
 The repository's Codex configuration uses the 0.3.2 HTTP route. The bundled
-0.3.0 Claude and Gemini launchers still use local Python over stdio.
+0.3.2 Claude and Gemini launchers still use local Python over stdio.
 The test command above exercises both transports, checks the older shared
 endpoint in historical downloads, and rebuilds all four 0.3.2 ZIPs in a
 temporary directory for a byte comparison. See the

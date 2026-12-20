@@ -26,6 +26,7 @@ ROUTES = {
     "chatgpt": (("mcpServers", "study-ledger"), "url", {"type": "streamable-http"}),
     "claude": (("mcpServers", "study-ledger"), "url", {"type": "http"}),
     "claude-code": (("mcpServers", "study-ledger"), "url", {"type": "http"}),
+    "antigravity": (("mcpServers", "study-ledger"), "serverUrl", {}),
     "gemini-cli": (("mcpServers", "study-ledger"), "httpUrl", {}),
     "registry": (("remotes", 0), "url", {"type": "streamable-http"}),
     "deepseek": ((0, "insert", 0, "config"), "url",
@@ -55,9 +56,9 @@ def check_server(platform, server, expected):
             server = server[key]
     except (KeyError, IndexError, TypeError):
         raise ValueError(f"Missing {platform} server configuration") from None
-    other_field = "url" if field == "httpUrl" else "httpUrl"
+    other_fields = {"url","httpUrl","serverUrl"} - {field}
     if (not isinstance(server, dict) or server.get(field) != expected
-            or "command" in server or other_field in server
+            or "command" in server or any(f in server for f in other_fields)
             or any(server.get(k) != v for k, v in required.items())):
         raise ValueError(f"Expected the {platform} server to configure only {expected}")
 

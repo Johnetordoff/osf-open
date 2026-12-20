@@ -25,3 +25,7 @@ When a title or ID is visible or spoken, use the shortest public lookup that ans
 2. For each question, show the registered plan, reported result, source for each side and assessment. Focus on primary outcomes, sampling, exclusion rules and analysis. Cite a record URL plus the relevant field or a supplied manuscript page. Distinguish author explanations from your inference.
 3. Label each comparison "consistent", "difference for review" or "insufficient evidence". A missing detail in an abstract is insufficient evidence. Do not infer misconduct. If evidence is incomplete, identify the specific manuscript section or study material needed.
 4. Summarize the strongest supported finding first.
+
+## Screen a batch and document the evidence
+
+Use [Study Ledger Review](https://study-ledger-research.pages.dev/review) for the local review of 1–50 cases. The hosted comparison includes automatic screening on explicitly paired public excerpts. Retrieve records for citations and quote the field, page or passage that supports each observation. Recheck primary and secondary outcome order, follow-up intervals, denominators and model terms. Treat missing details and ambiguous labels as unresolved. Never send private text to lookup tools. Use the exact public ID or version from the relevant Finder. A related DOI alone cannot establish that two studies are the same. Offer the printable HTML or JSON report and remind the reviewer to redact any sensitive excerpts before sharing.

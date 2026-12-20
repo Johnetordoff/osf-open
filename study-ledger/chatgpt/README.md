@@ -48,7 +48,7 @@ Run `node chatgpt/build.mjs` then `node chatgpt/pages.mjs` from the Study Ledger
 
 Run `python3 clients/archives.py` to rebuild direct install archives. The separate publisher package uses `python3 chatgpt/package.py https://study-ledger-research.pages.dev path-to-icon.png` with a square PNG export of icon.svg. Supply the verified host walkthrough URL with `--demo` before submission. Review cases live in [review.json](review.json). Recheck the four pages and test every workflow on the saved portal version. Confirm the publisher identity and platform eligibility before the responsible developer makes any declarations.
 
-### Hosted adapter 0.3.1
+### Hosted adapter 0.3.2
 
 Comparison accepts an exact HTTPS doi.org link in OSF’s 10.17605/OSF.IO namespace when the suffix equals the independently fetched registration ID. It only checks the preprint’s preregistration field and never follows a DOI URL. A DOI on a different field, or an unrelated registration, gives no match.
 
