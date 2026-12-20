@@ -23,7 +23,7 @@ The default `public` selection covers all public MCP routes. `all` adds local pa
 | `local` | Local MCP over stdio, including the university directory scoped to each profile and temporary institutional builds |
 | `connected` | Restricted MCP routes. The public workflow has no private access. |
 | `manual` | Skill-only Finders. In the installed skill, request the listed ID and check the title and original source. |
-| `draft` | Known works for adapters awaiting a hosted endpoint |
+| `draft` | Known works for adapters awaiting deployment or explicitly held for source verification |
 
 A service can have multiple transports. The totals count checks, so they cannot be used as counts of distinct repositories, published products or people.
 

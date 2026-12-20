@@ -144,6 +144,16 @@ class FinderChecks(unittest.TestCase):
                 fs["decode"](result)
         self.assertFalse(Budget("different").stopped)
 
+    def test_preserve_server_deadline_and_source_hold(self):
+        payload = {"error": "limit", "retryAt": "2027-01-02T12:30:00Z"}
+        with self.assertRaises(Problem) as caught:
+            fs["decode"]({"isError": True, "structuredContent": payload})
+        self.assertEqual(caught.exception.until, "2027-01-02T12:30:00+00:00")
+        self.assertEqual(Problem("reserved", caught.exception.until).until, caught.exception.until)
+        self.assertIsNone(Problem("reserved", "untrusted text").until)
+        bc = fs["check"](cases["boston-college-dataverse"], self.budget, {})
+        self.assertEqual(bc["reason"], "source_page_hold")
+
     def test_http_errors_no_redirects_or_body_echo(self):
         self.assertIsNone(fs["NoRedirect"]().redirect_request())
         with self.assertRaises(Problem):

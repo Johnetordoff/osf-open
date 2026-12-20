@@ -23,14 +23,24 @@ ROOT = HERE.parent
 CATALOG = HERE / "finder_cases"
 PROTOCOL = "2025-11-25"
 MAX_BODY = 2 * 1024 * 1024
-utc_deadline = run_path(str(HERE / "cooldown.py"))["utc_deadline"]
+cooldown = run_path(str(HERE / "cooldown.py"))
+
+
+def deadline(value):
+    # MCP retryAt and propagated holds are UTC strings. HTTP supplies seconds or a date.
+    if isinstance(value, str) and len(value) <= 64 and "T" in value:
+        try:
+            return cooldown["parse_utc"](value).isoformat()
+        except ValueError:
+            pass
+    return cooldown["utc_deadline"](value)
 
 
 class Problem(Exception):
     """Only fixed diagnostic codes and validated deadlines go into the report."""
     def __init__(self, code, retry=None):
         self.code = code
-        self.until = utc_deadline(retry)
+        self.until = deadline(retry)
         super().__init__(code)
 
 
@@ -125,7 +135,7 @@ def decode(result):
         data = json.loads(value)
     require(isinstance(data, dict))
     if limited(data) or limited(result):
-        raise Problem("cooldown", (result.get("_meta") or {}).get("retryAfterSeconds"))
+        raise Problem("cooldown", data.get("retryAt") or (result.get("_meta") or {}).get("retryAfterSeconds"))
     require(not result.get("isError") and not data.get("error")
             and data.get("outcome") in (None, "success", "ok", "empty"),
             "tool_error")
@@ -230,8 +240,9 @@ def verify(case, send, budget, report):
                 clientInfo={"name": "Finder healthcheck", "version": "1.0"})
     require(hello.get("protocolVersion") == PROTOCOL and "tools" in hello.get("capabilities", {})
             and hello.get("serverInfo", {}).get("name"), "bad_handshake")
-    if case["group"] == "campus" and "campus" in case:
-        require(hello["serverInfo"]["name"] == "r1-campus-" + case["campus"], "wrong_server")
+    if case["group"] == "campus":
+        expected = "r1-campus-" + case["campus"] if "campus" in case else "finder-for-r1-universities"
+        require(hello["serverInfo"]["name"] == expected, "wrong_server")
     rpc(send, None, "notifications/initialized")
     report["stage"] = "tools/list"
     tools = rpc(send, 3, "tools/list").get("tools")
@@ -344,7 +355,7 @@ def check_one(case, budget, access):
     if group == "manual":
         return dict(report, status="blocked", reason="manual_review")
     if group == "draft":
-        return dict(report, status="blocked", reason="not_deployed")
+        return dict(report, status="blocked", reason="source_page_hold" if case.get("hold") else "not_deployed")
     if group == "connected" and not access.get(case["site"]):
         return dict(report, status="blocked", reason="sign_in_required")
     until = HOLDS.get(case["provider"])
