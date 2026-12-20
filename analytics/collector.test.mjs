@@ -263,3 +263,35 @@ test("inspection deadline releases a stalled observer without cancelling deliver
     verifyAttempt(false,"inspection_timeout");
   }
 });
+
+test("registry dispatcher network failure is excluded QA and a later corrected request can recover",async t=>{
+  let calls=0, failed=true;
+  t.mock.method(globalThis,"fetch",async()=>{
+    calls++;
+    if(failed)throw new TypeError("synthetic upstream network detail");
+    return Response.json({data:[],links:{next:null},meta:{total:0}});
+  });
+  const gateway=makeHandler((url,options)=>ledger.fetch(new Request(url,options),{}));
+  writes=[];qualityWrites=[];errorWrites=[];
+  const args={kind:"project",query:"synthetic public topic",limit:1};
+  let response=await runGateway(gateway,registryBody(args));
+  let body=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(body.result.isError,true);
+  assert.deepEqual(errorWrites[0].params.slice(3),["osf_search","qa","upstream_network",0,200]);
+  assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);
+  assert.equal(qualityWrites[0].params[4],"tool_error");
+  assert.equal(calls,1);
+  assert.ok(!JSON.stringify([body,errorWrites,writes,qualityWrites]).includes("synthetic upstream network detail"));
+  assert.ok(!JSON.stringify([errorWrites,writes,qualityWrites]).includes("synthetic public topic"));
+  // Simulate a separate later eligible request, not a retry loop.
+  failed=false;writes=[];qualityWrites=[];errorWrites=[];
+  response=await runGateway(gateway,registryBody(args));
+  body=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(body.result.isError,false);
+  assert.equal(errorWrites.length,0);
+  assert.equal(qualityWrites[0].params[4],"success");
+  assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);
+  assert.equal(calls,2);
+});
