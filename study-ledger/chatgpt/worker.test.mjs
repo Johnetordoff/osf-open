@@ -719,3 +719,16 @@ test("rejected inputs and unavailable records recover through search without gue
   }
   assert.equal(calls.length, 7);
 });
+
+test("study pages have one independence statement and About link in the footer", async t => {
+  fake(t, new Response("", {status:503}));
+  for (const path of ["/", "/check", "/support", "/terms", "/privacy", "/example"]) {
+    const res = await worker.fetch(new Request("https://example.org" + path));
+    assert.equal(res.status, path === "/example" ? 503 : 200, path);
+    const html = await res.text();
+    const footer = html.match(/<footer>[\s\S]*?<\/footer>/g);
+    assert.equal(footer?.length, 1, path);
+    assert.ok(footer[0].includes("We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative."), path);
+    assert.ok(footer[0].includes('href="https://openscholarshipframework.org/about/"'), path);
+  }
+});
