@@ -25,37 +25,37 @@
       "name": "finder-for-harvard-dataverse",
       "source": "./plugins/finder-for-harvard-dataverse",
       "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-figshare",
       "source": "./plugins/finder-for-figshare",
       "description": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata.",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-dryad",
       "source": "./plugins/finder-for-dryad",
       "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-zenodo",
       "source": "./plugins/finder-for-zenodo",
       "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-pangaea",
       "source": "./plugins/finder-for-pangaea",
       "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-mendeley-data",
       "source": "./plugins/finder-for-mendeley-data",
       "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "name": "finder-for-university-repositories",

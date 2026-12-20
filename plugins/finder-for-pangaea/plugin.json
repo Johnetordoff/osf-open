@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-pangaea",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -21,14 +21,20 @@
     "environmental data",
     "oceanography",
     "climate data",
-    "geoscience datasets"
+    "geoscience datasets",
+    "research comparison",
+    "bibliographic metadata",
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for PANGAEA",
         "shortDescription": "Find Earth science datasets",
-        "longDescription": "Bring a little more of the planet’s shared research record into view.\n\nSearch PANGAEA titles indexed by DataCite or look up a public DOI. Inspect available dataset titles, creators, dates and source links. DataCite coverage may be incomplete; verify the original record before using its data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by PANGAEA.",
+        "longDescription": "Bring a little more of the planet’s shared research record into view.\n\nSearch PANGAEA titles indexed by DataCite or look up a public DOI. Inspect available dataset titles, creators, dates and source links. DataCite coverage may be incomplete; verify the original record before using its data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by PANGAEA.\n\nCompare creator lists, versions and reported metadata. Export citations in BibTeX or RIS, or request structured metadata and an APA-style draft.\n\nPreview citation corrections alongside the original public record. Draft exports carry an unverified label and exclude your notes. The Finder never edits a deposit.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

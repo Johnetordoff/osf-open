@@ -2,11 +2,13 @@
 
 # Finder for Harvard Dataverse
 
-*Discover datasets with their context intact.*
+*Find datasets and reuse terms.*
 
 Build a shortlist of public research datasets, then inspect the latest published version for authorship, license, terms of use and file restrictions.
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+
+**Development candidate 1.1.0:** the expanded tools, local draft editing and optional record refresh below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
 
 **Source:** Harvard Dataverse Search and Native APIs · **Access:** public metadata, read-only · **Cost:** free independent software
 
@@ -24,12 +26,21 @@ These are example prompts, not saved search results. If a record is unavailable,
 2. **Inspect:** copy an exact identifier from a result into the record lookup. Exact DOI lookup uses the latest published version, not an unpublished draft or arbitrary historic version. It returns a version number, terms of use, an abstract excerpt, and up to 25 file names, sizes and restriction flags when reported.
 3. **Cite:** report the title, creators, source link, DOI, version and publication date where available. Flag missing fields and partial author or file lists.
 
+Search uses the [Dataverse published dataset filter](https://guides.dataverse.org/en/latest/api/search.html#retrieve-released-versions-only). Exact lookups request the latest published version.
+
+## Reading search results
+
+Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
+
 ## Tool reference
 
 | Tool | Input | Result |
 | --- | --- | --- |
 | `harvard_dataverse_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
 | `harvard_dataverse_record` | `id` (required) | Detailed public metadata for one record |
+| `harvard_dataverse_cite` | `id` (required), `format` (`json`, `apa`, `bibtex`, `ris`, default `json`) | Structured metadata or formatted citation with warnings |
+| `harvard_dataverse_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
+| `harvard_dataverse_edit_draft` | `id`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
 
 Example search arguments:
 
@@ -50,6 +61,34 @@ Example record arguments:
 ```
 
 Keep the same page size and query for later pages. A full page does not establish the total number of matches.
+
+## Build a citation and compare evidence
+
+Ask for `json` to check the reported metadata, `apa` for a formatted draft, or `bibtex` or `ris` for import. A missing title or incomplete creator list prevents import. Check the warnings and open the original record before citing.
+
+## Preview a correction
+
+Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+
+The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
+
+Example preview arguments:
+
+```json
+{
+  "id": "10.7910/DVN/TJCLKP",
+  "changes": {
+    "title": "Proposed citation title",
+    "notes": "Verify this title against the source before citing."
+  }
+}
+```
+
+To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
+
+## Faster repeated record workflows
+
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

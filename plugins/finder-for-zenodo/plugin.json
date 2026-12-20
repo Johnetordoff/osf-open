@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-zenodo",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -22,14 +22,17 @@
     "reproducibility",
     "version DOI",
     "concept DOI",
-    "BibTeX"
+    "BibTeX",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Zenodo",
         "shortDescription": "Compare and cite releases",
-        "longDescription": "Give reproducible research a precise reference point.\n\nSearch public Zenodo records by topic, title or author, or paste a DOI. Compare published releases, inspect available file metadata and check license, dates and reported checksums. Get APA-style, RIS or BibTeX citations for the specific release when available. Follow the source record to verify details; missing metadata is flagged.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Zenodo or CERN.",
+        "longDescription": "Give reproducible research a precise reference point.\n\nSearch public Zenodo records by topic, title or author, or paste a DOI. Compare published releases, inspect available file metadata and check license, dates and reported checksums. Get APA-style, RIS or BibTeX citations for the specific release when available. Follow the source record to verify details; missing metadata is flagged.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Zenodo or CERN.\n\nPrepare a compact research evidence brief with citation metadata, reported access, warnings and version checks.\n\nPreview citation corrections alongside the original public record. Draft exports carry an unverified label and exclude your notes. The Finder never edits a deposit.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
