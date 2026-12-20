@@ -18,6 +18,9 @@
     "research data",
     "data reuse",
     "literature review",
+    "data availability",
+    "dataset citation",
+    "research data repository",
     "research comparison",
     "bibliographic metadata",
     "citation",
@@ -29,7 +32,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Finder for Dryad",
-        "shortDescription": "Find data behind the literature",
+        "shortDescription": "Find data behind research",
         "longDescription": "Build your literature review on research data you can trace.\n\nSearch public Dryad datasets by topic or DOI. Inspect author names, publication dates and available reuse information; follow the original record before citing or reusing data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Dryad.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.\n\nPreview reversible citation and research-note edits locally. The original public record, DOI, access and license remain unchanged; source repository editing requires a separate authenticated workflow.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",

@@ -78,7 +78,8 @@ class CrossPlatformPreflight(unittest.TestCase):
                 self.assertEqual(initialize["result"]["serverInfo"]["version"], manifest["version"])
                 tools = inventory["result"]["tools"]
                 functions = function_tools(tools)
-                self.assertEqual(len(functions), 4 if name in ("osf-open", "finder-for-zenodo") else 2)
+                expected_count = {"osf-open": 4, "finder-for-zenodo": 6}.get(name, 5)
+                self.assertEqual(len(functions), expected_count)
                 self.assertEqual(len({t["function"]["name"] for t in functions}), len(functions))
                 self.assertTrue(all(t["function"]["parameters"]["type"] == "object" for t in functions))
                 # Empty arguments are invalid for this required-argument catalog;

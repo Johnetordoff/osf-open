@@ -51,7 +51,9 @@ def main():
     assert icon[:8] == b"\x89PNG\r\n\x1a\n" and len(icon) <= 5 * 1024**2
     w, h = struct.unpack(">II", icon[16:24])
     assert w == h and w >= 256
-    files = {"plugin.json": json.dumps(manifest, indent=2).encode(),
+    dark = (ROOT / "assets/icon-dark.png").read_bytes()
+    assert dark[:8] == b"\x89PNG\r\n\x1a\n"
+    files = {"assets/icon-dark.png": dark, "plugin.json": json.dumps(manifest, indent=2).encode(),
              "mcp.json": json.dumps(mcp, indent=2).encode(), "assets/icon.png": icon,
              "skills/review-study/SKILL.md": (ROOT / "skills/review-study/SKILL.md").read_bytes(),
              "LICENSE": (ROOT / "LICENSE").read_bytes()}

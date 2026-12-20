@@ -18,6 +18,8 @@
     "DataCite",
     "research data",
     "data citation",
+    "dataset DOI",
+    "DataCite metadata",
     "research comparison",
     "bibliographic metadata",
     "citation",
@@ -29,7 +31,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Finder for Mendeley Data",
-        "shortDescription": "Trace and cite dataset records",
+        "shortDescription": "Find and cite datasets",
         "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.\n\nPrepare a citation-ready record in structured JSON or an APA-style draft, and compare reported metadata between two public records. Missing fields stay unknown.\n\nPreview reversible citation and research-note edits locally. The original public record, DOI, access and license remain unchanged; source repository editing requires a separate authenticated workflow.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
