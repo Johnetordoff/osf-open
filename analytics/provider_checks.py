@@ -7,10 +7,13 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
+import importlib.util
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 # Import only this checkout's adapters, including the sibling used by eu.py.
@@ -176,12 +179,65 @@ def run(*, include_pku=False):
     return results
 
 
+def run_packaged(path, commit, *, include_pku=False):
+    """Use the exact candidate public download for its four profiles.
+
+    Build and compare in a disposable directory before importing any archive
+    member. The separate PKU subprocess still uses the maintainer checkout.
+    Do not run the main and packaged probes twice in the same window.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "institution_beta_builder", ROOT / "scripts/build_international_beta.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    names = ("zenodo", "eu", "openaire", "institutions")
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        expected = builder.archive(root / "expected.zip", commit)
+        path = Path(path)
+        if not path.is_file() or path.stat().st_size != expected.stat().st_size:
+            raise ValueError("Candidate archive differs from verified source")
+        if path.read_bytes() != expected.read_bytes():
+            raise ValueError("Candidate archive differs from verified source")
+        # Extract the bytes we just independently generated and matched.
+        extracted = root / "public"
+        with ZipFile(expected) as z:
+            z.extractall(extracted)
+        previous_globals = {name: globals()[name] for name in names}
+        previous_imports = {name: sys.modules.get(name) for name in names}
+        try:
+            for name in names:
+                spec = importlib.util.spec_from_file_location(name, extracted / (name + ".py"))
+                module = importlib.util.module_from_spec(spec)
+                sys.modules[name] = module
+                spec.loader.exec_module(module)
+                globals()[name] = module
+            return run(include_pku=include_pku)
+        finally:
+            globals().update(previous_globals)
+            for name, module in previous_imports.items():
+                if module is None:
+                    sys.modules.pop(name, None)
+                else:
+                    sys.modules[name] = module
+
+
 def main(argv=()):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pku", action="store_true",
                         help="Check one fixed public Dataverse citation. No file reads or retries.")
+    parser.add_argument("--international-beta", type=Path, help="Exact newly built candidate public beta ZIP")
+    parser.add_argument("--source-commit", help="Verified source commit matching that candidate")
     options = parser.parse_args(argv)
-    results = run(include_pku=options.pku)
+    if bool(options.international_beta) != bool(options.source_commit):
+        parser.error("Supply both --international-beta and --source-commit")
+    if options.international_beta:
+        try:
+            results = run_packaged(options.international_beta, options.source_commit, include_pku=options.pku)
+        except (ValueError, OSError):
+            parser.exit(1, "Candidate beta release verification blocked by archive mismatch. No alternate probe.\n")
+    else:
+        results = run(include_pku=options.pku)
     gated = ["authenticated_writes"] if options.pku else ["pku", "authenticated_writes"]
     print(json.dumps({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       "live": results, "gated": gated,

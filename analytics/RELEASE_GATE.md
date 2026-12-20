@@ -109,6 +109,11 @@ Build a new archive from the verified main source using
 `python3 -I -B scripts/build_international_beta.py --commit EXACT_SHA --output NEW_VERSION.zip`.
 The offline suite tests its actual extracted adapter, checksum manifest, PKU
 refusal and Tokyo/Kyoto provenance. Keep historical archive URLs and bytes
-immutable. Before changing the current Site download link require current
-eligible provider evidence, compare the exact published archive and verify
+immutable. Before changing the current Site download link, collect current eligible public
+provider evidence from the verified candidate in the ordinary hourly probe:
+`python3 -I -B analytics/provider_checks.py --pku --international-beta NEW_VERSION.zip --source-commit EXACT_SHA`.
+It matches the archive to a fresh deterministic build before importing any
+member; its four public profiles use that exact checkout, while PKU remains
+maintainer-only in the separate source subprocess. Do not run the same provider
+checks again in the window. Then compare the exact published archive and verify
 the release page and download. Keep the public PKU gate in every build.
