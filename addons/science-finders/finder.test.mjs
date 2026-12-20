@@ -85,3 +85,107 @@ test('OSTI DOI and author normalization, exact ID and canonical link',async()=>{
   assert.equal(r.doi,'10.9999/test');assert.equal(r.url,'https://www.osti.gov/biblio/1234567');
   assert.deepEqual(r.authors,['Synthetic Author']);
 });
+
+function page(key,items) {
+  return key==='earthdata'?{feed:{entry:items}}:key==='sciencebase'?{items}:items;
+}
+for(const [key,row] of Object.entries(rows)){
+  const id=row.id||row.osti_id;
+  test(key+' ordinary search followed by exact lookup waits without a false 429',async()=>{
+    let time=500;
+    const requests=[],waits=[];
+    const app=createFinder(key,{now:()=>time,sleep:async ms=>{waits.push(ms);time+=ms;},
+      fetcher:async()=>{requests.push(time);return Response.json(wrap(key,row,requests.length===1));}});
+    const found=await app.call(key+'_search',{query:'public test'});
+    const exact=await app.call(key+'_record',{id:found.structuredContent.records[0].id});
+    assert.equal(exact.structuredContent.record.id,id);
+    assert.deepEqual(requests,[500,1600]);
+    assert.deepEqual(waits,[1100]);
+  });
+  test(key+' rechecks queued calls after a throttle and honors an HTTP date',async()=>{
+    let time=Date.UTC(2026,0,1),calls=0;
+    const until=new Date(time+7_200_000).toUTCString();
+    const app=createFinder(key,{now:()=>time,sleep:async ms=>{time+=ms;},
+      fetcher:async()=>++calls===1?new Response(null,{status:503,headers:{'Retry-After':until}}):Response.json(wrap(key,row,false))});
+    const results=await Promise.all([app.call(key+'_search',{query:'public test'}),app.call(key+'_record',{id})]);
+    assert.ok(results.every(r=>r.isError&&r.content[0].text.includes('7200 seconds')));
+    assert.equal(calls,1);
+    time+=7_200_000;
+    assert.equal((await app.call(key+'_record',{id})).structuredContent.record.id,id);
+    assert.equal(calls,2);
+  });
+  test(key+' handles invalid, private and duplicate rows without losing the next page',async()=>{
+    const items=[null,{...row,title:'Should never return',visibility:'private'},row,row,{}];
+    const {app}=kit(key,[page(key,items)]);
+    const found=await app.call(key+'_search',{query:'sediment'});
+    const data=found.structuredContent;
+    assert.equal(data.count,1);
+    assert.equal(data.records[0].id,id);
+    assert.equal(data.omittedCount,4);
+    assert.equal(data.warnings.length,1);
+    assert.equal(data.nextPage,2);
+    assert.doesNotMatch(found.content[0].text,/Should never return/);
+  });
+  test(key+' distinguishes no matches, all-invalid pages and private exact records',async()=>{
+    const {app,advance}=kit(key,[page(key,[]),page(key,[{},null]),wrap(key,{...row,public:false},false)]);
+    const empty=await app.call(key+'_search',{query:'test'});
+    assert.equal(empty.structuredContent.count,0);
+    assert.equal(empty.structuredContent.nextPage,null);
+    advance();
+    assert.equal((await app.call(key+'_search',{query:'test'})).isError,true);
+    advance();
+    assert.equal((await app.call(key+'_record',{id})).isError,true);
+  });
+  test(key+' suppresses credential patterns before I/O and allows ordinary public terms',async()=>{
+    const {app,calls}=kit(key,[page(key,[row])]);
+    for(const query of ['  Bearer example', 'foo view_only = example', 'signature=example', 'client_secret: example',
+                        'authorization: example', 'example@example.org', 'public\u202equery']) {
+      const result=await app.call(key+'_search',{query});
+      assert.equal(result.isError,true);
+      assert.equal(result.content[0].text.includes(query),false);
+    }
+    assert.equal(calls.length,0);
+    assert.equal((await app.call(key+'_search',{query:'token frequency'})).structuredContent.count,1);
+    assert.equal(calls.length,1);
+  });
+  test(key+' refuses a chunked oversize body and preserves a usable next response',async()=>{
+    let cancelled=false;
+    const body=new ReadableStream({start(c){c.enqueue(new Uint8Array(4_000_001));},cancel(){cancelled=true;}});
+    const {app,advance}=kit(key,[new Response(body),wrap(key,row,false)]);
+    const bad=await app.call(key+'_record',{id});
+    assert.equal(bad.isError,true);
+    assert.match(bad.content[0].text,/size limit/);
+    assert.equal(cancelled,true);
+    advance();
+    assert.equal((await app.call(key+'_record',{id})).structuredContent.record.id,id);
+  });
+}
+test('OSTI never truncates a DOI and distinguishes unreported from partial author lists',async()=>{
+  const base=rows.osti;
+  const {app,advance}=kit('osti',[[{...base,doi:'10.9999/test'+'a'.repeat(300),authors:null}],
+    [{...base,doi:'doi:10.9999/test',authors:Array(32).fill('Example Author')}],
+    [{...base,doi:'10.9999/../test',authors:[]}]]);
+  const get=async()=>(await app.call('osti_record',{id:base.osti_id})).structuredContent.record;
+  const first=await get();
+  assert.equal(first.doi,null);
+  assert.equal(first.authorCount,null);
+  assert.equal(first.authorsPartial,null);
+  advance();
+  const second=await get();
+  assert.equal(second.doi,'10.9999/test');
+  assert.equal(second.authorCount,32);
+  assert.equal(second.authors.length,30);
+  assert.equal(second.authorsPartial,true);
+  advance();
+  const last=await get();
+  assert.equal(last.doi,null);
+  assert.equal(last.authorCount,0);
+  assert.equal(last.authorsPartial,false);
+});
+test('NASA and USGS omit scripts and credential-shaped response metadata',()=>{
+  const record=profiles.earthdata.map({...rows.earthdata,title:'<script>hidden</script> Ocean &amp; ice',
+    summary:'https://example.invalid/?signature=example'});
+  assert.equal(record.title,'Ocean & ice');
+  assert.equal(record.summary,null);
+  assert.equal(profiles.sciencebase.map({...rows.sciencebase,summary:'<style>hidden</style>',body:'Visible text'}).summary,'Visible text');
+});

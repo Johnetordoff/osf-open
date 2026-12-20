@@ -34,6 +34,33 @@ across restarts and clients; do not rotate clients or restart to evade quotas.
 | sciencebase | ScienceBase item ID | https://www.usgs.gov/sciencebase-instructions-and-documentation/search-queries and https://www.usgs.gov/sciencebase-instructions-and-documentation/api-and-web-services | Offline prototype |
 | osti | OSTI bibliographic ID | https://www.osti.gov/api/v1/docs | Offline prototype |
 
+## Try a search and verify its source
+
+Use public terms only. The examples below show tool arguments. Each exact
+lookup uses the ID from its own search result.
+
+| Source | Discovery | Follow-up |
+| --- | --- | --- |
+| NASA Earthdata | `earthdata_search` with `{"query":"sea ice","limit":5,"page":1}` | Call `earthdata_record` with `id` and compare the concept ID, provider and dataset version. |
+| USGS ScienceBase | `sciencebase_search` with `{"query":"streamflow","limit":5,"page":1}` | Call `sciencebase_record` with `id` and check the item title and canonical link. |
+| DOE OSTI | `osti_search` with `{"query":"photovoltaic","limit":5,"page":1}` | Call `osti_record` with `id` and check the DOI, publication date and author coverage. |
+
+Keep the same query and limit when following `nextPage`. It marks another
+page worth trying when a provider fills the page. The provider may have no
+further matches. `count` covers usable records only. `omittedCount` and
+`warnings` flag duplicates or rows that could not be verified. A wholly
+unverifiable page returns an error. A genuinely empty page returns zero.
+
+OSTI displays up to 30 authors. `authorsPartial` is true if names were
+omitted and null when the provider supplied no list. Check the original
+record before citing. Keep unknown DOI and license fields unknown.
+
+The local process spaces ordinary requests by at least 1.1 seconds and
+serializes up to four pending calls. A 429 or 503 stops queued requests
+and starts a cooldown of at least one hour, extended for repeated throttles
+or a longer provider deadline. No automatic retry occurs. The error reports
+the remaining wait in seconds. Keep the shared operator cooldown in force.
+
 ## Qualification gate / next safe probe
 
 Live public JSON direct access was not available through the research retrieval

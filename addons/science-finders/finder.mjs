@@ -1,24 +1,49 @@
 // Independent, prototype-only public metadata adapters. Based on the existing
 // Finder transport in plugins/finder-for-figshare/scripts/server.mjs (MIT).
 import {createInterface} from 'node:readline';
+import {once} from 'node:events';
+import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 
 const plain=v=>v!==null && typeof v==='object' && !Array.isArray(v);
-const clean=(v,n=400)=>typeof v==='string'?v.replace(/<[^>]{1,600}>/g,' ').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)||null:null;
+const controls=/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u;
+const secrets=/(?:token|authorization|password|api[_-]?key|client[_-]?secret|view[_-]?only|signature)\s*[:=]|\bbearer\s+/i;
+function clean(v,n=400) {
+  if (typeof v!=='string') return null;
+  const text=v.slice(0,n*8)
+    .replace(/<(script|style)\b[^>]{0,512}>[\s\S]*?(?:<\/\1\s*>|$)/gi,' ')
+    .replace(/<!--[\s\S]*?(?:-->|$)|<\/?[a-z][^<>]{0,600}>/gi,' ')
+    .replace(/&amp;/gi,'&').replace(/&nbsp;/gi,' ')
+    .replace(new RegExp(controls,'gu'),' ').replace(/\s+/g,' ').trim();
+  if (secrets.test(text)) return null;
+  return text.slice(0,n).replace(/[\ud800-\udbff]$/,'')||null;
+}
 const array=v=>{if(!Array.isArray(v))throw new Error('schema');return v;};
-const doi=v=>{const d=clean(v,220)?.replace(/^https:\/\/(?:dx\.)?doi\.org\//i,'');return d&&/^10\.\d{4,9}\/[^\s?#<>]{1,200}$/i.test(d)?d:null;};
+// Never truncate an identifier into a different, plausible identifier.
+function doi(v) {
+  if (typeof v!=='string' || v.length>320 || controls.test(v)) return null;
+  const d=v.trim().replace(/^(?:https:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'');
+  return /^10\.\d{4,9}\/[-a-z0-9._;()/:+]{1,200}$/i.test(d) &&
+    !d.split('/').some(part=>part==='.'||part==='..') ? d : null;
+}
 const idString=v=>typeof v==='string'?v:Number.isSafeInteger(v)&&v>0?String(v):null;
 const idFor=(raw,re)=>{if(typeof raw!=='string'||!re.test(raw))throw new Error('invalid');return raw;};
 const queryURL=(base,params)=>{const u=new URL(base);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));return u;};
 const NASA=/^C[1-9]\d{0,19}-[A-Za-z0-9_]{1,64}$/;
 const USGS=/^[0-9a-f]{24}$/;
 const OSTI=/^[1-9]\d{0,14}$/;
-const titled=(row,id,re,title)=>{if(!plain(row)||!id||!re.test(id)||!title)throw new Error('schema');return {id,title};};
+function titled(row,id,re,title){
+  if(!plain(row)||!id||!re.test(id)||!title)throw new Error('schema');
+  if (row.deleted===true || row.hidden===true || row.is_public===false || row.public===false ||
+      row.visible===false || [row.status,row.visibility].some(s=>typeof s==='string' &&
+        /^(?:draft|private|withdrawn|deleted|hidden)$/i.test(s.trim()))) throw new Error('unavailable');
+  return {id,title};
+}
 const NASA_BASE='https://cmr.earthdata.nasa.gov/search/collections.json';
 const USGS_BASE='https://www.sciencebase.gov/catalog';
 const OSTI_BASE='https://www.osti.gov/api/v1/records';
 function nasaRow(r){
-  const id=idString(r?.id), title=clean(r?.title||r?.dataset_id);
+  const id=idString(r?.id), title=clean(r?.title)||clean(r?.dataset_id);
   return {...titled(r,id,NASA,title),url:queryURL(NASA_BASE,{concept_id:id,page_size:1}).href,
     datasetVersion:clean(r.version_id,80),provider:clean(r.data_center,100),shortName:clean(r.short_name,120),
     updated:clean(r.updated,50),summary:clean(r.summary,1200),license:null,access:'metadata only; download access not checked'};
@@ -26,13 +51,15 @@ function nasaRow(r){
 function usgsRow(r){
   const id=idString(r?.id),title=clean(r?.title);
   return {...titled(r,id,USGS,title),url:USGS_BASE+'/item/'+id,
-    summary:clean(r.summary||r.body,1200),license:null,access:'metadata only; file access not checked'};
+    summary:clean(r.summary,1200)||clean(r.body,1200),license:null,access:'metadata only; file access not checked'};
 }
 function ostiRow(r){
   const id=idString(r?.osti_id),title=clean(r?.title);
+  const authorCount=Array.isArray(r?.authors)?r.authors.length:null;
+  const authors=authorCount?r.authors.slice(0,30).map(x=>clean(x,120)).filter(Boolean):[];
   return {...titled(r,id,OSTI,title),url:'https://www.osti.gov/biblio/'+id,doi:doi(r.doi),
     type:clean(r.product_type,100),published:clean(r.publication_date,60),
-    authors:Array.isArray(r.authors)?r.authors.slice(0,30).map(x=>clean(x,120)).filter(Boolean):[],
+    authors,authorCount,authorsPartial:authorCount===null?null:authors.length<authorCount,
     summary:clean(r.description,1200),license:null,access:'metadata only; full-text access not checked'};
 }
 export const profiles=Object.freeze({
@@ -61,7 +88,8 @@ async function boundedJSON(r){
 }
 const errorText={
   invalid:'Use public keywords or a valid repository ID. No URLs, credentials or extra arguments.',
-  busy:'Provider rate limited or temporarily unavailable. Do not retry before the cooldown.',
+  busy:'Provider requests are paused. Wait for the cooldown before trying again.',
+  queued:'Several local lookups are pending. Wait for them to finish.',
   unavailable:'The public record could not be verified.',
   schema:'Unexpected metadata. No record was confirmed.',
   network:'Public endpoint unavailable or network access blocked.',
@@ -69,29 +97,67 @@ const errorText={
   size:'Metadata exceeded the response size limit.',
   upstream:'The provider returned an unsuccessful HTTP response.'
 };
-const failure=e=>({isError:true,content:[{type:'text',text:errorText[e?.message]||errorText.schema}]});
-const badQuery=q=>typeof q!=='string'||!q.trim()||q.length>160||/https?:\/\/|[\u0000-\u001f]|(?:token|password|api[_-]?key)\s*[:=]|^bearer\s/i.test(q);
-export function createFinder(key,{fetcher=fetch,now=Date.now}={}){
+function failure(e,remaining) {
+  const code=Object.hasOwn(errorText,e?.message)?e.message:'schema';
+  const wait=code==='busy' && remaining>0 ? ' Wait at least '+Math.ceil(remaining/1000)+' seconds.' : '';
+  return {isError:true,content:[{type:'text',text:errorText[code]+wait}]};
+}
+const badQuery=q=>typeof q!=='string'||!q.trim()||q.length>160||controls.test(q)||
+  /https?:\/\/|@\S+\./i.test(q)||secrets.test(q);
+
+function searchPage(profile,rows,limit,page) {
+  if(rows.length>limit)throw new Error('schema');
+  const records=[],seen=new Set();
+  for(const row of rows){
+    let item;
+    try{item=profile.map(row);}
+    catch(e){if(e.message==='schema'||e.message==='unavailable')continue;throw e;}
+    if(seen.has(item.id))continue;
+    seen.add(item.id);
+    records.push(item);
+  }
+  if(rows.length && !records.length)throw new Error('schema');
+  const omittedCount=rows.length-records.length;
+  const warnings=omittedCount?['Skipped '+omittedCount+' duplicate or unverified result(s).']:[];
+  // Page offsets count rows returned by the provider, including omitted ones.
+  const nextPage=rows.length===limit&&page<25?page+1:null;
+  return {repository:profile.title,page,limit,count:records.length,omittedCount,warnings,nextPage,records};
+}
+
+export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
   if(!Object.hasOwn(profiles,key))throw new Error('invalid');
   const profile=profiles[key];
-  let next=0,pause=0,series=0;
+  let next=0,pause=0,series=0,pending=0;
+  let tail=Promise.resolve();
   const annotations={readOnlyHint:true,openWorldHint:true,destructiveHint:false,idempotentHint:true};
   const tools=[
     {name:key+'_search',description:'Search public '+profile.title+' metadata. Limit 5 or 10; public keywords only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{query:{type:'string',minLength:1,maxLength:160},limit:{type:'integer',enum:[5,10],default:5},page:{type:'integer',minimum:1,maximum:25,default:1}},required:['query']},annotations},
     {name:key+'_record',description:'Read exactly one public record. ID: '+profile.help+'. Metadata only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{id:{type:'string',maxLength:100,minLength:1}},required:['id']},annotations}];
-  async function request(url){
+  // Space ordinary search → record calls without manufacturing provider errors.
+  // Serialize in-process callers so a new throttle also stops queued work.
+  async function request(url) {
+    if(now()<pause)throw new Error('busy');
+    if(pending>=4)throw new Error('queued');
+    pending++;
+    const job=tail.then(()=>perform(url));
+    tail=job.catch(()=>{});
+    try{return await job;}finally{pending--;}
+  }
+  async function perform(url){
     if(!(url instanceof URL)||url.origin!==profile.origin||url.username||url.password||url.hash)throw new Error('invalid');
-    const stamp=now();if(stamp<pause||stamp<next)throw new Error('busy');
-    next=stamp+1100;
+    const stamp=now();if(stamp<pause)throw new Error('busy');
+    if(stamp<next)await sleep(next-stamp);
+    if(now()<pause || now()<next)throw new Error('queued');
+    next=now()+1100;
     let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(12000)});}
     catch{throw new Error('network');}
     if(r.status===429||r.status===503){
-      const raw=r.headers.get('Retry-After')||'';
+      const raw=r.headers.get('Retry-After')?.trim()||'';
       const ms=/^\d+$/.test(raw)?Number(raw)*1000:Date.parse(raw)-now();
       series=Math.min(series+1,8);pause=now()+Math.max(3600000*2**(series-1),Number.isFinite(ms)?ms:0);
-      await r.body?.cancel();throw new Error('busy');
+      await r.body?.cancel().catch(()=>{});throw new Error('busy');
     }
     if(r.status>=300&&r.status<400){await r.body?.cancel();throw new Error('redirect');}
     if(!r.ok){await r.body?.cancel();throw new Error([401,403,404,410].includes(r.status)?'unavailable':'upstream');}
@@ -106,11 +172,7 @@ export function createFinder(key,{fetcher=fetch,now=Date.now}={}){
         const {query,limit=5,page=1}=args;
         if(badQuery(query)||![5,10].includes(limit)||!Number.isInteger(page)||page<1||page>25)throw new Error('invalid');
         const data=await request(profile.searchURL(query.trim(),limit,page));
-        const rows=profile.rows(data);
-        if(rows.length>limit)throw new Error('schema');
-        const records=rows.map(profile.map);
-        if(new Set(records.map(x=>x.id)).size!==records.length)throw new Error('schema');
-        result={repository:profile.title,page,limit,count:records.length,nextPage:records.length===limit&&page<25?page+1:null,records};
+        result=searchPage(profile,profile.rows(data),limit,page);
       }else if(name===tools[1].name){
         if(Object.keys(args).length!==1)throw new Error('invalid');
         const id=idFor(args.id,profile.pattern),data=await request(profile.recordURL(id));
@@ -120,7 +182,7 @@ export function createFinder(key,{fetcher=fetch,now=Date.now}={}){
         result={repository:profile.title,record};
       }else throw new Error('invalid');
       return {content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result};
-    }catch(e){return failure(e);}
+    }catch(e){return failure(e,pause-now());}
   }
   async function dispatch(message){
     const id=typeof message?.id==='string'||Number.isSafeInteger(message?.id)?message.id:null;
@@ -145,6 +207,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
     let output;try{if(Buffer.byteLength(line)>24576)throw new Error('size');output=await app.dispatch(JSON.parse(line));}
     catch{output={jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid or oversized input.'}};}
-    if(output)process.stdout.write(JSON.stringify(output)+'\n');
+    if(output&&!process.stdout.write(JSON.stringify(output)+'\n'))await once(process.stdout,'drain');
   }
 }
