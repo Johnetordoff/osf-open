@@ -1,0 +1,34 @@
+{
+  "standard": "finder-owl-50-50-v1",
+  "master_sha256": "052928257b6d02b97af1711ab7a6f64dc9320c4adbbd5bf498d293649f81d93c",
+  "approved": {
+    "finder-for-arxiv": {
+      "icon.png": "95b3acf4069177be8dfb18d8ab3e92ac1ec1f3f983cb7716c6ebb11fe179fe94",
+      "icon-dark.png": "95b3acf4069177be8dfb18d8ab3e92ac1ec1f3f983cb7716c6ebb11fe179fe94"
+    },
+    "finder-for-columbia-academic-commons": {
+      "icon.png": "c470b3301bad275c629abe1be2d5aa1a6eda7dd54ba51b285185a2d368e48134",
+      "icon-dark.png": "c470b3301bad275c629abe1be2d5aa1a6eda7dd54ba51b285185a2d368e48134"
+    },
+    "finder-for-mit-dspace": {
+      "icon.png": "e434033bc1aa06ebfdf6fb0f2350f4f823d1756b8d59f18ea64e6fbe3d1ae407",
+      "icon-dark.png": "e434033bc1aa06ebfdf6fb0f2350f4f823d1756b8d59f18ea64e6fbe3d1ae407"
+    },
+    "finder-for-nyu-ultraviolet": {
+      "icon.png": "7d8ff19d9eede63580c4342d5a95857afabe5aadc3f428b95a0b9f2e08457baa",
+      "icon-dark.png": "7d8ff19d9eede63580c4342d5a95857afabe5aadc3f428b95a0b9f2e08457baa"
+    },
+    "finder-for-pubmed-central": {
+      "icon.png": "cd6dc9ba9d74508edf9710f85437dc103aaf15986557fa19e7759e5ffea9d19d",
+      "icon-dark.png": "cd6dc9ba9d74508edf9710f85437dc103aaf15986557fa19e7759e5ffea9d19d"
+    },
+    "finder-for-temple-scholarshare": {
+      "icon.png": "3fb8d09bca37262044652b8e5826de65d8d28b35c34a1778c568e5a72b8d7721",
+      "icon-dark.png": "3fb8d09bca37262044652b8e5826de65d8d28b35c34a1778c568e5a72b8d7721"
+    },
+    "finder-for-university-repositories": {
+      "icon.png": "fb66abbdbad3afadc7733d59cfc0f9ef02377fc5904421b04ba3b7b85d17a201",
+      "icon-dark.png": "fb66abbdbad3afadc7733d59cfc0f9ef02377fc5904421b04ba3b7b85d17a201"
+    }
+  }
+}

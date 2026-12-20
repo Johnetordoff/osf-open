@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -80,6 +81,18 @@ Use university_search with that source and public keywords. Use university_recor
                 copyfile(item,root/folder/item.name)
         copyfile(ROOT/"LICENSE",root/"LICENSE")
         write(root/"data/sources.json.gz",pack([row]))
+    # Use reviewed per-Finder artwork when present; unreviewed builds remain QA drafts.
+    brand = HERE.parent / "marketing" / "finder-logos"
+    registry = brand / "approved.json"
+    approved = json.loads(registry.read_text(encoding="utf-8"))["approved"] if registry.exists() else {}
+    if name in approved:
+        for icon in ("icon.png", "icon-dark.png"):
+            source = brand / name / icon
+            if hashlib.sha256(source.read_bytes()).hexdigest() != approved[name][icon]:
+                raise ValueError(f"Invalid reviewed branding for {name}: {icon}")
+            write(root / "assets" / icon, source.read_bytes())
+    else:
+        print(f"DRAFT ONLY: {name} needs reviewed 50/50 owl art before release")
     write(root/"plugin.json",{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",**meta,
           "extensions":{"com.openai":{"interface":interface,"requires_local_executor":True}}})
     write(root/".claude-plugin/plugin.json",meta)
