@@ -6,10 +6,11 @@ import assert from "node:assert/strict";
 
 const source = async (path) => readFile(new URL(path, import.meta.url), "utf8");
 const target = process.argv[2] || fileURLToPath(new URL("../dist/server", import.meta.url));
-const [schema, client, handler] = await Promise.all([
+const [schema, client, handler, owl] = await Promise.all([
   source("../tools.json"),
   source("./osf.mjs"),
   source("./worker.mjs"),
+  readFile(new URL("../../marketing/finder-logos/master.png", import.meta.url)),
 ]);
 const tools = JSON.parse(schema);
 const worker =
@@ -18,7 +19,7 @@ const worker =
   ";\n" +
   client.replace(/^export /gm, "") +
   "\n" +
-  handler.replace(/^import .*$/gm, "");
+  handler.replace(/^import .*$/gm, "").replace("__OSF_CANONICAL_OWL_B64__", owl.toString("base64"));
 const mod = await import("data:text/javascript;base64," + Buffer.from(worker).toString("base64"));
 assert.equal(typeof mod.default.fetch, "function");
 const request = new Request("https://example.org/mcp", {
