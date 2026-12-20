@@ -194,3 +194,37 @@ class ProviderChecks(unittest.TestCase):
         checks = self.report(1)["live"]
         self.assertEqual(checks["openaire"], "unavailable")
         self.assertEqual(checks["api_kit"], "failed_adapter")
+
+
+class PackagedProviderGate(unittest.TestCase):
+    def test_exact_archive_runs_once_and_preserves_maintainer_provider(self):
+        import tempfile
+        import sys
+        builder_spec = importlib.util.spec_from_file_location(
+            "builder", qa.ROOT / "scripts/build_international_beta.py")
+        builder = importlib.util.module_from_spec(builder_spec)
+        builder_spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as folder:
+            archive = builder.archive(Path(folder) / "candidate.zip", "a" * 40)
+            old_module = qa.institutions
+            old_zenodo = qa.zenodo
+            def inspect(*, include_pku):
+                self.assertTrue(include_pku)
+                self.assertIsNot(qa.zenodo, old_zenodo)
+                self.assertIsNot(qa.institutions, old_module)
+                self.assertIs(sys.modules["zenodo"], qa.zenodo)
+                with self.assertRaisesRegex(ValueError, "disabled"):
+                    qa.institutions.fetch("pku", "doi:10.18170/DVN/TEST", transport=lambda _: self.fail("network"))
+                return {"utokyo":"passed", "kyoto":"passed"}
+            with patch.object(qa, "run", side_effect=inspect) as runner:
+                self.assertEqual(qa.run_packaged(archive, "a"*40, include_pku=True)["kyoto"], "passed")
+                runner.assert_called_once_with(include_pku=True)
+            self.assertIs(qa.institutions, old_module)
+            self.assertIs(qa.zenodo, old_zenodo)
+            with patch.object(qa, "run") as runner:
+                with self.assertRaises(ValueError):
+                    qa.run_packaged(archive, "b"*40)
+                archive.write_bytes(b"changed")
+                with self.assertRaises(ValueError):
+                    qa.run_packaged(archive, "a"*40)
+                runner.assert_not_called()
