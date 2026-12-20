@@ -1,0 +1,15 @@
+[
+  {
+    "key": "penn",
+    "campus_key": "159",
+    "name": "io.github.Johnetordoff/finder-for-penn-scholarlycommons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://repository.upenn.edu/items/3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "record_id": "3c39ed16-ed73-47f5-bbfb-1acb88647b9a",
+    "manifest_sha256": "38095d058b4b0d5b357e50cbf78e004a31845d335ddcacc6b5facc8d4c227c9d",
+    "receipt_sha256": "d9a51544aff155da01117acb32485af22c952a3d0fee7a1ccc46fbc1bb7bc130"
+  }
+]
