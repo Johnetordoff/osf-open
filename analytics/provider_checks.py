@@ -14,6 +14,7 @@ from runpy import run_path
 import subprocess
 import sys
 import tempfile
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,20 +40,28 @@ WORKS = {
 }
 
 
+def classify(error, label, deadlines):
+    result = failure(error)
+    if result in ("http_429", "http_503") and deadlines is not None and label:
+        # The packaged adapters deliberately suppress transport details.
+        # Inspect only a typed HTTP cause, never an arbitrary error string.
+        cause = error.__context__
+        source = cause if isinstance(cause, HTTPError) and cause.code == int(result[-3:]) else error
+        delay = getattr(source, "retry_after", None)
+        if delay is None and getattr(source, "headers", None):
+            delay = source.headers.get("Retry-After")
+        deadline = cooldown["utc_deadline"](delay)
+        if deadline:
+            deadlines[label] = deadline
+    return result
+
+
 def check(operation, *args, deadlines=None, label=None):
     """Keep checking independent providers. Never print an exception or response."""
     try:
         return "passed" if operation(*args) else "failed_metadata"
     except Exception as error:
-        result = failure(error)
-        if result in ("http_429", "http_503") and deadlines is not None and label:
-            delay = getattr(error, "retry_after", None)
-            if delay is None and getattr(error, "headers", None):
-                delay = error.headers.get("Retry-After")
-            deadline = cooldown["utc_deadline"](delay)
-            if deadline:
-                deadlines[label] = deadline
-        return result
+        return classify(error, label, deadlines)
 
 
 def failure(error):
@@ -114,7 +123,12 @@ def api_kit():
                            "kit", "fetch", "registration", "h79ws"],
                           cwd=ROOT, capture_output=True, timeout=16)
     if proc.returncode:
-        raise RuntimeError(proc.stderr.decode("utf-8", errors="replace"))
+        message = proc.stderr.decode("utf-8", errors="replace").strip()
+        error = RuntimeError(message)
+        match = re.fullmatch(r"OSF (?:rate limit reached|returned HTTP 503)\. Retry after ([0-9]{1,12}) seconds\.", message)
+        if match:
+            error.retry_after = int(match[1])
+        raise error
     record = json.loads(proc.stdout)
     return (identity(record, "h79ws") and record["kind"] == "registration"
             and record["withdrawn"] is False and bool(record["date_registered"]))
@@ -142,7 +156,7 @@ def pku_record():
             and " ".join(item["title"].split()) == "Historical Monitoring Data Set of Air Pollution in Beijing")
 
 
-def pku_status():
+def pku_status(deadlines=None):
     # A socket timeout resets between reads. Bound the entire one-shot probe,
     # including DNS, TLS and a slow response body. Never fall back to a second GET.
     try:
@@ -152,20 +166,29 @@ def pku_status():
         return "timeout"
     except OSError:
         return "failed_adapter"
-    label = proc.stdout.strip()
+    label, _, stamp = proc.stdout.strip().partition(b" ")
     if proc.returncode != int(label != b"passed") or not re.fullmatch(
             rb"passed|timeout|unavailable|possible_challenge|failed_metadata|failed_adapter|http_[345][0-9]{2}", label):
         return "failed_adapter"
+    if stamp:
+        if label not in (b"http_429", b"http_503") or len(stamp) > 40:
+            return "failed_adapter"
+        try:
+            due = cooldown["parse_utc"](stamp.decode("ascii")).isoformat()
+        except (ValueError, OverflowError):
+            return "failed_adapter"
+        if deadlines is not None:
+            deadlines["pku"] = due
     return label.decode("ascii")
 
 
-def zenodo_profiles():
+def zenodo_profiles(deadlines=None):
     results = {}
     # Share a single response and any transport failure across the two Zenodo profiles.
     try:
         payload = zenodo.request_json(zenodo.BASE + "/" + ZENODO_ID)
     except Exception as error:
-        results["zenodo"] = results["eu"] = failure(error)
+        results["zenodo"] = results["eu"] = classify(error, "zenodo", deadlines)
     else:
         results["zenodo"] = check(zenodo_record, zenodo, payload)
         results["eu"] = check(zenodo_record, eu, payload)
@@ -180,23 +203,35 @@ def same_host(first, second, *, labels=(None, None), deadlines=None):
     return status, check(second, label=labels[1], deadlines=deadlines)
 
 
-def run(*, include_pku=False, osf_not_before=None, deadlines=None):
+def run(*, include_pku=False, osf_not_before=None, deadlines=None, not_before=None):
     # Overlap independent hosts only. Keep a single request for Zenodo and EU.
+    now = datetime.now(timezone.utc)
+    holds = dict(not_before or {}, osf=osf_not_before)
+    held = {name for name, due in holds.items() if due and due > now}
+    # Replacing a checkpoint with the latest report must not shorten a hold.
+    if deadlines is not None:
+        shared_labels = {"openalex": ("utokyo", "kyoto"), "osf": ("api_kit", "openosf_files"),
+                         "zenodo": ("zenodo", "eu")}
+        for host in held:
+            for label in shared_labels.get(host, (host,)):
+                deadlines[label] = holds[host].isoformat()
+    skipped = ("skipped_cooldown", "skipped_cooldown")
     with ThreadPoolExecutor(max_workers=3) as pool:
         osf = None
-        if osf_not_before is None or osf_not_before <= datetime.now(timezone.utc):
+        if "osf" not in held:
             osf = pool.submit(same_host, api_kit, file_metadata,
                               labels=("api_kit", "openosf_files"), deadlines=deadlines)
-        indexed = pool.submit(same_host, lambda: repository_work("utokyo"), lambda: repository_work("kyoto"))
-        shared = pool.submit(zenodo_profiles)
-        graph = pool.submit(check, graph_record)
-        results = shared.result()
-        results["openaire"] = graph.result()
-        results["utokyo"], results["kyoto"] = indexed.result()
-        results["api_kit"], results["openosf_files"] = (
-            osf.result() if osf is not None else ("skipped_cooldown", "skipped_cooldown"))
+        indexed = None if "openalex" in held else pool.submit(
+            same_host, lambda: repository_work("utokyo"), lambda: repository_work("kyoto"),
+            labels=("utokyo", "kyoto"), deadlines=deadlines)
+        shared = None if "zenodo" in held else pool.submit(zenodo_profiles, deadlines)
+        graph = None if "openaire" in held else pool.submit(check, graph_record, label="openaire", deadlines=deadlines)
+        results = shared.result() if shared else dict.fromkeys(("zenodo", "eu"), "skipped_cooldown")
+        results["openaire"] = graph.result() if graph else "skipped_cooldown"
+        results["utokyo"], results["kyoto"] = indexed.result() if indexed else skipped
+        results["api_kit"], results["openosf_files"] = osf.result() if osf else skipped
     if include_pku:
-        results["pku"] = pku_status()
+        results["pku"] = "skipped_cooldown" if "pku" in held else pku_status(deadlines)
     return results
 
 
@@ -251,9 +286,14 @@ def main(argv=()):
     parser.add_argument("--source-commit", help="Verified source commit matching that candidate")
     parser.add_argument("--osf-not-before", type=cooldown["parse_utc"],
                         help="Defer the shared OSF API Kit and file checks until this UTC instant.")
+    hosts = ("openalex", "openaire", "zenodo", "pku")
+    for host in hosts:
+        parser.add_argument(f"--{host}-not-before", type=cooldown["parse_utc"],
+                            help=f"Defer reads on {host} until this UTC instant.")
     options = parser.parse_args(argv)
     deadlines = {}
-    window = dict(include_pku=options.pku, osf_not_before=options.osf_not_before, deadlines=deadlines)
+    window = dict(include_pku=options.pku, osf_not_before=options.osf_not_before, deadlines=deadlines,
+                  not_before={host: getattr(options, host + "_not_before") for host in hosts})
     if bool(options.international_beta) != bool(options.source_commit):
         parser.error("Supply both --international-beta and --source-commit")
     if options.international_beta:
@@ -272,7 +312,8 @@ def main(argv=()):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--pku-worker"]:
-        status = check(pku_record)
-        print(status)
+        deadlines = {}
+        status = check(pku_record, label="pku", deadlines=deadlines)
+        print(status, *deadlines.values())
         raise SystemExit(int(status != "passed"))
     raise SystemExit(main(sys.argv[1:]))

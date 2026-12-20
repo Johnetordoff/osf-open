@@ -153,6 +153,73 @@ class ProviderChecks(unittest.TestCase):
         self.assertEqual(checks["kyoto"], "skipped_upstream")
         self.assertEqual(checks["api_kit"], "passed")
 
+    def test_throttle_deadlines_survive_wrapped_provider_errors_and_hold_only_shared_hosts(self):
+        from urllib.error import HTTPError
+        def wrapped(cls, seconds):
+            try:
+                try:
+                    raise HTTPError("sensitive", 429, "sensitive", {"Retry-After": seconds}, None)
+                except HTTPError:
+                    raise cls("Provider HTTP 429; sensitive") from None
+            except cls as exc:
+                return exc
+        self.index.side_effect = wrapped(qa.institutions.AdapterError, "Thu, 01 Jan 2099 00:00:00 GMT")
+        self.graph.side_effect = wrapped(qa.openaire.AdapterError, "14400")
+        self.zenodo.side_effect = wrapped(qa.zenodo.AdapterError, "7200")
+        first = self.report(1)
+        deadlines = first["retry_not_before"]
+        self.assertEqual(set(deadlines), {"utokyo", "openaire", "zenodo"})
+        self.assertEqual(deadlines["utokyo"], "2099-01-01T00:00:00+00:00")
+        self.assertEqual(first["live"]["kyoto"], "skipped_upstream")
+        self.assertEqual(first["live"]["eu"], "http_429")
+        for label, delay in (("openaire", 14400), ("zenodo", 7200)):
+            self.assertGreaterEqual((qa.datetime.fromisoformat(deadlines[label]) -
+                                     qa.datetime.fromisoformat(first["checked_at"])).total_seconds(), delay - 2)
+        held = self.report(1, ["--zenodo-not-before", deadlines["zenodo"],
+                               "--openalex-not-before", deadlines["utokyo"],
+                               "--openaire-not-before", deadlines["openaire"]])
+        for label in ("utokyo", "kyoto", "openaire", "zenodo", "eu"):
+            self.assertEqual(held["live"][label], "skipped_cooldown")
+            original = {"kyoto": "utokyo", "eu": "zenodo"}.get(label, label)
+            self.assertEqual(held["retry_not_before"][label], deadlines[original])
+        self.assertEqual(held["live"]["api_kit"], "passed")
+        for mock in (self.index, self.graph, self.zenodo):
+            mock.assert_called_once()
+        self.index.side_effect = indexed_work
+        self.graph.side_effect = self.zenodo.side_effect = None
+        self.assertEqual(self.report(0, ["--openalex-not-before", "2020-01-01T00:00:00Z"])
+                         ["live"]["kyoto"], "passed")
+
+    def test_pku_worker_deadline_is_validated_and_skips_only_the_restricted_citation(self):
+        kit = self.kit.return_value
+        due = "2099-01-01T00:00:00+00:00"
+        self.kit.side_effect = [kit, SimpleNamespace(returncode=1, stdout=("http_429 " + due).encode()),
+                                kit, kit, SimpleNamespace(returncode=0, stdout=b"passed"),
+                                kit, SimpleNamespace(returncode=1, stdout=b"http_429 sensitive")]
+        first = self.report(1, ["--pku"])
+        self.assertEqual(first["live"]["pku"], "http_429")
+        self.assertEqual(first["retry_not_before"], {"pku": due})
+        held = self.report(1, ["--pku", "--pku-not-before", due])
+        self.assertEqual(held["live"]["pku"], "skipped_cooldown")
+        self.assertEqual(held["retry_not_before"], {"pku": due})
+        self.assertEqual(held["live"]["utokyo"], "passed")
+        self.assertEqual(self.kit.call_count, 3)
+        self.assertEqual(self.report(0, ["--pku"])["live"]["pku"], "passed")
+        self.assertEqual(self.report(1, ["--pku"])["live"]["pku"], "failed_adapter")
+
+    def test_kit_deferred_response_is_not_lost_across_process_boundary(self):
+        self.kit.return_value = SimpleNamespace(returncode=2,
+            stderr=b"OSF rate limit reached. Retry after 14400 seconds.\n")
+        first = self.report(1)
+        self.assertEqual(first["live"]["api_kit"], "http_429")
+        self.assertEqual(first["live"]["openosf_files"], "skipped_upstream")
+        deadline = first["retry_not_before"]["api_kit"]
+        self.assertGreaterEqual((qa.datetime.fromisoformat(deadline) -
+                                 qa.datetime.fromisoformat(first["checked_at"])).total_seconds(), 14398)
+        self.assertEqual(self.report(1, ["--osf-not-before", deadline])["live"]["api_kit"], "skipped_cooldown")
+        self.kit.assert_called_once()
+        self.files.assert_not_called()
+
     def test_challenge_and_kit_error_stop_sibling_calls(self):
         self.index.side_effect = qa.institutions.AdapterError("Not JSON; possible access challenge")
         self.kit.return_value = SimpleNamespace(returncode=2, stderr=b"OSF rate limit reached. sensitive")
@@ -185,6 +252,7 @@ class ProviderChecks(unittest.TestCase):
         self.assertGreaterEqual((qa.datetime.fromisoformat(deadline) -
                                  qa.datetime.fromisoformat(first["checked_at"])).total_seconds(), 14398)
         held = self.report(1, ["--osf-not-before", deadline])
+        self.assertEqual(held["retry_not_before"], {"api_kit": deadline, "openosf_files": deadline})
         self.assertEqual(held["live"]["api_kit"], "skipped_cooldown")
         self.assertEqual(held["live"]["openosf_files"], "skipped_cooldown")
         self.assertEqual(held["live"]["kyoto"], "passed")

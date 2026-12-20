@@ -193,6 +193,24 @@ class PublicTests(unittest.TestCase):
                         api.fetch("project", "abc12")
                     self.assertTrue(bad.closed)
 
+    def test_public_kit_throttle_exposes_only_a_valid_delay_and_allows_a_later_read(self):
+        api = adapter(ledger=False)
+        for delay in ("14400", "Thu, 01 Jan 2099 00:00:00 GMT", "sensitive"):
+            with self.subTest(delay=delay), patch.object(api._http, "open") as get:
+                get.side_effect = [HTTPError("redacted", 429, "redacted", {"Retry-After": delay}, None),
+                                   reply(record("nodes", "abc12"))]
+                with self.assertRaises(api.OSFError) as err:
+                    api.fetch("project", "abc12")
+                get.assert_called_once()
+                message = str(err.exception)
+                self.assertNotIn("redacted", message)
+                if delay == "sensitive":
+                    self.assertEqual(message, "OSF rate limit reached. Please try again later.")
+                else:
+                    self.assertRegex(message, r"^OSF rate limit reached\. Retry after [0-9]+ seconds\.$")
+                    self.assertGreaterEqual(int(message.split()[-2]), 14400)
+                self.assertEqual(api.fetch("project", "abc12")["id"], "abc12")
+
     @patch("time.sleep")
     def test_K05_rate_limits_and_timeout_do_not_leak(self, sleep):
         for ledger in (True, False):
