@@ -1,0 +1,50 @@
+name: Institutional Finder one-time live QA
+on:
+  push:
+    branches: [qa/institutional-finders-live-20261220]
+    paths:
+      - 'institutional-finders/live_smoke.py'
+      - '.github/workflows/institutional-finders-live-qa.yml'
+permissions: {}
+concurrency:
+  group: institutional-finder-live-20261220
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [caltechdata, yale-dataverse, ucla-dataverse]
+    steps:
+      - name: Check out exact public branch commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Offline regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then export PATH="$bin:$PATH"; break; fi
+          done
+          cd institutional-finders
+          python3 -m unittest -v test_candidates
+      - name: Public API and excluded QA receipt
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then export PATH="$bin:$PATH"; break; fi
+          done
+          node --version
+          cd institutional-finders
+          timeout 70s python3 -u live_smoke.py "$PROFILE"
