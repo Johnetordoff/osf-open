@@ -26,6 +26,19 @@
     "receipt_sha256": "e24c267a68abf97fc2b58930bfb4c6cdb494d825dc819d0e33562d7b34d7d894"
   },
   {
+    "key": "und",
+    "campus_key": "154",
+    "name": "io.github.Johnetordoff/finder-for-und-scholarly-commons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://commons.und.edu/theses/16",
+    "record_id": "oai:commons.und.edu:theses-1015",
+    "manifest_sha256": "1fac5f2a66d81ad92551e10f25b19b6531fe4c68bcf2b1f5af94dc70e4bc7cb7",
+    "receipt_sha256": "5abd23aec4a0567d369fbfe1148ff7865147d3ed592e8901de0890b0d6cf7f91"
+  },
+  {
     "key": "usf",
     "campus_key": "164",
     "name": "io.github.Johnetordoff/finder-for-usf-digital-commons",
