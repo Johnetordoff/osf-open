@@ -19,6 +19,16 @@ class Utilities(unittest.TestCase):
         self.assertEqual(utils.norm_remote_path("."), "")
         self.assertEqual(utils.safe_remote("a/./b"), "a/b")
 
+    def test_root_marker_is_explicit_and_preserves_path_checks(self):
+        name = "/π//./café%20雪.csv"
+        with self.assertRaises(ValueError):
+            utils.safe_remote(name)
+        self.assertEqual(utils.safe_remote(name, allow_root_marker=True), "π/café%20雪.csv")
+        for invalid in ("//a", "/", ".", "../a", "/a/%252f", "/%2543%253afoo", "/%25252520",
+                        *(f"/a{chr(n)}b" for n in [*range(32), 127])):
+            with self.subTest(path=invalid), self.assertRaises(ValueError):
+                utils.safe_remote(invalid, allow_root_marker=True)
+
     def test_paths(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

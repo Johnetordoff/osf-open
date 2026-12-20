@@ -9,12 +9,14 @@ from urllib.parse import unquote
 
 KNOWN_PROVIDERS = ["osfstorage", "github", "figshare", "googledrive", "owncloud"]
 _DEVICE = re.compile(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)", re.I)
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+_DRIVE = re.compile(r"^[a-zA-Z]:")
 
 
 def _check(segment):
-    if segment in {"..", "."} or any(ord(c) < 32 or ord(c) == 127 for c in segment):
+    if segment in {"..", "."} or _CONTROL.search(segment):
         raise ValueError("Unsafe path segment")
-    if "\\" in segment or "/" in segment or re.match(r"^[a-zA-Z]:", segment):
+    if "\\" in segment or "/" in segment or _DRIVE.match(segment):
         raise ValueError("Use relative POSIX paths")
 
 
@@ -29,22 +31,24 @@ def norm_remote_path(path):
             continue
         _check(part)
         # Do not silently convert a literal encoded filename into a different path.
-        value = part
-        for _ in range(4):
-            decoded = unquote(value)
-            if decoded == value:
-                break
-            _check(decoded)
-            value = decoded
-        else:
-            raise ValueError("Excessive path encoding")
+        if "%" in part:
+            value = part
+            for _ in range(4):
+                decoded = unquote(value)
+                if decoded == value:
+                    break
+                _check(decoded)
+                value = decoded
+            else:
+                raise ValueError("Excessive path encoding")
         pieces.append(part)
     return "/".join(pieces)
 
 
-def safe_remote(path):
-    """Validate a nonempty relative path received from an untrusted provider."""
-    if os.fspath(path).startswith("/"):
+def safe_remote(path, *, allow_root_marker=False):
+    """Require a name. Only OSF remote paths may use a single leading slash."""
+    path = os.fspath(path)
+    if not allow_root_marker and path.startswith("/"):
         raise ValueError("Unexpected absolute path")
     result = norm_remote_path(path)
     if not result:

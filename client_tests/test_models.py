@@ -8,6 +8,7 @@ import io
 import unittest
 from copy import deepcopy
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from openosf.api import OSF
 from openosf.models import (File, Folder, Project, Storage, IndeterminateWrite,
@@ -247,6 +248,44 @@ class Models(unittest.TestCase):
         with self.assertRaises(FolderExistsException):
             self.store.create_folder("x")
 
+    def test_only_skippable_uploads_need_a_local_md5(self):
+        with patch("openosf.models.hashlib.md5", side_effect=AssertionError("Unused MD5")):
+            self.store.create_file("a", io.BytesIO(b"first"))
+            self.store.create_file("a", io.BytesIO(b"second"), force=True, update=True)
+            self.store.resolve("a").update(io.BytesIO(b"third"))
+        self.assertEqual(self.mock.data["get/a"], b"third")
+
+        # Legacy metadata can still avoid a redundant PUT, even for a pipe.
+        md5 = hashlib.md5(b"third", usedforsecurity=False).hexdigest()
+        self.mock._item("/a")["attributes"]["extra"]["hashes"] = {"md5": md5}
+        self.mock.calls.clear()
+        self.store.create_file("a", SimpleNamespace(read=io.BytesIO(b"third").read), update=True)
+        self.assertEqual(self.store.last_action, "skipped")
+        self.assertEqual(self.mock.calls, [("GET", "ls/")])
+
+    def test_upload_readback_hashes_once_and_checks_both_digests(self):
+        row = resource("/a")
+        hashes = row["attributes"]["extra"]["hashes"]
+        source = SimpleNamespace(size=4, digests=hashes.copy())
+        hashes.clear()
+        item = File(row, self.mock)
+        self.mock.data["get/a"] = b"data"
+        with patch("openosf.models.hashlib.sha256", wraps=hashlib.sha256) as sha256:
+            self.assertTrue(item._matches(source, verify=True))
+            self.assertEqual(sha256.call_count, 1)
+        self.assertEqual(item.last_sha256, source.digests["sha256"])
+
+        # Matching remote MD5 alone does not verify the intended upload.
+        self.mock.data["get/a"] = b"oops"
+        row["attributes"]["extra"]["hashes"] = {
+            "md5": hashlib.md5(b"oops", usedforsecurity=False).hexdigest()}
+        item = File(row, self.mock)
+        self.assertFalse(item._matches(source, verify=True))
+        self.mock.data["get/a"] = b"data"
+        with self.assertRaises(IntegrityError):
+            item._matches(source, verify=True)
+        self.assertIsNone(item.last_sha256)
+
     def test_W12(self):
         self.mock.fault="lost"
         with self.assertRaises(IndeterminateWrite):
@@ -296,7 +335,7 @@ class Models(unittest.TestCase):
         self.mock.data["get/blob"] = payload
         with self.assertRaises(ValueError):
             f.write_to(io.StringIO())
-        f.write_to(io.BytesIO())
+        self.assertIsNone(f.write_to(io.BytesIO()))
         self.assertEqual(f.last_sha256, hashlib.sha256(payload).hexdigest())
         self.mock.data["get/blob"] = b"oops"
         with self.assertRaises(IntegrityError):
@@ -415,7 +454,8 @@ class Models(unittest.TestCase):
 
                 self.mock.get = read
                 target = io.BytesIO(b"da")
-                f.resume_to(target, etag='W/"v1"' if reason=="weak" else '"v1"')
+                etag = 'W/"v1"' if reason == "weak" else '"v1"'
+                self.assertIsNone(f.resume_to(target, etag=etag))
                 self.assertEqual(target.getvalue(), b"data")
                 self.assertEqual(f.last_sha256, hashlib.sha256(b"data").hexdigest())
                 self.assertEqual(len(requests), 1 if reason in ("valid","full","weak") else 2)

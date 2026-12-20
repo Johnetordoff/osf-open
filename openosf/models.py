@@ -236,6 +236,15 @@ def copyfileobj(fsrc, fdst, total, length=16384):
         raise IntegrityError("Incomplete byte stream.")
 
 
+def _copy_hashed(source, sink, *, include_md5):
+    """Copy or discard bytes while computing the required digests in one pass."""
+    digests = [hashlib.sha256()]
+    if include_md5:
+        digests.append(hashlib.md5(usedforsecurity=False))
+    size = _copy(source, sink, 256 * 1024, *digests)
+    return size, {digest.name: digest.hexdigest() for digest in digests}
+
+
 @dataclass
 class _Source:
     stream: object
@@ -244,7 +253,7 @@ class _Source:
 
 
 @contextmanager
-def _source(fp):
+def _source(fp, *, include_md5=False):
     """Hash from the current position. Spool only non-seekable sources."""
     _binary(fp)
     try:
@@ -255,12 +264,10 @@ def _source(fp):
     else:
         spool = None
     try:
-        sha = hashlib.sha256()
-        md5 = hashlib.md5(usedforsecurity=False)
-        size = _copy(fp, spool, 256 * 1024, sha, md5)
+        size, digests = _copy_hashed(fp, spool, include_md5=include_md5)
         stream = fp if spool is None else spool
         stream.seek(start)
-        yield _Source(stream, size, {"sha256": sha.hexdigest(), "md5": md5.hexdigest()})
+        yield _Source(stream, size, digests)
     finally:
         if spool is not None:
             spool.close()
@@ -375,15 +382,6 @@ class _Entry(OSFCore):
         return url
 
 
-class _HashSink:
-    def __init__(self):
-        self.sha = hashlib.sha256()
-
-    def write(self, chunk):
-        self.sha.update(chunk)
-        return len(chunk)
-
-
 class File(_Entry):
     last_sha256 = None
     last_etag = None
@@ -434,24 +432,23 @@ class File(_Entry):
 
     def write_to(self, fp):
         """Write and verify bytes, leaving caller-owned streams open."""
+        self._download_into(fp)
+
+    def _download_into(self, fp):
+        """Return the computed SHA-256, discarding bytes if no sink was supplied."""
         self.last_sha256 = None
         self.last_etag = None
-        _binary(fp)
+        if fp is not None:
+            _binary(fp)
         self._check_session()
-        self._receive(self._get(self.download, stream=True), fp)
-
-    def _receive(self, response, fp):
+        response = self._get(self.download, stream=True)
         try:
-            self._receive_full(response, fp)
+            return self._receive_full(response, fp)
         finally:
             _close(response)
 
     def _receive_full(self, response, fp):
         algorithm, expected = self._digest()
-        sha256 = hashlib.sha256()
-        digests = [sha256]
-        if algorithm == "md5":
-            digests.append(hashlib.md5(usedforsecurity=False))
         _expect(response, 200)
         headers = {k.lower(): v for k, v in response.headers.items()}
         tag = headers.get("etag", "")
@@ -471,13 +468,14 @@ class File(_Entry):
             raise IntegrityError("Unsupported file encoding.")
         if size is not None and not re.fullmatch("[0-9]{1,24}", str(size)):
             raise IntegrityError("Invalid response length.")
-        actual = _copy(body, fp, 256 * 1024, *digests)
+        actual, digests = _copy_hashed(body, fp, include_md5=algorithm == "md5")
         if ((self.size is not None and actual != self.size)
                 or (size is not None and actual != int(size))):
             raise IntegrityError("Download size mismatch.")
-        if expected and digests[-1].hexdigest() != expected:
+        if expected and digests[algorithm] != expected:
             raise IntegrityError("Download checksum mismatch.")
-        self.last_sha256 = sha256.hexdigest()
+        self.last_sha256 = digests["sha256"]
+        return digests["sha256"]
 
     def resume_to(self, fp, *, etag):
         """Resume into an isolated, seekable binary partial, never a final file.
@@ -505,7 +503,8 @@ class File(_Entry):
                 if status == 200:
                     fp.seek(0)
                     fp.truncate()
-                    return self._receive_full(response, fp)
+                    self._receive_full(response, fp)
+                    return
                 if status not in (206, 416):
                     _expect(response, 206)
                 headers = {k.lower(): v for k, v in response.headers.items()}
@@ -544,9 +543,7 @@ class File(_Entry):
             return source.digests[name] == digest
         if not verify:
             return False
-        sink = _HashSink()
-        self.write_to(sink)
-        return sink.sha.hexdigest() == source.digests["sha256"]
+        return self._download_into(None) == source.digests["sha256"]
 
     def _fresh(self):
         if self._endpoint:
@@ -815,7 +812,8 @@ class Storage(_Entry, ContainerMixin):
         self._check_session()
         if hasattr(self.session, "require_write"):
             self.session.require_write(self.node)
-        with _source(fp) as source:
+        # Only an update that can skip an existing file consults its legacy MD5.
+        with _source(fp, include_md5=update and not force) as source:
             parent = self._descend(segments, create=True)
             existing = parent._find(name)
             if existing is not None:
