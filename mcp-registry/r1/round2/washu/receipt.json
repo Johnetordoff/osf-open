@@ -1,0 +1,315 @@
+{
+  "key": "washu",
+  "campus_key": "181",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/washu/mcp",
+  "query": "of",
+  "locale": "ru",
+  "started_utc": "2026-12-20T15:30:14Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T15:30:14Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-washu-scholarly-repository",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T15:30:18Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T15:30:21Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of WashU School of Law Dissertations Finder for matching public titles. The response shows matchedOnPage, hasMoreOnPage and nextOffset. Repeat with the same query and incoming continuation, using nextOffset as offset, to see additional matches in that page. Advance via the returned continuation only after finishing that page. Each request rereads one source page. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99,
+                    "default": 0
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 5
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within WashU School of Law Dissertations Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "ru"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T15:30:25Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"ru\",\"source\":\"WashU School of Law Dissertations Finder\",\"collection\":\"law_etds\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":100,\"count\":5,\"records\":[{\"id\":\"oai:repository.library.washu.edu:law_etds-1001\",\"title\":\"International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues\",\"url\":\"https://repository.library.washu.edu/law_etds/2\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:repository.library.washu.edu:law_etds-1012\",\"title\":\"The Twilight Zone of International Refugee Law: The Problems of North Korean Escapees\",\"url\":\"https://repository.library.washu.edu/law_etds/13\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:repository.library.washu.edu:law_etds-1000\",\"title\":\"The Interface Between Intellectual Property Law and Competition: A New Commercial Law for a Balanced Use of Information in Korea\",\"url\":\"https://repository.library.washu.edu/law_etds/1\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:repository.library.washu.edu:law_etds-1004\",\"title\":\"The New Partnership for Africa's Development and the Africa Peer Review Mechanism: A Means of Good Goverance and Development?: the Ghana Case\",\"url\":\"https://repository.library.washu.edu/law_etds/5\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:repository.library.washu.edu:law_etds-1007\",\"title\":\"The Impact of International Investment Regulations on the Kuwaiti New Law of Foreign Direct Investment\",\"url\":\"https://repository.library.washu.edu/law_etds/8\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"matchedOnPage\":70,\"hasMoreOnPage\":true,\"nextOffset\":5,\"hasNextSourcePage\":true,\"continuation\":null,\"notice\":\"Проверяется одна страница (до 100 записей). Могут быть другие страницы. Только метаданные; проверьте источник.\",\"privacy\":\"Используйте только публичные ключевые слова, без конфиденциальных данных.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "ru",
+            "source": "WashU School of Law Dissertations Finder",
+            "collection": "law_etds",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 100,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1001",
+                "title": "International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues",
+                "url": "https://repository.library.washu.edu/law_etds/2",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1012",
+                "title": "The Twilight Zone of International Refugee Law: The Problems of North Korean Escapees",
+                "url": "https://repository.library.washu.edu/law_etds/13",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1000",
+                "title": "The Interface Between Intellectual Property Law and Competition: A New Commercial Law for a Balanced Use of Information in Korea",
+                "url": "https://repository.library.washu.edu/law_etds/1",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1004",
+                "title": "The New Partnership for Africa's Development and the Africa Peer Review Mechanism: A Means of Good Goverance and Development?: the Ghana Case",
+                "url": "https://repository.library.washu.edu/law_etds/5",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1007",
+                "title": "The Impact of International Investment Regulations on the Kuwaiti New Law of Foreign Direct Investment",
+                "url": "https://repository.library.washu.edu/law_etds/8",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "matchedOnPage": 70,
+            "hasMoreOnPage": true,
+            "nextOffset": 5,
+            "hasNextSourcePage": true,
+            "continuation": null,
+            "notice": "Проверяется одна страница (до 100 записей). Могут быть другие страницы. Только метаданные; проверьте источник.",
+            "privacy": "Используйте только публичные ключевые слова, без конфиденциальных данных."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:repository.library.washu.edu:law_etds-1001",
+            "locale": "ru"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T15:30:34Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"ru\",\"source\":\"WashU School of Law Dissertations Finder\",\"collection\":\"law_etds\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:repository.library.washu.edu:law_etds-1001\",\"title\":\"International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues\",\"url\":\"https://repository.library.washu.edu/law_etds/2\",\"source\":\"Washington University in St Louis\",\"collection\":\"law_etds\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Проверяется одна страница (до 100 записей). Могут быть другие страницы. Только метаданные; проверьте источник.\",\"privacy\":\"Используйте только публичные ключевые слова, без конфиденциальных данных.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "ru",
+            "source": "WashU School of Law Dissertations Finder",
+            "collection": "law_etds",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:repository.library.washu.edu:law_etds-1001",
+                "title": "International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues",
+                "url": "https://repository.library.washu.edu/law_etds/2",
+                "source": "Washington University in St Louis",
+                "collection": "law_etds",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Проверяется одна страница (до 100 записей). Могут быть другие страницы. Только метаданные; проверьте источник.",
+            "privacy": "Используйте только публичные ключевые слова, без конфиденциальных данных."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:repository.library.washu.edu:law_etds-1001",
+    "title": "International Standards for Protection of Geographical Indications: Focusing on Two Outstanding Issues",
+    "url": "https://repository.library.washu.edu/law_etds/2",
+    "source": "Washington University in St Louis",
+    "collection": "law_etds",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 200,
+    "url": "https://repository.library.washu.edu/law_etds/2",
+    "resolved_url": "https://repository.library.washu.edu/law_etds/2/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "note": "No continuation supplied by source.",
+  "finished_utc": "2026-12-20T15:30:47Z"
+}
