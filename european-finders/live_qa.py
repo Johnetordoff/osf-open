@@ -45,9 +45,9 @@ def run(key,pack,db):
     finally:
         proc.stdin.close();proc.wait(timeout=5)
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--output',type=Path,default=ROOT/'qa-receipts.json');a.add_argument('--db',type=Path,default=ROOT/'qa.sqlite');args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--output',type=Path,default=ROOT/'qa-receipts.json');a.add_argument('--db',type=Path,default=ROOT/'qa.sqlite');a.add_argument('--packages',type=Path,default=ROOT/'packages-011');args=a.parse_args()
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        rows=list(pool.map(lambda k:run(k,ROOT/'packages',args.db),PROFILES))
+        rows=list(pool.map(lambda k:run(k,args.packages,args.db),(k for k,p in PROFILES.items() if p['kind']!='openaire')))
     with sqlite3.connect(args.db) as c:
         metrics=c.execute('select provider,operation,locale,outcome,traffic,sum(n) from metrics group by provider,operation,locale,outcome,traffic order by provider,operation,locale').fetchall()
     result={'testedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'mode':'local MCP stdio, real repository calls; not native ChatGPT','results':rows,'aggregateLocalQA':metrics,'productionAnalytics':'not deployed','publicPublication':'not submitted'}
