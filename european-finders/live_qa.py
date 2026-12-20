@@ -19,7 +19,7 @@ def run(key,pack,db):
         hello=call('initialize',{'protocolVersion':'2025-03-26'});result['protocol']=hello['serverInfo']['version'];assert len(call('tools/list',{})['tools'])==2
         # The four OAI providers have bounded one-page coverage, not full search.
         # These are public words from the first previously observed repository citation.
-        recent={'amsterdam':'voriconazole','heidelberg':'Somatotope','milan':'Sarcopenia','leiden':'retirees'}
+        recent={'amsterdam':'voriconazole','heidelberg':'Somatotope','milan':'Sarcopenia','leiden':'ageism'}
         first=None
         if p.get('hold'):
             r=tool('search',{'query':'climate','locale':'en'});result['hold']=r.get('error')
@@ -34,7 +34,7 @@ def run(key,pack,db):
                 # For OAI use one fetch, and test remaining label-only separately offline.
                 time.sleep(2.1)
                 if p['kind']=='oai': break
-            if first:
+            if first and not any(v['outcome'].startswith('http_') or v['outcome'] in ('provider_cooldown','provider_hold','network') for v in result['locales'].values()):
                 row,loc=first;r=tool('record',{'id':row['id'],'locale':loc})
                 if 'error' in r: result['record']={'outcome':r['error']}
                 else: result['record']={'outcome':'match' if r['data']['id']==row['id'] and r['data']['title']==row['title'] else 'mismatch','id':row['id'],'title':row['title'],'url':row['recordURL']}
