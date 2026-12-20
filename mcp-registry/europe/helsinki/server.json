@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-helsinki",
+  "title": "Finder for Helsinki Helda",
+  "description": "Read-only public Helsinki Helda metadata search and exact lookup.",
+  "version": "0.3.0",
+  "websiteUrl": "https://openscholarshipframework.org/finders/europe/helsinki/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/helsinki/mcp"
+    }
+  ]
+}
