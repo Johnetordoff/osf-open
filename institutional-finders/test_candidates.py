@@ -9,6 +9,7 @@ class Candidates(unittest.TestCase):
     def test_each_generated_plugin(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(build(tmp),len(PROFILES))
+            self.assertIn("northwestern-prism", PROFILES)
             for key,p in PROFILES.items():
                 with self.subTest(key=key):
                     root=Path(tmp)/p["slug"]
@@ -33,6 +34,7 @@ class Candidates(unittest.TestCase):
                     self.assertEqual(rows[3]["result"]["structuredContent"]["records"][0]["title"],"Synthetic institutional citation")
                     actual=rows[4]["result"]["structuredContent"]["record"]
                     self.assertEqual(actual["id"],record)
+                    self.assertTrue(actual["doi"].lower().startswith(p["prefix"] + "/"))
                     self.assertIsNone(actual["authorCount"])
                     self.assertEqual(out.stderr.strip(), "fixture_requests=4")
                     if p["kind"]=="dataverse":
@@ -119,6 +121,18 @@ class Candidates(unittest.TestCase):
                           ("record", dict(id="10.9999/OTHER/12345")),
                           ("record", dict(id=p["example"], extra=True))]
                 self.assertTrue(all(r["isError"] for r in self.exercise(p, calls, 0)))
+
+    def test_invenio_institutional_doi_isolation(self):
+        for key, p in PROFILES.items():
+            if p["kind"] != "invenio":
+                continue
+            with self.subTest(profile=key):
+                calls = [("record", dict(id=identifier)) for identifier in ("wrong-scope", "abcde-fghij")]
+                foreign, own = self.exercise(p, calls, 2)
+                self.assertTrue(foreign["isError"])
+                record = own["structuredContent"]["record"]
+                self.assertEqual(record["doi"], p["prefix"] + "/fixture")
+                self.assertEqual(record["url"], p["origin"] + "/records/abcde-fghij")
 
     def test_network_failures_and_cooldown(self):
         for key, p in PROFILES.items():
