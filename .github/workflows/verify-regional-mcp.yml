@@ -1,0 +1,32 @@
+name: Verify regional MCP Registry listings
+on:
+  push:
+    branches: [regional-mcp-registry-2026-12-20]
+    paths: ['.github/workflows/verify-regional-mcp.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/regional-mcp-registry-2026-12-20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read back only, no publication or login
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://raw.githubusercontent.com/Johnetordoff/osf-open/2bfbf22cf6066025764bc4613149cc6375a77417/mcp-registry/regional/qualified.json' -o qualified.json
+          failed=0
+          for key in $(jq -r '.[].key' qualified.json); do
+            name=$(jq -er --arg k "$key" '.[]|select(.key==$k)|.manifest.name' qualified.json)
+            url=$(jq -er --arg k "$key" '.[]|select(.key==$k)|.manifest.remotes[0].url' qualified.json)
+            ok=0
+            for attempt in 1 2 3; do
+              if curl --get --fail --silent --show-error --max-time 25 --data-urlencode "search=$name" --data-urlencode 'version=1.0.0' 'https://registry.modelcontextprotocol.io/v0.1/servers' > result.json && jq -e --arg n "$name" --arg u "$url" 'any(.servers[]; .server.name==$n and .server.version=="1.0.0" and .server.remotes[0].url==$u and ._meta["io.modelcontextprotocol.registry/official"].status=="active")' result.json >/dev/null; then
+                echo "VERIFIED ACTIVE $key $name 1.0.0"
+                ok=1; break
+              fi
+              if [ "$attempt" != 3 ]; then sleep 5; fi
+            done
+            if [ "$ok" != 1 ]; then echo "NOT VERIFIED $key"; failed=1; fi
+          done
+          exit "$failed"
