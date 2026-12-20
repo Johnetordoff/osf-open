@@ -1,4 +1,4 @@
-<img src="assets/icon.png" width="76" alt="">
+<img src="marketing/finder-logos/master.png" width="76" alt="">
 
 # OSF Open
 
