@@ -1,0 +1,28 @@
+[
+  {
+    "key": "uri",
+    "campus_key": "161",
+    "name": "io.github.Johnetordoff/finder-for-uri-digitalcommons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.uri.edu/ma_etds/1",
+    "record_id": "oai:digitalcommons.uri.edu:ma_etds-1000",
+    "manifest_sha256": "a9eea2789d75f2b147757cb5f8e9118afa90396e58b3fced06de6a8c555f4a4b",
+    "receipt_sha256": "deb6e8bce55f2c597e18493b1770a8b2ac36c0f303f0e1eea0c4240d493d17a9"
+  },
+  {
+    "key": "washu",
+    "campus_key": "181",
+    "name": "io.github.Johnetordoff/finder-for-washu-scholarly-repository",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://repository.library.washu.edu/law_etds/2",
+    "record_id": "oai:repository.library.washu.edu:law_etds-1001",
+    "manifest_sha256": "4012cbe584cc0e5ba645d34a561a54f9f71c604b70cd93206943d177a7a4d7d5",
+    "receipt_sha256": "81339e53e3fdfdae0933904db5f09186c7f4a9f9a3555b4abb5342738b9041a7"
+  }
+]
