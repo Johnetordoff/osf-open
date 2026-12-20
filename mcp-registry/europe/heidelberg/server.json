@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-heidelberg",
+  "title": "Finder for Heidelberg heiDOK",
+  "description": "Public Heidelberg heiDOK metadata via source-scoped OpenAIRE index; read-only.",
+  "version": "0.3.0",
+  "websiteUrl": "https://openscholarshipframework.org/finders/europe/heidelberg/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/heidelberg/mcp"
+    }
+  ]
+}
