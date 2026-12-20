@@ -2,11 +2,13 @@
 
 # Finder for Figshare
 
-*Trace research outputs to the source.*
+*Find and cite research outputs.*
 
 Find public articles and datasets, then inspect a particular published record or version for a DOI, authors, date, type, license and available file metadata.
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+
+**Development candidate 1.1.0:** the expanded tools, local draft editing and optional record refresh below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
 
 **Source:** Figshare public Article API · **Access:** public metadata, read-only · **Cost:** free independent software
 
@@ -21,8 +23,12 @@ These are example prompts, not saved search results. If a record is unavailable,
 ## A research workflow
 
 1. **Discover:** search the public index with a focused keyword or phrase.
-2. **Inspect:** copy an exact identifier from a result into the record lookup. A bare article ID requests the current record. An ID with a .v suffix requests that specific version. Record lookup reports up to 25 file names and sizes if available, and flags confidential, embargoed or unreported files.
+2. **Inspect:** copy an exact identifier from a result into the record lookup. Use a bare article ID for the current record. If a link ends in two ambiguous numbers, use an explicit ID such as `7504448.v3`. An ID with a .v suffix requests that specific version. Record lookup reports up to 25 file names and sizes if available, and flags confidential, embargoed or unreported files.
 3. **Cite:** report the title, creators, source link, DOI, version and publication date where available. Flag missing fields and partial author or file lists.
+
+## Reading search results
+
+Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
 
 ## Tool reference
 
@@ -30,6 +36,9 @@ These are example prompts, not saved search results. If a record is unavailable,
 | --- | --- | --- |
 | `figshare_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
 | `figshare_record` | `id` (required) | Detailed public metadata for one record |
+| `figshare_cite` | `id` (required), `format` (`json`, `apa`, `bibtex`, `ris`, default `json`) | Structured metadata or formatted citation with warnings |
+| `figshare_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
+| `figshare_edit_draft` | `id`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
 
 Example search arguments:
 
@@ -50,6 +59,34 @@ Example record arguments:
 ```
 
 Keep the same page size and query for later pages. A full page does not establish the total number of matches.
+
+## Build a citation and compare evidence
+
+Ask for `json` to check the reported metadata, `apa` for a formatted draft, or `bibtex` or `ris` for import. A missing title or incomplete creator list prevents import. Check the warnings and open the original record before citing.
+
+## Preview a correction
+
+Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+
+The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
+
+Example preview arguments:
+
+```json
+{
+  "id": "7504448.v3",
+  "changes": {
+    "title": "Proposed citation title",
+    "notes": "Verify this title against the source before citing."
+  }
+}
+```
+
+To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
+
+## Faster repeated record workflows
+
+Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 

@@ -1,6 +1,6 @@
 {
   "name": "finder-for-harvard-dataverse",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
   "author": {
     "name": "John Tordoff"
