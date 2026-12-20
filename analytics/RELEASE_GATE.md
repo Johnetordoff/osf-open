@@ -142,3 +142,7 @@ result before starting other checks, including when the runner exits nonzero.
 A corrected registration must match the exact record, type and canonical API
 URL, have a nonempty title, be unwithdrawn and agree with the text result.
 Only a separate approved native test can establish native client recovery.
+
+
+## Finder branding gate (2026-12-20)
+Every existing and new Finder must meet the [50/50 green-and-silver owl standard](../marketing/finder-logos/README.md). For packaged builds run the static branding check against the actual release package before publication. For App-backed editions independently verify the actual presentation in the authorized app/publisher editor; source or package approval is not a substitute. An unreviewed or mismatched icon blocks release. Preserve previously published immutable releases and all existing analytics, privacy, native QA, and approval gates.
