@@ -1,6 +1,6 @@
 # Institutional Finder development cohort (22 products)
 
-The owner-approved queue is in QUEUE.md. Three candidates have a shared bounded public metadata MCP runtime, with separate tool namespaces, fixed repository origins, independently generated manifests and skills. The other 19 are research/adapter backlog entries, not implemented releases.
+The owner-approved queue is in QUEUE.md. Three candidates have a shared bounded public metadata MCP runtime, with separate tool namespaces, fixed repository origins, independently generated manifests and skills. The other 19 queue entries have no direct API adapter here. Nine of the 22 entries overlap the earlier university cohort. CaltechDATA is one product with an additional adapter. See the reconciliation in [QUEUE.md](QUEUE.md) before counting products.
 
 ## Build and offline verification
 
@@ -9,7 +9,13 @@ From this directory, using Python 3.12+ and Node 22+:
     python build.py /tmp/institutional-finder-dev
     python -m unittest -v test_candidates
 
-The fixture test generates and launches each distinct local MCP entry point, exercises initialize/tools/list, public search and exact record, cross-origin/secret/unknown-tool rejection, mismatched identity and unpublished results. It does not contact a repository.
+Five offline tests cover the queue, generated tools, privacy, pagination and provider failures for each candidate. The harness launches each local MCP entry point with a simulated clock and a fetch stub. It checks that 15 invalid inputs per profile make zero provider requests, uses different records on page two, and checks 429 cooldowns, redirects, oversized responses, unpublished records and mismatched identifiers.
+
+## Interpreting results
+
+- Search returns verified records plus the page's `count`, `omittedCount` and `warnings`. The latter two describe entries dropped for invalid metadata, duplicate identity or repository mismatch. A nonempty page with no verifiable entries raises an error. A genuinely empty page returns an empty result list.
+- `reportedTotal` is the provider's count before filtering. `totalIsExact` indicates whether the reported value is exact. A lower bound can establish that more results exist. It cannot establish that you reached the last page. A null `hasMore` means the next page remains unknown.
+- Dataverse searches explicitly request published datasets and exact lookups require a released version matching the requested DOI. CaltechDATA requires a published public record and the configured DOI scope. Missing creator counts and file restrictions stay unknown. Only the source can confirm the terms of reuse.
 
 ## Sources and qualification
 

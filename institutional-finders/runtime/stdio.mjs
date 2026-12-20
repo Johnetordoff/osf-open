@@ -1,4 +1,5 @@
 // Local stdio transport. One bounded JSON-RPC message per line.
+import {once} from 'node:events';
 import {createInterface} from 'node:readline';
 for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
   let out;
@@ -8,6 +9,6 @@ for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity}
   }catch{
     out={jsonrpc:"2.0",id:null,error:{code:-32700,message:"Invalid or oversized input."}};
   }
-  if(out)process.stdout.write(JSON.stringify(out)+'\n');
+  if(out && !process.stdout.write(JSON.stringify(out)+'\n')) await once(process.stdout,'drain');
 }
 
