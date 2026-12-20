@@ -1,0 +1,54 @@
+[
+  {
+    "key": "mst",
+    "campus_key": "050",
+    "name": "io.github.Johnetordoff/finder-for-mst-scholars-mine",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarsmine.mst.edu/masters_theses/8092",
+    "record_id": "oai:scholarsmine.mst.edu:masters_theses-9095",
+    "manifest_sha256": "3ae0efc8d9d9eef7a6c2d03865bc77c873b217dc892577fd6ea527179db1dd06",
+    "receipt_sha256": "69bd9782febd1108620b4a0e24e0e0c7fb3caea1c7d3a1150a1d67574e13c9f8"
+  },
+  {
+    "key": "unmc",
+    "campus_key": "146",
+    "name": "io.github.Johnetordoff/finder-for-unmc-digital-commons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+    "record_id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1000",
+    "manifest_sha256": "11efe8c195becca129b2dc956e81cc7fd74c66c5ebb7b6a632946d8e2fbe0a57",
+    "receipt_sha256": "e24c267a68abf97fc2b58930bfb4c6cdb494d825dc819d0e33562d7b34d7d894"
+  },
+  {
+    "key": "usf",
+    "campus_key": "164",
+    "name": "io.github.Johnetordoff/finder-for-usf-digital-commons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.usf.edu/etd/5620",
+    "record_id": "oai:digitalcommons.usf.edu:etd-6811",
+    "manifest_sha256": "98abffd50709238a51f2a8955bcd10a97ae8d67d5805bb805a0a1d780d029024",
+    "receipt_sha256": "56b3477212464ef748cefe9948cbace5c193bb39710af74d1585a64b8d85dfde"
+  },
+  {
+    "key": "wayne",
+    "campus_key": "182",
+    "name": "io.github.Johnetordoff/finder-for-wayne-state-digital-commons",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.wayne.edu/oa_dissertations/22",
+    "record_id": "oai:digitalcommons.wayne.edu:oa_dissertations-1021",
+    "manifest_sha256": "b3455af8afd7d12b75a0e050ea694850dabbf8c7ded79ca2b0d57a9fb7d7dd9d",
+    "receipt_sha256": "562e23b1e42294dc1993c1b9eec9b1ef802ec296fb521e4a0f6c5e626d5231aa"
+  }
+]
