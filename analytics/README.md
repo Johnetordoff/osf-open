@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.8
+# Open Scholarship Analytics 1.2.9
 Updated 2026-12-19. Owner-only console: https://open-scholarship-analytics.johnetordoff.chatgpt.site/
 Collector: https://open-scholarship-analytics.john-e-tordoff.workers.dev/health
 
@@ -108,7 +108,7 @@ Inspect the hourly category, integration, standard HTTP and RPC method, operatio
 status and reason. A status of 0 means the status was unavailable. A reason of
 `unspecified` covers missing or rejected diagnostics from older senders.
 
-- `verified_qa` covers trusted owner or test flags and signed test credentials.
+- `verified_qa` covers trusted owner or test flags, signed test credentials and the Worker's own scheduled gateway calls. External probes without credentials remain automation hints.
 - `automation_hint` is an unverified crawler or health-check marker.
 - `native_account` and `linked_account` indicate account evidence from trusted Site
   ingestion or an unexpired, route-specific measurement token. A program can also use an account.

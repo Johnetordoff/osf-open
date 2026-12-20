@@ -58,7 +58,7 @@ test("scheduled bundle checks every route once per hour and excludes checks from
   assert.ok(!writes.some(row=>row.sql.includes("DELETE ")));
   const events=writes.filter(row=>row.sql.includes("INSERT INTO daily("));
   assert.deepEqual(events.map(row=>row.params[2]).sort(),clients.filter(c=>c!=="registry").sort());
-  for(const row of events) assert.deepEqual(row.params.slice(3),["tool_call",0,0,0,1]);
+  for(const row of events) assert.deepEqual(row.params.slice(3),["tool_call",0,0,1,0]);
   assert.doesNotMatch(JSON.stringify({writes,history}),/fixture|4827u|csrfmiddlewaretoken/);
 });
 
