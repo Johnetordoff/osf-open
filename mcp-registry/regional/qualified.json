@@ -1,0 +1,432 @@
+[
+  {
+    "key": "ans-malacology",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "865016301",
+      "title": "Nautilus pompilius Linnaeus, 1758",
+      "url": "https://www.gbif.org/occurrence/865016301"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-ans-malacology",
+      "title": "Finder for Academy of Natural Sciences Malacology",
+      "description": "GBIF dataset-scoped malacology specimen occurrences.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/ans-malacology/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "b55f5bced0d132240bc9a63f3794f9e3874d50fcf52ca47a0927aa3d25296670"
+  },
+  {
+    "key": "nybg-herbarium",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "1928911081",
+      "title": "Quercus laurifolia Michx.",
+      "url": "https://www.gbif.org/occurrence/1928911081"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-nybg-herbarium",
+      "title": "Finder for New York Botanical Garden Herbarium",
+      "description": "GBIF dataset-scoped herbarium specimen occurrences.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/nybg-herbarium/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "bf595d6600cd96ff6da20da88c29b9e2f4d273c3cafd49e4781c0b433411a95a"
+  },
+  {
+    "key": "harvard-mcz",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "476568070",
+      "title": "Rana agilis Thomas, 1855",
+      "url": "https://www.gbif.org/occurrence/476568070"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-harvard-mcz",
+      "title": "Finder for Harvard Museum of Comparative Zoology",
+      "description": "GBIF dataset-scoped zoological specimens.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/harvard-mcz/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "0f6a594b5ad08464cb12cd761b1f6d2eb7c11a0311b39b6e284a6e1dea50c75a"
+  },
+  {
+    "key": "harvard-herbaria",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "1998488766",
+      "title": "Quercus augustini Skan",
+      "url": "https://www.gbif.org/occurrence/1998488766"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-harvard-herbaria",
+      "title": "Finder for Harvard University Herbaria",
+      "description": "GBIF dataset-scoped botanical specimens.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/harvard-herbaria/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "4f4feae2b54cde1dbaaf475131c998fcba49939dc666642bfaf76aa67c0aa9ae"
+  },
+  {
+    "key": "nyc-open-data",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "c3uy-2p5r",
+      "title": "Air Quality and Health Impacts",
+      "url": "https://data.cityofnewyork.us/d/c3uy-2p5r"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-nyc-open-data",
+      "title": "Finder for NYC Open Data",
+      "description": "Public Socrata dataset catalog metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/nyc-open-data/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "3a541972d749f0173ab78bef88747807c2a7ec7c3bb82a32e928518bad5726ef"
+  },
+  {
+    "key": "cambridge-open-data",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "vj95-me7d",
+      "title": "Tree Removal Permits",
+      "url": "https://data.cambridgema.gov/d/vj95-me7d"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-cambridge-open-data",
+      "title": "Finder for Cambridge Open Data",
+      "description": "Public Cambridge Socrata dataset catalog metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/cambridge-open-data/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "d31cf0ddca4d5b9a91b95837c022c2dae38b51cfbc5701bacf85321b46028ab2"
+  },
+  {
+    "key": "analyze-boston",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "8048697b-ad64-4bfc-b090-ee00169f2323",
+      "title": "311 Service Requests",
+      "url": "https://data.boston.gov/dataset/311-service-requests"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-analyze-boston",
+      "title": "Finder for Analyze Boston",
+      "description": "Public municipal CKAN dataset metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/analyze-boston/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "b204f77d5b7ee1a042bb5ee60fbafe9e95b1d0d36262dc5d98c9cb6f59fa5a5f"
+  },
+  {
+    "key": "jpal-dataverse",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "doi:10.7910/DVN/FJOL7N",
+      "title": "Replication Data for: Educator Incentives and Educational Triage in Rural Primary Schools",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FFJOL7N"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-jpal-dataverse",
+      "title": "Finder for MIT J-PAL Dataverse",
+      "description": "Public Harvard Dataverse metadata restricted to J-PAL collection.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/jpal-dataverse/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "b94ee1321c398ecf57a64ca6ba16295ac55376b634752e25bc87f528dedd8d0e"
+  },
+  {
+    "key": "tufts-dataverse",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "doi:10.7910/DVN/IOT2PW",
+      "title": "Data for: Changing Credit Card Statements: Improving financial decisions by redesigning credit card statements in Brazil",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FIOT2PW"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-tufts-dataverse",
+      "title": "Finder for Tufts Dataverse",
+      "description": "Public Harvard Dataverse metadata restricted to Tufts collection.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/tufts-dataverse/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "9cde8e46a88fe90cf06803f6e6f4355365d2c364090835851d9f24f23970a9a5"
+  },
+  {
+    "key": "dandi",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "000017",
+      "title": "Distributed coding of choice, action and engagement across the mouse brain",
+      "url": "https://dandiarchive.org/dandiset/000017/0.240329.1926"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-dandi",
+      "title": "Finder for DANDI Archive",
+      "description": "Published open Dandiset public metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/dandi/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "3caba7a545b8eb27f59922742c11577dab415a8f9462ab0443e5b173632c1322"
+  },
+  {
+    "key": "open-data-philly",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "bike-network-supporting-datasets",
+      "title": "Bike Network - Supporting Datasets",
+      "url": "https://opendataphilly.org/datasets/bike-network-supporting-datasets/"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-open-data-philly",
+      "title": "Finder for OpenDataPhilly",
+      "description": "Public regional JKAN dataset catalog metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/open-data-philly/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "0d62904b5def170e70d77536a8e39b4518856873ed1e42afe5b6029dc6eee37e"
+  },
+  {
+    "key": "massgis",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "d61fe64bd5824eb3a678294e419a2597",
+      "title": "MassDEP Wetlands (Hosted Feature Layer)",
+      "url": "https://gis.data.mass.gov/api/search/v1/collections/dataset/items/d61fe64bd5824eb3a678294e419a2597"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-massgis",
+      "title": "Finder for MassGIS Data Hub",
+      "description": "Public ArcGIS Hub geospatial dataset catalog metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/massgis/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "82db6686934d1ca0e87415147e0653d82336b30074537a1d006ead0417f3cf49"
+  },
+  {
+    "key": "dvrpc",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "traffic-0",
+      "title": "trafficcounts",
+      "url": "https://arcgis.dvrpc.org/portal/rest/services/transportation/TrafficCounts/FeatureServer/0"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-dvrpc",
+      "title": "Finder for DVRPC Traffic Data",
+      "description": "Public DVRPC ArcGIS traffic-count layer metadata.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/dvrpc/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "4f4f3a5d69caf59259a2d4b414d3d72ab76a559396b5b4f36bbcadafaba33df0"
+  },
+  {
+    "key": "physionet",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "10.13026/gza5-4m86",
+      "title": "Norwegian Endurance Athlete ECG Database",
+      "url": "https://physionet.org/content/norwegian-athlete-ecg/1.1.0/"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-physionet",
+      "title": "Finder for PhysioNet DOI Catalog",
+      "description": "Public DataCite DOI metadata scoped to PhysioNet; not data downloads.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/physionet/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "7af8451ff692633a05e13852d6898cbc6c2b8cc5d02fb13412538f0a3152bdd4"
+  },
+  {
+    "key": "gnomad",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "ENSG00000012048",
+      "title": "BRCA1",
+      "url": "https://gnomad.broadinstitute.org/gene/ENSG00000012048?dataset=gnomad_r4"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-gnomad",
+      "title": "Finder for Broad gnomAD",
+      "description": "Public GRCh38 gene reference metadata; exact symbol search.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/gnomad/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "442513c0d3617a922aba6ea47191bcb82e40ccebbd6caf707f0682406b01fb81"
+  },
+  {
+    "key": "columbia-academic-commons",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "10.7916/q41f-rb10",
+      "title": "India's Climate Plans Miss Those Most at Risk",
+      "url": "https://academiccommons.columbia.edu/doi/10.7916/q41f-rb10"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-columbia-academic-commons",
+      "title": "Finder for Columbia Academic Commons",
+      "description": "Public DataCite DOI metadata strictly scoped to Columbia Academic Commons.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/columbia-academic-commons/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "17dc46fbb2fca9e75705bbec600ccecf22eb9fb0e55a098d84526587ddc214fd"
+  },
+  {
+    "key": "genie",
+    "version": "1.0.0",
+    "search_and_lookup_match": true,
+    "record": {
+      "id": "registry-20.0-public",
+      "title": "AACR Project GENIE Registry 20.0-public",
+      "url": "https://aacrprojectgenie.org/data/"
+    },
+    "manifest": {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.Johnetordoff/finder-for-genie",
+      "title": "Finder for AACR Project GENIE Public Metadata",
+      "description": "Official public release documentation and public literature citations; no clinical data access.",
+      "version": "1.0.0",
+      "websiteUrl": "https://regional-research-finders.johnetordoff.chatgpt.site/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://regional-research-finders.johnetordoff.chatgpt.site/genie/mcp"
+        }
+      ]
+    },
+    "manifest_sha256": "099b5527cad9a19df112ea8dc1a27a0d059e22167e3c2ebd39b7588bcd34b976",
+    "additional_publications_record": {
+      "id": "pmid:42373270",
+      "title": "Genomic Characteristics of Leiomyosarcoma: An AACR Project GENIE Study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42373270/"
+    }
+  }
+]
