@@ -21,7 +21,7 @@ async function accountClaim(secret,token,client){
  return diff?null:{digest:sub,qa:mode==="q",source:"linked"};
 }
 
-const qualityTools=["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare","osf_edit_status","osf_edit_read","osf_edit_preview","osf_edit_review","osf_edit_apply","osf_edit_cancel"];
+const qualityTools=["biorxiv_search","biorxiv_record","medrxiv_search","medrxiv_record","osf_search","osf_fetch","osf_files","osf_contributors","osf_compare","osf_edit_status","osf_edit_read","osf_edit_preview","osf_edit_review","osf_edit_apply","osf_edit_cancel"];
 const qualityOutcomes=["success","tool_error","protocol_error","rate_limited","unavailable"];
 const qualityLatency=["lt250ms","250-999ms","1-4.99s","5s_plus","unknown"];
 const feedbackPurposes=["find_research","read_study","compare_research","browse_files","edit_metadata","publish_research","other"];
@@ -138,7 +138,11 @@ function diagnose(msg,response,result,elapsed,problem){
 const OSF = "openscholarshipframework.org";
 const UPSTREAM = "https://study-ledger-research.pages.dev/mcp";
 export const clients = ["chatgpt","chatgpt-live","claude","claude-duet","claude-code","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","claude-desktop","unattributed"];
-export const domains = [OSF,"study-ledger-research.pages.dev","vhsark.com","johntordoff.com","osf.openscholarshipframework.org","git.openscholarshipframework.org","zenodo.openscholarshipframework.org","api.openscholarshipframework.org"];
+const preprintSites = {
+  biorxiv:{domain:"biorxiv-finder.johnetordoff.chatgpt.site",normal:"BIORXIV_INGEST_TOKEN",qa:"BIORXIV_QA_INGEST_TOKEN"},
+  medrxiv:{domain:"medrxiv-finder.johnetordoff.chatgpt.site",normal:"MEDRXIV_INGEST_TOKEN",qa:"MEDRXIV_QA_INGEST_TOKEN"}
+};
+export const domains = [OSF,...Object.values(preprintSites).map(site=>site.domain),"study-ledger-research.pages.dev","vhsark.com","johntordoff.com","osf.openscholarshipframework.org","git.openscholarshipframework.org","zenodo.openscholarshipframework.org","api.openscholarshipframework.org"];
 const kinds = ["tool_call","page_view","download","referral","protocol_request"];
 const base = {"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer"};
 const json = (value,status=200) => Response.json(value,{status,headers:base});
@@ -262,7 +266,7 @@ async function stats(env,days) {
   ]);
   return {version:"1.2.11",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {
  // Only our own scheduler can supply this in-process marker. Never send QA
@@ -302,6 +306,29 @@ export function makeHandler(upstream=fetch) {
         await env.DB.prepare("INSERT INTO feedback_vote(day,domain,client,digest,purpose,rating,issue,traffic) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(day,domain,client,digest,traffic) DO UPDATE SET purpose=excluded.purpose,rating=excluded.rating,issue=excluded.issue").bind(now(),OSF,x.client,x.digest,x.purpose,x.rating,x.issue,qa?"qa":"normal").run();
         return json({ok:true},202);
       }catch{return json({error:"Invalid feedback"},400);}
+    }
+    // Narrow Site-specific ingest. A caller cannot select a provider, client,
+    // identity, QA status or stored text in the request body.
+    if(p.startsWith("/finder-event/")&&req.method==="POST") {
+      const slug=p.slice("/finder-event/".length);
+      if(!Object.hasOwn(preprintSites,slug))return json({error:"Not found"},404);
+      const site=preprintSites[slug];
+      const matched=Object.values(preprintSites).flatMap(s=>[s.normal,s.qa]).filter(k=>auth(req,env[k]));
+      if(matched.length!==1||![site.normal,site.qa].includes(matched[0]))return json({error:"Unauthorized"},401);
+      let event;
+      try {
+        const x=await body(req,512);
+        if(!object(x)||Object.keys(x).length!==3||
+          !Object.keys(x).every(k=>["operation","outcome","latency"].includes(k))||
+          ![slug+"_search",slug+"_record"].includes(x.operation)||!validQuality(x))throw Error();
+        const success=x.outcome==="success";
+        const reason=({tool_error:"tool_error",protocol_error:"invalid_request",rate_limited:"tool_rate_limit",unavailable:"record_unavailable"})[x.outcome];
+        event={domain:site.domain,client:"chatgpt-live",kind:"tool_call",success,
+          qa:matched[0]===site.qa,quality:{operation:x.operation,outcome:x.outcome,latency:x.latency},
+          diagnostic:reason?{reason,code:0,status:200}:null,method:"POST",rpc:"tools/call"};
+      }catch{return json({error:"Invalid event"},400);}
+      try{await record(env,event);return json({ok:true},202);}
+      catch{return json({error:"Analytics temporarily unavailable"},503);}
     }
     if(p==="/record"&&req.method==="POST") {
       if(!auth(req,env.INGEST_TOKEN)) return json({error:"Unauthorized"},401);

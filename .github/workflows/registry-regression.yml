@@ -36,7 +36,7 @@ jobs:
           node analytics/build.mjs
           git diff --exit-code -- analytics/bundle.mjs
       - name: Run collector and bundled upstream regression suite
-        run: node --test analytics/collector.test.mjs analytics/bundle.test.mjs study-ledger/chatgpt/worker.test.mjs
+        run: node --test analytics/collector.test.mjs analytics/preprint-ingest.test.mjs analytics/bundle.test.mjs study-ledger/chatgpt/worker.test.mjs
       - name: Optional post-deployment live verification (main only)
         if: github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main'
         run: |
