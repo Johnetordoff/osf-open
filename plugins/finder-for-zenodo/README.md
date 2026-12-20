@@ -1,0 +1,80 @@
+<img src="assets/icon.png" width="72" alt="">
+
+# Finder for Zenodo
+
+*Compare releases. Cite precisely.*
+
+Discover public research outputs, inspect a specific deposit, distinguish version DOIs from concept DOIs, and compare two published releases. Export an APA-style, BibTeX or RIS reference from the available metadata.
+
+[Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+
+**Source:** Zenodo public records API · **Access:** public metadata, read-only · **Cost:** free independent software
+
+## Start with a research question
+
+> Find three public Zenodo datasets about coastal erosion. Show their dates, licenses and DOI links.
+
+> Compare Zenodo records 8347255 and 10916799. Are they in the same version family? Which file changes can be established from reported checksums?
+
+> Give me BibTeX for 10.5281/zenodo.10916799. Distinguish the release DOI from the concept DOI.
+
+These are example prompts, not saved search results. If a record is unavailable, report that rather than inventing an answer.
+
+## A research workflow
+
+1. **Discover:** search by public topic, author or title; optionally filter by resource type.
+2. **Inspect:** check the exact record ID or version DOI, access, citation metadata and reported public file list.
+3. **Compare:** use two exact record identifiers in the requested order. Confirm whether the records share a version family. Treat unavailable lists or checksums as unknown, not unchanged.
+4. **Cite:** export the requested citation format for the particular release. A concept DOI represents a release family, not necessarily the exact artifact used.
+
+## Tool reference
+
+| Tool | Required inputs | Useful result |
+| --- | --- | --- |
+| `search_zenodo` | `query` | Public search results with record links |
+| `inspect_zenodo_record` | `record` | Version, access, citation warnings and reported public file manifest |
+| `compare_zenodo_records` | `first`, `second` | Version relationship, metadata changes and reported file differences |
+| `cite_zenodo_record` | `record`, `format` (`apa`, `bibtex`, `ris`) | Citation and completeness warnings |
+
+Search options include `type`, `sort` (`bestmatch` or `mostrecent`), `limit` (1–10), `page` (1–100) and `all_versions` (default false). Keep the same search parameters for later pages.
+
+Example comparison arguments:
+
+```json
+{
+  "first": "8347255",
+  "second": "10916799"
+}
+```
+
+Example citation arguments:
+
+```json
+{
+  "record": "10.5281/zenodo.10916799",
+  "format": "bibtex"
+}
+```
+
+## What the record can—and cannot—tell you
+
+A reported checksum is repository metadata, not a claim that this tool downloaded or independently hashed a file. File comparisons may be incomplete for inaccessible or truncated manifests. A shared version family does not establish reproducibility of a scientific result. Verify the exact record and license at the source.
+
+Use public keywords and record IDs only. Do not include passwords, private projects, view-only links or unpublished material. If a lookup is rate limited, stop and wait for the provider cooldown. Do not work around access controls.
+
+## Install the local plugin
+
+Node.js 22 or newer is required for the local Finder.
+
+```sh
+codex plugin marketplace add Johnetordoff/osf-open
+codex plugin add finder-for-zenodo@osf-open-plugins
+```
+
+Other local MCP hosts may launch `node` with the absolute path to [scripts/server.mjs](scripts/server.mjs). The source catalog is not public ChatGPT directory approval; use the exact connected plugin name if it is already available in ChatGPT.
+
+## About this tool
+
+Maintained independently by John Tordoff; not an official Zenodo or CERN product. It reads public Zenodo metadata without a repository account. No uploads, changes to deposits, private drafts or file downloads. Your AI client and provider may log activity. The [MIT software license](LICENSE) does not license source records.
+
+[All open-science plugins](../../docs/plugins/README.md)
