@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-mst-scholars-mine",
+  "title": "Missouri S&T Masters Theses Finder",
+  "description": "Read-only Missouri S&T Masters Theses public titles; bounded OAI pages and exact lookup.",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarsmine.mst.edu/masters_theses/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mst/mcp"
+    }
+  ]
+}
