@@ -1,4 +1,6 @@
 import unittest,json,tempfile,sqlite3
+from unittest.mock import patch
+from urllib.error import HTTPError
 from pathlib import Path
 from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure
 class Tests(unittest.TestCase):
@@ -42,6 +44,16 @@ class Tests(unittest.TestCase):
         a=f.invoke('search',{'query':'Forschung','locale':'de'})
         self.assertFalse(a['data']['complete']);self.assertEqual(a['data']['scope'],'one_recent_oai_page_title_author_filter')
         self.assertEqual(a['data']['notice'],LOCALES['de']['limited'])
+    def test_provider_cooldown(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/'qa.sqlite'
+            with patch('runtime.build_opener') as opener:
+                opener.return_value.open.side_effect=HTTPError('https://helda.helsinki.fi/',503,'unavailable',{'Retry-After':'600'},None)
+                f=Finder('helsinki',db,True)
+                self.assertEqual(f.invoke('search',{'query':'klimat','locale':'sv'})['error'],'http_503')
+                self.assertEqual(f.invoke('search',{'query':'climate','locale':'en'})['error'],'provider_cooldown')
+                self.assertEqual(Finder('helsinki',db,True).invoke('search',{'query':'climate','locale':'en'})['error'],'provider_cooldown')
+                self.assertEqual(opener.return_value.open.call_count,1)
     def test_trinity_hold(self):
         f=Finder('trinity',transport=lambda *_:self.fail('hold reached transport'))
         self.assertEqual(f.invoke('search',{'query':'climate'})['error'],'provider_hold')
