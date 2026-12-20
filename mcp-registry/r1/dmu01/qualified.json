@@ -1,0 +1,16 @@
+[
+  {
+    "key": "dmu",
+    "campus_key": "154156",
+    "name": "io.github.Johnetordoff/finder-for-des-moines-pa",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.dmu.edu/stu_pa/80",
+    "record_id": "oai:digitalcommons.dmu.edu:stu_pa-1076",
+    "record_title": "Facilitating earlier identification of children with Autism",
+    "manifest_sha256": "23598813c3e8a7178407c958d38ec30b608a0930fa377c71c146aee738c7560d",
+    "receipt_sha256": "01d4d4914b2c55b3a97c02b4349a0b02b25259adfb81a0cf30fe8e70a9809902"
+  }
+]
