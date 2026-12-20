@@ -31,7 +31,7 @@ python3 -B -m unittest discover -s client_tests -p test_finder_cross_platform.py
 
 Each second-page fixture contains an unusable row and a different verified record. Tests check the new ID, omission count and warning. Further cases cover wrong DataCite accounts and DOIs, an ambiguous Figshare URL, an empty PANGAEA phrase, restricted Zenodo files and changes in creator order. Citation tests check source identifiers, draft labels, omitted notes, missing attribution and escaping for import.
 
-The isolated install check verifies every Finder tool appears in its own guide. The cross-platform test launches seven local manifests and checks 35 read-only names and function schemas, including four OSF Open tools. These checks run locally without a hosted AI client.
+The isolated install check verifies every Finder tool appears in its own guide and runs all 18 JSON examples from the six READMEs against fixture responses. The cross-platform test launches seven local manifests and checks 35 read-only names and function schemas, including four OSF Open tools. These checks run locally without a hosted AI client.
 
 ### Editing and performance checks
 

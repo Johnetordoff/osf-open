@@ -1,5 +1,6 @@
 """Check both catalogs, packaged paths and each local MCP server without network I/O."""
 import json
+import re
 import shutil
 import subprocess
 import struct
@@ -12,6 +13,32 @@ from sync_finders import sync
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def examples(name, guide):
+    """Run exactly the input objects that researchers copy from the guide."""
+    key = name.removeprefix("finder-for-").replace("-", "_")
+    blocks = re.findall(r"^```json\s*\n(.*?)\n```\s*$", guide, re.M | re.S)
+    assert len(blocks) >= 3, (name, "missing research examples")
+    for block in blocks:
+        args = json.loads(block)
+        if "changes" in args:
+            operation = "edit_draft"
+        elif "query" in args:
+            operation = "search"
+        elif "first" in args:
+            operation = "compare"
+        elif "format" in args:
+            operation = "cite"
+        else:
+            operation = "record"
+        if key == "zenodo":
+            tool = {"search": "search_zenodo", "compare": "compare_zenodo_records",
+                    "cite": "cite_zenodo_record", "edit_draft": "edit_draft_zenodo",
+                    "record": "inspect_zenodo_record"}[operation]
+        else:
+            tool = key + "_" + operation
+        yield tool, args
 
 
 def check():
@@ -53,25 +80,36 @@ def check():
                 "mendeley-data": ("mendeley_data_search", {"query": "wind speed", "limit": 1}),
             }[name.removeprefix("finder-for-")]
             data += rpc(5, "tools/call", name=tool, arguments=args)
+            guide = (root / "README.md").read_text(encoding="utf-8")
+            cases = list(examples(name, guide))
+            for i, (example_tool, inputs) in enumerate(cases, 6):
+                data += rpc(i, "tools/call", name=example_tool, arguments=inputs)
             fixture = ROOT / "scripts/finder_fixture.mjs"
             # Launch an isolated install. A relative import outside the plugin must fail.
             with TemporaryDirectory() as tmp:
                 install = shutil.copytree(root, Path(tmp) / name)
                 p = subprocess.run(["node", "--import", str(fixture), str(install / "scripts/server.mjs")],
                                    cwd=tmp, input=data, text=True, capture_output=True, check=True, timeout=8)
-            start, tools, denied, invalid, valid = map(json.loads,p.stdout.splitlines())
+            start, tools, denied, invalid, valid, *previews = map(json.loads,p.stdout.splitlines())
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
             assert len(inventory) == (6 if name=="finder-for-zenodo" else 5)
-            guide = (root / "README.md").read_text(encoding="utf-8")
             for item in inventory:
-                assert chr(96) + item["name"] + chr(96) in guide, (name, item["name"], "missing tool reference")
+                assert f"`{item['name']}`" in guide, (name, item["name"], "missing tool reference")
+            for i, ((example_tool, inputs), response) in enumerate(zip(cases, previews, strict=True), 6):
+                assert response["id"] == i and not response["result"].get("isError"), (name, example_tool)
+                preview = response["result"]["structuredContent"]
+                assert preview and json.loads(response["result"]["content"][0]["text"]) == preview
+                if "changes" in inputs:
+                    assert preview["draft"]["title"] == inputs["changes"]["title"]
+                    assert preview["source"]["citation"]["title"] == "Test citation"
+                    assert preview["draftExports"]["ris"] and preview["draftExports"]["bibtex"]
             assert all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in inventory)
             assert denied["error"]["code"] == -32602 and invalid["result"]["isError"]
             content = valid["result"]["structuredContent"]
             hit = content["record"] if "record" in content else content["records"][0]
             assert hit["title"] == "Test citation"
-            print(name, len(inventory), "tools, unknown action and malformed identifier rejected")
+            print(name, len(inventory), "tools,", len(cases), "guide examples passed, unknown action and malformed identifier rejected")
 
 
 if __name__ == "__main__":
