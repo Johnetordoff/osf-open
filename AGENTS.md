@@ -21,6 +21,10 @@ This is an independent public research-tools repository, not the official OSF ba
 - Live mutations require explicit authorization, the correct environment, verified role/scope and a disposable sandbox. Never automatically retry uncertain writes. Never publish to production as a test.
 - Preserve upstream attribution, pinned releases, checksums, and provenance. Rebuild release archives only when intended; do not casually change generated artifacts.
 
+## Framework-wide branding
+
+Follow the [brand catalog](marketing/BRAND-CATALOG.md) and the [Finder logo release gate](marketing/finder-logos/README.md) for every new or revised user-facing OSF product and Finder. Use the approved owl parent brand, preserve third-party motifs and maintain independent identity. Distinguish verified website, packaged and native directory presentation; never claim one from another.
+
 ## Release analytics
 
 Before a new OSF plugin or client release follow the [mandatory analytics gate](analytics/RELEASE_GATE.md). Check each real packaged configuration, confirm the platform-specific live endpoint and native-client workflow; preserve local/offline and prior versions. Do not claim user totals from anonymous calls or spend more money.
