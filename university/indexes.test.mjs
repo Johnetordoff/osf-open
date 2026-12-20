@@ -74,3 +74,50 @@ test('fixed origins, timeouts, bounded payload and cooldown on throttle',async()
   const healthy=transport(async()=>Response.json(hit));
   assert.deepEqual(await healthy('OpenAlex',url),hit);
 });
+
+test('mixed pages retain checked records and suppress unverifiable rows on both indexes',async()=>{
+  for(const [provider,row,bad] of [[alex,hit,{...hit,locations:[]}],[aire,product,{...product,instances:[]}]]) {
+    const page={};
+    const records=await indexed(provider,{...args,limit:2},async()=>({results:[bad,row]}),page);
+    assert.equal(records.length,1);
+    assert.equal(records[0].title,'River');
+    assert.equal(records[0].authorCount,null);
+    assert.equal(page.omittedCount,1);
+    assert.equal(page.warnings.length,1);
+    await assert.rejects(indexed(provider,{...args,limit:2},async()=>({results:[bad,bad]}),{}),/schema/);
+  }
+});
+
+test('a malformed keyword or mixed request never calls the index',async()=>{
+  const denied=async()=>assert.fail('invalid query reached metadata service');
+  for (const query of ['private@example.org','  Bearer test','refresh_token=sample','view_only:sample','client_secret=sample',
+    'api-key=sample','https://example.invalid/','X-Amz-Signature=sample','x\n','', 'x'.repeat(121)]) {
+    await assert.rejects(indexed(alex,{query,limit:1},denied),/invalid/);
+  }
+  for (const malformed of [{...args,id:'W10'},{...args,limit:0},{...args,limit:4},null,[]]) {
+    await assert.rejects(indexed(aire,malformed,denied),/invalid/);
+  }
+});
+
+test('sanitize returned metadata, keep confirmed counts and omit sensitive strings',async()=>{
+  const unsafe={...hit,display_name:'view_only=sample'};
+  await assert.rejects(indexed(alex,{id:'W10'},async()=>unsafe),/schema/);
+  const [safe]=await indexed(alex,{id:'W10'},async()=>({...hit,authorships:[
+    {author:{display_name:'A Author'}},{author:{display_name:'client_secret=sample'}}
+  ]}));
+  assert.equal(safe.authorCount,2);
+  assert.deepEqual(safe.authors,['A Author']);
+  assert.equal(JSON.stringify(safe).includes('sample'),false);
+});
+
+test('rejected response streams are cancelled before use',async()=>{
+  for (const [status,headers,expected] of [[302,{},/redirect/],[503,{},/busy/],
+    [200,{'Content-Type':'application/json-other'},/schema/],
+    [200,{'Content-Type':'application/json','Content-Length':'4200000'},/size/]]) {
+    let cancelled=false;
+    const stream=new ReadableStream({cancel(){cancelled=true;}});
+    const get=transport(async()=>new Response(stream,{status,headers}));
+    await assert.rejects(get('OpenAlex','https://api.openalex.org/works/W10'),expected);
+    assert.equal(cancelled,true);
+  }
+});

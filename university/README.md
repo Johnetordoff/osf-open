@@ -14,7 +14,7 @@ python3 -B university/check.py
 node plugins/finder-for-university-repositories/scripts/server.mjs
 ```
 
-The first command produces two local marketplace catalogs and all individual packages. The second builds only Temple and MIT. Run a selected package with `node dist/selected/plugins/finder-for-mit-dspace/scripts/server.mjs` in a stdio MCP client. The directory supports name search, a country filter and exact ID lookup. For example, send these requests one per line.
+The first command produces two local marketplace catalogs and all individual packages. The second builds only Temple and MIT. Run a selected package with `node dist/selected/plugins/finder-for-mit-dspace/scripts/server.mjs` in a stdio MCP client. The directory supports name search, a country filter, exact ID lookup and local package names. For example, `finder-for-mit-dspace` resolves to `S4306400425`. Use the `localFinder` field to match a listed source to its local build. For example, send these requests one per line.
 
 ```jsonl
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}
@@ -30,7 +30,7 @@ Search the selected source with public keywords. Check one returned ID against t
 | --- | --- |
 | Registry imports | 7,526 OpenAlex and 7,450 OpenAIRE identifiers. Of these, 7,960 linked to at least one ROR education organization, spanning 3,883 distinct education IDs. |
 | Enrichment | 86 university-associated Dataverse listings and 533 DSpace entries reviewed. A single exact website match can enrich a row. Shared or ambiguous URLs stay distinct. The resulting directory contains 15,341 source entries with 8,373 likely education matches. Neither number counts unique universities. |
-| Offline | All 29 profiles and the directory started, advertised read-only tools, rejected invalid arguments and recovered on synthetic citations. |
+| Offline | All 29 profiles and the directory started, exposed the expected read-only tools and recovered on simulated citations. Each process made exactly two fixture requests, one search and one lookup. Sensitive inputs and unknown sources made none. The directory resolved every profile by package name and source ID. Fourteen Node tests cover the three metadata routes, source identity, restrictions, partial results, missing authors and cooldowns. |
 | Actual local stdio → OpenAlex | DSpace@MIT, Temple TUScholarShare, NYU UltraViolet and Columbia Academic Commons each returned a search hit and the same ID, title and link on a separate lookup. |
 | Incomplete | UVA LibraData was unavailable. The other 24 profiles await live checks. Anonymous OpenAlex quota is shared. OpenAIRE returned HTTP 429, so its live route remains unverified. No retries or alternate identities. |
 | Distribution | Source candidates only. Native clients, platform-specific analytics and public directory review remain separate requirements. |

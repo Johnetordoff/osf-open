@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createInterface } from "node:readline";
-import { indexed } from "./indexes.mjs";
+import { once } from "node:events";
+import { indexed, privateText } from "./indexes.mjs";
 import { dataverse } from "./dataverse.mjs";
 import { transport } from "./http.mjs";
 
@@ -24,7 +25,7 @@ function tool(name,description,properties,required,remote=true) {
     annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:remote}};
 }
 const tools=[
-  ...(directory?[tool("find_repositories","Look up a repository by university, name, hostname or source ID in the offline directory. Check institution, country and coverage before choosing.",
+  ...(directory?[tool("find_repositories","Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. Check institution, country and coverage before choosing.",
     {query,country:{type:"string",pattern:"^[a-zA-Z]{2}$"},page:{type:"integer",minimum:1,maximum:5000,default:1}},["query"],false)]:[]),
   tool(prefix+"_search","Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
     {...scope,query,limit},[...Object.keys(scope),"query"]),
@@ -46,29 +47,47 @@ function valid(value,spec) {
   if(typeof value!=="string" || value.length<(spec.minLength??1) || value.length>(spec.maxLength??2)
       || /[\p{Cc}\p{Cf}]/u.test(value))return false;
   if(spec.pattern&&!new RegExp(spec.pattern).test(value))return false;
-  return spec!==query || (/[\p{L}\p{N}]/u.test(value) &&
-    !/(?:\w+:\/\/|\S+@\S+\.\S+|\b(?:password|token|api[_-]?key|secret|authorization|signature)\s*[:=]|\bbearer\s)/i.test(value));
+  return spec!==query || (/[\p{L}\p{N}]/u.test(value) && !privateText(value));
 }
 const fold=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+// Only normalize the public directory once. Never store a user's queries.
+let searchable;
+function searchIndex() {
+  return searchable ??= rows.map(row=>{
+    const name=fold(row.name), org=fold(row.institution);
+    const slug=fold(row.slug?.replace(/^finder-for-/,"") || "");
+    const index=[name,org,slug,fold([row.aliases,row.url,row.id].join(" "))].join(" ");
+    return {row,name,org,slug,index};
+  });
+}
+function summary(row) {
+  const {name,institution,id,country,scope,route,registries,url,slug}=row;
+  return {name,institution,id,country,scope,route,registries,url,localFinder:slug||null};
+}
 function lookup({query,country,page=1}) {
-  const key=fold(query);
+  const raw=query.trim(), code=country?.toUpperCase();
+  const key=fold(raw);
+  if(!key)throw Error("invalid");
   const words=key.split(" ");
   const matches=[];
-  for(const row of rows) {
-    if(country&&row.country!==country.toUpperCase())continue;
-    const name=fold(row.name),org=fold(row.institution);
-    const index=[name,org,fold([row.aliases,row.url,row.id].join(" "))].join(" ");
-    if(!words.every(w=>index.includes(w)))continue;
-    const score=[row.id.toLowerCase()===query.trim().toLowerCase(),name===key,org===key,
-      name.startsWith(key)||org.startsWith(key),index.includes(key),row.scope==="University likely"].indexOf(true);
+  const exact=sources.get(raw);
+  if (exact) {
+    if (!code || exact.country===code) matches.push([0,exact]);
+  } else for(const {row,name,org,slug,index} of searchIndex()) {
+    if(code && row.country!==code)continue;
+    const fixed=row.slug && (raw.toLowerCase()===row.slug||key===slug);
+    if(!fixed&&!words.every(w=>index.includes(w)))continue;
+    // Match initials as whole terms first: "MIT" should beat "Mitchell".
+    const tokens=words.every(w=>(" "+index+" ").includes(" "+w+" "));
+    const score=[fixed, name===key, org===key, tokens, name.startsWith(key)||org.startsWith(key),
+      index.includes(key), row.scope==="University likely"].indexOf(true);
     matches.push([score<0?9:score,row]);
   }
-  matches.sort((a,b)=>a[0]-b[0] || a[1].name.localeCompare(b[1].name));
+  matches.sort((a,b)=>a[0]-b[0] || Number(!!b[1].slug)-Number(!!a[1].slug) ||
+    a[1].name.localeCompare(b[1].name,"en") || a[1].id.localeCompare(b[1].id,"en"));
   const offset=(page-1)*10;
-  return {page,total:matches.length,results:matches.slice(offset,offset+10).map(({1:r})=>{
-    const {name,institution,id,country,scope,route,registries,url}=r;
-    return {name,institution,id,country,scope,route,registries,url};
-  })};
+  return {page,total:matches.length,hasMore:offset+10<matches.length,
+    results:matches.slice(offset,offset+10).map(([,row])=>summary(row))};
 }
 async function call(t,args) {
   const {properties,required}=t.inputSchema;
@@ -80,10 +99,11 @@ async function call(t,args) {
   if(r.route==="Directory only")throw Error("directory");
   const options=args.id!==undefined?{id:args.id}:{query:args.query.trim(),limit:args.limit??3};
   const load=url=>read(r.route,url);
-  const records=r.route==="Dataverse"?await dataverse(r.id,options,load):await indexed(r,options,load);
+  const page={omittedCount:0,warnings:[]};
+  const records=r.route==="Dataverse"?await dataverse(r.id,options,load,page):await indexed(r,options,load,page);
   return {repository:r.name,source:r.id,provider:r.route,coverage:r.route==="Dataverse"?"Published dataset metadata":
     r.route==="OpenAIRE"?"OpenAIRE Graph (CC BY), partial index":"OpenAlex, partial index",
-    ...(options.id?{record:records[0]}:{count:records.length,records})};
+    ...(options.id?{record:records[0]}:{count:records.length,records,...page})};
 }
 const versions=["2026-07-28","2025-11-25","2025-06-18","2025-03-26","2024-11-05"];
 const serverInfo={name:meta.name,version:meta.version,title:meta.extensions["com.openai"].interface.displayName};
@@ -119,5 +139,5 @@ for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity}
     if(Buffer.byteLength(line)>24576)throw Error("size");
     out=await dispatch(JSON.parse(line));
   } catch {out={jsonrpc:"2.0",id:null,error:{code:-32700,message:"Invalid or oversized input."}};}
-  if(out)process.stdout.write(JSON.stringify(out)+"\n");
+  if(out&&!process.stdout.write(JSON.stringify(out)+"\n"))await once(process.stdout,"drain");
 }

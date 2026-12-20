@@ -32,11 +32,11 @@ test('UVA keyword to exact release uses two fixed routes and exposes only citati
     return requests.length === 1 ? ok({items: [item]}) : ok(version);
   };
   const [hit] = await dataverse('uva', args, read);
-  assert.deepEqual(hit, {id, url, title: 'River Survey', authors: ['A. Author'], date: '2025-01-04'});
+  assert.deepEqual(hit, {id, url, title: 'River Survey', authors: ['A. Author'], authorCount: 1, date: '2025-01-04'});
   const records = await dataverse('uva', {id: hit.id}, read);
   assert.deepEqual(records, [{...hit, version: '1.0', date: version.releaseTime}]);
   assert.deepEqual(requests, [
-    origin + '/api/search?q=river+%26+lakes&type=dataset&per_page=1',
+    origin + '/api/search?q=river+%26+lakes&type=dataset&fq=publicationStatus%3APublished&per_page=1',
     origin + '/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.18130%2FV3%2FFIXTURE&excludeFiles=true'
   ]);
 });
@@ -93,4 +93,20 @@ test('provider errors propagate once without exposing internal messages or tryin
   assert.equal(calls, 1);
   await assert.rejects(dataverse('uva', {id}, async () => ({status: 'ERROR', message: 'private'})),
     {message: 'unavailable'});
+});
+
+test('one restricted row cannot hide a verified published dataset',async()=>{
+  const page={};
+  const records=await dataverse('uva',{...args,limit:2},async()=>ok({items:[
+    {...item,versionState:'DRAFT'},item
+  ]}),page);
+  assert.equal(records.length,1);
+  assert.equal(records[0].id,id);
+  assert.equal(page.omittedCount,1);
+  assert.equal(page.warnings.length,1);
+  await assert.rejects(search({published_at:'2025-02-29'}),/schema/);
+  await assert.rejects(search({name:'access_token=example'}),/schema/);
+  const [long]=await search({authors:Array.from({length:16},(_,i)=>'Author '+i)});
+  assert.equal(long.authorCount,16);
+  assert.equal(long.authors.length,12);
 });

@@ -1,8 +1,13 @@
 // Installed only by the offline tests. No network fallback.
+let requests=0;
+process.on("exit",()=>console.error("fixture_requests="+requests));
 globalThis.fetch=async (href,opts)=>{
-  if(opts.method!=='GET'||opts.redirect!=='manual') throw Error('unsafe');
+  requests++;
+  if(opts.method!=='GET'||opts.redirect!=='manual'||opts.credentials!=='omit'||opts.headers.Authorization||opts.headers.Cookie) throw Error('unsafe');
   const u=new URL(href);
   if (u.hostname==='dataverse.lib.virginia.edu'){
+    if(process.env.FIXTURE_SOURCE!=='uva')throw Error('wrong routing');
+    if(u.pathname==='/api/search' && u.searchParams.get("fq")!=='publicationStatus:Published')throw Error('scope');
     const id='doi:10.18130/V3/DEMO';
     return Response.json({status:"OK",data:u.pathname==='/api/search'?
       {items:[{name:'Demo',type:'dataset',published_at:'2026-01-01',global_id:id}]}:

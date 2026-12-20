@@ -2,9 +2,10 @@
 
 An independent local beta by John Tordoff. Node.js 22 or later runs the MCP server over stdio with `node scripts/server.mjs`. No account, keys, external packages or telemetry.
 
-1. Run `find_repositories` with public keywords such as “Temple University” and optionally a two-letter country code. Pages contain up to ten directory records. Match the repository and institution before choosing its exact source ID.
+1. Run `find_repositories` with public keywords such as “Temple University” and optionally a two-letter country code. Pages contain up to ten directory records. Check the repository and institution before choosing its exact source ID. You can also enter an exact ID or a local Finder name such as `finder-for-mit-dspace`. A `localFinder` value identifies the source package. It does not confirm installation or publication. Check `hasMore` before asking for another page.
 2. Use `university_search` with that source ID, public keywords and a limit of one to three. With TUScholarShare, try source `S4306402624` and query “climate”.
-3. Verify the exact returned ID with `university_record` and the same source. Cite the public record URL. Titles, dates and up to twelve names are metadata. Confirm findings and usage rights separately.
+3. If some matches cannot be verified, inspect `omittedCount` and `warnings`. A page with no verifiable matches returns an error when an index supplied records. A successful empty page means the index found no results.
+4. Verify the exact returned ID with `university_record` and the same source. Cite the public record URL. Titles, dates and up to twelve names are metadata. A null `authorCount` means author information is unavailable. A count above the number shown means the list is incomplete. Confirm findings and usage rights separately.
 
 Directory lookup stays on the local device. Research searches and record checks send the query or public ID and relevant source filter to OpenAlex or OpenAIRE Graph, or to UVA LibraData for that specific adapter. A service or client may keep logs. No files, deposits, sign-in, stored queries or individual tracking. Avoid private material. Stop on throttles or access challenges. No provider fallback. Data from separate MCP processes does not share an in-memory cooldown. Coordinate provider limits across clients.
 
