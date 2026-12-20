@@ -4,6 +4,7 @@ import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
+import {createNextProfiles} from './next-profiles.mjs';
 
 const plain=v=>v!==null && typeof v==='object' && !Array.isArray(v);
 const controls=/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u;
@@ -63,6 +64,7 @@ function ostiRow(r){
     summary:clean(r.description,1200),license:null,access:'metadata only; full-text access not checked'};
 }
 export const profiles=Object.freeze({
+  ...createNextProfiles({clean,titled}),
   earthdata:{title:'NASA Earthdata',origin:new URL(NASA_BASE).origin,pattern:NASA,
     searchURL:(q,n,p)=>queryURL(NASA_BASE,{keyword:q,page_size:n,page_num:p}),
     recordURL:id=>queryURL(NASA_BASE,{concept_id:id,page_size:1}),
@@ -90,6 +92,7 @@ const errorText={
   invalid:'Use public keywords or a valid repository ID. No URLs, credentials or extra arguments.',
   busy:'Provider requests are paused. Wait for the cooldown before trying again.',
   queued:'Several local lookups are pending. Wait for them to finish.',
+  clock:'The local clock changed during request pacing. Try again later.',
   unavailable:'The public record could not be verified.',
   schema:'Unexpected metadata. No record was confirmed.',
   network:'Public endpoint unavailable or network access blocked.',
@@ -105,7 +108,8 @@ function failure(e,remaining) {
 const badQuery=q=>typeof q!=='string'||!q.trim()||q.length>160||controls.test(q)||
   /https?:\/\/|@\S+\./i.test(q)||secrets.test(q);
 
-function searchPage(profile,rows,limit,page) {
+function searchPage(profile,input,limit,page) {
+  const {rows,skippedCatalogCount=0}=profile.searchRows ? input : {rows:input};
   if(rows.length>limit)throw new Error('schema');
   const records=[],seen=new Set();
   for(const row of rows){
@@ -119,9 +123,12 @@ function searchPage(profile,rows,limit,page) {
   if(rows.length && !records.length)throw new Error('schema');
   const omittedCount=rows.length-records.length;
   const warnings=omittedCount?['Skipped '+omittedCount+' duplicate or unverified result(s).']:[];
+  if(skippedCatalogCount)warnings.push('Skipped '+skippedCatalogCount+' duplicate or unverified catalog entries before local filtering.');
   // Page offsets count rows returned by the provider, including omitted ones.
-  const nextPage=rows.length===limit&&page<25?page+1:null;
-  return {repository:profile.title,page,limit,count:records.length,omittedCount,warnings,nextPage,records};
+  const mayContinue=profile.searchRows?input.hasMore:rows.length===limit;
+  const nextPage=mayContinue&&page<25?page+1:null;
+  return {repository:profile.title,page,limit,count:records.length,omittedCount,warnings,nextPage,records,
+    ...(profile.searchRows?{skippedCatalogCount}:{})};
 }
 
 export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
@@ -131,7 +138,7 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
   let tail=Promise.resolve();
   const annotations={readOnlyHint:true,openWorldHint:true,destructiveHint:false,idempotentHint:true};
   const tools=[
-    {name:key+'_search',description:'Search public '+profile.title+' metadata. Limit 5 or 10; public keywords only.',
+    {name:key+'_search',description:(profile.searchHelp||'Search public '+profile.title+' metadata.')+' Limit 5 or 10; public keywords only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{query:{type:'string',minLength:1,maxLength:160},limit:{type:'integer',enum:[5,10],default:5},page:{type:'integer',minimum:1,maximum:25,default:1}},required:['query']},annotations},
     {name:key+'_record',description:'Read exactly one public record. ID: '+profile.help+'. Metadata only.',
       inputSchema:{type:'object',additionalProperties:false,properties:{id:{type:'string',maxLength:100,minLength:1}},required:['id']},annotations}];
@@ -147,10 +154,17 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
   }
   async function perform(url){
     if(!(url instanceof URL)||url.origin!==profile.origin||url.username||url.password||url.hash)throw new Error('invalid');
-    const stamp=now();if(stamp<pause)throw new Error('busy');
-    if(stamp<next)await sleep(next-stamp);
-    if(now()<pause || now()<next)throw new Error('queued');
-    next=now()+1100;
+    let stamp=now();
+    if(stamp<pause)throw new Error('busy');
+    // Timers can wake just before the wall-clock deadline. Recheck the
+    // remaining interval without treating early wakeup as a full queue.
+    for(let wakes=0;stamp<next;wakes++){
+      if(wakes>=3 || next-stamp>1100)throw new Error('clock');
+      await sleep(Math.max(2,next-stamp));
+      stamp=now();
+      if(stamp<pause)throw new Error('busy');
+    }
+    next=stamp+1100;
     let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(12000)});}
     catch{throw new Error('network');}
     if(r.status===429||r.status===503){
@@ -172,11 +186,11 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
         const {query,limit=5,page=1}=args;
         if(badQuery(query)||![5,10].includes(limit)||!Number.isInteger(page)||page<1||page>25)throw new Error('invalid');
         const data=await request(profile.searchURL(query.trim(),limit,page));
-        result=searchPage(profile,profile.rows(data),limit,page);
+        result=searchPage(profile,(profile.searchRows?profile.searchRows(data,query.trim(),limit,page):profile.rows(data)),limit,page);
       }else if(name===tools[1].name){
         if(Object.keys(args).length!==1)throw new Error('invalid');
-        const id=idFor(args.id,profile.pattern),data=await request(profile.recordURL(id));
-        const rows=(profile.recordRows||profile.rows)(data);
+        const id=idFor(profile.normalizeID?profile.normalizeID(args.id):args.id,profile.pattern),data=await request(profile.recordURL(id));
+        const rows=(profile.recordRows||profile.rows)(data,id);
         if(rows.length!==1)throw new Error('unavailable');
         const record=profile.map(rows[0]);if(record.id!==id)throw new Error('unavailable');
         result={repository:profile.title,record};
