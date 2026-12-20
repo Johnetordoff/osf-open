@@ -1,0 +1,18 @@
+name: FIU and GMU public metadata connectivity diagnostic
+on:
+  push:
+    branches: [qa/fiu-gmu-provider-diagnostic-20261220]
+permissions: {}
+jobs:
+  probe:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Fetch exact public source
+        run: |
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Bounded anonymous metadata probe
+        run: timeout 60s python3 -u institutional-finders/probe_fiu_gmu.py
