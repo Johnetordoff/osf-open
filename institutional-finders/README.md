@@ -28,3 +28,7 @@ Six offline tests cover the queue, generated tools, privacy, pagination and prov
 Northwestern Prism: official public record https://prism.northwestern.edu/records/y6xxv-wsh49; dedicated InvenioRDM origin and DOI scope 10.18131. Offline fixture qualification only; no upstream claim yet.
 
 The earlier CaltechDATA, Yale and UCLA cohort passed eight anonymous live retrieval/search tool calls in https://github.com/Johnetordoff/osf-open/actions/runs/50587758838. The current patch has only been tested offline. QA calls do not measure adoption. Their private hosted candidates were deployed with isolated quality tables; native calls, persisted production events, central dashboard and directory approval remain unverified. The generated local manifests are preliminary, with no icon files or final listing. Before packaging, add and verify separate light/dark branding, provider terms, actual anonymous request shapes, exact public record provenance, native client workflows and the mandatory analytics/RELEASE_GATE.md (including platform routes, privacy, and free tier). Keep writes disabled. Do not modify established Finder versions.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

@@ -94,3 +94,7 @@ Example evidence note for a research notebook (illustrative template, not a live
 The local tools query only public metadata and do not persist search histories themselves. The AI host and provider may retain logs. Keep unpublished content, account credentials, private links and personal information out of tool inputs and support issues. These independent tools have no institutional affiliation or endorsement. The [MIT software license](../../LICENSE) does not grant rights to repository content.
 
 For operators, see the [release analytics gate](../../analytics/RELEASE_GATE.md) and [ChatGPT OSF adapter guide](../../chatgpt/README.md). This handbook documents source workflows, not a new release or live qualification.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

@@ -21,3 +21,7 @@ Local SQLite opted-in QA counters observed actual operations for every candidate
 
 ## Public release gate
 DEVELOPMENT ONLY. Before publication verify approved artwork, independent native-language review, native connector search+record calls, actual production analytics including privacy/consent/retention and exclusion of QA/bots/owner tests, support/privacy/terms URLs, and publisher approval. Do not claim public directory release based on merging source code. Historical 0.1.0 receipts preserved separately.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

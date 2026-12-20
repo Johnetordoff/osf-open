@@ -162,3 +162,7 @@ employment projections, consumer expenditures and time use; use official series
 identifiers, documented time series access limits and publication metadata.
 Verify current endpoint, terms, identity, query bounds and coverage before
 implementing each sub-source. Not every agency dataset is open or accessible by API.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

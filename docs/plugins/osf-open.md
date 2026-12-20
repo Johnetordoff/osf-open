@@ -85,4 +85,8 @@ For a local MCP server, see the [installation guide](../../clients/INSTALL.md#cl
 
 ## About this tool
 
-Independent free software by John Tordoff, not an official service of the Center for Open Science. The public adapter does not upload, modify or delete records or read private data. Hosts and OSF may log activity. The [MIT software license](../../LICENSE) does not license source records.
+Independent free software by John Tordoff. The public adapter does not upload, modify or delete records or read private data. Hosts and OSF may log activity. The [MIT software license](../../LICENSE) does not license source records.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

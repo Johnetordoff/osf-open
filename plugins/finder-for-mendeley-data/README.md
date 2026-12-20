@@ -110,3 +110,7 @@ For another local MCP host, use `node` with the absolute path to [scripts/server
 This plugin is maintained independently by John Tordoff and is not an official product of Mendeley Data. It sends public queries to api.datacite.org, does not upload or modify records, and does not store searches in the local tool. Your AI client and provider may retain logs. The [MIT software license](LICENSE) does not license source datasets.
 
 [All open-science plugins](../../docs/plugins/README.md)
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)
