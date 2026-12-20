@@ -10,8 +10,8 @@ Original art: one reading-room arch and book, with distinct scholarly symbols. T
 | Finder for Mendeley Data | Find and cite datasets | linked metadata | 1.0.2 |
 | Finder for PANGAEA | Find Earth science datasets | globe contours | 1.0.4 |
 | Finder for Zenodo | Compare and cite releases | versioned releases | 1.0.2 |
-| OSF Open | Trace studies to their sources | open research network | 0.3.1 |
-| Study Ledger | Compare study plans and papers | comparison of study records | 0.3.3 |
+| OSF Open | Trace studies to their sources | open research network | 0.3.0 (branding draft) |
+| Study Ledger | Compare study plans and papers | comparison of study records | 0.3.2 (branding draft) |
 | Finder for arXiv | Find arXiv preprints | orbital motif | private candidate |
 | Finder for PubMed Central | Find PMC articles by PMCID | medical helix | private candidate |
 
