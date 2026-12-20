@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import OpenerDirector
 from zipfile import ZipFile
 
@@ -46,7 +47,9 @@ class PublicTests(unittest.TestCase):
                                   data_links=[safe + "#key=synthetic", safe + "#access_token%3Dsynthetic",
                                               safe + "#methods"],
                                   prereg_links=[safe + "?refresh_token=synthetic", safe + "?client_secret=synthetic",
-                                                safe + "?apiKey=synthetic"])
+                                                safe + "?apiKey=synthetic", safe + "?api-key=synthetic",
+                                                safe + "?X-Amz-Signature=synthetic", safe + "?SIG=synthetic",
+                                                safe + "?x-goog-%73ignature=synthetic", safe + "?password=synthetic"])
                     item["links"] = {"preprint_doi": safe + "?%69d_token=synthetic"}
                     fixed = record("preprints", "paper_v1", prereg_links=[safe])
                     fixed["links"] = {"preprint_doi": safe}
@@ -167,12 +170,28 @@ class PublicTests(unittest.TestCase):
                 with self.assertRaises(transport.MetadataError) as err:
                     transport.read_metadata(path)
                 self.assertNotIn("secret", str(err.exception))
+            get.assert_not_called()
+
+    def test_private_title_search_stops_before_transport(self):
+        queries = [
+            "Bearer synthetic", "client_secret=synthetic", "view_only=synthetic",
+            "https://osf.io/abc12/?key=synthetic", "Authorization: Basic synthetic",
+            "private API-Key: synthetic", "PASSWORD = synthetic", "X-Amz-Signature=synthetic",
+            "contact synthetic@example.org", "id_token:synthetic", "refresh-token=synthetic",
+        ]
+        with patch.object(OpenerDirector, "open") as get:
+            for query in queries:
+                with self.assertRaises(transport.MetadataError) as error:
+                    transport.read_metadata("nodes/?" + urlencode({"filter[title][icontains]": query}))
+                self.assertNotIn("synthetic", str(error.exception))
             for ledger in (False, True):
-                api = adapter(ledger)
-                for query in ["Bearer secret", "client_secret=secret", "view_only=secret",
-                              "https://osf.io/abc12/?key=secret"]:
-                    with self.assertRaises(api.OSFError):
-                        api.search("project", query)
+                for public in (False, True):
+                    api = adapter(ledger, public=public)
+                    for query in queries:
+                        with self.subTest(ledger=ledger, public=public, query=query):
+                            with self.assertRaises(api.OSFError) as error:
+                                api.search("project", query)
+                            self.assertNotIn("synthetic", str(error.exception))
             get.assert_not_called()
 
     def test_K04_anon_visibility_redaction_size_and_format(self):
