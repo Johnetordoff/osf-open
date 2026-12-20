@@ -16,6 +16,17 @@ _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "
 _REGISTRATION_DOI = r"10\.17605/osf\.io/([a-z0-9]{5,12})/?"
 _MAX_BYTES = 4 * 1024 * 1024
 _MAX_RETRY_SECONDS = 2
+# Also enforced by the standalone public transport, which ships separately.
+_PRIVATE_QUERY = re.compile(
+    r"https?://|\S+@\S+\.\S+|\bbearer\s+|"
+    r"(?:view[_-]?only|token|api[_-]?key|client[_-]?secret|authorization|password|signature)\s*[:=]",
+    re.I,
+)
+_PRIVATE_LINK_FIELDS = {
+    "view_only", "viewonly", "key", "token", "access_token", "api_key", "apikey",
+    "refresh_token", "id_token", "client_secret", "password", "authorization",
+    "sig", "signature", "x_amz_signature", "x_goog_signature", "x_amz_security_token",
+}
 _RECORD_PATHS = {
     "project": r"([a-z0-9]+)(?:/overview)?",
     "registration": r"(?:(?:registrations|registries/[a-z0-9_-]+)/)?([a-z0-9]+)(?:/overview)?",
@@ -131,11 +142,10 @@ def _link(value):
         return False
     try:
         parts = urlsplit(value)
-        sensitive = {"view_only", "viewonly", "key", "token", "access_token", "api_key", "apikey"}
-        sensitive.update({"refresh_token", "id_token", "client_secret"})
         if parts.fragment and ("=" in parts.fragment or "%" in parts.fragment):
             return False
-        if any(k.lower() in sensitive for k, _ in parse_qsl(parts.query, keep_blank_values=True)):
+        if any(k.lower().replace("-", "_") in _PRIVATE_LINK_FIELDS
+               for k, _ in parse_qsl(parts.query, keep_blank_values=True)):
             return False
         return (parts.scheme == "https" and parts.hostname and parts.username is None
                 and parts.port in (None, 443))
@@ -273,11 +283,11 @@ def search(kind, query, limit=5, page=1):
     endpoint = _endpoint(kind)
     if not isinstance(query, str):
         raise OSFError("Provide a title query.")
-    if re.search(r"https?://|(?:view_?only|token|api_?key|access_token)\s*=|bearer\s+", query, re.I):
-        raise OSFError("Use public title keywords only. Omit URLs and credentials.")
     query = query.strip()
     if not 1 <= len(query) <= 200 or not query.isprintable():
         raise OSFError("Enter 1 to 200 printable characters.")
+    if _PRIVATE_QUERY.search(query):
+        raise OSFError("Use public title keywords only. Omit URLs, email addresses and credentials.")
     params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
 
     malformed = False

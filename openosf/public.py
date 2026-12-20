@@ -21,8 +21,10 @@ _PATH = re.compile(
     r"(?:[a-z0-9]{5,12}(?:_v[1-9][0-9]{0,5})?/"
     r"(?:(?:contributors|files/osfstorage(?:/[a-f0-9]{24})?)/)?)?", re.ASCII | re.I)
 _SECRET = re.compile(
-    r"https?://|(?:view_?only|token|api_?key|access_token|client_secret|id_token|"
-    r"refresh_token)\s*=|bearer\s+", re.I)
+    r"https?://|\S+@\S+\.\S+|\bbearer\s+|"
+    r"(?:view[_-]?only|token|api[_-]?key|client[_-]?secret|authorization|password|signature)\s*[:=]",
+    re.I,
+)
 _DOI = re.compile(r"(?:https://doi\.org/)?10\.17605/osf\.io/([a-z0-9]{5,12})/?", re.ASCII | re.I)
 
 

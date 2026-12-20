@@ -106,6 +106,14 @@ function recordId(kind, input) {
   return id.toLowerCase();
 }
 
+// Keep the independently packaged Python and Worker clients in sync.
+const privateQuery = /https?:\/\/|\S+@\S+\.\S+|\bbearer\s+|(?:view[_-]?only|token|api[_-]?key|client[_-]?secret|authorization|password|signature)\s*[:=]/i;
+const privateLinkFields = new Set([
+  "view_only", "viewonly", "key", "token", "access_token", "api_key", "apikey",
+  "refresh_token", "id_token", "client_secret", "password", "authorization",
+  "sig", "signature", "x_amz_signature", "x_goog_signature", "x_amz_security_token",
+]);
+
 function safeLink(link) {
   if (!plain(link) || link.length > 1024 || /[\s\\]/.test(link)) return false;
   try {
@@ -117,7 +125,7 @@ function safeLink(link) {
       !u.password &&
       !/[=%]/.test(u.hash) &&
       ![...u.searchParams.keys()].some((k) =>
-        /^(view_only|viewonly|key|token|access_token|api_?key|refresh_token|id_token|client_secret)$/i.test(k),
+        privateLinkFields.has(k.toLowerCase().replaceAll("-", "_")),
       )
     );
   } catch {
@@ -293,8 +301,8 @@ export async function execute(name, args, allowShortRetry = true) {
   const params = new URLSearchParams();
   if (name === "osf_search") {
     check(plain(query) && query.trim() && query.length <= 200, "Enter 1 to 200 printable characters.");
-    check(!/https?:\/\/|(?:view_?only|token|api_?key|access_token)\s*=|bearer\s+/i.test(query),
-      "Use public title keywords only. Omit URLs and credentials.");
+    check(!privateQuery.test(query),
+      "Use public title keywords only. Omit URLs, email addresses and credentials.");
     params.set("filter[title][icontains]", query.trim());
   } else if (name === "osf_contributors") params.set("embed", "users");
   params.set("page[size]", String(limit));
