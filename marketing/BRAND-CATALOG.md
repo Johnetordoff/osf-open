@@ -1,6 +1,6 @@
 # Open Scholarship — brand catalog
 
-Original art: one reading-room arch and book, with distinct scholarly symbols. These are independent research tools, not repository or university logos. All light/dark art is 512 × 512 PNG with editable SVG sources. Source candidates are not directory publication.
+Historical art: one reading-room arch and book, with distinct scholarly symbols. **Effective 2026-12-20 all Finder releases must use the [50/50 green-and-silver owl standard](finder-logos/README.md); the old arch-only design is draft-only.** These are independent research tools, not repository or university logos. All light/dark art is 512 × 512 PNG with editable SVG sources. Source candidates are not directory publication.
 
 | Plugin | Listing subtitle | Motif | Source version |
 | --- | --- | --- | --- |

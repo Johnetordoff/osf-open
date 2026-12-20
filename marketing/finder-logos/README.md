@@ -1,0 +1,10 @@
+# Finder icon release standard: green and silver owl
+
+Owner-approved 2026-12-20. Applies to every current and future Finder, across native App-backed and packaged editions.
+
+- The shared simplified owl/open-book mark is forest green `#175C43` and silver `#BFC8CB`. Use the canonical master in this directory.
+- Give the mark and the individual repository's existing independent research motif approximately equal visual weight. Use a compact square icon with readable silhouettes; preserve provider-specific colors or identifying accents and keep the original repository identity recognizable. Do not use restricted institutional seals or imply endorsement.
+- Maintain both 512×512 PNG icon variants; an opaque ivory tile can work on both UI themes. Store approved per-Finder assets in `marketing/finder-logos/<finder-slug>/icon.png` and `icon-dark.png`. Record the exact SHA-256 of each reviewed PNG in `approved.json`.
+- Before a package ships run `python3 marketing/finder-logos/check.py path/to/finder-package`. A missing or mismatched approval is a release blocker, not an instruction to reuse generic art. A draft package can still be built for offline functional QA but cannot be listed as branded or released.
+- For App-backed plugins, use the authorized presentation editor; verify the actual displayed icon after update and record the plugin ID, version, theme, and receipt. Package or source changes do not prove a native icon update. Preserve app bindings, tool behavior, existing release history, and audience.
+- No paid services, no duplicate apps, and no change to research/telemetry gates. Current source assets are reusable across corresponding paired native and packaged editions when authorized. The approval registry records source assets only, not public directory status.
