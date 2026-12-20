@@ -43,6 +43,19 @@ class GoogleFinderStageTests(unittest.TestCase):
                 root,_=self.fixture(t,extra=extra)
                 with self.assertRaises(ValueError): stage.make_configs(root)
 
+    def test_university_compact_mode_is_google_only(self):
+        with tempfile.TemporaryDirectory() as t:
+            root,name=self.fixture(t)
+            (root/"data").mkdir()
+            (root/"data/sources.json.gz").write_bytes(b"fixture")
+            (root/"scripts/server.mjs").write_text("// --antigravity-tool-aliases")
+            dest=stage.stage(root,Path(t)/"out")
+            g=stage.load(dest/"gemini-extension.json")["mcpServers"][name]
+            a=stage.load(dest/"mcp_config.json")["mcpServers"]["r"]
+            self.assertNotIn("--antigravity-tool-aliases",g["args"])
+            self.assertIn("--antigravity-tool-aliases",a["args"])
+            self.assertIn("repo_search",(dest/"README.md").read_text())
+
     def test_python_runtime(self):
         with tempfile.TemporaryDirectory() as t:
             root,name=self.fixture(t,command="python3",extra={"args":["${PLUGIN_ROOT}/runtime.py","example"]})
