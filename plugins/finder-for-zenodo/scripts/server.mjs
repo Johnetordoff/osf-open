@@ -334,7 +334,7 @@ async function invoke(tool,args){
   if(name==='search_zenodo'){
     const {query,limit=5,page=1,type,sort='bestmatch',all_versions=false}=args;
     const q=query.trim();
-    if(privateQuery(q) || /@\S+\./.test(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
+    if(privateQuery(q))fail('Use public keywords without credentials, email addresses or URLs. To look up a Zenodo link, use the record tool.');
     const params=new URLSearchParams({q,size:String(limit),page:String(page),sort,all_versions:String(all_versions)});
     if(type)params.set('type',type);
     const data=await fromZenodo('?'+params);
