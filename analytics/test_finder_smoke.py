@@ -1,0 +1,176 @@
+"""Offline regression. Public example identifiers are inputs, never proof of uptime."""
+import csv
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import runpy
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+HERE = Path(__file__).resolve().parent
+fs = runpy.run_path(str(HERE / "finder_smoke.py"))
+Problem, Budget = fs["Problem"], fs["Budget"]
+cases = fs["catalog"]()
+
+
+def respond(case, *, search=None, lookup=None, read_only=True):
+    record = {"id": case["id"], "title": case["title"], "url": case["source"]}
+    replies = [
+        {"serverInfo": {"name": "test"}, "protocolVersion": fs["PROTOCOL"], "capabilities": {"tools": {}}},
+        None,
+        {"tools": [{"name": name, "annotations": {"readOnlyHint": read_only}}
+                   for name in (case["search"], case["lookup"])]},
+        {"structuredContent": {"records": search if search is not None else [{"id": "other"}, record]}},
+        {"content": [{"type": "text", "text": json.dumps({"record": lookup or record})}]},
+    ]
+    calls = []
+
+    def send(msg):
+        calls.append(msg)
+        data = replies.pop(0)
+        if data is not None:
+            return {"jsonrpc": "2.0", "id": msg["id"], "result": data}
+    return calls, send
+
+
+class FinderChecks(unittest.TestCase):
+    def setUp(self):
+        self.case = cases["zenodo"]
+        self.budget = Budget("example")
+        self.budget.pause = 0
+
+    def test_roster(self):
+        campus = [c for c in cases.values() if c["group"] == "campus" and "campus" in c]
+        self.assertEqual({c["campus"] for c in campus}, {f"{i:03}" for i in range(1, 188)})
+        self.assertEqual(len(campus), 187)
+        for c in campus:
+            self.assertTrue(c["url"].endswith("/campus/" + c["campus"] + "/mcp"))
+            self.assertRegex(c["ror"], "^0[a-z0-9]{8}$")
+        self.assertIn("r1-all", cases)
+
+    def test_local_inventory(self):
+        root = HERE.parent
+        with (root / "university/profiles.tsv").open() as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                case = cases["local-" + row["slug"]]
+                self.assertEqual(case["args"]["source"], row["id"])
+        for slug in json.loads((root / "institutional-finders/profiles.json").read_text()):
+            self.assertIn("local-institution-" + slug, cases)
+        for script in (root / "plugins").glob("finder-for-*/scripts/server.mjs"):
+            self.assertIn("local-" + script.parents[1].name.removeprefix("finder-for-"), cases)
+        for slug in json.loads((root / "european-finders/profiles.json").read_text()):
+            self.assertIn("eu-" + slug, cases)
+
+    def test_catalog_and_selectors(self):
+        public = fs["select"](cases, ["public", "zenodo"])
+        self.assertEqual(len(public), len({c["url"] for c in public}))
+        self.assertTrue(all("site" not in c and "stdio" not in c for c in public))
+        self.assertEqual(len(fs["select"](cases, ["all"])), len(cases))
+        with self.assertRaises(Problem):
+            fs["select"](cases, ["no-such-finder"])
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(fs["main"](["--list"]), 0)
+        self.assertEqual(len(out.getvalue().splitlines()), len(cases))
+
+    def test_actual_pair_with_an_unrelated_first_hit(self):
+        calls, send = respond(self.case)
+        report = {}
+        fs["verify"](self.case, send, self.budget, report)
+        self.assertEqual(report["status"], "pass")
+        self.assertEqual([r["method"] for r in calls], ["initialize", "notifications/initialized",
+                                                        "tools/list", "tools/call", "tools/call"])
+        self.assertNotIn("id", calls[1])
+        self.assertEqual(calls[-1]["params"]["arguments"], self.case["lookup_args"])
+
+    def test_no_lookup_on_empty_unrelated_or_untrusted_search(self):
+        for rows, ro in [([], True), ([{"id": "wrong"}], True), (None, False)]:
+            calls, send = respond(self.case, search=rows, read_only=ro)
+            with self.assertRaises(Problem):
+                fs["verify"](self.case, send, self.budget, {})
+            self.assertLess(len(calls), 5)
+
+    def test_lookup_must_match_all_fields(self):
+        for field in ("id", "title", "url"):
+            record = dict(id=self.case["id"], title=self.case["title"], url=self.case["source"])
+            record[field] += "x"
+            _, send = respond(self.case, lookup=record)
+            with self.assertRaises(Problem):
+                fs["verify"](self.case, send, self.budget, {})
+
+    def test_scope_and_partial_coverage(self):
+        c = cases["r1-001"]
+        rec = dict(id=c["id"], title=c["title"], url=c["source"],
+                   campusKeys=[c["campus"]], organizationIDs=[c["ror"]])
+        data = dict(requested=1, queried=1, failed=[], partial=False, records=[rec])
+        fs["match"](data, c)
+        for changed in (dict(data, partial=True), dict(data, queried=0), dict(data, failed=["002"]),
+                        dict(data, records=[dict(rec, organizationIDs=["other"])]),
+                        dict(data, records=[dict(rec, campusKeys=["101"])])):
+            with self.assertRaises(Problem):
+                fs["match"](changed, c)
+        with self.assertRaisesRegex(Problem, "partial_scope"):
+            fs["match"](data, cases["r1-all"])
+
+    def test_directory_needs_exact_title_and_scoped_openalex_id(self):
+        c = dict(cases["local-mit-dspace"], title="Title", lookup_args={"id": "{id}"})
+        c.pop("id", None)
+        rec = dict(id="W123", title="Title", url="https://openalex.org/W123")
+        data = dict(source=c["args"]["source"], records=[rec])
+        hit = fs["match"](data, c)
+        self.assertEqual(hit[0], "W123")
+        for changed in (dict(data, source="S999"), dict(data, records=[rec, rec]),
+                        dict(data, records=[dict(rec, id="W900", url="https://openalex.org/W900")])):
+            with self.assertRaises(Problem):
+                fs["match"](changed, c, expected=hit)
+
+    def test_provider_reserve_and_redaction(self):
+        calls = []
+
+        def throttled(msg):
+            calls.append(msg)
+            return {"jsonrpc": "2.0", "id": 4,
+                    "result": {"isError": True, "structuredContent": {"error": "limit"}}}
+
+        for code in ("cooldown", "reserved"):
+            with self.assertRaisesRegex(Problem, code):
+                self.budget.call(throttled, 4, "search", {})
+        self.assertEqual(len(calls), 1)
+        for result in ({"_meta": {"rateLimited": True}, "structuredContent": {}},
+                       {"structuredContent": {"status": "throttled"}},
+                       {"isError": True, "content": [{"type": "text", "text": "HTTP 429 sensitive"}]}):
+            with self.assertRaisesRegex(Problem, "cooldown"):
+                fs["decode"](result)
+        self.assertFalse(Budget("different").stopped)
+
+    def test_http_errors_no_redirects_or_body_echo(self):
+        self.assertIsNone(fs["NoRedirect"]().redirect_request())
+        with self.assertRaises(Problem):
+            fs["Remote"]("https://other.invalid/mcp")
+        for status in (429, 503, 403, 302):
+            transport = fs["Remote"](self.case["url"])
+            with patch.object(transport, "open", side_effect=HTTPError(
+                    transport.url, status, "sensitive", {"Retry-After": "120"}, None)) as op:
+                with self.assertRaises(Problem) as caught:
+                    transport({"id": 1, "method": "initialize"})
+                self.assertEqual(op.call_count, 1)
+                self.assertNotIn("sensitive", str(caught.exception))
+                self.assertEqual(bool(caught.exception.until), status in (429, 503))
+
+    def test_malformed_rpc(self):
+        for reply in (None, {}, {"jsonrpc": "2.0", "id": True, "result": {}},
+                      {"jsonrpc": "2.0", "id": 1, "error": {}, "result": {}}):
+            with self.assertRaises(Problem):
+                fs["rpc"](lambda msg: reply, 1, "initialize")
+
+    def test_inaccessible_cases_are_visible_and_nonzero(self):
+        blocked = fs["select"](cases, ["connected", "manual", "draft"])
+        with patch("urllib.request.OpenerDirector.open", side_effect=AssertionError), redirect_stdout(StringIO()):
+            for c in blocked:
+                self.assertEqual(fs["check"](c, self.budget, {})["status"], "blocked")
+            self.assertNotEqual(fs["main"](["manual"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
