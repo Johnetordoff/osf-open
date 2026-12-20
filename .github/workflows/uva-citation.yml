@@ -1,0 +1,24 @@
+name: UVA prototype regression
+on:
+  pull_request:
+    branches: [feature/zenodo-addon-r01]
+    paths: ['addons/zenodo/**', '.github/workflows/uva-citation.yml']
+
+permissions: {}
+jobs:
+  dataverse:
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the public merge commit without credentials
+        run: |
+          set -eu
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Test the institutional prototype with synthetic fixtures
+        working-directory: addons/zenodo
+        run: |
+          env -i PATH="$PATH" python3 -B -m unittest -v test_uva_citation test_institutions

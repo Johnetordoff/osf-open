@@ -1,11 +1,15 @@
 """Institution-specific public metadata adapters; no institutional writes."""
 import argparse,json,xml.etree.ElementTree as ET
+import re
 from urllib.parse import urlencode
 from urllib.request import Request,build_opener
 from urllib.error import HTTPError,URLError
 from zenodo import NoRedirect, AdapterError, MAX_BYTES
 
 UVA="https://dataverse.lib.virginia.edu/api/search"
+UVA_PUBLISHED = "https://dataverse.lib.virginia.edu/api/datasets/:persistentId/versions/:latest-published"
+UVA_DOI = re.compile(r"(?:doi:\s*|https://doi\.org/)?(10\.18130/(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*)",
+                     re.ASCII | re.I)
 VCU="https://scholarscompass.vcu.edu/do/oai/"
 NS={"o":"http://www.openarchives.org/OAI/2.0/","dc":"http://purl.org/dc/elements/1.1/"}
 
@@ -16,9 +20,42 @@ def get(url):
     if len(data)>MAX_BYTES: raise AdapterError("Response too large")
     return data
 
+def _published_citation(doi, transport):
+    """Look up one released version by persistent ID. Never fall back to ranking."""
+    url = UVA_PUBLISHED + "?" + urlencode({"persistentId": "doi:" + doi, "excludeFiles": "true"})
+    raw = transport(url)
+    try:
+        response = json.loads(raw)
+        data = response["data"]
+        pid = data["datasetPersistentId"]
+        major, minor = data["versionNumber"], data["versionMinorNumber"]
+        fields = data["metadataBlocks"]["citation"]["fields"]
+        title, = [f["value"] for f in fields if f["typeName"] == "title"]
+        if (response["status"] != "OK" or data["versionState"] != "RELEASED"
+                or not isinstance(pid, str) or pid.lower() != "doi:" + doi.lower()
+                or type(major) is not int or major < 1 or type(minor) is not int or minor < 0
+                or not isinstance(title, str) or not title.strip()):
+            raise ValueError
+        authors = [author["authorName"]["value"] for f in fields if f["typeName"] == "author"
+                   for author in f["value"] if "authorName" in author]
+        if any(not isinstance(name, str) for name in authors):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        raise AdapterError("Could not verify the requested published UVA dataset.") from None
+    return {"provider": "uva-libradata", "id": "doi:" + pid[4:], "source": "https://doi.org/" + pid[4:],
+            "title": title.strip(), "version": f"{major}.{minor}", "creators": authors,
+            "publication_date": data.get("releaseTime")}
+
+
 def uva_search(query,size=5,transport=get):
     if not isinstance(query,str) or not query.strip() or len(query)>300 or type(size) is not int or not 1<=size<=25:
         raise ValueError("Invalid query or result limit")
+    text = query.strip()
+    match = UVA_DOI.fullmatch(text)
+    if match:
+        return [_published_citation(match.group(1), transport)]
+    if re.match(r"^(?:doi:|https?://|10\.\d{4,})", text, re.I):
+        raise ValueError("Use a clean UVA DOI, its https://doi.org/ link, or public keywords.")
     data=json.loads(transport(UVA+"?"+urlencode({"q":query,"type":"dataset","per_page":size})))
     if data.get("status")!="OK": raise AdapterError("Dataverse query failed")
     return [{"provider":"uva-libradata","id":v.get("global_id"),"title":v.get("name"),"source":v.get("url"),
