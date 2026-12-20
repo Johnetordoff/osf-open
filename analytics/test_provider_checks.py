@@ -44,10 +44,10 @@ class ProviderChecks(unittest.TestCase):
                                     provider="osfstorage", size=216945)
         self.project.storage.return_value.resolve.return_value = self.item
 
-    def report(self, exit_code):
+    def report(self, exit_code, args=()):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            self.assertEqual(qa.main(), exit_code)
+            self.assertEqual(qa.main(args), exit_code)
         self.assertNotIn("sensitive", output.getvalue())
         return json.loads(output.getvalue())
 
@@ -175,6 +175,37 @@ class ProviderChecks(unittest.TestCase):
         self.assertEqual(self.files.call_args.kwargs["max_retries"], 0)
         self.assertEqual(self.report(0)["live"]["openosf_files"], "passed")
         self.assertEqual(resolve.call_count, 2)
+
+    def test_long_file_throttle_gates_both_osf_reads_only_until_expiry(self):
+        from openosf.exceptions import RateLimitError
+        resolve = self.project.storage.return_value.resolve
+        resolve.side_effect = [RateLimitError("sensitive", status=429, retry_after=14400), self.item]
+        first = self.report(1)
+        deadline = first["retry_not_before"]["openosf_files"]
+        self.assertGreaterEqual((qa.datetime.fromisoformat(deadline) -
+                                 qa.datetime.fromisoformat(first["checked_at"])).total_seconds(), 14398)
+        held = self.report(1, ["--osf-not-before", deadline])
+        self.assertEqual(held["live"]["api_kit"], "skipped_cooldown")
+        self.assertEqual(held["live"]["openosf_files"], "skipped_cooldown")
+        self.assertEqual(held["live"]["kyoto"], "passed")
+        self.kit.assert_called_once()
+        resolve.assert_called_once()
+        self.assertEqual(self.report(0, ["--osf-not-before", "2020-01-01T00:00:00Z"])
+                         ["live"]["openosf_files"], "passed")
+
+    def test_file_misses_are_content_and_structured_http_status_wins(self):
+        from urllib.error import HTTPError
+        from openosf.exceptions import RateLimitError
+        for exc in [HTTPError("https://example.invalid",429,"sensitive",{},None),
+                    RateLimitError("HTTP 404 sensitive", status=429)]:
+            with self.subTest(error=type(exc).__name__):
+                self.assertEqual(qa.failure(exc), "http_429")
+        resolve = self.project.storage.return_value.resolve
+        resolve.side_effect = [FileNotFoundError("sensitive"), IsADirectoryError("sensitive"), self.item]
+        for i in range(2):
+            with self.subTest(attempt=i):
+                self.assertEqual(self.report(1)["live"]["openosf_files"], "failed_metadata")
+        self.assertEqual(self.report(0)["live"]["openosf_files"], "passed")
 
     def test_wrong_file_or_withdrawn_registration_is_not_a_pass(self):
         self.item.id = "0" * 24

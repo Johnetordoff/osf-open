@@ -4,7 +4,8 @@ from pathlib import Path
 from runpy import run_path
 
 # Resolve the sibling explicitly so the probes work under python -I.
-call = run_path(str(Path(__file__).with_name("probe_transport.py")))["call"]
+transport = run_path(str(Path(__file__).with_name("probe_transport.py")))
+call = transport["call"]
 NAMES = {"osf_search", "osf_fetch", "osf_files", "osf_contributors", "osf_compare"}
 
 
@@ -70,4 +71,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    transport["run_cli"](main)
