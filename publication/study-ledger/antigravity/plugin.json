@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "study-ledger",
+  "displayName": "Study Ledger",
+  "version": "0.3.2",
+  "description": "Find public OSF projects, compare registration links and preprint dates, and inspect contributor and file metadata with source citations.",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Find public research on reproducibility and cite the source.",
+    "Does preprint kqxy8_v1 explicitly link to registration h79ws?",
+    "List public file metadata for project ywsdm."
+  ],
+  "author": {
+    "name": "John Tordoff",
+    "url": "https://openscholarshipframework.org/"
+  },
+  "homepage": "https://study-ledger-research.pages.dev/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "open scholarship",
+    "metadata",
+    "citations"
+  ]
+}
