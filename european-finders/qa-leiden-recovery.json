@@ -1,0 +1,20 @@
+{
+  "provider": "leiden",
+  "kind": "oai",
+  "scope": "recent page only",
+  "locales": {
+    "nl": {
+      "outcome": "match",
+      "count": 1,
+      "label": "Doorzoek één pagina recente metadata"
+    }
+  },
+  "record": {
+    "outcome": "match",
+    "id": "oai:scholarlypublications.universiteitleiden.nl:9940746470702711",
+    "title": "On the limits of communication: the liminal positioning of older adults and processes of self-ageism and ageism",
+    "url": "https://hdl.handle.net/1887/4245339"
+  },
+  "protocol": "0.1.0",
+  "privacyGuard": true
+}
