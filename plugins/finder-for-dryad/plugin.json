@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-dryad",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "John Tordoff"
   },
@@ -17,13 +17,16 @@
     "open science",
     "research data",
     "data reuse",
-    "literature review"
+    "literature review",
+    "data availability",
+    "dataset citation",
+    "research data repository"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Dryad",
-        "shortDescription": "Find data behind the literature",
+        "shortDescription": "Find data behind research",
         "longDescription": "Build your literature review on research data you can trace.\n\nSearch public Dryad datasets by topic or DOI. Inspect author names, publication dates and available reuse information; follow the original record before citing or reusing data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Dryad.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",

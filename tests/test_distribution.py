@@ -72,6 +72,15 @@ class TestRelease(unittest.TestCase):
                     self.assertNotIn(b"plugin_asdk_app_sites_", bundle.read(item))
                     self.assertNotIn(b"chatgpt.site", bundle.read(item))
 
+    def test_light_and_dark_listing_assets_are_packaged(self):
+        for name in (PORTABLE, CHAT):
+            root = self.roots[name]
+            interface = json.loads((root / "plugin.json").read_text())["extensions"]["com.openai"]["interface"]
+            self.assertLessEqual(len(interface["shortDescription"]), 30)
+            for key in ("logo", "logoDark", "composerIcon", "composerIconDark"):
+                self.assertTrue((root / interface[key]).read_bytes().startswith(b"\x89PNG"))
+            self.assertNotEqual((root / interface["logo"]).read_bytes(),
+                                (root / interface["logoDark"]).read_bytes())
     def test_desktop_manifest(self):
         root = self.roots[DESKTOP]
         manifest = json.loads((root / "manifest.json").read_text())

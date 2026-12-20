@@ -1,6 +1,6 @@
 {
   "name": "finder-for-figshare",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata.",
   "author": {
     "name": "John Tordoff"
@@ -13,6 +13,12 @@
     "DOI",
     "datasets",
     "articles",
-    "versions"
+    "versions",
+    "open science",
+    "research outputs",
+    "data citation",
+    "research data",
+    "version DOI",
+    "open datasets"
   ]
 }
