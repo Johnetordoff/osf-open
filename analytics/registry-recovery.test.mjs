@@ -81,7 +81,8 @@ test("Registry healthcheck: all five tools recover with exact public links and z
     assert.deepEqual(rows("quality_daily").map(([client, operation, result, , traffic]) =>
       [client, operation, result, traffic]), [["registry", name, outcome, "crawler"]]);
     assert.deepEqual(rows("error_daily"), reason ? [["registry", name, "crawler", reason, rpcCode, 200]] : []);
-    assert.equal(writes.length, reason ? 3 : 2);
+    assert.equal(rows("failure_hourly").length, reason ? 1 : 0);
+    assert.equal(writes.length, reason ? 4 : 2);
     assert.doesNotMatch(JSON.stringify(writes), /fixture|abc12|reg12|paper_v1|1234567890abcdef|private upstream/i);
     assert.doesNotMatch(JSON.stringify(body), /Private upstream response/);
     if (rpcCode) {
