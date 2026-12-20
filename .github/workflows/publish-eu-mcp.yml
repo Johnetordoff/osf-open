@@ -1,0 +1,68 @@
+name: Publish independently qualified European MCP Finders
+on:
+  push:
+    branches: [eu-mcp-registry-2026-12-20]
+    paths: ['.github/workflows/publish-eu-mcp.yml']
+permissions: {}
+concurrency:
+  group: publish-eu-mcp-registry-2026-12-20
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/eu-mcp-registry-2026-12-20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.37
+      RECEIPT_COMMIT: 1628b5e193c718e8639afb08dde01e5246dc9253
+    steps:
+      - name: Download authorized manifest and live qualification set
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$RECEIPT_COMMIT/mcp-registry/europe"
+          curl --fail --silent --show-error --location "$base/qualified.json" -o qualified.json
+          for key in amsterdam barcelona freiburg heidelberg helsinki leuven lund; do
+            test "$(jq --arg k "$key" '[.[] | select(.key==$k and .search_and_lookup_match==true and .version=="0.3.0")] | length' qualified.json)" = 1
+            curl --fail --silent --show-error --location "$base/$key/server.json" -o "$key.json"
+            hash=$(jq -er --arg k "$key" '.[] | select(.key==$k) | .manifest_sha256' qualified.json)
+            echo "$hash  $key.json" | sha256sum -c -
+            # Re-verify only the public handshake; the recorded search/lookup checks tested the provider.
+            url=$(jq -er '.remotes[0].url' "$key.json")
+            curl --fail --silent --show-error --max-time 30 "$url" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'X-Finder-Test: registry-qa' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Registry CI","version":"1"}}}' | jq -e '.result.serverInfo.version=="0.3.0"'
+          done
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+        with:
+          cosign-release: v3.0.6
+      - name: Verify official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 "$base" -o publisher.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 3 "$base.sigstore.json" -o bundle.json
+          cosign verify-blob --bundle bundle.json --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" --certificate-oidc-issuer https://token.actions.githubusercontent.com publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Validate manifests and publish via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          keys='amsterdam barcelona freiburg heidelberg helsinki leuven lund'
+          for key in $keys; do ./mcp-publisher validate "$key.json"; done
+          ./mcp-publisher login github-oidc
+          for key in $keys; do
+            ./mcp-publisher publish --skip-existing "$key.json"
+          done
+      - name: Verify exact public registry entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in amsterdam barcelona freiburg heidelberg helsinki leuven lund; do
+            name=$(jq -er .name "$key.json")
+            url=$(jq -er '.remotes[0].url' "$key.json")
+            curl --get --fail --silent --show-error --data-urlencode "search=$name" --data-urlencode 'version=0.3.0' 'https://registry.modelcontextprotocol.io/v0.1/servers' | jq -e --arg n "$name" --arg u "$url" 'any(.servers[]; .server.name==$n and .server.version=="0.3.0" and .server.remotes[0].url==$u and ._meta["io.modelcontextprotocol.registry/official"].status=="active")'
+          done
