@@ -2,30 +2,53 @@
 
 # OSF Open
 
+Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
+
+## Start here
+
+| I want to… | Use | Documentation |
+| --- | --- | --- |
+| Search projects, registrations, preprints and contributors | OSF Open (read-only MCP) | [Client installation](clients/INSTALL.md) |
+| Compare a registration with a preprint | Study Ledger (read-only MCP) | [Study Ledger](study-ledger/README.md) |
+| Query public records from Python or the shell | Public API Kit | [Checks and examples](CHECKS.md), [anonymous client guide](PUBLIC-CLIENTS.md) |
+| List, download or export OSF files; assess migration workflows | OpenOSF file client (alpha) | [OpenOSF guide and validation status](OPENOSF.md) |
+| Explore external research repositories | Independent Zenodo add-on prototype | [Public metadata guide](addons/zenodo/README.md), [sandbox guide](addons/zenodo/SANDBOX.md) |
+| Contribute or use an AI coding agent | Source checkout | [AGENTS.md](AGENTS.md) |
+
+**Maturity and permissions:** the public metadata clients and Study Ledger are read-only. The OpenOSF file-client alpha has a separate, expressly authorized write path; live authenticated writes and OAuth are not yet qualified according to its [validation record](OPENOSF.md). The Zenodo add-on is experimental; sandbox experiments are distinct from production publishing. Do not interpret the existence of a tool, package or offline test as proof of live deployment or official endorsement.
+
+### Quick local discovery (Python 3.12+, standard library)
+
+```sh
+git clone https://github.com/Johnetordoff/osf-open.git
+cd osf-open
+python3 -I -B openosf_public.py kit -h
+python3 -B -m unittest discover -s tests -v
+```
+
+See [PUBLIC-CLIENTS.md](PUBLIC-CLIENTS.md) for the separate anonymous distribution, and the guides above for other workflows.
+
 ## Study Ledger · public research comparison
 
 [Try the live example](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
 
-Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://study-ledger-research.pages.dev/mcp` with **no authentication** as a custom remote server in [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude](https://claude.ai/). Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
+Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/chatgpt` in ChatGPT or `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude` in Claude without authentication. Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
 
 **[Get Study Ledger support](https://github.com/Johnetordoff/osf-open/issues/new?template=study-ledger.yml)** · The form creates a public GitHub issue. Keep the title prefix to receive automated troubleshooting. Omit credentials, private records and personal information.
 
-**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.sha256)
+**Direct downloads** · [ChatGPT ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-chatgpt.zip) · [Claude ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/0.3.2/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.sha256)
 
 The [Claude package](https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude) and ChatGPT ZIP use the public server. The [DeepSeek adapter](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md) supports hosted and local tools. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
 
 Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both records and compare the dates.” A match supports a link between the records. Check the study methods and outcomes separately.
 
-To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. The original OSF Open packages below remain available.
+To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. Study Ledger is an AI research integration for comparing public records. It does not include a game.
 
+OSF Open can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
 
-**Play a guessing game with real science. Then open the study.**
+## Usage analytics and measured connections
 
-> Fifty people watched 36 short videos in a brain scanner. What did the performers do to keep the audience guessing?
-
-Ask for a hint or make your guess. OSF Open reveals the answer and links to the [original preprint](https://osf.io/preprints/psyarxiv/zq7gv_v1/). Choose your own topic for a fresh round or try the three included rounds without internet access.
-
-You can also search the public [Open Science Framework](https://osf.io/), check what researchers originally planned, and find the people and files behind a project. No OSF account or API key is needed.
+[Analytics and platform-specific MCP connection routes](analytics/README.md) are available as an optional, privacy-preserving measurement release. Distribution does not imply installation or individual user counts; existing connectors and local clients remain unmeasured unless explicitly connected to a supported measurement route. No paid analytics services are required.
 
 ## Install OSF Open
 
@@ -37,20 +60,7 @@ For Claude Code, install directly from this repository’s marketplace.
 claude plugin install osf-open --marketplace Johnetordoff/osf-open
 ```
 
-## Choose a download
-
-[Get the v0.3.0 prototype and checksums](https://github.com/Johnetordoff/osf-open/releases/tag/v0.3.0). Use one package for your client.
-
-| Where you want to use it | Download | Get started |
-| --- | --- | --- |
-| ChatGPT chat | [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip) | On the web, open **Plugins → Add ZIP file** if your account permits [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Choose the ZIP and enable OSF Open. |
-| Claude chat and [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip) | In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** using the account you use with Duet. Enable the plugin. |
-| Claude Desktop tools | [Desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) | Open the MCPB with Claude Desktop and review the install prompt. This package provides the four research tools alone. |
-| Local MCP clients | [Portable ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.zip) | Unzip, then run the included `server.py` with Python 3.12 or newer over stdio. See below. |
-
-**Already have a connected OSF Open plugin?** Use that copy directly. For [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice), start Live on an account with plugin access and ask for OSF Open by name. Respond to any approval prompt on screen. The game gives one clue, waits for your guess and leaves the citation in chat.
-
-The ChatGPT and Claude ZIPs include two skills and Python helpers. A fresh search needs a connected OSF Open server or a client that can run Python and reach `api.osf.io`. The downloads contain no private hosting credentials. They do not grant access to anyone else's connected app. For your own deployment, see the [ChatGPT adapter](https://github.com/Johnetordoff/osf-open/tree/main/chatgpt).
+The current ChatGPT app and source marketplaces provide research tools and the review workflow only. The historical v0.3.0 release remains immutable for provenance and is no longer an active installation path. The four-tool [Claude Desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) contains research tools only. For your own deployment, see the [ChatGPT adapter](https://github.com/Johnetordoff/osf-open/tree/main/chatgpt).
 
 ## Python API Kit 0.1.1
 
@@ -67,8 +77,6 @@ python3 osf_check.py check
 
 ## Try these prompts
 
-- “Use OSF Open to play Guess the Study. Surprise me. Give me one clue and wait.”
-- “Use this guitar as the topic for a round. If I say hint, give me a clue without telling me the answer.”
 - “Open https://osf.io/ywsdm/ and list the contributors and public folders. Which files are in the code folder?”
 - “Compare this registration with the manuscript I attached. Cite the registered fields and manuscript pages, and flag missing evidence.”
 
@@ -81,7 +89,9 @@ python3 osf_check.py check
 | `osf_contributors` | `kind`, `identifier` | Contributor names in OSF order, profile links where available and bibliographic credit. |
 | `osf_files` | `kind`, `identifier` | OSF Storage file and folder metadata. Pass a returned `folder_id` to browse a subfolder. |
 
-Use `project`, `registration`, or `preprint` for `kind`. Supply an OSF ID, versioned preprint ID such as `6sbgu_v2`, or clean public OSF URL as the identifier. Omit query strings and fragments. An unversioned preprint can resolve to a specific version. Cite the returned version.
+Use `project`, `registration`, or `preprint` for `kind`. Supply a public OSF ID, a versioned preprint ID such as `6sbgu_v2`, or a clean OSF record link. Cite the returned preprint version.
+
+In the current source checkout, you can also pass a search result’s `api_url` directly to `osf_fetch`, `osf_files`, or `osf_contributors`. Keep the same `kind`. For a registration, you can paste an OSF DOI such as `10.17605/OSF.IO/H79WS` or its `https://doi.org/` link. Omit credentials, query strings and fragments. Older downloads may require the record ID.
 
 Lists accept `limit` from 1 to 10 and `page` from 1 to 1,000. Search defaults to five results and the other lists default to ten. Continue with `next_page` and keep the other arguments unchanged. `total` is OSF's count when available. `omitted` counts unavailable or skipped records on the returned page. Pages can change as OSF updates.
 
@@ -141,8 +151,6 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_live.py dist/osf-open-claude.zip
 .venv/bin/python scripts/check_live.py dist/osf-open.mcpb
 ```
-
-To check conversational behavior on your device, start a fresh chat or Live session. Ask for a round, interrupt to request a hint, then guess and open the cited source. Check that the assistant waits after the first clue, identifies saved examples when offline, and never sends an image or transcript to OSF. Client permissions and real-time behavior vary by account.
 
 ## OSF API and evidence limits
 

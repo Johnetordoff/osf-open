@@ -4,11 +4,11 @@
 
 [Try the live example](https://study-ledger-research.pages.dev/example) · [Installation guide](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/INSTALL.md) · [Source and tests](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger) · [Platform documentation](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/docs/PLATFORMS.md)
 
-Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://study-ledger-research.pages.dev/mcp` with **no authentication** as a custom remote server in [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude](https://claude.ai/). Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
+Study Ledger by John Tordoff adds an independent registration and preprint check to public OSF search. It is free and read-only. Connect `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/chatgpt` in ChatGPT or `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude` in Claude without authentication. Use public keywords and IDs only. Review [privacy](https://study-ledger-research.pages.dev/privacy), [terms](https://study-ledger-research.pages.dev/terms) and [support](https://study-ledger-research.pages.dev/support).
 
 **[Get Study Ledger support](https://github.com/Johnetordoff/osf-open/issues/new?template=study-ledger.yml)** · The form creates a public GitHub issue. Keep the title prefix to receive automated troubleshooting. Omit credentials, private records and personal information.
 
-**Direct downloads** · [ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-chatgpt.zip) · [Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/study-ledger-deepseek.sha256)
+**Direct downloads** · [ChatGPT ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-chatgpt.zip) · [Claude ZIP (0.3.2 import candidate)](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude.zip) · [ChatGPT and Claude checksums](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/downloads/0.3.2/SHA256SUMS) · [DeepSeek ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.zip) · [DeepSeek checksum](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-deepseek.sha256)
 
 The [Claude package](https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude) and ChatGPT ZIP use the public server. The [DeepSeek adapter](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/DEEPSEEK.md) supports hosted and local tools. In clients that allow personal plugin imports, install the archive and review the connection. If remote servers are restricted or the import only adds skills, use the direct MCP URL above in a supported client. Directory approval is separate.
 
@@ -23,11 +23,11 @@ Choose one option for the app you use. The **read-only** release searches public
 
 If OSF Open is already connected, start a new chat or [ChatGPT Live](https://help.openai.com/en/articles/20001274-chatgpt-voice) conversation and ask for it by name. Respond to any approval prompt on screen.
 
-For a personal import, [download the ChatGPT ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-chat.zip). In [Plugins](https://chatgpt.com/plugins) on the web choose **Add ZIP file** if your account allows it. Select the unopened ZIP and enable the imported plugin. Managed workspaces can restrict [plugin imports](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+The current connected app contains the research tools and review workflow. Historical chat archives are preserved for provenance and are no longer an active installation path.
 
 ## Claude chat and Duet
 
-[Download the Claude plugin](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open-claude.zip). On [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and use the same account you use in Duet. Check that OSF Open is enabled. For either chat ZIP, searches require a connected server or a client that can run Python with network access to api.osf.io. Three sourced game rounds are included for offline play.
+Use the Study Ledger MCP URL above for the current five-tool AI integration, or use the current source marketplace with Claude Code. Research searches require a connected server or a client that can run Python with network access to api.osf.io.
 
 ## Claude Code
 
@@ -44,21 +44,20 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install osf-open@osf-open-plugins
 ```
 
-The catalog pins the exact SHA-256 digest of the v0.3.0 Claude ZIP. The plugin includes both skills and a Python 3.12 server that uses only the standard library.
+The catalog uses the current reviewed source. The plugin includes the review skill and a Python 3.12 server that uses only the standard library.
 
 ## Claude Desktop and other local MCP clients
 
 Open the [desktop extension](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.mcpb) with Claude Desktop to add the four tools. Review the permissions before installing. This extension provides the tools alone.
 
-For a local MCP client, extract the [portable ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/osf-open.zip), then set the stdio command to `python3` and supply the absolute path to `server.py` as its only argument. Use Python 3.12 or newer.
+For a local MCP client, use a trusted source checkout, then set the stdio command to `python3` and supply the absolute path to `server.py` as its only argument. Use Python 3.12 or newer.
 
 ## Check your install
 
 1. Ask “Find the OSF preprint zq7gv_v1. How many people watched the videos? Show me the source.” Check the answer against [the versioned preprint](https://osf.io/preprints/psyarxiv/zq7gv_v1/). It describes 50 participants and 36 videos.
 2. Ask “Who contributed to https://osf.io/ywsdm/ and what files are in its code folder?” A working live connection can return public names and filenames. It does not read file contents.
-3. With the skills installed, try “OSF Open, play Guess the Study. One clue at a time.”
 
-For errors, check the client’s Python and network permissions. Wait before retrying a rate-limited lookup. You can [report an issue](https://github.com/Johnetordoff/osf-open/issues) using a public sample and client version. Remove any personal, private or account information. [Checksums](https://raw.githubusercontent.com/Johnetordoff/osf-open/v0.3.0/downloads/SHA256SUMS) cover all four downloads.
+For errors, check the client’s Python and network permissions. Wait before retrying a rate-limited lookup. You can [report an issue](https://github.com/Johnetordoff/osf-open/issues) using a public sample and client version. Remove any personal, private or account information.
 
 ## GitHub marketplace for ChatGPT workspaces and Codex
 
@@ -71,4 +70,4 @@ codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add osf-open@osf-open-plugins
 ```
 
-This marketplace includes the two skills and their Python helpers. It does not import a private ChatGPT deployment. To verify the marketplace folders from source, run `python3 scripts/openai_marketplace.py --check` and `python3 scripts/marketplace.py --check`.
+This marketplace includes the review skill and its Python helpers. It does not import a private ChatGPT deployment. To verify the marketplace folders from source, run `python3 scripts/openai_marketplace.py --check` and `python3 scripts/marketplace.py --check`.

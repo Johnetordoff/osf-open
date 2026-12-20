@@ -1,8 +1,4 @@
-"""Reproduce the Claude marketplace and directory from the tested release ZIP.
-
-After refreshing downloads/ for a release, run python3 scripts/marketplace.py.
-The Git tag v<version> must contain the same archive. Use --check in CI.
-"""
+"""Reproduce the Claude marketplace and directory from current reviewed source."""
 
 import argparse
 import hashlib
@@ -16,15 +12,14 @@ else:
 
 CATALOG = ROOT / ".claude-plugin/marketplace.json"
 DIRECTORY = ROOT / "plugins/osf-open"
-ARCHIVE = ROOT / "downloads/osf-open-claude.zip"
 
 
 def study_ledger_source(repo):
     # The public catalog uses the identical ZIP as a direct Claude upload.
-    revision = "8ef8c725120a308a5863628c98f5803a545557cd"
-    archive = ROOT / "study-ledger/downloads/study-ledger-claude.zip"
+    revision = "3f9e3a454bce7344b6df91e92a542cacad68f00c"
+    archive = ROOT / "study-ledger/downloads/0.3.2/study-ledger-claude-code.zip"
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    if digest != "b10c72c49f4a351b771c12d240cb19690ff0983018193034f936ca2591852c8e":
+    if digest != "4db3d817d549a84769db97977bf0f9bfa7f3b76fd610a7e10c5942c05502662d":
         raise SystemExit("Publish the new Claude archive and pin its revision and hash.")
     mirror = ROOT / "plugins/study-ledger-claude"
     with ZipFile(archive) as package:
@@ -39,38 +34,18 @@ def study_ledger_source(repo):
         "description": manifest["description"],
         "source": {
             "source": "archive",
-            "url": f"https://raw.githubusercontent.com/{repo}/{revision}/study-ledger/downloads/{archive.name}",
+            "url": f"https://raw.githubusercontent.com/{repo}/{revision}/study-ledger/downloads/0.3.2/{archive.name}",
             "sha256": digest,
         },
     }
 
 
 def generate():
-    digest = hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()
-    checksums = ARCHIVE.with_name("SHA256SUMS").read_text(encoding="utf-8").splitlines()
-    if f"{digest}  {ARCHIVE.name}" not in checksums:
-        raise SystemExit("Claude ZIP differs from downloads/SHA256SUMS.")
-
-    # The released archive can predate changes to the live API client. Its pinned
-    # digest authenticates those two vendored copies while the path check stays strict.
-    pinned = digest == "34de5bb8f2fa2a09cfa66df7c540ad4c2ecbb9ba355d1c1f16aa592e0340208e"
-    # Only write trusted paths from the packager. Refuse a stale or unexpected ZIP.
     plugin = json.loads(read("plugin.json"))
     files = claude_plugin(plugin)
-    with ZipFile(ARCHIVE) as package:
-        if pinned:
-            for key in files:
-                if key.endswith("/scripts/osf_api.py"):
-                    files[key] = package.read(key)
-        if sorted(package.namelist()) != sorted(files) or any(
-            package.read(name) != data for name, data in files.items()
-        ):
-            raise SystemExit("Rebuild the Claude ZIP for this source before publishing.")
 
     repo = plugin["repository"].removeprefix("https://github.com/")
     version = plugin["version"]
-    # A URL-only catalog cannot resolve relative paths. Pin the tagged ZIP so
-    # both direct catalog links and GitHub marketplace installs work.
     catalog = {
         "name": "osf-open-plugins",
         "owner": plugin["author"],
@@ -79,11 +54,7 @@ def generate():
             "name": plugin["name"],
             "description": plugin["description"],
             "version": version,
-            "source": {
-                "source": "archive",
-                "url": f"https://raw.githubusercontent.com/{repo}/v{version}/downloads/{ARCHIVE.name}",
-                "sha256": digest,
-            },
+            "source": "./" + DIRECTORY.relative_to(ROOT).as_posix(),
         }],
     }
     catalog["plugins"].append(study_ledger_source(repo))
