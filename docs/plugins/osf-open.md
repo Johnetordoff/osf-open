@@ -27,6 +27,14 @@ These are example prompts, not saved search results. Do not infer findings from 
 3. **Trace:** list contributors in their returned order, and inspect public OSF Storage directory metadata. Use a returned folder ID to browse that folder on the same record; follow `next_page` where provided.
 4. **Compare:** match the records to the same study first; use explicit links or a user-confirmed pair. Compare registered and reported methods against the evidence on both sides. Label findings consistent, difference for review, or insufficient evidence.
 
+## Build an evidence packet
+
+Ask for a research shortlist or citation audit: one row per confirmed public record, showing title, record kind, source URL, DOI, version, publication or registration date, and any gaps. Identify the exact lookup object before fetching. When comparing records, use the evidence on both sides and report unavailable or truncated fields rather than silently filling them. This is an expanded review workflow using the existing four tools (not a new server endpoint).
+
+## Preview citation or evidence corrections
+
+Prepare a local before/after proposal using the reported source record and separate user-suggested fields. Keep source DOI, identifiers, links, dates, license/access where available and evidence provenance intact. Label every change unverified and reversible. Do not claim that a proposal updates OSF; the public four-tool adapter has no authenticated write tools. For persistent changes use a separately authorized and qualified editor instead.
+
 ## Tool reference
 
 | Tool | Required inputs | Result |

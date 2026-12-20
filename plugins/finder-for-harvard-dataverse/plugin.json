@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-harvard-dataverse",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -21,14 +21,20 @@
     "data citation",
     "published dataset",
     "data access",
-    "terms of use"
+    "terms of use",
+    "research comparison",
+    "bibliographic metadata",
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Harvard Dataverse",
         "shortDescription": "Find datasets and reuse terms",
-        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.",
+        "longDescription": "Turn a research question into a traceable dataset shortlist.\n\nSearch public Harvard Dataverse datasets by topic or DOI. Inspect published versions, authors, license and available file metadata, including restrictions where reported. Follow the original record to confirm whether and how a dataset can be reused.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Harvard Dataverse.\n\nCompare creator lists, versions and reported metadata. Export citations in BibTeX or RIS, or request structured metadata and an APA-style draft.\n\nPreview citation corrections alongside the original public record. Draft exports carry an unverified label and exclude your notes. The Finder never edits a deposit.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [

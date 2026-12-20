@@ -1,0 +1,5 @@
+# Review shared modules in scripts/finders. Portable copies are verified by the offline suite.
+plugins/finder-for-*/scripts/runtime.mjs linguist-generated=true
+plugins/finder-for-*/scripts/evidence.mjs linguist-generated=true
+plugins/finder-for-*/scripts/repository.mjs linguist-generated=true
+plugins/finder-for-*/scripts/datacite.mjs linguist-generated=true
