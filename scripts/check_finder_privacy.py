@@ -3,7 +3,8 @@ import json
 import subprocess
 from urllib.parse import quote
 
-from repository_finders import FINDERS, ROOT
+from check_finder_workflows import CASES
+from repository_finders import DIRECTORY, EVIDENCE_FINDERS, FINDERS, ROOT
 
 QUERIES = (
     "  Bearer private-fixture", "client_secret=private-fixture", "view_only: private-fixture",
@@ -11,6 +12,14 @@ QUERIES = (
     "private-fixture@example.invalid", "https://example.invalid/private-fixture",
     "X-Amz-Signature=private-fixture",
 )
+DRAFT_CASES = (
+    {"notes": "client_secret=private-fixture"},
+    {"publisher": "view-only: private-fixture"},
+    {"title": "https://example.invalid/a?X-Amz-Signature=private-fixture"},
+    {"creators": ["Public Name", "private-fixture@example.invalid"]},
+    {"version": "https://user:private-fixture@localhost/a"},
+)
+
 # A generic transport error also produces isError. Fail the child independently
 # if a request was attempted, even when the plugin catches the exception.
 OFFLINE = """
@@ -23,14 +32,26 @@ globalThis.fetch = async () => {
 
 def check(provider):
     folder = ROOT / "plugins" / ("finder-for-" + provider)
-    tool = "search_zenodo" if provider == "zenodo" else provider.replace("-", "_") + "_search"
-    if provider == "university-repositories":
-        tool = "find_repositories"
-    frames = [
-        json.dumps({"jsonrpc": "2.0", "id": i, "method": "tools/call",
-                    "params": {"name": tool, "arguments": {"query": query}}})
-        for i, query in enumerate(QUERIES, 1)
-    ]
+    frames = []
+
+    def call(tool, args):
+        frames.append(json.dumps({"jsonrpc": "2.0", "id": len(frames) + 1, "method": "tools/call",
+                                  "params": {"name": tool, "arguments": args}}))
+
+    if provider == DIRECTORY:
+        for query in QUERIES:
+            call("find_repositories", {"query": query})
+            call("university_search", {"query": query, "source": "S4306402624"})
+    else:
+        tool = "search_zenodo" if provider == "zenodo" else provider.replace("-", "_") + "_search"
+        for query in QUERIES:
+            call(tool, {"query": query})
+    query_count = len(frames)
+    if provider in EVIDENCE_FINDERS:
+        edit = "edit_draft_zenodo" if provider == "zenodo" else provider.replace("-", "_") + "_edit_draft"
+        key = "record" if provider == "zenodo" else "id"
+        for changes in DRAFT_CASES:
+            call(edit, {key: CASES[provider][1], "changes": changes})
     preload = "data:text/javascript," + quote(OFFLINE)
     run = subprocess.run(["node", "--import", preload, "scripts/server.mjs"], cwd=folder,
                          input="\n".join(frames) + "\n", text=True, capture_output=True, timeout=15)
@@ -40,9 +61,10 @@ def check(provider):
     assert len(replies) == len(frames), provider
     for i, reply in enumerate(replies, 1):
         assert reply["id"] == i and reply.get("result", {}).get("isError") is True, (provider, i)
+    return query_count, len(frames) - query_count
 
 
 if __name__ == "__main__":
-    for provider in FINDERS:
-        check(provider)
-    print(len(QUERIES) * len(FINDERS), "private queries rejected locally without echo or fetch")
+    counts = [check(provider) for provider in FINDERS]
+    print(sum(q for q, _ in counts), "private queries and", sum(d for _, d in counts),
+          "private draft edits rejected locally without echo or fetch")

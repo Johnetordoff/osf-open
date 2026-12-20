@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-mendeley-data",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": {
     "name": "John Tordoff"
   },
@@ -19,14 +19,20 @@
     "research data",
     "data citation",
     "dataset DOI",
-    "DataCite metadata"
+    "DataCite metadata",
+    "research comparison",
+    "bibliographic metadata",
+    "citation",
+    "citation editing",
+    "research notes",
+    "draft preview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Mendeley Data",
         "shortDescription": "Find and cite datasets",
-        "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.",
+        "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.\n\nCompare creator lists, versions and reported metadata. Export citations in BibTeX or RIS, or request structured metadata and an APA-style draft.\n\nPreview citation corrections alongside the original public record. Draft exports carry an unverified label and exclude your notes. The Finder never edits a deposit.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
