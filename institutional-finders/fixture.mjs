@@ -43,12 +43,14 @@ globalThis.fetch = async (input, options) => {
         files:[{restricted:true,label:'do-not-return-filename'}]
       }});
     }
-  } else if (u.origin === 'https://data.caltech.edu') {
+  } else if (u.origin === 'https://data.caltech.edu' || u.origin === 'https://prism.northwestern.edu') {
+    const prism = u.origin === 'https://prism.northwestern.edu';
+    const prefix = prism ? '10.18131' : '10.22002';
     const row = {id:'abcde-fghij', is_published:true, access:{record:'public', files:'restricted'},
-      metadata:{title, publication_date:'2026-01-01'}, pids:{doi:{identifier:'10.22002/fixture'}},
+      metadata:{title, publication_date:'2026-01-01'}, pids:{doi:{identifier:prefix+'/fixture'}},
       files:{entries:{private:'never-return'}}};
     if (u.pathname === '/api/records') {
-      const next = {...row, id:'abcde-fghik', pids:{doi:{identifier:'10.22002/fixture2'}},
+      const next = {...row, id:'abcde-fghik', pids:{doi:{identifier:prefix+'/fixture2'}},
         metadata:{title:'Second citation', creators:[{person_or_org:{given_name:'A',family_name:'Researcher'}}]},
         access:{record:'public',files:'public',embargo:{active:true}}};
       const hidden = {...row, id:'draft-test1', is_published:false, metadata:{title:'never-return'}};
@@ -56,6 +58,10 @@ globalThis.fetch = async (input, options) => {
       return Response.json({hits:{hits, total:{value:hits.length ? 8 : 0, relation:hits.length ? 'gte' : 'eq'}}});
     }
     if (['/api/records/abcde-fghij','/api/records/aaaaa-bbbbb'].includes(u.pathname)) return Response.json(row);
+    if (u.pathname === '/api/records/wrong-scope') {
+      const other = prism ? '10.22002' : '10.18131';
+      return Response.json({...row,id:'wrong-scope',pids:{doi:{identifier:other+'/fixture'}}});
+    }
     if (u.pathname === '/api/records/draft-test1') return Response.json({...row,id:'draft-test1',is_published:false});
   }
   throw Error('unexpected provider request');
