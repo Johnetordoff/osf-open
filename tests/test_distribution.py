@@ -17,7 +17,7 @@ CHAT = "osf-open-chat.zip"
 DESKTOP = "osf-open.mcpb"
 TOOLS = json.loads((ROOT / "tools.json").read_text())
 PLUGIN = json.loads((ROOT / "plugin.json").read_text())
-SKILLS = ("guess-the-study", "review-study")
+SKILLS = ("review-study",)
 
 
 def build(folder):
@@ -44,17 +44,13 @@ class TestRelease(unittest.TestCase):
             with ZipFile(cls.dist / name) as bundle:
                 bundle.extractall(cls.roots[name])
 
-    def test_readme_labels_match_the_pinned_plugin_downloads(self):
+    def test_current_installation_docs_exclude_retired_archives_and_prompts(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        prefix = "https://raw.githubusercontent.com/Johnetordoff/osf-open"
-        for client, archive, manifest in (
-            ("ChatGPT", CHAT, "plugin.json"),
-            ("Claude", CLAUDE, ".claude-plugin/plugin.json"),
-        ):
-            with self.subTest(client=client), ZipFile(ROOT / "downloads" / archive) as bundle:
-                version = json.loads(bundle.read(manifest))["version"]
-                url = f"{prefix}/v{version}/downloads/{archive}"
-                self.assertIn(f"[{client} ZIP (OSF Open {version})]({url})", readme)
+        install = (ROOT / "clients/INSTALL.md").read_text(encoding="utf-8")
+        for text in (readme, install):
+            self.assertNotIn("Guess the Study", text)
+            for archive in (PORTABLE, CLAUDE, CHAT):
+                self.assertNotIn("/downloads/" + archive, text)
 
     def test_digests_and_byte_reproducibility(self):
         second = self.base / "second build"
@@ -91,15 +87,17 @@ class TestRelease(unittest.TestCase):
         self.assertEqual(manifest["version"], PLUGIN["version"])
         self.assertTrue((root / ".claude-plugin/icon.png").is_file())
 
-    def test_chat_plugins_have_both_skills_and_citations(self):
+    def test_chat_plugins_have_only_the_research_review_skill(self):
         for name in (PORTABLE, CLAUDE, CHAT):
-            for skill in SKILLS:
-                path = Path("skills", skill, "SKILL.md")
-                content = (self.roots[name] / path).read_text()
-                self.assertTrue(content.startswith((ROOT / path).read_text()))
-                if skill == "guess-the-study":
-                    for identifier in ("zq7gv_v1", "ysphn_v2", "5g364_v1"):
-                        self.assertIn("https://osf.io/preprints/psyarxiv/" + identifier + "/", content)
+            paths = {p.relative_to(self.roots[name]).as_posix()
+                     for p in self.roots[name].rglob("*") if p.is_file()}
+            self.assertFalse(any("guess-the-study" in path for path in paths))
+            path = Path("skills/review-study/SKILL.md")
+            self.assertTrue((self.roots[name] / path).read_text().startswith(
+                (ROOT / path).read_text()))
+            for file in paths:
+                data = (self.roots[name] / file).read_bytes().lower()
+                self.assertNotIn(b"guess the study", data)
 
     def launch(self, name, messages):
         root = self.roots[name]
@@ -140,7 +138,7 @@ class TestRelease(unittest.TestCase):
 
     def test_cloud_helpers_reject_unsafe_requests(self):
         for name in (CLAUDE, CHAT):
-            script = self.roots[name] / "skills/guess-the-study/scripts/osf.py"
+            script = self.roots[name] / "skills/review-study/scripts/osf.py"
             for raw in ("{", "x" * 65537, '{"name":"write","arguments":{}}',
                         '{"name":"osf_fetch","arguments":{"kind":"project","identifier":"../secret"}}'):
                 response = subprocess.run([sys.executable, str(script)], cwd=self.base, input=raw,
