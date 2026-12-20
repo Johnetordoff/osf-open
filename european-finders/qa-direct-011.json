@@ -1,0 +1,142 @@
+[
+  {
+    "provider": "freiburg",
+    "kind": "freidok",
+    "scope": "provider search",
+    "locales": {
+      "de": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Öffentliche Datensätze suchen"
+      },
+      "en": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "outcome": "match",
+      "id": "71443",
+      "title": "Klima",
+      "url": "https://freidok.uni-freiburg.de/data/71443"
+    },
+    "protocol": "0.1.1",
+    "privacyGuard": true
+  },
+  {
+    "provider": "lund",
+    "kind": "lund",
+    "scope": "provider search",
+    "locales": {
+      "sv": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Sök offentliga poster"
+      },
+      "en": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "outcome": "match",
+      "id": "f001cec4-f5b6-4a77-af84-d66973b0b51d",
+      "title": "Ett samtal med Rickard Länta : Renskötsel, industrier, och klimat",
+      "url": "https://lup.lub.lu.se/search/publication/f001cec4-f5b6-4a77-af84-d66973b0b51d"
+    },
+    "protocol": "0.1.1",
+    "privacyGuard": true
+  },
+  {
+    "provider": "barcelona",
+    "kind": "dspace",
+    "scope": "provider search",
+    "locales": {
+      "ca": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Cerca registres públics"
+      },
+      "es": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Buscar registros públicos"
+      },
+      "en": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "outcome": "match",
+      "id": "a4a1648f-181b-4309-9c45-399317b2f1d4",
+      "title": "El clima social en els centres residencials d’infància i adolescència",
+      "url": "https://hdl.handle.net/2445/134318"
+    },
+    "protocol": "0.1.1",
+    "privacyGuard": true
+  },
+  {
+    "provider": "helsinki",
+    "kind": "dspace",
+    "scope": "provider search",
+    "locales": {
+      "fi": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Hae julkisia tietueita"
+      },
+      "sv": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Sök offentliga poster"
+      },
+      "en": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "outcome": "match",
+      "id": "ed0f11dd-111e-450d-9214-feef43e0bcfd",
+      "title": "Suoluontotyyppien uhanalaisuus",
+      "url": "https://hdl.handle.net/10138/336023"
+    },
+    "protocol": "0.1.1",
+    "privacyGuard": true
+  },
+  {
+    "provider": "leuven",
+    "kind": "dspace",
+    "scope": "provider search",
+    "locales": {
+      "nl": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Zoek openbare records"
+      },
+      "fr": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Rechercher des notices publiques"
+      },
+      "en": {
+        "outcome": "match",
+        "count": 1,
+        "label": "Search public records"
+      }
+    },
+    "record": {
+      "outcome": "match",
+      "id": "083e3b08-28c7-47c1-a666-3afff1a2a420",
+      "title": "Klimaat, milieu en allergie (editoriaal)",
+      "url": "https://hdl.handle.net/20.500.12942/751438"
+    },
+    "protocol": "0.1.1",
+    "privacyGuard": true
+  }
+]
