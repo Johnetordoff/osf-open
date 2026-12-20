@@ -21,7 +21,9 @@ const directoryQuery={type:"string",minLength:1,maxLength:300,description:"Publi
 const hostname=/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const limit={type:"integer",minimum:1,maximum:3,default:3};
 const scope=directory?{source:{type:"string",minLength:1,maxLength:200,description:"Exact source ID returned by find_repositories."}}:{};
-const prefix=directory?"university":meta.name.slice(11).replaceAll("-","_");
+// Explicit Google-only mode for individual profiles; preserve canonical MCP names elsewhere.
+const compact=!directory && process.argv.slice(2).includes("--antigravity-tool-aliases");
+const prefix=directory?"university":compact?"repo":meta.name.slice(11).replaceAll("-","_");
 function tool(name,description,properties,required,remote=true) {
   return {name,description,inputSchema:{type:"object",additionalProperties:false,properties,required},
     annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:remote}};
