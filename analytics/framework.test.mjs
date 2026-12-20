@@ -94,3 +94,18 @@ test("Projects rejects redirects, outage pages and oversized or missing content 
   const partial=await checkIntegration("projects-sign-in",null,{},()=>new Response('Sign in with OSF UAT1'));
   assert.equal(partial.reason,"content");
 });
+
+test("a throttled Projects sign-in page stops after one GET and requires the full form next time", async () => {
+  const form = '<form method="post" action="/oauth/start/"><input name="csrfmiddlewaretoken">Sign in with OSF UAT1 · Sign in without GitHub</form>';
+  let calls = 0;
+  const send = async request => {
+    assert.equal(request.method, "GET");
+    assert.match(request.headers.get("user-agent"), /healthcheck/);
+    return ++calls === 1 ? new Response(form, {status:429, headers:{"Retry-After":"60"}}) : new Response(form);
+  };
+  const run = () => checkIntegration("projects-sign-in", null, {}, send);
+  assert.deepEqual(await run(), {name:"projects-sign-in", phase:"page", status:429, reason:"http"});
+  assert.equal(calls, 1);
+  assert.equal((await run()).reason, "pass");
+  assert.equal(calls, 2);
+});

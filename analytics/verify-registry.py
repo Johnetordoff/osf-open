@@ -1,23 +1,15 @@
 """Read-only synthetic Registry gate. Eight tool attempts, all excluded from adoption."""
 import json
-import subprocess
+from pathlib import Path
+from runpy import run_path
 
-BASE = "https://open-scholarship-analytics.john-e-tordoff.workers.dev"
+# Resolve the sibling explicitly so the probes work under python -I.
+call = run_path(str(Path(__file__).with_name("probe_transport.py")))["call"]
 NAMES = {"osf_search", "osf_fetch", "osf_files", "osf_contributors", "osf_compare"}
 
 
 def request(method, params, rpc_id):
-    msg = {"jsonrpc": "2.0", "id": rpc_id, "method": method, "params": params}
-    result = subprocess.run([
-        "curl", "-q", "-fsS", "--max-time", "25", "-A", "OSF-regression-healthcheck/1.0",
-        "-H", "Content-Type: application/json", "-H", "Accept: application/json, text/event-stream",
-        "-H", "MCP-Protocol-Version: 2025-11-25", "--data-binary", json.dumps(msg),
-        BASE + "/mcp/registry",
-    ], check=True, capture_output=True, text=True)
-    obj = json.loads(result.stdout)
-    assert obj["jsonrpc"] == "2.0" and obj["id"] == rpc_id, rpc_id
-    assert ("error" in obj) != ("result" in obj), rpc_id
-    return obj
+    return call("registry", method, params, rpc_id)
 
 
 def lookup(name, args):
