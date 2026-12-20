@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-trinity",
+  "title": "Finder for Trinity College Dublin TARA",
+  "description": "Public Trinity College Dublin TARA metadata via source-scoped OpenAIRE index; read-only.",
+  "version": "0.3.0",
+  "websiteUrl": "https://openscholarshipframework.org/finders/europe/trinity/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/trinity/mcp"
+    }
+  ]
+}
