@@ -1,0 +1,305 @@
+{
+  "key": "unmc",
+  "campus_key": "146",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/unmc/mcp",
+  "query": "of",
+  "locale": "es",
+  "started_utc": "2026-12-20T14:19:06Z",
+  "steps": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "OSF registry QA",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "time": "2026-12-20T14:19:06Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "finder-for-unmc-digital-commons",
+            "version": "0.3.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+        "params": {}
+      },
+      "time": "2026-12-20T14:19:08Z",
+      "http": 202,
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 3
+      },
+      "time": "2026-12-20T14:19:12Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "search",
+              "description": "Scan at most one OAI metadata page (100 records) of UNMC Genetics, Cell Biology and Anatomy Articles Finder for matching public titles. Not a complete collection search. No full text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  },
+                  "continuation": {
+                    "type": "string",
+                    "maxLength": 36
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "lookup",
+              "description": "Check an exact returned OAI identifier within UNMC Genetics, Cell Biology and Anatomy Articles Finder; metadata only.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "ar",
+                      "zh",
+                      "ru"
+                    ],
+                    "default": "en"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": true,
+                "idempotentHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "search",
+          "arguments": {
+            "query": "of",
+            "locale": "es"
+          }
+        },
+        "id": 4
+      },
+      "time": "2026-12-20T14:19:19Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"es\",\"source\":\"UNMC Genetics, Cell Biology and Anatomy Articles Finder\",\"collection\":\"com_gcba_articles\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":55,\"count\":5,\"records\":[{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1000\",\"title\":\"Heterogeneity of functional properties of clone 66 murine breast cancer cells expressing various stem cell phenotypes\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/1\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1001\",\"title\":\"Computational analysis of transcriptional circuitries in human embryonic stem cells reveals multiple and independent networks\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/2\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1002\",\"title\":\"The genome of polymorphonuclear neutrophils maintains normal coding sequences\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/3\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1004\",\"title\":\"Identification of potential synthetic lethal genes to p53 using a computational biology approach\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/5\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"},{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1006\",\"title\":\"Interaction between FGF and BMP signaling pathways regulates development of metanephric mesenchyme.\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/6\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Se examina una sola página (hasta 100 registros). Puede haber más páginas. Solo metadatos; verifica la fuente.\",\"privacy\":\"Usa palabras clave públicas, sin datos sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "es",
+            "source": "UNMC Genetics, Cell Biology and Anatomy Articles Finder",
+            "collection": "com_gcba_articles",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 55,
+            "count": 5,
+            "records": [
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1000",
+                "title": "Heterogeneity of functional properties of clone 66 murine breast cancer cells expressing various stem cell phenotypes",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1001",
+                "title": "Computational analysis of transcriptional circuitries in human embryonic stem cells reveals multiple and independent networks",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/2",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1002",
+                "title": "The genome of polymorphonuclear neutrophils maintains normal coding sequences",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/3",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1004",
+                "title": "Identification of potential synthetic lethal genes to p53 using a computational biology approach",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/5",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              },
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1006",
+                "title": "Interaction between FGF and BMP signaling pathways regulates development of metanephric mesenchyme.",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/6",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Se examina una sola página (hasta 100 registros). Puede haber más páginas. Solo metadatos; verifica la fuente.",
+            "privacy": "Usa palabras clave públicas, sin datos sensibles."
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lookup",
+          "arguments": {
+            "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1000",
+            "locale": "es"
+          }
+        },
+        "id": 5
+      },
+      "time": "2026-12-20T14:19:27Z",
+      "http": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"locale\":\"es\",\"source\":\"UNMC Genetics, Cell Biology and Anatomy Articles Finder\",\"collection\":\"com_gcba_articles\",\"searchScope\":\"bounded_single_page_titles\",\"scanned\":1,\"count\":1,\"records\":[{\"id\":\"oai:digitalcommons.unmc.edu:com_gcba_articles-1000\",\"title\":\"Heterogeneity of functional properties of clone 66 murine breast cancer cells expressing various stem cell phenotypes\",\"url\":\"https://digitalcommons.unmc.edu/com_gcba_articles/1\",\"source\":\"University of Nebraska Medical Center\",\"collection\":\"com_gcba_articles\",\"access\":\"Public metadata only; confirm access and terms at original source.\"}],\"continuation\":null,\"notice\":\"Se examina una sola página (hasta 100 registros). Puede haber más páginas. Solo metadatos; verifica la fuente.\",\"privacy\":\"Usa palabras clave públicas, sin datos sensibles.\"}"
+            }
+          ],
+          "structuredContent": {
+            "locale": "es",
+            "source": "UNMC Genetics, Cell Biology and Anatomy Articles Finder",
+            "collection": "com_gcba_articles",
+            "searchScope": "bounded_single_page_titles",
+            "scanned": 1,
+            "count": 1,
+            "records": [
+              {
+                "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1000",
+                "title": "Heterogeneity of functional properties of clone 66 murine breast cancer cells expressing various stem cell phenotypes",
+                "url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+                "source": "University of Nebraska Medical Center",
+                "collection": "com_gcba_articles",
+                "access": "Public metadata only; confirm access and terms at original source."
+              }
+            ],
+            "continuation": null,
+            "notice": "Se examina una sola página (hasta 100 registros). Puede haber más páginas. Solo metadatos; verifica la fuente.",
+            "privacy": "Usa palabras clave públicas, sin datos sensibles."
+          }
+        }
+      }
+    }
+  ],
+  "handshake": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "qualified": true,
+  "sample": {
+    "id": "oai:digitalcommons.unmc.edu:com_gcba_articles-1000",
+    "title": "Heterogeneity of functional properties of clone 66 murine breast cancer cells expressing various stem cell phenotypes",
+    "url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+    "source": "University of Nebraska Medical Center",
+    "collection": "com_gcba_articles",
+    "access": "Public metadata only; confirm access and terms at original source."
+  },
+  "page": {
+    "http": 301,
+    "url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+    "title_match": false,
+    "error": "HTTP Error 301: Moved Permanently"
+  },
+  "finished_utc": "2026-12-20T14:19:33Z",
+  "canonical_page_recheck": {
+    "http": 200,
+    "url": "https://digitalcommons.unmc.edu/com_gcba_articles/1",
+    "resolved_url": "https://digitalcommons.unmc.edu/com_gcba_articles/1/",
+    "title_match": true,
+    "metadata_match": true
+  },
+  "note": "Source supplied no continuation."
+}
