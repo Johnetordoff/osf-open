@@ -13,14 +13,18 @@
     "dryad",
     "public research",
     "DOI",
-    "datasets"
+    "datasets",
+    "open science",
+    "research data",
+    "data reuse",
+    "literature review"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Dryad",
-        "shortDescription": "Find datasets by topic or DOI",
-        "longDescription": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Dryad. It cannot sign in to your repository account, read private data or modify records.",
+        "shortDescription": "Find data behind the literature",
+        "longDescription": "Build your literature review on research data you can trace.\n\nSearch public Dryad datasets by topic or DOI. Inspect author names, publication dates and available reuse information; follow the original record before citing or reusing data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Dryad.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
@@ -32,8 +36,8 @@
         "privacyPolicyURL": "https://dryad-finder.johnetordoff.chatgpt.site/privacy",
         "supportURL": "https://dryad-finder.johnetordoff.chatgpt.site/support",
         "termsOfServiceURL": "https://dryad-finder.johnetordoff.chatgpt.site/terms",
-        "brandColor": "#12304A",
-        "brandColorDark": "#62E3D5",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",
         "composerIcon": "./assets/icon.png",

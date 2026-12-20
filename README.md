@@ -4,6 +4,10 @@
 
 Independent research tooling for the Open Science Framework (OSF), maintained by John Tordoff. Choose a tool based on whether you need public metadata, research comparison, file workflows, or provider integrations. This is **not** the official OSF service or a replacement for hosted OSF Projects.
 
+> **Knowledge belongs in the light.** Discover public research records, trace persistent identifiers, and follow evidence back to its source.
+>
+> [Explore the research plugin campaign](marketing/index.html) · [Campaign copy and visual identity](marketing/CAMPAIGN.md)
+
 ## Search by repository
 
 Each Finder is a separate local plugin. Install the one you need. The local tools run on Node.js 22 or later, read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.

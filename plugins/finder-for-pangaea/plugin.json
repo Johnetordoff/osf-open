@@ -13,14 +13,19 @@
     "pangaea",
     "public research",
     "DOI",
-    "datasets"
+    "datasets",
+    "open science",
+    "earth science",
+    "geoscience",
+    "DataCite",
+    "environmental data"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for PANGAEA",
-        "shortDescription": "Find geoscience data by DOI",
-        "longDescription": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with PANGAEA. It cannot sign in to your repository account, read private data or modify records.",
+        "shortDescription": "Explore Earth science dataset records",
+        "longDescription": "Bring a little more of the planet’s shared research record into view.\n\nSearch PANGAEA titles indexed by DataCite or look up a public DOI. Inspect available dataset titles, creators, dates and source links. DataCite coverage may be incomplete; verify the original record before using its data.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by PANGAEA.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
@@ -32,8 +37,8 @@
         "privacyPolicyURL": "https://pangaea-finder.johnetordoff.chatgpt.site/privacy",
         "supportURL": "https://pangaea-finder.johnetordoff.chatgpt.site/support",
         "termsOfServiceURL": "https://pangaea-finder.johnetordoff.chatgpt.site/terms",
-        "brandColor": "#12304A",
-        "brandColorDark": "#62E3D5",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",
         "composerIcon": "./assets/icon.png",

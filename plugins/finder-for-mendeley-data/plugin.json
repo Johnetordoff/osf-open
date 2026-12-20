@@ -13,14 +13,18 @@
     "mendeley data",
     "public research",
     "DOI",
-    "datasets"
+    "datasets",
+    "open science",
+    "DataCite",
+    "research data",
+    "data citation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Mendeley Data",
-        "shortDescription": "Check dataset citations",
-        "longDescription": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Mendeley Data. It cannot sign in to your repository account, read private data or modify records.",
+        "shortDescription": "Trace and cite dataset records",
+        "longDescription": "Make the dataset behind your next citation easier to find.\n\nSearch public Mendeley Data records indexed by DataCite or look up a dataset DOI. Review available authors, titles, publication dates and version information, then open the linked source. DataCite coverage and fields may be incomplete.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Mendeley Data.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
@@ -32,8 +36,8 @@
         "privacyPolicyURL": "https://mendeley-data-finder.johnetordoff.chatgpt.site/privacy",
         "supportURL": "https://mendeley-data-finder.johnetordoff.chatgpt.site/support",
         "termsOfServiceURL": "https://mendeley-data-finder.johnetordoff.chatgpt.site/terms",
-        "brandColor": "#12304A",
-        "brandColorDark": "#62E3D5",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",
         "composerIcon": "./assets/icon.png",

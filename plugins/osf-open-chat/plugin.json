@@ -14,8 +14,8 @@
         "displayName": "OSF Open",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
-        "shortDescription": "Find the science behind a good question",
-        "longDescription": "Search public studies and preprints, browse research files, and check study plans against the evidence.",
+        "shortDescription": "Trace studies to their public records",
+        "longDescription": "Follow the evidence back to the original research record.\n\nSearch public Open Science Framework projects, registrations and preprints. Inspect available contributor, registration and file metadata and compare study plans against supplied evidence with the review workflow. Source metadata alone does not establish that methods were followed.\n\nIndependent, read-only public research software by John Tordoff. Not the official OSF service or endorsed by the Center for Open Science.",
         "defaultPrompt": [
           "Find a preprint about magic tricks and tell me how the researchers tested memory.",
           "Show me the contributors and code files for https://osf.io/ywsdm/."

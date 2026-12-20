@@ -15,14 +15,18 @@
     "DOI",
     "datasets",
     "articles",
-    "versions"
+    "versions",
+    "open science",
+    "research outputs",
+    "data citation",
+    "research data"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Finder for Figshare",
-        "shortDescription": "Check articles and versions",
-        "longDescription": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata. Use the returned links to check the original source. Results cover public metadata only. This free, independent research tool by John Tordoff is unaffiliated with Figshare. It cannot sign in to your repository account, read private data or modify records.",
+        "shortDescription": "Trace research outputs to the source",
+        "longDescription": "Make every research output easier to find, verify and cite.\n\nSearch public Figshare articles and datasets, then check the DOI, authors, version, license and available file metadata. Follow the original record to verify the version and reuse terms.\n\nFree, independent public-metadata tool by John Tordoff. Read-only; no repository account sign-in, private records, uploads or record changes. Not affiliated with or endorsed by Figshare.",
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
@@ -34,8 +38,8 @@
         "privacyPolicyURL": "https://figshare-finder.johnetordoff.chatgpt.site/privacy",
         "supportURL": "https://figshare-finder.johnetordoff.chatgpt.site/support",
         "termsOfServiceURL": "https://figshare-finder.johnetordoff.chatgpt.site/terms",
-        "brandColor": "#12304A",
-        "brandColorDark": "#62E3D5",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",
         "composerIcon": "./assets/icon.png",
