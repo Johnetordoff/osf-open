@@ -27,11 +27,19 @@ if (host === 'deepseek-harness') {
     const cfg=config()[0].insert[0].config;
     const validated=mcp.validate(cfg,['qa','zenodo']);
     assert.equal(validated.reconnect.enabled,false);
+    assert.equal(validated.cwd,resolve(root,'plugins',packageName));
     const long=config('finder-for-university-repositories')[0].insert[0].config;
     assert.match(long.serverName,/^[A-Za-z0-9_-]{1,32}$/);
     assert.throws(()=>mcp.validate({...long,serverName:'finder-for-university-repositories'},['qa','invalid']));
     mcp.validate(long,['qa','long']);
     const result=await mcp.probe(validated,{timeoutMs:15000,maxPages:2,maxToolNames:8});
+    if (!result.ok) {
+      // This namespace has no network or credentials and the only input is public
+      // executable metadata; still bound and scrub the local startup diagnostic.
+      const safe=String(result.message??'').replaceAll(root,'[checkout]')
+        .replaceAll(process.env.HOME??'__unset__','[home]').replace(/[\x00-\x1f\x7f]/g,' ').slice(0,400);
+      console.error('DeepSeek local probe failure stage:',result.stage,'diagnostic:',safe);
+    }
     assert.equal(result.ok,true,'DeepSeek native connection/discovery failed');
     assert.equal(result.closeConfirmed,true,'DeepSeek native transport cleanup failed');
     assert.equal(result.truncated,false);
