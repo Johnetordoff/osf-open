@@ -1,6 +1,5 @@
 // Source: scripts/finders/runtime.mjs. Sync portable copies with scripts/sync_finders.py.
 import {once} from 'node:events';
-import {createInterface} from 'node:readline';
 
 const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 export class PublicError extends Error {}
@@ -122,13 +121,52 @@ export function createDispatcher({serverInfo, tools, invoke, errorMessage, zenod
   };
 }
 
+// Bound UTF-8 frames before decoding or concatenating an entire line. Discard
+// excess bytes through the next LF, then resume without dispatching that frame.
+async function* boundedFrames(input, maximum=24576) {
+  const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+  const buffer=Buffer.alloc(maximum);
+  let size=0, rejected=false;
+  const append = bytes => {
+    if (rejected) return;
+    if (size + bytes.length > maximum) {
+      size=0; rejected=true;
+    } else if (bytes.length) {
+      bytes.copy(buffer,size); size+=bytes.length;
+    }
+  };
+  const finish = () => {
+    let line=null;
+    if (!rejected) {
+      try {
+        const bytes=buffer.subarray(0,size);
+        line=decoder.decode(bytes.at(-1)===13 ? bytes.subarray(0,-1) : bytes);
+      } catch { /* malformed UTF-8 is rejected, never replacement-decoded */ }
+    }
+    size=0; rejected=false;
+    return line;
+  };
+  for await (const chunk of input) {
+    const bytes=Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    let start=0;
+    for (let i=0;i<bytes.length;i++) {
+      if (bytes[i]!==10) continue;
+      append(bytes.subarray(start,i));
+      yield finish();
+      start=i+1;
+    }
+    append(bytes.subarray(start));
+  }
+  if (size || rejected) yield finish();
+}
+
 // One request at a time keeps output, provider pacing, and cache operations ordered.
 export async function serve(options) {
   const dispatch = createDispatcher(options);
-  for await (const line of createInterface({input: process.stdin, crlfDelay: Infinity})) {
+  for await (const line of boundedFrames(process.stdin)) {
     let out;
     try {
-      if (Buffer.byteLength(line) > 24576) throw new Error('size');
+      if (line===null) throw new Error('size');
       out = await dispatch(JSON.parse(line));
     } catch {
       out = error(null, -32700, 'Invalid or oversized input.');

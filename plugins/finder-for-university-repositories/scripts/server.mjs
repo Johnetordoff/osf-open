@@ -1,7 +1,6 @@
 // Public, repository-scoped research metadata. No requests go to directory URLs.
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { createInterface } from "node:readline";
 import { once } from "node:events";
 import { indexed, privateText } from "./indexes.mjs";
 import { dataverse } from "./dataverse.mjs";
@@ -142,10 +141,49 @@ async function dispatch(message) {
   } else return err(-32601,"Unknown method.");
   return {jsonrpc:"2.0",id,result};
 }
-for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
+// Bound UTF-8 frames before decoding or concatenating an entire line. Discard
+// excess bytes through the next LF, then resume without dispatching that frame.
+async function* boundedFrames(input, maximum=24576) {
+  const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+  const buffer=Buffer.alloc(maximum);
+  let size=0, rejected=false;
+  const append = bytes => {
+    if (rejected) return;
+    if (size + bytes.length > maximum) {
+      size=0; rejected=true;
+    } else if (bytes.length) {
+      bytes.copy(buffer,size); size+=bytes.length;
+    }
+  };
+  const finish = () => {
+    let line=null;
+    if (!rejected) {
+      try {
+        const bytes=buffer.subarray(0,size);
+        line=decoder.decode(bytes.at(-1)===13 ? bytes.subarray(0,-1) : bytes);
+      } catch { /* malformed UTF-8 is rejected, never replacement-decoded */ }
+    }
+    size=0; rejected=false;
+    return line;
+  };
+  for await (const chunk of input) {
+    const bytes=Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    let start=0;
+    for (let i=0;i<bytes.length;i++) {
+      if (bytes[i]!==10) continue;
+      append(bytes.subarray(start,i));
+      yield finish();
+      start=i+1;
+    }
+    append(bytes.subarray(start));
+  }
+  if (size || rejected) yield finish();
+}
+
+for await(const line of boundedFrames(process.stdin)){
   let out;
   try {
-    if(Buffer.byteLength(line)>24576)throw Error("size");
+    if(line===null)throw Error("size");
     out=await dispatch(JSON.parse(line));
   } catch {out={jsonrpc:"2.0",id:null,error:{code:-32700,message:"Invalid or oversized input."}};}
   if(out&&!process.stdout.write(JSON.stringify(out)+"\n"))await once(process.stdout,"drain");
