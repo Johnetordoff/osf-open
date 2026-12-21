@@ -295,3 +295,28 @@ test("registry dispatcher network failure is excluded QA and a later corrected r
   assert.deepEqual(writes[0].params.slice(-4),[0,0,1,0]);
   assert.equal(calls,2);
 });
+
+import {checkIntegration} from './framework.mjs';
+test("scheduled gateway fetch content failures remain QA failures and later exact fixture recovers",async t=>{
+  let calls=0, mode="network";
+  t.mock.method(globalThis,"fetch",async()=>{
+    calls++;
+    if(mode==="network")throw new TypeError("synthetic private upstream detail");
+    if(mode==="http")return new Response("synthetic private upstream detail",{status:503});
+    return Response.json({data:{id:"4827u",type:"nodes",attributes:{public:true,title:"Synthetic public project"}}});
+  });
+  const gateway=makeHandler((url,options)=>ledger.fetch(new Request(url,options),{}));
+  for(const kind of ["network","http","recovered"]){
+    mode=kind;writes=[];qualityWrites=[];errorWrites=[];
+    const before=calls;
+    const result=await checkIntegration("chatgpt",gateway.fetch.bind(gateway),env);
+    assert.equal(calls,before+1);
+    assert.deepEqual(result,{name:"chatgpt",phase:"record",status:200,reason:kind==="recovered"?"pass":"content"});
+    assert.deepEqual(writes[0].params.slice(-4),[0,0,0,1]);
+    assert.equal(qualityWrites[0].params[4],kind==="recovered"?"success":"tool_error");
+    if(kind==="recovered")assert.equal(errorWrites.length,0);
+    else assert.deepEqual(errorWrites[0].params.slice(3),["osf_fetch","crawler","upstream_"+kind,0,200]);
+    assert.ok(!JSON.stringify([errorWrites,writes,qualityWrites]).includes("synthetic private upstream detail"));
+    assert.ok(!JSON.stringify([errorWrites,writes,qualityWrites]).includes("4827u"));
+  }
+});
