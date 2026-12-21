@@ -86,6 +86,7 @@ def configure(root, client):
         namespace = deepseek_namespace(name)
         return [{"insert": [{"id": "mcp-" + namespace, "name": "@deepseek-ai/dsh-mcp-client",
                              "config": {"serverName": namespace, "transport": "stdio",
+                                        "cwd": str(root),
                                         "startupTimeoutMs": 15000, "failOnStartupError": True,
                                         "reconnect": {"enabled": False}, **entry}}]}]
     if client == "opencode":
