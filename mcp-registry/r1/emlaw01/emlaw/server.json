@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-emory-law-faculty",
+  "title": "Emory University School of Law Faculty Articles Finder",
+  "description": "Find and verify public metadata for Emory University School of Law Faculty Articles.",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarlycommons.law.emory.edu/faculty-articles/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/emlaw/mcp"
+    }
+  ]
+}
