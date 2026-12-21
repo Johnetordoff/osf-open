@@ -1,0 +1,16 @@
+[
+  {
+    "key": "rutgers",
+    "campus_key": "186380",
+    "name": "io.github.Johnetordoff/finder-for-r1-rutgers-chrysler-bryophytes",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=32",
+    "record_id": "rutgers:CHRB:32",
+    "record_title": "Rutgers University, Chrysler Herbarium - Bryophyte Collection",
+    "manifest_sha256": "cd0ab0ff894c5b5619db94e81c6d67c0ec3ad73c4277148e4734e0bf081f3d6a",
+    "receipt_sha256": "dc32e6e049f1d873cc67f4947150ca37b4e2aa0ecabb01ebf59ab683ea2f9cbc"
+  }
+]
