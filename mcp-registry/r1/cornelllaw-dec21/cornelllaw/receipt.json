@@ -1,0 +1,26 @@
+{
+  "key": "cornelllaw",
+  "unitid": "190415",
+  "slug": "finder-for-r1-cornell-law-faculty",
+  "title": "Cornell Law School Faculty Publications Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarship.law.cornell.edu/facpub/",
+  "description": "Find and verify public metadata for Cornell Law School Faculty Publications.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/cornelllaw/mcp",
+  "finished_utc": "2026-12-21T13:37:56.486603+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:scholarship.law.cornell.edu:facpub-1002",
+    "title": "Exorbitant Jurisdiction",
+    "url": "https://scholarship.law.cornell.edu/facpub/3/"
+  },
+  "qualified": true
+}
