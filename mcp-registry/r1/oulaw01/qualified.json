@@ -1,0 +1,16 @@
+[
+  {
+    "key": "oulaw",
+    "campus_key": "207500",
+    "name": "io.github.Johnetordoff/finder-for-r1-oklahoma-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.law.ou.edu/fac_articles/8/",
+    "record_id": "oai:digitalcommons.law.ou.edu:fac_articles-1007",
+    "record_title": "Pore Space Property",
+    "manifest_sha256": "58f3f7aed60dda5760fd64ddf1cbc62359293893db5ab84dc09d0087e363442d",
+    "receipt_sha256": "665da7bf3886968ebfd57727231f8374202ff27df0fd7549a8a46020aae5073b"
+  }
+]
