@@ -1,0 +1,26 @@
+{
+  "key": "umichlaw",
+  "unitid": "170976",
+  "slug": "finder-for-r1-michigan-law-faculty",
+  "title": "Michigan Law Review Articles in the Law Faculty Collection Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://repository.law.umich.edu/facarticles/",
+  "description": "Find Michigan Law Review articles listed in the University of Michigan faculty collection.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/umichlaw/mcp",
+  "finished_utc": "2026-12-21T12:36:00.265544+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:repository.law.umich.edu:mlr-1037",
+    "title": "Employment Law and Social Equality",
+    "url": "https://repository.law.umich.edu/mlr/vol112/iss2/2/"
+  },
+  "qualified": true
+}
