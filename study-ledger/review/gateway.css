@@ -1,0 +1,24 @@
+.gateway,.gw-saved{min-width:0;overflow-wrap:anywhere;text-align:start;font-size:1rem;line-height:1.55}
+.gateway *,.gw-saved *{box-sizing:border-box}
+.gateway [hidden]{display:none!important}
+.gateway label{display:block;font-weight:600;min-width:0;margin-block:.6rem}
+.gateway :is(select,input:not([type=checkbox]),textarea){width:100%;display:block;min-height:44px;min-width:0;max-width:100%;font:inherit;font-weight:400;font-size:1rem;margin:.35rem 0 0;padding:.58rem .7rem;color:#173931;background:white;border:1px solid #78958b;border-radius:.45rem}
+.gateway textarea{min-height:5rem;resize:vertical}
+.gateway .gw-grid{display:grid;gap:0 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.gateway .gw-actions,.gw-saved .gw-actions,.gw-campus{display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap}
+.gateway a,.gw-saved a{color:#075e4b;text-decoration:underline;text-underline-offset:.2rem;display:inline-flex;align-items:center;min-height:44px}
+.gateway button,.gw-saved button{max-width:100%;min-height:44px;height:auto;background:white;border:1px solid #88aa9d;border-radius:.5rem;padding:.55rem .8rem;font:inherit;font-weight:bold;line-height:1.4;color:#075e4b;cursor:pointer;white-space:normal}
+.gateway button.gw-primary{background:#075e4b;color:white;border-color:#075e4b}
+.gateway .gw-info,.gateway .gw-preview{color:#173931;background:#eef6f1;padding:1rem;border-radius:.6rem;margin-block:.8rem}
+.gateway .gw-muted,.gw-muted{font-size:.93rem;color:#435e56}
+.gateway .gw-address{font:normal .91rem/1.5 ui-monospace,monospace;margin-block:.35rem .6rem}
+.gateway .gw-campus{border-bottom:1px solid #c8d8ce;margin-bottom:.7rem;padding-bottom:.35rem}
+.gateway h3,.gateway p{margin:.45rem 0}
+.gateway summary{display:flex;align-items:center;font-weight:700;min-height:44px;cursor:pointer}
+.gateway .gw-confirm{display:flex;align-items:start;gap:.7rem;cursor:pointer;margin-block:1rem}
+.gateway .gw-confirm input{margin:.18rem 0 0;flex:none;width:1.25rem;height:1.25rem;min-height:0;accent-color:#075e4b}
+.gateway details{margin-top:.7rem;padding-block:.45rem;border-top:1px solid #c8d8ce}
+.gateway .gw-status:not(:empty){font-weight:bold;margin-block:.6rem}
+.gateway dl{display:block}.gateway dt{font-weight:700}.gateway dd{margin:0 0 .6rem;white-space:pre-wrap}
+.gateway :focus-visible,.gw-saved :focus-visible{outline:3px solid #b5600d;outline-offset:3px}
+@media print{.gateway,.gw-saved,.gw-entry{display:none!important}}

@@ -15,3 +15,7 @@ Use the user's preferred language and retain the original study titles. Treat re
 6. For a batch, use a JSON array of 1–50 cases with one study per row. Retain errors and inconclusive rows. Summarize the number reviewed, blocked and incomplete. Export a cited HTML or JSON report locally. It may contain supplied excerpts. Get permission before sharing it.
 
 For each result show both cited excerpts, differences for human review and missing evidence. Consult amendments and the full paper. A date gap cannot establish when collection began. A match cannot prove adherence. A discrepancy cannot establish misconduct.
+
+## Institutional publishing
+
+If the author wants to choose a repository, open the bundled Publishing-Gateway.html or run `node review/cli.mjs --institutions "campus name"` locally. Confirm the institution, collection, scope, any charges and author rights. Use a separate destination per study. A saved destination contains a directory ID only. The author signs in and submits at the institution. Never treat a draft, a public listing or a completed review as approval to publish, and never ask for credentials.

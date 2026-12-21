@@ -283,7 +283,7 @@ const pages = {
 <nav><a class="cta" href="/example">Check this pair live →</a><a href="/check">Test the connection</a></nav>
 <h2>Review a study or a batch</h2>
 <p>Screen outcome changes, sample sizes and statistical methods. Verify dataset references and save a cited report. Manuscript excerpts stay in this browser.</p>
-<nav><a class="cta" href="/review">Open Study Ledger Review</a></nav>
+<nav><a class="cta" href="/review">Open Study Ledger Review</a> <a href="/review/publish">Publishing gateway</a></nav>
 <h2>Use it in your assistant</h2>
 <p><a href="${repo}/blob/main/clients/INSTALL.md">Install the free plugin from GitHub</a> or select OSF Open if it is already connected to your ChatGPT account. Try saying “Find two registrations with reproducibility in the title and cite the sources.”</p>
 <h2>Follow the evidence</h2><p>Search by title, check the exact preprint version, inspect registration answers, identify contributors and browse file names. You can use the public metadata without an OSF login. File contents and private projects stay outside the tool.</p>`),

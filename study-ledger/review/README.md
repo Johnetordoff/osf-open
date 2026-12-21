@@ -4,6 +4,16 @@
 
 Select **Try sample excerpts** and **Run review** to see a priority swap, 15 fewer observations and a change of statistical method. These examples are synthetic. **Use a public example** loads a pair of OSF IDs and its Crossref DOI instead. Inspect each citation. The public example includes truncated registration answers. Incomplete abstracts often leave fields unresolved.
 
+## Publishing gateway
+
+Use **Choose a publishing destination** on the review page or **Prepare for this study** under a completed review. Each completed case has an independent selection and draft. In a local batch, the optional `gateway` field takes a directory ID. Blocked and failed comparisons stay on hold. Selections and drafts stay out of review lookups, printouts and reports.
+
+The independent six-language page is at `/review/publish` after deployment. A fragment such as `#034` selects a campus and `#034-cc9835b1f040` selects a specific directory entry. The browser does not send the fragment to the server. Do not put research data or credentials in a URL. Open a guide to check acceptance, the exact collection and fees before signing in with the institution.
+
+**Save destination file** exports a portable JSON record with only `format` and `gateway`. Load it in a different study or use the [local command](clients/USAGE.md). **Preview draft** displays metadata and the chosen destination after the author confirms their review. **Download private draft** saves those details as local JSON. The draft is for manual entry and review. Saving a project, closing a page or resetting a review clears unsaved drafts. No file or draft upload, account grant, fee payment or status verification is performed.
+
+From `study-ledger` run `node review/build-gateway.mjs > Publishing-Gateway.html` to create a self-contained page. The [directory and attribution](INSTITUTIONS.md) and offline page also ship in new companion builds. Prior releases and the five read-only tools remain unchanged.
+
 ## Evidence rules
 
 * The hosted five-tool server adds an outcome, sample and method screen to explicitly linked comparisons. The registration and exact preprint version must agree with the returned records. Withdrawn and unlinked pairs have no interval or study-level screen.

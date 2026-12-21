@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -85,7 +86,7 @@ def validate(platform, data):
     return GATE.check(platform, data.decode())
 
 
-def candidate(platform):
+def candidate(platform, gateway):
     owl = (REPO / "marketing/finder-logos/master.png").read_bytes()
     if sha256(owl).hexdigest() != OWL:
         raise ValueError("Unverified framework logo")
@@ -93,8 +94,8 @@ def candidate(platform):
     docs = (HERE / "USAGE.md").read_text(encoding="utf8")
     docs += f"\n## {platform} candidate\n\n{setup}\n\nMeasured route · `{endpoint(platform)}`\n"
     local = ["review/" + part + ".mjs" for part in ("cli", "engine", "finder", "runner", "report")]
-    files = {p: (ROOT / p).read_bytes() for p in ["LICENSE", "chatgpt/osf.mjs", *local]}
-    files.update({"assets/icon.png": owl, "assets/icon-dark.png": owl,
+    files = {p: (ROOT / p).read_bytes() for p in ["LICENSE", "chatgpt/osf.mjs", "review/institutions.json", "review/INSTITUTIONS.md", *local]}
+    files.update({"Publishing-Gateway.html": gateway, "assets/icon.png": owl, "assets/icon-dark.png": owl,
                   "README.md": docs.encode(), "cases.json": (HERE / "cases.json").read_bytes(),
                   "skills/review-study/SKILL.md": (HERE / "SKILL.md").read_bytes()})
     files.update({p: encoded(obj) for p, obj in manifests(platform).items()})
@@ -108,10 +109,11 @@ def build(out):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("Use a fresh output directory")
+    gateway = subprocess.check_output(["node", str(ROOT / "review/build-gateway.mjs")])
     rows = []
     with TemporaryDirectory(dir=out) as folder:
         for platform, member in CONFIG.items():
-            files = candidate(platform)
+            files = candidate(platform, gateway)
             path = Path(folder) / f"{NAME}-{platform}.zip"
             with ZipFile(path, "x") as archive:
                 for name, data in sorted(files.items()):
