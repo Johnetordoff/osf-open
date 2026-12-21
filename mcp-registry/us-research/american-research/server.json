@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/american-research",
+  "title": "American Research Plugin",
+  "description": "Find U.S. research repositories, papers and datasets in six languages.",
+  "version": "1.1.0",
+  "websiteUrl": "https://american-research.johnetordoff.chatgpt.site/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://american-research.johnetordoff.chatgpt.site/public/mcp"
+    }
+  ]
+}
