@@ -1,0 +1,26 @@
+{
+  "key": "ublaw",
+  "unitid": "196088",
+  "slug": "finder-for-r1-buffalo-law-faculty",
+  "title": "University at Buffalo School of Law Faculty Journal Articles Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.law.buffalo.edu/journal_articles/",
+  "description": "Find and verify public metadata for University at Buffalo School of Law Faculty Journal Articles.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ublaw/mcp",
+  "finished_utc": "2026-12-21T02:56:17.762801+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.law.buffalo.edu:journal_articles-1019",
+    "title": "The Laws of Image",
+    "url": "https://digitalcommons.law.buffalo.edu/journal_articles/20/"
+  },
+  "qualified": true
+}
