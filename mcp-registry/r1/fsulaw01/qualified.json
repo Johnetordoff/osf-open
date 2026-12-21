@@ -1,0 +1,16 @@
+[
+  {
+    "key": "fsulaw",
+    "campus_key": "134097",
+    "name": "io.github.Johnetordoff/finder-for-r1-fsu-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://ir.law.fsu.edu/articles/37/",
+    "record_id": "oai:ir.law.fsu.edu:articles-1031",
+    "record_title": "Brain Drain",
+    "manifest_sha256": "b1836995517a8c6160208333722840a417133e43bbd84a712f76933a53942e5d",
+    "receipt_sha256": "8422f8b1ef40e505318bfc8956e4e39ec19b35d7c0942a1d63e44f722a332958"
+  }
+]
