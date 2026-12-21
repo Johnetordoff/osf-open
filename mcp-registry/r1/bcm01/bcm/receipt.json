@@ -1,0 +1,26 @@
+{
+  "key": "bcm",
+  "unitid": "223223",
+  "slug": "finder-for-r1-baylor-college-of-medicine",
+  "title": "Baylor College of Medicine Faculty Staff and Students Publications Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.library.tmc.edu/baylor_docs/",
+  "description": "Search and verify public Baylor College of Medicine publications in DigitalCommons@TMC.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/bcm/mcp",
+  "finished_utc": "2026-12-21T01:05:12.651767+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.library.tmc.edu:med_ethics-1286",
+    "title": "AI in the Hands of Imperfect Users",
+    "url": "https://digitalcommons.library.tmc.edu/med_ethics/297/"
+  },
+  "qualified": true
+}

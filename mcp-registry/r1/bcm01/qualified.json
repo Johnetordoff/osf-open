@@ -1,0 +1,16 @@
+[
+  {
+    "key": "bcm",
+    "campus_key": "223223",
+    "name": "io.github.Johnetordoff/finder-for-r1-baylor-college-of-medicine",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.library.tmc.edu/med_ethics/297/",
+    "record_id": "oai:digitalcommons.library.tmc.edu:med_ethics-1286",
+    "record_title": "AI in the Hands of Imperfect Users",
+    "manifest_sha256": "f438411e29ca767d970f255e7505cd8992ce664087c8cc24e5f5d9203ce1a7bf",
+    "receipt_sha256": "4e99380fae15f395e86741249e30e3fc08d6eb06731aefc75cd23fe44fcd42b0"
+  }
+]
