@@ -1,0 +1,16 @@
+[
+  {
+    "key": "gulaw",
+    "campus_key": "131496",
+    "name": "io.github.Johnetordoff/finder-for-r1-georgetown-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarship.law.georgetown.edu/facpub/47/",
+    "record_id": "oai:scholarship.law.georgetown.edu:facpub-1040",
+    "record_title": "Limiting Raich",
+    "manifest_sha256": "1579a23f2c83584b31398bdbe87c35ddc7ee9fb7b7d7e72b5875b6fa7044fba5",
+    "receipt_sha256": "708c1e86bf3a77015cb97f39c629c08895dfba734b509d87934edddf3e1ed4b8"
+  }
+]
