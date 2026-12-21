@@ -122,3 +122,25 @@ test("the rollout detects a tool throttle under HTTP 200 and returns only its sa
   assert.equal(reads,2);
   assert.deepEqual(report,{name:"codex",phase:"record",status:200,reason:"content",throttled:true,retryAfterSeconds:3600});
 });
+
+// Captured slot 97 signature: the fixed public example page itself returned 503.
+test("native example 503 never passes on matching text or retries; later eligible exact page recovers", async () => {
+  const expected = "The preprint links to this registration. 18 calendar days";
+  let calls = 0;
+  const run = (status, body) => checkIntegration("osf-open-example", null, {}, async request => {
+    calls++;
+    assert.equal(request.url, "https://osf-open-research.johnetordoff.chatgpt.site/example");
+    assert.equal(request.method, "GET");
+    assert.equal(request.redirect, "manual");
+    assert.match(request.headers.get("user-agent"), /healthcheck/);
+    assert.equal(request.headers.has("cookie") || request.headers.has("authorization"), false);
+    return new Response(body, {status, headers:{"Retry-After":"3600"}});
+  });
+  assert.deepEqual(await run(503, expected), {name:"osf-open-example",phase:"page",status:503,reason:"http"});
+  assert.equal(calls, 1);
+  // Separate simulated eligible windows, not a runtime retry.
+  assert.deepEqual(await run(200, "Unavailable"), {name:"osf-open-example",phase:"page",status:200,reason:"content"});
+  assert.equal(calls, 2);
+  assert.deepEqual(await run(200, expected), {name:"osf-open-example",phase:"page",status:200,reason:"pass"});
+  assert.equal(calls, 3);
+});
