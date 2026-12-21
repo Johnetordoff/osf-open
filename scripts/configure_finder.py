@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Print a local read-only Finder configuration candidate; never install or run it."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,13 @@ CLIENTS = ("claude-desktop", "cursor", "cline", "copilot", "vscode",
 NAME = re.compile(r"finder-for-[a-z0-9]+(?:-[a-z0-9]+)*")
 ROOT_MARKER = "${PLUGIN_ROOT}/"
 RUNTIMES = {"node": "scripts/server.mjs", "python3": "runtime.py"}
+
+
+def deepseek_namespace(name):
+    # DeepSeek's native serverName is limited to 32 characters. All original
+    # Finder names start with "finder-for-"; the reserved fndr- prefix cannot
+    # collide with an unchanged short name. Do not truncate distinct names.
+    return name if len(name) <= 32 else "fndr-" + hashlib.sha256(name.encode("ascii")).hexdigest()[:27]
 
 
 def unique_object(pairs):
@@ -75,8 +83,11 @@ def configure(root, client):
     if client == "deepseek-harness":
         # Cordis patch: JSON is valid YAML syntax. Use the native local
         # MCP client, not a remote Study Ledger route or model API.
-        return [{"insert": [{"id": "mcp-" + name, "name": "@deepseek-ai/dsh-mcp-client",
-                             "config": {"serverName": name, "transport": "stdio", **entry}}]}]
+        namespace = deepseek_namespace(name)
+        return [{"insert": [{"id": "mcp-" + namespace, "name": "@deepseek-ai/dsh-mcp-client",
+                             "config": {"serverName": namespace, "transport": "stdio",
+                                        "startupTimeoutMs": 15000, "failOnStartupError": True,
+                                        "reconnect": {"enabled": False}, **entry}}]}]
     if client == "opencode":
         # OpenCode v2 uses mcp.servers. Leave code mode off so read-only
         # tool discovery is explicit. No automatic approvals or remote auth.
