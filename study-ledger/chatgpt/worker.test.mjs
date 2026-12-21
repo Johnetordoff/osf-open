@@ -732,3 +732,19 @@ test("study pages have one independence statement and About link in the footer",
     assert.ok(footer[0].includes('href="https://openscholarshipframework.org/about/"'), path);
   }
 });
+
+
+test("503 preserves seconds and date guidance, missing/malformed falls back, never retries",async t=>{
+  const realNow=Date.now;
+  const fixed=realNow();
+  t.mock.method(Date,"now",()=>fixed);
+  let count=0, header;
+  t.mock.method(globalThis,"fetch",async()=>{count++;return new Response("private detail",{status:503,headers:header===null?{}:{"Retry-After":header}})});
+  for(const [input,seconds,source] of [["120",120,"provider"],[new Date(fixed+121000).toUTCString(),121,"provider"],["bad",3600,"fallback"],[null,3600,"fallback"]]){
+    header=input;const before=count;
+    const res=await worker.fetch(new Request("https://example.org/mcp",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"osf_fetch",arguments:{kind:"project",identifier:"4827u"}}})}));
+    const result=(await res.json()).result;
+    assert.equal(count,before+1);assert.equal(res.status,200);assert.equal(res.headers.get("Retry-After"),String(seconds));
+    assert.equal(result.isError,true);assert.equal(result._meta.upstreamStatus,503);assert.equal(result._meta.retryAfterSource,source);assert.equal(result._meta.rateLimited,undefined);assert.doesNotMatch(JSON.stringify(result),/private detail/);
+  }
+});

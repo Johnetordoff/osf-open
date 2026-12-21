@@ -3,6 +3,7 @@ import {resolve} from "node:path";
 const root=process.cwd();
 const read=p=>readFile(resolve(root,p),"utf8");
 const [collector,checks,adapter,osf,tools]=await Promise.all([read("analytics/collector.mjs"),read("analytics/checks.mjs"),read("study-ledger/chatgpt/worker.mjs"),read("study-ledger/chatgpt/osf.mjs"),read("study-ledger/tools.json")]);
+const gate=await read("study-ledger/chatgpt/provider-gate.mjs");
 const engine=await read("study-ledger/review/engine.mjs");
 const head=adapter.split("const repo =")[0].replace(/^import .*;\n/gm,"");
 if(!head.includes("async function dispatch("))throw Error("Study Ledger adapter structure changed");
@@ -18,7 +19,8 @@ if(collector.split(checksImport).length!==2)throw Error("Collector status module
 const c=collector.replace(marker,"export default makeHandler(localDispatch);")
   .replace(frameworkImport,()=>framework.replace(/^export /gm,""))
   .replace(checksImport,()=>checks.replace(/^export /gm,""));
-const bundle=`const rpcDispatch=(()=>{
+const bundle=`${gate.replace(/^export /gm,"")}
+const rpcDispatch=(()=>{
 const tools=${tools.trim()};
 const compareEvidence=(()=>{${engine.replace(/^export /gm,"")}
 return compareEvidence;})();
@@ -35,14 +37,15 @@ return {dispatch, spendsBudget};
 })();
 let start=0,count=0;
 function capacity(){const t=Date.now();if(t-start>=60000){start=t;count=0;}return ++count<=15;}
-async function localDispatch(_,options){
+async function localDispatch(_,options,env){
   const msg=JSON.parse(options.body);
   const actual=rpcDispatch.spendsBudget(msg);
   if(actual&&!capacity())return Response.json({error:"Research lookup capacity reached"},{status:429,headers:{"retry-after":"60"}});
   // Only the gateway sets this internal marker. An excluded check is one-shot.
   const allowShortRetry=options.headers?.["user-agent"]!=="OSF-gateway-healthcheck/1.0";
-  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry,options.headers?.["mcp-protocol-version"]);return reply===null?new Response(null,{status:202}):Response.json(reply);}
+  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry,options.headers?.["mcp-protocol-version"],providerGate(env?.DB));const wait=reply?.result?._meta?.retryAfterSeconds;const headers=Number.isSafeInteger(wait)&&wait>0?{"Retry-After":String(wait)}:{};return reply===null?new Response(null,{status:202}):Response.json(reply,{headers});}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
 ${c}`;
 await writeFile(resolve(root,"analytics/bundle.mjs"),bundle);
+

@@ -1,3 +1,31 @@
+// The existing analytics D1 database stores a single, non-personal provider hold.
+// Local state also prevents retries if the D1 operation is temporarily unavailable.
+// Do not clear a longer shared deadline if an earlier in-flight request finishes.
+let localProviderHold = null;
+function providerGate(db) {
+  return {
+    async current() {
+      const now = Date.now();
+      let row = null;
+      try {
+        if (db) row = await db.prepare("SELECT until_ms, status, source FROM osf_provider_hold WHERE provider = 'osf' AND until_ms > ?").bind(now).first();
+      } catch {}
+      if (row && Number.isSafeInteger(row.until_ms) && [429,503].includes(row.status) &&
+          ["provider","fallback"].includes(row.source) &&
+          (!localProviderHold || row.until_ms > localProviderHold.until))
+        localProviderHold = {until:row.until_ms,status:row.status,source:row.source};
+      return localProviderHold && localProviderHold.until > now ? localProviderHold : null;
+    },
+    async hold(value) {
+      if (!localProviderHold || value.until > localProviderHold.until) localProviderHold = value;
+      try {
+        if (db) await db.prepare("INSERT INTO osf_provider_hold(provider,until_ms,status,source) VALUES('osf',?,?,?) ON CONFLICT(provider) DO UPDATE SET until_ms=excluded.until_ms,status=excluded.status,source=excluded.source WHERE excluded.until_ms>osf_provider_hold.until_ms").bind(value.until,value.status,value.source).run();
+      } catch {}
+    }
+  };
+}
+
+
 const rpcDispatch=(()=>{
 const tools=[
   {
@@ -437,8 +465,26 @@ function retrySeconds(value, now = Date.now()) {
   return Math.max(1, Math.ceil((ms - now) / 1000));
 }
 
-async function read(path, allowShortRetry) {
+// This gate is injected by the public Pages host and shares a single provider
+// deadline across all of its routes. Direct/local users keep their existing 429 policy.
+function providerError(status, wait, source, deferred = false) {
+  const reason = deferred ? "provider_cooldown" : status === 429 ? "tool_rate_limit" : "upstream_http";
+  const label = status === 429 ? "OSF rate limit reached." : "OSF service temporarily unavailable.";
+  const guidance = wait === null ? " Try again later." : " Retry in " + wait + " seconds.";
+  const err = new OSFError(label + guidance, reason);
+  err.retryAfter = wait;
+  if (source) err.retryAfterSource = source;
+  if (!deferred) err.upstreamStatus = status;
+  if (deferred) err.providerCooldown = true;
+  if (status === 429) err.rateLimited = true;
+  return err;
+}
+
+async function read(path, allowShortRetry, providerGate) {
   try {
+    const held = providerGate && await providerGate.current();
+    if (held && held.until > Date.now())
+      throw providerError(held.status, Math.ceil((held.until - Date.now()) / 1000), held.source, true);
     const deadline = Date.now() + 10000;
     const options = {
       headers: {
@@ -451,20 +497,24 @@ async function read(path, allowShortRetry) {
     let res = await fetch(api + path, options);
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      if (allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
+      if (!providerGate && allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
         await res.body?.cancel();
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
       }
     }
     if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
-    if (res.status === 429) {
+    if (res.status === 429 || res.status === 503) {
+      const status = res.status;
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      await res.body?.cancel();
-      const err = new OSFError(delay === null ? "OSF rate limit reached. Try again later."
-        : "OSF rate limit reached. Retry in " + delay + " seconds.","tool_rate_limit");
-      err.retryAfter = delay;
-      throw err;
+      // A missing or malformed delay on a public-host throttle, or on a 503,
+      // gets a conservative one-hour fallback. Never retry 503 in this read.
+      const wait = delay ?? ((providerGate || status === 503) ? 3600 : null);
+      const source = delay !== null ? "provider" : wait !== null ? "fallback" : undefined;
+      if (providerGate && wait !== null)
+        await providerGate.hold({until: Date.now() + wait * 1000, status, source});
+      try { await res.body?.cancel(); } catch {} // Discard private upstream body.
+      throw providerError(status, wait, source);
     }
     check(res.ok, "OSF request failed. Please try again later.","upstream_http");
     const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
@@ -664,12 +714,12 @@ function pageResult(doc, page, limit, select) {
   };
 }
 
-async function execute(name, args, allowShortRetry = true) {
+async function execute(name, args, allowShortRetry = true, providerGate = null) {
   if (name === "osf_compare") {
     const registration = recordId("registration", args.registration);
     const preprint = recordId("preprint", args.preprint);
     const lookup = async (kind, identifier) => {
-      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry); }
+      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry, providerGate); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
           throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
@@ -710,7 +760,7 @@ async function execute(name, args, allowShortRetry = true) {
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params, allowShortRetry);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -727,7 +777,7 @@ async function execute(name, args, allowShortRetry = true) {
   }
 
   const guid = recordId(kind, identifier);
-  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry);
+  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry, providerGate);
   const source = record(doc.data, kind, true);
   const actual = source.id.toLowerCase();
   check(
@@ -742,7 +792,7 @@ async function execute(name, args, allowShortRetry = true) {
   const route = files ? "files/osfstorage/" + (folder_id ? folder_id + "/" : "") : "contributors/";
   const path = collections[kind] + "/" + id + "/" + route + "?" + params;
   let data;
-  try { data = await read(path, allowShortRetry); }
+  try { data = await read(path, allowShortRetry, providerGate); }
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files
@@ -812,6 +862,7 @@ function compareRecords(plan, paper) {
 }
 
 
+
 // Stateless MCP adapter. ChatGPT Sites checks access before a request reaches this handler.
 
 const protocols = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"];
@@ -835,7 +886,7 @@ function validArgs(schema, args) {
   });
 }
 
-async function dispatch(req, allowShortRetry = true, wireVersion = "") {
+async function dispatch(req, allowShortRetry = true, wireVersion = "", providerGate = null) {
   let id = null;
   const error = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
@@ -872,7 +923,7 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "") {
       if (!validArgs(spec.inputSchema, params.arguments))
         return error(-32602, "Check tools/list for required fields and types. " + spec.description);
       try {
-        const data = await execute(spec.name, params.arguments, allowShortRetry);
+        const data = await execute(spec.name, params.arguments, allowShortRetry, providerGate);
         result = {
           content: [{ type: "text", text: JSON.stringify(data) }],
           structuredContent: data,
@@ -881,8 +932,13 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "") {
       } catch (e) {
         const text = e instanceof OSFError ? e.message : "Unable to process this OSF record.";
         result = { isError: true, content: [{ type: "text", text }], _meta:{diagnosticReason:e instanceof OSFError?e.reason:"tool_error"} };
-        if (e instanceof OSFError && e.retryAfter !== undefined)
-          Object.assign(result._meta,{rateLimited:true,retryAfterSeconds:e.retryAfter});
+        if (e instanceof OSFError && e.retryAfter !== undefined) {
+          result._meta.retryAfterSeconds = e.retryAfter;
+          if (e.rateLimited) result._meta.rateLimited = true;
+          if (e.retryAfterSource) result._meta.retryAfterSource = e.retryAfterSource;
+          if (e.upstreamStatus === 429 || e.upstreamStatus === 503) result._meta.upstreamStatus = e.upstreamStatus;
+          if (e.providerCooldown) result._meta.providerCooldown = true;
+        }
       }
       break;
     }
@@ -908,13 +964,13 @@ return {dispatch, spendsBudget};
 })();
 let start=0,count=0;
 function capacity(){const t=Date.now();if(t-start>=60000){start=t;count=0;}return ++count<=15;}
-async function localDispatch(_,options){
+async function localDispatch(_,options,env){
   const msg=JSON.parse(options.body);
   const actual=rpcDispatch.spendsBudget(msg);
   if(actual&&!capacity())return Response.json({error:"Research lookup capacity reached"},{status:429,headers:{"retry-after":"60"}});
   // Only the gateway sets this internal marker. An excluded check is one-shot.
   const allowShortRetry=options.headers?.["user-agent"]!=="OSF-gateway-healthcheck/1.0";
-  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry,options.headers?.["mcp-protocol-version"]);return reply===null?new Response(null,{status:202}):Response.json(reply);}
+  try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry,options.headers?.["mcp-protocol-version"],providerGate(env?.DB));const wait=reply?.result?._meta?.retryAfterSeconds;const headers=Number.isSafeInteger(wait)&&wait>0?{"Retry-After":String(wait)}:{};return reply===null?new Response(null,{status:202}):Response.json(reply,{headers});}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
 // Fixed read-only checks. Never accept a destination, identifier or headers from a caller.
@@ -1025,7 +1081,7 @@ async function runFrameworkGroup(handle,env,clients,scheduledTime) {
   const time = new Date(scheduledTime);
   const names = frameworkGroup(clients,time.getUTCMinutes());
   const slot = Math.floor(scheduledTime/3600000) % 168;
-  await Promise.all(names.map(async name => {
+  for (const name of names) {
     const row = await checkIntegration(name,handle,env);
     await env.DB.prepare(`
       INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
@@ -1034,8 +1090,9 @@ async function runFrameworkGroup(handle,env,clients,scheduledTime) {
         http_status=excluded.http_status,reason=excluded.reason
       WHERE excluded.checked_at>framework_check_history.checked_at
     `).bind(name,slot,time.toISOString(),row.phase,row.status,row.reason).run();
-  }));
+  }
 }
+
 
 // Fixed, public fixtures only. Each tool gets its own verdict, independent of search order.
 const registryProject = {kind: "project", identifier: "4827u"};
@@ -1076,9 +1133,11 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
     if (response.status === 429) return {throttle: 429};
+    if (response.status === 503) return {unavailable: 503};
     if (response.status !== 200) return false;
     const reply = await response.json();
     const result = reply?.result;
+    if (result?._meta?.upstreamStatus === 503 || (result?._meta?.providerCooldown === true && result?._meta?.rateLimited !== true)) return {unavailable: 200};
     if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
       return {throttle: 200};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
@@ -1098,7 +1157,7 @@ async function runRegistryChecks(handle, env, scheduledTime) {
   const flags = [];
   for (const check of registryCases) {
     const result = await checkRegistryTool(handle, env, check);
-    if (result?.throttle) {
+    if (result?.throttle || result?.unavailable) {
       // A partial run cannot fill a five-boolean snapshot. Preserve the actual
       // throttle privately and leave the missing scheduled slot visible.
       const at = scheduledTime ?? Date.parse(time);
@@ -1108,8 +1167,8 @@ async function runRegistryChecks(handle, env, scheduledTime) {
         ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
           phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
         WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
-      `).bind("native-registry-"+check[0]+"-throttle",Math.floor(at/3600000)%168,
-        new Date(at).toISOString(),"adapter",result.throttle,result.throttle===429?"http":"content").run();
+      `).bind("native-registry-"+check[0]+(result.unavailable?"-unavailable":"-throttle"),Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",(result.throttle||result.unavailable),(result.throttle||result.unavailable)===200?"content":"http").run();
       return;
     }
     flags.push(result ? 1 : 0);
@@ -1156,6 +1215,7 @@ async function readRegistryChecks(env) {
   }
 }
 
+
 const accountClients=["chatgpt","chatgpt-live","claude","claude-duet","claude-code","claude-desktop","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","unattributed"];
 const accountHex=x=>typeof x==="string" && /^[a-f0-9]{64}$/.test(x);
 async function accountHmac(secret,text){
@@ -1194,7 +1254,7 @@ const transportReasons={method_not_allowed:405,origin_not_allowed:403,unsupporte
 const transportDiagnostic=(reason,status,code=0)=>({reason,status,code});
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const publicTools=new Set(["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare"]);
-const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error"]);
+const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error","upstream_503","provider_cooldown"]);
 function searchIssue(msg){
   if(!publicTools.has(msg?.params?.name))return "unknown_tool";
   const a=msg.params.arguments;
@@ -1285,7 +1345,7 @@ function diagnose(msg,response,result,elapsed,problem){
   else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):rpcReason(code);}
   else if(Object.hasOwn(result,"error") || Object.hasOwn(result,"method")){reason="invalid_envelope";}
   else if(object(result.result)){
-    if(result.result.isError===true){quality.outcome="tool_error";reason=toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
+    if(result.result.isError===true){quality.outcome="tool_error";reason=result.result._meta?.upstreamStatus===503&&result.result._meta?.diagnosticReason==="upstream_http"?"upstream_503":toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
     else if(!validToolResult(result.result)){reason="invalid_tool_result";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
   }
@@ -1518,7 +1578,7 @@ export function makeHandler(upstream=fetch) {
      for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
      // Synthetic health checks remain excluded at both gateway and upstream.
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
-     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
+     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"},env);}
      catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{...context,kind:"tool_call",success:false,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
     const streaming = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
     const measure = ({result,problem}) => {
@@ -1588,3 +1648,4 @@ export function makeHandler(upstream=fetch) {
  return handler;
 }
 export default makeHandler(localDispatch);
+

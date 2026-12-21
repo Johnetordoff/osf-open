@@ -124,3 +124,6 @@ The SQL checks the existing opt-out preference without storing a digest in failu
 Failures never add active accounts or installations. A signed test with a crawler marker
 counts only as QA. Retention runs with the existing daily cleanup. Use Node 24 and run
 `node --test analytics/bundle.test.mjs analytics/collector.test.mjs` after rebuilding the bundle.
+
+### Shared provider cooldown
+Apply the additive `analytics/osf-provider-hold.sql` migration to the existing shared D1 database before deploying the Worker and Pages bundles. A real upstream 429 or 503 preserves a valid Retry-After (delay or HTTP-date); missing/invalid values use a conservative one-hour public-host hold. The deadline is shared across routes and builds; a longer deadline cannot be shortened by an earlier in-flight call. During a hold, tool calls return an explicit unsuccessful cooldown result without contacting OSF. A real 503 is counted as upstream_503, not success; held calls are provider_cooldown. Local memory is the fallback for an unavailable database; it cannot coordinate across isolated processes. Do not reset the hold to force a QA pass. Discovery remains available, and scheduled Registry checks stop after a provider hold.

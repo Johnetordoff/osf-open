@@ -37,9 +37,11 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
     if (response.status === 429) return {throttle: 429};
+    if (response.status === 503) return {unavailable: 503};
     if (response.status !== 200) return false;
     const reply = await response.json();
     const result = reply?.result;
+    if (result?._meta?.upstreamStatus === 503 || (result?._meta?.providerCooldown === true && result?._meta?.rateLimited !== true)) return {unavailable: 200};
     if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
       return {throttle: 200};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
@@ -59,7 +61,7 @@ export async function runRegistryChecks(handle, env, scheduledTime) {
   const flags = [];
   for (const check of registryCases) {
     const result = await checkRegistryTool(handle, env, check);
-    if (result?.throttle) {
+    if (result?.throttle || result?.unavailable) {
       // A partial run cannot fill a five-boolean snapshot. Preserve the actual
       // throttle privately and leave the missing scheduled slot visible.
       const at = scheduledTime ?? Date.parse(time);
@@ -69,8 +71,8 @@ export async function runRegistryChecks(handle, env, scheduledTime) {
         ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
           phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
         WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
-      `).bind("native-registry-"+check[0]+"-throttle",Math.floor(at/3600000)%168,
-        new Date(at).toISOString(),"adapter",result.throttle,result.throttle===429?"http":"content").run();
+      `).bind("native-registry-"+check[0]+(result.unavailable?"-unavailable":"-throttle"),Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",(result.throttle||result.unavailable),(result.throttle||result.unavailable)===200?"content":"http").run();
       return;
     }
     flags.push(result ? 1 : 0);
@@ -116,3 +118,4 @@ export async function readRegistryChecks(env) {
     return unknown;
   }
 }
+

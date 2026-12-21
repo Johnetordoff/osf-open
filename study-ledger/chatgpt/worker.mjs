@@ -23,7 +23,7 @@ function validArgs(schema, args) {
   });
 }
 
-async function dispatch(req, allowShortRetry = true, wireVersion = "") {
+async function dispatch(req, allowShortRetry = true, wireVersion = "", providerGate = null) {
   let id = null;
   const error = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
@@ -60,7 +60,7 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "") {
       if (!validArgs(spec.inputSchema, params.arguments))
         return error(-32602, "Check tools/list for required fields and types. " + spec.description);
       try {
-        const data = await execute(spec.name, params.arguments, allowShortRetry);
+        const data = await execute(spec.name, params.arguments, allowShortRetry, providerGate);
         result = {
           content: [{ type: "text", text: JSON.stringify(data) }],
           structuredContent: data,
@@ -69,8 +69,13 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "") {
       } catch (e) {
         const text = e instanceof OSFError ? e.message : "Unable to process this OSF record.";
         result = { isError: true, content: [{ type: "text", text }], _meta:{diagnosticReason:e instanceof OSFError?e.reason:"tool_error"} };
-        if (e instanceof OSFError && e.retryAfter !== undefined)
-          Object.assign(result._meta,{rateLimited:true,retryAfterSeconds:e.retryAfter});
+        if (e instanceof OSFError && e.retryAfter !== undefined) {
+          result._meta.retryAfterSeconds = e.retryAfter;
+          if (e.rateLimited) result._meta.rateLimited = true;
+          if (e.retryAfterSource) result._meta.retryAfterSource = e.retryAfterSource;
+          if (e.upstreamStatus === 429 || e.upstreamStatus === 503) result._meta.upstreamStatus = e.upstreamStatus;
+          if (e.providerCooldown) result._meta.providerCooldown = true;
+        }
       }
       break;
     }
@@ -293,14 +298,14 @@ const pages = {
 <p>Check the originals before relying on a comparison. Records may change, excerpts may be incomplete and services may be unavailable. Dates cannot prove when data collection began or whether authors followed a plan. Questions can go to <a href="/support">support</a>.</p>`),
 };
 
-async function liveExample() {
+async function liveExample(providerGate) {
   const reply = await dispatch({jsonrpc:"2.0", id:1, method:"tools/call",
-    params:{name:"osf_compare", arguments:sample}});
+    params:{name:"osf_compare", arguments:sample}}, true, "", providerGate);
   const d = reply.result?.structuredContent;
   if (reply.result?._meta?.rateLimited) return [429, page("Rate limited",
     "<h1>OSF is busy</h1><p>" + escapeHtml(reply.result.content[0].text) + "</p>"),
     reply.result._meta.retryAfterSeconds];
-  if (!d) return [503, page("Unavailable", `<h1>Couldn’t check both records</h1><p>${escapeHtml(reply.result?.content[0].text || "Please try again later.")}</p>`)];
+  if (!d) return [503, page("Unavailable", `<h1>Couldn’t check both records</h1><p>${escapeHtml(reply.result?.content[0].text || "Please try again later.")}</p>`), reply.result?._meta?.retryAfterSeconds];
   const gap = d.publication_minus_registration_days;
   return [200, page("Live comparison", `<h1>${d.link_status === "explicit" ? "The preprint links to this registration." : d.link_status === "withdrawn" ? "A record was withdrawn." : "The link is unconfirmed."}</h1>
   <p>${gap === null ? (d.link_status === "unconfirmed" ? "No confirmed study identity: registration/publication chronology is not reported." : "A date comparison is unavailable.") : gap === 0 ? "The records share a calendar date." : "The preprint appeared " + Math.abs(gap) + " calendar days " + (gap>0?"after":"before") + " registration."}</p>
@@ -358,7 +363,7 @@ export default {
       if (pathname === "/check.js") return new Response(trial, {
         headers:{ ...headers, "Content-Type":"text/javascript; charset=utf-8" }});
       if (Object.hasOwn(pages, pathname)) return html(200, pages[pathname]);
-      if (pathname === "/example") return await capacity() ? html(...await liveExample()) : busy();
+      if (pathname === "/example") return await capacity() ? html(...await liveExample(env.PROVIDER_GATE)) : busy();
       if (pathname === "/.well-known/openai-apps-challenge" && env.OPENAI_CHALLENGE)
         return new Response(env.OPENAI_CHALLENGE, { headers });
     }
@@ -389,14 +394,17 @@ export default {
       if (spec && validArgs(spec.inputSchema, message.params?.arguments) && !await capacity()) return busy();
     }
     const qualityStarted=Date.now();
-    const reply = await dispatch(message, true, request.headers.get("mcp-protocol-version"));
+    const reply = await dispatch(message, true, request.headers.get("mcp-protocol-version"), env.PROVIDER_GATE);
     if (env.ANALYTICS && message?.method === "tools/call" && message.jsonrpc === "2.0" && Object.hasOwn(message,"id")) {
       try { await env.ANALYTICS(!!reply?.result && !reply.result.isError && !reply.error,qualityResult(message?.params?.name,reply,Date.now()-qualityStarted)); } catch {}
     }
+    const waitSeconds = reply?.result?._meta?.retryAfterSeconds;
+    if (Number.isSafeInteger(waitSeconds) && waitSeconds > 0) headers["Retry-After"] = String(waitSeconds);
     return reply === null
       ? new Response(null, { status: 202, headers })
       : Response.json(reply, { headers });
   },
 };
+
 
 
