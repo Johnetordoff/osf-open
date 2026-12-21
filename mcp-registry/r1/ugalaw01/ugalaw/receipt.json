@@ -1,0 +1,26 @@
+{
+  "key": "ugalaw",
+  "unitid": "139959",
+  "slug": "finder-for-r1-georgia-law-faculty",
+  "title": "University of Georgia School of Law Faculty Scholarly Works Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.law.uga.edu/fac_artchop/",
+  "description": "Find and verify public metadata for University of Georgia School of Law Faculty Scholarly Works.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ugalaw/mcp",
+  "finished_utc": "2026-12-21T03:05:50.663222+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.law.uga.edu:fac_artchop-1053",
+    "title": "Whither the Nixon Board?",
+    "url": "https://digitalcommons.law.uga.edu/fac_artchop/53/"
+  },
+  "qualified": true
+}
