@@ -1,0 +1,16 @@
+[
+  {
+    "key": "ugalaw",
+    "campus_key": "139959",
+    "name": "io.github.Johnetordoff/finder-for-r1-georgia-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.law.uga.edu/fac_artchop/53/",
+    "record_id": "oai:digitalcommons.law.uga.edu:fac_artchop-1053",
+    "record_title": "Whither the Nixon Board?",
+    "manifest_sha256": "7ec29c60452a7ce2ecf8fd7069e966379f4a1cab405b83a06704f9ad4e1ee9fe",
+    "receipt_sha256": "13981c871b5b2b0f1afafc894b9ee17c0ec4d4dce9e50765d9667cfa7b64504f"
+  }
+]
