@@ -112,6 +112,10 @@ class Hardening(unittest.TestCase):
                 self.assertNotIn("env",entry)
                 if client=="cline":
                     self.assertEqual(entry["autoApprove"],[])
+                if client=="claude-code":
+                    self.assertEqual(entry["type"],"stdio")
+                if client=="gemini-cli":
+                    self.assertIs(entry["trust"],False)
             for patch in ({"command":"bash"}, {"args":["-e","secret"]}, {"env":{"TOKEN":"secret"}},
                           {"cwd":"/tmp"},{"args":["${PLUGIN_ROOT}/../other.mjs"]},{"type":"http"}):
                 write({**server,**patch})
@@ -121,7 +125,26 @@ class Hardening(unittest.TestCase):
             path.write_text('{"mcpServers": {"'+root.name+'": {"type":"http"}}, "mcpServers": '+json.dumps({root.name:server})+'}')
             with self.assertRaises(ValueError):
                 configure(root,"cursor")
+            for document in (None, [], {"mcpServers":None}, {"mcpServers":[root.name]},
+                             {"mcpServers":{root.name:None}}, {"mcpServers":{root.name:"node"}}):
+                path.write_text(json.dumps(document))
+                with self.assertRaises(ValueError):
+                    configure(root,"cursor")
+            path.write_text('{"mcpServers": '+json.dumps({root.name:server})+', "$schema":NaN}')
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
+            meta=root/"plugin.json"
+            meta.write_text("[]")
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
+            meta.write_text(json.dumps({"name":root.name}))
             write(server)
+            relocated=Path(d)/"${FINDER_ROOT}"/root.name
+            relocated.parent.mkdir()
+            shutil.copytree(root,relocated)
+            for client in CLIENTS:
+                with self.assertRaises(ValueError):
+                    configure(relocated,client)
             (root/"scripts/server.mjs").unlink()
             (root/"scripts/server.mjs").symlink_to(Path(d)/"outside.mjs")
             with self.assertRaises(ValueError):
