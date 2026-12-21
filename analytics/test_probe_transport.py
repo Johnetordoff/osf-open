@@ -20,7 +20,7 @@ class ProbeTransport(unittest.TestCase):
     def test_optional_discovery_stops_on_throttle_before_other_probes(self, run, pause):
         main = runpy.run_path(str(Path(__file__).with_name("verify-registry.py")))["main"]
         hello = {"jsonrpc": "2.0", "id": "init",
-                 "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}}}
+                 "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}, "resources": {"listChanged": False}, "prompts": {"listChanged": False}}}}
         run.side_effect = [
             subprocess.CompletedProcess([], 0, json.dumps(hello).encode() + b"\n200", b""),
             subprocess.CompletedProcess([], 0, b"private\n429", b""),
