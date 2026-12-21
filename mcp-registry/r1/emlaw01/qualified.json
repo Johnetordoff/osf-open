@@ -1,0 +1,16 @@
+[
+  {
+    "key": "emlaw",
+    "campus_key": "139658",
+    "name": "io.github.Johnetordoff/finder-for-r1-emory-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarlycommons.law.emory.edu/faculty-articles/63/",
+    "record_id": "oai:scholarlycommons.law.emory.edu:faculty-articles-1062",
+    "record_title": "Null Preemption",
+    "manifest_sha256": "0743b91295716fc4dd351f041c9dedb7d4287bccbdfe6cde2a4def187f6246a6",
+    "receipt_sha256": "9ed6c8244792e46f2ece855454173c910d4f197f685bd8ca49dc22c21886aa97"
+  }
+]
