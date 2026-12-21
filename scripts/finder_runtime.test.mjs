@@ -55,6 +55,46 @@ test('both protocol variants retain discovery, notification and invalid request 
   }
 });
 
+test('modern list and call envelopes are complete without changing legacy responses', async () => {
+  for (const zenodo of [false, true]) {
+    const tool = makeTool('read', 'Read', 'Read metadata', {}, []);
+    const serverInfo = {name: 'test', version: '1.0.0'};
+    const dispatch = createDispatcher({zenodo, serverInfo, tools:[tool],
+      invoke: (_tool, args) => { if (args?.reject) throw Error('private'); return {ok:true}; },
+      errorMessage: () => 'invalid arguments'});
+    const rpc = (method, params = {}) => dispatch({jsonrpc:'2.0', id:1, method, params});
+    const meta = {_meta:{'io.modelcontextprotocol/protocolVersion':'2026-07-28',
+      'io.modelcontextprotocol/clientCapabilities':{}}};
+    const discover = (await rpc('server/discover')).result;
+    assert.equal(discover.resultType, 'complete');
+    assert.equal(discover.ttlMs, 0);
+    assert.equal(discover.cacheScope, 'private');
+    assert.deepEqual(discover._meta['io.modelcontextprotocol/serverInfo'], serverInfo);
+    const modernList = (await rpc('tools/list', meta)).result;
+    assert.equal(modernList.resultType, 'complete');
+    assert.equal(modernList.ttlMs, 0);
+    assert.deepEqual(modernList.tools, [tool]);
+    assert.deepEqual((await rpc('tools/list')).result, {tools:[tool]});
+    for (const reject of [true, false]) {
+      const call = {name:'read', arguments:{reject}};
+      const modern = (await rpc('tools/call', {...meta, ...call})).result;
+      assert.equal(modern.resultType, 'complete');
+      assert.equal(Boolean(modern.isError), reject);
+      const legacy = (await rpc('tools/call', call)).result;
+      assert(!Object.hasOwn(legacy, 'resultType'));
+      assert.deepEqual(legacy.content, modern.content);
+    }
+    if (zenodo) {
+      for (const [method, key] of [['resources/list','resources'],['resources/templates/list','resourceTemplates'],['prompts/list','prompts']]) {
+        const result = (await rpc(method, meta)).result;
+        assert.equal(result.resultType,'complete');
+        assert.deepEqual(result[key],[]);
+        assert.deepEqual((await rpc(method)).result,{[key]:[]});
+      }
+    }
+  }
+});
+
 test('tool validation follows declared fields and blocks credential-like searches', () => {
   const tool = makeTool('read', 'Read', 'Read metadata', {
     id: {type: 'string', maxLength: 3},
@@ -221,3 +261,4 @@ test("long Retry-After intervals suppress new work until the deadline and recove
   assert.equal((await call("record",{id})).structuredContent.record.id,id);
   assert.equal(fetch.mock.callCount(),2);
 });
+
