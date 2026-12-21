@@ -59,6 +59,25 @@ for zero-cost QA. The overlay launches the existing read-only Finder, not Study
 Ledger, and includes no key, remote URL or automatic approval. Do not use the
 DeepSeek Responses API as if it executed MCP tools.
 
+DeepSeek's native MCP namespace is limited to 32 characters. Short Finder names
+are preserved. Longer names use a stable reserved `fndr-` namespace with a
+SHA-256-derived suffix (the original package path and tool names remain intact).
+Startup is bounded and automatic reconnects are disabled in this candidate,
+so unavailable connections are not repeatedly restarted. Reconnect manually only
+after the recorded hold is cleared.
+
+### Model-free native bridge checks
+
+The scoped native probe workflow uses pinned official DeepSeek MCP bridge and
+Gemini CLI core versions, on standard public-repository runners only. Dependency
+installation is isolated from the test process; the native probe runs with no
+network and no credentials, failing closed if network isolation fails. Its
+real native transport discovery and deterministic rejection tests do not count
+as a provider lookup, model turn, or end-to-end release qualification.
+Google moved individual/free Gemini CLI access to Antigravity CLI on June 18,
+2026; do not acquire paid Gemini CLI access for QA. See the
+[official transition announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+
 ## Verification before distribution
 
 1. Establish the source package, version, commit, approved branding and exact
