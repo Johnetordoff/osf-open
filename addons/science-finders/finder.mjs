@@ -1,6 +1,5 @@
 // Independent, prototype-only public metadata adapters. Based on the existing
 // Finder transport in plugins/finder-for-figshare/scripts/server.mjs (MIT).
-import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
@@ -216,10 +215,49 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
   }
   return {call,dispatch,tools};
 }
+// Bound UTF-8 frames before decoding or concatenating an entire line. Discard
+// excess bytes through the next LF, then resume without dispatching that frame.
+async function* boundedFrames(input, maximum=24576) {
+  const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+  const buffer=Buffer.alloc(maximum);
+  let size=0, rejected=false;
+  const append = bytes => {
+    if (rejected) return;
+    if (size + bytes.length > maximum) {
+      size=0; rejected=true;
+    } else if (bytes.length) {
+      bytes.copy(buffer,size); size+=bytes.length;
+    }
+  };
+  const finish = () => {
+    let line=null;
+    if (!rejected) {
+      try {
+        const bytes=buffer.subarray(0,size);
+        line=decoder.decode(bytes.at(-1)===13 ? bytes.subarray(0,-1) : bytes);
+      } catch { /* malformed UTF-8 is rejected, never replacement-decoded */ }
+    }
+    size=0; rejected=false;
+    return line;
+  };
+  for await (const chunk of input) {
+    const bytes=Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    let start=0;
+    for (let i=0;i<bytes.length;i++) {
+      if (bytes[i]!==10) continue;
+      append(bytes.subarray(start,i));
+      yield finish();
+      start=i+1;
+    }
+    append(bytes.subarray(start));
+  }
+  if (size || rejected) yield finish();
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const key=process.argv[2], app=createFinder(key);
-  for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
-    let output;try{if(Buffer.byteLength(line)>24576)throw new Error('size');output=await app.dispatch(JSON.parse(line));}
+  for await(const line of boundedFrames(process.stdin)){
+    let output;try{if(line===null)throw new Error('size');output=await app.dispatch(JSON.parse(line));}
     catch{output={jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid or oversized input.'}};}
     if(output&&!process.stdout.write(JSON.stringify(output)+'\n'))await once(process.stdout,'drain');
   }
