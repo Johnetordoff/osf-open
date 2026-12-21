@@ -91,7 +91,18 @@ export function createDispatcher({serverInfo, tools, invoke, errorMessage, zenod
       if (safeId === null) return error(null, -32600, 'Supply a request identifier.');
       if (!isObject(params)) return error(id, -32602, 'Use an object for params.');
     }
-    const reply = result => ({jsonrpc: '2.0', id, result});
+    // MCP 2026-07-28 is stateless: use the version on each request, not the
+    // preceding request's lifecycle. Legacy clients retain their wire format.
+    const modern = method === 'server/discover' ||
+      params?._meta?.['io.modelcontextprotocol/protocolVersion'] === versions[0];
+    const cacheable = ['server/discover', 'tools/list', 'resources/list',
+      'resources/templates/list', 'prompts/list'].includes(method);
+    const reply = result => ({jsonrpc: '2.0', id, result: modern ? {
+      resultType: 'complete',
+      ...(cacheable ? {ttlMs: 0, cacheScope: 'private'} : {}),
+      _meta: {'io.modelcontextprotocol/serverInfo': serverInfo},
+      ...result
+    } : result});
     switch (method) {
       case 'server/discover': return reply(discovery);
       case 'initialize': {
@@ -174,3 +185,4 @@ export async function serve(options) {
     if (out && !process.stdout.write(JSON.stringify(out) + '\n')) await once(process.stdout, 'drain');
   }
 }
+
