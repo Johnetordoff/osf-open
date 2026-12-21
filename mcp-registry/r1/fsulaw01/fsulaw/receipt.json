@@ -1,0 +1,26 @@
+{
+  "key": "fsulaw",
+  "unitid": "134097",
+  "slug": "finder-for-r1-fsu-law-faculty",
+  "title": "Florida State University College of Law Faculty Publications Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://ir.law.fsu.edu/articles/",
+  "description": "Find and verify public metadata for Florida State University College of Law Faculty Publications.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/fsulaw/mcp",
+  "finished_utc": "2026-12-21T02:46:00.403455+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:ir.law.fsu.edu:articles-1031",
+    "title": "Brain Drain",
+    "url": "https://ir.law.fsu.edu/articles/37/"
+  },
+  "qualified": true
+}
