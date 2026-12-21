@@ -28,14 +28,30 @@ Clients and settings locations differ; use their own documented trust flow.
 | claude-desktop | Claude Desktop local MCP configuration; [local server guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
 | cline | Cline MCP settings; [configuration guide](https://docs.cline.bot/mcp/mcp-overview) |
 | copilot | Copilot CLI / Copilot native user MCP configuration; [configuration guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) |
+| deepseek-harness | Cordis patch for local stdio; [native client guide](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.md) |
+| opencode | OpenCode v2 local `mcp.servers` config; [MCP guide](https://opencode.ai/docs/mcp-servers/) |
+| continue | Save reviewed JSON into `.continue/mcpServers/`; [Continue MCP guide](https://docs.continue.dev/customize/deep-dives/mcp) |
 | vscode | Older VS Code editor-managed `.vscode/mcp.json` servers format; [current configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration). For newer Copilot-native configurations use `copilot`. |
 
 Each candidate uses the explicit packaged runtime path. The helper rejects
 nonstandard commands, literal flags, remote URLs, environment fields, symlinks
-at the runtime path and nonmatching names. This is not a sandbox or an audit of
+at the runtime path, duplicate manifest keys and nonmatching names. This is not a sandbox or an audit of
 the executable's source. Only launch code you trust. Client-side permissions
 and approval controls remain in effect. Copilot's tool selection enables
 discovery of tools, not an instruction to bypass its approval controls.
+
+### DeepSeek Harness local candidate
+
+Generate a local overlay in a new file and inspect it. JSON can be read as YAML:
+
+    python3 -B scripts/configure_finder.py plugins/finder-for-zenodo --client deepseek-harness > finder-local.patch.yml
+    dsh web --patch "$PWD/finder-local.patch.yml"
+
+Run the second command only if an official, trusted Harness installation is
+available. Its agent/model calls may incur provider costs; do not invoke a model
+for zero-cost QA. The overlay launches the existing read-only Finder, not Study
+Ledger, and includes no key, remote URL or automatic approval. Do not use the
+DeepSeek Responses API as if it executed MCP tools.
 
 ## Verification before distribution
 
@@ -50,8 +66,8 @@ discovery of tools, not an instruction to bypass its approval controls.
 4. Keep local candidates intentionally unmeasured. Remote consumer agents,
    including ChatGPT, Claude and Duet, require their own qualified remote route
    and consent-aware analytics under the [release gate](../../analytics/RELEASE_GATE.md).
-   DeepSeek integration requires a verified host/tool bridge; it is not implied
-   by a local MCP JSON file. Do not reuse Study Ledger's remote endpoint for
+   DeepSeek remote integration requires a verified host/tool bridge; it is not implied
+   by the local Harness overlay. Do not reuse Study Ledger's remote endpoint for
    different Finder tools.
 5. No native verification, app directory approval, registry submission or live
    endpoint qualification is implied by this guide or a configuration candidate.
