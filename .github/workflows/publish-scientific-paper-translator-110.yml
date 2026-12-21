@@ -1,0 +1,121 @@
+name: Publish Scientific Paper Translator to the MCP Registry
+"on":
+  push:
+    branches: [publish-scientific-paper-translator-1-1-0]
+    paths: ['.github/workflows/publish-scientific-paper-translator-110.yml']
+permissions: {}
+concurrency:
+  group: publish-scientific-paper-translator-1-1-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/publish-scientific-paper-translator-1-1-0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+    env:
+      SLUG: scientific-paper-translator
+      MCP_PUBLISHER_VERSION: v1.8.37
+    steps:
+      - name: Stage the pinned release metadata
+        shell: bash
+        env:
+          MANIFESTS: '{"scientific-paper-translator":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"io.github.Johnetordoff/scientific-paper-translator","title":"Scientific Paper Translator","description":"Translate whole papers with a host model or compare passages with or without paper context.","version":"1.1.0","websiteUrl":"https://scientific-paper-translator.johnetordoff.chatgpt.site/","remotes":[{"type":"streamable-http","url":"https://scientific-paper-translator.johnetordoff.chatgpt.site/public/mcp"}]}}'
+        run: |
+          set -euo pipefail
+          jq -e --arg slug "$SLUG" '.[$slug]' <<< "$MANIFESTS" > server.json
+          sha256sum server.json
+      - name: Check anonymous MCP discovery and six translation fidelity checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, time
+          slug = "scientific-paper-translator"
+          remote = "https://scientific-paper-translator.johnetordoff.chatgpt.site/public/mcp"
+          with open("server.json") as f:
+              manifest = json.load(f)
+          def require(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+          require(manifest["remotes"] == [{"url":remote,"type":"streamable-http"}],"Wrong remote")
+          require(manifest["name"] == "io.github.Johnetordoff/" + slug and manifest["version"] == "1.1.0","Unexpected manifest")
+
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args): return None
+          opener = urllib.request.build_opener(Direct)
+          def call(method, params, ident):
+              payload = json.dumps({"jsonrpc":"2.0","method":method,"params":params,"id":ident}).encode()
+              headers = {"Content-Type":"application/json","Accept":"application/json, text/event-stream",
+                         "X-Finder-Test":"registry-qa","MCP-Protocol-Version":"2025-11-25"}
+              try:
+                  with opener.open(urllib.request.Request(remote,payload,headers), timeout=20) as r:
+                      require(r.status == 200 and r.headers.get_content_type() == "application/json","Invalid HTTP response")
+                      raw = r.read(500001)
+                      require(len(raw) <= 500000,"Response exceeds QA limit")
+                      data = json.loads(raw)
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("HTTP %d. No retry." % e.code) from None
+              require(data.get("jsonrpc") == "2.0" and "error" not in data and data["id"] == ident,"Invalid JSON-RPC response")
+              return data["result"]
+
+          def tool(name, args, ident):
+              time.sleep(1)
+              r = call("tools/call",{"name":name,"arguments":args},ident)
+              require(r.get("isError",False) is False,"Tool returned an MCP error")
+              row = r["content"][0]
+              require(row["type"] == "text","Unexpected MCP output")
+              return json.loads(row["text"])
+
+          client = {"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Registry CI","version":"1.1.0"}}
+          hello = call("initialize",client,1)
+          require(hello["serverInfo"]["version"] == "1.1.0" and "tools" in hello["capabilities"],"Wrong deployment")
+          discovery = call("server/discover",{},2)
+          require("tools" in discovery["capabilities"] and discovery["supportedVersions"],"MCP discovery failed")
+          tools = call("tools/list",{},3)["tools"]
+          index = {x["name"]: x for x in tools}
+          require(len(index) == len(tools),"Duplicate tools")
+          prepare = "prepare_scientific_translation"
+          check = "check_scientific_translation"
+          require({prepare,check,"get_paper_text","translate_whole_paper","translate_alternative_passage"} <= set(index),"Missing translation or retrieval tools")
+          require(all(t.get("annotations",{}).get("readOnlyHint") is True for t in tools),"Expected a read-only service")
+          source = "Test 17.5 mm."
+          for n,language in enumerate(["en","ar","zh","fr","ru","es"]):
+              alt = tool("translate_alternative_passage",{"passage":source,"target_language":language,"context":"none"},30+n)
+              require(alt["context"]=="none" and "paper_context" not in alt and alt["passage"]==source and alt["target_language"]==language,"Passage isolation failed")
+              plan = tool(prepare,{"text":source,"target_language":language},4+n*2)
+              require(plan["target_language"] == language,"Wrong target for "+language)
+              result = tool(check,{"source":source,"translation":"Test 19.5 mm.","target_language":language},5+n*2)
+              require(result["passed"] is False,"Changed measurement was accepted for "+language)
+              print(slug,language,"passed preparation and altered measurement checks")
+          with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull),"a") as f:
+              print("Passed public MCP discovery, read-only tool inventory and six target-language isolation, preparation and numeric checks for",slug,"at",remote,"from",os.environ.get("GITHUB_SHA","local verification"),file=f)
+          PY
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+        with:
+          cosign-release: v3.0.6
+      - name: Verify and validate with the official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --max-time 90 "$base" -o publisher.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum -c -
+          curl -fsSL --max-time 45 "$base.sigstore.json" -o bundle.json
+          echo 'e28dd5d0773096f59127b87393f6361be9cdc7549152b8eb9ea3b78e7c2f5d29  bundle.json' | sha256sum -c -
+          cosign verify-blob --bundle bundle.json --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" --certificate-oidc-issuer https://token.actions.githubusercontent.com publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish via GitHub OIDC and read back the exact listing
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
+          name=$(jq -er .name server.json)
+          url=$(jq -er '.remotes[0].url' server.json)
+          sleep 4
+          curl --get --fail --silent --show-error --max-time 30 --data-urlencode "search=$name" --data-urlencode 'version=1.1.0' 'https://registry.modelcontextprotocol.io/v0.1/servers' | jq -e --arg n "$name" --arg u "$url" 'any(.servers[]; .server.name==$n and .server.version=="1.1.0" and .server.remotes[0].type=="streamable-http" and .server.remotes[0].url==$u and ._meta["io.modelcontextprotocol.registry/official"].status=="active")'
+          echo "Verified the active listing for $name v1.1.0 at $url." >> "$GITHUB_STEP_SUMMARY"
