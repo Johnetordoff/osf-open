@@ -45,8 +45,26 @@ function retrySeconds(value, now = Date.now()) {
   return Math.max(1, Math.ceil((ms - now) / 1000));
 }
 
-async function read(path, allowShortRetry) {
+// This gate is injected by the public Pages host and shares a single provider
+// deadline across all of its routes. Direct/local users keep their existing 429 policy.
+function providerError(status, wait, source, deferred = false) {
+  const reason = deferred ? "provider_cooldown" : status === 429 ? "tool_rate_limit" : "upstream_http";
+  const label = status === 429 ? "OSF rate limit reached." : "OSF service temporarily unavailable.";
+  const guidance = wait === null ? " Try again later." : " Retry in " + wait + " seconds.";
+  const err = new OSFError(label + guidance, reason);
+  err.retryAfter = wait;
+  if (source) err.retryAfterSource = source;
+  if (!deferred) err.upstreamStatus = status;
+  if (deferred) err.providerCooldown = true;
+  if (status === 429) err.rateLimited = true;
+  return err;
+}
+
+async function read(path, allowShortRetry, providerGate) {
   try {
+    const held = providerGate && await providerGate.current();
+    if (held && held.until > Date.now())
+      throw providerError(held.status, Math.ceil((held.until - Date.now()) / 1000), held.source, true);
     const deadline = Date.now() + 10000;
     const options = {
       headers: {
@@ -59,20 +77,24 @@ async function read(path, allowShortRetry) {
     let res = await fetch(api + path, options);
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      if (allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
+      if (!providerGate && allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
         await res.body?.cancel();
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
       }
     }
     if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
-    if (res.status === 429) {
+    if (res.status === 429 || res.status === 503) {
+      const status = res.status;
       const delay = retrySeconds(res.headers.get("Retry-After"));
-      await res.body?.cancel();
-      const err = new OSFError(delay === null ? "OSF rate limit reached. Try again later."
-        : "OSF rate limit reached. Retry in " + delay + " seconds.","tool_rate_limit");
-      err.retryAfter = delay;
-      throw err;
+      // A missing or malformed delay on a public-host throttle, or on a 503,
+      // gets a conservative one-hour fallback. Never retry 503 in this read.
+      const wait = delay ?? ((providerGate || status === 503) ? 3600 : null);
+      const source = delay !== null ? "provider" : wait !== null ? "fallback" : undefined;
+      if (providerGate && wait !== null)
+        await providerGate.hold({until: Date.now() + wait * 1000, status, source});
+      try { await res.body?.cancel(); } catch {} // Discard private upstream body.
+      throw providerError(status, wait, source);
     }
     check(res.ok, "OSF request failed. Please try again later.","upstream_http");
     const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
@@ -272,12 +294,12 @@ function pageResult(doc, page, limit, select) {
   };
 }
 
-export async function execute(name, args, allowShortRetry = true) {
+export async function execute(name, args, allowShortRetry = true, providerGate = null) {
   if (name === "osf_compare") {
     const registration = recordId("registration", args.registration);
     const preprint = recordId("preprint", args.preprint);
     const lookup = async (kind, identifier) => {
-      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry); }
+      try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry, providerGate); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
           throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
@@ -318,7 +340,7 @@ export async function execute(name, args, allowShortRetry = true) {
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params, allowShortRetry);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -335,7 +357,7 @@ export async function execute(name, args, allowShortRetry = true) {
   }
 
   const guid = recordId(kind, identifier);
-  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry);
+  const doc = await read(collections[kind] + "/" + guid + "/", allowShortRetry, providerGate);
   const source = record(doc.data, kind, true);
   const actual = source.id.toLowerCase();
   check(
@@ -350,7 +372,7 @@ export async function execute(name, args, allowShortRetry = true) {
   const route = files ? "files/osfstorage/" + (folder_id ? folder_id + "/" : "") : "contributors/";
   const path = collections[kind] + "/" + id + "/" + route + "?" + params;
   let data;
-  try { data = await read(path, allowShortRetry); }
+  try { data = await read(path, allowShortRetry, providerGate); }
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files
@@ -418,4 +440,5 @@ export function compareRecords(plan, paper) {
            "Even registration before publication does not establish preregistration before data collection or adherence; check the full methods and outcomes.",
   };
 }
+
 

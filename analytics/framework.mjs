@@ -106,7 +106,7 @@ export async function runFrameworkGroup(handle,env,clients,scheduledTime) {
   const time = new Date(scheduledTime);
   const names = frameworkGroup(clients,time.getUTCMinutes());
   const slot = Math.floor(scheduledTime/3600000) % 168;
-  await Promise.all(names.map(async name => {
+  for (const name of names) {
     const row = await checkIntegration(name,handle,env);
     await env.DB.prepare(`
       INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
@@ -115,5 +115,6 @@ export async function runFrameworkGroup(handle,env,clients,scheduledTime) {
         http_status=excluded.http_status,reason=excluded.reason
       WHERE excluded.checked_at>framework_check_history.checked_at
     `).bind(name,slot,time.toISOString(),row.phase,row.status,row.reason).run();
-  }));
+  }
 }
+

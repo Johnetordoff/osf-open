@@ -315,8 +315,9 @@ test("scheduled gateway fetch content failures remain QA failures and later exac
     assert.deepEqual(writes[0].params.slice(-4),[0,0,0,1]);
     assert.equal(qualityWrites[0].params[4],kind==="recovered"?"success":"tool_error");
     if(kind==="recovered")assert.equal(errorWrites.length,0);
-    else assert.deepEqual(errorWrites[0].params.slice(3),["osf_fetch","crawler","upstream_"+kind,0,200]);
+    else assert.deepEqual(errorWrites[0].params.slice(3),["osf_fetch","crawler",kind==="http"?"upstream_503":"upstream_"+kind,0,200]);
     assert.ok(!JSON.stringify([errorWrites,writes,qualityWrites]).includes("synthetic private upstream detail"));
     assert.ok(!JSON.stringify([errorWrites,writes,qualityWrites]).includes("4827u"));
   }
 });
+

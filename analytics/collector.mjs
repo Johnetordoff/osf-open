@@ -38,7 +38,7 @@ const transportReasons={method_not_allowed:405,origin_not_allowed:403,unsupporte
 const transportDiagnostic=(reason,status,code=0)=>({reason,status,code});
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const publicTools=new Set(["osf_search","osf_fetch","osf_files","osf_contributors","osf_compare"]);
-const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error"]);
+const toolReasons=new Set(["invalid_identifier","record_unavailable","record_mismatch","invalid_response","response_too_large","upstream_http","upstream_network","tool_rate_limit","tool_error","upstream_503","provider_cooldown"]);
 function searchIssue(msg){
   if(!publicTools.has(msg?.params?.name))return "unknown_tool";
   const a=msg.params.arguments;
@@ -129,7 +129,7 @@ function diagnose(msg,response,result,elapsed,problem){
   else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):rpcReason(code);}
   else if(Object.hasOwn(result,"error") || Object.hasOwn(result,"method")){reason="invalid_envelope";}
   else if(object(result.result)){
-    if(result.result.isError===true){quality.outcome="tool_error";reason=toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
+    if(result.result.isError===true){quality.outcome="tool_error";reason=result.result._meta?.upstreamStatus===503&&result.result._meta?.diagnosticReason==="upstream_http"?"upstream_503":toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
     else if(!validToolResult(result.result)){reason="invalid_tool_result";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
   }
@@ -362,7 +362,7 @@ export function makeHandler(upstream=fetch) {
      for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
      // Synthetic health checks remain excluded at both gateway and upstream.
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
-     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"});}
+     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"},env);}
      catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{...context,kind:"tool_call",success:false,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
     const streaming = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
     const measure = ({result,problem}) => {
@@ -432,3 +432,4 @@ export function makeHandler(upstream=fetch) {
  return handler;
 }
 export default makeHandler();
+

@@ -261,9 +261,53 @@ test("excluded recovery stops on the first 429, then verifies a corrected regist
   assert.equal(first.isError,true);
   assert.equal(first._meta.diagnosticReason,"tool_rate_limit");
   assert.equal(first._meta.retryAfterSeconds,1);
+  const held=await read();
+  assert.equal(calls,1);
+  assert.equal(held._meta.providerCooldown,true);
+  assert.equal(held.isError,true);
+  const realNow=Date.now;
+  t.mock.method(Date,"now",()=>realNow()+1100);
   const next=await read();
   assert.equal(calls,2);
   assert.equal(next.isError,false);
   assert.equal(next.structuredContent.id,"h79ws");
   assert.equal(next.structuredContent.kind,"registration");
+});
+
+
+test("503 provider guidance is propagated, shared across routes, and never treated as recovery",async t=>{
+  const gateway=(await import("./bundle.mjs?provider-unavailable")).default;
+  const other=(await import("./bundle.mjs?provider-other-isolate")).default;
+  let hold=null, calls=0, now=Date.now();
+  t.mock.method(Date,"now",()=>now);
+  const mockDB={...env.DB,prepare(sql){
+    if(!sql.includes("osf_provider_hold"))return env.DB.prepare(sql);
+    return {bind(...params){return {
+      first:async()=>hold&&hold.until_ms>params[0]?hold:null,
+      run:async()=>{if(!hold||params[0]>hold.until_ms)hold={until_ms:params[0],status:params[1],source:params[2]};}
+    }}};
+  }};
+  t.mock.method(globalThis,"fetch",async()=>{
+    if(++calls===1)return new Response("private provider detail",{status:503,headers:{"Retry-After":"120"}});
+    return Response.json({data:{id:"4827u",type:"nodes",attributes:{public:true,title:"Public test project"}}});
+  });
+  async function invoke(worker,client){
+    const pending=[];
+    const res=await worker.fetch(new Request("https://example.org/mcp/"+client,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer test"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"osf_fetch",arguments:{kind:"project",identifier:"4827u"}}})}),{...env,DB:mockDB},{waitUntil:p=>pending.push(p)});
+    await Promise.all(pending);
+    assert.equal(res.status,200);
+    return {retry:res.headers.get("retry-after"),result:(await res.json()).result};
+  }
+  const first=await invoke(gateway,"codex");
+  assert.equal(first.retry,"120");assert.equal(first.result.isError,true);
+  assert.deepEqual(first.result._meta,{diagnosticReason:"upstream_http",upstreamStatus:503,retryAfterSeconds:120,retryAfterSource:"provider"});
+  assert.doesNotMatch(JSON.stringify(first),/private provider detail/);
+  assert.equal(writes.findLast(x=>x.sql.includes("error_daily")).params[5],"upstream_503");
+  now+=30000;
+  const held=await invoke(other,"chatgpt");
+  assert.equal(held.retry,"90");assert.equal(held.result._meta.providerCooldown,true);
+  assert.equal(held.result._meta.upstreamStatus,undefined);assert.equal(held.result.isError,true);assert.equal(calls,1);
+  now+=90000;
+  const recovered=await invoke(other,"chatgpt");
+  assert.equal(recovered.result.isError,false);assert.equal(recovered.result.structuredContent.id,"4827u");assert.equal(calls,2);
 });
