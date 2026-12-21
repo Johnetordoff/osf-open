@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/scientific-paper-translator",
+  "title": "Scientific Paper Translator",
+  "description": "Retrieve open papers, prepare translations with the host model and check scientific fidelity.",
+  "version": "1.0.0",
+  "websiteUrl": "https://scientific-paper-translator.johnetordoff.chatgpt.site/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://scientific-paper-translator.johnetordoff.chatgpt.site/public/mcp"
+    }
+  ]
+}
