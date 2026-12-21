@@ -1,0 +1,26 @@
+{
+  "key": "gulaw",
+  "unitid": "131496",
+  "slug": "finder-for-r1-georgetown-law-faculty",
+  "title": "Georgetown Law Faculty Publications and Other Works Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarship.law.georgetown.edu/facpub/",
+  "description": "Find and verify public metadata for Georgetown Law Faculty Publications and Other Works.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/gulaw/mcp",
+  "finished_utc": "2026-12-21T04:28:23.757582+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:scholarship.law.georgetown.edu:facpub-1040",
+    "title": "Limiting Raich",
+    "url": "https://scholarship.law.georgetown.edu/facpub/47/"
+  },
+  "qualified": true
+}
