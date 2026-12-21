@@ -127,3 +127,20 @@ counts only as QA. Retention runs with the existing daily cleanup. Use Node 24 a
 
 ### Shared provider cooldown
 Apply the additive `analytics/osf-provider-hold.sql` migration to the existing shared D1 database before deploying the Worker and Pages bundles. A real upstream 429 or 503 preserves a valid Retry-After (delay or HTTP-date); missing/invalid values use a conservative one-hour public-host hold. The deadline is shared across routes and builds; a longer deadline cannot be shortened by an earlier in-flight call. During a hold, tool calls return an explicit unsuccessful cooldown result without contacting OSF. A real 503 is counted as upstream_503, not success; held calls are provider_cooldown. Local memory is the fallback for an unavailable database; it cannot coordinate across isolated processes. Do not reset the hold to force a QA pass. Discovery remains available, and scheduled Registry checks stop after a provider hold.
+
+### Protocol negotiation and unknown tool diagnostic categories
+On the stateless JSON transport an HTTP GET requesting an SSE stream correctly
+returns 405 with Allow: POST and a fixed recovery explanation. The bounded
+sse_not_supported reason separates this expected negotiation from other
+unsupported HTTP methods; prior 405 records remain unchanged. Clients may
+enumerate the advertised empty resource, resource-template, and prompt
+inventories on legacy or modern MCP without fetching a provider or counting
+adoption. No resources/prompts are published; get/read refusals remain explicit.
+Unknown tools return -32602 with the current five advertised names and a refresh
+instruction, not guessed aliases. The aggregate error keeps unknown_tool; for
+new failure_hourly records only, operation may classify exact generic names
+(search, fetch, lookup, record, list_tools) or missing names with bounded labels.
+Arbitrary caller-chosen names, values and identifiers are not saved. Other
+unknown methods are still refused; fixed standard method categories allow
+triage without retaining arbitrary method strings. Do not count negotiation
+refusals as runtime defects or erase old evidence.

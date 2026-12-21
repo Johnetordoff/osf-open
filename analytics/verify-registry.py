@@ -34,17 +34,16 @@ def main():
     hello = request("initialize", init, "init")["result"]
     assert hello["protocolVersion"] == init["protocolVersion"]
     assert "tools" in hello["capabilities"]
-    for category in ("resources", "prompts"):
-        assert category not in hello["capabilities"]
-        error = request(category + "/list", {}, category)["error"]
-        assert error["code"] == -32601 and "tools/list" in error["message"]
+    for method, key, category in (("resources/list", "resources", "resources"), ("resources/templates/list", "resourceTemplates", "resources"), ("prompts/list", "prompts", "prompts")):
+        assert hello["capabilities"][category] == {"listChanged": False}
+        assert request(method, {}, key)["result"] == {key: []}
     tools = request("tools/list", {}, "list")["result"]["tools"]
     assert len(tools) == len(NAMES) and {t["name"] for t in tools} == NAMES
     assert all(t["annotations"]["readOnlyHint"] is True and
                t["annotations"]["destructiveHint"] is False for t in tools)
     schema = next(t["inputSchema"] for t in tools if t["name"] == "osf_search")
     assert set(schema["required"]) == {"kind", "query"} and schema["properties"]["limit"]["type"] == "integer"
-    print("PASS unsupported resources/list and prompts/list, recovered five read-only tools", flush=True)
+    print("PASS empty optional inventory discovery and five read-only tools", flush=True)
 
     for message, reason in [
         ({"query": "coastal"}, "missing_kind"),

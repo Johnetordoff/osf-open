@@ -200,42 +200,41 @@ test("registry GET event stream refusal and POST discovery stay separate from to
   assert.deepEqual(writes.find(w => w.sql.includes("INSERT INTO daily(")).params.slice(2),
     ["registry","protocol_request",0,0,1,0]);
   assert.deepEqual(writes.find(w => w.sql.includes("INSERT INTO error_daily")).params.slice(3),
-    ["other","qa","method_not_allowed",0,405]);
+    ["other","qa","sse_not_supported",0,405]);
   const init = await call("initialize", {protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"fixture",version:"1"}});
   assert.equal(init.body.result.protocolVersion, "2025-03-26");
   assert.equal((await call("tools/list", {})).body.result.tools.length, 5);
   assert.equal(writes.some(w => w.sql.includes("quality_daily") || w.params.includes("tool_call")), false);
 });
 
-test("registry rejects unadvertised resource and prompt discovery and recovers through tools/list", async t => {
+test("registry advertises empty optional inventories on legacy and modern protocols without adoption or provider reads", async t => {
   const reads = t.mock.method(globalThis, "fetch", async () => { throw Error("unexpected provider read"); });
+  writes.length = 0;
   const init = await call("initialize", {protocolVersion:"2025-11-25", capabilities:{},
     clientInfo:{name:"fixture", version:"1"}});
-  const caps = init.body.result.capabilities;
-  assert.ok(caps.tools);
-  for (const category of ["resources", "prompts"]) {
-    assert.equal(Object.hasOwn(caps, category), false);
-    writes.length = 0;
-    const method = category + "/list";
-    const rejected = await call(method, {}, 2);
-    assert.equal(rejected.status, 200);
-    assert.equal(rejected.body.id, 2);
-    assert.equal(rejected.body.error.code, -32601);
-    assert.match(rejected.body.error.message, /tools\/list/);
-    assert.equal(rejected.body.result, undefined);
-    const rows = table => writes.filter(w => w.sql.includes("INSERT INTO " + table + "("));
-    assert.deepEqual(rows("error_daily").map(w => w.params.slice(3)), [["other","qa","unknown_method",-32601,200]]);
-    assert.deepEqual(rows("failure_hourly").map(w => [...w.params.slice(8,10), w.params.at(-1)]),
-      [["POST",method,"verified_qa"]]);
-    assert.deepEqual(rows("daily").map(w => w.params.slice(2)), [["registry","protocol_request",0,0,1,0]]);
-    writes.length = 0;
-    const corrected = await call("tools/list", {}, 3);
-    assert.equal(corrected.body.id, 3);
-    assert.deepEqual(corrected.body.result.tools.map(x => x.name).sort(),
-      ["osf_compare","osf_contributors","osf_fetch","osf_files","osf_search"]);
-    assert.equal(writes.length, 0);
+  const modern = await call("server/discover", {});
+  for (const caps of [init.body.result.capabilities,modern.body.result.capabilities]) {
+    assert.ok(caps.tools);
+    assert.deepEqual(caps.resources,{listChanged:false});
+    assert.deepEqual(caps.prompts,{listChanged:false});
   }
-  assert.equal(reads.mock.callCount(), 0);
+  for (const [method,field] of [["resources/list","resources"],["resources/templates/list","resourceTemplates"],["prompts/list","prompts"]]) {
+    const legacy = await call(method, {}, 2);
+    assert.equal(legacy.status, 200);
+    assert.equal(legacy.body.id, 2);
+    assert.deepEqual(legacy.body.result,{[field]:[]});
+    const latest=await call(method,{_meta:{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}},3);
+    assert.deepEqual(latest.body.result,{[field]:[],resultType:"complete"});
+  }
+  const tools = await call("tools/list",{},4);
+  assert.deepEqual(tools.body.result.tools.map(x=>x.name).sort(),
+    ["osf_compare","osf_contributors","osf_fetch","osf_files","osf_search"]);
+  assert.equal(writes.length,0);
+  for(const [method,params] of [["resources/read",{uri:"file:///synthetic-private"}],["prompts/get",{name:"synthetic-private"}]]){
+    const denied=await call(method,params,5);
+    assert.equal(denied.body.error.code,-32602);assert.doesNotMatch(JSON.stringify(denied),/synthetic-private/);
+  }
+  assert.equal(reads.mock.callCount(),0);
 });
 
 test("excluded recovery stops on the first 429, then verifies a corrected registration in a separate check",async t=>{

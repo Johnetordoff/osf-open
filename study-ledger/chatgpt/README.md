@@ -61,3 +61,9 @@ Open [the quick check](https://study-ledger-research.pages.dev/check) in your ow
 The quick path has a 25-second overall limit. It reports backoff over five seconds immediately. For an unattended recovery attempt, select the longer wait before starting. This allows a single retry after up to 60 seconds and a total of 95 seconds. Both modes respect the requested delay. The original live example still renders its own pair for visitors without JavaScript. These checks cover public reads only.
 
 The public Pages and gateway builds share the OSF provider cooldown using their existing analytics D1 binding. Actual upstream 429/503 responses respect Retry-After; a missing or unusable hint uses a one-hour fallback. MCP tool errors remain errors even when the JSON-RPC HTTP transport is 200. During the hold, no further OSF request is made, and the remaining delay is returned to callers. Apply the additive migration in analytics/osf-provider-hold.sql before deploying both hosts.
+
+The public transport is stateless POST JSON-RPC. An HTTP GET (including an old
+SSE probe) returns 405 and Allow: POST; use initialize or server/discover and
+then tools/list. Resource, resource-template and prompt inventories are empty,
+and listing them never reads OSF. Refresh the exact five advertised tool names;
+generic names are not aliases. Unsupported arbitrary operations are refused.
