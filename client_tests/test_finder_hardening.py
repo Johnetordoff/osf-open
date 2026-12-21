@@ -1,0 +1,114 @@
+"""Offline regression: stdio framing, safe config generation, and recovery."""
+import gzip
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT/"scripts"))
+from configure_finder import configure, CLIENTS
+RUNTIME = ROOT / "scripts/finders/runtime.mjs"
+DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
+
+
+def ping(i):
+    return json.dumps({"jsonrpc":"2.0","id":i,"method":"ping"}).encode()
+
+
+class Hardening(unittest.TestCase):
+    def check_frames(self, cmd):
+        invalid_utf8 = b'{"jsonrpc":"2.0","id":"\xff","method":"ping"}'
+        oversize = b' ' * (1024 * 1024) + ping(90)
+        payload = ping(1) + b'\r\n' + invalid_utf8 + b'\n' + oversize + b'\n' + ping(2)
+        result = subprocess.run(cmd, input=payload, capture_output=True, timeout=15, check=True)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        self.assertEqual([row["id"] for row in rows], [1, None, None, 2])
+        self.assertEqual([rows[i]["error"]["code"] for i in (1,2)], [-32700,-32700])
+        self.assertEqual(rows[0]["result"], {})
+        self.assertEqual(rows[-1]["result"], {})
+        self.assertNotIn(b'\xff', result.stdout)
+
+    def test_shared_runtime(self):
+        runner = f'import {{serve}} from {json.dumps(RUNTIME.as_uri())}; await serve({{serverInfo:{{name:"fixture"}}, tools:[],invoke:()=>{{throw Error("unexpected")}},errorMessage:()=>""}});'
+        self.check_frames(["node","--input-type=module","-e",runner])
+        for p in ROOT.glob("plugins/finder-for-*/scripts/runtime.mjs"):
+            self.assertEqual(p.read_bytes(), RUNTIME.read_bytes(), p.name)
+
+    def test_university_runtime(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / DIRECTORY.name
+            shutil.copytree(DIRECTORY / "scripts", target / "scripts")
+            shutil.copyfile(DIRECTORY / "plugin.json", target / "plugin.json")
+            (target / "data").mkdir()
+            # No actual repository calls are made; synthetic minimal index.
+            (target / "data/sources.json.gz").write_bytes(gzip.compress(b'[{"id":"S123","name":"Fixture","institution":"Fixture","url":"https://example.invalid"}]'))
+            self.check_frames(["node", str(target / "scripts/server.mjs")])
+
+    def test_institutional_runtime(self):
+        spec = importlib.util.spec_from_file_location("institutional_build", ROOT/"institutional-finders/build.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as d:
+            mod.build(d)
+            targets = list(Path(d).glob("*/scripts/server.mjs"))
+            self.assertEqual(len(targets), len(mod.PROFILES))
+            for path in targets:
+                with self.subTest(path=path.name):
+                    self.check_frames(["node",str(path)])
+
+    def test_science_runtime(self):
+        self.check_frames(["node",str(ROOT/"addons/science-finders/finder.mjs"),"osti"])
+
+    def test_catalog_metadata(self):
+        import re
+        from html.parser import HTMLParser
+        page=(ROOT/"marketing/index.html").read_text(encoding="utf-8")
+        data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1))
+        self.assertEqual(len(data["itemListElement"]),8)
+        self.assertEqual(page.count("<h1>"),1)
+        for item in data["itemListElement"]:
+            self.assertIn(item["name"],page)
+            self.assertIn(item["url"],page)
+        class Links(HTMLParser):
+            def handle_starttag(self,t,attrs):
+                if t=="a":
+                    assert dict(attrs).get("href","").startswith(("https://","#"))
+        Links().feed(page)
+
+    def test_configs_and_rejections(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"finder-for-fixture"
+            (root/"scripts").mkdir(parents=True)
+            (root/"scripts/server.mjs").write_text("// fixture\n")
+            (root/"plugin.json").write_text(json.dumps({"name":root.name}))
+            path=root/"mcp.json"
+            server={"type":"stdio","command":"node","args":["${PLUGIN_ROOT}/scripts/server.mjs"],"cwd":"${PLUGIN_ROOT}"}
+            def write(entry):
+                path.write_text(json.dumps({"mcpServers":{root.name:entry}}))
+            write(server)
+            for client in CLIENTS:
+                config=configure(root,client)
+                entry=config["servers" if client=="vscode" else "mcpServers"][root.name]
+                self.assertEqual(entry["args"],[str(root/"scripts/server.mjs")])
+                self.assertEqual(entry["command"],"node")
+                self.assertNotIn("env",entry)
+                if client=="cline":
+                    self.assertEqual(entry["autoApprove"],[])
+            for patch in ({"command":"bash"}, {"args":["-e","secret"]}, {"env":{"TOKEN":"secret"}},
+                          {"cwd":"/tmp"},{"args":["${PLUGIN_ROOT}/../other.mjs"]},{"type":"http"}):
+                write({**server,**patch})
+                with self.assertRaises(ValueError):
+                    configure(root,"cursor")
+            write(server)
+            (root/"scripts/server.mjs").unlink()
+            (root/"scripts/server.mjs").symlink_to(Path(d)/"outside.mjs")
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
+
+if __name__=="__main__":
+    unittest.main()
