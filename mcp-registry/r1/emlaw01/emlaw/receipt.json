@@ -1,0 +1,26 @@
+{
+  "key": "emlaw",
+  "unitid": "139658",
+  "slug": "finder-for-r1-emory-law-faculty",
+  "title": "Emory University School of Law Faculty Articles Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarlycommons.law.emory.edu/faculty-articles/",
+  "description": "Find and verify public metadata for Emory University School of Law Faculty Articles.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/emlaw/mcp",
+  "finished_utc": "2026-12-21T04:35:13.685239+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:scholarlycommons.law.emory.edu:faculty-articles-1062",
+    "title": "Null Preemption",
+    "url": "https://scholarlycommons.law.emory.edu/faculty-articles/63/"
+  },
+  "qualified": true
+}
