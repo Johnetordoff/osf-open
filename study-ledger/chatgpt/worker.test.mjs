@@ -748,3 +748,22 @@ test("503 preserves seconds and date guidance, missing/malformed falls back, nev
     assert.equal(result.isError,true);assert.equal(result._meta.upstreamStatus,503);assert.equal(result._meta.retryAfterSource,source);assert.equal(result._meta.rateLimited,undefined);assert.doesNotMatch(JSON.stringify(result),/private detail/);
   }
 });
+
+test("direct adapter compatibility inventories and valid 405 guide do not access providers",async t=>{
+  const reads=t.mock.method(globalThis,"fetch",async()=>{throw Error("unexpected provider read")});
+  async function rpc(method,params={},version="2025-11-25"){
+    const response=await worker.fetch(new Request("https://example.org/mcp",{method:"POST",headers:{"content-type":"application/json","mcp-protocol-version":version},body:JSON.stringify({jsonrpc:"2.0",id:17,method,params})}));
+    assert.equal(response.status,200);
+    return response.json();
+  }
+  for (const [method,field] of [["resources/list","resources"],["resources/templates/list","resourceTemplates"],["prompts/list","prompts"]]){
+    assert.deepEqual((await rpc(method)).result,{[field]:[]});
+    assert.deepEqual((await rpc(method,{},"2026-07-28")).result,{[field]:[],resultType:"complete"});
+  }
+  const unknown=await rpc("tools/call",{name:"unknown-sensitive-fixture",arguments:{}});
+  assert.equal(unknown.error.code,-32602);assert.equal(unknown.error.data.reason,"unknown_tool");
+  assert.equal(unknown.error.data.availableTools.length,5);assert.doesNotMatch(JSON.stringify(unknown),/unknown-sensitive-fixture/);
+  const get=await worker.fetch(new Request("https://example.org/mcp",{headers:{accept:"text/event-stream"}}));
+  assert.equal(get.status,405);assert.equal(get.headers.get("allow"),"POST");assert.match((await get.json()).error,/POST JSON-RPC/);
+  assert.equal(reads.mock.callCount(),0);
+});

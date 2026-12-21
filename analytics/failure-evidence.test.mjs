@@ -134,3 +134,22 @@ test("Beta protocol rejections preserve fixed status and reason, never untrusted
   assert.ok(rows().every(r=>r.evidence==="unknown" && r.kind==="protocol_request"));
   assert.equal(rows().find(r=>r.reason==="unspecified").events,2);
 });
+
+test("bounded unknown-tool hints identify generic client mismatch without retaining arbitrary names",async t=>{
+  const {send,writes,rows}=fixture(t);
+  const reads=t.mock.method(globalThis,"fetch",async()=>{throw Error("unexpected provider read")});
+  for(const [name,expected] of [["search","unknown_generic_search"],["fetch","unknown_generic_fetch"],["lookup","unknown_generic_lookup"],["record","unknown_generic_record"],["list_tools","unknown_discovery_name"],[null,"unknown_missing_name"],["private-unknown-invocation","other"]]){
+    const res=await send(undefined,{jsonrpc:"2.0",id:1,method:"tools/call",params:{name,arguments:{private:"private-input"}}},{authorization:"Bearer qa"});
+    const body=await res.json();
+    assert.equal(body.error.code,-32602);assert.equal(body.error.data.reason,"unknown_tool");
+    assert.deepEqual(body.error.data.availableTools.sort(),["osf_compare","osf_contributors","osf_fetch","osf_files","osf_search"]);
+    assert.ok(rows().some(r=>r.reason==="unknown_tool"&&r.operation===expected&&r.evidence==="verified_qa"));
+    assert.doesNotMatch(JSON.stringify([body,rows(),writes]),/private-unknown-invocation|private-input/);
+  }
+  const get=await send(undefined,undefined,{accept:"text/event-stream",authorization:"Bearer qa"});
+  assert.equal(get.status,405);assert.equal(get.headers.get("allow"),"POST");assert.match((await get.json()).error,/POST JSON-RPC/);
+  const plain=await send(undefined,undefined,{authorization:"Bearer qa"});
+  assert.equal(plain.status,405);
+  assert.ok(rows().some(r=>r.reason==="sse_not_supported"&&r.method==="GET"));assert.ok(rows().some(r=>r.reason==="method_not_allowed"&&r.method==="GET"));
+  assert.equal(reads.mock.callCount(),0);
+});
