@@ -1,0 +1,16 @@
+[
+  {
+    "key": "umnlaw",
+    "campus_key": "174066",
+    "name": "io.github.Johnetordoff/finder-for-r1-minnesota-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarship.law.umn.edu/faculty_articles/680/",
+    "record_id": "oai:scholarship.law.umn.edu:faculty_articles-1693",
+    "record_title": "Owning Colors",
+    "manifest_sha256": "e34e4fe3250f08c37c670fa127c5585a398b05ff2679d8df204df1392b6f9c01",
+    "receipt_sha256": "6650438091027c46b3252f163b54e10dabdb81aca39f05c59970ee095e870fca"
+  }
+]
