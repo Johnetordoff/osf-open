@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-uthealth-houston",
+  "title": "UTHealth Houston Biomedical Informatics Dissertations Finder",
+  "description": "Find and verify public biomedical informatics dissertations from UTHealth Houston.",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.library.tmc.edu/uthshis_dissertations/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/uthh/mcp"
+    }
+  ]
+}

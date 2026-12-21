@@ -1,0 +1,16 @@
+[
+  {
+    "key": "uthh",
+    "campus_key": "229300",
+    "name": "io.github.Johnetordoff/finder-for-r1-uthealth-houston",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.library.tmc.edu/uthshis_dissertations/60/",
+    "record_id": "oai:digitalcommons.library.tmc.edu:uthshis_dissertations-1060",
+    "record_title": "Decoding Disease Mechanisms: Unraveling Large-Scale Biological Data for Novel Therapeutic Target Discovery",
+    "manifest_sha256": "fa17b434b24bb8cc4464cad08e4c5ad997170f5f193be23d62e38d81c7acbb25",
+    "receipt_sha256": "bee0b6e03d27469e4ee8b4e9924054e3960c735d072ed2859e800101d46bf790"
+  }
+]

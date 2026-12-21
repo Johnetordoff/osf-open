@@ -1,0 +1,26 @@
+{
+  "key": "uthh",
+  "unitid": "229300",
+  "slug": "finder-for-r1-uthealth-houston",
+  "title": "UTHealth Houston Biomedical Informatics Dissertations Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.library.tmc.edu/uthshis_dissertations/",
+  "description": "Find and verify public biomedical informatics dissertations from UTHealth Houston.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/uthh/mcp",
+  "finished_utc": "2026-12-21T02:05:31.753228+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.library.tmc.edu:uthshis_dissertations-1060",
+    "title": "Decoding Disease Mechanisms: Unraveling Large-Scale Biological Data for Novel Therapeutic Target Discovery",
+    "url": "https://digitalcommons.library.tmc.edu/uthshis_dissertations/60/"
+  },
+  "qualified": true
+}
