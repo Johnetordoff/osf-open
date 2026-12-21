@@ -1,0 +1,26 @@
+{
+  "key": "gwlaw",
+  "unitid": "131469",
+  "slug": "finder-for-r1-gw-law-faculty",
+  "title": "George Washington Law Faculty Publications and Other Works Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarship.law.gwu.edu/faculty_publications/",
+  "description": "Find and verify public metadata for George Washington Law Faculty Publications and Other Works.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/gwlaw/mcp",
+  "finished_utc": "2026-12-21T13:44:56.919626+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:scholarship.law.gwu.edu:faculty_publications-1021",
+    "title": "Bespoke Custom",
+    "url": "https://scholarship.law.gwu.edu/faculty_publications/10/"
+  },
+  "qualified": true
+}
