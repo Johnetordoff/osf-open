@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-georgia-law-faculty",
+  "title": "University of Georgia School of Law Faculty Scholarly Works Finder",
+  "description": "Find and verify public metadata for University of Georgia School of Law Faculty Scholarly Works.",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.law.uga.edu/fac_artchop/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ugalaw/mcp"
+    }
+  ]
+}
