@@ -1,0 +1,26 @@
+{
+  "key": "rutgers",
+  "unitid": "186380",
+  "slug": "finder-for-r1-rutgers-chrysler-bryophytes",
+  "title": "Rutgers Chrysler Herbarium Bryophyte Dataset Citation Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=32",
+  "description": "Find and verify the dataset citation for the Rutgers Chrysler Herbarium Bryophyte Collection.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/rutgers/mcp",
+  "finished_utc": "2026-12-21T18:03:40.521884+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "rutgers:CHRB:32",
+    "title": "Rutgers University, Chrysler Herbarium - Bryophyte Collection",
+    "url": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=32"
+  },
+  "qualified": true
+}
