@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"scripts"))
-from configure_finder import configure, CLIENTS
+from configure_finder import configure, CLIENTS, deepseek_namespace
 RUNTIME = ROOT / "scripts/finders/runtime.mjs"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
@@ -20,7 +20,10 @@ def entry_for(config, client, name):
     if client == "deepseek-harness":
         patch = config[0]["insert"][0]
         assert patch["name"] == "@deepseek-ai/dsh-mcp-client"
-        assert patch["config"]["serverName"] == name and patch["config"]["transport"] == "stdio"
+        assert patch["config"]["serverName"] == deepseek_namespace(name) and patch["config"]["transport"] == "stdio"
+        assert patch["config"]["reconnect"] == {"enabled": False}
+        assert patch["config"]["failOnStartupError"] is True
+        assert patch["config"]["startupTimeoutMs"] == 15000
         return patch["config"]
     if client == "opencode":
         entry = config["mcp"]["servers"][name]
@@ -34,6 +37,36 @@ def ping(i):
 
 
 class Hardening(unittest.TestCase):
+    def test_deepseek_namespace_limit(self):
+        names = ["finder-for-zenodo", "finder-for-university-repositories",
+                 "finder-for-university-repositories-east",
+                 "finder-for-university-repositories-west",
+                 "finder-for-" + "a" * 21, "finder-for-" + "a" * 22,
+                 "finder-for-" + "b" * 53]
+        values=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in names:
+                root=Path(tmp)/name
+                (root/"scripts").mkdir(parents=True)
+                (root/"scripts/server.mjs").write_text("// fixture\n")
+                (root/"plugin.json").write_text(json.dumps({"name": name}))
+                (root/"mcp.json").write_text(json.dumps({"mcpServers": {
+                    name: {"type": "stdio", "command": "node", "args": ["${PLUGIN_ROOT}/scripts/server.mjs"]}}}))
+                cfg=configure(root, "deepseek-harness")
+                mapped=entry_for(cfg, "deepseek-harness", name)["serverName"]
+                self.assertRegex(mapped,r"^[A-Za-z0-9_-]{1,32}$")
+                self.assertEqual(mapped,entry_for(configure(root,"deepseek-harness"),"deepseek-harness",name)["serverName"])
+                self.assertEqual(cfg[0]["insert"][0]["config"]["cwd"],str(root.resolve()))
+                self.assertEqual(cfg[0]["insert"][0]["id"],"mcp-"+mapped)
+                if len(name)<=32:
+                    self.assertEqual(mapped,name)
+                else:
+                    self.assertTrue(mapped.startswith("fndr-"))
+                values.append(mapped)
+                # Other native clients keep the complete original package name.
+                self.assertIn(name,configure(root,"gemini-cli")["mcpServers"])
+        self.assertEqual(len(values),len(set(values)))
+
     def check_frames(self, cmd):
         invalid_utf8 = b'{"jsonrpc":"2.0","id":"\xff","method":"ping"}'
         oversize = b' ' * (1024 * 1024) + ping(90)
@@ -112,6 +145,10 @@ class Hardening(unittest.TestCase):
                 self.assertNotIn("env",entry)
                 if client=="cline":
                     self.assertEqual(entry["autoApprove"],[])
+                if client=="claude-code":
+                    self.assertEqual(entry["type"],"stdio")
+                if client=="gemini-cli":
+                    self.assertIs(entry["trust"],False)
             for patch in ({"command":"bash"}, {"args":["-e","secret"]}, {"env":{"TOKEN":"secret"}},
                           {"cwd":"/tmp"},{"args":["${PLUGIN_ROOT}/../other.mjs"]},{"type":"http"}):
                 write({**server,**patch})
@@ -121,7 +158,26 @@ class Hardening(unittest.TestCase):
             path.write_text('{"mcpServers": {"'+root.name+'": {"type":"http"}}, "mcpServers": '+json.dumps({root.name:server})+'}')
             with self.assertRaises(ValueError):
                 configure(root,"cursor")
+            for document in (None, [], {"mcpServers":None}, {"mcpServers":[root.name]},
+                             {"mcpServers":{root.name:None}}, {"mcpServers":{root.name:"node"}}):
+                path.write_text(json.dumps(document))
+                with self.assertRaises(ValueError):
+                    configure(root,"cursor")
+            path.write_text('{"mcpServers": '+json.dumps({root.name:server})+', "$schema":NaN}')
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
+            meta=root/"plugin.json"
+            meta.write_text("[]")
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
+            meta.write_text(json.dumps({"name":root.name}))
             write(server)
+            relocated=Path(d)/"${FINDER_ROOT}"/root.name
+            relocated.parent.mkdir()
+            shutil.copytree(root,relocated)
+            for client in CLIENTS:
+                with self.assertRaises(ValueError):
+                    configure(relocated,client)
             (root/"scripts/server.mjs").unlink()
             (root/"scripts/server.mjs").symlink_to(Path(d)/"outside.mjs")
             with self.assertRaises(ValueError):
@@ -144,6 +200,7 @@ class Hardening(unittest.TestCase):
             with self.subTest(client=client):
                 entry=entry_for(configure(root,client),client,root.name)
                 proc=subprocess.run([entry["command"],*entry["args"]],input=data,text=True,
+                                    cwd=entry.get("cwd"),
                                     capture_output=True,check=True,timeout=15)
                 rows=[json.loads(line) for line in proc.stdout.splitlines()]
                 self.assertEqual([r["id"] for r in rows],[1,2,3,4])

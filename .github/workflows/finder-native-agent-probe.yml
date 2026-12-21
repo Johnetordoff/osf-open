@@ -1,0 +1,71 @@
+name: Finder native client probe (no model or provider calls)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/finder-native-agent-probe.yml'
+      - 'scripts/native_agent_probe.mjs'
+      - 'scripts/configure_finder.py'
+      - 'plugins/finder-for-zenodo/**'
+permissions: {}
+concurrency:
+  group: finder-native-agent-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    # Only standard free public-repository runners, and only owner-repo PRs.
+    if: github.repository == 'Johnetordoff/osf-open' && github.event.repository.private == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - host: deepseek-harness
+            package: '@deepseek-ai/dsh-mcp-client@0.3.0-rc.4'
+          - host: gemini-cli
+            package: '@google/gemini-cli-core@0.74.1'
+    steps:
+      - name: Check out exact reviewed public PR head without credentials
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$HEAD_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+      - name: Install pinned native package on the isolated public runner
+        env:
+          HOST_PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          case "$HOST_PACKAGE" in
+            '@deepseek-ai/dsh-mcp-client@0.3.0-rc.4'|'@google/gemini-cli-core@0.74.1') ;;
+            *) exit 2 ;;
+          esac
+          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [[ -x "$bin/node" ]] && "$bin/node" -e 'const [a,b,c]=process.versions.node.split(".").map(Number);if(a!==24||b<22||(b===22&&c<3))process.exit(1)'; then
+              export PATH="$bin:$PATH"
+            fi
+          done
+          node -e 'const [a,b,c]=process.versions.node.split(".").map(Number);if(a!==24||b<22||(b===22&&c<3))process.exit(1)'
+          # Standard npm installs only, no lifecycle scripts or retry on failure.
+          mkdir -p "$RUNNER_TEMP/native/home"
+          cd "$RUNNER_TEMP/native"
+          printf '{"private":true,"type":"module"}\n' > package.json
+          env -i HOME="$PWD/home" PATH="$PATH" npm install --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund --save-exact --fetch-retries=0 --maxsockets=2 "$HOST_PACKAGE"
+          sha256sum package-lock.json
+          npm ls --depth=0
+          cp "$GITHUB_WORKSPACE/scripts/native_agent_probe.mjs" probe.mjs
+          # Carry only the selected Node binary directory to the probe step.
+          dirname "$(command -v node)" >> "$GITHUB_PATH"
+      - name: Probe native bridge with network namespace disabled
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          # Fail closed if the runner cannot isolate networking. The child is
+          # unprivileged, credential-free, and cannot contact model/providers.
+          timeout 90s sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/native/home" PATH="$PATH" node "$RUNNER_TEMP/native/probe.mjs" "$HOST" "$GITHUB_WORKSPACE"
