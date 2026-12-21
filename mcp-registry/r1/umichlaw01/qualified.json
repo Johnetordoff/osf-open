@@ -1,0 +1,16 @@
+[
+  {
+    "key": "umichlaw",
+    "campus_key": "170976",
+    "name": "io.github.Johnetordoff/finder-for-r1-michigan-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://repository.law.umich.edu/mlr/vol112/iss2/2/",
+    "record_id": "oai:repository.law.umich.edu:mlr-1037",
+    "record_title": "Employment Law and Social Equality",
+    "manifest_sha256": "16877e048207d86b12c82ad81f686c0b8953a76bc42eb9f0036d75af091287b2",
+    "receipt_sha256": "deaf5c863a50df70c0cfb9cff86c2da6d68f934ba747ce5373a5858df24b3d3f"
+  }
+]
