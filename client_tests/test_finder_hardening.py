@@ -16,6 +16,19 @@ RUNTIME = ROOT / "scripts/finders/runtime.mjs"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
 
+def entry_for(config, client, name):
+    if client == "deepseek-harness":
+        patch = config[0]["insert"][0]
+        assert patch["name"] == "@deepseek-ai/dsh-mcp-client"
+        assert patch["config"]["serverName"] == name and patch["config"]["transport"] == "stdio"
+        return patch["config"]
+    if client == "opencode":
+        entry = config["mcp"]["servers"][name]
+        assert entry["type"] == "local" and entry["codemode"] is False
+        return {"command": entry["command"][0], "args": entry["command"][1:]}
+    return config["servers" if client == "vscode" else "mcpServers"][name]
+
+
 def ping(i):
     return json.dumps({"jsonrpc":"2.0","id":i,"method":"ping"}).encode()
 
@@ -93,7 +106,7 @@ class Hardening(unittest.TestCase):
             write(server)
             for client in CLIENTS:
                 config=configure(root,client)
-                entry=config["servers" if client=="vscode" else "mcpServers"][root.name]
+                entry=entry_for(config,client,root.name)
                 self.assertEqual(entry["args"],[str(root/"scripts/server.mjs")])
                 self.assertEqual(entry["command"],"node")
                 self.assertNotIn("env",entry)
@@ -104,11 +117,47 @@ class Hardening(unittest.TestCase):
                 write({**server,**patch})
                 with self.assertRaises(ValueError):
                     configure(root,"cursor")
+            # Reject duplicate JSON names rather than silently taking the last value.
+            path.write_text('{"mcpServers": {"'+root.name+'": {"type":"http"}}, "mcpServers": '+json.dumps({root.name:server})+'}')
+            with self.assertRaises(ValueError):
+                configure(root,"cursor")
             write(server)
             (root/"scripts/server.mjs").unlink()
             (root/"scripts/server.mjs").symlink_to(Path(d)/"outside.mjs")
             with self.assertRaises(ValueError):
                 configure(root,"cursor")
+
+    def test_real_config_entrypoints(self):
+        # Executes the exact command extracted from every generated config.
+        # This is transport-level subprocess QA, not native-host or provider QA.
+        root=ROOT/"plugins/finder-for-zenodo"
+        methods=[
+            {"id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"config-qa","version":"1"}}},
+            {"method":"notifications/initialized"},
+            {"id":2,"method":"tools/list"},
+            {"id":3,"method":"tools/call","params":{"name":"search_zenodo","arguments":{}}},
+            {"id":4,"method":"ping"},
+        ]
+        data="".join(json.dumps({"jsonrpc":"2.0",**m})+"\n" for m in methods)
+        expected=None
+        for client in CLIENTS:
+            with self.subTest(client=client):
+                entry=entry_for(configure(root,client),client,root.name)
+                proc=subprocess.run([entry["command"],*entry["args"]],input=data,text=True,
+                                    capture_output=True,check=True,timeout=15)
+                rows=[json.loads(line) for line in proc.stdout.splitlines()]
+                self.assertEqual([r["id"] for r in rows],[1,2,3,4])
+                self.assertEqual(rows[0]["result"]["serverInfo"]["name"],root.name)
+                tools=rows[1]["result"]["tools"]
+                self.assertEqual(len(tools),6)
+                self.assertTrue(all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in tools))
+                self.assertTrue(rows[2]["result"]["isError"])
+                self.assertEqual(rows[3]["result"],{})
+                names={t["name"] for t in tools}
+                if expected is None:
+                    expected=names
+                self.assertEqual(names,expected)
+
 
 if __name__=="__main__":
     unittest.main()
