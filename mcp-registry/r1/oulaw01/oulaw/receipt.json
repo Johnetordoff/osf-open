@@ -1,0 +1,26 @@
+{
+  "key": "oulaw",
+  "unitid": "207500",
+  "slug": "finder-for-r1-oklahoma-law-faculty",
+  "title": "University of Oklahoma College of Law Faculty Articles Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.law.ou.edu/fac_articles/",
+  "description": "Find and verify public metadata for University of Oklahoma College of Law Faculty Articles.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/oulaw/mcp",
+  "finished_utc": "2026-12-21T12:42:25.440559+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:digitalcommons.law.ou.edu:fac_articles-1007",
+    "title": "Pore Space Property",
+    "url": "https://digitalcommons.law.ou.edu/fac_articles/8/"
+  },
+  "qualified": true
+}
