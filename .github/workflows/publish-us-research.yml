@@ -1,0 +1,118 @@
+name: Publish U.S. research servers to the MCP Registry
+"on":
+  push:
+    branches: [publish-us-research-2026-12-21]
+    paths: ['.github/workflows/publish-us-research.yml']
+permissions: {}
+concurrency:
+  group: publish-us-research-2026-12-21
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/publish-us-research-2026-12-21'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        slug: [american-research, us-government-funded-research]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+    env:
+      SLUG: ${{ matrix.slug }}
+      MCP_PUBLISHER_VERSION: v1.8.37
+    steps:
+      - name: Stage the pinned release metadata
+        shell: bash
+        env:
+          MANIFESTS: '{"american-research":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"io.github.Johnetordoff/american-research","title":"American Research Plugin","description":"Find U.S. research repositories, papers and datasets in six languages.","version":"1.1.0","websiteUrl":"https://american-research.johnetordoff.chatgpt.site/","remotes":[{"type":"streamable-http","url":"https://american-research.johnetordoff.chatgpt.site/public/mcp"}]},"us-government-funded-research":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"io.github.Johnetordoff/us-government-funded-research","title":"U.S. Government-Funded Research","description":"Trace U.S. public research funding, awards and repository sponsors in six languages.","version":"1.1.0","websiteUrl":"https://us-government-funded-research.johnetordoff.chatgpt.site/","remotes":[{"type":"streamable-http","url":"https://us-government-funded-research.johnetordoff.chatgpt.site/public/mcp"}]}}'
+        run: |
+          set -euo pipefail
+          jq -e --arg slug "$SLUG" '.[$slug]' <<< "$MANIFESTS" > server.json
+          sha256sum server.json
+      - name: Check anonymous MCP discovery and six localized directory searches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, time
+          slug = os.environ["SLUG"]
+          government = slug == "us-government-funded-research"
+          assert slug in ("american-research", "us-government-funded-research")
+          remote = "https://" + slug + ".johnetordoff.chatgpt.site/public/mcp"
+          manifest = json.load(open("server.json"))
+          assert manifest["remotes"] == [{"url":remote,"type":"streamable-http"}]
+          assert manifest["name"] == "io.github.Johnetordoff/" + slug and manifest["version"] == "1.1.0"
+
+          # Refuse redirects and unexpected error pages. All checks use the public catalog.
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args): return None
+
+          opener = urllib.request.build_opener(Direct)
+          def call(method, params, ident):
+              payload = json.dumps({"jsonrpc":"2.0","method":method,"params":params,"id":ident}).encode()
+              headers = {"Content-Type":"application/json","Accept":"application/json, text/event-stream",
+                         "X-Finder-Test":"registry-qa","MCP-Protocol-Version":"2025-11-25"}
+              try:
+                  with opener.open(urllib.request.Request(remote,payload,headers), timeout=25) as r:
+                      assert r.status == 200 and r.headers.get_content_type() == "application/json"
+                      data = json.loads(r.read(500000))
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("HTTP %d. No retry." % e.code) from None
+              assert data.get("jsonrpc") == "2.0" and "error" not in data and data["id"] == ident
+              return data["result"]
+
+          client = {"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Registry CI","version":"1.1.0"}}
+          hello = call("initialize",client,1)
+          assert hello["serverInfo"]["version"] == "1.1.0" and "tools" in hello["capabilities"]
+          discovery = call("server/discover",{},2)
+          assert "tools" in discovery["capabilities"] and discovery["supportedVersions"]
+          tools = call("tools/list",{},3)["tools"]
+          index = {x["name"]: x for x in tools}
+          assert len(index) == len(tools)
+          required = {"search_us_funded_research","us_funded_repositories","us_funding_agencies"} if government else {"find_us_repositories","search_us_research"}
+          assert required <= set(index)
+          assert all(t.get("annotations",{}).get("readOnlyHint") is True for t in tools)
+          tool = "us_funding_agencies" if government else "find_us_repositories"
+          expected = {"en":"Available", "ar":"متاح", "zh":"可用", "fr":"Disponible", "ru":"Доступен", "es":"Disponible"}
+          assert set(expected) <= set(index[tool]["inputSchema"]["properties"]["language"]["enum"])
+          for n,(language,message) in enumerate(expected.items(),4):
+              time.sleep(1)
+              params = {"name":tool,"arguments":{"language":language,"query":"NIH" if government else "Harvard","limit":5}}
+              response = call("tools/call",params,n)
+              assert not response.get("isError")
+              result = json.loads(response["content"][0]["text"])
+              assert result["language"] == language and result["state"] == "ok" and result["message"] == message
+              assert any((row["code"] == "NIH" if government else "Harvard" in row["name"]) for row in result["results"])
+              print(slug,language,"passed")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("Passed public MCP discovery, read-only tool inventory and six localized catalog searches for",slug,"at",remote,"from",os.environ["GITHUB_SHA"],file=f)
+          PY
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+        with:
+          cosign-release: v3.0.6
+      - name: Verify and validate with the official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --max-time 90 "$base" -o publisher.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum -c -
+          curl -fsSL --max-time 45 "$base.sigstore.json" -o bundle.json
+          echo 'e28dd5d0773096f59127b87393f6361be9cdc7549152b8eb9ea3b78e7c2f5d29  bundle.json' | sha256sum -c -
+          cosign verify-blob --bundle bundle.json --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" --certificate-oidc-issuer https://token.actions.githubusercontent.com publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish via GitHub OIDC and read back the exact listing
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
+          name=$(jq -er .name server.json)
+          url=$(jq -er '.remotes[0].url' server.json)
+          sleep 4
+          curl --get --fail --silent --show-error --max-time 30 --data-urlencode "search=$name" --data-urlencode 'version=1.1.0' 'https://registry.modelcontextprotocol.io/v0.1/servers' | jq -e --arg n "$name" --arg u "$url" 'any(.servers[]; .server.name==$n and .server.version=="1.1.0" and .server.remotes[0].type=="streamable-http" and .server.remotes[0].url==$u and ._meta["io.modelcontextprotocol.registry/official"].status=="active")'
+          echo "Verified the active listing for $name v1.1.0 at $url." >> "$GITHUB_STEP_SUMMARY"
