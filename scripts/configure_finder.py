@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 
 CLIENTS = ("claude-desktop", "cursor", "cline", "copilot", "vscode",
-           "deepseek-harness", "opencode", "continue")
+           "deepseek-harness", "opencode", "continue",
+           "claude-code", "gemini-cli", "antigravity")
 NAME = re.compile(r"finder-for-[a-z0-9]+(?:-[a-z0-9]+)*")
 ROOT_MARKER = "${PLUGIN_ROOT}/"
 RUNTIMES = {"node": "scripts/server.mjs", "python3": "runtime.py"}
@@ -26,10 +27,18 @@ def load(root, file):
     path = root / file
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
         raise ValueError("Expected a small, regular manifest")
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    def reject_constant(_value):
+        raise ValueError("Non-JSON manifest constant")
+    document = json.loads(path.read_text(encoding="utf-8"),
+                          object_pairs_hook=unique_object, parse_constant=reject_constant)
+    if not isinstance(document, dict):
+        raise ValueError("Expected a JSON object")
+    return document
 
 
 def configure(root, client):
+    if client not in CLIENTS:
+        raise ValueError("Unsupported client")
     root = Path(root)
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Select a trusted package directory")
@@ -39,10 +48,13 @@ def configure(root, client):
     if not isinstance(name, str) or not NAME.fullmatch(name) or len(name) > 64 or root.name != name:
         raise ValueError("Invalid Finder package name")
     manifest = load(root, "mcp.json")
-    if set(manifest) - {"$schema", "mcpServers"} or set(manifest["mcpServers"]) != {name}:
+    servers = manifest.get("mcpServers")
+    if (set(manifest) - {"$schema", "mcpServers"} or
+            not isinstance(servers, dict) or set(servers) != {name}):
         raise ValueError("Expected one local Finder server")
-    server = manifest["mcpServers"][name]
-    if set(server) - {"type", "command", "args", "cwd"} or server.get("type") != "stdio":
+    server = servers[name]
+    if (not isinstance(server, dict) or set(server) - {"type", "command", "args", "cwd"}
+            or server.get("type") != "stdio"):
         raise ValueError("Unexpected server or credential fields")
     command = server.get("command")
     expected = RUNTIMES.get(command) if isinstance(command, str) else None
@@ -53,6 +65,10 @@ def configure(root, client):
     runtime = root / expected
     if any(p.is_symlink() for p in [runtime, runtime.parent]) or not runtime.is_file() or not runtime.resolve().is_relative_to(root):
         raise ValueError("Unverified runtime path")
+    # Several client settings formats expand variable placeholders. Reject
+    # ambiguous paths rather than emitting a different executable at import.
+    if "$" in str(runtime) or any(ord(c) < 32 or ord(c) == 127 for c in str(runtime)):
+        raise ValueError("Ambiguous runtime path")
     # Fail closed on nonstandard packages. These are exact local executable
     # paths, not shell strings; no credentials, remote endpoints or auto-approval.
     entry = {"command": command, "args": [str(runtime)]}
@@ -70,13 +86,16 @@ def configure(root, client):
     # Continue supports the standard JSON mcpServers form in .continue/mcpServers.
     if client == "copilot":
         entry.update(type="local", tools=["*"])
+    elif client == "claude-code":
+        entry.update(type="stdio")
+    elif client == "gemini-cli":
+        # Explicitly keep tool-call confirmation on.
+        entry.update(trust=False)
     elif client == "vscode":
         entry.update(type="stdio")
         return {"servers": {name: entry}}
     elif client == "cline":
         entry.update(disabled=False, autoApprove=[])
-    elif client not in CLIENTS:
-        raise ValueError("Unsupported client")
     return {"mcpServers": {name: entry}}
 
 
