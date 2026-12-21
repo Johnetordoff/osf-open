@@ -1,0 +1,16 @@
+[
+  {
+    "key": "uflaw",
+    "campus_key": "134130",
+    "name": "io.github.Johnetordoff/finder-for-r1-uf-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarship.law.ufl.edu/facultypub/2/",
+    "record_id": "oai:scholarship.law.ufl.edu:facultypub-1001",
+    "record_title": "Water Transfers: The Case Against Transbasin Diversions in the Eastern States",
+    "manifest_sha256": "2306947c1409c6ae21cc14ca798b73017bfef717cd0b0732149565779b5c21df",
+    "receipt_sha256": "ec9b47cf7ea280e1a29071349dc6fc057451201972356926d6b9945d98b91d49"
+  }
+]

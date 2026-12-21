@@ -1,0 +1,26 @@
+{
+  "key": "uflaw",
+  "unitid": "134130",
+  "slug": "finder-for-r1-uf-law-faculty",
+  "title": "University of Florida Levin College of Law Faculty Publications Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://scholarship.law.ufl.edu/facultypub/",
+  "description": "Search and verify University of Florida Levin College of Law faculty publications.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/uflaw/mcp",
+  "finished_utc": "2026-12-21T01:36:19.171224+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "oai:scholarship.law.ufl.edu:facultypub-1001",
+    "title": "Water Transfers: The Case Against Transbasin Diversions in the Eastern States",
+    "url": "https://scholarship.law.ufl.edu/facultypub/2/"
+  },
+  "qualified": true
+}
