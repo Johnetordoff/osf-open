@@ -1,0 +1,16 @@
+[
+  {
+    "key": "ublaw",
+    "campus_key": "196088",
+    "name": "io.github.Johnetordoff/finder-for-r1-buffalo-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://digitalcommons.law.buffalo.edu/journal_articles/20/",
+    "record_id": "oai:digitalcommons.law.buffalo.edu:journal_articles-1019",
+    "record_title": "The Laws of Image",
+    "manifest_sha256": "53f9640a72af791060293d38f3320277e54c6e946cbea9dd02aa95994bb6ac02",
+    "receipt_sha256": "1a13a158180548734aa77c8cac33f65a94d56357c841c30c2f6c822303f5b356"
+  }
+]
