@@ -56,6 +56,7 @@ class Hardening(unittest.TestCase):
                 mapped=entry_for(cfg, "deepseek-harness", name)["serverName"]
                 self.assertRegex(mapped,r"^[A-Za-z0-9_-]{1,32}$")
                 self.assertEqual(mapped,entry_for(configure(root,"deepseek-harness"),"deepseek-harness",name)["serverName"])
+                self.assertEqual(cfg[0]["insert"][0]["config"]["cwd"],str(root.resolve()))
                 self.assertEqual(cfg[0]["insert"][0]["id"],"mcp-"+mapped)
                 if len(name)<=32:
                     self.assertEqual(mapped,name)
@@ -199,6 +200,7 @@ class Hardening(unittest.TestCase):
             with self.subTest(client=client):
                 entry=entry_for(configure(root,client),client,root.name)
                 proc=subprocess.run([entry["command"],*entry["args"]],input=data,text=True,
+                                    cwd=entry.get("cwd"),
                                     capture_output=True,check=True,timeout=15)
                 rows=[json.loads(line) for line in proc.stdout.splitlines()]
                 self.assertEqual([r["id"] for r in rows],[1,2,3,4])
