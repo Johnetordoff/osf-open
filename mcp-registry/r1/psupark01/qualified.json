@@ -1,0 +1,16 @@
+[
+  {
+    "key": "psupark",
+    "campus_key": "214777",
+    "name": "io.github.Johnetordoff/finder-for-r1-penn-state-university-park-gis",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PSU_Campus/MapServer/1",
+    "record_id": "psupark:1:202605",
+    "record_title": "PSU OPP University Park Buildings 202605",
+    "manifest_sha256": "9feb1538f216546cd815457f6582c7cf9e845c4c84d511aa88baa01ff2360a35",
+    "receipt_sha256": "0d9a05a031fb18473a384e672803e006e5e0cf8b8223166299c1b3799d187753"
+  }
+]

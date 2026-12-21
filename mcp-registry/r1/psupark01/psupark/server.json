@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-penn-state-university-park-gis",
+  "title": "Penn State University Park GIS Metadata Finder",
+  "description": "Search and verify public Penn State University Park map layer metadata from PASDA.",
+  "version": "0.3.0",
+  "websiteUrl": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PSU_Campus/MapServer",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/psupark/mcp"
+    }
+  ]
+}

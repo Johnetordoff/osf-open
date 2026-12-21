@@ -1,0 +1,26 @@
+{
+  "key": "psupark",
+  "unitid": "214777",
+  "slug": "finder-for-r1-penn-state-university-park-gis",
+  "title": "Penn State University Park GIS Metadata Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PSU_Campus/MapServer",
+  "description": "Search and verify public Penn State University Park map layer metadata from PASDA.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/psupark/mcp",
+  "finished_utc": "2026-12-21T01:05:58.586033+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "psupark:1:202605",
+    "title": "PSU OPP University Park Buildings 202605",
+    "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PSU_Campus/MapServer/1"
+  },
+  "qualified": true
+}
