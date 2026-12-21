@@ -1,0 +1,16 @@
+[
+  {
+    "key": "cornelllaw",
+    "campus_key": "190415",
+    "name": "io.github.Johnetordoff/finder-for-r1-cornell-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarship.law.cornell.edu/facpub/3/",
+    "record_id": "oai:scholarship.law.cornell.edu:facpub-1002",
+    "record_title": "Exorbitant Jurisdiction",
+    "manifest_sha256": "434d77b6ad1eb93e2957451fb28bf0e297ab9b80f6db2b29a9255e4f8a7e5b13",
+    "receipt_sha256": "bef0191e60f3b74b08aca32d5478836d5eb4632bb6a07e9a2a039489a98e133e"
+  }
+]
