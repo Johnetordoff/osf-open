@@ -65,6 +65,8 @@ SHA-256-derived suffix (the original package path and tool names remain intact).
 Startup is bounded and automatic reconnects are disabled in this candidate,
 so unavailable connections are not repeatedly restarted. Reconnect manually only
 after the recorded hold is cleared.
+The overlay sets the reviewed package root as the explicit working directory;
+the native bridge's empty-string default can prevent a stdio child from starting.
 
 ### Model-free native bridge checks
 
