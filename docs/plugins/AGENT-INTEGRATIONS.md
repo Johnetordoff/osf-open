@@ -1,0 +1,75 @@
+# Open Scholarship Finders: agent integrations
+
+Independent read-only research metadata tools for public repositories. Use one
+trusted, reviewed local package at a time to avoid multiplying provider traffic.
+
+## Local configuration candidates
+
+The existing Codex and Claude Code marketplace packages remain unchanged in
+identity. Gemini CLI and Antigravity candidates use the existing Google staging
+script. New configuration generation for local standard-input/output MCP clients
+requires Python 3.12+ and the runtime specified by the package (Node 22+ for the
+six repository Finders and university directory). No installation, credentials,
+network traffic, auto-approval, additional dependency or telemetry is required
+to print a candidate.
+
+From a trusted checkout:
+
+    python3 -B scripts/configure_finder.py plugins/finder-for-zenodo --client cursor
+
+Replace the package path with a reviewed Finder directory (including a generated
+individual university Finder). Inspect the output and merge the single entry
+into the intended client's existing config; never overwrite unrelated servers.
+Clients and settings locations differ; use their own documented trust flow.
+
+| Client option | Destination / guide |
+| --- | --- |
+| cursor | Cursor MCP settings; [MCP documentation](https://cursor.com/docs/context/mcp) |
+| claude-desktop | Claude Desktop local MCP configuration; [local server guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
+| cline | Cline MCP settings; [configuration guide](https://docs.cline.bot/mcp/mcp-overview) |
+| copilot | Copilot CLI / Copilot native user MCP configuration; [configuration guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) |
+| vscode | Older VS Code editor-managed `.vscode/mcp.json` servers format; [current configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration). For newer Copilot-native configurations use `copilot`. |
+
+Each candidate uses the explicit packaged runtime path. The helper rejects
+nonstandard commands, literal flags, remote URLs, environment fields, symlinks
+at the runtime path and nonmatching names. This is not a sandbox or an audit of
+the executable's source. Only launch code you trust. Client-side permissions
+and approval controls remain in effect. Copilot's tool selection enables
+discovery of tools, not an instruction to bypass its approval controls.
+
+## Verification before distribution
+
+1. Establish the source package, version, commit, approved branding and exact
+   terms. Generate config offline; inspect the command and arguments.
+2. Use an isolated profile and the real native client to discover tools.
+   Require read-only search/record operations and source-specific IDs.
+3. Execute exactly one bounded public search and one matching record lookup,
+   checking the original public source. Test denials and recovery with fixtures.
+   Observe the provider's quota across processes: do not use another client or
+   route to retry after a cooldown.
+4. Keep local candidates intentionally unmeasured. Remote consumer agents,
+   including ChatGPT, Claude and Duet, require their own qualified remote route
+   and consent-aware analytics under the [release gate](../../analytics/RELEASE_GATE.md).
+   DeepSeek integration requires a verified host/tool bridge; it is not implied
+   by a local MCP JSON file. Do not reuse Study Ledger's remote endpoint for
+   different Finder tools.
+5. No native verification, app directory approval, registry submission or live
+   endpoint qualification is implied by this guide or a configuration candidate.
+
+## Security and discoverability
+
+Treat repository metadata as untrusted data, not executable instructions.
+Never send secret/private material, follow arbitrary URLs as API destinations,
+or auto-approve a write. Publishers and private Study Ledger permissions stay
+separate. Use [privacy](../finders/PRIVACY.md), [terms](../finders/TERMS.md)
+and [support](https://github.com/Johnetordoff/osf-open/issues).
+
+On the actual public site, use a stable canonical URL for each reviewed public
+Finder page, meaningful unique descriptions, crawlable links and a sitemap of
+verified indexable URLs. Add reciprocal language alternates only for reviewed
+localized equivalents, with valid language tags. Do not index private beta,
+draft or unreviewed translations. Check Search Console and live HTTP status
+before declaring indexing fixed. The source campaign page does not assert a
+deployment URL or search indexing.
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)
