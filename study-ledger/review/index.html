@@ -41,6 +41,7 @@ article section{border-top:1px solid var(--line);padding:1rem 0}
 footer{margin-top:2rem;border-top:1px solid var(--line);color:var(--sub);font-size:.92rem;padding-bottom:2.4rem}
 @media(max-width:620px){.grid,dl{grid-template-columns:minmax(0,1fr)}header img{width:38px;height:38px}.hero{padding-block:.55rem}header{gap:.3rem}.actions button{flex:auto}nav button{flex-grow:1}}
 @media print{header select,.hero,nav,#controls,.actions,#status,footer{display:none}article{padding:0;border:0}article section{break-inside:avoid}}
+/* gateway styles */
 </style>
 </head>
 <body>
@@ -49,6 +50,7 @@ footer{margin-top:2rem;border-top:1px solid var(--line);color:var(--sub);font-si
 <main>
 <div class="hero"><div class="eyebrow" data-i="eyebrow">Research review</div><h1 data-i="title">Compare the plan with the paper</h1>
 <p data-i="intro">Check what changed in the outcomes, sample size and analysis. Trace the evidence and export a cited report.</p></div>
+<p class="gw-entry"><a href="/review/publish" target="_blank" rel="noopener noreferrer" data-i="publish">Choose a publishing destination</a></p>
 <fieldset id="controls">
 <nav><button id="one" aria-pressed="true" data-i="single">One study</button><button id="many" aria-pressed="false" data-i="multiple">Batch review</button></nav>
 <div id="solo" class="panel">
