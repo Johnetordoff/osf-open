@@ -24,6 +24,8 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 
 ## Connect your tools
 
+[Local agent configuration candidates and verification guide](AGENT-INTEGRATIONS.md): Claude Desktop, Cursor, Cline, Copilot CLI and VS Code. Native client tests remain separate.
+
 | Where you work | How to use the catalog |
 | --- | --- |
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
