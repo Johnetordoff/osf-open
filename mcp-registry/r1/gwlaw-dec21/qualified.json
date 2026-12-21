@@ -1,0 +1,16 @@
+[
+  {
+    "key": "gwlaw",
+    "campus_key": "131469",
+    "name": "io.github.Johnetordoff/finder-for-r1-gw-law-faculty",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://scholarship.law.gwu.edu/faculty_publications/10/",
+    "record_id": "oai:scholarship.law.gwu.edu:faculty_publications-1021",
+    "record_title": "Bespoke Custom",
+    "manifest_sha256": "cfb07869f0a0ab36373107083a46e09e6f5b0f9bf7aac4e15e06dc5ae9386dab",
+    "receipt_sha256": "ae8f7171435291b6f19b7996ccffcfd746296ce151eed1f769175f8b4121f8fa"
+  }
+]
