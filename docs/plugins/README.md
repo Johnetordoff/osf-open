@@ -24,7 +24,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 
 ## Connect your tools
 
-[Local agent configuration candidates and verification guide](AGENT-INTEGRATIONS.md): Claude Desktop, Cursor, Cline, Copilot CLI and VS Code. Native client tests remain separate.
+[Local agent configuration candidates and verification guide](AGENT-INTEGRATIONS.md): Claude Desktop, Cursor, Cline, Copilot CLI, VS Code, DeepSeek Harness, OpenCode and Continue. Native client tests remain separate.
 
 | Where you work | How to use the catalog |
 | --- | --- |
