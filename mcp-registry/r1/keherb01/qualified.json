@@ -1,0 +1,16 @@
+[
+  {
+    "key": "keherb",
+    "campus_key": "203517",
+    "name": "io.github.Johnetordoff/finder-for-r1-kent-bryophyte-herbarium",
+    "version": "0.3.0",
+    "search_and_lookup_match": true,
+    "public_landing_title_match": true,
+    "pagination_pass": true,
+    "source_url": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=90",
+    "record_id": "keherb:KE:90",
+    "record_title": "Kent State University Bryophyte Herbarium",
+    "manifest_sha256": "90aea2b6fab3426bf5cbaecad91586c08a1ec7b8244e6aaebea5c7f47f941398",
+    "receipt_sha256": "8985260276cb82a2ce930f909c35764ae32241a70a5904da664a75d4638555e1"
+  }
+]

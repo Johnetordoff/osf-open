@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-kent-bryophyte-herbarium",
+  "title": "Kent State Bryophyte Herbarium Dataset Citation Finder",
+  "description": "Find and verify the public Kent State University Bryophyte Herbarium dataset citation.",
+  "version": "0.3.0",
+  "websiteUrl": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=90",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/keherb/mcp"
+    }
+  ]
+}

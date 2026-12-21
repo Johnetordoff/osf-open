@@ -1,0 +1,26 @@
+{
+  "key": "keherb",
+  "unitid": "203517",
+  "slug": "finder-for-r1-kent-bryophyte-herbarium",
+  "title": "Kent State Bryophyte Herbarium Dataset Citation Finder",
+  "version": "0.3.0",
+  "websiteUrl": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=90",
+  "description": "Find and verify the public Kent State University Bryophyte Herbarium dataset citation.",
+  "remote": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/keherb/mcp",
+  "finished_utc": "2026-12-21T01:56:01.289202+00:00",
+  "handshake": true,
+  "read_only": true,
+  "privacy_pass": true,
+  "identity_pass": true,
+  "scope_pass": true,
+  "search_success": true,
+  "search_lookup_match": true,
+  "landing_page_match": true,
+  "pagination_pass": true,
+  "sample": {
+    "id": "keherb:KE:90",
+    "title": "Kent State University Bryophyte Herbarium",
+    "url": "https://bryophyteportal.org/portal/collections/misc/collprofiles.php?collid=90"
+  },
+  "qualified": true
+}
