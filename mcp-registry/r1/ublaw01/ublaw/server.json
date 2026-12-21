@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Johnetordoff/finder-for-r1-buffalo-law-faculty",
+  "title": "University at Buffalo School of Law Faculty Journal Articles Finder",
+  "description": "Find and verify public metadata for University at Buffalo School of Law Faculty Journal Articles.",
+  "version": "0.3.0",
+  "websiteUrl": "https://digitalcommons.law.buffalo.edu/journal_articles/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ublaw/mcp"
+    }
+  ]
+}
