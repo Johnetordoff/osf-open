@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"scripts"))
-from configure_finder import configure, CLIENTS
+from configure_finder import configure, CLIENTS, deepseek_namespace
 RUNTIME = ROOT / "scripts/finders/runtime.mjs"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
@@ -20,7 +20,10 @@ def entry_for(config, client, name):
     if client == "deepseek-harness":
         patch = config[0]["insert"][0]
         assert patch["name"] == "@deepseek-ai/dsh-mcp-client"
-        assert patch["config"]["serverName"] == name and patch["config"]["transport"] == "stdio"
+        assert patch["config"]["serverName"] == deepseek_namespace(name) and patch["config"]["transport"] == "stdio"
+        assert patch["config"]["reconnect"] == {"enabled": False}
+        assert patch["config"]["failOnStartupError"] is True
+        assert patch["config"]["startupTimeoutMs"] == 15000
         return patch["config"]
     if client == "opencode":
         entry = config["mcp"]["servers"][name]
@@ -34,6 +37,35 @@ def ping(i):
 
 
 class Hardening(unittest.TestCase):
+    def test_deepseek_namespace_limit(self):
+        names = ["finder-for-zenodo", "finder-for-university-repositories",
+                 "finder-for-university-repositories-east",
+                 "finder-for-university-repositories-west",
+                 "finder-for-" + "a" * 21, "finder-for-" + "a" * 22,
+                 "finder-for-" + "b" * 53]
+        values=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in names:
+                root=Path(tmp)/name
+                (root/"scripts").mkdir(parents=True)
+                (root/"scripts/server.mjs").write_text("// fixture\n")
+                (root/"plugin.json").write_text(json.dumps({"name": name}))
+                (root/"mcp.json").write_text(json.dumps({"mcpServers": {
+                    name: {"type": "stdio", "command": "node", "args": ["${PLUGIN_ROOT}/scripts/server.mjs"]}}}))
+                cfg=configure(root, "deepseek-harness")
+                mapped=entry_for(cfg, "deepseek-harness", name)["serverName"]
+                self.assertRegex(mapped,r"^[A-Za-z0-9_-]{1,32}$")
+                self.assertEqual(mapped,entry_for(configure(root,"deepseek-harness"),"deepseek-harness",name)["serverName"])
+                self.assertEqual(cfg[0]["insert"][0]["id"],"mcp-"+mapped)
+                if len(name)<=32:
+                    self.assertEqual(mapped,name)
+                else:
+                    self.assertTrue(mapped.startswith("fndr-"))
+                values.append(mapped)
+                # Other native clients keep the complete original package name.
+                self.assertIn(name,configure(root,"gemini-cli")["mcpServers"])
+        self.assertEqual(len(values),len(set(values)))
+
     def check_frames(self, cmd):
         invalid_utf8 = b'{"jsonrpc":"2.0","id":"\xff","method":"ping"}'
         oversize = b' ' * (1024 * 1024) + ping(90)
