@@ -944,6 +944,11 @@ class Acceptance(unittest.TestCase):
             with mock.patch.object(self, "fetch", side_effect=error):
                 run = self.run_check()
             self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, saved, False])
+            self.clock += 7200
+            answers = [core.Response(200, {"content-type": "application/json"}, [json.dumps(r).encode()]) for r in self.good()[:3]]
+            with mock.patch.object(self, "fetch", side_effect=answers + [error]):  # Only the public page is out of reach.
+                run = self.run_check()
+            self.assertEqual([len(run["requests"]), run["stopped"], run["qualified"]], [4, saved, False])
 
     def test_a_refusal_rests_the_host(self):
         self.clock += 0.9  # Receipts keep whole seconds, and a rest must not end early for that.

@@ -162,7 +162,7 @@ class Network:
         try:
             response = self.fetch(url, started + 30, method, body, headers)
         except Exception as error:
-            entry["error"] = core.clean(type(error).__name__ + ": " + str(getattr(error, "reason", None) or error), 200)
+            entry["error"] = reason(error)
             del entry["rest_until"]
             raise
         del entry["rest_until"]
@@ -175,6 +175,11 @@ class Network:
             self.rest(core._retry_ms(response.headers.get("retry-after")) / 1000)
         self.save()
         return response
+
+
+def reason(error):
+    """What went wrong. A failed connection keeps its cause in "reason", and the cleaner would take its text for a tag."""
+    return core.clean(type(error).__name__ + ": " + str(getattr(error, "reason", None) or error), 200)
 
 
 def talk(options, *messages):
@@ -310,7 +315,7 @@ def check(campus, network):
     except Stop as stop:
         run["stopped"] = core.clean(str(stop), 300)
     except Exception as error:
-        run["stopped"] = core.clean(type(error).__name__ + ": " + str(error), 300)
+        run["stopped"] = reason(error)
     finally:
         core.fetch = original
     run.update(finished_utc=utc(network.now()), qualified=all(checks.values()))
