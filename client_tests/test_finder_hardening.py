@@ -111,11 +111,11 @@ class Hardening(unittest.TestCase):
         spec.loader.exec_module(mod)
         with tempfile.TemporaryDirectory() as d:
             mod.build(d)
-            targets = list(Path(d).glob("*/scripts/server.mjs"))
+            targets = list(Path(d).glob("*/runtime.py"))
             self.assertEqual(len(targets), len(mod.PROFILES))
             for path in targets:
-                with self.subTest(path=path.name):
-                    self.check_frames(["node",str(path)])
+                with self.subTest(path=path.parent.name):
+                    self.check_frames([sys.executable, "-I", "-B", str(path)])
 
     def test_science_runtime(self):
         self.check_frames([sys.executable,"-I","-B",str(ROOT/"addons/science-finders/finder.py"),"osti"])

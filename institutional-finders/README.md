@@ -4,12 +4,12 @@ The owner-approved queue is in QUEUE.md. Four candidates have a shared bounded p
 
 ## Build and offline verification
 
-From this directory, using Python 3.12+ and Node 22+:
+From this directory, using Python 3.12+ (standard library only):
 
     python build.py /tmp/institutional-finder-dev
     python -m unittest -v test_candidates
 
-Six offline tests cover the queue, generated tools, privacy, pagination and provider failures for each candidate. The harness launches each local MCP entry point with a simulated clock and a fetch stub. It checks that 15 invalid inputs per profile make zero provider requests, uses different records on page two, and checks 429 cooldowns, redirects, oversized responses, unpublished records and mismatched identifiers.
+Six offline tests cover the queue, generated tools, privacy, pagination and provider failures for each candidate. The harness, fixture.py, launches each generated runtime.py with a simulated clock and a fetch stub. It checks that 15 invalid inputs per profile make zero provider requests, uses different records on page two, and checks 429 cooldowns, redirects, oversized responses, unpublished records and mismatched identifiers.
 
 ## Interpreting results
 
