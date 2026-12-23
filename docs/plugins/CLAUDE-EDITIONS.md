@@ -68,7 +68,7 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`finder-for-oakland-university-repository`](../../plugins/claude/finder-for-oakland-university-repository/README.md) | Search public Oakland University repository records and check an exact record. Metadata with source links. |
 | [`finder-for-unk-art-papers`](../../plugins/claude/finder-for-unk-art-papers/README.md) | Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links. |
 
-## Science agencies and institutes (run on your computer, need Node.js 22)
+## Science agencies and institutes (run on your computer, need Python 3.12)
 
 | Plugin | What it does |
 | --- | --- |

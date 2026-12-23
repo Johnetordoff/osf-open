@@ -2,8 +2,8 @@
 
 Independent Open Scholarship tools; not endorsed by NASA, USGS, DOE, or any
 other institution. Do not publish or register these as approved listings. The
-three read-only local prototypes share one Node.js 22+ stdio implementation,
-adapted from the existing Finder transport. Each launches separately and
+read-only local prototypes share one Python 3.12+ stdio implementation that
+uses only the standard library, adapted from the existing Finder transport. Each launches separately and
 exposes only its own search and precise-record tools.
 
 ## Local development
@@ -11,14 +11,14 @@ exposes only its own search and precise-record tools.
 From this directory:
 
 ```sh
-node --test finder.test.mjs
-node finder.mjs earthdata
-node finder.mjs sciencebase
-node finder.mjs osti
+python3 -B -m unittest discover
+python3 finder.py earthdata
+python3 finder.py sciencebase
+python3 finder.py osti
 ```
 
-MCP clients can set command to `node`, arguments to the absolute path of
-`finder.mjs` and one profile key. Source-only preview, not a release package.
+MCP clients can set command to `python3`, arguments to the absolute path of
+`finder.py` and one profile key. Source-only preview, not a release package.
 The search takes public keywords, 5 or 10 results, page 1–25. Exact records
 require the returned repository ID (not a URL); the result checks identity.
 All network requests are GET, to a fixed source origin only. No downloads,
@@ -138,7 +138,7 @@ evidence that an upstream server or a ChatGPT listing is operational.
 | `janelia` | Janelia Figshare through DataCite | DOI scope 10.25378/janelia.*, exact repository host. |
 | `usda` | USDA Ag Data Commons through DataCite | DOI scope 10.15482/usda.adc/*, exact repository host. |
 
-Run `node --test finder.test.mjs next-profiles.test.mjs` (90 tests).
+Run `python3 -B -m unittest discover` in this directory (34 tests, most repeated for each profile).
 NOAA station, BLM folder and BLS survey searches filter a directory locally.
 Each removes duplicate and unusable entries before matching and pagination,
 reports their count in `skippedCatalogCount`, and supplies `nextPage` only

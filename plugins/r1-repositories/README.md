@@ -1,6 +1,6 @@
 # R1 repository Finders (Claude)
 
-Each plugin searches one university repository through its public OpenAlex source, or through DataCite for Johns Hopkins, Princeton and Virginia. Unlike the [campus Finders](../r1-campuses/README.md), a match here is a record listed for that repository. The plugins run on your computer with Node.js 22 or later and need no account or API key.
+Each plugin searches one university repository through its public OpenAlex source, or through DataCite for Johns Hopkins, Princeton and Virginia. Unlike the [campus Finders](../r1-campuses/README.md), a match here is a record listed for that repository. The plugins run on your computer with Python 3.12 or later, using only the standard library, and need no account or API key.
 
 ```text
 /plugin marketplace add Johnetordoff/osf-open

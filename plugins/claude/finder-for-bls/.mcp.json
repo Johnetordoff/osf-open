@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "finder-for-bls": {
-      "command": "node",
+      "command": "python3",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/scripts/finder.mjs",
+        "${CLAUDE_PLUGIN_ROOT}/runtime.py",
         "bls"
       ]
     }
