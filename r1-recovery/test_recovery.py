@@ -774,7 +774,7 @@ class Limits(unittest.TestCase):
 class Acceptance(unittest.TestCase):
     """The live runner against scripted replies and a clock that only moves when it sleeps."""
     campus = dict(SITES["dataverse"], key="000", id="campus", school="Example University", repository="Example",
-                  samples=[{"query": "tidal marsh", "id": "10.1234/abc", "title": "Tidal Marsh Survey"}])
+                  samples=[{"query": "tidal marsh", "id": "10.1234/aBc", "title": "Tidal Marsh Survey"}])
     page = (200, {"content-type": "text/html"}, "<title>Tidal marsh survey - Example</title>")
 
     def setUp(self):
@@ -813,6 +813,8 @@ class Acceptance(unittest.TestCase):
         run = self.run_check(*self.good(), samples=self.campus["samples"] * 2)  # No need for the second one here.
         self.assertEqual(run["checks"], dict.fromkeys(live_check.CHECKS, True), run.get("stopped"))
         self.assertTrue(run["qualified"])
+        self.assertEqual([run[k] for k in ("campus", "school", "repository", "finder", "reported_total", "finished_utc")],
+                         ["000", "Example University", "Example", "campus", 2, live_check.utc(self.clock)])
         self.assertEqual(len(run["requests"]), 4)
         times = [t for t, _, _ in self.requests]
         self.assertTrue(all(b - a >= 2.2 for a, b in zip(times, times[1:])))
@@ -822,6 +824,19 @@ class Acceptance(unittest.TestCase):
         # Every request is on file before it leaves, so a run that is cut off still counts.
         self.assertEqual([(len(r["requests"]), r["qualified"], r["stopped"]) for r in self.saved],
                          [(n, False, "cut off before the end") for n in (1, 2, 3, 4)])
+
+    def test_the_protocol_checks_can_fail(self):
+        real = finders.options
+
+        def another(campus):
+            options = real(campus)
+            options["serverInfo"]["name"] = "another-finder"
+            options["tools"][1]["annotations"]["readOnlyHint"] = False
+            return options
+        with mock.patch.object(finders, "options", another):
+            run = self.run_check(*self.good())
+        self.assertEqual([c for c in live_check.CHECKS if not run["checks"][c]], ["handshake", "read_only"])
+        self.assertFalse(run["qualified"])
 
     def test_anything_less_is_no_pass(self):
         search, lookup, second, page = self.good()
@@ -961,6 +976,15 @@ class Acceptance(unittest.TestCase):
         self.assertTrue(self.run_check(*self.good(), origin="https://data9.example.edu")["qualified"])
         self.assertGreater(self.requests[-4][0] - self.requests[3][0], 3600)
 
+    def test_one_runner_remembers_all_its_runs(self):
+        network = live_check.Network(lambda: self.clock, self.sleep, self.fetch)
+        first, other = self.campus, dict(self.campus, key="001", origin="https://other.example.edu")
+        self.replies = [hits(hit()), version("10.1234/XYZ"), hits(hit()), version("10.1234/XYZ")]  # Two requests each.
+        for campus in (first, other):
+            live_check.check(campus, network)
+        with self.assertRaisesRegex(live_check.Later, "5 requests an hour to data.example.edu"):
+            live_check.check(first, network)
+
     def test_a_slow_source_keeps_its_own_pace(self):
         self.run_check(*self.good(), interval=31000)
         times = [t for t, _, _ in self.requests]
@@ -1047,6 +1071,8 @@ class Acceptance(unittest.TestCase):
             self.assertEqual(live_check.main(), 1)
         self.assertEqual("000  skipped: owner's hold\n001  skipped: ask first\n", out.getvalue())
         self.assertEqual(live_check.runs("000"), [])
+        self.campus = dict(self.campus, blocked="ask first")
+        self.assertIn("not run. ask first", self.main()[1])  # The overview tells the reason too.
 
     def test_an_unknown_key_stops_before_the_first_request(self):
         with contextlib.redirect_stderr(io.StringIO()) as out, self.assertRaises(SystemExit):

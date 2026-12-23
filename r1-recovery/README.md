@@ -2,7 +2,7 @@
 
 Search tools (Finders) for the repositories of the 29 R1 universities that the project's tracker counted as open on 21 December 2026.
 
-State on 23 December 2026, 21:42 UTC:
+State on 23 December 2026, 21:45 UTC:
 
 - **None passed** the full live check.
 - **5 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 089, 095, 108, 133, 171.
