@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-r1-universities",
+  "version": "0.1.0",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "description": "Search public research affiliated with 187 R1 universities, compare campuses and check each citation against DataCite.",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "displayName": "Finder for R1 Universities",
+  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/",
+  "network": {
+    "hosts": [
+      "r1-research-finder.johnetordoff.chatgpt.site"
+    ]
+  }
+}

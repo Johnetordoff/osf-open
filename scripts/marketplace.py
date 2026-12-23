@@ -41,6 +41,13 @@ def study_ledger_source(repo):
     }
 
 
+def r1_source():
+    # Hosted service, so this package has no local runtime and is listed for Claude only.
+    path = "plugins/r1-finder-claude"
+    manifest = json.loads(read(path + "/.claude-plugin/plugin.json"))
+    return {**{key: manifest[key] for key in ("name", "description", "version")}, "source": "./" + path}
+
+
 def generate():
     plugin = json.loads(read("plugin.json"))
     files = claude_plugin(plugin)
@@ -60,6 +67,7 @@ def generate():
     }
     catalog["plugins"].append(study_ledger_source(repo))
     catalog["plugins"].extend(catalog_entries(claude=True))
+    catalog["plugins"].append(r1_source())
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 

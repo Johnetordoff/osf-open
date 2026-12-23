@@ -25,6 +25,8 @@ Each Finder is a separate local plugin. Install the one you need. The local tool
 | Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data/README.md) | Public DOIs and dataset citations indexed by DataCite |
 | University repositories | [finder-for-university-repositories](plugins/finder-for-university-repositories/README.md) | Local directory, source-specific public metadata search and record checks (beta) |
 
+For Claude, [finder-for-r1-universities](plugins/r1-finder-claude/README.md) searches public DataCite records affiliated with 187 R1 universities. It connects to a hosted service and needs no local runtime.
+
 [University Finder candidates](university/README.md) include separate local builds for individual repositories. Index coverage varies. Directory entries and unverified candidates do not imply a public listing or live access.
 
 ### Install in Codex
