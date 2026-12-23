@@ -11,7 +11,7 @@ description: "Use when the user wants gene expression or sequencing datasets fro
 
 ## What it covers
 
-Series (GSE) in NCBI GEO whose submitter account names the Wistar Institute. Samples (GSM) and platforms (GPL) are left out. Work that Wistar authors submitted through another institution is missed.
+Series (GSE) in NCBI GEO whose submitter account names the Wistar Institute. Samples (GSM) and platforms (GPL) are left out. Work that Wistar authors submitted through another institution, or under an unusual form of the institute's name, is missed.
 
 ## Before you answer
 

@@ -16,7 +16,7 @@ PROVIDER = trials(
 
 
 def serve():
-    serve_lookup(PROVIDER, "0.1.0")
+    serve_lookup(PROVIDER, "0.1.1")
 
 
 if __name__ == "__main__":
