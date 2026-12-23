@@ -1,32 +1,34 @@
 # 039 · Johns Hopkins University
 
-**Built, not checked live.** The tool for Johns Hopkins Research Data Repository is built and passes its offline tests. The live check has not run yet.
+**On hold: human check.** The tool for the Johns Hopkins Research Data Repository is built and passes its offline tests. On 23 December 2026 the site answered its first live search with HTTP 403 and a check for robots, and we stopped. The tool is switched off until Hopkins Data Services agrees.
 
 ## What failed
 
 - **No request to this repository was on record before 23 December 2026.** On 21 December the tracker listed the university for later, in a group that ends with "(resolve known source holds first)" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say whether that means this university, or which hold.
 - **20 December: approved, not built.** The project's [product queue](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/institutional-finders/QUEUE.md#L12) lists this repository with the note "Confirm current public API and DOI scope".
 - **Outside report, 19 August 2026: refused.** API Evangelist recorded HTTP 403 from `https://archive.data.jhu.edu/oai?verb=Identify` and named Cloudflare's bot check as the cause ([report](https://apis.io/providers/johns-hopkins-university/)).
+- **23 December, 23:02:01 UTC: refused.** The first search of our live check answered HTTP 403. The answer came from Cloudflare, a service in front of the site, with the header `cf-mitigated: challenge`, the sign of a check for robots. We stopped there ([receipt](../receipts/039.json)).
 
 ## Root cause
 
-The repository was never tried. The project's existing Finder reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The tracker held the university back with a general note and no reason. There may be a real obstacle, though: an outside report describes a refusal of programs on this site.
+Cloudflare, a service in front of the site, checks for robots on the search address, although the site's robots.txt leaves it open. A program cannot pass that check, and it must not try. This showed only on 23 December 2026, because nobody had tried the repository before. The project's existing Finder reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The tracker held the university back with a general note and no reason.
 
-Confidence: medium. To confirm: One search, sent once, with the status and headers kept.
+Confidence: high. Confirmed on 23 December 2026: our first search got that check.
 
 ## Correction
 
-The tool asks the repository's own Dataverse search. The site's robots.txt leaves it open. An outside report describes a refusal of programs on another address of this site, so the first live check stops at the first refusal.
+The tool asks the repository's own Dataverse search. The site's robots.txt leaves that address open, but Cloudflare, a service in front of the site, checks for robots there. A tool must not try to pass that check. So Hopkins Data Services has to let the tool in. The other way would be the library's own search server for AI tools, once it is public.
 
 Built: `johns_hopkins_research_data_direct_search` and `johns_hopkins_research_data_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run one live check. If the site refuses, stop and ask Hopkins Data Services, dataservices@jhu.edu.
+**Next step:** Ask Hopkins Data Services, dataservices@jhu.edu, whether a small read-only tool may use the search, and when the library's own search server will be public. When they agree and the project owner lifts the hold, run one live check.
 
 ## Live check
 
 - **23 December 2026, 22:01:11 UTC, one request.** We asked the site for its robots.txt. It leaves every address open to programs in general, names training crawlers that must stay out, and asks for no delay. HTTP 200.
+- **23 December 2026, 23:02:01 UTC, no pass.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 
-Every request, with its time, address and HTTP status: [receipts/039.json](../receipts/039.json). The text of the answers is not kept there. The check of the tool has not run.
+Every request, with its time, address and HTTP status: [receipts/039.json](../receipts/039.json). The text of the answers is not kept there.
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
@@ -48,7 +50,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This site holds only this university's data. Records copied from other sites are left out, and every DOI must carry one of the repository's three prefixes: `10.7281`, `10.34976` or `10.48732`. A lookup succeeds only if the dataset is published and has the DOI that was asked for.
 
-**Other sources.** JScholarship holds the university's papers and theses. The same outside report describes a refusal there. The library is also building its own read-only search server for AI tools ([source code](https://github.com/jhu-library-devops/jh-repositories-mcp)). It covers both repositories. Its notes name a test address but no public release.
+**Other sources.** JScholarship holds the university's papers and theses. The outside report named above describes a refusal there too. The library is also building its own read-only search server for AI tools ([source code](https://github.com/jhu-library-devops/jh-repositories-mcp)). It covers both repositories. Its notes name a test address but no public release.
 
 ## Limits and permission
 
@@ -62,7 +64,8 @@ Most pages outside GitHub were read through search results only, because this en
 
 ## Still open
 
-- Does the site refuse programs on its search address too?
+- Does Cloudflare check every program here, or only those from shared internet addresses such as ours?
+- When will the library's own search server be public, and may the project point to it?
 
 ---
 

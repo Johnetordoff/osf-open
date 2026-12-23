@@ -2,12 +2,13 @@
 
 Search tools (Finders) for the repositories of the 29 R1 universities that the project's tracker counted as open on 21 December 2026.
 
-State on 23 December 2026, 22:43 UTC:
+State on 23 December 2026, 23:04 UTC:
 
 - **None passed** the full live check.
-- **6 worked in an earlier version** of their tools. The present versions still need their live check: 022, 089, 095, 108, 133, 171.
-- **5 are built, but not confirmed live**: 013, 039, 109, 110, 138.
-- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
+- **2 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 133, 171.
+- **4 worked in an earlier version** of their tools. The present versions still need their live check: 022, 089, 095, 108.
+- **4 are built, but not confirmed live**: 013, 109, 110, 138.
+- **16 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool that can run yet**: 042, 057, 132.
 
 Each tool asks the site that holds the records, never an index of it. Some cover less than all of a university's research:

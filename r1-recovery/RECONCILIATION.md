@@ -34,7 +34,7 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
     - The record pages of UC San Francisco (108), UMBC (133) and Virginia (171) answered HTTP 403, 400 and 202 (a check for robots).
     - Maine's catalog search (132) asked for a login with HTTP 401.
     - The Texas Data Repository (093), eScholarship (109) and Virginia (171) did not show us their robots.txt: HTTP 403, 403 and 202.
-    - Dryad (101) refused the first search with HTTP 403.
+    - Dryad (101) and Johns Hopkins (039) refused the first search with HTTP 403. At Johns Hopkins it was a check for robots.
 10. **The tracker's hold comment of 21 December also says ["resolve known source holds first"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)** for a second group: 007, 039, 067, 093, 101, 138, 171 and 183. For some of them no hold is on record. We read it this way: no request where a hold or a check for robots is known (067, 183, and Boston College's two other sites), and one careful live check for the rest.
 11. **Boston College has a second hold, and we sent one request before we connected it to our work.** Harvard Dataverse, which holds some Boston College data, answered 202 on its record page on 20 December, and the project put it on hold. On 23 December at 18:39 UTC we sent one search there. It got a redirect to an outage page. We have sent nothing since, and this tool uses the Law School's own repository instead.
 12. **We read some sites' robots.txt too late.** For Drexel (022), Rutgers (071), UT Dallas (089), Tulane (095), UC San Francisco (108), UMBC (133) and Virginia (171) our first requests went out before we had asked for it. For Maine's catalog (132) we did not ask at all: its search needs a login, and we stopped there. What we know now:
@@ -59,8 +59,8 @@ We have asked nobody yet. Each incident file has the question, and the contact w
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the first live check | 039, 109, 110 |
-| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108, 133, 171 |
+| We | Run the first live check | 109, 110 |
+| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
@@ -77,6 +77,7 @@ We have asked nobody yet. Each incident file has the question, and the contact w
 | Boston College Libraries, urbc-ggroup@bc.edu | Permission and a documented search address for the campus repository, `ur.bc.edu`, which refused us with HTTP 403 | 007 |
 | Rutgers University Libraries, rucore@libraries.rutgers.edu | Say whether the tool may use the search service. The site's robots.txt closes it to all programs, although the library's own page offers it to them. | 071 |
 | Texas A&M University Libraries, digital@library.tamu.edu | Say whether a tool that shows a few results at a time fits the user agreement | 080 |
+| Hopkins Data Services, dataservices@jhu.edu | Say whether the tool may use the search. The site's robots.txt leaves it open, but a check for robots stops programs there. | 039 |
 | Cornell University Library, [feedback form](https://ecommons.cornell.edu/info/feedback) | Permission | 183 |
 | Princeton Research Data Service, prds@princeton.edu | Permission before the first request, because a human check is meant to cover the addresses that the tool uses | 067 |
 | Lehigh Libraries, preserve@lehigh.edu | Permission and the current harvesting address | 042 |
@@ -105,7 +106,7 @@ Run on 23 December 2026:
 | 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Built; an earlier version failed, the present one is not checked live |
 | 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup worked in an earlier version; present version not checked live |
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
-| 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | Built, not checked live |
+| 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
 | 051 | [Montana State University](incidents/051-montana-state.md) | ScholarWorks | On hold |
 | 055 | [NC State University](incidents/055-nc-state.md) | NC State Repository | On hold |
@@ -124,10 +125,10 @@ Run on 23 December 2026:
 | 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Built, not checked live |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
-| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup worked in an earlier version; present version not checked live |
+| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
-| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |
+| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup work; public page not confirmed |
 | 183 | [Weill Cornell Medicine](incidents/183-weill-cornell.md) | Weill Cornell Medicine in eCommons | On hold: human check |
 
 ---

@@ -1175,7 +1175,7 @@ class Campuses(unittest.TestCase):
 
     def test_roster(self):
         self.assertEqual(len(self.campuses), 29)
-        self.assertLessEqual(set("005 007 024 051 055 067 071 080 081 091 093 101 123 167 183".split()),  # Only the owner lifts a hold.
+        self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 101 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
         for field in ("key", "id", "school"):
             values = [c[field] for c in self.campuses]
