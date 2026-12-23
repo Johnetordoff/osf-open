@@ -1,5 +1,6 @@
 """Guard both marketplace generators against losing listings or overwriting unrelated files."""
 import json
+import sys
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -68,8 +69,9 @@ class MarketplaceTests(TestCase):
         request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"
         for slug in r1_repositories.slugs():
             with self.subTest(slug=slug):
-                server = r1_repositories.OUTPUT / f"finder-for-{slug}/scripts/server.mjs"
-                done = subprocess.run(["node", server], input=request, text=True, capture_output=True, timeout=20)
+                server = r1_repositories.OUTPUT / f"finder-for-{slug}/runtime.py"
+                done = subprocess.run([sys.executable, "-I", "-B", server], input=request, text=True, capture_output=True,
+                                      timeout=20)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 prefix = slug.replace("-", "_")
                 self.assertEqual([t["name"] for t in json.loads(done.stdout)["result"]["tools"]],

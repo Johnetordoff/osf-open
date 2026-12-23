@@ -10,8 +10,8 @@ identity. Gemini CLI and Antigravity packaged candidates use the existing Google
 staging script; the helper below also prints local configuration candidates for
 both hosts and Claude Code, without changing existing packages.
 New configuration generation for local standard-input/output MCP clients
-requires Python 3.12+ and the runtime specified by the package (Node 22+ for the
-six repository Finders and university directory). No installation, credentials,
+requires Python 3.12+, which also runs the six repository Finders and the
+university directory. No installation, credentials,
 network traffic, auto-approval, additional dependency or telemetry is required
 to print a candidate.
 

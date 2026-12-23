@@ -30,7 +30,7 @@ def run(root, key, sources=None):
     assert (root/'skills'/name/'SKILL.md').is_file()
     for path,var in [('mcp.json','PLUGIN_ROOT'),('.mcp.json','CLAUDE_PLUGIN_ROOT')]:
         mcp=read(root/path)['mcpServers'][name]
-        assert mcp['command']=='node' and mcp['args']==['${'+var+'}/scripts/server.mjs']
+        assert mcp['command']=='python3' and mcp['args']==['${'+var+'}/runtime.py']
     payload=[]
     def send(method,**params):
         payload.append(dict(jsonrpc='2.0',id=len(payload)+1,method=method,params=params))
@@ -82,7 +82,7 @@ def run(root, key, sources=None):
         for value in directory_cases:
             call('find_repositories',query=value)
         call('find_repositories',query='𐐀'*300)
-    proc=subprocess.run(['node','--import',str(HERE/'fixture.mjs'),'scripts/server.mjs'],
+    proc=subprocess.run([sys.executable,'-I','-B',str(HERE/'fixture.py'),'runtime.py'],
         cwd=root,input=''.join(json.dumps(q)+'\n' for q in payload),text=True,capture_output=True,
         check=True,timeout=20,env={**os.environ,'FIXTURE_SOURCE':key})
     assert proc.stderr.splitlines()==['fixture_requests=2'],(name,proc.stderr)

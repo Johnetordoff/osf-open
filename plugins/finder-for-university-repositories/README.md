@@ -1,6 +1,6 @@
 # Finder for University Repositories
 
-An independent local beta by John Tordoff. Node.js 22 or later runs the MCP server over stdio with `node scripts/server.mjs`. No account, keys, external packages or telemetry.
+An independent local beta by John Tordoff. Python 3.12 or later runs the MCP server over stdio with `python3 runtime.py`, using only the standard library. No account, keys, external packages or telemetry.
 
 1. Run `find_repositories` with a name such as “Temple University”, a bare hostname such as `www.aiddata.org`, an exact source ID or a local Finder name such as `finder-for-mit-dspace`. Directory queries accept up to 300 characters. Omit URL schemes and paths. You can filter by two-letter country code. Check the repository and institution before choosing a source. Each page lists up to ten entries. Check `hasMore` before requesting another page. A `localFinder` value identifies the source package. It does not confirm installation or publication.
 2. Use `university_search` with that source ID, public keywords up to 120 characters and a limit of one to three. With TUScholarShare, try source `S4306402624` and query “climate”.
@@ -11,7 +11,7 @@ Directory lookup stays on the local device. Research searches and record checks 
 
 ## Install in Claude Code
 
-Node.js 22 or newer is required.
+Python 3.12 or newer is required.
 
 ```
 /plugin install finder-for-university-repositories --marketplace Johnetordoff/osf-open

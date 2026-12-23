@@ -22,7 +22,7 @@ Operator must reconcile the shared DataCite quota with existing QA before
 each request. Do not launch another operation while another job uses the host
 or during a cooldown. Run separately, in this order, at eligible windows:
 
-- Smithsonian: `node institution-smoke.mjs smithsonian exact --not-before VERIFIED_UTC_DEADLINE`.
+- Smithsonian: `python3 institution_smoke.py smithsonian exact --not-before VERIFIED_UTC_DEADLINE`.
 - Crick: same command with `crick`.
 - Janelia: same command with `janelia`.
 - USDA: same command with `usda`.

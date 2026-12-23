@@ -2,7 +2,7 @@
 
 Open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** on **main**, then keep `public` or enter a group or key. The run summary lists failures, deferrals and access requirements. There is no schedule. Pushes and pull requests run offline tests only.
 
-From the repository root, use Python 3.12 or later. Local packages also need Node 24. No install is required.
+From the repository root, use Python 3.12 or later. Local packages need nothing else. No install is required.
 
 ```sh
 python3 -I -B analytics/finder_smoke.py

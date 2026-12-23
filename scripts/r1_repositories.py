@@ -18,9 +18,9 @@ QUALIFIED = ("caltechdata", "columbia-academic-commons", "harvard-dash", "mit-ds
              "temple-scholarshare")
 # Campuses whose own repository had no Finder yet. The term is the search that was checked live.
 COMPLETED = ROOT / "university/r1_profiles.tsv"
-FOLDERS = (".claude-plugin", "data", "scripts", "skills")
+FOLDERS = (".claude-plugin", "data", "skills")
 # The server reads its identity from plugin.json. Only the ChatGPT listing uses its artwork paths.
-FILES = (".mcp.json", "LICENSE", "README.md", "plugin.json")
+FILES = (".mcp.json", "LICENSE", "README.md", "plugin.json", "runtime.py")
 
 
 def completed():

@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/science-institution-live-smoke.yml'
-      - 'addons/science-finders/live-smoke.mjs'
+      - 'addons/science-finders/live_smoke.py'
 permissions: {}
 concurrency:
   group: science-institution-live-pr83
@@ -32,24 +32,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
-            if [[ -x "$bin/node" ]]; then
-              export PATH="$bin:$PATH"
-              break
-            fi
-          done
-          node --test addons/science-finders/finder.test.mjs
+          python3 --version
+          cd addons/science-finders && python3 -B -m unittest test_finder
       - name: Public read-only API smoke
         shell: bash
         env:
           PROFILE: ${{ matrix.profile }}
         run: |
           set -euo pipefail
-          for bin in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
-            if [[ -x "$bin/node" ]]; then
-              export PATH="$bin:$PATH"
-              break
-            fi
-          done
-          node --version
-          node addons/science-finders/live-smoke.mjs "$PROFILE"
+          python3 --version
+          python3 -I -B addons/science-finders/live_smoke.py "$PROFILE"

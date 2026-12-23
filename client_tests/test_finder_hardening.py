@@ -12,7 +12,6 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"scripts"))
 from configure_finder import configure, CLIENTS, deepseek_namespace
-RUNTIME = ROOT / "scripts/finders/runtime.mjs"
 CORE = ROOT / "scripts/finders/finder_core.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
@@ -80,12 +79,6 @@ class Hardening(unittest.TestCase):
         self.assertEqual(rows[-1]["result"], {})
         self.assertNotIn(b'\xff', result.stdout)
 
-    def test_shared_runtime(self):
-        runner = f'import {{serve}} from {json.dumps(RUNTIME.as_uri())}; await serve({{serverInfo:{{name:"fixture"}}, tools:[],invoke:()=>{{throw Error("unexpected")}},errorMessage:()=>""}});'
-        self.check_frames(["node","--input-type=module","-e",runner])
-        for p in ROOT.glob("plugins/finder-for-*/scripts/runtime.mjs"):
-            self.assertEqual(p.read_bytes(), RUNTIME.read_bytes(), p.name)
-
     def test_shared_python_core(self):
         runner = ("import sys; sys.path.insert(0, sys.argv[1]); import finder_core as c; "
                   "c.serve({'serverInfo': {'name': 'fixture'}, 'tools': [], 'invoke': None, 'errorMessage': None})")
@@ -98,12 +91,13 @@ class Hardening(unittest.TestCase):
     def test_university_runtime(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / DIRECTORY.name
-            shutil.copytree(DIRECTORY / "scripts", target / "scripts")
+            target.mkdir()
+            shutil.copyfile(DIRECTORY / "runtime.py", target / "runtime.py")
             shutil.copyfile(DIRECTORY / "plugin.json", target / "plugin.json")
             (target / "data").mkdir()
             # No actual repository calls are made; synthetic minimal index.
             (target / "data/sources.json.gz").write_bytes(gzip.compress(b'[{"id":"S123","name":"Fixture","institution":"Fixture","url":"https://example.invalid"}]'))
-            self.check_frames(["node", str(target / "scripts/server.mjs")])
+            self.check_frames([sys.executable, "-I", "-B", str(target / "runtime.py")])
 
     def test_institutional_runtime(self):
         spec = importlib.util.spec_from_file_location("institutional_build", ROOT/"institutional-finders/build.py")
@@ -111,14 +105,14 @@ class Hardening(unittest.TestCase):
         spec.loader.exec_module(mod)
         with tempfile.TemporaryDirectory() as d:
             mod.build(d)
-            targets = list(Path(d).glob("*/scripts/server.mjs"))
+            targets = list(Path(d).glob("*/runtime.py"))
             self.assertEqual(len(targets), len(mod.PROFILES))
             for path in targets:
-                with self.subTest(path=path.name):
-                    self.check_frames(["node",str(path)])
+                with self.subTest(path=path.parent.name):
+                    self.check_frames([sys.executable, "-I", "-B", str(path)])
 
     def test_science_runtime(self):
-        self.check_frames(["node",str(ROOT/"addons/science-finders/finder.mjs"),"osti"])
+        self.check_frames([sys.executable,"-I","-B",str(ROOT/"addons/science-finders/finder.py"),"osti"])
 
     def test_catalog_metadata(self):
         import re

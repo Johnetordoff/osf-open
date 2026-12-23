@@ -5,7 +5,7 @@ From a trusted source checkout, run the offline checks before changing a Finder 
 ```sh
 python3 -B scripts/check_finder_collection.py --minimum 50
 python3 -B -m unittest discover -s institutional-finders -p test_candidates.py
-node --test addons/science-finders/*.test.mjs
+(cd addons/science-finders && python3 -B -m unittest discover)
 python3 -B university/check.py
 ```
 

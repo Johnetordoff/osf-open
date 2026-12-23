@@ -63,9 +63,7 @@ def check():
                 assert len(image) < 5 * 1024 * 1024
             cfg = read(root / (".mcp.json" if claude else "mcp.json"))["mcpServers"][name]
             var = "$"+"{"+("CLAUDE_" if claude else "")+"PLUGIN_ROOT}"
-            python = cfg["command"] == "python3"
-            assert (python and cfg["args"] == [var+"/runtime.py"]) or (
-                cfg["command"] == "node" and cfg["args"] == [var+"/scripts/server.mjs"])
+            assert cfg["command"] == "python3" and cfg["args"] == [var+"/runtime.py"]
             assert (root / "skills" / name / "SKILL.md").is_file()
             if claude:
                 continue
@@ -95,12 +93,10 @@ def check():
             cases = [] if directory else list(examples(name, guide))
             for i, (example_tool, inputs) in enumerate(cases, 6):
                 data += rpc(i, "tools/call", name=example_tool, arguments=inputs)
-            fixture = ROOT / "scripts/finder_fixture.mjs"
             # Launch an isolated install. A relative import outside the plugin must fail.
             with TemporaryDirectory() as tmp:
                 install = shutil.copytree(root, Path(tmp) / name)
-                command = ([sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), str(install / "runtime.py")]
-                           if python else ["node", "--import", str(fixture), str(install / "scripts/server.mjs")])
+                command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), str(install / "runtime.py")]
                 p = subprocess.run(command,
                                    cwd=tmp, input=data, text=True, capture_output=True, check=True, timeout=8)
             # Replies arrive as they are ready. Match them by id, as MCP clients do.
