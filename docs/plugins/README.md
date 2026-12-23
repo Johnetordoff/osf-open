@@ -19,8 +19,9 @@ Independent, repository-specific AI research tools maintained by John Tordoff. S
 | Dryad | Dataset metadata, publication dates and reuse information | [Finder for Dryad](../../plugins/finder-for-dryad/README.md) |
 | PANGAEA | Earth science dataset title phrases and DOI records in DataCite | [Finder for PANGAEA](../../plugins/finder-for-pangaea/README.md) |
 | Mendeley Data | DataCite-indexed dataset citations and versioned DOI lookup | [Finder for Mendeley Data](../../plugins/finder-for-mendeley-data/README.md) |
+| University repositories | Finding the public repository of a university | [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md) |
 
-Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these seven plugins edits a source repository.
+Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these eight plugins edits a source repository.
 
 ## Connect your tools
 
@@ -31,7 +32,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
-| Claude Code | Add the same source marketplace and select the desired Finder. Native Finder compatibility is pending verification. |
+| Claude Code | Add the source marketplace once, then install the plugin by its exact identifier. See the commands below. |
 | Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The six Finders require Node.js 22 or newer; the OSF Open Python server requires Python 3.12 or newer. |
 
 Example for Codex:
@@ -39,6 +40,13 @@ Example for Codex:
 ```sh
 codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add finder-for-zenodo@osf-open-plugins
+```
+
+Example for Claude Code:
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-zenodo@osf-open-plugins
 ```
 
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
