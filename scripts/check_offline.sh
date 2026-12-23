@@ -67,6 +67,9 @@ node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
 node --test university/*.test.mjs
 python3 -B university/check.py
 
+# One affiliation Finder per R1 campus: all 187 offline, no provider calls.
+node --test r1/finders.test.mjs
+
 # European localization candidates: no provider calls in CI.
 python3 -B european-finders/test_runtime.py
 python3 -B european-finders/build.py "$tmp/european-candidates"
