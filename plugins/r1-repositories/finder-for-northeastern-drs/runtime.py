@@ -515,6 +515,7 @@ def indexed(row, args, read, page):
     alex = route == "OpenAlex"
     check(isinstance(source, str) and (SOURCE_ID.fullmatch(source) if alex else route == "OpenAIRE" and KEY.fullmatch(source)),
           "invalid")
+    check(isinstance(args, dict), "invalid")
     endpoint = ALEX if alex else AIRE
 
     def parse(hit):
@@ -527,8 +528,8 @@ def indexed(row, args, read, page):
         hit = parse(read(endpoint + "/" + rid + ("?select=" + fields if alex else "")))
         check(hit["id"] == rid)
         return [hit]
-    query, limit = args["query"], args["limit"]
-    check(is_safe_integer(limit) and 1 <= limit <= 3 and isinstance(query, str) and length(query) <= 120
+    query, limit = args.get("query"), args.get("limit")
+    check(all(k in ("query", "limit") for k in args) and is_safe_integer(limit) and 1 <= limit <= 3 and isinstance(query, str) and length(query) <= 120
           and has_word(query) and not has_controls(query) and not private_text(query), "invalid")
     options = ([("filter", "locations.source.id:" + source), ("per_page", number_text(limit))] if alex
                else [("filter", "instances.hostedBy.key:" + source), ("page_size", number_text(limit))])
@@ -633,7 +634,7 @@ def dv_result(item):
 
 
 def dataverse(source, args, read, page):
-    if source != "uva":
+    if source != "uva" or not isinstance(args, dict):
         raise Fail("invalid")
     requested = None
     if "id" in args:
@@ -642,8 +643,8 @@ def dataverse(source, args, read, page):
         requested = identifier(args["id"], True)
         request = PUBLISHED + "?" + form_encode([("persistentId", "doi:" + requested), ("excludeFiles", "true")])
     else:
-        query, limit = args["query"], args["limit"]
-        if (not is_safe_integer(limit) or not 1 <= limit <= 3 or not isinstance(query, str) or length(query) > 120
+        query, limit = args.get("query"), args.get("limit")
+        if (any(k not in ("query", "limit") for k in args) or not is_safe_integer(limit) or not 1 <= limit <= 3 or not isinstance(query, str) or length(query) > 120
                 or not has_word(query) or has_controls(query) or private_text(query)
                 or re.match(r"(?:doi:|10\.[0-9]{4,})", trim(query), I)):
             raise Fail("invalid")
@@ -714,38 +715,60 @@ _EXPAND = {"ß": "ss", "æ": "ae", "Æ": "ae", "œ": "oe", "Œ": "oe", "ø": "o"
            "đ": "d", "Đ": "d", "ð": "d", "þ": "th", "ĸ": "q"}
 
 
-def collation_key(s):
-    """An approximation of localeCompare(other, "en"). It reproduces ICU's order for every name
-    and source ID in the bundled directory; it only breaks ties between equally ranked matches."""
-    primary, secondary, tertiary = [], [], []
-    for ch in s:
+def _weight(c):
+    """One collation element: a class, a subclass and a value, as a fixed-width string."""
+    lower = c.casefold()
+    kind = unicodedata.category(c)[0]
+    if c in _PUNCT_RANK:
+        cls, sub, value = 0, 0, _PUNCT_RANK[c]
+    elif kind in "PSZC":
+        cls, sub, value = 1, 0, ord(c)
+    elif kind == "N":
+        digit = unicodedata.digit(c, None)
+        cls, sub, value = 2, 0, ord(c) if digit is None else digit
+    elif lower in _CYRILLIC:
+        cls, sub, value = 3, 2, _CYRILLIC[lower]
+    elif "\u0370" <= lower[0] <= "\u03ff":
+        cls, sub, value = 3, 1, ord(lower[0])
+    elif lower == "ı":
+        cls, sub, value = 3, 0, 2 * ord("i") + 1  # Dotless i sorts after i and before j.
+    elif lower.isascii():
+        cls, sub, value = 3, 0, 2 * ord(lower)
+    else:
+        cls, sub, value = 3, 3, ord(lower[0])
+    return chr(0x20 + cls) + chr(0x20 + sub) + chr(0x100 + (value >> 16)) + chr(0x100 + (value & 0xFFFF)), \
+        "0" if c == lower else "1"
+
+
+_CHAR_KEYS = {}
+
+
+def _char_key(ch):
+    key = _CHAR_KEYS.get(ch)
+    if key is None:
         decomposed = unicodedata.normalize("NFKD", _EXPAND.get(ch, ch))
         marks = [m for m in decomposed if unicodedata.category(m)[0] == "M"]
         letters = [c for c in decomposed if unicodedata.category(c)[0] != "M"] or ([] if marks else [ch])
-        for c in letters:
-            lower = c.casefold()
-            kind = unicodedata.category(c)[0]
-            if c in _PUNCT_RANK:
-                weight = (0, _PUNCT_RANK[c])
-            elif kind in "PSZC":
-                weight = (1, ord(c))
-            elif kind == "N":
-                digit = unicodedata.digit(c, None)
-                weight = (2, ord(c) if digit is None else digit)
-            elif lower in _CYRILLIC:
-                weight = (3, 2, _CYRILLIC[lower])
-            elif "\u0370" <= lower[0] <= "\u03ff":
-                weight = (3, 1, ord(lower[0]))
-            elif lower == "ı":
-                weight = (3, 0, "i\uffff")
-            elif lower.isascii():
-                weight = (3, 0, lower)
-            else:
-                weight = (3, 3, ord(lower[0]))
-            primary.append(weight)
-            tertiary.append(0 if c == lower else 1)
-        secondary.append(tuple(ord(m) for m in marks))
-    return primary, secondary, tertiary, s
+        weights = [_weight(c) for c in letters]
+        # A terminator below every mark keeps one character's marks from running into the next's.
+        key = _CHAR_KEYS[ch] = ("".join(w for w, _ in weights), "".join(chr(ord(m) + 1) for m in marks) + "\0",
+                                "".join(t for _, t in weights))
+    return key
+
+
+_COLLATION = {}
+
+
+def collation_key(s):
+    """An approximation of localeCompare(other, "en"): primary letters, then accents, then case.
+    It reproduces ICU's order for every name and source ID in the bundled directory, and only
+    breaks ties between equally ranked matches."""
+    key = _COLLATION.get(s)
+    if key is None:
+        parts = [_char_key(ch) for ch in s]
+        key = _COLLATION[s] = ("".join(p for p, _, _ in parts), "".join(m for _, m, _ in parts),
+                               "".join(t for _, _, t in parts), s)
+    return key
 
 
 def _runs(s, kinds):
@@ -762,10 +785,17 @@ def _runs(s, kinds):
     return runs
 
 
+_ASCII_GAPS = re.compile("[^a-z0-9]+")
+# In Python's Unicode mode, [^\\W_] is exactly the letters and numbers (categories L and N).
+_WORD_RUN = re.compile(r"[^\W_]+")
+
+
 def fold(s):
     """s.normalize("NFKD").replace(/\\p{M}/gu,"").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim()"""
-    s = "".join(c for c in unicodedata.normalize("NFKD", s) if unicodedata.category(c)[0] != "M").lower()
-    return " ".join(_runs(s, "LN"))
+    if s.isascii():
+        return _ASCII_GAPS.sub(" ", s.lower()).strip(" ")
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if c.isascii() or unicodedata.category(c)[0] != "M").lower()
+    return " ".join(_WORD_RUN.findall(s))
 
 
 # --- Tools ---------------------------------------------------------------------

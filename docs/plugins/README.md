@@ -36,7 +36,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
 | Claude Code | Add the same source marketplace and install a plugin by name, as shown below. Checked in Claude Code 2.1.356 on 2026-12-22: all ten plugins install, and the seven Finders and OSF Open connect. Live provider lookups and the hosted Study Ledger connection were not checked in that run. |
-| Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The six repository Finders and the OSF Open server require Python 3.12 or newer; the university directory Finder still requires Node.js 22 or newer. |
+| Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The Finders and the OSF Open server require Python 3.12 or newer and use only its standard library. |
 
 Example for Codex:
 

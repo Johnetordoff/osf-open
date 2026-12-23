@@ -91,6 +91,7 @@ class Hardening(unittest.TestCase):
     def test_university_runtime(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / DIRECTORY.name
+            target.mkdir()
             shutil.copyfile(DIRECTORY / "runtime.py", target / "runtime.py")
             shutil.copyfile(DIRECTORY / "plugin.json", target / "plugin.json")
             (target / "data").mkdir()
