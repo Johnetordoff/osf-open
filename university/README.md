@@ -45,6 +45,8 @@ python3 -B university/index.py dist/sources.csv
 python3 -B university/check.py
 ```
 
+[`identifiers.json`](identifiers.json) records reviewed decisions where several index IDs describe one repository. It names the canonical ID and lists the alternates, which stay in the directory as separate IDs. Run `python3 -B university/index.py` with no input to reapply it to the current directory.
+
 Review changes to source IDs, organization associations, policies and aliases before adding profiles. One registry ID can describe only a subset of a repository. A name, home page or author affiliation alone never qualifies a work. Cross-index duplicates are retained as different source IDs. The UVA adapter uses the fixed key `uva`. Supplements use platform, name, institution, country code, HTTPS website and evidence URL, in that order. ROR education is an estimate that includes institutions other than universities. Research data can have more than one institutional provider.
 
 Keep published packages and existing Finder names intact. Harvard Dataverse retains its own Finder. Peking's data portal and VCU Scholars Compass remain directory-only. Japan uses indirect OpenAlex access. No private records or automated repository writes. Respect shared quotas and [release checks](../analytics/RELEASE_GATE.md). Future profiles need authority and terms checks, exact IDs, one bounded search and lookup, negative and recovery coverage, verified native execution and a separate release decision.

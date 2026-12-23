@@ -25,7 +25,8 @@ FILES = (".mcp.json", "LICENSE", "README.md", "plugin.json")
 
 def completed():
     with COMPLETED.open(encoding="utf-8", newline="") as source:
-        return [dict(row, slug="finder-for-" + row["slug"], scope="University likely",
+        # host is set only where the landing page of a record should be returned as well.
+        return [dict({k: v for k, v in row.items() if v}, slug="finder-for-" + row["slug"], scope="University likely",
                      route="DataCite" if "." in row["id"] else "OpenAlex")
                 for row in csv.DictReader(source, delimiter="\t")]
 

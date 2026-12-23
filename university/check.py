@@ -78,6 +78,10 @@ def run(root, key, sources=None):
             sources['S4306402498']['name']:'S4306402498',
             sources['S4306513423']['name']:'S4306513423',
             'ETH Zu\u0308rich':'S7407051236',
+            'Lehigh University':'S7407055445',
+            'Lehigh Preserve':'S7407055445',
+            'preserve.lehigh.edu':'S7407055445',
+            'preserve.lib.lehigh.edu':'opendoar____::a8166da05c5a094f7dc03724b41886e5',
         }
         for value in directory_cases:
             call('find_repositories',query=value)

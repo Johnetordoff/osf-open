@@ -55,19 +55,33 @@ function resolver(urls) {
   return doi ?? null;
 }
 
+// The repository's own page, only for a profile that fixes the host. Files, queries and other hosts never qualify.
+function landing(urls,host) {
+  for (const value of urls) {
+    if (typeof value!=="string" || value.length>350 || !URL.canParse(value)) continue;
+    const u=new URL(value);
+    if (/^https?:$/.test(u.protocol) && u.hostname===host && !u.port && !u.username && !u.password && !u.search && !u.hash &&
+        /^\/[\w/~:-][\w/.~:-]*$/.test(u.pathname) && !/\.\w{2,5}$|\/(?:files|_flysystem|download)\//i.test(u.pathname))
+      return "https://"+host+u.pathname;
+  }
+  return null;
+}
+
 export function citation(id,title,authors,date,url,locations,authorCount) {
   const name = clean(title,500);
   check(name && Array.isArray(authors));
   return {id,title:name,authors:authors.slice(0,12).map(x=>clean(x,150)).filter(Boolean),
     authorCount,date:clean(date,30)||null,url,resolver:resolver(locations)};
 }
-function alexRecord(hit,source) {
+function alexRecord(hit,source,host) {
   const id = typeof hit?.id==="string" && hit.id.match(/^https:\/\/openalex\.org\/(W[1-9][0-9]{0,19})$/)?.[1];
   check(id && Array.isArray(hit.locations) && Array.isArray(hit.authorships??[]));
   const locations = hit.locations.filter(l=>l?.source?.id==="https://openalex.org/"+source && l.source.type==="repository");
   check(locations.length);
-  return citation(id, hit.display_name, (hit.authorships??[]).map(a=>a?.author?.display_name),
-    hit.publication_date,hit.id,locations.map(l=>l.landing_page_url),hit.authorships?.length??null);
+  const urls = locations.map(l=>l.landing_page_url);
+  const record = citation(id, hit.display_name, (hit.authorships??[]).map(a=>a?.author?.display_name),
+    hit.publication_date,hit.id,urls,hit.authorships?.length??null);
+  return host ? {...record,repositoryUrl:landing(urls,host)} : record;
 }
 function aireRecord(hit,source) {
   check(typeof hit?.id==="string" && KEY.test(hit.id) && Array.isArray(hit.instances) && Array.isArray(hit.authors??[]));
@@ -77,13 +91,13 @@ function aireRecord(hit,source) {
     AIRE+"/"+hit.id,locations.flatMap(l=>Array.isArray(l.urls)?l.urls:[]),hit.authors?.length??null);
 }
 
-export async function indexed({route,id:source},args,read,page) {
+export async function indexed({route,id:source,host},args,read,page) {
   const alex = route==="OpenAlex";
   check(typeof source==="string" && (alex ? sourceID.test(source) : route==="OpenAIRE" && KEY.test(source)), "invalid");
   check(args && typeof args==="object" && !Array.isArray(args),"invalid");
   const {query,limit,id}=args;
   const endpoint=alex?ALEX:AIRE;
-  const parse=hit=>alex?alexRecord(hit,source):aireRecord(hit,source);
+  const parse=hit=>alex?alexRecord(hit,source,host):aireRecord(hit,source);
   const fields=alex?"id,display_name,publication_date,authorships,locations":"id,mainTitle,publicationDate,authors.fullName,instances";
   if (id!==undefined) {
     check(Object.keys(args).length===1 && typeof id==="string" && (alex?workID:KEY).test(id),"invalid");

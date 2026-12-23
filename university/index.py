@@ -8,7 +8,7 @@ import unicodedata
 from collections import defaultdict, Counter
 from urllib.parse import urlsplit
 from pathlib import Path
-from build import HERE, ROOT, profiles, pack, write
+from build import HERE, ROOT, data, profiles, pack, write
 
 LIKELY = "University likely"
 OTHER = "Other or uncertain"
@@ -38,6 +38,26 @@ def address(value):
         return key, "https://"+key if u.scheme=="https" else ""
     except (ValueError,UnicodeError):
         return "", ""
+
+
+def resolve(rows):
+    """Apply reviewed decisions where several index IDs describe one repository.
+
+    The canonical ID gets the institution its index left out and its local Finder, so it ranks first.
+    Alternate IDs stay separate and usable, because each belongs to a different index.
+    """
+    for key, fact in json.loads((HERE/"identifiers.json").read_text(encoding="utf-8")).items():
+        if any(rows[a]["slug"] or rows[a]["institution"]!=fact["institution"] for a in fact["alternates"]):
+            raise ValueError("Check alternate source identity")
+        row=rows[key]
+        if row["url"]!=fact["url"]:
+            raise ValueError("Canonical source moved")
+        row.update({k:fact[k] for k in ("slug","name","institution","country")},scope=LIKELY)
+    return rows
+
+
+def order(rows):
+    return sorted(rows.values(),key=lambda r:(r["scope"]!=LIKELY,r["name"].casefold(),r["id"]))
 
 
 def directory(path):
@@ -116,13 +136,13 @@ def directory(path):
     rows[r["id"]]=r
     if not set(named).issubset(rows):
         raise ValueError("Unresolved reviewed source")
-    return sorted(rows.values(),key=lambda r:(r["scope"]!=LIKELY,r["name"].casefold(),r["id"]))
+    return order(resolve(rows))
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input",type=Path)
+    parser.add_argument("input",type=Path,nargs="?",help="Source CSV. Omit to reapply identifiers.json to the current directory")
     args=parser.parse_args()
-    result=directory(args.input)
+    result=directory(args.input) if args.input else order(resolve({r["id"]:r for r in data()}))
     write(ROOT/"data/sources.json.gz",pack(result))
     print(len(result), Counter((r["scope"],r["route"]) for r in result))

@@ -145,3 +145,20 @@ test('DataCite needs both the repository account and its host, and keywords stay
   for(const id of ['W1','10.7281/../x','10.7281/a?b',''])
     await assert.rejects(datacite(source,{id},()=>assert.fail()),/invalid/);
 });
+
+test('a fixed host adds the repository page and rejects files, queries and other hosts',async()=>{
+  const lehigh={...alex,host:'preserve.lehigh.edu'};
+  const page=async landing_page_url=>(await indexed(lehigh,{id:'W10'},async()=>({...hit,locations:[{...location,landing_page_url}]})))[0].repositoryUrl;
+  assert.equal(await page('https://preserve.lehigh.edu/node/1'),'https://preserve.lehigh.edu/node/1');
+  assert.equal(await page('http://preserve.lehigh.edu/etd/1'),'https://preserve.lehigh.edu/etd/1');
+  for(const url of ['https://preserve.lib.lehigh.edu/islandora/object/preserve:1','https://preserve.lehigh.edu.example/node/1',
+    'https://user@preserve.lehigh.edu/node/1','https://preserve.lehigh.edu/node/1?token=x','https://preserve.lehigh.edu/a/thesis.pdf',
+    'https://preserve.lehigh.edu/system/files/1','https://preserve.lehigh.edu/','not a url',null]) assert.equal(await page(url),null,String(url));
+  const [plain]=await indexed(alex,{id:'W10'},async()=>hit);
+  assert.equal(Object.hasOwn(plain,'repositoryUrl'),false);
+});
+
+test('a legacy Islandora collection or object ID is never sent as a record ID',async()=>{
+  for(const id of ['preserve:root','islandora:root','preserve:theses-dissertations','info:fedora/preserve:1','S7407055445'])
+    await assert.rejects(indexed({route:'OpenAlex',id:'S7407055445'},{id},()=>assert.fail()),/invalid/);
+});

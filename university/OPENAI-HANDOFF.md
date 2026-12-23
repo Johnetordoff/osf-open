@@ -31,12 +31,15 @@ Packages are in [`plugins/r1-repositories`](../plugins/r1-repositories/README.md
 - **Johns Hopkins:** do not use OpenAlex `S4363607694`. In a sample of 100 DOIs, 57 belonged to Duke's repository. DataCite account `gdcc.jhu` is exact.
 - **UC Berkeley and UC Santa Barbara:** OpenAlex `S7407050879` and `S7407050885` are library DOI accounts for many publishers, not eScholarship or Dryad. Do not use them.
 - **Princeton and Virginia:** their DataCite accounts also hold other collections. `datacite.mjs` checks the landing-page host of every record.
-- **Maine:** this covers DigitalCommons@UMaine. The hosted directory now links to a newer UMaine collection page.
+- **Maine:** this covers DigitalCommons@UMaine. The hosted directory now links to a newer UMaine collection page, Specto. A separate Specto candidate is described below.
+- **Lehigh:** `S7407055445` is the canonical ID, recorded in [`identifiers.json`](identifiers.json). Two OpenAIRE IDs describe the same repository and stay separate: `opendoar____::a8166da05c5a094f7dc03724b41886e5` has the old address `preserve.lib.lehigh.edu`, and `fairsharing_::204904e461002b28511d5880e1c36a0f` has the current one. Islandora 7 IDs such as `preserve:root` or `islandora:root` belong to the old site. Do not use them as source IDs, record IDs or filters. Lehigh results also return `repositoryUrl`, a page on `preserve.lehigh.edu`, when OpenAlex supplies one. That field has offline tests only.
 - **DataCite speed:** searches took between 1 and 17 seconds. Avoid `url:*host*` wildcards, which were slower.
 
 ## Still without a usable source
 
 Baylor, Boston College, Houston, Tulane, UC Berkeley, UC San Francisco, UC Santa Barbara, UC Santa Cruz, UMBC, UMass Lowell, UT Dallas, UT Health San Antonio, UT San Antonio, UT Southwestern and Weill Cornell. No public index found so far isolates that campus's own repository. UMBC and Weill Cornell share a repository with other campuses.
+
+Four direct candidates cover East Carolina, Boston College, Maine and Tulane. They have offline tests, no live check, and are not ready to publish. See [Unqualified candidates](../institutional-finders/README.md#unqualified-candidates).
 
 ---
 

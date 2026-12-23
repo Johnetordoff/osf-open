@@ -1,14 +1,14 @@
-id	slug	name	institution	country	term
-S7407050927	carnegie-mellon-kilthub	KiltHub	Carnegie Mellon University	US	robotics
-S7407064447	drexel-research-discovery	Drexel Research Discovery	Drexel University	US	health
-S4306402312	ecu-scholarship	The ScholarShip	East Carolina University	US	coastal
-S7407055445	lehigh-preserve	Lehigh Preserve	Lehigh University	US	bridges
-S4306402563	montana-state-scholarworks	Montana State ScholarWorks	Montana State University	US	snow
-S4306402468	ncsu-repository	NC State Repository	North Carolina State University	US	forest
-S4306400714	northeastern-drs	Digital Repository Service	Northeastern University	US	networks
-S4306400291	tamu-oaktrust	OAKTrust	Texas A&M University	US	water
-S4306402519	ttu-thinktech	ThinkTech	Texas Tech University	US	cotton
-S4306402196	umaine-digitalcommons	DigitalCommons@UMaine	University of Maine	US	lobster
-gdcc.jhu	johns-hopkins-research-data	Johns Hopkins Research Data Repository	Johns Hopkins University	US	robot
-pu.dataspace	princeton-data-commons	Princeton Data Commons	Princeton University	US	plasma
-uva.libra	uva-libradata	LibraData	University of Virginia	US	climate
+id	slug	name	institution	country	term	host
+S7407050927	carnegie-mellon-kilthub	KiltHub	Carnegie Mellon University	US	robotics	
+S7407064447	drexel-research-discovery	Drexel Research Discovery	Drexel University	US	health	
+S4306402312	ecu-scholarship	The ScholarShip	East Carolina University	US	coastal	
+S7407055445	lehigh-preserve	Lehigh Preserve	Lehigh University	US	bridges	preserve.lehigh.edu
+S4306402563	montana-state-scholarworks	Montana State ScholarWorks	Montana State University	US	snow	
+S4306402468	ncsu-repository	NC State Repository	North Carolina State University	US	forest	
+S4306400714	northeastern-drs	Digital Repository Service	Northeastern University	US	networks	
+S4306400291	tamu-oaktrust	OAKTrust	Texas A&M University	US	water	
+S4306402519	ttu-thinktech	ThinkTech	Texas Tech University	US	cotton	
+S4306402196	umaine-digitalcommons	DigitalCommons@UMaine	University of Maine	US	lobster	
+gdcc.jhu	johns-hopkins-research-data	Johns Hopkins Research Data Repository	Johns Hopkins University	US	robot	
+pu.dataspace	princeton-data-commons	Princeton Data Commons	Princeton University	US	plasma	
+uva.libra	uva-libradata	LibraData	University of Virginia	US	climate	
