@@ -19,7 +19,7 @@ The offline tests stub `fetch` and cover, for all 187 campuses: the search reque
 ## Not yet verified
 
 - **Live DataCite calls:** not run from this branch. The `affiliation-id` and `affiliation=true` parameters follow DataCite's documented query API and the earlier campus routes, but need one live search and lookup per campus before release.
-- **Schools with two IDs:** IU Indianapolis and CU Denver/Anschutz have more than one official ROR ID. Add the extra IDs to `r1/extra-ror.json` as `{"<campus number>": ["<ror id>"]}` once confirmed.
+- **Schools with two IDs:** IU Indianapolis and CU Denver/Anschutz list a second official ROR ID in `r1/extra-ror.json`, taken from the hosted R1 campus plugins. Records with either ID verify. DataCite filters a search on one affiliation ID, so search uses the primary ID and may miss records that carry only the second one.
 - **Release gate:** packages use the shared draft artwork, have no install line in their README and have not passed [analytics/RELEASE_GATE.md](../analytics/RELEASE_GATE.md). A candidate is not a release.
 - **Coverage:** many records carry no ROR ID, so an empty result does not mean a university has no research on a topic.
 

@@ -73,6 +73,27 @@ test('every campus keeps its own known record and drops another campus\'s', asyn
   }
 });
 
+test('a second official ROR ID verifies, and search stays on the primary one', async t => {
+  const extra = JSON.parse(readFileSync(new URL('./extra-ror.json', import.meta.url)));
+  assert.deepEqual(Object.keys(extra).sort(), ['037', '115']);
+  for (const [campus, more] of Object.entries(extra)) {
+    const c = campuses.find(x => x.campus === campus);
+    const provider = {key: 'r1', name: c.name, institution: c.name, rors: [c.ror, ...more], idHelp: 'A DOI.', interval: 0};
+    const dispatch = createDispatcher(repositoryOptions(affiliationProvider(provider)));
+    const call = async (op, args) => (await dispatch({jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'r1_' + op, arguments: args}})).result;
+    const doi = '10.1234/second-' + campus;
+    const urls = [];
+    t.mock.method(globalThis, 'fetch', async url => { urls.push(new URL(String(url))); return Response.json(urls.length === 1
+      ? {data: [item(doi, 'Second ID record', more[0])], meta: {total: 1}} : {data: item(doi, 'Second ID record', more[0])}); });
+    const found = (await call('search', {query: 'health'})).structuredContent;
+    assert.equal(found.count, 1, c.name);
+    assert.equal(found.records[0].affiliation.ror, 'https://ror.org/' + more[0]);
+    assert.equal(urls[0].searchParams.get('affiliation-id'), c.ror);
+    assert.equal((await call('record', {id: doi + '-x'})).isError, true);
+    t.mock.restoreAll();
+  }
+});
+
 test('unverifiable records never count as matches', async t => {
   const c = campuses.find(x => x.name === 'Cornell University');
   const doi = c.id.slice(3).toLowerCase();
