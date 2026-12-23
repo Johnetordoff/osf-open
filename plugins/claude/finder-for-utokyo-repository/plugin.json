@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-utokyo-repository",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for UTokyo Repository"
+      }
+    }
+  }
+}

@@ -84,6 +84,41 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`finder-for-blm`](../../plugins/claude/finder-for-blm/README.md) | Search Bureau of Land Management map service metadata and check an exact record. Public metadata with source links. |
 | [`finder-for-bls`](../../plugins/claude/finder-for-bls/README.md) | Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links. |
 
+## University and institute repositories (run on your computer, need Python 3.12)
+
+Each one is fixed to a single repository. OpenAlex limits how many anonymous requests you can make each day.
+
+| Plugin | What it does |
+| --- | --- |
+| [`finder-for-oxford-ora`](../../plugins/claude/finder-for-oxford-ora/README.md) | Search public research records in the Oxford University Research Archive (ORA) through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cambridge-apollo`](../../plugins/claude/finder-for-cambridge-apollo/README.md) | Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-ucl-research-data-repository`](../../plugins/claude/finder-for-ucl-research-data-repository/README.md) | Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-edinburgh-datashare`](../../plugins/claude/finder-for-edinburgh-datashare/README.md) | Search public datasets in Edinburgh DataShare, the University of Edinburgh data repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-zurich-zora`](../../plugins/claude/finder-for-zurich-zora/README.md) | Search public research records in the Zurich Open Repository and Archive (ZORA) of the University of Zurich through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-eth-zurich-research-collection`](../../plugins/claude/finder-for-eth-zurich-research-collection/README.md) | Search public research records in the ETH Zurich Research Collection through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-epfl-infoscience`](../../plugins/claude/finder-for-epfl-infoscience/README.md) | Search public research records in Infoscience, the EPFL repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cern-institutional-repository`](../../plugins/claude/finder-for-cern-institutional-repository/README.md) | Search public research records in the CERN Repository through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-toronto-tspace`](../../plugins/claude/finder-for-toronto-tspace/README.md) | Search public research records in TSpace, the University of Toronto repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-ubc-circle`](../../plugins/claude/finder-for-ubc-circle/README.md) | Search public research records in cIRcle, the University of British Columbia repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cornell-ecommons`](../../plugins/claude/finder-for-cornell-ecommons/README.md) | Search public research records in eCommons, the Cornell University repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-michigan-deep-blue`](../../plugins/claude/finder-for-michigan-deep-blue/README.md) | Search public research records in Deep Blue, the University of Michigan repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-yale-dataverse`](../../plugins/claude/finder-for-yale-dataverse/README.md) | Search published datasets in Yale Dataverse and check an exact record. Public metadata with source links. |
+| [`finder-for-ucla-dataverse`](../../plugins/claude/finder-for-ucla-dataverse/README.md) | Search published datasets in UCLA Dataverse and check an exact record. Public metadata with source links. |
+| [`finder-for-northwestern-prism`](../../plugins/claude/finder-for-northwestern-prism/README.md) | Search published records in Prism, the Northwestern University repository for health sciences, and check an exact record. Public metadata with source links. |
+| [`finder-for-tec-de-monterrey`](../../plugins/claude/finder-for-tec-de-monterrey/README.md) | Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-unam-tesis-digitales`](../../plugins/claude/finder-for-unam-tesis-digitales/README.md) | Search public theses in Tesis Digitales, the thesis collection of Universidad Nacional Autónoma de México, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-uba-repositorio-digital`](../../plugins/claude/finder-for-uba-repositorio-digital/README.md) | Search public research records in the Repositorio Digital Institucional of Universidad de Buenos Aires through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-kyoto-kurenai`](../../plugins/claude/finder-for-kyoto-kurenai/README.md) | Search public research records in KURENAI, the Kyoto University repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-utokyo-repository`](../../plugins/claude/finder-for-utokyo-repository/README.md) | Search public research records in the University of Tokyo repository through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-nus-scholarbank`](../../plugins/claude/finder-for-nus-scholarbank/README.md) | Search public research records in ScholarBank@NUS, the National University of Singapore repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-melbourne-minerva-access`](../../plugins/claude/finder-for-melbourne-minerva-access/README.md) | Search public research records in Minerva Access, the University of Melbourne repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-monash-bridges`](../../plugins/claude/finder-for-monash-bridges/README.md) | Search public datasets, theses and other outputs in Bridges, the Monash University repository, through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-unsworks`](../../plugins/claude/finder-for-unsworks/README.md) | Search public research records in UNSWorks, the UNSW Sydney repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-auckland-researchspace`](../../plugins/claude/finder-for-auckland-researchspace/README.md) | Search public research records in ResearchSpace, the University of Auckland repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-nairobi-research-archive`](../../plugins/claude/finder-for-nairobi-research-archive/README.md) | Search public research records in the University of Nairobi Research Archive through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-pretoria-upspace`](../../plugins/claude/finder-for-pretoria-upspace/README.md) | Search public research records in UPSpace, the University of Pretoria repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cape-town-zivahub`](../../plugins/claude/finder-for-cape-town-zivahub/README.md) | Search public datasets and other outputs in ZivaHub, the University of Cape Town data repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+
 ## Translation and US research services
 
 | Plugin | What it does |
@@ -181,7 +216,7 @@ Hosted plugins use the same services as the ChatGPT editions, so both draw on th
 
 ## Not available here
 
-The five [Publishers](../../publishers/README.md) for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare stay in private beta until they pass their release gate and native tests. Boston College Dataverse is on hold.
+The five [Publishers](../../publishers/README.md) for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare stay in private beta until they pass their release gate and native tests. Boston College Dataverse is on hold. So is UC Berkeley research data. Its datasets are in Dryad, which refused the first live check on 23 December 2026.
 
 Some ChatGPT editions use services that need a ChatGPT sign-in. The Claude editions replace those services as follows:
 
@@ -192,7 +227,9 @@ Some ChatGPT editions use services that need a ChatGPT sign-in. The Claude editi
 
 ## Maintain
 
-Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and `python3 scripts/marketplace.py`. Also run both after changing `addons/science-finders`.
+Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and `python3 scripts/marketplace.py`. Also run both after changing `addons/science-finders`, `institutional-finders` or the university runtime.
+
+An entry with a `builder` gets its source from that folder: `profiles.tsv` or `queue_profiles.tsv` in `university`, or `profiles.json` in `institutional-finders`. For a new repository, add its row there first. A DataCite account ID as the source also needs its landing-page host in `REPOSITORIES` in the [university runtime](../../plugins/finder-for-university-repositories/runtime.py), followed by `python3 scripts/r1_repositories.py`.
 
 The plugins from “Institutions and archives” on are edited in place, in `plugins/finder-for-*` and `plugins/claude-skills`. Shared code lives in `scripts/finders` and in the first skill that `scripts/sync_finders.py` lists. After a change, run `python3 -B scripts/sync_finders.py` and `python3 scripts/marketplace.py`.
 

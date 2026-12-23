@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-melbourne-minerva-access",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Melbourne Minerva Access"
+      }
+    }
+  }
+}

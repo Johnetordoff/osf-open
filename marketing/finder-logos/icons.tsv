@@ -261,6 +261,34 @@ finder-for-epa	leaf	#0B5CA8	#5E9732	EPA
 finder-for-noaa	wave	#0B3A85	#18A3AC	NOAA
 finder-for-blm	mountain	#5E3A1F	#D9A21B	BLM
 finder-for-bls	chart	#9E1B24	#0B2A5B	BLS
+finder-for-oxford-ora	document	#0B2A5B	#B8975A	OXFORD ORA
+finder-for-cambridge-apollo	sun	#1D6A5A	#D9A21B	CAMBRIDGE APOLLO
+finder-for-ucl-research-data-repository	database	#5A3A82	#18A3AC	UCL RESEARCH DATA
+finder-for-edinburgh-datashare	table	#0B2F5C	#B3202C	EDINBURGH DATA
+finder-for-zurich-zora	wave	#0B3A85	#5AA0DC	ZURICH ZORA
+finder-for-eth-zurich-research-collection	cube	#1F4E79	#8A8D8F	ETH ZURICH
+finder-for-epfl-infoscience	network	#B3202C	#1F1F1F	INFOSCIENCE
+finder-for-cern-institutional-repository	spark	#0B5C7A	#D9601A	CERN REPOSITORY
+finder-for-toronto-tspace	skyline	#0B2A5B	#C0392B	TORONTO TSPACE
+finder-for-ubc-circle	pine	#0B3A66	#3F7A2B	UBC cIRcle
+finder-for-cornell-ecommons	folders	#A61C1C	#6D7278	CORNELL ECOMMONS
+finder-for-michigan-deep-blue	lighthouse	#0B2A4D	#E8B600	MICHIGAN DEEP BLUE
+finder-for-yale-dataverse	grid	#0B356B	#6A95C9	YALE DATAVERSE
+finder-for-ucla-dataverse	database	#2774AE	#E3AE1C	UCLA DATAVERSE
+finder-for-northwestern-prism	diamond	#4E2A84	#9A86BE	NORTHWESTERN PRISM
+finder-for-tec-de-monterrey	mountain	#0B3A9A	#D9601A	TEC DE MONTERREY
+finder-for-unam-tesis-digitales	feather	#0B2A5B	#D9A21B	UNAM TESIS
+finder-for-uba-repositorio-digital	layers	#0B5C9E	#D9A21B	BUENOS AIRES
+finder-for-kyoto-kurenai	flower	#A11D2C	#E0567A	KYOTO KURENAI
+finder-for-utokyo-repository	book	#0B5C9E	#D9A21B	UTOKYO
+finder-for-nus-scholarbank	ship	#0B3A7E	#E57B16	NUS SCHOLARBANK
+finder-for-melbourne-minerva-access	key	#0B2A66	#6D7278	MINERVA ACCESS
+finder-for-monash-bridges	bridge	#0B4C80	#6D7278	MONASH BRIDGES
+finder-for-unsworks	bolt	#1F1F1F	#E3AE1C	UNSWORKS
+finder-for-auckland-researchspace	shell	#0B4C80	#5AA0DC	AUCKLAND
+finder-for-nairobi-research-archive	wheat	#0A6245	#B3202C	NAIROBI
+finder-for-pretoria-upspace	flower	#5A3A82	#C77DA0	PRETORIA UPSPACE
+finder-for-cape-town-zivahub	mountain	#0B4C80	#5AA0DC	CAPE TOWN ZIVAHUB
 scientific-paper-translator	translate	#244F45	#D9A21B	TRANSLATE
 american-research	flask	#0B2A5B	#C01A1A	AMERICAN RESEARCH
 us-government-funded-research	capitol	#0B2A5B	#C01A1A	US FUNDED
