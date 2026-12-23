@@ -1,0 +1,27 @@
+{
+  "name": "finder-for-r1-universities",
+  "version": "1.0.1",
+  "displayName": "R1 Research Finder",
+  "description": "Search public research affiliated with 187 US R1 universities, compare campuses and verify citations against DataCite.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/plugins/finder-for-r1-universities/README.md#privacy",
+  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "R1 universities",
+    "public research",
+    "DataCite",
+    "ROR",
+    "DOI",
+    "research citations",
+    "open science"
+  ],
+  "network": {
+    "hosts": [
+      "r1-research-finder.johnetordoff.chatgpt.site"
+    ]
+  }
+}

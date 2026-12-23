@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE_FINDERS = ("harvard-dataverse", "figshare", "dryad", "zenodo", "pangaea", "mendeley-data")
 DIRECTORY = "university-repositories"
 FINDERS = (*EVIDENCE_FINDERS, DIRECTORY)
+# Hosted Finders packaged for Claude only. They have no portable plugin.json.
+CLAUDE_HOSTED = ("r1-universities",)
 
 
 def local_entry(name, path, category="Scientific Research"):
@@ -33,6 +35,16 @@ def repository_entries(claude=False):
             yield local_entry(name, path)
 
 
+def hosted_entries():
+    for provider in CLAUDE_HOSTED:
+        name = "finder-for-" + provider
+        path = "./plugins/" + name
+        meta = json.loads((ROOT / path / ".claude-plugin/plugin.json").read_text())
+        if meta["name"] != name:
+            raise ValueError("Inconsistent plugin metadata for " + name)
+        yield dict(name=name, source=path, description=meta["description"], version=meta["version"])
+
+
 def catalog_entries(claude=False):
     # Review ships separately from the pinned Study Ledger archive.
     name = "study-ledger-review"
@@ -46,6 +58,8 @@ def catalog_entries(claude=False):
     else:
         yield local_entry(name, path)
     yield from repository_entries(claude)
+    if claude:
+        yield from hosted_entries()
 
 
 def marketplace_main(description, directory, generate):

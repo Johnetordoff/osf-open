@@ -10,6 +10,7 @@ import tempfile
 from urllib.parse import quote
 
 from check_finder_privacy import OFFLINE, QUERIES
+from repository_finders import CLAUDE_HOSTED
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +34,13 @@ def packages(directory, kind):
                         and {p.name for p in folder.iterdir()} == {"PRIVACY.md", "LICENSE"}
                         and all(p.is_file() and p.stat().st_size > 0 for p in folder.iterdir())):
                     continue
+                if kind == "package" and folder.name.removeprefix("finder-for-") in CLAUDE_HOSTED:
+                    # Claude packages for a remote server have no local runtime to probe.
+                    # Any file beyond these, such as a script, still fails closed.
+                    files = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if not p.is_dir()}
+                    if files == {".claude-plugin/plugin.json", ".mcp.json", "LICENSE", "README.md",
+                                 f"skills/{folder.name}/SKILL.md"}:
+                        continue
                 raise ValueError("Missing manifest in " + folder.name)
             yield Target(folder.name, kind, folder / "scripts/server.mjs")
 
