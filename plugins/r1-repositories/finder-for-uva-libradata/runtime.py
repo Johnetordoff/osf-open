@@ -8,6 +8,7 @@ count UTF-16 units and whitespace, numbers, JSON text and URL encoding follow Ja
 """
 import decimal
 import email.utils
+import html
 import json
 import math
 import re
@@ -419,10 +420,26 @@ def _blank_controls(s):
     return "".join(" " if unicodedata.category(c) in ("Cc", "Cf") else c for c in s)
 
 
+# Tags that style part of a word or formula. A space in their place would change "Ca<sup>2+</sup>-dependent".
+_INLINE = re.compile(r"</?(?:[a-z]{1,12}:)?(?:a|abbr|b|big|bold|cite|code|em|font|i|italic|mark|monospace|q|s|sc|scp|"
+                     r"small|span|strike|strong|sub|sup|tt|u|underline|var)(?:[" + WS + r"/][^<>]{0,1024})?>", I)
+_ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,30});", I)
+
+
+def styled(s):
+    """Text without styling tags. Block tags are left for the caller, who puts a space in their place."""
+    return _INLINE.sub("", s)
+
+
+def unescaped(s):
+    """Read character references last, so that an escaped "<" stays text."""
+    return _ENTITY.sub(lambda m: html.unescape(m.group()), re.sub("&amp;", "&", s, flags=I))
+
+
 def clean(v, maximum=250):
     if not isinstance(v, str) or length(v) > 8192:
         return ""
-    text = from_u16(re.sub(r"<[^>]{1,500}>", " ", to_u16(v)))
+    text = unescaped(from_u16(re.sub(r"<[^>]{1,500}>", " ", to_u16(styled(v)))))
     text = trim(_SPACES.sub(" ", _blank_controls(text)))
     return "" if private_text(text) else u16_slice(text, maximum)
 
@@ -548,7 +565,7 @@ _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9:.+-]+Z?)?")
 def dv_text(value, size):
     if not isinstance(value, str) or length(value) > 4096:
         raise Fail("schema")
-    text = re.sub(r"<[^>]+>", " ", value)
+    text = unescaped(re.sub(r"<[^>]+>", " ", styled(value)))
     text = "".join(" " if c in "<>" or unicodedata.category(c) in ("Cc", "Cf") else c for c in text)
     text = trim(_SPACES.sub(" ", text))
     if not text or private_text(text):
@@ -633,6 +650,10 @@ def dv_result(item):
     return record
 
 
+# Dataverse reads the query as search syntax: in a pasted title, "impact:" would name a field.
+_SYNTAX = re.compile(r"[+!(){}\[\]^~*?:\\/<>=]|&&|\|\||(?<!\S)-+|(?<!\S)(?:AND|OR|NOT)(?!\S)")
+
+
 def dataverse(source, args, read, page):
     if source != "uva" or not isinstance(args, dict):
         raise Fail("invalid")
@@ -648,7 +669,10 @@ def dataverse(source, args, read, page):
                 or not has_word(query) or has_controls(query) or private_text(query)
                 or re.match(r"(?:doi:|10\.[0-9]{4,})", trim(query), I)):
             raise Fail("invalid")
-        request = "/api/search?" + form_encode([("q", trim(query)), ("type", "dataset"),
+        words = _SYNTAX.sub(" ", query if query.count('"') % 2 == 0 else query.replace('"', " "))
+        words = " ".join(w for w in words.split() if has_word(w))
+        check(words, "invalid")
+        request = "/api/search?" + form_encode([("q", words), ("type", "dataset"),
                                                  ("fq", "publicationStatus:Published"), ("per_page", number_text(limit))])
     response = read(DV_ORIGIN + request)
     if get(response, "status") == "ERROR":

@@ -9,6 +9,7 @@ import asyncio
 import datetime
 import decimal
 import email.utils
+import html
 import json
 import math
 import re
@@ -629,18 +630,24 @@ class FinderError(Exception):
 
 _CLEAN_SCRIPT = re.compile(r"<(script|style)\b[^>]{0,512}>[\s\S]*?(?:</\1[" + WS + r"]*>|\Z)", I)
 _CLEAN_TAG = re.compile(r"<!--[\s\S]*?(?:-->|\Z)|</?[a-z][^<>]{0,1024}>", I)
+# Tags that style part of a word or formula. A space in their place would change "Ca<sup>2+</sup>-dependent".
+_CLEAN_INLINE = re.compile(r"</?(?:[a-z]{1,12}:)?(?:a|abbr|b|big|bold|cite|code|em|font|i|italic|mark|monospace|q|s|sc|scp|"
+                           r"small|span|strike|strong|sub|sup|tt|u|underline|var)(?:[" + WS + r"/][^<>]{0,1024})?>", I)
+_ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,30});", I)
 _HIGH_END = re.compile("[\ud800-\udbff]\\Z")
+
+
+def _decoded(entity):
+    text = html.unescape(entity.group())
+    return text if text != entity.group() else html.unescape(text.lower())  # "&LT;" is read, as before.
 
 
 def clean(value, n=300):
     """All repository responses are untrusted data. Lengths count UTF-16 units, as before."""
     s = to_u16(value if isinstance(value, str) else "")[:n * 8]
-    s = _CLEAN_TAG.sub(" ", _CLEAN_SCRIPT.sub(" ", s))
-    s = re.sub("&amp;", "&", s, flags=I)
-    s = re.sub("&quot;", '"', s, flags=I).replace("&#39;", "'")
-    s = re.sub("&lt;", "<", s, flags=I)
-    s = re.sub("&gt;", ">", s, flags=I)
-    s = re.sub("&nbsp;", " ", s, flags=I)
+    s = _CLEAN_TAG.sub(" ", _CLEAN_SCRIPT.sub(" ", _CLEAN_INLINE.sub("", s)))
+    s = re.sub("&amp;", "&", s, flags=I)  # Some sources escape a title twice.
+    s = to_u16(_ENTITY.sub(_decoded, s))
     s = trim(_SPACES.sub(" ", _CONTROLS.sub(" ", s)))[:n]
     return from_u16(_HIGH_END.sub("", s))
 
@@ -878,6 +885,28 @@ def repository_options(provider):
 
 # --- DataCite-indexed repositories -------------------------------------------
 DATACITE = "https://api.datacite.org"
+# Attributes a search result reads. Sparse fields leave out abstracts, references and yearly counts.
+DATACITE_FIELDS = "doi,state,titles,creators,publisher,publicationYear,version,rightsList"
+
+
+def query_words(query, slashes=True):
+    """Plain words and "exact phrases" for a search that reads its input as Lucene syntax, as DataCite and Dataverse
+    do: in a pasted title, "impact:" would name a field, "works?" would be a pattern and one open bracket would be
+    an error. DataCite escapes slashes itself. Elsewhere two of them would mark a regular expression."""
+    parts = re.sub(r"\\" if slashes else r"[\\/]", " ", query).split('"')
+    if len(parts) % 2 == 0:  # An open quotation mark belongs to the text.
+        parts = [" ".join(parts)]
+    found = []
+    for i, part in enumerate(parts):
+        phrase = i % 2 == 1
+        for word in [part] if phrase else re.sub(r"[+!(){}\[\]^~*?:<>=]|&&|\|\|", " ", part).split():
+            word = trim(word) if phrase else word.lstrip("-")
+            if not any(c.isalnum() for c in word) or not phrase and word == "AND":
+                continue  # Where every word must match, a lone dash would hide all results.
+            found.append('"' + word + '"' if phrase else word.lower() if word in ("OR", "NOT") else word)
+    if not found:
+        raise FinderError("invalid")
+    return " ".join(found)
 
 
 def datacite_provider(client, prefix, pattern, canonical, title_only=False, **provider):
@@ -932,13 +961,13 @@ def datacite_provider(client, prefix, pattern, canonical, title_only=False, **pr
         return result
 
     async def search(request_json, query, limit, page):
-        phrase = trim(re.sub(r'["\\]', " ", query)) if title_only else query
+        phrase = trim(re.sub(r'["\\]', " ", query)) if title_only else query_words(query)
         if not phrase:
             raise FinderError("invalid")
         params = form_encode([("client-id", client), ("prefix", prefix),
-                              ("query", 'titles.title:"' + phrase + '"' if title_only else query),
+                              ("query", 'titles.title:"' + phrase + '"' if title_only else phrase),
                               ("page[number]", text_of(page)), ("page[size]", text_of(limit)),
-                              ("disable-facets", "true")])
+                              ("disable-facets", "true"), ("fields[dois]", DATACITE_FIELDS + ",client")])
         response = await request_json(DATACITE + "/dois?" + params)
         if not isinstance(get(response, "data"), list):
             raise FinderError("schema")

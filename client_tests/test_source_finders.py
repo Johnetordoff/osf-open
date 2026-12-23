@@ -142,11 +142,11 @@ class Collections(Case):
             exact = p["q"][0].startswith("dsPersistentId:")
             items = [self.ROW] if "K2L0TN" in p["q"][0] or not exact else []
             if not exact:
-                self.assertEqual((p["per_page"], p["start"]), (["5"], ["5"]))
+                self.assertEqual((p["per_page"], p["start"], p["q"]), (["5"], ["5"], ["growth a b"]))
                 items = [dict(self.ROW, versionState="DRAFT"), self.ROW]
             return reply({"status": "OK", "data": {"items": items, "total_count": 7}})
         call = self.finder("chop-dataverse", handler)
-        page = call("chop_dataverse_search", query="growth", page=2)
+        page = call("chop_dataverse_search", query="growth: a/b?", page=2)
         self.assertEqual((page["count"], page["omittedCount"], page["hasMore"]), (1, 1, False))
         record = call("chop_dataverse_record", id="https://doi.org/10.7910/dvn/k2l0tn")
         self.assertIn("could not be confirmed", record)  # The substitute matches the exact case only.

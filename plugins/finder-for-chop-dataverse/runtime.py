@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 from finder_core import (  # noqa: E402
-    I, WS, FinderError, clean, form_encode, get, is_safe_integer, length, num, text_of, trim, truthy)
+    I, WS, FinderError, clean, form_encode, get, is_safe_integer, length, num, query_words, text_of, trim, truthy)
 from lookup import returned_id, serve as serve_lookup  # noqa: E402
 
 ORIGIN = "https://dataverse.harvard.edu"
@@ -64,7 +64,7 @@ async def find(request_json, query, limit, start):
 
 
 async def search(request_json, query, limit, page):
-    data = await find(request_json, query, limit, (page - 1) * limit)
+    data = await find(request_json, query_words(query, slashes=False), limit, (page - 1) * limit)
     return {"rows": data["items"], "total": get(data, "total_count"), "parse": dataset}
 
 

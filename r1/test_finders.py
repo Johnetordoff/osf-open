@@ -96,7 +96,7 @@ class R1Finders(unittest.TestCase):
             response["value"] = {"data": item(other_doi, other["title"], other["ror"])}
             self.assertTrue(call("record", {"id": other_doi})["isError"], c["name"] + " accepted another campus")
 
-    def test_second_ror_verifies_and_search_uses_primary(self):
+    def test_a_second_ror_is_searched_and_verified(self):
         extra = json.loads((HERE / "extra-ror.json").read_text(encoding="utf-8"))
         self.assertEqual(sorted(extra), ["037", "115"])
         for campus, more in extra.items():
@@ -108,8 +108,53 @@ class R1Finders(unittest.TestCase):
             found = call("search", {"query": "health"})["structuredContent"]
             self.assertEqual(found["count"], 1, c["name"])
             self.assertEqual(found["records"][0]["affiliation"]["ror"], "https://ror.org/" + more[0])
-            self.assertEqual(dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(stub.urls[0]).query))["affiliation-id"], c["ror"])
+            # DataCite's filter reads one ID, so a campus with two names both in the query.
+            sent = self.sent(stub.urls[0])
+            self.assertNotIn("affiliation-id", sent)
+            either = '("https://ror.org/%s" OR "https://ror.org/%s")' % (c["ror"], more[0])
+            self.assertEqual(sent["query"], "(health) AND (creators.affiliation.affiliationIdentifier:" + either
+                             + " OR contributors.affiliation.affiliationIdentifier:" + either + ")")
             self.assertTrue(call("record", {"id": doi + "-x"})["isError"])
+
+    @staticmethod
+    def sent(url):
+        return dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+
+    def test_a_pasted_title_is_searched_as_words(self):
+        """DataCite reads the query as search syntax. A title must not name a field, a pattern or half a bracket."""
+        c = CAMPUSES[0]
+        stub = Stub(self, lambda _n: {"data": [], "meta": {"total": 0}})
+        for typed, words in [
+                ("COVID-19: impact (2020) [review]", "COVID-19 impact 2020 review"),
+                ("What works? A \"machine learning\" review", 'What works A "machine learning" review'),
+                ("SEARCH AND RESCUE OR NOT", "SEARCH RESCUE or not"), ('An open "quote', "An open quote"),
+                ("R&D – now", "R&D now"), ("-minus +plus wild* fuzzy~2", "minus plus wild fuzzy 2"),
+                ("10.5281/zenodo.123", "10.5281/zenodo.123"), ("المياه والصحة", "المياه والصحة"), ("水质：研究", "水质：研究"),
+                ("Вода и здоровье?", "Вода и здоровье")]:
+            self.assertFalse(client(c)("search", {"query": typed}).get("isError"), typed)
+            self.assertEqual(self.sent(stub.urls[-1])["query"], words)
+        count = len(stub.urls)
+        self.assertTrue(client(c)("search", {"query": "?!"})["isError"])
+        self.assertEqual(len(stub.urls), count, "nothing to search for, so nothing is sent")
+        # Every known record is found by its own title, so no title may lose a word on the way.
+        for c in CAMPUSES:
+            title = core.clean(c["title"], 160)
+            kept = "".join(filter(str.isalnum, core.query_words(title))).lower()
+            typed = "".join(filter(str.isalnum, title.replace(" AND ", " "))).lower()
+            self.assertEqual(kept, typed, c["name"])
+
+    def test_search_asks_only_for_the_fields_it_reads(self):
+        c = CAMPUSES[0]
+        full = dict(item("10.1234/a", "A record", c["ror"], contributor=True))
+        full["attributes"].update(types={"resourceTypeGeneral": "Dataset"}, version="2", rightsList=[{"rights": "CC0"}])
+        stub = Stub(self, lambda _n: {"data": [full], "meta": {"total": 1}})
+        whole = client(c)("search", {"query": "water"})["structuredContent"]["records"]
+        fields = self.sent(stub.urls[0])["fields[dois]"].split(",")
+        self.assertNotIn("descriptions", fields)
+        Stub(self, lambda _n: {"data": [dict(full, attributes={k: v for k, v in full["attributes"].items() if k in fields})],
+                               "meta": {"total": 1}})
+        self.assertEqual(client(c)("search", {"query": "water"})["structuredContent"]["records"], whole)
+        self.assertEqual((whole[0]["resourceType"], whole[0]["version"], whole[0]["license"]), ("Dataset", "2", "CC0"))
 
     def test_unverifiable_records_never_match(self):
         c = next(x for x in CAMPUSES if x["name"] == "Cornell University")
