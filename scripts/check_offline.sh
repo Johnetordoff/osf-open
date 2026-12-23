@@ -58,6 +58,9 @@ python3 -B scripts/check_finder_collection.py --minimum 50
 python3 -B scripts/check_finder_privacy.py
 python3 -B scripts/check_finders.py
 
+# Direct R1 repository adapters, with made-up records.
+python3 -B r1-recovery/test_recovery.py
+
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 

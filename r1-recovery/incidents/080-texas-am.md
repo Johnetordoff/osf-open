@@ -1,0 +1,64 @@
+# 080 · Texas A&M University
+
+**On hold.** The tool for OAKTrust is built and passes its offline tests. It is switched off until the project owner lifts the hold of 21 December 2026.
+
+## What failed
+
+- **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+
+## Root cause
+
+No request to this repository is on record, so there is no failure to explain, only the group hold. The main risk is a Cloudflare check: the library's own download script of 2 October 2026 expects one on this API.
+
+Confidence: medium. To confirm: One permitted search. JSON with status 200 clears it. A 403 or a `cf-mitigated: challenge` header confirms it.
+
+## Correction
+
+The tool asks the site's current address, `/server/api`, and accepts only handles that start with `1969.1/`. Those that start with `1969.3/` come from the former repository of the Galveston campus. The library's own script expects a Cloudflare check here, so ask the library to allow the tool first. Then run one live check, once the owner lifts the hold.
+
+Built: `tamu_oaktrust_direct_search` and `tamu_oaktrust_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
+
+**Next step:** The owner lifts the hold, then one live check. If it is refused, stop and ask Texas A&M University Libraries, digital@library.tamu.edu,.
+
+## Live check
+
+Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
+
+Known public records for the check:
+
+- [River Flow Alterations and Environmental Flow Standards in Texas](https://oaktrust.library.tamu.edu/items/f0487703-cc6c-4e66-a7cf-b15f9d400742), with the search "river flow alterations environmental flow standards"
+- [Water Availability Modeling to Support Water Management in the Lower Rio Grande Valley of Texas](https://oaktrust.library.tamu.edu/items/d26f6c1d-29aa-46cc-91c4-6e766af731a5), with the search "water availability modeling Lower Rio Grande Valley"
+
+## Repository and search
+
+| | |
+| --- | --- |
+| Official repository | [OAKTrust](https://oaktrust.library.tamu.edu) ([official](https://github.com/tamulib-dc-labs/docs/blob/51e91936a53fa8ffd90a25d1e814e5bf048fe1db/docs/source/about/05_products_and_product_ownership.rst)) |
+| Software | DSpace 7 in September 2026. The exact release is not known. ([its public source code](https://github.com/tamulib-dc-labs/oaktrust_to_archipelago/blob/5afd7cd1e4d1f0dc1e3cc3001232a6ded7d6a15e/README.md)) |
+| Search | `GET https://oaktrust.library.tamu.edu/server/api/discover/search/objects?query=river+flow+alterations+environmental+flow+standards+AND+handle%3A1969.1*&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
+| Exact record | `GET https://oaktrust.library.tamu.edu/server/api/core/items/f0487703-cc6c-4e66-a7cf-b15f9d400742` ([its public source code](https://github.com/tamulib-dc-labs/oaktrust_to_archipelago/blob/5afd7cd1e4d1f0dc1e3cc3001232a6ded7d6a15e/oaktrust_to_archipelago.py#L188)) |
+| Public page | `https://oaktrust.library.tamu.edu/items/{id}` ([official](https://oaktrust.library.tamu.edu/items/f0487703-cc6c-4e66-a7cf-b15f9d400742)) |
+| Sign-in | none |
+
+The search and the lookup are the ones the tool sends for the first known record above.
+
+**Keeping to this university.** This site also holds records from the former repository of the Galveston campus. A search or lookup returns only items whose handle starts with `1969.1/`.
+
+## Limits and permission
+
+Pages outside GitHub were read through search results only, because this environment cannot open them.
+
+- The library's own download script stops when the REST API answers "cf-mitigated: challenge". Its message: "The OakTrust REST API is not reachable from this network without a browser; try from the TAMU network/VPN or ask the OakTrust admins to allowlist your IP." For us, only asking the admins is acceptable. ([its public source code](https://github.com/tamulib-dc-labs/download-oaktrust-solr-bundles/blob/0e5db8afba3e9e53899228b1de4b7d18ae9c4824/download_oaktrust.py))
+- End user agreement: users agree not to "Systematically retrieve data or other content from the Site to create or compile, directly or indirectly, a collection, compilation, database, or directory without written permission from us." It also bars any attempt to bypass access measures. (the same text is in the library's DSpace 7 source.) ([official](https://oaktrust.library.tamu.edu/info/end-user-agreement))
+- robots template in the DSpace 7 source disallows /search, /admin/*, /processes, /submit, /workspaceitems, /profile and /workflowitems. It does not list /server or /items. The live file was not read. ([its public source code](https://github.com/TAMULib/dspace-angular/blob/b19b8b71497256d961f912fafe9e996d9c72bf93/src/robots.txt.ejs))
+- No published rate limit was found. ([not found](https://oaktrust.library.tamu.edu))
+
+## Still open
+
+- What was the earlier denial: which address, which status and when?
+- Does the user agreement's limit on systematic retrieval matter for a tool that shows a few results at a time? Only the library can say.
+- Should records of the Galveston campus count for this university? They are left out for now.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. This university does not sponsor or endorse this work. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)
