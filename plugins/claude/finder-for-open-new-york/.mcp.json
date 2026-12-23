@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-open-new-york": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/open-new-york/mcp"
+    }
+  }
+}

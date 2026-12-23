@@ -1,0 +1,12 @@
+{
+  "name": "finder-for-freiburg",
+  "version": "0.3.0",
+  "description": "Search public University of Freiburg research records in FreiDok Plus and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-freiburg",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

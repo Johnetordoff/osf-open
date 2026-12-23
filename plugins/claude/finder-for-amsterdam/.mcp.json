@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-amsterdam": {
+      "type": "http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/amsterdam/mcp"
+    }
+  }
+}

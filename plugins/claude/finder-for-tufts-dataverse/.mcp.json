@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-tufts-dataverse": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/tufts-dataverse/mcp"
+    }
+  }
+}

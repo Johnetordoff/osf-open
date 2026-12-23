@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-analyze-boston": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/analyze-boston/mcp"
+    }
+  }
+}

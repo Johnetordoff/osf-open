@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-heidelberg": {
+      "type": "http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/heidelberg/mcp"
+    }
+  }
+}

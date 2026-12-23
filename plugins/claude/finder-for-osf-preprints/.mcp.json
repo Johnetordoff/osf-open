@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-osf-preprints": {
+      "type": "http",
+      "url": "https://finder-osf-preprints.johnetordoff.chatgpt.site/mcp-public"
+    }
+  }
+}

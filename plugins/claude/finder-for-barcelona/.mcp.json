@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-barcelona": {
+      "type": "http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/barcelona/mcp"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "finder-for-usda": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/finder.mjs",
+        "usda"
+      ]
+    }
+  }
+}

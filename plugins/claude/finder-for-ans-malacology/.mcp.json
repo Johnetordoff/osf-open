@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-ans-malacology": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/ans-malacology/mcp"
+    }
+  }
+}

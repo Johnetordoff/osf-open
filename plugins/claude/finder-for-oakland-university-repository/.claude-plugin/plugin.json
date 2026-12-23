@@ -1,0 +1,12 @@
+{
+  "name": "finder-for-oakland-university-repository",
+  "version": "0.3.0",
+  "description": "Search public Oakland University repository records and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-oakland-university-repository",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}
