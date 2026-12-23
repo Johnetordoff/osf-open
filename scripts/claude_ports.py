@@ -1,7 +1,7 @@
 """Generate Claude editions of the non-R1 plugins published for ChatGPT.
 
 Hosted entries connect to the same public MCP service as the ChatGPT edition.
-Science entries bundle the reviewed local Node.js runtime. Edit claude_ports.json,
+Science entries bundle the reviewed local Python runtime. Edit claude_ports.json,
 then run this script and scripts/marketplace.py.
 """
 import argparse
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "scripts/claude_ports.json"
 OUTPUT = ROOT / "plugins/claude"
 SCIENCE = ROOT / "addons/science-finders"
-RUNTIME = ("finder.mjs", "next-profiles.mjs")
+RUNTIME = SCIENCE / "finder.py"
 REPO = "https://github.com/Johnetordoff/osf-open"
 PRIVACY = REPO + "/blob/main/docs/finders/PRIVACY.md"
 
@@ -34,7 +34,7 @@ def encode(value):
 def server(item):
     if "url" in item:
         return {"type": "http", "url": item["url"]}
-    return {"command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/finder.mjs", item["profile"]]}
+    return {"command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/runtime.py", item["profile"]]}
 
 
 def skill(item):
@@ -54,7 +54,7 @@ def skill(item):
 def readme(item, notice):
     hosted = "url" in item
     needs = ("It connects to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
-             "It runs on your computer and needs Node.js 22 or newer. No account or API key is needed.")
+             "It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed.")
     flow = ("Your search terms and record IDs go to the hosted service and the source it queries." if hosted else
             "Your search terms and record IDs go straight to the source API.")
     return (f"# {item['title']} for Claude\n\n{item['description']}\n\n## Install\n\n```sh\n"
@@ -81,7 +81,7 @@ def package(item, notice):
         f"skills/{item['name']}/SKILL.md": skill(item),
     }
     if "profile" in item:
-        files.update({"scripts/" + name: (SCIENCE / name).read_bytes() for name in RUNTIME})
+        files["runtime.py"] = RUNTIME.read_bytes()
     return files
 
 

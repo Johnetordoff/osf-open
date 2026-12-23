@@ -1,6 +1,6 @@
 """Deterministic network substitute for Python Finder smoke/workflow tests. No live traffic.
 
-Usage: python3 -I -B scripts/finder_fixture.py [--offline] PLUGIN/runtime.py
+Usage: python3 -I -B scripts/finder_fixture.py [--offline] PLUGIN/runtime.py [PROFILE]
 The Python counterpart of finder_fixture.mjs. --offline fails on any request.
 """
 import atexit
@@ -157,7 +157,8 @@ def upstream(reply, limited, method, url, body):
 
 def main(argv):
     offline = argv[:1] == ["--offline"]
-    path = argv[1] if offline else argv[0]
+    path, *rest = argv[1:] if offline else argv
+    sys.argv = [path, *rest]  # A science Finder takes its profile key as an argument.
     spec = importlib.util.spec_from_file_location("finder_runtime", path)
     runtime = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runtime)

@@ -118,7 +118,7 @@ class Hardening(unittest.TestCase):
                     self.check_frames(["node",str(path)])
 
     def test_science_runtime(self):
-        self.check_frames(["node",str(ROOT/"addons/science-finders/finder.mjs"),"osti"])
+        self.check_frames([sys.executable,"-I","-B",str(ROOT/"addons/science-finders/finder.py"),"osti"])
 
     def test_catalog_metadata(self):
         import re

@@ -380,7 +380,7 @@ def catalog():
                 require((not args and re.fullmatch(
                     "(plugins|institutional-finders)/finder-for-[a-z0-9-]+/scripts/server.mjs"
                     "|plugins/finder-for-[a-z0-9-]+/runtime.py", entry))
-                    or (entry == "addons/science-finders/finder.mjs" and args == [key.removeprefix("local-")]),
+                    or (entry == "addons/science-finders/finder.py" and args == [key.removeprefix("local-")]),
                     "bad_stdio")
             by_key[key] = dict(c, group=group)
     return by_key
