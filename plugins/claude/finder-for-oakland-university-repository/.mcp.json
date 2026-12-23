@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-oakland-university-repository": {
+      "type": "http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/oakland/mcp"
+    }
+  }
+}

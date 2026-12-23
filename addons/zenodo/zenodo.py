@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from http.client import HTTPException
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
@@ -25,7 +26,7 @@ def request_json(url):
     except HTTPError as exc:
         retry = exc.headers.get("Retry-After") if exc.code == 429 else None
         raise AdapterError(f"Zenodo HTTP {exc.code}" + (f"; Retry-After: {retry}" if retry else "")) from None
-    except (URLError, TimeoutError, OSError):
+    except (URLError, TimeoutError, OSError, HTTPException):
         raise AdapterError("Zenodo connection unavailable") from None
     if len(raw) > MAX_BYTES:
         raise AdapterError("Response too large")

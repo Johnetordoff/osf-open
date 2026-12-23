@@ -1,0 +1,12 @@
+{
+  "name": "american-research",
+  "version": "1.1.0",
+  "description": "Find U.S. research repositories, papers and datasets in six languages.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/american-research",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

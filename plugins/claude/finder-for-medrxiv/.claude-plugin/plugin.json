@@ -1,0 +1,12 @@
+{
+  "name": "finder-for-medrxiv",
+  "version": "0.1.0",
+  "description": "Search medRxiv health-science preprints or check a preprint DOI. Public citation metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-medrxiv",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

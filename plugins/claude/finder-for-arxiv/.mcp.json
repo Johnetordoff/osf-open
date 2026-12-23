@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-arxiv": {
+      "type": "http",
+      "url": "https://arxiv-finder.johnetordoff.chatgpt.site/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-delaware-open-data": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/delaware-open-data/mcp"
+    }
+  }
+}

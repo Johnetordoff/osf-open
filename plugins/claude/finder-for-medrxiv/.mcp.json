@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-medrxiv": {
+      "type": "http",
+      "url": "https://medrxiv-finder.johnetordoff.chatgpt.site/api/mcp"
+    }
+  }
+}

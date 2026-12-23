@@ -1,4 +1,7 @@
 import unittest
+from http.client import IncompleteRead
+from unittest.mock import patch
+import openaire
 from urllib.parse import urlsplit, parse_qs
 from openaire import AdapterError, BASE, NoRedirect, fetch, normalize, request_json, search
 
@@ -68,6 +71,14 @@ class OpenAIRETests(unittest.TestCase):
     def test_empty_results(self):
         actual = search("nonexistent", transport=lambda _: {"header": {"numFound": 0}, "results": []})
         self.assertEqual(actual["records"], [])
+
+    def test_dropped_response_is_a_connection_error(self):
+        with patch("openaire.build_opener") as opener:
+            reply = opener.return_value.open.return_value.__enter__.return_value
+            reply.status = 200
+            reply.read.side_effect = IncompleteRead(b"")
+            with self.assertRaisesRegex(AdapterError, "connection unavailable"):
+                openaire.request_json(BASE)
 
 
 if __name__ == "__main__":

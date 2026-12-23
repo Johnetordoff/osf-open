@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "scientific-paper-translator": {
+      "type": "http",
+      "url": "https://scientific-paper-translator.johnetordoff.chatgpt.site/public/mcp"
+    }
+  }
+}

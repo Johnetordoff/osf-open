@@ -1,0 +1,12 @@
+{
+  "name": "finder-for-helsinki",
+  "version": "0.3.0",
+  "description": "Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-helsinki",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

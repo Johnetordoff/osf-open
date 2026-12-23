@@ -1250,6 +1250,336 @@
       "source": "./plugins/r1-campuses/r1-affiliation-yale",
       "description": "Find DataCite records linked to Yale University by a creator or contributor affiliation. Verify citations and prepare research translations.",
       "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-arxiv",
+      "source": "./plugins/claude/finder-for-arxiv",
+      "description": "Search arXiv preprints indexed by DataCite or check an arXiv ID or DOI. Public citation metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-biorxiv",
+      "source": "./plugins/claude/finder-for-biorxiv",
+      "description": "Search bioRxiv biology preprints or check a preprint DOI. Public citation metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-medrxiv",
+      "source": "./plugins/claude/finder-for-medrxiv",
+      "description": "Search medRxiv health-science preprints or check a preprint DOI. Public citation metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-pubmed-central",
+      "source": "./plugins/claude/finder-for-pubmed-central",
+      "description": "Search PubMed Central articles or check a PMCID. Public citation metadata with source links, not full text.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-osf-preprints",
+      "source": "./plugins/claude/finder-for-osf-preprints",
+      "description": "Search public OSF preprints and check an exact preprint version. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-osf-registrations",
+      "source": "./plugins/claude/finder-for-osf-registrations",
+      "description": "Search public OSF registrations and check a registered study plan. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-analyze-boston",
+      "source": "./plugins/claude/finder-for-analyze-boston",
+      "description": "Search City of Boston open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-ans-malacology",
+      "source": "./plugins/claude/finder-for-ans-malacology",
+      "description": "Search mollusk specimen records from the Academy of Natural Sciences in GBIF and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-cambridge-open-data",
+      "source": "./plugins/claude/finder-for-cambridge-open-data",
+      "description": "Search City of Cambridge, Massachusetts open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-connecticut-open-data",
+      "source": "./plugins/claude/finder-for-connecticut-open-data",
+      "description": "Search State of Connecticut open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-dandi",
+      "source": "./plugins/claude/finder-for-dandi",
+      "description": "Search published neuroscience datasets in the DANDI Archive and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-delaware-open-data",
+      "source": "./plugins/claude/finder-for-delaware-open-data",
+      "description": "Search State of Delaware open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-dvrpc",
+      "source": "./plugins/claude/finder-for-dvrpc",
+      "description": "Search Philadelphia-region traffic count layers from DVRPC and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-genie",
+      "source": "./plugins/claude/finder-for-genie",
+      "description": "Search AACR Project GENIE release documentation and public literature citations and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-gnomad",
+      "source": "./plugins/claude/finder-for-gnomad",
+      "description": "Search gnomAD gene reference metadata by exact symbol and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-harvard-herbaria",
+      "source": "./plugins/claude/finder-for-harvard-herbaria",
+      "description": "Search plant specimen records from the Harvard University Herbaria in GBIF and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-harvard-mcz",
+      "source": "./plugins/claude/finder-for-harvard-mcz",
+      "description": "Search animal specimen records from the Harvard Museum of Comparative Zoology in GBIF and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-jpal-dataverse",
+      "source": "./plugins/claude/finder-for-jpal-dataverse",
+      "description": "Search the MIT J-PAL collection in Harvard Dataverse and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-massgis",
+      "source": "./plugins/claude/finder-for-massgis",
+      "description": "Search Massachusetts geospatial datasets in the MassGIS Data Hub and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-new-jersey-open-data",
+      "source": "./plugins/claude/finder-for-new-jersey-open-data",
+      "description": "Search State of New Jersey open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-nybg-herbarium",
+      "source": "./plugins/claude/finder-for-nybg-herbarium",
+      "description": "Search plant specimen records from the New York Botanical Garden in GBIF and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-nyc-open-data",
+      "source": "./plugins/claude/finder-for-nyc-open-data",
+      "description": "Search New York City open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-open-data-philly",
+      "source": "./plugins/claude/finder-for-open-data-philly",
+      "description": "Search Philadelphia-region open datasets in OpenDataPhilly and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-open-new-york",
+      "source": "./plugins/claude/finder-for-open-new-york",
+      "description": "Search New York State open datasets and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-physionet",
+      "source": "./plugins/claude/finder-for-physionet",
+      "description": "Search PhysioNet datasets by DataCite DOI and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-tufts-dataverse",
+      "source": "./plugins/claude/finder-for-tufts-dataverse",
+      "description": "Search the Tufts collection in Harvard Dataverse and check an exact record. Public metadata with source links.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-amsterdam",
+      "source": "./plugins/claude/finder-for-amsterdam",
+      "description": "Search public University of Amsterdam research records in UvA-DARE through the OpenAIRE index and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-barcelona",
+      "source": "./plugins/claude/finder-for-barcelona",
+      "description": "Search public University of Barcelona research records in Dipòsit Digital and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-freiburg",
+      "source": "./plugins/claude/finder-for-freiburg",
+      "description": "Search public University of Freiburg research records in FreiDok Plus and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-heidelberg",
+      "source": "./plugins/claude/finder-for-heidelberg",
+      "description": "Search public Heidelberg University research records in heiDOK through the OpenAIRE index and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-helsinki",
+      "source": "./plugins/claude/finder-for-helsinki",
+      "description": "Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-leiden",
+      "source": "./plugins/claude/finder-for-leiden",
+      "description": "Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-leuven",
+      "source": "./plugins/claude/finder-for-leuven",
+      "description": "Search public KU Leuven Association research records in Lirias and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-lund",
+      "source": "./plugins/claude/finder-for-lund",
+      "description": "Search public Lund University research records in LUP and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-milan",
+      "source": "./plugins/claude/finder-for-milan",
+      "description": "Search public University of Milan research records in AIR through the OpenAIRE index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-trinity",
+      "source": "./plugins/claude/finder-for-trinity",
+      "description": "Search public Trinity College Dublin research records in TARA through the OpenAIRE index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-acu-honors",
+      "source": "./plugins/claude/finder-for-acu-honors",
+      "description": "Search public Abilene Christian University honors works and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-des-moines-pa",
+      "source": "./plugins/claude/finder-for-des-moines-pa",
+      "description": "Search public Des Moines University Physician Associate student works and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-mtsu-jewlscholar",
+      "source": "./plugins/claude/finder-for-mtsu-jewlscholar",
+      "description": "Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-oakland-university-repository",
+      "source": "./plugins/claude/finder-for-oakland-university-repository",
+      "description": "Search public Oakland University repository records and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-unk-art-papers",
+      "source": "./plugins/claude/finder-for-unk-art-papers",
+      "description": "Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "finder-for-earthdata",
+      "source": "./plugins/claude/finder-for-earthdata",
+      "description": "Search Earth observation collections and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-sciencebase",
+      "source": "./plugins/claude/finder-for-sciencebase",
+      "description": "Search USGS research items and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-osti",
+      "source": "./plugins/claude/finder-for-osti",
+      "description": "Search Department of Energy research records and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-smithsonian",
+      "source": "./plugins/claude/finder-for-smithsonian",
+      "description": "Search Smithsonian datasets in DataCite and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-crick",
+      "source": "./plugins/claude/finder-for-crick",
+      "description": "Search Francis Crick Institute datasets in DataCite and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-janelia",
+      "source": "./plugins/claude/finder-for-janelia",
+      "description": "Search Janelia datasets in DataCite and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-usda",
+      "source": "./plugins/claude/finder-for-usda",
+      "description": "Search agricultural datasets in DataCite and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-epa",
+      "source": "./plugins/claude/finder-for-epa",
+      "description": "Search facilities in the EPA TRI directory and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-noaa",
+      "source": "./plugins/claude/finder-for-noaa",
+      "description": "Search water-level station metadata and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-blm",
+      "source": "./plugins/claude/finder-for-blm",
+      "description": "Search Bureau of Land Management map service metadata and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-bls",
+      "source": "./plugins/claude/finder-for-bls",
+      "description": "Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "scientific-paper-translator",
+      "source": "./plugins/claude/scientific-paper-translator",
+      "description": "Translate public scientific papers between Arabic, Chinese, English, French, Russian and Spanish, then check numbers, units and citations.",
+      "version": "1.1.0"
+    },
+    {
+      "name": "american-research",
+      "source": "./plugins/claude/american-research",
+      "description": "Find U.S. research repositories, papers and datasets in six languages.",
+      "version": "1.1.0"
+    },
+    {
+      "name": "us-government-funded-research",
+      "source": "./plugins/claude/us-government-funded-research",
+      "description": "Trace U.S. public research funding, awards and repository sponsors in six languages.",
+      "version": "1.1.0"
     }
   ]
 }

@@ -234,6 +234,17 @@ test("unexpected hosts, methods and redirects are refused",async t=>{
   assert.equal(fetch.mock.calls[0].arguments[1].redirect,"manual");
 });
 
+test("a search outage is not reported as a bad identifier or an empty result",async t=>{
+  const replies = [404, 301, 404];
+  t.mock.method(globalThis,"fetch",async()=>new Response(null,{status:replies.shift(),headers:{location:"https://example.invalid"}}));
+  const call = client();
+  const missing = await call("search",{query:"climate"});
+  assert.equal(missing.isError,true);
+  assert.match(missing.content[0].text,/search is not available right now/);
+  assert.match((await call("search",{query:"climate"})).content[0].text,/maintenance/);
+  assert.match((await call("record",{id})).content[0].text,/Check its identifier/);
+});
+
 test("oversized, unreadable and error responses are never served as cached metadata",async t=>{
   const call = client();
   const responses = [

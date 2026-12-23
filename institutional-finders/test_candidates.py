@@ -138,10 +138,10 @@ class Candidates(unittest.TestCase):
         for key, p in PROFILES.items():
             with self.subTest(profile=key):
                 calls = [("search", {"query":q + " fixture"}) for q in
-                         ("redirect", "huge", "unreadable", "limit", "climate")]
-                rows = self.exercise(p, calls, 4)
+                         ("redirect", "offline", "huge", "unreadable", "limit", "climate")]
+                rows = self.exercise(p, calls, 5)
                 self.assertTrue(all(r["isError"] for r in rows))
-                for row, phrase in zip(rows, ("redirected", "size limit", "readable JSON", "cooldown", "cooldown"), strict=True):
+                for row, phrase in zip(rows, ("maintenance", "not available right now", "size limit", "readable JSON", "cooldown", "cooldown"), strict=True):
                     self.assertIn(phrase, row["content"][0]["text"])
 
 
