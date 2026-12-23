@@ -4,7 +4,7 @@
 
 ## What failed
 
-- **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+- **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). The same comment allows a release as soon as a change in permission and an exact proof are documented. Three of the twelve, [Michigan](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umichlaw01/qualified.json), [Minnesota](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umnlaw01/qualified.json) and [Oklahoma](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/oulaw01/qualified.json), were released later that day through collections of their law schools.
 
 ## Root cause
 
@@ -14,17 +14,17 @@ Confidence: low. To confirm: One permitted search. JSON with status 200 means no
 
 ## Correction
 
-The tool asks the site's current address, `/server/api`, and accepts every handle prefix, because the repository uses at least four. Read its robots.txt first: the library's terms ask programs to follow it. Then run one permitted live check, once the owner lifts the hold.
+The tool asks DSpace's search at `/server/api`, and accepts every handle prefix, because the repository uses at least four. The library's terms ask programs to follow the site's robots.txt, so read that first. Then run one permitted live check, once the owner lifts the hold.
 
 Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold, then one live check. If it is refused, stop and ask NC State University Libraries.
+**Next step:** The owner lifts the hold. Then read https://repository.lib.ncsu.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask NC State University Libraries, repository@ncsu.edu.
 
 ## Live check
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records for the check:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
 - [Genetic Analysis of Southern Leaf Blight, Gray Leaf Spot, and Northern Leaf Blight Resistance Using Near-Isogenic Lines and Mapping Populations in Maize](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714), with the search "southern leaf blight near-isogenic lines maize"
 - [Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS.](https://repository.lib.ncsu.edu/items/79d8314a-8817-4332-9da8-5ffbf02237a7), with the search "QLCS mesovortices dual-doppler"
@@ -38,24 +38,26 @@ Known public records for the check:
 | Search | `GET https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=southern+leaf+blight+near+isogenic+lines+maize&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
 | Exact record | `GET https://repository.lib.ncsu.edu/server/api/core/items/69d2aee4-447c-4a95-bf78-afeaa2165714` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://repository.lib.ncsu.edu/items/{id}` ([official](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714)) |
-| Sign-in | none |
+| Sign-in | none by default in this software, not confirmed here |
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** This site holds only this university's work. A lookup succeeds only if the item is public and has the ID that was asked for.
+**Keeping to this university.** This site belongs to the university, but it also holds the proceedings of the Winter Simulation Conference, whose authors can be from anywhere. The tool says so with every search. A lookup succeeds only if the item is public and has the ID that was asked for.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
 - "Automated tools, such as bots, crawlers, or scrapers, are expected to conform to the robots.txt and/or sitemap published on each subdomain. Automated activity that has a negative impact on site performance may be blocked or restricted." ([official](https://www.lib.ncsu.edu/terms-of-use))
-- The robots file of repository.lib.ncsu.edu was not found. It must be read first, because the library's terms make it binding. ([not found](https://repository.lib.ncsu.edu/robots.txt))
-- No published rate limit was found. ([not found](https://repository.lib.ncsu.edu))
+- Annual report 2025-26: "Worked to ensure the reliability of the Libraries' mission-critical website in the face of heightened traffic and threats from Internet crawlers and bots." It speaks of the main website, not the repository. ([official](https://www.lib.ncsu.edu/sites/default/files/pdf/2026-08/Libraries-Annual-Report-2025-26.pdf))
+- The robots file of repository.lib.ncsu.edu was not found. It must be read first, because the library's terms make it binding. ([where we looked](https://repository.lib.ncsu.edu/robots.txt))
+- No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
 
 ## Still open
 
-- What was the earlier denial: which address, which status and when?
+- Was there an earlier denial? If so, on which address, with which status, and when?
 - What does the site's robots.txt allow?
+- Should the conference papers be left out? That needs the ID of their collection, which one permitted request would show.
 
 ---
 

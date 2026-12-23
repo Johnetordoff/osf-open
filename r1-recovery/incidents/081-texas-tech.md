@@ -4,27 +4,27 @@
 
 ## What failed
 
-- **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+- **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). The same comment allows a release as soon as a change in permission and an exact proof are documented. Three of the twelve, [Michigan](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umichlaw01/qualified.json), [Minnesota](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umnlaw01/qualified.json) and [Oklahoma](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/oulaw01/qualified.json), were released later that day through collections of their law schools.
 
 ## Root cause
 
-As far as the records show, this repository was never tested. The hold looks like a precaution for all the universities on Texas Digital Library servers, not an answer from this site. That is our reading. No reason is on record.
+As far as the records show, this repository was never tested. The hold covers twelve universities together and gives no reason for this one. It looks like a precaution for a group of DSpace repositories, but that is our reading. The Texas Digital Library, which hosts this site, also runs Baylor's, and that one refused our search on 20 December. So a refusal here is possible.
 
 Confidence: medium. To confirm: The owner's record of what led to the hold, or one permitted search.
 
 ## Correction
 
-The tool asks the site's own documented search. It needs one permitted live check, once the owner lifts the hold.
+The tool uses the search that DSpace, the site's software, documents. We have not seen it answer here. It needs one permitted live check, once the owner lifts the hold.
 
 Built: `ttu_thinktech_direct_search` and `ttu_thinktech_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold, then one live check. If it is refused, stop and ask the Texas Digital Library and Texas Tech University Libraries.
+**Next step:** The owner lifts the hold, then one live check. If any site of the Texas Digital Library refuses, stop on all of them and write to support@tdl.org and Texas Tech University Libraries.
 
 ## Live check
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records for the check:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
 - [Cotton maturity and the irrigation timing paradigm](https://ttu-ir.tdl.org/items/6d085aaf-9168-43b1-bfba-241597b6484d), with the search "cotton maturity irrigation timing"
 - [Regulation of glycerolipid metabolism in germinating cotton (Gossypium hirsutum L.) seeds in response to cold stress](https://ttu-ir.tdl.org/items/9244b7a2-a201-4098-95bf-cbff7a36ca06), with the search "glycerolipid metabolism germinating cotton"
@@ -34,11 +34,11 @@ Known public records for the check:
 | | |
 | --- | --- |
 | Official repository | [ThinkTech (TTU DSpace Repository)](https://ttu-ir.tdl.org/) ([official](https://guides.library.ttu.edu/open-access/thinktech)) |
-| Software | DSpace 8.3 or later, hosted by the Texas Digital Library ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/DIGREP/pages/4223074335/DSpace+8.2+upgrade)) |
+| Software | DSpace 8.3 or later, hosted by the Texas Digital Library (TDL) ([official](https://tdl-ir.tdl.org/server/api/core/bitstreams/90e793fe-3b1f-4cbb-b773-870ce18ccfc8/content)) |
 | Search | `GET https://ttu-ir.tdl.org/server/api/discover/search/objects?query=cotton+maturity+irrigation+timing&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
 | Exact record | `GET https://ttu-ir.tdl.org/server/api/core/items/6d085aaf-9168-43b1-bfba-241597b6484d` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://ttu-ir.tdl.org/items/{id}` ([official](https://ttu-ir.tdl.org/items/6d085aaf-9168-43b1-bfba-241597b6484d)) |
-| Sign-in | none |
+| Sign-in | none by default in this software, not confirmed here |
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
@@ -46,19 +46,19 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
 - The Libraries guide says work deposited in ThinkTech is openly accessible and can be cited by other scholars, and that depositing does not change copyright. ([official](https://guides.library.ttu.edu/open-access/thinktech))
-- TDL's June 2026 session notes say it went from 'whack-a-mole' blocking to scaling, then firewalls, then a browser challenge ('invisible CAPTCHA'). The parts seen name no sites and no way to be exempted. ([official](https://hosted-files.sched.co/tcdl2026/ed/Battlebots%20for%20Repositories%20BOAF%20Notes%20_%20TCDL%202026.pdf))
-- No published TDL rule was found on cloud addresses, request limits or use of the REST API. Its systems page describes Amazon hosting, with one server per repository, but no firewall or limit. ([not found](https://texasdigitallibrary.atlassian.net/wiki/spaces/DIGREP/pages/1002504285))
+- TDL's notes from a session in June 2026 say that it went from 'whack-a-mole' blocking to scaling, then firewalls, then a browser challenge ('invisible CAPTCHA'). The parts we saw name no sites and no way to be exempted. ([official](https://hosted-files.sched.co/tcdl2026/ed/Battlebots%20for%20Repositories%20BOAF%20Notes%20_%20TCDL%202026.pdf))
+- No published TDL rule was found on cloud addresses, request limits or use of the REST API. Its systems page describes Amazon hosting, with one server per repository, but no firewall or limit. ([where we looked](https://texasdigitallibrary.atlassian.net/wiki/spaces/DIGREP/pages/1002504285))
 - This host's robots.txt was not read. DSpace's default file asks all robots to stay off the /search pages and some listing pages. It has no rule for /server and no crawl delay. ([usual for this software, not confirmed here](https://github.com/DSpace/dspace-angular/blob/dspace-9.3/src/robots.txt.ejs))
 - TDL documents OAI-PMH as the way outside systems harvest these repositories and lists it as on by default. It gives lists and exact records but has no keyword search. ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/DIGREP/pages/997556504/Features+and+options))
-- Requests for access go to the TDL helpdesk, support@tdl.org, which says it answers within one business day. ([official](https://tdl.org/support/helpdesk/))
+- Requests for access go to TDL's help desk, support@tdl.org. The office is closed from 23 December 2026 to 1 January 2027, and the help desk is back on 4 January. ([official](https://tdl.org/))
 
 ## Still open
 
 - What was behind the hold of 21 December?
-- Does the Texas Digital Library's filter against robots cover this site?
+- The Texas Digital Library refused our request to Baylor's repository on 20 December (HTTP 403, [run 50592060929](https://github.com/Johnetordoff/osf-open/actions/runs/50592060929)). Does the same filter cover this site?
 
 ---
 

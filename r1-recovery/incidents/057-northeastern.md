@@ -4,20 +4,20 @@
 
 ## What failed
 
-- **No request to this repository is on record.** On 21 December the tracker listed the university for later ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
-- **21 December, 12:49 UTC: left for later** because the library plans a new version of the repository for July 2027 ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)).
+- **No request to this repository is on record.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+- **21 December, 12:49 UTC: left for later.** The tracker says that the public source code "alone is not live API authorization", and that a new version of the repository is planned, "tentatively July 2027" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)).
 
 ## Root cause
 
-The library does not let in programs that it has not approved. Its robots.txt closes the whole site to them, and its filter refuses or challenges them on every address, including the API. This comes from the library's own public source code. We sent nothing.
+The library does not let in programs that it has not approved. Its robots.txt closes the whole site to them, and its filter refuses or challenges them on almost every address, including the API. We read this in the library's own public source code. We sent nothing, so we have not seen the live site's rules.
 
-Confidence: high. To confirm: A written answer from the library.
+Confidence: medium. To confirm: A written answer from the library.
 
 ## Correction
 
 Send nothing without permission. Ask the library's repository team for access for a named read-only tool, and which public collection it may search.
 
-**Next step:** Ask the library's repository team for access.
+**Next step:** Ask the library's repository team, Library-Repository-Team@northeastern.edu, for access.
 
 ## Live check
 
@@ -47,21 +47,21 @@ Known public records:
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
 - robots.txt in the source: 'User-agent: *' then 'Disallow: /'. Only Googlebot, Slurp, bingbot, Baiduspider, archive.org_bot and (since 19 Dec 2026) Claude-User are let in, and even they are refused /catalog, facet links, creator lists and /cgi. A Finder is not on that list. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/robots.txt))
-- Refused outright with 403 'Forbidden': client names containing 'python' or 'openai'; requests with no cookie, no referring page and 'Accept: */*'; requests without browser headers from outside the United States; and requests from Google Cloud, Azure, Amazon, DigitalOcean, Oracle and many other hosting networks. Some of these rules skip clients that call themselves a bot, but robots.txt tells those same clients to stay out, so that is not permission. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
+- Refused outright with 403 'Forbidden': client names containing 'python' or 'openai'; requests with no cookie, no referring page and `Accept: */*`; requests without browser headers from outside the United States; and requests from Google Cloud, Azure, Amazon, DigitalOcean, Oracle and many other hosting networks. Some of these rules skip clients that call themselves a bot, but robots.txt tells those same clients to stay out, so that is not permission. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
 - Challenged: any other outside client that arrives without the site's cookie gets HTTP 418 and a Cloudflare browser check, or 503 when the site is busy. /api/ is not exempt; staff note that without an exception the check would 'answer every API call with the challenge page'. Three unanswered checks, each within an hour of the last, block that address for 24 hours. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
 - Let through: campus networks, signed-in users, and named partners (among them the University of Cape Town, added 11 Aug 2025 'for OAI consumption', Bielefeld and KAUST). The filter also lets through pages and files of single dataset records when load is low, though robots.txt still applies. Staff can add one address by hand. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
 - The Claude-User exception covers only Anthropic's own fetcher, checked by its published addresses and capped at one request every 2 seconds. It does not cover a Finder. ([its public source code](https://github.com/NEU-Libraries/cerberus/commit/e721b606d33225ac113a8f963b47fa5020e1abdd))
 - 'Advanced features include batch upload, file statistics, and access to the DRS API.' The same page gives Library-Repository-Team@northeastern.edu as the contact. So the library does offer API access, but no public terms or documentation were found. ([official](https://dsg.northeastern.edu/services/drs/))
-- The refusal page says the DRS is 'prioritizing traffic to users who are on campus, on the VPN or are logged in' and sends anyone who thinks it is an error to 'DRS Staff' at the library's repository team. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/429.html))
+- When the site is busy, it answers with status 503 and a page that says the DRS is 'prioritizing traffic to users who are on campus, on the VPN or are logged in'. The page sends anyone who thinks it is an error to 'DRS Staff' at the library's repository team. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/429.html))
 
 ## Still open
 
 - Will the library allow a named read-only tool? At what rate, and from which address?
 - Which public collection should it search? The API cannot search the whole repository at once.
-- Will the new version planned for July 2027 have a public API?
+- Will the new version have a public API? The tracker expects it "tentatively July 2027".
 
 ---
 

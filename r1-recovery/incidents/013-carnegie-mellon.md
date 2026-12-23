@@ -4,25 +4,28 @@
 
 ## What failed
 
-- **No request to this repository is on record.** On 21 December the tracker listed the university for later ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+- **No request to this repository is on record.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
+- **20 December: approved, not built.** The project's [product queue](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/institutional-finders/QUEUE.md#L21) lists KiltHub with the note "Confirm institutional Figshare scope".
 
 ## Root cause
 
-KiltHub was never tried. The project lacked one value: Figshare's number for Carnegie Mellon, 231. Without it, a search returns every institution's records, so the project used OpenAlex instead.
+KiltHub was never tried. The project lacked one value: Figshare's number for Carnegie Mellon, 231. Without it, a search returns every institution's records. No record says why the project used OpenAlex instead. A second question is still open: whether Figshare's terms allow a search tool for other people.
 
-Confidence: high. To confirm: One live search with number 231 in which every result is on kilthub.cmu.edu.
+Confidence: medium. To confirm: One live search with number 231 in which every result is on kilthub.cmu.edu.
 
 ## Correction
 
-The tool searches Carnegie Mellon's own section through Figshare's public API.
+The tool searches Carnegie Mellon's own section through Figshare's public API, the one that the project's general Figshare Finder already uses.
 
 Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
+**Next step:** Settle the question about Figshare's terms: the project owner decides, or we ask Figshare support and KiltHub, kilthub@andrew.cmu.edu.
+
 ## Live check
 
-Not run. This environment's network does not reach the site, so nothing was sent.
+Not run. Nothing was sent to this site yet.
 
-Known public records for the check:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
 - [TrajAir: A General Aviation Trajectory Dataset](https://doi.org/10.1184/R1/14866251), with the search "aviation trajectory"
 - [Insider Threat Test Dataset](https://doi.org/10.1184/R1/12841247), with the search "insider threat test dataset"
@@ -44,17 +47,17 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
-- API rate: 'We do not have automatic rate limiting in place... We recommend that clients use the API responsibly and do not make more than one request per second. We reserve the right to throttle or block requests if we detect abuse.'. ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/index.html))
+- API rate: 'We do not have automatic rate limiting in place... We recommend that clients use the API responsibly and do not make more than one request per second. We reserve the right to throttle or block requests if we detect abuse.' ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/index.html))
 - Figshare policy: public content 'can be bulk- downloaded or mined using the Figshare API, depending on the licenses the author published the content under' and needs no login. ([official](https://info.figshare.com/user-guide/figshare-policies/))
-- Figshare terms limit the service to 'personal, non-commercial research purposes', bar automated access unless 'expressly authorized by Figshare in advance in writing', and bar use 'in connection with any search functionality, or to otherwise power any products / apps / tools / systems, accessed by or on behalf of any other person'. ([official](https://figshare.com/terms))
+- Figshare's terms (last updated August 2025) bar automated means 'except those expressly authorized by Figshare in advance in writing'. They limit use to 'personal, non-commercial research purposes' and bar use 'in connection with any search functionality' for other people. That last wording was confirmed only in copies of the terms kept by other universities. The API guide and policy page invite API use, so the texts conflict. ([official](https://figshare.com/terms))
 - KiltHub's own terms allow 'personal, non-commercial educational purposes' and forbid interfering with the service. Its policy page says 'All bibliographic metadata in KiltHub is available open access'. ([official](https://guides.library.cmu.edu/kilthub/legal))
 - Web pages on figshare.com and kilthub.cmu.edu answered a plain request with HTTP 202 and an empty body in September 2026 (one developer's public notes). robots.txt was not found by search. ([outside source](https://github.com/developing-today/hardware-doc/blob/main/research/preprint-repositories/retrieval-notes.md))
 
 ## Still open
 
-- Do Figshare's terms allow a free tool that searches for other people? Its guide and policy invite such use, but the wording on search tools reads against it.
+- Do Figshare's terms allow a free tool that searches for other people? Its API guide and policy invite programs, but the terms bar automated use without written permission, and use for search tools. The same question applies to the project's general Figshare Finder.
 
 ---
 

@@ -4,11 +4,12 @@
 
 ## What failed
 
-- **No request for this university is on record.** Dryad was next in its queue: "Verify institution-scoped Dryad records; no unscoped duplication" ([queue](https://github.com/Johnetordoff/osf-open/blob/branding/framework-owl-20261220/institutional-finders/QUEUE.md)).
+- **No request for this university was on record before 23 December 2026.** In the project's queue of 20 December it is number 7 of 22: "Verify institution-scoped Dryad records; no unscoped duplication" ([queue](https://github.com/Johnetordoff/osf-open/blob/9a223d110ac9c2a80416379b64d98c0f648f7bde/institutional-finders/QUEUE.md#L13)).
+- **21 December: left for later.** The tracker put it last, with the condition "resolve known source holds first" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It names no hold.
 
 ## Root cause
 
-No Berkeley version of the Dryad tool was ever built. It waited for a sure way to keep results to Berkeley. Dryad itself is not the obstacle: the project's general Dryad Finder passed search and lookup on 23 December.
+No Berkeley version of the Dryad tool was ever built. It waited for a sure way to keep results to Berkeley. Dryad itself is not the obstacle: the project's general Dryad Finder passed search and lookup on 23 December ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549)). That run had no filter for a university.
 
 Confidence: medium. To confirm: One live search and one lookup limited to Berkeley.
 
@@ -20,9 +21,9 @@ Built: `uc_berkeley_research_data_search` and `uc_berkeley_research_data_record`
 
 ## Live check
 
-Not run. This environment's network does not reach the site, so nothing was sent.
+Not run. Nothing was sent to this site yet.
 
-Known public records for the check:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
 - [Forest manual snow water equivalent measurements at the Central Sierra Snow Laboratory](https://datadryad.org/dataset/doi:10.5061/dryad.51c59zws0), with the search "snow water equivalent Sierra"
 - [Wildfires increasingly threaten oil and gas wells in the western United States with disproportionate impacts on marginalized populations](https://datadryad.org/dataset/doi:10.6078/D1K12N), with the search "wildfires oil gas wells"
@@ -40,13 +41,13 @@ Known public records for the check:
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** Dryad serves many universities. Every search carries this university's identifier. A lookup succeeds only if an author of the dataset carries it too.
+**Keeping to this university.** Dryad serves many universities. Every search carries this university's identifier. A lookup succeeds only if an author of the dataset carries it too. So a result means "a Berkeley author", not "deposited by Berkeley".
 
-**Other sources.** eScholarship holds Berkeley's articles and theses, but offers programs a keyword search only. The Library Dataverse holds licensed data behind a sign-in, so it does not fit.
+**Other sources.** eScholarship holds Berkeley's articles and theses, but offers programs no title or full-text search. The Library Dataverse holds licensed data behind a sign-in, so it does not fit.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
 - "Anonymous users of the API are limited to 30 requests per minute, and are not allowed to download data files." ([its public source code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/public/openapi.yml#L8))
 - "Searches do not require authenticated access" ([its public source code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/documentation/apis/search.md#L9))
@@ -57,7 +58,7 @@ Pages outside GitHub were read through search results only, because this environ
 
 ## Still open
 
-- Is a dataset with a Berkeley author close enough to Berkeley's own collection?
+- Does the project owner accept data by Berkeley authors as Berkeley's own? The owner's queue of 20 December names this source, but on 21 December the project noted for Dryad: "Affiliation is not campus repository proof" ([tracker](https://github.com/Johnetordoff/osf-open/issues/112#issuecomment-7907895063)). If not, Berkeley needs another source.
 
 ---
 

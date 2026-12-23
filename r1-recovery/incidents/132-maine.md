@@ -1,65 +1,70 @@
 # 132 · University of Maine
 
-**Not built yet: needs one live look.** Specto, the university's repository since June 2026, publishes no open search for programs. The university's research data archive runs software with a documented one, but that software's standard robots.txt closes the site to programs.
+**Blocked: the library's search needs a login.** Specto has been the university's repository since June 2026. It is part of the library catalog. The catalog's search for programs answered our one request with HTTP 401, so it needs a login. No tool was built.
 
 ## What failed
 
-- **No request to this repository is on record.** A draft on another branch stopped because no address for the search was known ([draft](https://github.com/Johnetordoff/osf-open/blob/fb04291e8fe11d61d67793a735971594f5fcf660/institutional-finders/unqualified.json)).
+- **No request to the repository, Specto, was on record before 23 December 2026.** A draft on another branch stopped because two values that the catalog website's search needs, `tab` and `scope`, were not known ([draft](https://github.com/Johnetordoff/osf-open/blob/fb04291e8fe11d61d67793a735971594f5fcf660/institutional-finders/unqualified.json)).
+- **23 December, 19:59:58 UTC: no answer from the data archive.** We asked `dataverse.acg.maine.edu` for its robots.txt. Nothing came back within 30 seconds.
+- **23 December, 21:01:30 UTC: a login is needed.** We asked the library catalog's search for programs (SRU) for items of the repository's collection. It answered HTTP 401.
 
 ## Root cause
 
-The old repository, DigitalCommons@UMaine, closed in June 2026. Its successor, Specto, appears only inside the library catalogue, and no open search or feed address is published.
+The old repository, DigitalCommons@UMaine, closed in June 2026. Its successor, Specto, is part of the library catalog. The catalog has a search for programs (SRU), but the library keeps it behind a login. The university's older data archive did not answer at all, and the reason is not known.
 
-Confidence: high. To confirm: The library says whether Specto has an open feed.
+Confidence: high. Confirmed on 23 December 2026: the search answered HTTP 401.
 
 ## Correction
 
-Read the archive's robots.txt first, and stop if it closes the search address. If it is open, search the archive and label it as research data, never as Specto. Ask the library whether Specto has an open feed.
+Ask the library to open the search (SRU), or for a login that can only read. The tool that we built for Tulane then fits Maine too, with its own settings. It must leave out the campus newspaper, the yearbook and the archives, which are in the same collection. Never try to get around the login.
 
-**Next step:** Read the archive's robots.txt. The project owner decides whether the data archive can stand for the university.
+**Next step:** Ask the library, um.library.spc@maine.edu. The project owner decides whether the data archive could stand for the university instead.
 
 ## Live check
 
-Not run. This environment's network does not reach the site, so nothing was sent.
+- **23 December 2026, 19:59:58 UTC, one look.** Read the site's rules for programs before anything else. No answer.
+- **23 December 2026, 21:01:30 UTC, one look.** Ask whether the library's documented SRU search is open, inside the university's collection. HTTP 401.
+
+Every request and answer: [receipts/132.json](../receipts/132.json).
 
 Known public records:
 
-- [NESS-monthly](https://dataverse.acg.maine.edu/dvn/faces/study/StudyPage.xhtml?globalId=hdl:TEST/10301) (`hdl:TEST/10301`)
-- [Replication data for: Evaluating the impact of abrupt changes in forest policy and management practices on landscape dynamics: analysis of a Landsat image time series in the Atlantic Northern Forest](https://dataverse.acg.maine.edu/dvn/faces/study/StudyPage.xhtml?globalId=hdl:TEST/10115) (`hdl:TEST/10115`)
+- [How home and wild food procurement supports food security and well-being in the Northeastern US](https://maine.primo.exlibrisgroup.com/nde/fulldisplay?vid=01MAINE_INST:DigCol&docid=alma991048609824008681) (`10.60778/b2nq-sm23`)
 
 ## Repository and search
 
 | | |
 | --- | --- |
 | Official repository | [Specto, the University of Maine's institutional repository](https://maine.primo.exlibrisgroup.com/nde/collectionDiscovery?vid=01MAINE_INST:DigCol&collectionId=81521275480008681&lang=en) ([official](https://library.umaine.edu/new-institutional-repository/)) |
-| Searched instead | [Maine Dataverse Network](https://dataverse.acg.maine.edu/dvn/) |
-| Software | Data archive: Dataverse Network 3.6. Specto: Ex Libris Alma, shown in the Primo VE catalogue. ([official](http://dataverse.acg.maine.edu/dvn/dv/eep)) |
-| Search | `GET https://dataverse.acg.maine.edu/dvn/api/metadataSearch/title:{query}` ([usual for this software, not confirmed here](https://github.com/IQSS/dvn/blob/6a9cb81cd9e00d61033a48b2ead4c140b3559906/doc/sphinx/source/dataverse-api-main.rst)) |
-| Pages and total | none on the server: every hit comes in one answer, so the tool cuts the pages itself. Total: count the <study> elements inside <searchHits>. |
-| Exact record | `https://dataverse.acg.maine.edu/dvn/api/metadata/{id}?formatType=oai_dc` ([usual for this software, not confirmed here](https://github.com/IQSS/dvn/blob/6a9cb81cd9e00d61033a48b2ead4c140b3559906/doc/sphinx/source/dataverse-api-main.rst)) |
-| Public page | `https://dataverse.acg.maine.edu/dvn/faces/study/StudyPage.xhtml?globalId={id}` ([official](https://dataverse.acg.maine.edu/dvn/faces/study/StudyPage.xhtml?globalId=hdl%3ATEST%2F10301)) |
-| Sign-in | none |
+| Other source tried | [Maine Dataverse Network](https://dataverse.acg.maine.edu/dvn/) |
+| Software | Specto: Ex Libris Alma, shown in the Primo VE catalog. Data archive: Dataverse Network 3.6. ([official](http://dataverse.acg.maine.edu/dvn/dv/eep)) |
+| Search | `GET https://maine.alma.exlibrisgroup.com/view/sru/01MAINE_INST` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Pages and total | startRecord counts from 1. Total: numberOfRecords. |
+| Exact record | `https://maine.alma.exlibrisgroup.com/view/sru/01MAINE_INST` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Public page | `https://maine.primo.exlibrisgroup.com/nde/fulldisplay?vid=01MAINE_INST:DigCol&docid=alma{id}` ([official](https://api.datacite.org/dois/10.60778/b2nq-sm23)) |
+| Sign-in | required for the search |
 
-- This searches the data archive, not Specto. The makers' guide for this version documents it: no key for public studies, HTTPS only. We have not seen it answer on this host. Hits are ids only, for example <study ID="hdl:TEST/10301"/>, so read each title with the lookup. Join words with AND, as in title:(Landsat AND forest). Encode the query; it cannot hold a slash. No match gives an empty list, not an error. For Specto itself we found no SRU, OAI-PMH, tab or scope value.
-- Same guide. formatType is ddi (the default) or oai_dc, and a missing study gives 404. The title is dc:title, or titl in the DDI form. TEST is also the sample prefix in the makers' guide, so these ids look like local ones, not registered permanent links. The software also has an OAI-PMH service at /dvn/OAIHandler.
+- On 23 December 2026 it answered HTTP 401: it needs a login.
 
-**Keeping to this university.** The host dataverse.acg.maine.edu is run by the University of Maine, so the host is the scope. Accept only ids that start with hdl:TEST/, because this software can also list studies copied from other archives. Label the source "University of Maine research data archive", never Specto. Do not use 01MAINE_INST as a filter: every campus of the system shares it. In Specto only the DigCol view with collection 81521275480008681 points to UMaine.
+**Keeping to this university.** All campuses of the University of Maine System share one library code, 01MAINE_INST. So a tool must ask only for the University of Maine's own collection, number 81521275480008681. That collection also holds the campus newspaper, the yearbook and archives, which the tool must leave out.
 
-**Other sources.** Maine Policy Review is published by the university, but its host checks for robots, so we leave it alone.
+**Other sources.** The university's research data archive, `dataverse.acg.maine.edu`, could be another source. It had about 113 studies in July 2025, and the newest one that we saw is from October 2021. The tracker also named the journal Maine Policy Review as a candidate ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)). We sent nothing there.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
-- The robots file shipped with this software closes the whole site ("User-agent: * Disallow: /") and lists /dvn/api/ and /dvn/OAIHandler in commented-out lines. Maine's live file is unknown, though its pages do appear in web search. Read robots.txt first, and stop if it closes /dvn/api/. ([usual for this software, not confirmed here](https://github.com/IQSS/dvn/blob/6a9cb81cd9e00d61033a48b2ead4c140b3559906/tools/installer/dvninstall/robots.txt))
-- Data access is listed as open, with some data closed or restricted (re3data, edited July 2025). ([outside source](https://www.re3data.org/repository/r3d100012778))
-- Specto: Ex Libris calls the website's /primaws/rest/pub address an internal path, and limits how far guests can page, to "protect the system from automated attacks that manipulate the search-result navigation". The documented Primo Search API needs the library's key. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_%28English%29/030Primo_VE_User_Interface/Search_Limitations))
+- Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login, as this one does. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
+- Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))
+- The catalog website can show guests a CAPTCHA. Do not try to pass or avoid it. ([official](https://knowledge.exlibrisgroup.com/Primo/Release_Notes/002Primo_VE/2026/010Primo_VE_2026_Release_Notes?mon=All))
+- The data archive: the robots file shipped with its software closes the whole site. We could not read Maine's own file. ([usual for this software, not confirmed here](https://github.com/IQSS/dvn/blob/6a9cb81cd9e00d61033a48b2ead4c140b3559906/tools/installer/dvninstall/robots.txt))
+- The journal Maine Policy Review lets readers "crawl them for indexing". Its host met another project's script with a check for robots on 22 November 2026. ([official](https://journals.maine.edu/mpr/policies))
 
 ## Still open
 
-- Does the data archive still answer, and does its robots.txt allow the search address?
-- May the archive, with about 113 studies, stand for the university?
-- Does Specto have an open feed?
+- Would the library open the search to everyone, or give this project a login that can only read?
+- Which part of the collection holds theses and papers? It also holds the campus newspaper, the yearbook and archives ([library page](https://library.umaine.edu/new-institutional-repository/)).
+- Does the data archive still run, and may it stand for the university?
 
 ---
 

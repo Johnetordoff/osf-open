@@ -1,67 +1,71 @@
 # 095 · Tulane University
 
-**Blocked: needs the library's answer.** Tulane moved its collections into its library catalogue in 2024 and publishes no open search or harvesting address for them. No tool was built and no request was sent.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: a script builds the library's record pages in the browser, so a person has to open it. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 
-- **No request to this repository is on record.** A draft on another branch stopped because no address for the search was known ([draft](https://github.com/Johnetordoff/osf-open/blob/fb04291e8fe11d61d67793a735971594f5fcf660/institutional-finders/unqualified.json)).
+- **No request to this repository was on record before 23 December 2026.** A draft on another branch stopped because two values that the catalog website's search needs, `tab` and `scope`, were not known ([draft](https://github.com/Johnetordoff/osf-open/blob/fb04291e8fe11d61d67793a735971594f5fcf660/institutional-finders/unqualified.json)).
 
 ## Root cause
 
-Tulane closed its old site, which had an open harvesting feed, in July 2024. The collections now appear only inside its library catalogue, and no open search or feed address is published.
+Tulane closed its old site, which had an open harvesting feed, in July 2024. The collections are now in its library catalog. The project's draft aimed at the catalog's website, and two values were missing, so it never sent a request. The catalog's own search for programs (SRU) had not been tried. We found no Tulane page that mentions it, but it is open.
 
-Confidence: high. To confirm: Tulane says whether an open feed or search is switched on, and names the set.
+Confidence: high. Confirmed on 23 December 2026: the search answered without a login.
 
 ## Correction
 
-Ask Tulane's Digital Scholarship and Initiatives team whether OAI-PMH or SRU is switched on for the Digital Collections, and which set holds them. Do not use the catalogue website's own data address: its supplier calls it internal.
+The tool searches the Theses and Dissertations Archive through the library catalog's open search (SRU). Every request names that collection by its number, 81432617840006326. Tulane's [graduate school pages](https://catalog.tulane.edu/graduate-degrees-professional-programs/graduate-postdoctoral-studies/policies/) link to it by the same number.
 
-**Next step:** Tulane names an open address and set, then we build the tool and check it live.
+Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
+
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
-Not run. There is no supported search to test.
+- **23 December 2026, 21:01:10 UTC, one look.** Ask whether the library's documented SRU search is open, inside the theses collection. HTTP 200.
+- **23 December 2026, 21:03:23 UTC, one look.** See whether the public item page names the title in a form that a program can read. HTTP 200.
+- **23 December 2026, 21:11:44 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
-Known public records:
+Every request and answer: [receipts/095.json](../receipts/095.json).
 
-- [Louis Keppard Interview, 1961-01-19](https://library.search.tulane.edu/permalink/01TUL_INST/4h6sc4/alma9945523634906326) (`alma9945523634906326`)
-- [Mike De Lay Interview, 1958-09-02](https://library.search.tulane.edu/permalink/01TUL_INST/4h6sc4/alma9945523639706326) (`alma9945523639706326`)
+To finish it, a person opens [the public page](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) and compares its title with "Symbolic powers of ideals: From interpolation to rational extensions".
+
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+
+- [Symbolic powers of ideals: From interpolation to rational extensions](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326), with the search "symbolic powers ideals"
+- [On the Automorphism Group of Certain Types of Compact Semigroups](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945513014506326), with the search "automorphism group compact semigroups"
 
 ## Repository and search
 
 | | |
 | --- | --- |
 | Official repository | [Tulane University Digital Collections](https://library.search.tulane.edu/discovery/collectionDiscovery?vid=01TUL_INST:Tulane) ([official](https://libguides.tulane.edu/digital_accessibility/TUL_libraries)) |
-| Software | Ex Libris Alma Digital, shown in the Primo VE catalogue ([official](https://library.tulane.edu/news/tulane-university-libraries-elevates-digital-access-alma-digital-platform)) |
-| Search | `GET https://library.search.tulane.edu/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&query=alma.title={query}&startRecord={start}&maximumRecords={size}&recordSchema=mods` ([usual for this software, not confirmed here](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
-| Pages and total | startRecord counts from 1; maximumRecords is at most 50. Total: numberOfRecords. |
-| Exact record | `https://library.search.tulane.edu/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=={id}&recordSchema=mods` ([usual for this software, not confirmed here](https://knowledge.ag-software.clarivate.com/alma/en-us/Product_Documentation/Integrations_with_External_Systems/SRU_SRW_Search.html)) |
-| Public page | `https://library.search.tulane.edu/discovery/fulldisplay?docid=alma{id}&vid=01TUL_INST:Tulane` ([outside source](https://github.com/TheDaniel166/TZ-Research/blob/f705da65e14883b5789f2a1cde4082b76b337ae3/tools/mop284_build_summary.py)) |
-| Sign-in | not known |
+| Software | Ex Libris Alma Digital, shown in the Primo VE catalog ([official](https://library.tulane.edu/news/tulane-university-libraries-elevates-digital-access-alma-digital-platform)) |
+| Search | `GET https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=5&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22symbolic%20powers%20ideals%22` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Exact record | `GET https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9945843276606326` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Public page | `https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma{id}` ([outside source](https://github.com/TheDaniel166/TZ-Research/blob/f705da65e14883b5789f2a1cde4082b76b337ae3/tools/mop284_build_summary.py)) |
+| Sign-in | none |
 
-- No working public search was found. This is Ex Libris's documented address form, but nothing shows it is on at Tulane, and it would cover the whole library catalogue. Alma OAI-PMH with a set for Digital Collections would fit better; no address or set name is published. The Primo Search API needs Tulane's key. The project's draft calls /primaws/rest/pub/pnxs, which Ex Libris calls an internal path.
-- Works only if SRU is switched on. The library says each item page has a "Staff View" link to its MODS record, but the address behind that link is not published.
+The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** 01TUL_INST belongs to Tulane alone. But the view Tulane also lists the whole library catalogue and outside articles (scope MyInst_and_CI). Keep only records that have a digital copy in Alma Digital, or use an OAI-PMH set that Tulane makes for Digital Collections. Apply the same test to a looked-up record. Reject ids that start with cdi_, which are outside articles.
+**Keeping to this university.** The catalog covers everything that the library owns. Every request names the library's own collection of this university's theses. A lookup succeeds only if that collection holds the record, the library shows it to the public, and it has the number that was asked for.
 
-**Other sources.** Tulane's journals are a separate service. The Louisiana Digital Library copies Tulane's records, but it is an index, so a pass there would not count.
+**Other sources.** The Louisiana Digital Library copies Tulane's records, so a pass there would not count as Tulane's own. The university's journals are a separate service. We used neither.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment cannot open them.
+Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
-- "All users have direct access to MODS (metadata object description schema) via the "Staff View" link in the record for each item." For whole collections: "available upon request. Please contact Digital Scholarship and Initiatives". ([official](https://libguides.tulane.edu/digital_collections/data))
-- Ex Libris calls /primaws/rest/pub an internal path. It is made for the website, not for outside programs. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))
-- Primo VE limits how far guests can page, to "protect the system from automated attacks that manipulate the search-result navigation"; after that it asks for sign-in or a reCaptcha. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_%28English%29/030Primo_VE_User_Interface/Search_Limitations))
-- On 18 November 2026 a public log met a Cloudflare check on library.tulane.edu, the main library site. A record page on library.search.tulane.edu was read in the same browser session. ([outside source](https://github.com/TheDaniel166/TZ-Research/blob/f705da65e14883b5789f2a1cde4082b76b337ae3/tools/mop284_build_summary.py))
-- Normal for the software: Primo VE makes a robots file that welcomes crawlers and links to a site map, siteindex.xml. A site map lists records but cannot search. ([usual for this software, not confirmed here](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_%28English%29/110Publishing_for_Primo_VE/Configuring_Sitemap_Files_for_Primo_VE))
-- A hint, not proof: on 30 October 2026 a public list of library catalogue servers dropped Tulane's Alma server (tulane.alma.exlibrisgroup.com, Z39.50, a separate service) because it "did not answer the panel's test". The list says nothing about SRU or OAI-PMH. ([outside source](https://github.com/PauloFBaldiFH/koha.nexus/blob/620735bbbfbb1260040d7960a7cb85bb771ce939/panel/kei_panel/data/z3950_direct.json))
-- Tulane's own robots file and rate limits were not found. ([not found](https://library.search.tulane.edu/))
+- Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
+- The library gives out whole collections of catalog entries on request, and shows one entry at a time to everyone through its "Staff View" link. ([official](https://libguides.tulane.edu/digital_collections/data))
+- The full text of a graduate thesis can stay closed for 6 or 12 months. The tool shows only the entry and its link. ([official](https://libguides.tulane.edu/digital_policy/ETD))
+- Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))
+- The catalog website can show guests a CAPTCHA. Do not try to pass or avoid it. ([official](https://knowledge.exlibrisgroup.com/Primo/Release_Notes/002Primo_VE/2026/010Primo_VE_2026_Release_Notes?mon=All))
 
 ## Still open
 
-- Is an open feed or search switched on? On which address, and for which set?
-- Would the project owner accept the university's journals instead?
+- Does the library welcome a small public search tool here? The supplier describes this search as a service for other library systems. We have not asked.
+- Should the tool also cover the senior theses? They are a separate collection, and we do not know its number.
 
 ---
 

@@ -302,6 +302,7 @@
     "library": "01UT_DALLAS",
     "within": "alma.iepa_pid==61266513520001421",
     "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
+    "interval": 10000,
     "note": "This covers the theses in the library catalog, not the other collections of the Digital Repository.",
     "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
     "samples": [
@@ -374,6 +375,7 @@
     "library": "01TUL_INST",
     "within": "alma.mms_memberOfDeep=\"81432617840006326\"",
     "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
+    "interval": 10000,
     "note": "This covers the theses in the library catalog, not Tulane's other digital collections.",
     "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
     "samples": [
@@ -420,6 +422,7 @@
     "kind": "escholarship",
     "unit": "ucsf",
     "interval": 61000,
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
         "query": "social determinants of health, nursing students",
@@ -442,6 +445,7 @@
     "kind": "escholarship",
     "unit": "ucsb",
     "interval": 61000,
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
         "query": "dark triad",
@@ -464,6 +468,7 @@
     "kind": "escholarship",
     "unit": "ucsc",
     "interval": 61000,
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
         "query": "vector-borne disease, thermal response",
