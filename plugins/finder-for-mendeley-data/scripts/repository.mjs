@@ -38,7 +38,7 @@ export function searchPage({rows, parse, total}, page, limit) {
   return {page, limit, count:records.length, records, omittedCount, warnings, reportedTotal, hasMore};
 }
 
-function createClient({origin, key, interval = 1100, timeout = 20000}) {
+function createClient({origin, key, interval = 1100, timeout = 30000}) {
   let nextSlot = 0, pauseUntil = 0;
   function checkLimit() {
     if (Date.now() < pauseUntil) throw new Error('busy');

@@ -218,8 +218,8 @@ def match(data, case, *, exact=False, expected=None):
 
 
 # These sites serve many Finders and refuse calls that arrive too close together.
-SITE_PAUSE = {"regional-research-finders.johnetordoff.chatgpt.site": 6,
-              "r1-repository-mcp-finders.johnetordoff.chatgpt.site": 6}
+SITE_PAUSE = {"regional-research-finders.johnetordoff.chatgpt.site": 20,
+              "r1-repository-mcp-finders.johnetordoff.chatgpt.site": 20}
 
 
 class Site:

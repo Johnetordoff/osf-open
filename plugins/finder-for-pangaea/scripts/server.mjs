@@ -8,6 +8,5 @@ await serveDataCite({
   prefix: '10.1594',
   pattern: /^10\.1594\/pangaea\.\d{1,12}$/i,
   canonical: doi => doi.toUpperCase(),
-  titleOnly: true,
-  timeout: 18000
+  titleOnly: true
 });

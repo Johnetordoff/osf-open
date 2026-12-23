@@ -169,12 +169,12 @@ class FinderChecks(unittest.TestCase):
     def test_shared_sites_are_spaced(self):
         hosts = {c["url"].split("/")[2] for c in cases.values() if c["group"] in ("regional", "repositories")}
         self.assertEqual(hosts, set(fs["SITE_PAUSE"]))
-        site = fs["Site"](6)
+        site = fs["Site"](20)
         send = lambda msg: {"jsonrpc": "2.0", "id": 4, "result": {"structuredContent": {"records": []}}}
         with patch("time.sleep") as sleep, patch("time.monotonic", return_value=100):
             site.call(send, 4, "search", {})
             site.call(send, 4, "lookup", {})
-        self.assertEqual([c.args[0] for c in sleep.call_args_list], [0, 6])
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [0, 20])
 
     def test_failures_name_a_fixed_cause_only(self):
         for text, code in (("private OSF API returned HTTP 500; x", "source_http_500"),

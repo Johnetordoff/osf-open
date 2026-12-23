@@ -242,7 +242,9 @@ class Finder:
             j=self.get(endpoint,{'search':q,'maxRows':limit,'maxPers':12,'lang':locale,'field':'id,link,titles,publication_year,persons,persons_stat'})
             docs=j['docs'];total=j.get('numFound')
         else:
-            j=self.get(endpoint,{'q':q,'format':'json','limit':limit})
+            # LUP reads q as CQL and rejects several bare words with HTTP 400.
+            words=' and '.join('"'+w+'"' for w in q.split())
+            j=self.get(endpoint,{'q':words,'format':'json','limit':limit})
             docs=j['hits'];total=j.get('total')
         rows=[]; skipped=0
         for d in docs[:limit]:

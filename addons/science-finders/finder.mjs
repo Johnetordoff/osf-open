@@ -68,8 +68,7 @@ export const profiles=Object.freeze({
     searchURL:(q,n,p)=>queryURL(NASA_BASE,{keyword:q,page_size:n,page_num:p}),
     recordURL:id=>queryURL(NASA_BASE,{concept_id:id,page_size:1}),
     rows:d=>array(d?.feed?.entry),map:nasaRow,help:'CMR collection concept ID (C…-PROVIDER)'},
-  sciencebase:{title:'USGS ScienceBase',timeout:30000, // Public searches can take 12 seconds.
-    origin:new URL(USGS_BASE).origin,pattern:USGS,
+  sciencebase:{title:'USGS ScienceBase',origin:new URL(USGS_BASE).origin,pattern:USGS,
     searchURL:(q,n,p)=>queryURL(USGS_BASE+'/items',{q,format:'json',max:n,offset:(p-1)*n}),
     recordURL:id=>queryURL(USGS_BASE+'/item/'+id,{format:'json'}),
     rows:d=>array(d?.items),recordRows:d=>plain(d)?[d]:array(d),map:usgsRow,help:'24-character lowercase hexadecimal ScienceBase item ID'},
@@ -165,7 +164,8 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
       if(stamp<pause)throw new Error('busy');
     }
     next=stamp+1100;
-    let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(profile.timeout||12000)});}
+    // DataCite and ScienceBase searches can take 12 to 20 seconds.
+    let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(30000)});}
     catch{throw new Error('network');}
     if(r.status===429||r.status===503){
       const raw=r.headers.get('Retry-After')?.trim()||'';

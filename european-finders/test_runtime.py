@@ -51,6 +51,13 @@ class Tests(unittest.TestCase):
             opener.return_value.open.return_value.__enter__.return_value.read.side_effect=IncompleteRead(b'')
             r=rpc(Finder('freiburg'),{'id':1,'method':'tools/call','params':{'name':'freiburg_search','arguments':{'query':'climate'}}})
             self.assertTrue(r['result']['isError']);self.assertIn('network',r['result']['content'][0]['text'])
+    def test_lund_joins_several_words_as_a_valid_query(self):
+        sent=[]
+        def capture(url,params,xml):
+            sent.append(params['q']);return b'{"hits":[],"total":0}'
+        for query in ['climate change','klimat',"women's  health"]:
+            self.assertNotIn('error',Finder('lund',transport=capture).invoke('search',{'query':query}))
+        self.assertEqual(sent,['"climate" and "change"','"klimat"','"women\'s" and "health"'])
     def test_one_malformed_record_keeps_its_neighbours(self):
         good={'id':1,'titles':[{'value':'Good'}]};bad={'id':2,'titles':[{'value':'Bad'}],'publication_year':None}
         data=Finder('freiburg',transport=lambda *_:json.dumps({'docs':[good,bad]}).encode()).invoke('search',{'query':'climate'})['data']
