@@ -16,6 +16,7 @@ import threading
 import time
 import unicodedata
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 HERE = Path(__file__).resolve().parent
@@ -123,6 +124,21 @@ def limited(data):
         str(data.get("message", "")), re.I)
 
 
+def cause(text):
+    """Map a tool's own error text to a fixed code. Never copy the text itself."""
+    text = text if isinstance(text, str) else ""
+    status = re.search(r"\bHTTP ([45][0-9]{2})\b", text)
+    if status:
+        return "source_http_" + status[1]
+    for code, pattern in (("source_redirected", "redirect"), ("source_timeout", "timeout|timed out"),
+                          ("source_offline", "search is not available"),
+                          ("source_unreachable", "could not connect|endpoint unavailable|service is unavailable"),
+                          ("record_unavailable", "could not be (?:confirmed|verified)")):
+        if re.search(pattern, text, re.I):
+            return code
+    return "tool_error"
+
+
 def decode(result):
     data = result.get("structuredContent")
     if data is None:
@@ -131,7 +147,7 @@ def decode(result):
         value = parts[0].get("text")
         if result.get("isError") and (limited({"message": value}) or limited(result)):
             raise Problem("cooldown", (result.get("_meta") or {}).get("retryAfterSeconds"))
-        require(not result.get("isError"), "tool_error")
+        require(not result.get("isError"), cause(value))
         data = json.loads(value)
     require(isinstance(data, dict))
     if limited(data) or limited(result):
@@ -201,6 +217,46 @@ def match(data, case, *, exact=False, expected=None):
     return value
 
 
+# These sites serve many Finders and refuse calls that arrive too close together.
+SITE_PAUSE = {"regional-research-finders.johnetordoff.chatgpt.site": 6,
+              "r1-repository-mcp-finders.johnetordoff.chatgpt.site": 6}
+
+
+class Site:
+    """Pace calls to one shared Finder site, whichever upstream each call uses."""
+    def __init__(self, pause):
+        self.lock = threading.Lock()
+        self.pause = pause
+        self.next_at = 0
+        self.stopped = False
+
+    def call(self, send, n, name, arguments):
+        with self.lock:
+            if self.stopped:
+                raise Problem("site_cooldown")
+            time.sleep(max(0, self.next_at - time.monotonic()))
+            try:
+                return decode(rpc(send, n, "tools/call", name=name, arguments=arguments))
+            except Problem as problem:
+                if problem.code != "cooldown" or problem.until:
+                    raise
+                # No upstream deadline was passed on. Stop this site, not every
+                # other Finder that happens to use the same upstream.
+                self.stopped = True
+                raise Problem("site_cooldown") from None
+            finally:
+                self.next_at = time.monotonic() + self.pause
+
+
+class Direct:
+    """A Finder with its own site or a local process."""
+    stopped = False
+
+    @staticmethod
+    def call(send, n, name, arguments):
+        return decode(rpc(send, n, "tools/call", name=name, arguments=arguments))
+
+
 class Budget:
     """Serialize tool calls per upstream, even across different Finder hosts."""
     def __init__(self, provider):
@@ -217,15 +273,14 @@ class Budget:
         if self.stopped:
             raise Problem("reserved", self.stopped.until)
 
-    def call(self, send, n, name, arguments):
+    def call(self, send, n, name, arguments, site=Direct):
         with self.lock:
             self.check()
             time.sleep(max(0, self.next_at - time.monotonic()))
             if self.remaining is not None:
                 self.remaining -= 1
             try:
-                result = rpc(send, n, "tools/call", name=name, arguments=arguments)
-                return decode(result)
+                return site.call(send, n, name, arguments)
             except Problem as problem:
                 if problem.code == "cooldown":
                     self.stopped = problem
@@ -234,7 +289,7 @@ class Budget:
                 self.next_at = time.monotonic() + self.pause
 
 
-def verify(case, send, budget, report):
+def verify(case, send, budget, report, site=Direct):
     report["stage"] = "initialize"
     hello = rpc(send, 1, "initialize", protocolVersion=PROTOCOL, capabilities={},
                 clientInfo={"name": "Finder healthcheck", "version": "1.0"})
@@ -253,13 +308,13 @@ def verify(case, send, budget, report):
         hints = found[0].get("annotations", {})
         require(hints.get("readOnlyHint") is True and not hints.get("destructiveHint"), "unsafe_tool")
     report["stage"] = "search"
-    result = budget.call(send, 4, case["search"], case["args"])
+    result = budget.call(send, 4, case["search"], case["args"], site)
     hit = match(result, case)
     report["stage"] = "lookup"
     args = dict(case["lookup_args"])
     if args.get("id") == "{id}":
         args["id"] = hit[0]
-    details = budget.call(send, 5, case["lookup"], args)
+    details = budget.call(send, 5, case["lookup"], args, site)
     match(details, case, exact=True, expected=hit)
     report.update(status="pass", stage="complete")
 
@@ -342,13 +397,13 @@ def select(cases, selectors):
     return list(chosen.values())
 
 
-def check(case, budget, access):
+def check(case, budget, access, site=Direct):
     # A provider with an hourly allowance must reserve both calls together.
     with budget.pair:
-        return check_one(case, budget, access)
+        return check_one(case, budget, access, site)
 
 
-def check_one(case, budget, access):
+def check_one(case, budget, access, site=Direct):
     started = time.monotonic()
     group = case["group"]
     report = dict(key=case["key"], group=group, stage="preflight", status="fail")
@@ -365,21 +420,25 @@ def check_one(case, budget, access):
         budget.check()
         if budget.remaining == 1:
             raise Problem("reserved")
+        if site.stopped:
+            raise Problem("site_cooldown")
         if group == "local":
             with local(case["stdio"]) as send:
-                verify(case, send, budget, report)
+                verify(case, send, budget, report, site)
         else:
             if group == "connected":
                 site = case["site"]
                 send = Remote(f"https://{site}.johnetordoff.chatgpt.site/mcp", access[site])
             else:
                 send = Remote(case["url"])
-            verify(case, send, budget, report)
+            verify(case, send, budget, report, site)
     except Problem as problem:
         report["reason"] = problem.code
         if problem.code in ("cooldown", "reserved"):
             if not budget.stopped:
                 budget.stopped = problem
+            report["status"] = "deferred"
+        elif problem.code == "site_cooldown":
             report["status"] = "deferred"
         if problem.until:
             report["retry_not_before"] = problem.until
@@ -393,6 +452,7 @@ def check_one(case, budget, access):
 
 def run(cases, access):
     budgets = {c["provider"]: Budget(c["provider"]) for c in cases}
+    sites = {host: Site(pause) for host, pause in SITE_PAUSE.items()}
     # Rotate the five OpenAIRE cases when a sweep cannot fit in the hourly budget.
     ordered = list(cases)
     indexes = [i for i, c in enumerate(cases) if c["provider"] == "openaire"]
@@ -402,7 +462,8 @@ def run(cases, access):
             ordered[i] = cases[j]
     results = []
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = [pool.submit(check, c, budgets[c["provider"]], access) for c in ordered]
+        futures = [pool.submit(check, c, budgets[c["provider"]], access,
+                               sites.get(urlsplit(c.get("url", "")).netloc, Direct)) for c in ordered]
         for job in as_completed(futures):
             row = job.result()
             results.append(row)

@@ -38,7 +38,7 @@ export function searchPage({rows, parse, total}, page, limit) {
   return {page, limit, count:records.length, records, omittedCount, warnings, reportedTotal, hasMore};
 }
 
-function createClient({origin, key, interval = 1100, timeout = 12000}) {
+function createClient({origin, key, interval = 1100, timeout = 20000}) {
   let nextSlot = 0, pauseUntil = 0;
   function checkLimit() {
     if (Date.now() < pauseUntil) throw new Error('busy');
@@ -118,7 +118,8 @@ function repositoryTools({key, name, idHelp, searchBy = 'by public keywords'}) {
 function errorHandler({idHelp, name}) {
   const messages = {
     network: 'Could not connect to the repository. Check service availability and try later.',
-    redirect: 'The repository redirected the lookup. No redirect was followed.',
+    redirect: 'The repository redirected the lookup, often a sign of maintenance. No redirect was followed. Check the repository website and try later.',
+    offline: 'The repository search is not available right now. This is not an empty result. Check the repository website and try later.',
     format: 'The repository did not return readable JSON. Try later.',
     busy: 'Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.',
     privateQuery: 'Use public keywords without credentials, email addresses or URLs. Use the record tool for identifiers.',
@@ -153,7 +154,10 @@ export function repositoryOptions(provider) {
       const {limit = 5, page = 1} = args;
       const query = args.query.trim();
       if (privateQuery(query)) throw new Error('privateQuery');
-      const response = await search(requestJSON, query, limit, page);
+      let response;
+      try { response = await search(requestJSON, query, limit, page); }
+      // A missing search service is an outage, not an unknown record identifier.
+      catch (error) { throw error.message === 'unavailable' ? new Error('offline') : error; }
       return {repository: name, ...searchPage(response, page, limit)};
     }
     if (operation === 'compare') {

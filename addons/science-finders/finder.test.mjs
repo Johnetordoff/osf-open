@@ -200,3 +200,13 @@ test('NASA and USGS omit scripts and credential-shaped response metadata',()=>{
   assert.equal(record.summary,null);
   assert.equal(profiles.sciencebase.map({...rows.sciencebase,summary:'<style>hidden</style>',body:'Visible text'}).summary,'Visible text');
 });
+
+test('ScienceBase allows for its slow public search',async t=>{
+  const waits=[];
+  t.mock.method(AbortSignal,'timeout',ms=>{waits.push(ms);return new AbortController().signal;});
+  for(const key of ['sciencebase','osti']){
+    const app=createFinder(key,{fetcher:async()=>Response.json(key==='osti'?[]:{items:[]})});
+    assert.equal((await app.call(key+'_search',{query:'coast'})).isError,undefined);
+  }
+  assert.deepEqual(waits,[30000,12000]);
+});
