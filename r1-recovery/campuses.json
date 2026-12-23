@@ -425,6 +425,7 @@
     "kind": "dryad",
     "ror": "https://ror.org/01an7q238",
     "interval": 5000,
+    "hold": "Dryad refused the first search of this check with HTTP 403 on 23 December 2026. Its public rules block internet addresses, so the shared address of the test environment is the likely cause. The project owner decides about another try.",
     "samples": [
       {
         "query": "snow water equivalent Sierra",

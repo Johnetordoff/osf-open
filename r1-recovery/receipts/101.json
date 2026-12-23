@@ -29,5 +29,41 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "101",
+    "school": "UC Berkeley",
+    "repository": "Dryad data with a UC Berkeley author",
+    "finder": "uc_berkeley_research_data",
+    "fingerprint": "8596262f34e52fb4",
+    "commit": "871cf12510154683e9be98b76ef8bdead5eee5d2",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:15:09Z",
+    "finished_utc": "2026-12-23T22:15:09Z",
+    "stopped": "search: HTTP 403. The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:15:09Z",
+        "host": "datadryad.org",
+        "method": "GET",
+        "url": "https://datadryad.org/api/v2/search?q=snow+water+equivalent+sierra&affiliation=https%3A%2F%2Fror.org%2F01an7q238&per_page=10&page=1",
+        "status": 403,
+        "type": "text/plain",
+        "ms": 360,
+        "headers": {
+          "server": "Apache/2.4.72 (Amazon Linux) OpenSSL/3.5.8"
+        },
+        "rest_until": "2026-12-23T23:15:10Z"
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]
