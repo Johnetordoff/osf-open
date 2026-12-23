@@ -1,4 +1,4 @@
-import json, re, subprocess, tempfile, unittest
+import json, re, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from build import ROOT, PROFILES, build
 
@@ -17,7 +17,7 @@ class Candidates(unittest.TestCase):
                     self.assertEqual(manifest["name"],p["slug"])
                     self.assertLessEqual(len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"]),30)
                     config=json.loads((root/"mcp.json").read_text())
-                    self.assertEqual(config["mcpServers"][p["slug"]]["command"],"node")
+                    self.assertEqual(config["mcpServers"][p["slug"]]["command"],"python3")
                     search=p["key"]+"_search"
                     fetch=p["key"]+"_record"
                     record=("abcde-fghij" if p["kind"]=="invenio" else ("10.60600/YU/TEST01" if key=="yale-dataverse" else "10.25346/S6/TEST01"))
@@ -26,7 +26,7 @@ class Candidates(unittest.TestCase):
                     args=rpc(1,"initialize",protocolVersion="2025-06-18")+rpc(2,"tools/list")
                     for i,name,a in [(3,search,{"query":"climate","limit":1}),(4,fetch,{"id":record}),(5,fetch,{"id":"https://evil.example/private"}),(6,search,{"query":"api_key: secret"}),(7,"delete",{}),(8,fetch,{"id":mismatch}),(9,fetch,{"id":draft})]:
                         args+=rpc(i,"tools/call",name=name,arguments=a)
-                    out=subprocess.run(["node","--import",str(ROOT/"fixture.mjs"),"scripts/server.mjs"],cwd=root,input=args,text=True,capture_output=True,check=True,timeout=15)
+                    out=subprocess.run([sys.executable,"-I","-B",str(ROOT/"fixture.py"),"runtime.py"],cwd=root,input=args,text=True,capture_output=True,check=True,timeout=15)
                     rows={r["id"]:r for r in map(json.loads,out.stdout.splitlines())}
                     self.assertEqual(rows[1]["result"]["serverInfo"]["version"],"0.1.0")
                     self.assertEqual({t["name"] for t in rows[2]["result"]["tools"]},{search,fetch})
@@ -71,7 +71,7 @@ class Candidates(unittest.TestCase):
                         for i, (op, args) in enumerate(calls))
         with tempfile.TemporaryDirectory() as tmp:
             build(tmp)
-            run = subprocess.run(["node", "--import", str(ROOT / "fixture.mjs"), "scripts/server.mjs"],
+            run = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "fixture.py"), "runtime.py"],
                                  cwd=Path(tmp)/p["slug"], input=lines, text=True, capture_output=True,
                                  timeout=12, check=True)
         self.assertEqual(run.stderr.strip(), f"fixture_requests={requests}")
