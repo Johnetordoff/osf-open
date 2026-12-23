@@ -1,6 +1,6 @@
 # 013 · Carnegie Mellon University
 
-**Built, not checked live.** The tool for KiltHub is built and passes its offline tests. On 23 December 2026 the live check of an earlier version failed. The tool sent its words without naming a field, and Figshare listed ten unrelated papers. Now it names the field for each word, as Figshare's guide asks. One separate search showed that this finds the known record. The present version has not run live yet.
+**Built, not confirmed live.** The tool for KiltHub is built and passes its offline tests. On 23 December 2026 the live check of an earlier version failed. The tool sent its words without naming a field, and Figshare listed ten unrelated papers. Now it names the field for each word, as Figshare's guide asks. One separate search showed that this finds the known record. The present version has not run live yet.
 
 ## What failed
 

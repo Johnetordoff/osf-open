@@ -59,8 +59,8 @@ We have asked nobody yet. Each incident file has the question, and the contact w
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the first live check | 013, 039, 109, 110 |
-| We | Run the live check again, because the tool has changed since | 022, 089, 095, 108, 133, 171 |
+| We | Run the first live check | 039, 109, 110 |
+| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108, 133, 171 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
