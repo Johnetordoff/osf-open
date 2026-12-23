@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-monell",
+  "version": "0.1.0",
+  "description": "Search PubMed articles by Monell Chemical Senses Center authors on taste and smell, and check an exact PubMed ID. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-monell",
+  "keywords": [
+    "Monell",
+    "taste",
+    "smell",
+    "olfaction",
+    "PubMed"
+  ]
+}

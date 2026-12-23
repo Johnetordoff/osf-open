@@ -264,3 +264,43 @@ finder-for-bls	chart	#9E1B24	#0B2A5B	BLS
 scientific-paper-translator	translate	#244F45	#D9A21B	TRANSLATE
 american-research	flask	#0B2A5B	#C01A1A	AMERICAN RESEARCH
 us-government-funded-research	capitol	#0B2A5B	#C01A1A	US FUNDED
+finder-for-chop-dataverse	sun	#0B5CA8	#E57B16	CHOP
+finder-for-gsk	flask	#B4500F	#6D7278	GSK
+finder-for-internet-archive	box	#1F1F1F	#D9A21B	INTERNET ARCHIVE
+finder-for-monell	flower	#5A3A82	#D9A21B	MONELL
+finder-for-msk-cbioportal	chart	#0B3A7E	#E0567A	cBioPortal
+finder-for-regeneron	hive	#0B4C80	#18A3AC	REGENERON
+finder-for-wistar	helix	#8A1538	#18A3AC	WISTAR
+finder-for-biogen	neuron	#0B5CA8	#5E9732	BIOGEN
+finder-for-boston-childrens-geo	star	#0B5C9E	#E0567A	BCH GEO
+finder-for-broad-depmap	network	#5A3A82	#E57B16	DEPMAP
+finder-for-broad-single-cell	contour	#0B6A5C	#E0567A	SINGLE CELL
+finder-for-cshl	ship	#0B4C80	#D9601A	COLD SPRING HARBOR
+finder-for-dana-farber-geo	helix	#B4500F	#0B5A6B	DANA-FARBER
+finder-for-nygc	skyline	#0B3A66	#18A3AC	NY GENOME CENTER
+finder-for-rockefeller	lamp	#0B2A5B	#D9A21B	ROCKEFELLER
+finder-for-whitehead-geo	cube	#3A3F8F	#18A3AC	WHITEHEAD
+finder-for-retractions	bell	#B3202C	#D9A21B	RETRACTIONS
+finder-for-missing-data-code	folders	#0B4C80	#E57B16	DATA & CODE
+finder-for-negative-results	chart	#5B6770	#B3202C	NULL RESULTS
+finder-for-replications	layers	#3A3F8F	#18A3AC	REPLICATIONS
+finder-for-research-conflicts	network	#8A1538	#6D7278	CONFLICTS
+finder-for-research-continuity	anchor	#0B5C7A	#D9A21B	CONTINUITY
+finder-for-research-funding	key	#2E6E60	#D9A21B	FUNDING
+finder-for-reuse-rights	document	#5A3A82	#D9A21B	REUSE RIGHTS
+finder-for-study-families	oak	#3F7A2B	#8A5A2B	STUDY FAMILIES
+court-atlas	compass	#1F2F5C	#C0392B	COURT ATLAS
+finder-for-us-federal-courts	columns	#1F2F5C	#D9A21B	FEDERAL COURTS
+finder-for-us-state-courts	pin	#1F2F5C	#D9A21B	STATE COURTS
+finder-for-us-specialty-courts	star	#1F2F5C	#C0392B	SPECIALIZED COURTS
+finder-for-us-court-federal-scotus	columns	#6E1A2F	#B8975A	SUPREME COURT
+finder-for-us-court-govinfo-ca2	skyline	#1F2F5C	#B8975A	SECOND CIRCUIT
+scientific-paper-translator-es	translate	#B3202C	#D9A21B	SPANISH
+scientific-paper-translator-bn	translate	#0A6245	#C0392B	BENGALI
+scientific-paper-translator-sw	translate	#0B5C7A	#3F7A2B	SWAHILI
+slaveholder-records	book	#5E3A1F	#B8975A	SLAVEHOLDER RECORDS
+slaveholder-records-south	feather	#5E3A1F	#B8975A	SOUTHERN RECORDS
+slaveholder-records-maryland	document	#5E3A1F	#B8975A	MARYLAND RECORDS
+methodical-paper-review	document	#244F45	#C0392B	PAPER REVIEW
+osf-open-editor	gear	#1F4E79	#5AA0DC	OSF EDITOR
+editor-publisher-for-internet-archive	box	#244F45	#E57B16	ARCHIVE EDITOR

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "federal:scotus",
+    "group": "federal",
+    "kind": "supreme",
+    "name": "Supreme Court of the United States",
+    "region": "Nationwide",
+    "circuit": "",
+    "source_url": "https://www.supremecourt.gov/opinions/slipopinion",
+    "evidence_url": "https://www.supremecourt.gov/opinions/opinions.aspx",
+    "access": "Public opinion tables and PDFs",
+    "technical_route": "Term-indexed HTML/PDF; GovInfo USREPORTS for published historical opinions. Preserve revised slip opinions.",
+    "lookup_key": "Term + docket + document version",
+    "priority": "first",
+    "govinfo_code": "",
+    "rss_index_listed": "",
+    "status": "documentation_only",
+    "live_qa": "not_run",
+    "notes": "Orders, pending dockets, and historical bound reports have separate coverage."
+  }
+]
