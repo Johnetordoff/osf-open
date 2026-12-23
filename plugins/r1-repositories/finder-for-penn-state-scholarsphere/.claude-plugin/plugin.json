@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-penn-state-scholarsphere",
+  "version": "0.1.0",
+  "description": "Search ScholarSphere at Pennsylvania State University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "ScholarSphere",
+    "Pennsylvania State University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

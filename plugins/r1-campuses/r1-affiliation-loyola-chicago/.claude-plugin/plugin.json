@@ -1,0 +1,19 @@
+{
+  "name": "r1-affiliation-loyola-chicago",
+  "version": "1.0.0",
+  "description": "Find DataCite records linked to Loyola University Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/044",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "DataCite",
+    "ROR",
+    "translation",
+    "Loyola Chicago"
+  ]
+}

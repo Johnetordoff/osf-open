@@ -46,6 +46,18 @@ def catalog_entries(claude=False):
     else:
         yield local_entry(name, path)
     yield from repository_entries(claude)
+    if claude:
+        yield from r1_entries()
+
+
+def r1_entries():
+    """R1 Finders packaged for Claude. The hosted ChatGPT editions have their own site."""
+    repositories = sorted((ROOT / "plugins/r1-repositories").glob("*/.claude-plugin/plugin.json"))
+    campuses = sorted((ROOT / "plugins/r1-campuses").glob("*/.claude-plugin/plugin.json"))
+    for manifest in (ROOT / "plugins/r1-universities/.claude-plugin/plugin.json", *repositories, *campuses):
+        meta = json.loads(manifest.read_text())
+        yield dict(name=meta["name"], source="./" + manifest.parent.parent.relative_to(ROOT).as_posix(),
+                   description=meta["description"], version=meta["version"])
 
 
 def marketplace_main(description, directory, generate):
