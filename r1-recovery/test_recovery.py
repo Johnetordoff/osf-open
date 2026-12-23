@@ -144,11 +144,15 @@ def theses(*rows, total=None):
 def book(number=9912345678, title="<title>Tidal marsh survey</title>", dates="<dateIssued>2020</dateIssued>"):
     """A thesis as a library sends it. The number inside the description is the library's own business."""
     return ("""<record><recordData><mods xmlns="http://www.loc.gov/mods/v3">
+        <relatedItem><titleInfo><title>Host</title></titleInfo><name type="personal" usage="primary"><namePart>Host, H.</namePart></name>
+          <originInfo><dateIssued>1901</dateIssued></originInfo><abstract>Host</abstract></relatedItem>
         <titleInfo type="alternative"><title>Marsh report</title></titleInfo><titleInfo>%s</titleInfo>
         <name type="personal"><namePart>Lee, B.</namePart><role><roleTerm>thesis advisor.</roleTerm></role></name>
         <name type="personal" usage="primary"><namePart>Rivera, Ana</namePart><namePart type="date">1990-</namePart>
           <role><roleTerm>author.</roleTerm></role></name>
-        <name type="corporate"><namePart>Example University</namePart></name>
+        <name type="corporate" usage="primary"><namePart>Example University</namePart></name>
+        <accessCondition type="use and reproduction">Copyright</accessCondition>
+        <accessCondition type="restriction on access">No embargo</accessCondition>
         <originInfo>%s</originInfo><abstract>Notes</abstract><recordInfo><recordIdentifier>5</recordIdentifier></recordInfo>
         </mods></recordData><recordIdentifier>%s</recordIdentifier></record>""" % (title, dates, number))
 
@@ -172,7 +176,7 @@ class Source:
         reply = self.replies.pop(0)
         status, headers, text = reply if isinstance(reply, tuple) else (
             200, {}, reply if isinstance(reply, str) else json.dumps(reply))
-        return core.Response(status, headers, [text.encode()])
+        return core.Response(status, headers, [text.encode()[:99], text.encode()[99:]])  # A long answer comes in pieces.
 
     def call(self, tool, **args):
         message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
@@ -220,7 +224,8 @@ RECORDS = {
         SAME, url="https://ru.example.edu/rutgers-lib/74700/", doi="10.1234/abc", authors=["Rivera, Ana"],
         permalink="https://doi.org/10.1234/abc", date="2020-05", type="Ph.D.")),
     "alma": (books(book()), books(book()), "9912345678", dict(
-        SAME, url="https://search.example.edu/fulldisplay?vid=01X&docid=alma9912345678", authors=["Rivera, Ana"], date="2020")),
+        SAME, url="https://search.example.edu/fulldisplay?vid=01X&docid=alma9912345678", authors=["Rivera, Ana"], date="2020",
+        fileStatus="No embargo")),
 }
 
 
@@ -472,7 +477,8 @@ class Adapters(unittest.TestCase):
 
     def test_words_keep_their_accents(self):
         for query, sent in (("Mu\u0308ller", "m\u00fcller"), ("\u0939\u093f\u0928\u094d\u0926\u0940",) * 2,
-                            ("COVID-19: (a) l'eau", "covid 19 a l'eau")):
+                            ("COVID-19: (a) l'eau", "covid 19 a l'eau"),
+                            ("‘Women’s health’ in Hawai‘i", "women's health in hawai'i")):
             s = Source("dspace", dspace())
             s.search(query)
             self.assertEqual(s.params()["query"], sent)
@@ -554,7 +560,7 @@ class Adapters(unittest.TestCase):
 
     def test_library_catalog(self):
         long = "<nonSort>The</nonSort><title>marsh</title><subTitle>a tidal survey</subTitle>"
-        s = Source("alma", books(book(), book(9912345679, long), total=12), books(book(9912345679, long)), books(book()))
+        s = Source("alma", books(book(), book(9912345679, long), total=12345), books(book(9912345679, long)), books(book()))
         page = s.search('Tidal: "marsh" OR title=*', limit=2, page=4)
         inside = "alma.iepa_pid==61 and alma.mms_tagSuppressed=false and "
         self.assertEqual(s.params(), {"version": "1.2", "operation": "searchRetrieve", "recordSchema": "mods", "startRecord": "7",
@@ -562,12 +568,12 @@ class Adapters(unittest.TestCase):
         self.assertTrue(s.requests[-1][1].startswith("https://lib.example.edu/view/sru/01X_INST?version=1.2&"))
         self.assertNotIn("+", s.requests[-1][1])
         self.assertEqual([[r["id"] for r in page["records"]], page["reportedTotal"], page["hasMore"]],
-                         [["9912345678", "9912345679"], 12, True])
+                         [["9912345678", "9912345679"], 12345, True])
         self.assertIn("by title, not by best match", page["warnings"][0])
         self.confirmed(s, " 9912345679 ", "The marsh: a tidal survey")
         self.assertEqual([s.params()[k] for k in ("startRecord", "maximumRecords", "query")],
                          ["1", "2", inside + "alma.mms_id==9912345679"])
-        self.confirmed(s, "https://search.example.edu/fulldisplay?vid=01X&docid=alma9912345678")
+        self.confirmed(s, "https://search.example.edu/fulldisplay?docid=alma9912345678&vid=01X&lang=en")
         for rid in ("12345678", "991234", "9912345678 or 1", "https://other.example.edu/fulldisplay?vid=01X&docid=alma9912345678"):
             self.assertIn("MMS ID", s.record(rid))
         self.assertEqual(len(s.requests), 3)
@@ -576,12 +582,13 @@ class Adapters(unittest.TestCase):
         def record(old="", new="", **changes):
             return self.confirmed(Source("alma", books(book(**changes).replace(old, new))), "9912345678")
         self.assertEqual(record("<role><roleTerm>author.</roleTerm></role>")["authors"], ["Rivera, Ana"])
-        self.assertEqual(record("thesis advisor.", "Author")["authors"], ["Lee, B.", "Rivera, Ana"])
+        self.assertEqual(record("thesis advisor.", "Author,")["authors"], ["Lee, B.", "Rivera, Ana"])
         self.assertEqual(record("<role><roleTerm>thesis advisor.</roleTerm></role>")["authors"], ["Rivera, Ana"])
         self.assertEqual(record("author.", "aut")["authors"], ["Rivera, Ana"])
         self.assertEqual(record("author.", "thesis advisor.")["authors"], [])  # The main name of a catalog entry can be another role.
         for dates, year in (("<dateIssued>19uu</dateIssued><dateIssued>[1998?]</dateIssued>", "1998"), ("", None),
-                            ("<dateOther>2015.</dateOther><dateCreated>2014</dateCreated>", "2014")):
+                            ("<dateOther>2015.</dateOther><dateCreated>2014</dateCreated>", "2014"),
+                            ("<dateCreated>2014</dateCreated><dateIssued>2015</dateIssued>", "2015")):
             self.assertEqual(record(dates=dates)["date"], year)
 
     def test_library_catalog_refuses_other_records_and_broken_answers(self):
@@ -589,19 +596,19 @@ class Adapters(unittest.TestCase):
         empty = "<record><recordData/><recordIdentifier>9912345678</recordIdentifier></record>"
         for reply, message in ((books(), "could not be confirmed"), (books(book(), book()), "could not be confirmed"),
                                (books(book(9912345679)), "could not be verified"), (books(empty), "could not be verified"),
-                               (books(book(), more=unknown), "could not be verified"), ("<html/>", "could not be verified")):
+                               (books(book(), more=unknown), "could not be verified")):
             s = Source("alma", reply, books(book()))
             self.refused(s, "9912345678", message)
             self.confirmed(s, "9912345678")  # One odd answer does not stop the source.
-        for reply in (books(more=unknown), books(total=""), books(empty), books(book(title="")), "<html/>"):
+        for reply in (books(more=unknown), books(total=""), books(empty), books(book(title=""))):
             self.assertIn("could not be verified", Source("alma", reply).search())  # Not an empty result.
         for odd in (book("5"), book().replace("<titleInfo><title>Tidal marsh survey</title></titleInfo>", ""),
                     book().replace("<recordIdentifier>9912345678</recordIdentifier>", "")):
             page = Source("alma", books(odd, book())).search()  # One odd record does not hide the others.
             self.assertEqual([page["count"], page["omittedCount"]], [1, 1])
         self.assertEqual(Source("alma", books()).search()["count"], 0)
-        for reply in ("<html><p>Are you human?</html>", books(book()).replace("?>", '?><!DOCTYPE x [<!ENTITY a "b">]>'), "{}", "",
-                      (401, {}, "")):  # Here a 401 closes the search as a whole.
+        for reply in ("<html><p>Are you human?</html>", "<html><title>Sign in</title></html>", books(book()).replace("?>", '?><!DOCTYPE x [<!ENTITY a "b">]>'), "{}", "",
+                      (401, {}, ""), (404, {}, ""), (410, {}, "")):  # Here a 401 or a 404 closes the search as a whole.
             for ask in (Source.search, lambda source: source.record("9912345678")):
                 s = Source("alma", reply)
                 self.assertIn("not available right now", ask(s), reply)
@@ -613,7 +620,7 @@ class Adapters(unittest.TestCase):
             s, seen = Source(site, *RECORDS[site][:1]), []
             with mock.patch.object(s, "fetch", lambda *request, fetch=s.fetch: seen.append(request[4]) or fetch(*request)):
                 s.search()
-            self.assertEqual([h["Accept"] for h in seen], [accept])
+            self.assertEqual(seen, [{"Accept": accept, "User-Agent": core.USER_AGENT}])
 
 
 class Limits(unittest.TestCase):
@@ -730,15 +737,16 @@ class Limits(unittest.TestCase):
     def test_the_command_line(self):
         every = [dict(SITES["dspace"], key="001", school="A", repository="X"),
                  dict(SITES["dspace"], key="002", school="B", repository="Y", hold="owner's hold"),
-                 {"key": "003", "school": "C", "repository": "Z", "blocked": "ask first"}]
+                 {"key": "003", "school": "C", "repository": "Z", "blocked": "ask first"},
+                 dict(SITES["dspace"], key="004", school="D", repository="Z", blocked="ask them")]
 
         def run(*argv):
             with (mock.patch.object(finders, "campuses", lambda: every), mock.patch.object(core, "serve") as serve,
                   mock.patch.object(sys, "argv", ["finders.py", *argv]), contextlib.redirect_stdout(io.StringIO()) as out):
                 finders.main()
             return serve.called, out.getvalue()
-        self.assertEqual(run(), (False, "001  A: X\n002  B: Y (on hold)\n003  C: Z (no Finder)\n"))
-        for argv, message in ((["003"], "ask first"), (["009"], "Usage: "), (["001", "002"], "Usage: ")):
+        self.assertEqual(run(), (False, "001  A: X\n002  B: Y (on hold)\n003  C: Z (no Finder)\n004  D: Z (no Finder)\n"))
+        for argv, message in ((["003"], "ask first"), (["004"], "ask them"), (["009"], "Usage: "), (["001", "002"], "Usage: ")):
             with self.assertRaisesRegex(SystemExit, message):
                 run(*argv)
 
@@ -1006,7 +1014,15 @@ class Acceptance(unittest.TestCase):
         taken = []
         with mock.patch.object(finders, "take_turn", lambda *host: taken.append(self.clock)):
             self.run_check(*self.good(), interval=31000)
-        self.assertEqual(taken, [t for t, _, _ in self.requests[:3]])
+        self.assertEqual(taken[1:], [t for t, _, _ in self.requests[:3]])  # The first call only asks whether the host rests.
+
+    def test_a_host_that_rests_for_a_finder_is_not_asked(self):
+        self.run_check(*self.good())
+        finders.take_turn("data.example.edu", rest_until=core.now_ms() + finders.HOUR)
+        code, text = self.main("--wait", "000")
+        self.assertEqual([code, len(self.requests), len(live_check.runs("000"))], [1, 4, 1], text)
+        self.assertIn("000  not run: data.example.edu is resting for a Finder on this computer", text)
+        self.assertIn("PASS", self.main()[1])  # The last real result stays.
 
     def main(self, *argv):
         network, both = live_check.Network, [dict(self.campus, key=key) for key in ("000", "001")]
@@ -1039,18 +1055,26 @@ class Acceptance(unittest.TestCase):
 
     def test_the_overview_shows_runs_of_the_current_finder_only(self):
         self.run_check(hits())  # An older run without a pass.
+        self.assertNotIn("earlier version", self.main()[1])
+        with mock.patch.dict(self.campus, collection="campus"):
+            self.assertRegex(self.main()[1], r"no pass \S+ missing .* with an earlier version, so check it again\n")
         self.clock += 7200
         self.run_check(*self.good())
         self.assertIn("000  Example University (Example): PASS", self.main()[1])
         self.assertNotIn("earlier version", self.main()[1])
-        campus = self.campus
+        campus, code = self.campus, live_check.source
         self.campus = dict(campus, hold="owner's hold")  # Changes nothing that the pass speaks for.
         self.assertRegex(self.main()[1], r"PASS \S+\. On hold: owner's hold\n")
         for change in (mock.patch.dict(campus, collection="campus"), mock.patch.object(core, "USER_AGENT", "another name"),
-                       mock.patch.dict(finders.KINDS, dataverse=finders.DSpace)):
+                       mock.patch.dict(finders.KINDS, dataverse=finders.DSpace),
+                       mock.patch.object(live_check, "source", lambda part: code(part).replace("def words(", "def terms(")),
+                       mock.patch.object(live_check, "source", lambda part: code(part).replace("def serve(", "def run("))):
             self.campus = campus
             with change:
                 self.assertIn("with an earlier version, so check it again", self.main()[1])
+        self.campus = campus
+        with mock.patch.object(live_check, "source", lambda part: code(part).replace("class DSpace", "class Other")):
+            self.assertNotIn("earlier version", self.main()[1])  # Another repository's adapter.
         self.campus = dict(self.campus, id="other_finder", hold="owner's hold")
         self.assertIn("000  Example University (Example): not run. owner's hold", self.main()[1])
 
@@ -1080,6 +1104,7 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(live_check.runs("000"), [])
         self.campus = dict(self.campus, blocked="ask first")
         self.assertIn("not run. ask first", self.main()[1])  # The overview tells the reason too.
+        self.assertEqual([self.main("000")[1], self.requests], ["000  skipped: ask first\n", []])
 
     def test_an_unknown_key_stops_before_the_first_request(self):
         with contextlib.redirect_stderr(io.StringIO()) as out, self.assertRaises(SystemExit):

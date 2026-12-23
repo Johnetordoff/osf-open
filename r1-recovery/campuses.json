@@ -569,6 +569,7 @@
     "kind": "dspace",
     "api": "https://uml.dspacedirect.org/server/api",
     "site": "https://uml.dspacedirect.org",
+    "note": "This is the older of the university's two repositories. The current one, RAD, offers programs no open search.",
     "samples": [
       {
         "query": "educational intervention nurses",

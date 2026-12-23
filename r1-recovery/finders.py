@@ -82,8 +82,8 @@ def doi_of(value):
 
 
 def plain(text):
-    """Lower-case words. An accent can be a character of its own, and it must not cut the word."""
-    text = unicodedata.normalize("NFC", text.lower())
+    """Lower-case words. Neither an accent that is a character of its own nor a curly apostrophe may cut a word."""
+    text = re.sub(r"(?<=\w)[\u2018\u2019](?=\w)", "'", unicodedata.normalize("NFC", text.lower()))
     kept = (c if c.isalnum() or c in "_'." or unicodedata.category(c)[0] == "M" else " " for c in text)
     return " ".join("".join(kept).split())
 
@@ -604,16 +604,19 @@ class Alma:
         self.within = campus["within"] + " and alma.mms_tagSuppressed=false and "
 
     def normalize(self, rid):
-        text = trim(rid)
-        found = re.fullmatch("99[0-9]{6,17}", text[len(self.pages):] if text.startswith(self.pages) else text)
+        text, site = trim(rid), self.pages.split("?")[0] + "?"
+        if text.startswith(site):  # The library's own addresses name the record anywhere in the query.
+            text = one(urllib.parse.parse_qs(text[len(site):]).get("docid")) or ""
+        found = re.fullmatch("(?:alma)?(99[0-9]{6,17})", text)
         need(found, "invalid")
-        return found[0]
+        return found[1]
 
     def texts(self, parent, *paths):
         return [trim(e.text) for path in paths for e in parent.findall(path, self.names) if trim(e.text or "")]
 
     def parse(self, row):
-        rid, work = one(self.texts(row["xml"], "s:recordIdentifier")) or "", row["xml"].find("s:recordData/m:mods", self.names)
+        rid = self.normalize(one(self.texts(row["xml"], "s:recordIdentifier")) or "")
+        work = row["xml"].find("s:recordData/m:mods", self.names)
         need(work is not None)
         title = next((t for t in work.findall("m:titleInfo", self.names) if not t.get("type")), None)
         need(title is not None)
@@ -624,14 +627,16 @@ class Alma:
             if roles & {"author", "aut"} or not roles and name.get("usage") == "primary":  # Not the advisors.
                 authors += self.texts(name, "m:namePart")[:1]  # A second part is a year of birth.
         dates = self.texts(work, "m:originInfo/m:dateIssued", "m:originInfo/m:dateCreated")
-        return result(self.normalize(rid), ": ".join(filter(None, title)), self.pages + rid, **people(authors),
-                      date=one(re.findall("[0-9]{4}", " ".join(dates))),
+        access = self.texts(work, "m:accessCondition[@type='restriction on access']")  # Names an embargo.
+        return result(rid, ": ".join(filter(None, title)), self.pages + rid, **people(authors),
+                      date=one(re.findall("[0-9]{4}", " ".join(dates))), fileStatus=clean(one(access), 200) or None,
                       summary=clean(one(self.texts(work, "m:abstract")), 1400) or None)
 
     async def rows(self, ask, query, start, size):
         root = tree(await ask(self.service + urllib.parse.urlencode({
             "version": "1.2", "operation": "searchRetrieve", "recordSchema": "mods", "startRecord": start,
             "maximumRecords": size, "query": self.within + query}, quote_via=urllib.parse.quote)))
+        need(root.tag == "{%s}searchRetrieveResponse" % self.names["s"], "format")  # A login page can be proper XML too.
         total = root.findtext("s:numberOfRecords", "", self.names)
         # A search that the library did not understand comes back with a count of zero and a diagnostic.
         need(re.fullmatch("[0-9]{1,9}", total) and not any(e.tag.endswith("}diagnostic") for e in root.iter()))
@@ -671,8 +676,8 @@ def watched(fetch, client):
             headers = dict(headers or {}, Accept="application/xml, text/xml")
         response = fetch(url, deadline, method, body, headers)
         moved = 300 <= response.status < 400 and "/not_found" not in (response.headers.get("location") or "")
-        # A 401 can mean one hidden record. From a library search it means that the search needs a login.
-        if response.status in REFUSALS or moved or client.xml and response.status == 401:
+        # A 401 or 404 can mean one hidden or unknown record. From a library search it means that the search is closed.
+        if response.status in REFUSALS or moved or client.xml and response.status in (401, 404, 410):
             client.pause_until = core.now_ms() + HOUR
         if client.xml and response.status == 200:
             response.chunks = quoted(response.chunks)
@@ -750,11 +755,11 @@ def main():
     every = {c["key"]: c for c in campuses()}
     if len(sys.argv) < 2:
         for key, campus in every.items():
-            state = " (on hold)" if campus.get("hold") else "" if campus.get("kind") else " (no Finder)"
+            state = " (on hold)" if campus.get("hold") else " (no Finder)" if campus.get("blocked") else ""
             print(key + "  " + campus["school"] + ": " + campus["repository"] + state)
         return
     campus = every.get(sys.argv[1], {})
-    if len(sys.argv) > 2 or not campus.get("kind"):
+    if len(sys.argv) > 2 or campus.get("blocked") or not campus:
         sys.exit(campus.get("blocked") or "Usage: finders.py <campus>. Run it without a campus to list them.")
     server = options(campus)
     core.fetch = watched(core.fetch, server["client"])

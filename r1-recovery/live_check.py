@@ -16,6 +16,7 @@ Nothing is retried. Campuses with a "hold" are skipped.
 import argparse
 import asyncio
 import datetime
+import functools
 import hashlib
 import html
 import inspect
@@ -88,12 +89,17 @@ def commit():
     return (git("rev-parse", "HEAD") or "unknown") + (" with local changes" if changed else "")
 
 
+source = functools.lru_cache(None)(inspect.getsource)
+
+
 def fingerprint(campus):
-    """What a pass speaks for: the client name, this campus's settings and its adapter."""
+    """What a pass speaks for: the client name, this campus's settings, its adapter and the code that all Finders share."""
     settings = {k: v for k, v in campus.items() if k not in (
         "hold", "incident", "note", "samples", "terms", "landing_needs_a_person")}
-    adapter = finders.KINDS.get(campus.get("kind"))
-    text = "\n".join([core.USER_AGENT, json.dumps(settings, sort_keys=True), inspect.getsource(adapter) if adapter else ""])
+    adapter, shared = finders.KINDS.get(campus.get("kind")), source(finders) + source(core)
+    for other in finders.KINDS.values():  # A change to another repository's adapter changes nothing here.
+        shared = shared.replace(source(other), "")
+    text = "\n".join([core.USER_AGENT, json.dumps(settings, sort_keys=True), source(adapter) if adapter else "", shared])
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -234,6 +240,10 @@ def check(campus, network):
     page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
     pages = [] if campus.get("landing_needs_a_person") else [page]
     network.room(host, host, host, *pages)  # Two searches, a lookup and the public page, which can be on another host.
+    try:
+        finders.take_turn(host)  # Counts nothing here.
+    except finders.FinderError:
+        raise Resting(host + " is resting for a Finder on this computer", network.now() + REST) from None
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"],
            "finder": campus["id"], "fingerprint": fingerprint(campus), "commit": commit(),
            "user_agent": core.USER_AGENT, "started_utc": utc(network.now()),
@@ -328,7 +338,7 @@ def main():
     if not args.campus:
         for campus in finders.campuses():  # A run of an earlier Finder says nothing about this one.
             own = [run for run in runs(campus["key"]) if run["finder"] == campus["id"]]
-            old = own and own[-1]["qualified"] and own[-1].get("fingerprint") != fingerprint(campus)
+            old = own and own[-1].get("fingerprint") != fingerprint(campus)
             print(line(campus, own[-1] if own else None) + (" with an earlier version, so check it again" if old else "")
                   + (". On hold: " + campus["hold"] if own and campus.get("hold") else ""))
         return 0
@@ -346,7 +356,7 @@ def main():
     for key in args.campus:
         while True:
             campus = {c["key"]: c for c in finders.campuses()}[key]  # A hold may have been added during a wait.
-            if campus.get("hold") or campus.get("kind") not in finders.KINDS:
+            if campus.get("hold") or campus.get("blocked"):
                 print(key + "  skipped: " + (campus.get("hold") or campus.get("blocked")), flush=True)
                 break
             try:
