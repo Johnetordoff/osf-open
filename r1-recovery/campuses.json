@@ -82,8 +82,8 @@
     "within": "alma.iepa_pid==61152559660004721",
     "pages": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma",
     "interval": 10000,
-    "note": "This covers the theses in the library catalog, not the articles and data in Drexel Research Discovery.",
-    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "note": "This covers the library's collection \"Drexel Electronic Theses, Dissertations, and Graduate Projects\". The articles and data in Drexel Research Discovery are not in it.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
     "samples": [
       {
         "query": "two-dimensional metal carbides",
@@ -277,6 +277,7 @@
     "site": "https://oaktrust.library.tamu.edu",
     "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
     "handles": "1969.1/",
+    "note": "This repository also holds some records of the Galveston campus and of partner organizations.",
     "samples": [
       {
         "query": "river flow alterations environmental flow standards",
@@ -300,6 +301,7 @@
     "api": "https://ttu-ir.tdl.org/server/api",
     "site": "https://ttu-ir.tdl.org",
     "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "note": "ThinkTech also holds papers of outside conferences, whose authors can be from anywhere.",
     "samples": [
       {
         "query": "cotton maturity irrigation timing",
@@ -325,8 +327,8 @@
     "within": "alma.iepa_pid==61266513520001421",
     "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
     "interval": 10000,
-    "note": "This covers the theses in the library catalog, not the other collections of the Digital Repository.",
-    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Some theses in the catalog, such as an honors thesis of 2025, are not in it. Nor are the other collections of the Digital Repository.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
     "samples": [
       {
         "query": "speaker recognition",
@@ -399,8 +401,8 @@
     "within": "alma.mms_memberOfDeep=\"81432617840006326\"",
     "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
     "interval": 10000,
-    "note": "This covers the theses in the library catalog, not Tulane's other digital collections.",
-    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "note": "This covers the library's collection \"Tulane Theses and Dissertations Archive\". Tulane's senior theses and other digital collections are not in it.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
     "samples": [
       {
         "query": "symbolic powers ideals",
@@ -619,7 +621,7 @@
     "dois": [
       "10.18130/V3/"
     ],
-    "landing_needs_a_person": "The site answers programs with a human check on its record pages.",
+    "landing_needs_a_person": "The dataset page answered this check with a check for robots on 23 December 2026.",
     "terms": " This tool is independent of the University of Virginia. By using it you accept the library's API terms, https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use , and general terms, https://library.virginia.edu/libra/terms-of-use",
     "samples": [
       {

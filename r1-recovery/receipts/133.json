@@ -67,5 +67,36 @@
       "doi": "10.13016/m2fkti-5qur",
       "handle": "11603/24452"
     }
+  },
+  {
+    "campus": "133",
+    "school": "University of Maryland, Baltimore County",
+    "repository": "ScholarWorks@UMBC",
+    "finder": null,
+    "purpose": "Read what the MD-SOAR interface asks of programs before the next check.",
+    "commit": "40dd00b4b0916c11d2374c477837835f5baa9aeb",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:11:42Z",
+    "finished_utc": "2026-12-23T22:11:42Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:11:42Z",
+        "host": "api.mdsoar.org",
+        "method": "GET",
+        "url": "https://api.mdsoar.org/robots.txt",
+        "status": 200,
+        "type": "text/plain",
+        "ms": 240
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

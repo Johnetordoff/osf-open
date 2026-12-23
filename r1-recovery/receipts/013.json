@@ -1,0 +1,36 @@
+[
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Read what Figshare's interface asks of programs before the first check.",
+    "commit": "40dd00b4b0916c11d2374c477837835f5baa9aeb",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:11:39Z",
+    "finished_utc": "2026-12-23T22:11:40Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:11:39Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/robots.txt",
+        "status": 404,
+        "type": "text/plain",
+        "ms": 655,
+        "headers": {
+          "server": "nginx"
+        }
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

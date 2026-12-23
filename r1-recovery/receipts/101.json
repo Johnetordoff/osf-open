@@ -1,0 +1,33 @@
+[
+  {
+    "campus": "101",
+    "school": "UC Berkeley",
+    "repository": "Dryad data with a UC Berkeley author",
+    "finder": null,
+    "purpose": "Read what Dryad asks of programs before the first check.",
+    "commit": "40dd00b4b0916c11d2374c477837835f5baa9aeb",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:11:12Z",
+    "finished_utc": "2026-12-23T22:11:12Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:11:12Z",
+        "host": "datadryad.org",
+        "method": "GET",
+        "url": "https://datadryad.org/robots.txt",
+        "status": 200,
+        "type": "text/plain",
+        "ms": 350
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]
