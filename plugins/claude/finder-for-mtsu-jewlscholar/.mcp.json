@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-mtsu-jewlscholar": {
       "type": "http",
-      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mtsu/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-mtsu-jewlscholar/mcp/claude-code"
     }
   }
 }

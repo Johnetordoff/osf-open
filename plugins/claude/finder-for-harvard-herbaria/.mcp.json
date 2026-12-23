@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-harvard-herbaria": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/harvard-herbaria/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-harvard-herbaria/mcp/claude-code"
     }
   }
 }

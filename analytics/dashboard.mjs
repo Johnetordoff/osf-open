@@ -1,9 +1,20 @@
 const OSF="openscholarshipframework.org";
 const gateway="https://open-scholarship-analytics.john-e-tordoff.workers.dev";
-const finderDomains=new Set(["biorxiv-finder.johnetordoff.chatgpt.site","medrxiv-finder.johnetordoff.chatgpt.site"]);
+const finderDomains=new Set(["biorxiv-finder.johnetordoff.chatgpt.site","medrxiv-finder.johnetordoff.chatgpt.site","arxiv-finder.johnetordoff.chatgpt.site","pubmed-central-finder.johnetordoff.chatgpt.site","finder-osf-preprints.johnetordoff.chatgpt.site","finder-osf-registrations.johnetordoff.chatgpt.site","regional-research-finders.johnetordoff.chatgpt.site","european-mcp-finders.johnetordoff.chatgpt.site","r1-research-finder.johnetordoff.chatgpt.site","american-research.johnetordoff.chatgpt.site","r1-repository-mcp-finders.johnetordoff.chatgpt.site","scientific-paper-translator.johnetordoff.chatgpt.site","us-government-funded-research.johnetordoff.chatgpt.site"]);
 const domains=[
  ["biorxiv-finder.johnetordoff.chatgpt.site","Finder for bioRxiv","Aggregate tool outcomes"],
  ["medrxiv-finder.johnetordoff.chatgpt.site","Finder for medRxiv","Aggregate tool outcomes"],
+ ["arxiv-finder.johnetordoff.chatgpt.site","Finder for arXiv","Claude route via gateway"],
+ ["pubmed-central-finder.johnetordoff.chatgpt.site","Finder for PubMed Central","Claude route via gateway"],
+ ["finder-osf-preprints.johnetordoff.chatgpt.site","Finder for OSF Preprints","Claude route via gateway"],
+ ["finder-osf-registrations.johnetordoff.chatgpt.site","Finder for OSF Registrations","Claude route via gateway"],
+ ["regional-research-finders.johnetordoff.chatgpt.site","Regional research Finders","Claude route via gateway"],
+ ["european-mcp-finders.johnetordoff.chatgpt.site","European university Finders","Claude route via gateway"],
+ ["r1-research-finder.johnetordoff.chatgpt.site","R1 university Finders","Claude route via gateway"],
+ ["american-research.johnetordoff.chatgpt.site","American research Finder","Claude route via gateway"],
+ ["r1-repository-mcp-finders.johnetordoff.chatgpt.site","R1 repository Finders","Claude route via gateway"],
+ ["scientific-paper-translator.johnetordoff.chatgpt.site","Scientific paper translator","Claude route via gateway"],
+ ["us-government-funded-research.johnetordoff.chatgpt.site","US government-funded research Finder","Claude route via gateway"],
  [OSF,"Open Scholarship Framework","AI integrations · consolidated"],
  ["study-ledger-research.pages.dev","Study Ledger","Existing public endpoint"],
  ["osf.openscholarshipframework.org","OSF Projects","Application"],
