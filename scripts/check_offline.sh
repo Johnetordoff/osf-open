@@ -61,6 +61,7 @@ python3 -B scripts/check_finders.py
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 
+# The shared JavaScript modules still serve the R1 build below.
 node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
 
 # Validate the local university directory and isolated per-repository candidates.

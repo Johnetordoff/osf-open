@@ -71,15 +71,12 @@ def check(name):
     add("cooldown", search, {"query": query}, "error")
     add("no cached bypass", record, {record_key: first}, "error")
 
-    fixtures = ROOT / "scripts/finder_fixture.mjs"
     env = dict(os.environ, FINDER_RECEIPT="1")
     frames = [{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}]
     for i, (_, tool, args, _) in enumerate(calls, 2):
         frames.append({"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {"name": tool, "arguments": args}})
     # Each step depends on the last (cache, refresh, cooldown), so wait for its reply.
-    python = (root / "runtime.py").is_file()
-    command = ([sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "runtime.py"] if python
-               else ["node", "--import", str(fixtures), "scripts/server.mjs"])
+    command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "runtime.py"]
     with subprocess.Popen(command, cwd=root, text=True, env=env,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as run:
         timer = threading.Timer(45, run.kill)

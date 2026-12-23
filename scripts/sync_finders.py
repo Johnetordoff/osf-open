@@ -7,14 +7,9 @@ SOURCE = ROOT / "scripts" / "finders"
 
 
 def modules(provider):
-    if provider == "zenodo":  # Python standard-library runtime.py; no shared JavaScript modules.
+    if provider == "zenodo":  # A self-contained standard-library runtime.py.
         return
-    yield "runtime.mjs"
-    yield "evidence.mjs"
-    if provider != "zenodo":
-        yield "repository.mjs"
-    if provider in ("pangaea", "mendeley-data"):
-        yield "datacite.mjs"
+    yield "finder_core.py"
 
 
 def sync(*, check):

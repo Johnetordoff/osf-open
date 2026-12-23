@@ -96,7 +96,7 @@ Use public keywords and record IDs only. Do not include passwords, private proje
 
 ## Install the local plugin
 
-Node.js 22 or newer is required for the local Finder. Add the marketplace once and select this plugin in Codex:
+Python 3.12 or newer is required for the local Finder. It uses only the standard library. Add the marketplace once and select this plugin in Codex:
 
 ```sh
 codex plugin marketplace add Johnetordoff/osf-open
@@ -109,7 +109,7 @@ In Claude Code, install it in one step:
 /plugin install finder-for-pangaea --marketplace Johnetordoff/osf-open
 ```
 
-For another local MCP host, use `node` with the absolute path to [scripts/server.mjs](scripts/server.mjs). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](../../docs/plugins/README.md#connect-your-tools) for platform details.
+For another local MCP host, use `python3` with the absolute path to [runtime.py](runtime.py). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](../../docs/plugins/README.md#connect-your-tools) for platform details.
 
 ## About this tool
 
