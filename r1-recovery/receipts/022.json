@@ -308,5 +308,61 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Electronic Theses, Dissertations, and Graduate Projects",
+    "finder": "drexel_theses_direct",
+    "fingerprint": "373c726985781c60",
+    "commit": "de3da290ffed7b7f8ebdbdeb4e476e9631319c56",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:16:30Z",
+    "finished_utc": "2026-12-23T22:16:52Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:16:30Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22two%20dimensional%20metal%20carbides%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1160
+      },
+      {
+        "utc": "2026-12-23T22:16:41Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D991007976159704721",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 613
+      },
+      {
+        "utc": "2026-12-23T22:16:52Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22two%20dimensional%20metal%20carbides%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 564
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 15,
+    "sample": {
+      "id": "991007976159704721",
+      "title": "Capacitive Performance of Two-Dimensional Metal Carbides",
+      "url": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721"
+    }
   }
 ]
