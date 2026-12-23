@@ -65,6 +65,19 @@ globalThis.fetch = async (input, options) => {
     }
     if (u.pathname === '/api/records/draft-test1') return Response.json({...row,id:'draft-test1',is_published:false});
   }
+  if (u.origin === 'https://dataverse.harvard.edu') {
+    const p = u.searchParams, bc = '10.7910/DVN/BCTEST';
+    if (u.pathname !== '/api/search' || p.get('subtree') !== 'bc' || p.get('type') !== 'dataset' ||
+        p.get('fq') !== 'publicationStatus:Published') throw Error('unsafe scope');
+    const row = {type:'dataset', global_id:'doi:' + bc + '1', name:title, published_at:'2026-01-01T00:00:00Z',
+      authors:['Example, Ada  B. (Thesis advisor)', 'O\u2019Sample, Zo\u00eb', 'Example Research Center;  Boston College']};
+    const next = {...row, global_id:'doi:' + bc + '2', name:'Second citation', authors:undefined};
+    const pid = query.match(/^dsPersistentId:"doi:(.+)"$/)?.[1];
+    if (!pid && /[^\p{L}\p{N} ]/u.test(query)) throw Error('unsafe scope');
+    const items = pid === bc + '1' || pid === bc + '9' ? [row] : pid ? [] :
+      rows(row, next, {...row, versionState:'DRAFT', name:'never-return'}, p.get('start') === '4');
+    return Response.json({status:'OK', data:{items, total_count:items.length ? 8 : 0}});
+  }
   if (u.origin === 'https://thescholarship.ecu.edu') {
     const p = u.searchParams, value = (...names) => names.map((value, place) => ({value, place}));
     const uuid = n => '00000000-0000-4000-8000-00000000000' + n;

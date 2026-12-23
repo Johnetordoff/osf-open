@@ -153,6 +153,11 @@ def uuid(n):
 EXPECTED = {
     "ecu-scholarship-direct": (uuid(1), "https://hdl.handle.net/10342/101", ["Example, Ada B.", "van Sample, C."],
                                [uuid(4), uuid(5), uuid(6), uuid(9)]),
+    # Double spaces, a role in brackets and a curly apostrophe all come back untouched.
+    "boston-college-dataverse": ("10.7910/DVN/BCTEST1", "https://doi.org/10.7910/DVN/BCTEST1",
+                                 ["Example, Ada  B. (Thesis advisor)", "O\u2019Sample, Zo\u00eb",
+                                  "Example Research Center;  Boston College"],
+                                 ["10.7910/DVN/BCTEST9", "10.7910/DVN/ELSEWHERE"]),
 }
 
 
