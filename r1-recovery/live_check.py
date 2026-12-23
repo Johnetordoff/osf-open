@@ -9,14 +9,16 @@ known record listed in campuses.json, an exact lookup returns the same record, p
 on by one page, and the public landing page shows the same title.
 
 Limits, counted over the last hour from the saved receipts: 20 requests in all and 5 per
-host, at least 2.2 seconds apart. A run starts only if all of it fits. The first refusal,
-throttle or challenge ends the run and rests that host for an hour or longer. Nothing is
-retried. Campuses with a "hold" are skipped.
+host, at least 2.2 seconds apart. A run starts only if its four usual requests fit. The
+first refusal, throttle or challenge ends the run and rests that host for an hour or longer.
+Nothing is retried. Campuses with a "hold" are skipped.
 """
 import argparse
 import asyncio
 import datetime
+import hashlib
 import html
+import inspect
 import io
 import json
 import os
@@ -80,8 +82,19 @@ def save(key, everything):
 def commit():
     def git(*args):
         return subprocess.run(["git", "-C", HERE, *args], capture_output=True, text=True).stdout.strip()
-    code = [os.path.join(HERE, n) for n in ("finders.py", "live_check.py", "campuses.json")]
-    return git("rev-parse", "HEAD") + (" with local changes" if git("status", "--porcelain", "--", *code) else "")
+    code = [os.path.join(HERE, n) for n in (
+        "finders.py", "live_check.py", "campuses.json", "../scripts/finders/finder_core.py")]
+    changed = git("status", "--porcelain", "--", *code)
+    return (git("rev-parse", "HEAD") or "unknown") + (" with local changes" if changed else "")
+
+
+def fingerprint(campus):
+    """What a pass speaks for: the client name, this campus's settings and its adapter."""
+    settings = {k: v for k, v in campus.items() if k not in (
+        "hold", "incident", "note", "samples", "terms", "landing_needs_a_person")}
+    adapter = finders.KINDS.get(campus.get("kind"))
+    text = "\n".join([core.USER_AGENT, json.dumps(settings, sort_keys=True), inspect.getsource(adapter) if adapter else ""])
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 class Network:
@@ -93,19 +106,31 @@ class Network:
                      for run in runs(name[:-5]) for r in run["requests"]]
         self.run, self.interval, self.stopped, self.save = [], GAP, None, lambda: None
 
-    def room(self, host, count):
-        """Stop unless this many more requests to this host fit the limits now."""
-        now, seen = self.now(), self.past + self.run
-        rest = max([seconds_of(r["rest_until"]) for r in seen if r["host"] == host and r.get("rest_until")], default=0)
-        if rest > now:
-            raise Resting(host + " is resting", rest)
-        for limit, times in ((PER_HOUR, sorted(seconds_of(r["utc"]) for r in seen)),
-                             (PER_HOST, sorted(seconds_of(r["utc"]) for r in seen if r["host"] == host))):
-            recent = [t for t in times if now - t < 3601]
+    def room(self, *hosts):
+        """Stop unless these requests, one for each host named, all fit the limits now."""
+        now, seen, each = self.now(), self.past + self.run, sorted(set(hosts))
+        for host in each:
+            rest = max([seconds_of(r["rest_until"]) for r in seen if r["host"] == host and r.get("rest_until")], default=0)
+            if rest > now:
+                raise Resting(host + " is resting", rest)
+        for limit, host, count in [(PER_HOUR, None, len(hosts))] + [(PER_HOST, h, hosts.count(h)) for h in each]:
+            recent = sorted(t for t in (seconds_of(r["utc"]) for r in seen if host in (None, r["host"])) if now - t < 3601)
             excess = len(recent) + count - limit
             if excess > 0:
-                raise Later("no room under %d requests an hour" % limit + (" to " + host if limit == PER_HOST else ""),
+                raise Later("no room under %d requests an hour" % limit + (" to " + host if host else ""),
                             recent[excess - 1] + 3601)
+
+    def pause(self, host):
+        """Wait until the next request to this host may leave."""
+        waits = [seconds_of(r["utc"]) + 1 + (self.interval if r["host"] == host else GAP) - self.now()
+                 for r in self.past + self.run]
+        self.sleep(max([0] + waits))
+
+    def rest(self, seconds=0):
+        """Rest the host of the last request for an hour or longer, here and for every Finder on this computer."""
+        entry = self.run[-1]
+        entry["rest_until"] = max(entry.get("rest_until", ""), utc(self.now() + min(max(REST, seconds), 1e9)))
+        finders.take_turn(entry["host"], rest_until=int(1000 * seconds_of(entry["rest_until"])))
 
     def __call__(self, url, deadline, method="GET", body=None, headers=None):
         try:
@@ -116,12 +141,12 @@ class Network:
 
     def send(self, url, method, body, headers):
         host = urllib.parse.urlsplit(url).hostname
-        self.room(host, 1)
-        waits = [seconds_of(r["utc"]) + 1 + (self.interval if r["host"] == host else GAP) - self.now()
-                 for r in self.past + self.run]
-        self.sleep(max([0] + waits))
+        self.room(host)
+        self.pause(host)
         started = time.monotonic()
-        entry = {"utc": utc(self.now()), "host": host, "method": method, "url": url, "status": None}
+        # The host rests until its answer is known, in case the run is cut off and the answer was a refusal.
+        entry = {"utc": utc(self.now()), "host": host, "method": method, "url": url, "status": None,
+                 "rest_until": utc(self.now() + REST)}
         if body:
             entry["body"] = body.decode()
         self.run.append(entry)
@@ -129,16 +154,17 @@ class Network:
         try:
             response = self.fetch(url, started + 30, method, body, headers)
         except Exception as error:
-            entry["error"] = type(error).__name__ + ": " + str(error)[:200]
+            entry["error"] = core.clean(type(error).__name__ + ": " + str(error), 200)
+            del entry["rest_until"]
             raise
+        del entry["rest_until"]
         kind = response.headers.get("content-type", "").split(";")[0]
         entry.update(status=response.status, type=kind, ms=round(1000 * (time.monotonic() - started)))
         if response.status != 200:  # Say who refused: the application, a proxy or a web firewall.
             entry["headers"] = {k: response.headers[k].split("?")[0][:200] for k in (
                 "server", "location", "retry-after", "x-amzn-waf-action", "cf-mitigated") if k in response.headers}
         if response.status in finders.REFUSALS + (401,):
-            asked = core._retry_ms(response.headers.get("retry-after")) / 1000
-            entry["rest_until"] = utc(self.now() + min(max(REST, asked), 1e9))
+            self.rest(core._retry_ms(response.headers.get("retry-after")) / 1000)
         self.save()
         return response
 
@@ -154,35 +180,39 @@ def talk(options, *messages):
 
 def plain(text):
     """Compare titles without markup, entities, case or punctuation."""
-    text = html.unescape(re.sub(r"<[^>]*>", " ", html.unescape(text or "")))
+    text = html.unescape(re.sub(r"<[^<>]*>", " ", html.unescape(text or "")))
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
 def page_titles(page):
     """Text of the places where a landing page names its record."""
-    found = re.findall(r"<(title|h1)\b[^>]*>(.*?)</\1>", page, re.I | re.S)
-    metas = [m for m in re.findall(r"<meta\b[^>]*>", page, re.I)
+    def tags(names):  # Each tag and the text after it. One pattern for both could take hours on a broken page.
+        return [part.partition(">")[::2] for part in re.split(r"<(?=(?:%s)\b)" % names, page, flags=re.I)[1:]]
+    found = [re.split(r"</(?:title|h1)\b", text, maxsplit=1, flags=re.I) for _, text in tags("title|h1")]
+    metas = [m for m, _ in tags("meta")
              if re.search(r"""(?:name|property)\s*=\s*["']?(?:citation_title|dc\.title|dcterms\.title|og:title)\b""", m, re.I)]
     contents = [re.search(r"""content\s*=\s*("[^"]*"|'[^']*')""", m, re.I | re.S) for m in metas]
-    return [plain(x[1]) for x in found] + [plain(c[1][1:-1]) for c in contents if c]
+    return [plain(x[0]) for x in found if len(x) > 1] + [plain(c[1][1:-1]) for c in contents if c]
 
 
 def landing(network, url):
     """Read the public page like a plain web client. One redirect inside the same host is normal."""
     for _ in range(2):
-        deadline = time.monotonic() + 30
-        response = network(url, deadline, headers={"Accept": "text/html", "User-Agent": core.USER_AGENT})
+        response = network(url, 0, headers={"Accept": "text/html", "User-Agent": core.USER_AGENT})
+        deadline = time.monotonic() + 30  # For reading. The runner may have paused for a minute before it asked.
         target = urllib.parse.urljoin(url, response.headers.get("location") or "")
         if response.status not in (301, 302, 303, 307, 308):
             break
         response.close()
         if (target == url or urllib.parse.urlsplit(target)[:2] != urllib.parse.urlsplit(url)[:2]
                 or re.search(r"challenge|captcha|login|sign-?in|error|not_?found", target, re.I)):
-            network.run[-1]["rest_until"] = utc(network.now() + REST)
+            network.rest()
             raise Stop("the landing page redirects to " + target.split("?")[0])
         url = target
     if response.status != 200:
         response.close()
+        if response.status not in (404, 410):  # Anything else is the site turning a program away.
+            network.rest()
         raise Stop("the landing page answered HTTP " + str(response.status))
     data = b""
     for chunk in response.chunks:
@@ -198,19 +228,24 @@ def check(campus, network):
     # The runner paces requests itself, more slowly than the Finder would.
     options = finders.options(dict(campus, interval=0))
     network.run, network.stopped, network.interval = [], None, max(GAP, campus.get("interval", 0) / 1000)
-    network.room(urllib.parse.urlsplit(options["client"].origin).hostname, 4)  # Two searches, a lookup and the page.
+    host = urllib.parse.urlsplit(options["client"].origin).hostname
+    page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
+    pages = [] if campus.get("landing_needs_a_person") else [page]
+    network.room(host, host, host, *pages)  # Two searches, a lookup and the public page, which can be on another host.
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"],
-           "finder": campus["id"], "commit": commit(), "user_agent": core.USER_AGENT, "started_utc": utc(network.now()),
+           "finder": campus["id"], "fingerprint": fingerprint(campus), "commit": commit(),
+           "user_agent": core.USER_AGENT, "started_utc": utc(network.now()),
            "finished_utc": utc(network.now()), "stopped": "cut off before the end", "requests": network.run,
            "checks": dict.fromkeys(CHECKS, False), "qualified": False}
     checks, sample, before = run["checks"], campus["samples"][0], runs(campus["key"])
     network.save = lambda: save(campus["key"], before + [run])
 
     def call(tool, **args):
+        network.pause(host)  # First, so that the Finder counts its turn at the time of sending.
         reply = talk(options, {"method": "tools/call", "params": {"name": campus["id"] + tool, "arguments": args}})[0]
         if reply.get("isError"):
             if options["client"].pause_until > core.now_ms() and network.run:  # The Finder took this for a refusal.
-                network.run[-1].setdefault("rest_until", utc(network.now() + REST))
+                network.rest()
             raise network.stopped or Stop(tool[1:] + (": HTTP %s. " % network.run[-1]["status"] if network.run else ": ")
                                           + reply["content"][0]["text"])
         return reply["structuredContent"]
@@ -222,7 +257,7 @@ def check(campus, network):
         checks["handshake"] = hello["serverInfo"]["name"] == campus["id"].replace("_", "-") + "-finder"
         checks["read_only"] = [t["annotations"]["readOnlyHint"] for t in listed["tools"]] == [True, True]
 
-        found = call("_search", query=sample["query"], limit=5)
+        found = call("_search", query=sample["query"], limit=10)  # Some repositories list the newest first.
         run["reported_total"] = found["reportedTotal"]
         rows = found["records"]
         ids = [r["id"] for r in rows]
@@ -231,16 +266,23 @@ def check(campus, network):
                     and plain(r["title"]).startswith(plain(sample["title"]))), None)
         if not row:
             run["found_instead"] = [{k: r.get(k) for k in ("id", "title", "url")} for r in rows]
-            raise Stop("search did not return the known record")
+            raise Stop("the known record is not among the first %d results" % len(rows))
         checks["known_record_found"] = True
 
         record = call("_record", id=row["id"])["record"]
         run["sample"] = {k: record.get(k) for k in ("id", "title", "url", "doi", "handle") if record.get(k)}
         checks["search_and_lookup_match"] = (record["id"] == row["id"] and plain(record["title"]) == plain(sample["title"]))
 
+        query = sample["query"]
+        if len(ids) < 2 and campus["samples"][1:]:  # One hit has no second page, so page through a broader search.
+            network.room(host, host, *pages)
+            query = run["paging_query"] = campus["samples"][1]["query"]
+            ids = [r["id"] for r in call("_search", query=query, limit=10)["records"]]
         if len(ids) > 1:
-            second = [r["id"] for r in call("_search", query=sample["query"], limit=1, page=2)["records"]]
-            checks["pagination_pass"] = second == ids[1:2]
+            # Page 2 of five is the end of the first ten, also where both leave out the same unusable rows.
+            size = 5 if len(ids) > 5 else 1
+            second = [r["id"] for r in call("_search", query=query, limit=size, page=2)["records"]]
+            checks["pagination_pass"] = second == (ids[-len(second):] if size > 1 and second else ids[1:2])
         else:
             run["pagination_note"] = "The search found one record, so there was no second page to read."
 
@@ -250,12 +292,12 @@ def check(campus, network):
         checks["public_landing_title_match"] = any(" " + plain(record["title"]) + " " in " " + t + " " for t in titles)
         if not checks["public_landing_title_match"]:
             run["landing_titles"] = titles[:5]
-            network.run[-1]["rest_until"] = utc(network.now() + REST)  # It may be a check for robots.
+            network.rest()  # It may be a check for robots.
         del run["stopped"]
     except Stop as stop:
-        run["stopped"] = str(stop)
+        run["stopped"] = core.clean(str(stop), 300)
     except Exception as error:
-        run["stopped"] = type(error).__name__ + ": " + str(error)[:200]
+        run["stopped"] = core.clean(type(error).__name__ + ": " + str(error), 300)
     finally:
         core.fetch = original
     run.update(finished_utc=utc(network.now()), qualified=all(checks.values()))
@@ -272,7 +314,7 @@ def line(campus, run):
         missing = [c for c in CHECKS if not run["checks"][c]]
         state = ("PASS " if run["qualified"] else "no pass ") + run["finished_utc"] + (
             "" if run["qualified"] else " missing " + ", ".join(missing) + (" (" + run["stopped"] + ")" if run.get("stopped") else ""))
-    return campus["key"] + "  " + campus["school"] + ": " + state
+    return campus["key"] + "  " + campus["school"] + " (" + campus["repository"] + "): " + state
 
 
 def main():
@@ -283,7 +325,9 @@ def main():
     if not args.campus:
         for campus in finders.campuses():  # A run of an earlier Finder says nothing about this one.
             own = [run for run in runs(campus["key"]) if run["finder"] == campus["id"]]
-            print(line(campus, own[-1] if own else None))
+            old = own and own[-1]["qualified"] and own[-1].get("fingerprint") != fingerprint(campus)
+            print(line(campus, own[-1] if own else None) + (" with an earlier version, so check it again" if old else "")
+                  + (". On hold: " + campus["hold"] if own and campus.get("hold") else ""))
         return 0
     import fcntl
     os.makedirs(RECEIPTS, exist_ok=True)
@@ -292,6 +336,9 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         sys.exit("Another live check is running. Two at once cannot see each other's requests.")
+    unknown = sorted(set(args.campus) - {c["key"] for c in finders.campuses()})
+    if unknown:  # Before the first request.
+        parser.error("unknown campus " + ", ".join(unknown) + ". Run this without a campus to list them.")
     network, passed = Network(), 0
     for key in args.campus:
         while True:

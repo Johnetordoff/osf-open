@@ -1,0 +1,71 @@
+[
+  {
+    "campus": "133",
+    "school": "University of Maryland, Baltimore County",
+    "repository": "ScholarWorks@UMBC",
+    "finder": "umbc_scholarworks",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:02:11Z",
+    "finished_utc": "2026-12-23T20:02:20Z",
+    "stopped": "the landing page answered HTTP 400",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:02:11Z",
+        "host": "api.mdsoar.org",
+        "method": "GET",
+        "url": "https://api.mdsoar.org/server/api/discover/search/objects?query=laser+fault+injection+AND+location.comm%3A%22b1076c89-bcbc-455c-b2df-ec2af2d813a2%22&dsoType=item&page=0&size=5&scope=b1076c89-bcbc-455c-b2df-ec2af2d813a2",
+        "status": 200,
+        "type": "application/json",
+        "ms": 560
+      },
+      {
+        "utc": "2026-12-23T20:02:14Z",
+        "host": "api.mdsoar.org",
+        "method": "GET",
+        "url": "https://api.mdsoar.org/server/api/core/items/7cf04977-3414-476a-a89a-8e7e44135a45?embed=owningCollection/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity",
+        "status": 200,
+        "type": "application/json",
+        "ms": 334
+      },
+      {
+        "utc": "2026-12-23T20:02:17Z",
+        "host": "api.mdsoar.org",
+        "method": "GET",
+        "url": "https://api.mdsoar.org/server/api/discover/search/objects?query=laser+fault+injection+AND+location.comm%3A%22b1076c89-bcbc-455c-b2df-ec2af2d813a2%22&dsoType=item&page=1&size=1&scope=b1076c89-bcbc-455c-b2df-ec2af2d813a2",
+        "status": 200,
+        "type": "application/json",
+        "ms": 416
+      },
+      {
+        "utc": "2026-12-23T20:02:20Z",
+        "host": "mdsoar.org",
+        "method": "GET",
+        "url": "https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45",
+        "status": 400,
+        "type": "text/html",
+        "ms": 250,
+        "headers": {
+          "server": "awselb/2.0"
+        }
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 26,
+    "sample": {
+      "id": "7cf04977-3414-476a-a89a-8e7e44135a45",
+      "title": "Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors",
+      "url": "https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45",
+      "doi": "10.13016/m2fkti-5qur",
+      "handle": "11603/24452"
+    }
+  }
+]

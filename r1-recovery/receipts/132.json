@@ -1,0 +1,32 @@
+[
+  {
+    "campus": "132",
+    "school": "University of Maine",
+    "repository": "Maine Dataverse Network",
+    "finder": null,
+    "purpose": "Read the site's rules for programs before anything else.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:56Z",
+    "finished_utc": "2026-12-23T20:00:28Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:58Z",
+        "host": "dataverse.acg.maine.edu",
+        "method": "GET",
+        "url": "https://dataverse.acg.maine.edu/robots.txt",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

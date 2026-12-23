@@ -1,0 +1,72 @@
+[
+  {
+    "campus": "171",
+    "school": "University of Virginia",
+    "repository": "LibraData, University of Virginia Dataverse",
+    "finder": "uva_libradata_direct",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:47Z",
+    "finished_utc": "2026-12-23T20:01:59Z",
+    "stopped": "the landing page answered HTTP 202",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:50Z",
+        "host": "dataverse.lib.virginia.edu",
+        "method": "GET",
+        "url": "https://dataverse.lib.virginia.edu/api/search?q=rotunda+3d+data&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&show_relevance=false&show_facets=false",
+        "status": 200,
+        "type": "application/json",
+        "ms": 881
+      },
+      {
+        "utc": "2026-12-23T20:01:53Z",
+        "host": "dataverse.lib.virginia.edu",
+        "method": "GET",
+        "url": "https://dataverse.lib.virginia.edu/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.18130%2FV3%2FC1HNCH&excludeFiles=true&returnOwners=true",
+        "status": 200,
+        "type": "application/json",
+        "ms": 638
+      },
+      {
+        "utc": "2026-12-23T20:01:56Z",
+        "host": "dataverse.lib.virginia.edu",
+        "method": "GET",
+        "url": "https://dataverse.lib.virginia.edu/api/search?q=rotunda+3d+data&type=dataset&fq=isHarvested%3Afalse&per_page=1&start=1&show_relevance=false&show_facets=false",
+        "status": 200,
+        "type": "application/json",
+        "ms": 545
+      },
+      {
+        "utc": "2026-12-23T20:01:59Z",
+        "host": "dataverse.lib.virginia.edu",
+        "method": "GET",
+        "url": "https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH",
+        "status": 202,
+        "type": "text/html",
+        "ms": 408,
+        "headers": {
+          "server": "awselb/2.0",
+          "x-amzn-waf-action": "challenge"
+        },
+        "rest_until": "2026-12-23T21:02:00Z"
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 470,
+    "sample": {
+      "id": "10.18130/V3/C1HNCH",
+      "title": "The University of Virginia Rotunda 3D Data",
+      "url": "https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH",
+      "doi": "10.18130/V3/C1HNCH"
+    }
+  }
+]

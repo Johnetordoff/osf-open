@@ -1,0 +1,157 @@
+[
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "Read one known record to learn the name of its set.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:55Z",
+    "finished_utc": "2026-12-23T19:59:55Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:55Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/oai/01DRXU_INST/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:alma.01DRXU_INST:11321467790004721",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 366
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "Ask whether the library offers the documented SRU search.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:00:50Z",
+    "finished_utc": "2026-12-23T20:00:51Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:00:50Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=explain",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 494
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "See whether the SRU search covers the research repository.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:10Z",
+    "finished_utc": "2026-12-23T20:01:12Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:10Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=5&startRecord=1&query=alma.all_for_ui%20all%20%22MXenes%20batteries%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1964
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "See whether the SRU service holds the known thesis, by its exact ID.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:17Z",
+    "finished_utc": "2026-12-23T20:01:18Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:17Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=1&startRecord=1&query=alma.mms_id==991014632679004721",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 484
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "See whether title words find the known thesis, and what its Dublin Core view holds.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:33Z",
+    "finished_utc": "2026-12-23T20:01:33Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:33Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=dc&maximumRecords=2&startRecord=1&query=alma.mms_id==991014632679004721%20and%20alma.all_for_ui%20all%20%22MXenes%20batteries%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 407
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

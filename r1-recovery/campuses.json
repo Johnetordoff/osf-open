@@ -11,9 +11,9 @@
     "hold": "The repository refused this project with HTTP 403 on 20 December 2026. The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
     "samples": [
       {
-        "query": "cylindrospermopsin larval fish",
-        "id": "9b0275ac-dd0c-4ae6-b1ab-dbd0b5ea6e58",
-        "title": "Examining aquatic hazards of cylindrospermopsin, a cyanobacterial toxin, in common larval fish models."
+        "query": "Boudouard reaction thermal energy storage",
+        "id": "cf9a761b-598a-449c-8e0d-a40d8733e40b",
+        "title": "The Boudouard reaction for thermal energy storage and transport."
       },
       {
         "query": "American Buddhism sociological perspective",
@@ -30,16 +30,17 @@
     "incident": "incidents/007-boston-college.md",
     "kind": "invenio",
     "origin": "https://dashboard.lira.bc.edu",
+    "note": "This is the Law School's repository. It also holds its law reviews, whose authors can be from anywhere.",
     "samples": [
       {
-        "query": "coytee spring bulldozed",
-        "id": "6h2n3-y2f05",
-        "title": "Coytee Spring after Being Bulldozed"
+        "query": "whole-of-government approach worker power",
+        "id": "ygdzk-gw008",
+        "title": "A Whole-of-Government Approach to Increasing Worker Power"
       },
       {
-        "query": "destroyed wooden structure Tennessee River",
-        "id": "0m442-yqw47",
-        "title": "Destroyed Wooden Structure, Little Tennessee River"
+        "query": "mutual funds",
+        "id": "7x5r6-w4996",
+        "title": "Overtaking Mutual Funds: The Hidden Rise and Risk of Collective Investment Trusts"
       }
     ]
   },
@@ -53,6 +54,7 @@
     "institution": 231,
     "site": "https://kilthub.cmu.edu",
     "doi": "10.1184/R1/",
+    "landing_needs_a_person": "Public notes report a check for robots on the record pages, and Figshare invites programs to its API only.",
     "samples": [
       {
         "query": "aviation trajectory",
@@ -72,7 +74,7 @@
     "school": "Drexel University",
     "repository": "Drexel Research Discovery",
     "incident": "incidents/022-drexel.md",
-    "blocked": "The library offers a harvesting feed but no keyword search for programs. Its answers have to be seen once before a Finder can be built."
+    "blocked": "We found a harvesting feed that lists records by date, but no keyword search for programs. The project owner decides whether that is enough."
   },
   {
     "key": "024",
@@ -84,6 +86,7 @@
     "api": "https://thescholarship.ecu.edu/server/api",
     "site": "https://thescholarship.ecu.edu",
     "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "handles": "10342/",
     "samples": [
       {
         "query": "Tuscarora warriors mercenaries",
@@ -105,6 +108,11 @@
     "incident": "incidents/039-johns-hopkins.md",
     "kind": "dataverse",
     "origin": "https://archive.data.jhu.edu",
+    "dois": [
+      "10.7281/",
+      "10.34976/",
+      "10.48732/"
+    ],
     "samples": [
       {
         "query": "mosquito human",
@@ -136,6 +144,7 @@
     "api": "https://scholarworks.montana.edu/server/api",
     "site": "https://scholarworks.montana.edu",
     "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "without": "610c29f4-db2a-4271-823e-579af0f45922",
     "samples": [
       {
         "query": "counterfactual explanations neural network",
@@ -159,6 +168,7 @@
     "api": "https://repository.lib.ncsu.edu/server/api",
     "site": "https://repository.lib.ncsu.edu",
     "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "note": "This repository also holds the Winter Simulation Conference proceedings, whose authors can be from anywhere.",
     "samples": [
       {
         "query": "southern leaf blight near-isogenic lines maize",
@@ -188,6 +198,7 @@
     "incident": "incidents/067-princeton.md",
     "kind": "datacommons",
     "base": "https://datacommons.princeton.edu/discovery",
+    "hold": "Princeton's library says its human check is meant to cover the catalog addresses that this Finder calls. Ask prds@princeton.edu first.",
     "landing_needs_a_person": "Princeton puts a human check in front of its record pages.",
     "samples": [
       {
@@ -206,9 +217,32 @@
     "key": "071",
     "id": "rutgers_rucore",
     "school": "Rutgers University-New Brunswick",
-    "repository": "RUcore",
+    "repository": "RUcore theses",
     "incident": "incidents/071-rutgers.md",
-    "blocked": "RUcore documents a search service for programs. Its answers have to be seen once before a Finder can be built."
+    "kind": "rucore",
+    "origin": "https://rucore.libraries.rutgers.edu",
+    "portal": "ETD-RU",
+    "collections": [
+      "rucore10001600001",
+      "rucore19991600001",
+      "rucore10001500001",
+      "rucore10001800001",
+      "rucore10000700001",
+      "rucore10001900001",
+      "rucore10003400001"
+    ],
+    "samples": [
+      {
+        "query": "storage caching",
+        "id": "rutgers-lib:74700",
+        "title": "Evolving modern storage stack: I/O abstraction, caching, and prefetching"
+      },
+      {
+        "query": "controlling long-horizon behavior",
+        "id": "rutgers-lib:74366",
+        "title": "Controlling long-horizon behavior in reinforcement learning"
+      }
+    ]
   },
   {
     "key": "080",
@@ -261,23 +295,9 @@
     "key": "089",
     "id": "utdallas_treasures",
     "school": "UT Dallas",
-    "repository": "Treasures @ UT Dallas",
+    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
     "incident": "incidents/089-ut-dallas.md",
-    "kind": "dspace",
-    "api": "https://utd-ir.tdl.org/server/api",
-    "site": "https://utd-ir.tdl.org",
-    "samples": [
-      {
-        "query": "wind farm modeling scale",
-        "id": "0504f2ec-d7b0-4022-a94c-25071ead5c96",
-        "title": "Wind Farm Modeling: From the Meso-Scale to the Micro-Scale"
-      },
-      {
-        "query": "trace gas sensors modeling",
-        "id": "ff283e8e-c0cb-426e-93f7-d72d60a7e27b",
-        "title": "Modeling Trace Gas Sensors with the Coupled Pressure-Temperature Equations"
-      }
-    ]
+    "blocked": "The repository has moved: on 23 December 2026 its address led to the library catalogue. Ask UT Dallas Libraries whether programs may search the new place."
   },
   {
     "key": "091",
@@ -331,7 +351,7 @@
     "school": "Tulane University",
     "repository": "Tulane University Digital Collections",
     "incident": "incidents/095-tulane.md",
-    "blocked": "No open search or harvesting address is published. Ask Tulane's Digital Scholarship and Initiatives team first."
+    "blocked": "We found no published address where programs can search the collections. Ask Tulane's digital collections team first."
   },
   {
     "key": "101",
@@ -366,7 +386,7 @@
     "interval": 61000,
     "samples": [
       {
-        "query": "social determinants of health",
+        "query": "social determinants of health, nursing students",
         "id": "9g6346d8",
         "title": "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School"
       },
@@ -410,7 +430,7 @@
     "interval": 61000,
     "samples": [
       {
-        "query": "vector-borne disease",
+        "query": "vector-borne disease, thermal response",
         "id": "4gj774jj",
         "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission"
       },
@@ -446,11 +466,11 @@
   },
   {
     "key": "132",
-    "id": "umaine_data_archive",
+    "id": "umaine_specto_direct",
     "school": "University of Maine",
-    "repository": "Maine Dataverse Network",
+    "repository": "Specto, University of Maine Collections",
     "incident": "incidents/132-maine.md",
-    "blocked": "The new repository, Specto, publishes no open search. The university's data archive documents one. Its answers have to be seen once before a Finder can be built."
+    "blocked": "We found no published address where programs can search the new repository. The university's older data archive did not answer."
   },
   {
     "key": "133",
@@ -462,6 +482,7 @@
     "api": "https://api.mdsoar.org/server/api",
     "site": "https://mdsoar.org",
     "community": "b1076c89-bcbc-455c-b2df-ec2af2d813a2",
+    "landing_needs_a_person": "The site refused this page to the check with HTTP 400 on 23 December 2026.",
     "samples": [
       {
         "query": "laser fault injection",
@@ -528,7 +549,13 @@
     "incident": "incidents/171-virginia.md",
     "kind": "dataverse",
     "origin": "https://dataverse.lib.virginia.edu",
-    "terms": " This tool is independent of the University of Virginia. By using it you accept the library's terms: https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use",
+    "collection": "libradata",
+    "without": "UVAWise",
+    "dois": [
+      "10.18130/V3/"
+    ],
+    "landing_needs_a_person": "The site answers programs with a human check on its record pages.",
+    "terms": " This tool is independent of the University of Virginia. By using it you accept the library's API terms, https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use , and general terms, https://library.virginia.edu/libra/terms-of-use",
     "samples": [
       {
         "query": "Rotunda 3D data",
@@ -552,7 +579,7 @@
     "api": "https://ecommons.cornell.edu/server/api",
     "site": "https://ecommons.cornell.edu",
     "community": "cd8a2b75-935e-4ffc-8fda-5b00877ab0bc",
-    "hold": "Cornell's repository puts a human check in front of programs, so the project keeps its challenge hold. Ask Cornell University Library first.",
+    "hold": "An outside report says that Cornell's repository puts a human check in front of programs, so the project keeps its challenge hold. Ask Cornell University Library first.",
     "samples": [
       {
         "query": "predeath grief family caregivers dementia",

@@ -3,11 +3,13 @@
 import asyncio
 import contextlib
 import io
+import itertools
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import urllib.parse
 from unittest import mock
@@ -22,8 +24,7 @@ UUID = "abcdef11-2222-3333-4444-555555555555"
 OTHER = "99999999-2222-3333-4444-555555555555"
 COMMUNITY = "aaaaaaaa-2222-3333-4444-555555555555"
 ROR = "https://ror.org/01an7q238"
-folder = tempfile.TemporaryDirectory()
-finders.TURNS = os.path.join(folder.name, "turns.sqlite")
+folder, numbers = tempfile.TemporaryDirectory(), itertools.count()
 
 SITES = {
     "dspace": {"kind": "dspace", "api": "https://ir.example.edu/server/api", "site": "https://ir.example.edu"},
@@ -36,6 +37,9 @@ SITES = {
     "escholarship": {"kind": "escholarship", "unit": "ucx"},
     "datacommons": {"kind": "datacommons", "base": "https://dc.example.edu/discovery"},
     "invenio": {"kind": "invenio", "origin": "https://rdm.example.edu"},
+    "rucore": {"kind": "rucore", "origin": "https://ru.example.edu", "portal": "ETD", "collections": ["c1", "c2"]},
+    "feed": {"kind": "feed", "feed": "https://lib.example.edu/oai/X1/request", "set": "works", "ids": "oai:lib.X1:",
+             "pages": "https://works.example.edu/outputs/"},
 }
 
 
@@ -46,7 +50,8 @@ def item(rid=UUID, owners=(), **changes):
     return dict({"_embedded": {"owningCollection": owner}, "uuid": rid, "handle": "1234/5", "name": "Tidal marsh survey", "type": "item", "inArchive": True,
                  "discoverable": True, "withdrawn": False, "metadata": {
                      "dc.title": [{"value": "Tidal marsh survey"}], "dc.contributor.author": [{"value": "Rivera, A."}],
-                     "dc.date.issued": [{"value": "2020"}],
+                     "dc.date.issued": [{"value": "2020"}], "dc.type": [{"value": "Dataset"}],
+                     "dc.description.abstract": [{"value": "Notes"}],
                      "dc.identifier.uri": [{"value": "https://doi.org/10.1234/abc"}]}}, **changes)
 
 
@@ -59,7 +64,7 @@ def dspace(*items, total=None):
 
 def hit(doi="10.1234/ABC", **changes):
     return dict({"type": "dataset", "name": "Tidal marsh survey", "global_id": "doi:" + doi,
-                 "published_at": "2020-01-02T00:00:00Z", "authors": ["Rivera, A."]}, **changes)
+                 "published_at": "2020-01-02T00:00:00Z", "authors": ["Rivera, A."], "description": "Notes"}, **changes)
 
 
 def hits(*rows, total=None):
@@ -74,12 +79,14 @@ def version(doi="10.1234/ABC", state="RELEASED", owners=("root",), title="Tidal 
         "isPartOf": owner, "versionState": state, "datasetPersistentId": "doi:" + doi, "versionNumber": 1, "versionMinorNumber": 0,
         "publicationDate": "2020-01-02", "metadataBlocks": {"citation": {"fields": [
             {"typeName": "title", "value": title},
+            {"typeName": "dsDescription", "value": [{"dsDescriptionValue": {"value": "Notes"}}]},
             {"typeName": "author", "value": [{"authorName": {"value": "Rivera, A."}}]}]}}}}
 
 
 def dataset(ror=ROR, **changes):
     return dict({"identifier": "doi:10.5061/dryad.abc", "title": "Tidal marsh survey", "visibility": "public",
-                 "curationStatus": "Published", "publicationDate": "2020-01-02", "authors": [
+                 "curationStatus": "Published", "publicationDate": "2020-01-02", "abstract": "Notes", "versionNumber": 3,
+                 "authors": [
                      {"firstName": "Ana", "lastName": "Rivera", "email": "ana@example.edu",
                       "affiliationROR": "https://ror.org/other", "affiliations": [{"identifier": ror}]}]}, **changes)
 
@@ -87,7 +94,7 @@ def dataset(ror=ROR, **changes):
 def article(rid=7654321, site="https://hub.example.edu", **changes):
     return dict({"id": rid, "title": "Tidal marsh survey", "doi": "10.1184/R1/%d.v2" % rid, "version": 2,
                  "url_public_html": site + "/articles/dataset/Tidal/%d" % rid, "published_date": "2020-01-02",
-                 "authors": [{"full_name": "Ana Rivera"}]}, **changes)
+                 "authors": [{"full_name": "Rivera, A."}], "defined_type_name": "Dataset", "description": "Notes"}, **changes)
 
 
 def paper(rid="ab12cd34", **changes):
@@ -98,7 +105,14 @@ def paper(rid="ab12cd34", **changes):
 
 def work(state="approved"):
     return {"id": "doi-10-34770-ab12-cd34", "state_ssi": state, "title_tesim": ["Tidal marsh survey"],
-            "uri_ssim": ["https://doi.org/10.34770/ab12-cd34"], "author_tesim": ["Rivera, A."]}
+            "uri_ssim": ["https://example.edu/x", "https://doi.org/10.34770/ab12-cd34"], "author_tesim": ["Rivera, A."],
+            "issue_date_ssim": ["2020"], "version_number_ssi": "2", "genre_ssim": ["Dataset"], "description_tsim": ["Notes"]}
+
+
+def catalog_row():
+    return {"id": "doi-10-34770-ab12-cd34", "attributes": {
+        "title": "Tidal marsh survey", "issue_date_ssim": {"attributes": {"value": "2020"}},
+        "genre_ssim": {"attributes": {"value": "Dataset"}}}}
 
 
 def deposit(rid="ab1cd-2ef34", **changes):
@@ -108,10 +122,47 @@ def deposit(rid="ab1cd-2ef34", **changes):
                               "creators": [{"person_or_org": {"name": "Rivera, Ana"}}]}}, **changes)
 
 
-class Source:
-    """One campus with scripted replies: each reply is JSON data, or (status, headers, text)."""
+def thesis(number=74700, collection="c1", **changes):
+    return dict({"@attributes": {"recordid": "rutgers-lib:%d" % number},
+                 "metadata": {"titleInfo": {"display": "Tidal marsh survey"}, "dateDegree": {"display": "2020-05"},
+                              "abstract": {"display": "Notes"}},
+                 "metatags": {"citation_author": "Rivera, Ana", "citation_doi": "doi:10.1234/abc",
+                              "citation_dissertation_name": "Ph.D."},
+                 "system": {"partOf": [{"@attributes": {"id": ""}}, {"@attributes": {"id": collection}}]}}, **changes)
 
-    def __init__(self, site, *replies):
+
+def theses(*rows, total=None):
+    """The site writes a list only for two or more results, and leaves the field out for none."""
+    found = {"@attributes": {"start": "1", "total": str(len(rows) if total is None else total)}}
+    if rows:
+        found["result"] = list(rows) if len(rows) > 1 else rows[0]
+    return {"@attributes": {"version": "0.3"}, "results": found}
+
+
+def entry(number=12345, title="Tidal marsh survey", sets=("works",), page="https://works.example.edu/outputs/%d", **changes):
+    fields = dict(identifier=["10.1234/abc", "998", page % number], title=title, type=["text", "Dataset"],
+                  creator="Rivera, Ana", contributor="Lee, B.", date="2020", description="Notes") | changes
+    marks = "".join("<setSpec>%s</setSpec>" % name for name in sets)
+    text = "".join("<dc:%s>%s</dc:%s>" % (k, v, k) for k, vs in fields.items() for v in ([vs] if isinstance(vs, str) else vs))
+    return ("<record><header><identifier>oai:lib.X1:%d</identifier>%s</header><metadata><o:dc xmlns:o=\"o\" "
+            "xmlns:dc=\"http://purl.org/dc/elements/1.1/\">%s</o:dc></metadata></record>" % (number, marks, text))
+
+
+def feed(*entries, verb="ListRecords", token=None, error=None):
+    inside = "<error code=\"%s\"/>" % error if error else "<%s>%s%s</%s>" % (verb, "".join(entries), "" if token is None else (
+        "<resumptionToken completeListSize=\"9\">%s</resumptionToken>" % token), verb)
+    return "<?xml version=\"1.0\"?><OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\">" + inside + "</OAI-PMH>"
+
+
+def one_entry(*entries, **more):
+    return feed(*entries, verb="GetRecord", **more)
+
+
+class Source:
+    """One campus with scripted replies: each reply is JSON data, other text, or (status, headers, text)."""
+
+    def __init__(self, site, *replies, turns=None):
+        self.turns = turns or os.path.join(folder.name, "turns-%d.sqlite" % next(numbers))
         self.options = finders.options(dict(SITES[site], key="000", id="campus", school="Example University",
                                             repository="Example Repository", interval=0))
         self.replies, self.requests = list(replies), []
@@ -119,13 +170,15 @@ class Source:
     def fetch(self, url, deadline, method="GET", body=None, headers=None):
         self.requests.append((method, url, json.loads(body) if body else None))
         reply = self.replies.pop(0)
-        status, headers, text = reply if isinstance(reply, tuple) else (200, {}, json.dumps(reply))
+        status, headers, text = reply if isinstance(reply, tuple) else (
+            200, {}, reply if isinstance(reply, str) else json.dumps(reply))
         return core.Response(status, headers, [text.encode()])
 
     def call(self, tool, **args):
         message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                    "params": {"name": "campus_" + tool, "arguments": args}}
-        with mock.patch.object(core, "fetch", finders.watched(self.fetch, self.options["client"])):
+        with (mock.patch.object(core, "fetch", finders.watched(self.fetch, self.options["client"])),
+              mock.patch.object(finders, "TURNS", self.turns)):
             answer = asyncio.run(core.dispatcher(self.options)(message))["result"]
         return answer.get("structuredContent") or answer["content"][0]["text"]
 
@@ -139,8 +192,81 @@ class Source:
         return dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(self.requests[index][1]).query))
 
 
+# One made-up record per kind of repository: the search reply, the lookup reply, its ID, and what a user must see.
+SAME = {"title": "Tidal marsh survey", "authors": ["Rivera, A."], "authorCount": 1, "summary": "Notes"}
+RECORDS = {
+    "dspace": (dspace(item()), item(), UUID, dict(
+        SAME, url="https://ir.example.edu/items/" + UUID, handle="1234/5", permalink="https://hdl.handle.net/1234/5",
+        doi="10.1234/abc", date="2020", type="Dataset")),
+    "dataverse": (hits(hit(published_at="2020-01-02")), version(), "10.1234/ABC", dict(
+        SAME, url="https://data.example.edu/dataset.xhtml?persistentId=doi%3A10.1234%2FABC", doi="10.1234/ABC",
+        permalink="https://doi.org/10.1234/ABC", date="2020-01-02", version="1.0")),
+    "dryad": ({"total": 1, "_embedded": {"stash:datasets": [dataset()]}}, dataset(), "10.5061/dryad.abc", dict(
+        SAME, url="https://datadryad.org/dataset/doi:10.5061/dryad.abc", doi="10.5061/dryad.abc", authors=["Ana Rivera"],
+        permalink="https://doi.org/10.5061/dryad.abc", date="2020-01-02", version=3, status="Published")),
+    "figshare": ([article()], article(), "7654321", dict(
+        SAME, url="https://hub.example.edu/articles/dataset/Tidal/7654321", doi="10.1184/R1/7654321.v2", version=2,
+        permalink="https://doi.org/10.1184/R1/7654321.v2", date="2020-01-02", fileStatus=None, type="Dataset")),
+    "escholarship": ({"data": {"unit": {"items": {"total": 1, "nodes": [paper()]}}}}, {"data": {"item": paper()}}, "ab12cd34", {
+        "title": "Tidal marsh survey", "url": "https://escholarship.org/uc/item/ab12cd34", "authors": ["Rivera, A."],
+        "authorCount": 1, "date": "2020-01-02"}),
+    "datacommons": ({"data": [catalog_row()], "meta": {"pages": {"total_count": 1}}}, work(), "doi-10-34770-ab12-cd34", dict(
+        SAME, url="https://dc.example.edu/discovery/catalog/doi-10-34770-ab12-cd34", doi="10.34770/ab12-cd34",
+        permalink="https://doi.org/10.34770/ab12-cd34", date="2020", version="2", type="Dataset")),
+    "invenio": ({"hits": {"hits": [deposit()], "total": 1}}, deposit(), "ab1cd-2ef34", dict(
+        SAME, url="https://rdm.example.edu/records/ab1cd-2ef34", doi="10.1234/x", authors=["Rivera, Ana"],
+        permalink="https://doi.org/10.1234/x", date="2020", type="Dataset")),
+    "rucore": (theses(thesis()), theses(thesis()), "rutgers-lib:74700", dict(
+        SAME, url="https://ru.example.edu/rutgers-lib/74700/", doi="10.1234/abc", authors=["Rivera, Ana"],
+        permalink="https://doi.org/10.1234/abc", date="2020-05", type="Ph.D.")),
+    "feed": (feed(entry()), one_entry(entry()), "oai:lib.X1:12345", dict(
+        SAME, url="https://works.example.edu/outputs/12345", doi="10.1234/abc", authors=["Rivera, Ana"],
+        permalink="https://doi.org/10.1234/abc", date="2020", type="Dataset")),
+}
+
+
 class Adapters(unittest.TestCase):
     maxDiff = None
+
+    def test_every_field_that_a_user_sees(self):
+        self.assertEqual(set(RECORDS), set(finders.KINDS))
+        for site, (found, one, rid, expected) in RECORDS.items():
+            s, expected = Source(site, found, one), dict(expected, id=rid)
+            page, answer = s.search(), s.record(rid)
+            self.assertEqual(answer["record"], expected, site)
+            self.assertEqual({k: v for k, v in expected.items() if k in page["records"][0]}, page["records"][0], site)
+            self.assertEqual([page["repository"], page["page"], page["limit"], answer["repository"], answer["lookup"]["cacheHit"]],
+                             ["Example Repository (Example University)", 1, 5, "Example Repository (Example University)", False])
+
+    @mock.patch.object(finders, "take_turn")
+    def test_long_and_empty_fields(self, _):
+        def swapped(reply, **changes):
+            xml = isinstance(reply, str)
+            text = reply if xml else json.dumps(reply)
+            for old, new in changes.items():
+                text = text.replace(">%s<" % old, ">%s<" % (new or "")) if xml else text.replace(json.dumps(old), json.dumps(new))
+            return text if xml else json.loads(text)
+        long = {k: k + "x" * 3000 for k in ("Tidal marsh survey", "Notes", "<p>Notes</p>", "Dataset", "Ph.D.", "Rivera, A.",
+                                            "Rivera, Ana", "Rivera", "2020", "2020-05", "2020-01-02")}
+        most = {"title": 500, "summary": 1400, "type": 80, "date": 40}
+        for site, (found, one, rid, expected) in RECORDS.items():
+            s = Source(site, swapped(found, **long), swapped(one, **long))
+            for record in (s.search()["records"][0], s.record(rid)["record"]):
+                for field in set(most) & set(record):
+                    self.assertTrue(record[field].startswith(expected[field]), (site, field))
+                    self.assertLessEqual(len(record[field]), most[field], (site, field))
+                self.assertLessEqual(max(map(len, record.get("authors", [""]))), 160, site)
+            blank = {k: None for k in ("Notes", "<p>Notes</p>", "Dataset", "Ph.D.", "Rivera, A.", "Rivera, Ana")}
+            record = Source(site, swapped(one, **blank)).record(rid)["record"]
+            self.assertEqual([record.get("summary"), record.get("type")], [None, None], site)
+            for title in (None, "", " "):  # A record without a title is a broken reply.
+                s = Source(site, swapped(found, **{"Tidal marsh survey": title}), swapped(one, **{"Tidal marsh survey": title}))
+                if site != "feed":  # There, a search compares titles, so this record is no hit.
+                    self.assertIn("could not be verified", s.search(), site)
+                    s.replies[:-1] = []
+                else:
+                    del s.replies[0]
+                self.refused(s, rid, "could not be verified")
 
     def confirmed(self, source, rid, title="Tidal marsh survey"):
         found = source.record(rid)
@@ -186,6 +312,18 @@ class Adapters(unittest.TestCase):
             self.refused(s, OTHER)
             self.confirmed(s, UUID)
 
+    def test_dspace_leaves_out_another_university_by_its_community(self):
+        with mock.patch.dict(SITES["dspace"], without=COMMUNITY):
+            s = Source("dspace", dspace(item()), item(owners=("collection", "department")), dspace(item()),
+                       item(owners=("collection", "department")))
+            self.assertEqual(s.search()["count"], 1)
+            self.assertEqual(s.params()["query"], 'tidal marsh AND NOT location.comm:"' + COMMUNITY + '"')
+            self.confirmed(s, UUID)
+            self.assertIn("?embed=owningCollection/parentCommunity/", s.requests[-1][1])
+            self.confirmed(s, "1234/5")
+            for owners in (("collection", "department", COMMUNITY), ()):
+                self.refused(Source("dspace", item(owners=owners)), UUID)
+
     def test_shared_dspace_stays_in_the_community(self):
         # DSpace ignores an unknown scope, so the community is also a required part of every query.
         inside = ' AND location.comm:"' + COMMUNITY + '"'
@@ -217,8 +355,18 @@ class Adapters(unittest.TestCase):
         self.assertIn("/versions/:latest-published?persistentId=doi%3A10.1234%2FABC", s.requests[-1][1])
         self.assertEqual([record["version"], record["authors"]], ["1.0", ["Rivera, A."]])
         self.assertEqual(finders.Dataverse(SITES["dataverse"]).normalize(record["url"]), "10.1234/ABC")
+        for url in (record["url"].replace("data.", "other."), record["url"].replace("dataset.", "file."),
+                    "https://data.example.edu/dataset.xhtml"):
+            self.assertIn("A dataset DOI", Source("dataverse").record(url))
+        self.assertIn("could not be verified", Source("dataverse", {"status": "ERROR", "data": hits(hit())["data"]}).search())
         self.refused(Source("dataverse", version(state="DEACCESSIONED")), "10.1234/ABC")
         self.refused(Source("dataverse", version("10.1234/XYZ")), "10.1234/ABC", "could not be verified")
+        with mock.patch.dict(SITES["dataverse"], dois=["10.1234/A", "10.9999/"]):
+            s = Source("dataverse", version(), hits(hit(), hit("10.1234/XYZ")))
+            self.assertIn("A dataset DOI from this repository", s.record("10.1234/XYZ"))
+            self.assertEqual(s.requests, [])
+            self.confirmed(s, "10.1234/abc")
+            self.assertEqual([s.search()["count"], len(s.requests)], [1, 2])
 
     def test_dataverse_collection_proves_membership(self):
         s = Source("collection", hits(hit()), version(owners=("department", "Campus", "root")))
@@ -230,6 +378,13 @@ class Adapters(unittest.TestCase):
         for owners in (("other", "root"), ()):
             self.refused(Source("collection", version(owners=owners)), "10.1234/ABC")
         self.assertIn("HTTP 400", Source("collection", (400, {}, "{}")).search())  # Unknown collection.
+        with mock.patch.dict(SITES["collection"], without="Other"):  # A separate college with its own collection.
+            s = Source("collection", hits(hit(), hit(identifier_of_dataverse="Other")), version(owners=("campus", "root")))
+            self.assertEqual(s.search()["count"], 1)
+            self.assertIn("&fq=isHarvested%3Afalse&", s.requests[0][1])
+            self.assertIn("&fq=-identifierOfDataverse%3AOther", s.requests[0][1])
+            self.confirmed(s, "10.1234/ABC")
+            self.refused(Source("collection", version(owners=("other", "campus", "root"))), "10.1234/ABC")
 
     def test_dryad(self):
         s = Source("dryad", {"total": 40, "_embedded": {"stash:datasets": [dataset(), dataset("https://ror.org/x")]}},
@@ -262,6 +417,11 @@ class Adapters(unittest.TestCase):
         self.assertTrue(s.requests[-1][1].endswith("/v2/articles/7654321/versions/2"))
         s.search("one two three four five six seven eight nine ten eleven")
         self.assertEqual(s.requests[-1][2]["search_for"], '"one two three four five six seven eight nine ten eleven"')
+        s = Source("figshare", [], [])
+        s.search("one two three four five six seven eight nine ten")
+        self.assertEqual(s.requests[-1][2]["search_for"].count(" AND "), 9)
+        s.search("to be or not")  # Figshare indexes none of these words.
+        self.assertEqual(s.requests[-1][2]["search_for"], "to AND be AND or AND not")
         for flag in ("embargoed", "confidential"):
             found = self.confirmed(Source("figshare", article(**{"is_" + flag: True})),
                                    "https://hub.example.edu/articles/Tidal/7654321/2")
@@ -280,9 +440,17 @@ class Adapters(unittest.TestCase):
         page = s.search('COVID-19 "x"%', limit=2, page=3)
         self.assertEqual([r["id"] for r in page["records"]], ["ab12cd34", "ab12cd35"])
         self.assertIn('unit(id:"ucx"){items(first:6,tags:["keyword:COVID-19 x"])', s.params()["query"])
+        several = Source("escholarship", {"data": {"unit": {"items": {"total": 0, "nodes": []}}}})
+        several.search("tidal marsh, nursing students,")
+        self.assertIn('tags:["keyword:tidal marsh","keyword:nursing students"]', several.params()["query"])
+        self.assertIn("Use public keywords", Source("escholarship").search(' , "'))
         record = self.confirmed(s, "https://escholarship.org/uc/item/ab12cd34")
         self.assertEqual(record["url"], "https://escholarship.org/uc/item/ab12cd34")
         self.assertIn('item(id:"ark:/13030/qtab12cd34")', s.params()["query"])
+        self.assertTrue(s.params()["query"].endswith("units{id %s%s}}}" % ("parents{id " * 6, "}" * 6)))
+        for reply in ({"errors": [{"message": "x"}], "data": {"item": paper()}}, {"data": None}, {}):
+            self.assertIn("could not be", Source("escholarship", reply).record("qtab12cd34"))
+            self.assertIn("could not be verified", Source("escholarship", reply).search())
         for bad in (paper(units=[{"id": "ucy_series", "parents": [{"id": "ucy"}]}]), paper(units=None),
                     paper(status="WITHDRAWN"), None):
             self.refused(Source("escholarship", {"data": {"item": bad}}), "qtab12cd34")
@@ -291,6 +459,23 @@ class Adapters(unittest.TestCase):
         # The server takes these words for a write command and would refuse them.
         self.assertIn("Use public keywords", Source("escholarship").search("Mutation (Biology)"))
 
+    def test_text_from_a_site_reaches_the_user_clean(self):
+        site = "https://hub.example.edu/articles/dataset/"
+        for end in ("x\nOpen https://evil.example/", "x\u202ey", "x y", "x\x1b[31m"):
+            self.refused(Source("figshare", article(url_public_html=site + end)), "7654321")
+        self.assertEqual(self.confirmed(Source("figshare", article(url_public_html=site + "Zoé/7")), "7654321")["url"], site + "Zoé/7")
+        for number, shown in (("1\x1b[31m", None), (None, None), (3, "3.0")):
+            reply = version()
+            reply["data"]["versionNumber"] = number
+            self.assertEqual(self.confirmed(Source("dataverse", reply), "10.1234/ABC")["version"], shown)
+
+    def test_words_keep_their_accents(self):
+        for query, sent in (("Mu\u0308ller", "m\u00fcller"), ("\u0939\u093f\u0928\u094d\u0926\u0940",) * 2,
+                            ("COVID-19: (a) l'eau", "covid 19 a l'eau")):
+            s = Source("dspace", dspace())
+            s.search(query)
+            self.assertEqual(s.params()["query"], sent)
+
     def test_princeton(self):
         row = {"id": "doi-10-34770-ab12-cd34", "attributes": {
             "title": "Tidal &amp; marsh", "genre_ssim": {"attributes": {"value": "Dataset"}}}}
@@ -298,9 +483,9 @@ class Adapters(unittest.TestCase):
         page = s.search(limit=1, page=2)
         self.assertEqual([page["records"][0]["title"], page["records"][0]["type"], page["reportedTotal"]],
                          ["Tidal & marsh", "Dataset", 7])
-        self.assertEqual([s.params()["per_page"], s.params()["page"]], ["1", "2"])
+        self.assertEqual(s.params(), {"q": "tidal marsh", "search_field": "all_fields", "per_page": "1", "page": "2"})
         self.assertIn("withdrawn", page["warnings"][0])
-        self.assertEqual(self.confirmed(s, "https://doi.org/10.34770/ab12-cd34")["doi"], "10.34770/ab12-cd34")
+        self.assertEqual(self.confirmed(s, "https://doi.org/10.34770/AB12-cd34")["doi"], "10.34770/ab12-cd34")
         self.assertTrue(s.requests[-1][1].endswith("/discovery/catalog/doi-10-34770-ab12-cd34/raw.json"))
         for state in ("withdrawn", "draft", "deletion_marker", None):
             self.refused(Source("datacommons", work(state)), "doi-10-34770-ab12-cd34")
@@ -327,6 +512,109 @@ class Adapters(unittest.TestCase):
         for bad in (deposit(is_published=False), deposit(access={"record": "restricted"})):
             self.refused(Source("invenio", bad), "ab1cd-2ef34")
         self.refused(Source("invenio", deposit("zz1cd-2ef34")), "ab1cd-2ef34", "could not be verified")
+        with mock.patch.dict(SITES["invenio"], note="Authors can be from anywhere."):  # What one campus must tell.
+            page = Source("invenio", {"hits": {"hits": [deposit()], "total": 1}}).search()
+            self.assertEqual(page["warnings"], ["Authors can be from anywhere."])
+
+    def test_rutgers(self):
+        s = Source("rucore", theses(thesis(), thesis(5, "newark"), thesis(6), total=12), theses(thesis()), theses(),
+                   theses(thesis()))
+        page = s.search("Tidal and marsh", limit=2, page=3)
+        self.assertEqual([page["reportedTotal"], page["count"], page["omittedCount"], page["hasMore"]], [12, 1, 0, True])
+        self.assertEqual(page["warnings"], [finders.RUcore.note])
+        self.assertEqual({k: page["records"][0][k] for k in ("id", "url", "doi", "authors", "date", "type")}, {
+            "id": "rutgers-lib:74700", "url": "https://ru.example.edu/rutgers-lib/74700/", "doi": "10.1234/abc",
+            "authors": ["Rivera, Ana"], "date": "2020-05", "type": "Ph.D."})
+        self.assertEqual(s.params(), {
+            "key": "ETD", "q1": "tidal marsh", "q1field": "object", "orderby": "relevance", "numresults": "10",
+            "start": "5", "output": "json"})
+        self.assertEqual([s.search()["count"], s.search()["count"]], [1, 0])
+        self.confirmed(s, "https://ru.example.edu/rutgers-lib/74700/")
+        self.assertEqual(s.params(), {"key": "ETD", "id[]": "rutgers-lib:74700", "output": "json"})
+        self.assertIn("public keywords", s.search("and or not"))
+        self.assertEqual(len(s.requests), 4)
+
+    def test_rutgers_leaves_out_other_campuses(self):
+        newark, unnamed = thesis(5, "newark"), thesis(6, system={"partOf": {"@attributes": {"id": ["c1"]}}})
+        s = Source("rucore", theses(newark, newark, total=30), theses(newark, unnamed, thesis(7, "c2")), theses(unnamed))
+        page = s.search()  # A page of other campuses' theses is empty, but it is not the end.
+        self.assertEqual([page["count"], page["omittedCount"], page["reportedTotal"], page["hasMore"]], [0, 0, 30, True])
+        page = s.search()
+        self.assertEqual([[r["id"] for r in page["records"]], page["omittedCount"]], [["rutgers-lib:7"], 1])
+        self.assertIn("could not be verified", s.search())
+
+    def test_rutgers_refuses_other_campuses_and_other_records(self):
+        for reply in (theses(thesis(collection="newark")), theses(), theses(thesis(), thesis()), theses(thesis(system={}))):
+            self.refused(Source("rucore", reply), "rutgers-lib:74700")
+        for reply in (theses(thesis(5)), {"error": "maintenance"}):
+            self.refused(Source("rucore", reply), "rutgers-lib:74700", "could not be verified")
+
+
+    def test_feed(self):
+        more = entry(5, "Marsh birds &amp; tidal-flat plants", creator="de Souza, Zoé")
+        s = Source("feed", feed(entry(), entry(4, "Desert survey"), token="a b"), feed(more, token=""), one_entry(more))
+        first = {"verb": "ListRecords", "metadataPrefix": "oai_dc", "set": "works"}
+        page = s.search("Tidal marsh.")
+        self.assertEqual([page["count"], page["reportedTotal"], page["hasMore"], page["warnings"]], [
+            1, None, True, ["Searched the first 2 records of the feed. Repeat the search to read on."]])
+        self.assertEqual(s.params(), first)
+        page = s.search("Tidal marsh.")  # Reads on where the first search stopped.
+        self.assertEqual([[r["id"] for r in page["records"]], page["hasMore"], page["warnings"]], [
+            ["oai:lib.X1:12345", "oai:lib.X1:5"], False, ["Searched the first 3 records of the feed, which is all of it."]])
+        self.assertEqual(s.params(), {"verb": "ListRecords", "resumptionToken": "a b"})
+        page = s.search("Tidal marsh.", limit=1, page=2)
+        self.assertEqual([[r["id"] for r in page["records"]], page["hasMore"]], [["oai:lib.X1:5"], False])
+        self.assertEqual([s.search("souza TIDAL")["count"], s.search("souza desert")["count"]], [1, 0])
+        self.assertEqual(len(s.requests), 2)  # The whole feed is read, so nothing more is sent.
+        self.assertEqual(self.confirmed(s, "oai:lib.X1:5", "Marsh birds & tidal-flat plants")["authors"], ["de Souza, Zoé"])
+        self.assertEqual(s.params(), {"verb": "GetRecord", "metadataPrefix": "oai_dc", "identifier": "oai:lib.X1:5"})
+        with mock.patch.object(core, "now_ms", lambda now=core.now_ms(): now + finders.HOUR + 5000):
+            s.replies.append(feed(error="noRecordsMatch"))
+            self.assertEqual(s.search()["count"], 0)  # After an hour it starts again.
+            self.assertEqual(s.params(), first)
+
+    def test_feed_reads_only_as_much_as_a_page_needs(self):
+        parts = [feed(*(entry(10 * n + k) for k in range(3)), token="t%d" % n) for n in range(4)]
+        s = Source("feed", *parts)
+        page = s.search(limit=2)
+        self.assertEqual([page["count"], page["hasMore"], len(s.requests)], [2, True, 1])
+        self.assertEqual([[r["id"][-1] for r in s.search(limit=1, page=2)["records"]], len(s.requests)], [["1"], 1])
+        self.assertEqual([s.search(limit=2, page=2)["count"], len(s.requests)], [2, 2])
+        s = Source("feed", feed(entry(), token="a"), feed(entry(), token="b"))  # A feed that repeats itself has ended.
+        s.search()
+        self.assertFalse(s.search()["hasMore"])
+
+    def test_feed_refuses_other_records_and_broken_answers(self):
+        gone = entry().replace("<header>", '<header status="deleted">')
+        for bad in (gone, entry(sets=("catalog",)), entry(page="https://elsewhere.example/%d")):
+            self.refused(Source("feed", one_entry(bad)), "oai:lib.X1:12345")
+            if bad != gone:
+                self.assertEqual(Source("feed", feed(bad, entry(6))).search()["omittedCount"], 1)
+        for reply, message in ((one_entry(error="idDoesNotExist"), "could not be confirmed"),
+                               (one_entry(error="noRecordsMatch"), "could not be confirmed"),
+                               (one_entry(entry(), entry(6)), "could not be confirmed"),
+                               (one_entry(entry(6)), "could not be verified"), (one_entry(error="badVerb"), "could not be verified"),
+                               (feed(entry()), "could not be verified"), ("<html/>", "could not be verified")):
+            s = Source("feed", reply, one_entry(entry()))
+            self.refused(s, "oai:lib.X1:12345", message)
+            self.confirmed(s, "oai:lib.X1:12345")  # One odd record does not stop the source.
+        s = Source("feed", feed(entry(), token="a"), feed(error="badResumptionToken"), feed(entry(6)))
+        s.search()
+        self.assertIn("lost our place", s.search())
+        self.assertEqual([[r["id"] for r in s.search()["records"]], s.params()["set"]], [["oai:lib.X1:6"], "works"])
+        for reply in ("<html><p>Are you human?</html>", '<!DOCTYPE x [<!ENTITY a "b">]>' + feed(entry()), "{}", ""):
+            for ask in (Source.search, lambda source: source.record("oai:lib.X1:12345")):
+                s = Source("feed", reply)
+                self.assertIn("not available right now", ask(s), reply)
+                self.assertIn("temporarily limited", ask(s))
+        self.assertIn("exceeds the safe size", Source("feed", feed(entry(description="x" * 4000000))).search())
+
+    def test_only_a_feed_is_asked_for_xml(self):
+        for site, accept in (("feed", "application/xml, text/xml"), ("dspace", "application/json")):
+            s, seen = Source(site, *RECORDS[site][:1]), []
+            with mock.patch.object(s, "fetch", lambda *request, fetch=s.fetch: seen.append(request[4]) or fetch(*request)):
+                s.search()
+            self.assertEqual([h["Accept"] for h in seen], [accept])
 
 
 class Limits(unittest.TestCase):
@@ -382,16 +670,66 @@ class Limits(unittest.TestCase):
 
     def test_campuses_on_one_host_share_its_limit(self):
         empty = {"data": {"unit": {"items": {"total": 0, "nodes": []}}}}
-        servers = [Source("escholarship", *replies) for replies in ([empty], [empty], [], [(403, {}, "")], [])]
-        with mock.patch.object(finders, "TURNS", os.path.join(folder.name, "shared.sqlite")):
-            now = core.now_ms()
-            for wait, server, answer in ((0, 0, "count"), (0, 1, "count"), (60000, 2, "temporarily limited"),
-                                         (62000, 3, "not available right now"), (3600000, 4, "temporarily limited")):
-                with mock.patch.object(core, "now_ms", lambda: now + wait):
-                    self.assertIn(answer, servers[server].search())
+        servers = [Source("escholarship", *replies, turns=os.path.join(folder.name, "shared.sqlite"))
+                   for replies in ([empty], [empty], [], [(403, {}, "")], [])]
+        now = core.now_ms()
+        for wait, server, answer in ((0, 0, "count"), (0, 1, "count"), (60000, 2, "temporarily limited"),
+                                     (62000, 3, "not available right now"), (3600000, 4, "temporarily limited")):
+            with mock.patch.object(core, "now_ms", lambda: now + wait):
+                self.assertIn(answer, servers[server].search())
         self.assertEqual([len(s.requests) for s in servers], [1, 1, 0, 1, 0])
-        with mock.patch.object(finders, "TURNS", "/dev/null/turns.sqlite"):  # Without a count, nothing is sent.
-            self.assertIn("temporarily limited", servers[0].search())
+        s = Source("escholarship", turns="/dev/null/turns.sqlite")  # Without a count, nothing is sent.
+        self.assertIn("temporarily limited", s.search())
+        s = Source("dspace", dspace(), turns="/dev/null/turns.sqlite")  # Other hosts do not count together.
+        self.assertEqual(s.search()["count"], 0)
+
+    def test_a_refusal_outlasts_the_server(self):
+        turns = os.path.join(folder.name, "again.sqlite")
+        first, second, third = (Source("dspace", reply, turns=turns) for reply in ((403, {}, ""), dspace(), dspace()))
+        self.assertIn("not available right now", first.search())
+        now = core.now_ms()
+        self.assertIn("temporarily limited", second.search())  # A new session starts a new server.
+        self.assertIn("temporarily limited", second.record(UUID))
+        self.assertEqual(second.requests, [])
+        self.assertEqual(Source("dataverse", hits(), turns=turns).search()["count"], 0)  # Another host.
+        with mock.patch.object(core, "now_ms", lambda: now + finders.HOUR + 1000):
+            self.assertEqual(third.search()["count"], 0)
+
+    def test_a_record_is_kept_for_a_while_unless_a_fresh_one_is_asked_for(self):
+        s = Source("dataverse", version(), version())
+        self.assertEqual([s.record("10.1234/ABC")["lookup"]["cacheHit"], s.record("doi:10.1234/abc")["lookup"]["cacheHit"],
+                          len(s.requests)], [False, True, 1])
+        self.assertFalse(s.call("record", id="10.1234/ABC", refresh=True)["lookup"]["cacheHit"])
+        self.assertEqual(len(s.requests), 2)
+
+    def test_what_a_client_is_told(self):
+        for site, how in (("dspace", "by public keywords"), ("escholarship", "Titles and full text are not searched")):
+            with mock.patch.dict(SITES[site], terms=" Terms apply."):
+                options = Source(site).options
+            self.assertEqual(options["serverInfo"], {"name": "campus-finder", "version": "0.1.0", "title":
+                                                     "Finder for Example Repository (Example University)"})
+            search, record = options["tools"]
+            self.assertEqual([search["name"], record["name"]], ["campus_search", "campus_record"])
+            self.assertIn("Example Repository (Example University) records by ", search["description"])
+            self.assertIn(how, search["description"])
+            self.assertIn(finders.KINDS[site].help, record["description"])
+            for tool in (search, record):
+                self.assertTrue(tool["description"].endswith(" Terms apply."))
+
+    def test_the_command_line(self):
+        every = [dict(SITES["dspace"], key="001", school="A", repository="X"),
+                 dict(SITES["dspace"], key="002", school="B", repository="Y", hold="owner's hold"),
+                 {"key": "003", "school": "C", "repository": "Z", "blocked": "ask first"}]
+
+        def run(*argv):
+            with (mock.patch.object(finders, "campuses", lambda: every), mock.patch.object(core, "serve") as serve,
+                  mock.patch.object(sys, "argv", ["finders.py", *argv]), contextlib.redirect_stdout(io.StringIO()) as out):
+                finders.main()
+            return serve.called, out.getvalue()
+        self.assertEqual(run(), (False, "001  A: X\n002  B: Y (on hold)\n003  C: Z (no Finder)\n"))
+        for argv, message in ((["003"], "ask first"), (["009"], "Usage: "), (["001", "002"], "Usage: ")):
+            with self.assertRaisesRegex(SystemExit, message):
+                run(*argv)
 
     def test_a_held_campus_is_never_contacted(self):
         with mock.patch.dict(SITES["dspace"], hold="owner's hold"):
@@ -409,8 +747,9 @@ class Limits(unittest.TestCase):
     def test_nothing_private_or_empty_is_sent(self):
         for site in SITES:
             s = Source(site)
-            for query in ("ana@example.edu", "https://example.edu/a", "password: x", "%"):
-                self.assertIsInstance(s.search(query), str)
+            for query in ("ana@example.edu", "https://example.edu/a", "password: x"):
+                self.assertIn("without credentials, email addresses or URLs", s.search(query))
+            self.assertIn("Use public keywords, a limit", s.search("%"))
             self.assertEqual(s.requests, [])
 
     def test_bad_identifiers_are_never_looked_up(self):
@@ -431,8 +770,10 @@ class Acceptance(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        for name, value in (("RECEIPTS", folder.name), ("commit", lambda: "test")):
-            patch = mock.patch.object(live_check, name, value)
+        for where, name, value in ((live_check, "RECEIPTS", folder.name), (live_check, "commit", lambda: "test"),
+                                   (finders, "TURNS", os.path.join(folder.name, "turns.sqlite")),
+                                   (core, "now_ms", lambda: int(1000 * self.clock))):
+            patch = mock.patch.object(where, name, value)
             patch.start()
             self.addCleanup(patch.stop)
         self.clock, self.requests, self.replies, self.saved = 1800000000.0, [], [], []
@@ -465,6 +806,8 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(len(run["requests"]), 4)
         times = [t for t, _, _ in self.requests]
         self.assertTrue(all(b - a >= 2.2 for a, b in zip(times, times[1:])))
+        self.assertIn("&per_page=10&start=0&", self.requests[0][1])
+        self.assertIn("&per_page=1&start=1&", self.requests[2][1])
         self.assertEqual({h["User-Agent"] for _, _, h in self.requests}, {run["user_agent"]})  # The Finder's own name.
         # Every request is on file before it leaves, so a run that is cut off still counts.
         self.assertEqual([(len(r["requests"]), r["qualified"], r["stopped"]) for r in self.saved],
@@ -474,7 +817,7 @@ class Acceptance(unittest.TestCase):
         search, lookup, second, page = self.good()
         kind = {"content-type": "text/html"}
         other = (200, kind, "<title>Another dataset</title><h2>Tidal marsh survey</h2><p>Tidal marsh survey</p>")
-        longer = (200, kind, "<title>Tidal marsh surveys</title>")
+        longer = (200, kind, "<title>Intertidal marsh survey</title><h1>Tidal marsh surveys</h1>")
         here = "https://data.example.edu/dataset.xhtml?persistentId=doi%3A10.1234%2FABC"
         for name, replies, missing in (
                 ("other record", (hits(hit("10.1234/DEF")),), "known_record_found"),
@@ -493,6 +836,7 @@ class Acceptance(unittest.TestCase):
                 ("wrong landing page", (search, lookup, second, other), "public_landing_title_match"),
                 ("longer word on landing page", (search, lookup, second, longer), "public_landing_title_match"),
                 ("challenged landing page", (search, lookup, second, (202, kind, page[2])), "public_landing_title_match"),
+                ("landing page refused", (search, lookup, second, (400, kind, page[2])), "public_landing_title_match"),
                 ("landing page moved", (search, lookup, second, (302, {"location": "/challenge?token=x"}, ""), page),
                  "public_landing_title_match"),
                 ("landing page loops", (search, lookup, second, (302, {"location": here}, ""), page),
@@ -504,8 +848,8 @@ class Acceptance(unittest.TestCase):
             self.assertFalse(run["qualified"], name)
             self.assertEqual(self.replies, [page] if page in replies[4:] else [], name)  # Nothing is sent after a stop.
             self.assertNotIn("token", json.dumps(run), name)
-            self.assertEqual("rest_until" in run["requests"][-1], "landing" in name and "any more" not in name,
-                             name)  # It may be a check for robots.
+            rest = live_check.seconds_of(run["requests"][-1].get("rest_until", "2000-01-01T00:00:00Z")) - self.clock
+            self.assertEqual(rest > 3590, "landing" in name and "any more" not in name, name)  # It may be a check for robots.
             self.clock += 7200
 
     def test_a_lookup_must_return_the_id_that_the_search_found(self):
@@ -515,10 +859,39 @@ class Acceptance(unittest.TestCase):
             run = self.run_check(self.good()[0], *self.good()[2:])
         self.assertEqual([run["checks"]["search_and_lookup_match"], run["qualified"]], [False, False])
 
+    def test_titles_count_only_where_a_page_names_its_record(self):
+        title = "Tidal marsh survey"
+        for page in ("<TITLE>\n" + title + " | Example</TITLE>", "<h1 class='x'>Tidal <i>marsh</i>\nsurvey</h1>",
+                     '<meta name="citation_title" content="' + title + '">', '<meta name="DC.title" content="%s"/>' % title,
+                     "<META content='" + title + "'\nproperty=og:title>"):
+            self.assertEqual([t[:18] for t in live_check.page_titles(page)], [title.lower()], page)
+        for page in ('<meta name="description" content="%s">' % title, "<h2>%s</h2>" % title, '<meta name="citation_title">'):
+            self.assertEqual(live_check.page_titles(page), [], page)
+
     def test_a_page_that_needs_a_person_is_not_opened(self):
         run = self.run_check(*self.good()[:3], landing_needs_a_person="a human check")
         self.assertEqual([len(run["requests"]), run["qualified"]], [3, False])
         self.assertIn("a human check", run["stopped"])
+
+    def test_one_hit_is_followed_by_a_broader_search_for_page_2(self):
+        search, lookup, second, page = self.good()
+        both = [self.campus["samples"][0], {"query": "survey", "id": "10.1234/DEF", "title": "Another survey"}]
+        run = self.run_check(hits(hit()), lookup, search, second, page, samples=both)
+        self.assertEqual([run["qualified"], run["paging_query"], len(run["requests"])], [True, "survey", 5])
+        self.assertIn("q=survey&", self.requests[2][1])
+        self.assertIn("q=survey&", self.requests[3][1])
+        self.clock += 7200
+        run = self.run_check(hits(hit()), lookup, hits(hit()), page, samples=both)
+        self.assertEqual([run["checks"]["pagination_pass"], run["qualified"], "one record" in run["pagination_note"]],
+                         [False, False, True])
+        # Two requests of the last hour are already used, so the broader search does not fit any more.
+        run["requests"][:] = run["requests"][:1]
+        self.clock += 7200
+        run["requests"][0]["utc"] = live_check.utc(self.clock)
+        live_check.save("000", [run])
+        run = self.run_check(hits(hit()), lookup, samples=both)
+        self.assertEqual([len(run["requests"]), run["qualified"]], [2, False])
+        self.assertIn("no room under 5 requests an hour", run["stopped"])
 
     def test_one_redirect_inside_the_site_is_followed(self):
         *replies, page = self.good()
@@ -532,11 +905,13 @@ class Acceptance(unittest.TestCase):
             raise TimeoutError
         with mock.patch.object(self, "fetch", broken):
             run = self.run_check()
-        self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, "TimeoutError: ", False])
+        self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, "TimeoutError:", False])
 
     def test_a_refusal_rests_the_host(self):
-        run = self.run_check((429, {"retry-after": "7200"}, ""))
+        run = self.run_check((429, {"retry-after": "7200", "server": "example", "set-cookie": "x"}, ""))
         self.assertEqual([len(run["requests"]), run["qualified"]], [1, False])
+        self.assertEqual([run["requests"][0][k] for k in ("status", "headers")],
+                         [429, {"retry-after": "7200", "server": "example"}])  # Who refused, without cookies.
         self.clock += 7000
         with self.assertRaisesRegex(live_check.Resting, "data.example.edu is resting until"):
             self.run_check()
@@ -555,7 +930,9 @@ class Acceptance(unittest.TestCase):
             self.run_check(*self.good(), origin="https://data%d.example.edu" % n)
         with self.assertRaisesRegex(live_check.Later, "20 requests an hour") as later:
             self.run_check(origin="https://data9.example.edu")
-        self.assertEqual(len(self.requests), 20)
+        times = [t for t, _, _ in self.requests]
+        self.assertEqual(len(times), 20)
+        self.assertTrue(all(b - a >= 2.2 for a, b in zip(times, times[1:])))  # Also from one campus to the next.
         self.clock = later.exception.until - 2
         with self.assertRaises(live_check.Later):
             self.run_check(origin="https://data9.example.edu")
@@ -566,7 +943,7 @@ class Acceptance(unittest.TestCase):
     def test_a_slow_source_keeps_its_own_pace(self):
         self.run_check(*self.good(), interval=31000)
         times = [t for t, _, _ in self.requests]
-        self.assertTrue(all(b - a >= 31 for a, b in zip(times, times[1:])))
+        self.assertTrue(all(31 <= b - a < 35 for a, b in zip(times, times[1:])))
 
     def main(self, *argv):
         network, both = live_check.Network, [dict(self.campus, key=key) for key in ("000", "001")]
@@ -581,19 +958,34 @@ class Acceptance(unittest.TestCase):
         code, text = self.main("--wait", "000", "001")
         self.assertEqual([code, text.count("PASS"), text.count("waiting: no room")], [0, 2, 1], text)
         self.assertEqual([len(live_check.runs(key)) for key in ("000", "001")], [1, 1])
-        self.assertGreater(self.requests[4][0] - self.requests[0][0], 3600)
+        self.assertTrue(3600 < self.requests[4][0] - self.requests[0][0] < 3700)
+
+    def test_nothing_waits_unless_asked(self):
+        self.replies, start = [*self.good()], self.clock
+        code, text = self.main("000", "001")
+        self.assertEqual([code, text.count("PASS"), text.count("001  not run: no room")], [1, 1, 1], text)
+        self.assertLess(self.clock - start, 60)
 
     def test_a_refusal_is_never_waited_out(self):
         self.replies = [(403, {}, "")]
         code, text = self.main("--wait", "000", "001")
         self.assertEqual([code, len(self.requests)], [1, 1], text)
+        self.assertRegex(text, r"000  Example University \(Example\): no pass \S+ missing known_record_found, .* \(search: HTTP 403\. ")
         self.assertIn("001  not run: data.example.edu is resting until", text)
+        self.assertNotIn("PASS", text)
 
     def test_the_overview_shows_runs_of_the_current_finder_only(self):
         self.run_check(*self.good())
-        self.assertIn("000  Example University: PASS", self.main()[1])
+        self.assertIn("000  Example University (Example): PASS", self.main()[1])
+        self.assertNotIn("earlier version", self.main()[1])
+        campus = self.campus
+        self.campus = dict(campus, collection="campus", hold="owner's hold")
+        self.assertRegex(self.main()[1], "PASS .* with an earlier version, so check it again. On hold: owner's hold\n")
+        with mock.patch.object(core, "USER_AGENT", "another name"):
+            self.campus = campus
+            self.assertIn("with an earlier version", self.main()[1])
         self.campus = dict(self.campus, id="other_finder", hold="owner's hold")
-        self.assertIn("000  Example University: not run. owner's hold", self.main()[1])
+        self.assertIn("000  Example University (Example): not run. owner's hold", self.main()[1])
 
     def test_only_one_runner_at_a_time(self):
         import fcntl
@@ -604,7 +996,7 @@ class Acceptance(unittest.TestCase):
             live_check.main()
 
     def test_a_hold_added_during_a_wait_counts(self):
-        states = [[self.campus], [dict(self.campus, hold="owner's hold")]]
+        states = [[self.campus], [self.campus], [dict(self.campus, hold="owner's hold")]]
         with (mock.patch.object(finders, "campuses", lambda: states.pop(0)), mock.patch.object(live_check.time, "sleep"),
               mock.patch.object(live_check, "check", side_effect=live_check.Later("no room", 0)),
               mock.patch.object(sys, "argv", ["x", "--wait", "000"]), contextlib.redirect_stdout(io.StringIO()) as out):
@@ -612,12 +1004,56 @@ class Acceptance(unittest.TestCase):
         self.assertIn("skipped: owner's hold", out.getvalue())
 
     def test_held_campuses_are_skipped(self):
-        held = dict(self.campus, hold="owner's hold")
-        with (mock.patch.object(finders, "campuses", lambda: [held]), mock.patch.object(sys, "argv", ["x", "000"]),
-              contextlib.redirect_stdout(io.StringIO()) as out):
+        held, none = dict(self.campus, hold="owner's hold"), {"key": "001", "school": "No Finder", "blocked": "ask first"}
+        with (mock.patch.object(finders, "campuses", lambda: [held, none]), contextlib.redirect_stdout(io.StringIO()) as out,
+              mock.patch.object(sys, "argv", ["x", "000", "001"])):
             self.assertEqual(live_check.main(), 1)
-        self.assertIn("skipped: owner's hold", out.getvalue())
+        self.assertEqual("000  skipped: owner's hold\n001  skipped: ask first\n", out.getvalue())
         self.assertEqual(live_check.runs("000"), [])
+
+    def test_an_unknown_key_stops_before_the_first_request(self):
+        with contextlib.redirect_stderr(io.StringIO()) as out, self.assertRaises(SystemExit):
+            self.main("000", "13")
+        self.assertIn("unknown campus 13. ", out.getvalue())
+        self.assertEqual(self.requests, [])
+
+    def test_a_run_that_is_cut_off_rests_the_host(self):
+        self.run_check(*self.good())  # What was on file when the first request left:
+        live_check.save("000", [self.saved[0]])
+        with self.assertRaisesRegex(live_check.Resting, "data.example.edu is resting until"):
+            self.run_check()
+        self.assertNotIn("rest_until", self.saved[1]["requests"][0])  # The next one left after a good answer.
+
+    def test_the_page_host_must_be_free_too(self):
+        campus = dict(SITES["scoped"], samples=[{"query": "tidal", "id": UUID, "title": "Tidal marsh survey"}])
+        rest = {"utc": live_check.utc(self.clock), "host": "ir.example.edu", "status": 403,
+                "rest_until": live_check.utc(self.clock + 600)}
+        live_check.save("001", [{"requests": [rest]}])
+        with self.assertRaisesRegex(live_check.Resting, "ir.example.edu is resting"):
+            self.run_check(**campus)
+        self.assertEqual(self.requests, [])
+
+    def test_unusable_rows_do_not_spoil_page_2(self):
+        search, lookup, second, page = self.good()
+        rows = [hit(), hit(type="file"), *(hit("10.1234/%d" % n) for n in range(6)), hit(type="file"), hit("10.1234/9")]
+        run = self.run_check(hits(*rows), lookup, hits(*rows[5:]), page)
+        self.assertTrue(run["qualified"], run)
+        self.assertIn("&per_page=5&start=5&", self.requests[2][1])
+        self.clock += 7200
+        run = self.run_check(hits(*rows), lookup, hits(*rows[:5]), page)  # The page number is ignored.
+        self.assertFalse(run["checks"]["pagination_pass"])
+
+    def test_text_from_a_site_cannot_steer_the_terminal(self):
+        *replies, page = self.good()
+        run = self.run_check(*replies, (302, {"location": "https://x.example/\x1b[2K\r000 PASS\x07"}, ""))
+        self.assertIn("the landing page redirects to https://x.example/", run["stopped"])
+        self.assertTrue(run["stopped"].isprintable())
+
+    def test_a_broken_page_is_read_quickly(self):
+        for part in ("<h1>", "<", "<meta ", "<title"):
+            start = time.monotonic()
+            live_check.page_titles(part * (400000 // len(part)))
+            self.assertLess(time.monotonic() - start, 5, part)
 
 
 class Campuses(unittest.TestCase):
@@ -653,9 +1089,10 @@ class Campuses(unittest.TestCase):
         for c in self.campuses:
             if c.get("kind") in finders.KINDS:
                 source = finders.KINDS[c["kind"]](c)
+                self.assertEqual(len(c["samples"]), 2, c["key"])
                 for sample in c["samples"]:
-                    if sample.get("id"):
-                        self.assertTrue(source.normalize(sample["id"]), sample)
+                    self.assertTrue(source.normalize(sample["id"]), sample)
+                    self.assertTrue(sample["id"].startswith(tuple(c.get("dois", [""]))), sample)
 
 
 if __name__ == "__main__":

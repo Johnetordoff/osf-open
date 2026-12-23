@@ -4,17 +4,21 @@
     python3 r1-recovery/finders.py 101      # one campus as a read-only MCP stdio server
     python3 r1-recovery/finders.py          # list the campuses
 
-Every adapter asks the campus's own repository, never an index of it. Each campus has
-two tools, <id>_search and <id>_record. A lookup that cannot prove that the record is
-public and belongs to the campus fails; it never falls back to a wider search.
+Every adapter asks the repository that holds the records, never an index of it. Berkeley's
+(101) is Dryad, which serves many universities, so that tool finds data with a Berkeley author.
+Each campus has two tools, <id>_search and <id>_record. A lookup that cannot prove that the
+record is public and belongs to the campus fails; it never falls back to a wider search.
 """
+import asyncio
 import contextlib
 import json
 import os
 import re
 import sqlite3
 import sys
+import unicodedata
 import urllib.parse
+from xml.etree import ElementTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scripts", "finders"))
@@ -53,6 +57,11 @@ def one(value):
     return get(value, 0) if isinstance(value, list) else value
 
 
+def many(value):
+    """A field that the source writes as a list only when it has more than one entry."""
+    return value if isinstance(value, list) else [] if value is None else [value]
+
+
 def people(values):
     """Up to 30 names, and how many the source lists."""
     found = values if isinstance(values, list) else []
@@ -72,12 +81,27 @@ def doi_of(value):
     return text if re.fullmatch(DOI, text) and not re.search(r"(?:^|/)\.{0,2}(?:/|$)", text) else None
 
 
+def plain(text):
+    """Lower-case words. An accent can be a character of its own, and it must not cut the word."""
+    text = unicodedata.normalize("NFC", text.lower())
+    kept = (c if c.isalnum() or c in "_'." or unicodedata.category(c)[0] == "M" else " " for c in text)
+    return " ".join("".join(kept).split())
+
+
 def words(query):
-    """Plain lower-case words. Lucene operators and field names in user text would otherwise
-    change the search or break it."""
-    text = trim(re.sub(r"[^\w'.]+", " ", query.lower()))
+    """Plain words only. Lucene operators and field names in user text would otherwise change the search or break it."""
+    text = plain(query)
     need(re.search(r"\w", text), "invalid")
     return text
+
+
+def tree(text):
+    """An XML answer. One that declares its own entities is refused, because they can grow without limit."""
+    need(isinstance(text, str) and not re.search("<!DOCTYPE|<!ENTITY", text, re.I), "format")
+    try:
+        return ElementTree.fromstring(text)
+    except ElementTree.ParseError:
+        raise FinderError("format") from None
 
 
 def path_part(text):
@@ -88,9 +112,10 @@ TURNS = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.
                      "r1-recovery-turns.sqlite")
 
 
-def take_turn(host, rest_until=None):
-    """Take one of a host's two turns a minute, or both until a rest ends. For a host that counts all
-    its campuses together: each campus is its own server, so the times are kept in one local file."""
+def take_turn(host, shared=False, rest_until=None):
+    """Send nothing to a host that rests. Every campus is its own server, and clients start servers again
+    with each session, so one local file tells them all. Some hosts count their campuses together and
+    allow two requests a minute: for these the file also keeps the turns. A rest takes both turns until it ends."""
     now, minute = core.now_ms(), 61000
     try:
         os.makedirs(os.path.dirname(TURNS), exist_ok=True)
@@ -99,10 +124,10 @@ def take_turn(host, rest_until=None):
             db.execute("DELETE FROM turns WHERE taken <= ?", (now - minute,))
             used = db.execute("SELECT count(*) FROM turns WHERE host = ?", (host,)).fetchone()[0]
             need(rest_until or used < 2, "busy")
-            times = [rest_until - minute] * 2 if rest_until else [now]
+            times = [rest_until - minute] * 2 if rest_until else [now] if shared else []
             db.executemany("INSERT INTO turns VALUES(?, ?)", [(host, t) for t in times])
     except (OSError, sqlite3.Error):
-        raise FinderError("busy") from None  # Without a count, send nothing.
+        need(not shared, "busy")  # Without a count, send nothing. Other hosts still rest in this server's memory.
 
 
 # --- DSpace 7 and later -------------------------------------------------------
@@ -112,7 +137,8 @@ class DSpace:
 
     def __init__(self, campus):
         self.api, self.site, self.community = campus["api"], campus["site"], campus.get("community")
-        self.prefix = campus.get("handles", "")  # Set where a site also holds another campus's items.
+        # Set where a site also holds another university's items: its community, or the handles to accept.
+        self.without, self.prefix = campus.get("without"), campus.get("handles", "")
         if self.community:
             self.note = "Search can also list items that another member only shares here. Read the record to confirm it."
 
@@ -153,6 +179,8 @@ class DSpace:
             # (ScopeResolver returns null). Every word must match, so this condition cannot be lost.
             query += ' AND location.comm:"' + self.community + '"'
             pairs.append(("scope", self.community))
+        if self.without:
+            query += ' AND NOT location.comm:"' + self.without + '"'
         if self.prefix:
             query += " AND handle:" + self.prefix.rstrip("/") + "*"
         data = await ask(self.api + "/discover/search/objects?" + form_encode([("query", query)] + pairs))
@@ -173,26 +201,31 @@ class DSpace:
             _, items = await self.find(ask, 'handle:"' + rid + '"', 2, 0, ("configuration", "default-relationships"))
             need(len(items) == 1, "unavailable")
             uuid, item = self.parse(items[0])["id"], items[0]
-        if self.community or not item:
-            owners = "?embed=owningCollection" + "/parentCommunity" * 6 if self.community else ""
+        shared = self.community or self.without
+        if shared or not item:
+            owners = "?embed=owningCollection" + "/parentCommunity" * 6 if shared else ""
             item = await ask(self.api + "/core/items/" + uuid + owners)
         found = self.parse(item)
         need(rid in (found["id"], found["handle"]))
-        # On a shared service, the campus must be among the owners. A search also finds items mapped in by others.
-        owner = get(get(item, "_embedded"), "owningCollection")
-        while self.community and get(owner, "uuid") != self.community:
-            need(owner, "unavailable")
+        # On a shared service, the owners decide. A search also finds items mapped in by others.
+        owner, owners = get(get(item, "_embedded"), "owningCollection"), []
+        while owner:
+            owners.append(get(owner, "uuid"))
             owner = get(get(owner, "_embedded"), "parentCommunity")
+        need(not shared or owners and self.without not in owners and self.community in [None, *owners], "unavailable")
         return found
 
 
 # --- Dataverse ----------------------------------------------------------------
 # https://guides.dataverse.org/en/latest/api/search.html
 class Dataverse:
+    search_by = "by public keywords, best matches first. One matching word is enough, so the total also counts weak matches"
     help = "A dataset DOI from this repository."
 
     def __init__(self, campus):
-        self.origin, self.collection = campus["origin"], campus.get("collection")
+        self.origin, self.collection, self.without = campus["origin"], campus.get("collection"), campus.get("without")
+        # A copy of another repository's record keeps its own DOI prefix.
+        self.prefixes = tuple(p.lower() for p in campus.get("dois", [""]))
         if self.collection:
             self.note = "Search can also list datasets that this collection only links to. Read the record to confirm it."
 
@@ -202,7 +235,7 @@ class Dataverse:
         if page.scheme + "://" + page.netloc == self.origin and page.path == "/dataset.xhtml":
             text = one(urllib.parse.parse_qs(page.query).get("persistentId")) or ""
         doi = doi_of(text)
-        need(doi, "invalid")
+        need(doi and doi.lower().startswith(self.prefixes), "invalid")
         return doi
 
     def page(self, doi):
@@ -211,6 +244,7 @@ class Dataverse:
     def parse(self, item):
         need(get(item, "type") == "dataset" and get(item, "published_at"))
         need(get(item, "versionState") in (None, "RELEASED"), "unavailable")
+        need(not self.without or get(item, "identifier_of_dataverse") != self.without, "unavailable")
         doi = self.normalize(get(item, "global_id") or "")
         return result(doi, get(item, "name"), self.page(doi), doi=doi, permalink="https://doi.org/" + doi,
                       **people(get(item, "authors")), date=clean(get(item, "published_at"), 40),
@@ -222,6 +256,8 @@ class Dataverse:
                  ("start", text_of(start)), ("show_relevance", "false"), ("show_facets", "false")]
         if self.collection:
             pairs.append(("subtree", self.collection))  # An unknown collection is an HTTP 400, not a wider search.
+        if self.without:
+            pairs.append(("fq", "-identifierOfDataverse:" + self.without))
         body = await ask(self.origin + "/api/search?" + form_encode(pairs))
         need(get(body, "status") == "OK")
         return rows_of(get(get(body, "data"), "items")), get(body["data"], "total_count")
@@ -236,18 +272,20 @@ class Dataverse:
         data = get(body, "data")
         need(get(body, "status") == "OK" and get(data, "versionState") == "RELEASED", "unavailable")
         need((doi_of(get(data, "datasetPersistentId")) or "").lower() == doi.lower())
-        # On a shared service, the campus collection must be among those that hold the dataset.
-        owner = get(data, "isPartOf")
-        while self.collection and text_of(get(owner, "identifier")).lower() != self.collection:
+        # On a shared service, the collections that hold the dataset decide.
+        owner, owners = get(data, "isPartOf"), []
+        while owner:
+            owners.append(text_of(get(owner, "identifier")).lower())
             owner = get(owner, "isPartOf")
-            need(owner, "unavailable")
+        need(self.collection in [None, *owners]
+             and (not self.without or owners and self.without.lower() not in owners), "unavailable")
         fields = {get(f, "typeName"): get(f, "value")
                   for f in rows_of(get(get(get(data, "metadataBlocks"), "citation"), "fields"))}
-        authors = fields.get("author")
+        authors, numbers = fields.get("author"), [count_of(get(data, n)) for n in ("versionNumber", "versionMinorNumber")]
         return result(doi, fields.get("title"), self.page(doi), doi=doi, permalink="https://doi.org/" + doi,
                       **people([get(get(a, "authorName"), "value") for a in authors] if isinstance(authors, list) else []),
                       date=clean(first(get(data, "publicationDate"), get(data, "releaseTime")), 40) or None,
-                      version=text_of(get(data, "versionNumber")) + "." + text_of(get(data, "versionMinorNumber")),
+                      version=None if None in numbers else "%d.%d" % tuple(numbers),
                       summary=clean(get(get(one(fields.get("dsDescription")), "dsDescriptionValue"), "value"), 1400) or None)
 
 
@@ -319,7 +357,9 @@ class Figshare:
         rid, url, doi = count_of(get(item, "id")), get(item, "url_public_html"), doi_of(get(item, "doi"))
         need(rid and get(item, "published_date") and get(item, "is_public") is not False
              and get(item, "status") in (None, "public"), "unavailable")
-        need(isinstance(url, str) and url.startswith(self.site + "/articles/"), "unavailable")
+        # The address goes to the user as it is, so it must not hide a line break or other text.
+        need(isinstance(url, str) and url.startswith(self.site + "/articles/") and url.isprintable() and " " not in url,
+             "unavailable")
         return result(text_of(rid), get(item, "title"), url, doi=doi,
                       permalink="https://doi.org/" + doi if doi else url, version=count_of(get(item, "version")),
                       **people([get(a, "full_name") for a in get(item, "authors") or []]),
@@ -350,9 +390,10 @@ class Figshare:
 # https://github.com/eScholarship/escholAPI/blob/master/lib/access/accessSchema.rb
 # Abstracts are outside the open metadata policy, so they are not read.
 class EScholarship:
-    shared = "escholarship.org"  # One limit of two requests a minute for all campuses.
+    shared = True  # One limit of two requests a minute for all campuses.
     help = "An eScholarship item URL, ARK or qt number from this campus."
-    search_by = "by one keyword or phrase in the item's own keywords; titles and full text are not searched"
+    search_by = ("by the item's own keywords, newest first. Separate several keywords with commas; an item must have "
+                 "them all. Titles and full text are not searched")
     origin = "https://escholarship.org"
     fields = "id status title published authors(first:%d){total nodes{name}}"
 
@@ -380,13 +421,13 @@ class EScholarship:
         return data["data"]
 
     async def search(self, ask, query, limit, page):
-        text = trim(re.sub(r'[%_"\\\s]+', " ", query))
+        text = re.sub(r'[%_"\\\s]+', " ", query)
+        tags = [core.to_json("keyword:" + trim(part)) for part in text.split(",") if re.search(r"\w", part)]
         # The server takes "mutation (" for a write command and refuses the whole request.
-        need(re.search(r"\w", text) and not re.search(r"\bmutation\s*\(", text, re.I), "invalid")
-        tag = core.to_json("keyword:" + text)
+        need(tags and not re.search(r"\bmutation\s*\(", text, re.I), "invalid")
         # One request serves any page: the API returns up to 500 items, and pages end at 250.
         data = await self.ask_graph(ask, '{unit(id:"%s"){items(first:%d,tags:[%s]){total nodes{%s}}}}'
-                                    % (self.unit, page * limit, tag, self.fields % 5))
+                                    % (self.unit, page * limit, ",".join(tags), self.fields % 5))
         items = get(get(data, "unit"), "items")
         return {"rows": rows_of(get(items, "nodes"))[(page - 1) * limit:], "parse": self.parse,
                 "total": get(items, "total")}
@@ -419,7 +460,7 @@ class DataCommons:
     def normalize(self, rid):
         text = re.sub("^" + re.escape(self.base) + "/(?:catalog|doi)/", "", trim(rid))
         doi = doi_of(text)
-        text = "doi-" + re.sub(r"[./]", "-", doi) if doi else text
+        text = "doi-" + re.sub(r"[./]", "-", doi.lower()) if doi else text
         need(re.fullmatch(r"doi-10-[0-9]{4,9}-[A-Za-z0-9_-]{1,120}", text), "invalid")
         return text
 
@@ -489,19 +530,180 @@ class Invenio:
         return found
 
 
-KINDS = {"dspace": DSpace, "dataverse": Dataverse, "dryad": Dryad, "figshare": Figshare,
-         "escholarship": EScholarship, "datacommons": DataCommons, "invenio": Invenio}
+# --- RUcore -------------------------------------------------------------------
+# https://rucore.libraries.rutgers.edu/api/?api=search
+class RUcore:
+    help = "A rutgers-lib number, or a record URL from this repository."
+    note = ("The site searches the theses of every Rutgers campus together. Only New Brunswick's are shown, so a page can be "
+            "short or empty, and the total counts them all.")
+
+    def __init__(self, campus):
+        self.origin, self.portal, self.collections = campus["origin"], campus["portal"], set(campus["collections"])
+
+    def normalize(self, rid):
+        found = re.fullmatch("(?:" + re.escape(self.origin) + "/)?rutgers-lib[:/]([1-9][0-9]{0,8})/?", trim(rid))
+        need(found, "invalid")
+        return "rutgers-lib:" + found[1]
+
+    def owners(self, row):
+        """The collections that a record names."""
+        found = (get(get(part, "@attributes"), "id") for part in many(get(get(row, "system"), "partOf")))
+        return {name for name in found if isinstance(name, str) and name}
+
+    def parse(self, row):
+        rid = self.normalize(get(get(row, "@attributes"), "recordid") or "")
+        need(self.owners(row) & self.collections, "unavailable")
+        metadata, tags = get(row, "metadata"), get(row, "metatags")
+        doi = doi_of(get(tags, "citation_doi"))
+        return result(rid, get(get(metadata, "titleInfo"), "display"), self.origin + "/" + rid.replace(":", "/") + "/",
+                      doi=doi, permalink="https://doi.org/" + doi if doi else None,
+                      **people(many(get(tags, "citation_author"))),
+                      date=clean(get(get(metadata, "dateDegree"), "display"), 40) or None,
+                      type=clean(get(tags, "citation_dissertation_name"), 80) or None,
+                      summary=clean(get(get(metadata, "abstract"), "display"), 1400) or None)
+
+    async def rows(self, ask, method, *pairs):
+        data = await ask(self.origin + "/api/search/" + method + "/?" + form_encode([
+            ("key", self.portal), *pairs, ("output", "json")]))
+        need(isinstance(get(data, "@attributes"), dict))
+        found = get(data, "results")
+        return many(get(found, "result")), get(get(found, "@attributes"), "total")
+
+    async def search(self, ask, query, limit, page):
+        text = " ".join(w for w in words(query).split() if w not in ("and", "or", "not"))  # Operators on this site.
+        need(text, "invalid")
+        # The site sends 10, 25 or 50 rows. Its search found nothing when it was limited to this campus's schools.
+        rows, total = await self.rows(ask, "query", ("q1", text), ("q1field", "object"), ("orderby", "relevance"),
+                                      ("numresults", "10"), ("start", text_of((page - 1) * limit + 1)))
+        need(isinstance(total, str) and re.fullmatch("[0-9]{1,9}", total))
+        # Leave out other campuses here. A row that names no collection stays in and is reported as unverified.
+        owners = [(row, self.owners(row)) for row in rows[:limit]]
+        return {"rows": [row for row, names in owners if not names or names & self.collections], "parse": self.parse,
+                "total": int(total)}
+
+    async def record(self, ask, rid):
+        rows, _ = await self.rows(ask, "record", ("id[]", rid))
+        need(len(rows) == 1, "unavailable")
+        found = self.parse(rows[0])
+        need(found["id"] == rid)
+        return found
+
+
+# --- Harvesting feeds, for a library that offers programs nothing else ---------
+# https://www.openarchives.org/OAI/openarchivesprotocol.html
+class Feed:
+    """Looks for words in the part of the feed that it has read. A search reads one more part when it needs to."""
+    xml = True
+    help = "A feed ID from this tool's search, such as oai:alma.01DRXU_INST:11321467790004721."
+    search_by = ("by title and author words in the library's public feed. The feed arrives in parts, and each search reads "
+                 "one more part if it needs to, so repeat a search to read on. No hit does not mean that the repository "
+                 "lacks the work")
+    oai, dc = "{http://www.openarchives.org/OAI/2.0/}", "{http://purl.org/dc/elements/1.1/}"
+
+    def __init__(self, campus):
+        self.feed, self.set, self.ids, self.pages = campus["feed"], campus["set"], campus["ids"], campus["pages"]
+        self.origin, self.lock = "/".join(self.feed.split("/")[:3]), asyncio.Lock()
+        self.forget()
+
+    def forget(self):
+        self.seen, self.token, self.until = {}, None, core.now_ms() + HOUR
+
+    def normalize(self, rid):
+        text = trim(rid)
+        need(re.fullmatch(re.escape(self.ids) + "[0-9]{1,25}", text), "invalid")
+        return text
+
+    def parse(self, row):
+        fields = row["fields"]
+        links = [x for x in fields.get("identifier", []) if x.startswith(self.pages)]
+        need(row["id"].startswith(self.ids) and self.set in row["sets"] and not row["deleted"] and links, "unavailable")
+        doi = next((d for d in map(doi_of, fields["identifier"]) if d), None)
+        kinds = [x for x in fields.get("type", []) if x != "text"]
+        return result(row["id"], one(fields.get("title")), links[0], doi=doi,
+                      permalink="https://doi.org/" + doi if doi else None, **people(fields.get("creator")),
+                      date=clean(one(fields.get("date")), 40) or None, type=clean(one(kinds or None), 80) or None,
+                      summary=clean(one(fields.get("description")), 1400) or None)
+
+    async def records(self, ask, verb, *pairs):
+        """The records of one answer as plain data, and the feed's bookmark for the next part."""
+        root = tree(await ask(self.feed + "?" + form_encode([("verb", verb), *pairs])))
+        need(root.tag == self.oai + "OAI-PMH")
+        error, part, rows = root.find(self.oai + "error"), root.find(self.oai + verb), []
+        if error is not None:
+            code = error.get("code")
+            if code == "badResumptionToken":  # A bookmark lasts only a while.
+                self.forget()
+            need(code != "badResumptionToken", "expired")
+            need(code != "idDoesNotExist", "unavailable")
+            need(code == "noRecordsMatch")
+            return [], None
+        need(part is not None)
+        for record in part.findall(self.oai + "record"):
+            head, fields = record.find(self.oai + "header"), {}
+            need(head is not None)
+            for field in record.iter():
+                if field.tag.startswith(self.dc) and trim(field.text or ""):
+                    fields.setdefault(field.tag[len(self.dc):], []).append(trim(field.text))
+            rows.append({"id": trim(head.findtext(self.oai + "identifier") or ""), "fields": fields,
+                         "sets": [trim(x.text or "") for x in head.findall(self.oai + "setSpec")],
+                         "deleted": head.get("status") == "deleted",
+                         "words": plain(" ".join(fields.get("title", []) + fields.get("creator", [])))})
+        return rows, trim(part.findtext(self.oai + "resumptionToken") or "") or None
+
+    async def search(self, ask, query, limit, page):
+        wanted = [w.strip(".'") for w in words(query).split()]
+
+        def matches():
+            return [row for row in self.seen.values() if all(w in row["words"] for w in wanted)]
+        async with self.lock:
+            if core.now_ms() > self.until:
+                self.forget()
+            if not self.seen or self.token and len(matches()) <= page * limit:
+                rows, token = await self.records(ask, "ListRecords", *(
+                    [("resumptionToken", self.token)] if self.token else [("metadataPrefix", "oai_dc"), ("set", self.set)]))
+                before = len(self.seen)
+                self.seen.update((row["id"], row) for row in rows)
+                self.token = token if len(self.seen) > before else None  # A feed that stands still has ended.
+            found, more = matches(), self.token is not None
+            note = "Searched the first %d records of the feed%s." % (
+                len(self.seen), ". Repeat the search to read on" if more else ", which is all of it")
+        return {"rows": found[(page - 1) * limit:], "parse": self.parse, "total": None, "note": note,
+                "more": more or len(found) > page * limit}
+
+    async def record(self, ask, rid):
+        rows, _ = await self.records(ask, "GetRecord", ("metadataPrefix", "oai_dc"), ("identifier", rid))
+        need(len(rows) == 1, "unavailable")
+        found = self.parse(rows[0])
+        need(found["id"] == rid)
+        return found
+
+
+KINDS = {"dspace": DSpace, "dataverse": Dataverse, "dryad": Dryad, "figshare": Figshare, "escholarship": EScholarship,
+         "datacommons": DataCommons, "invenio": Invenio, "rucore": RUcore, "feed": Feed}
 
 
 # --- One campus as an MCP server ----------------------------------------------
 def watched(fetch, client):
     """Rest the source after a refusal. The shared client reports a refused lookup (403) like an
-    unknown record (404), and it hides where a redirect goes."""
-    def ask(*request):
-        response = fetch(*request)
+    unknown record (404), and it hides where a redirect goes. It also reads JSON only, so an XML
+    answer reaches it as one JSON string."""
+    def quoted(chunks):
+        data = b""
+        for chunk in chunks:
+            data += chunk
+            if len(data) > 4000000:
+                raise core.TooLarge()
+        yield core.to_json(data.decode("utf-8", "replace").lstrip("\ufeff")).encode()
+
+    def ask(url, deadline, method="GET", body=None, headers=None):
+        if client.xml:
+            headers = dict(headers or {}, Accept="application/xml, text/xml")
+        response = fetch(url, deadline, method, body, headers)
         moved = 300 <= response.status < 400 and "/not_found" not in (response.headers.get("location") or "")
         if response.status in REFUSALS or moved:
             client.pause_until = core.now_ms() + HOUR
+        if client.xml and response.status == 200:
+            response.chunks = quoted(response.chunks)
         return response
     return ask
 
@@ -512,16 +714,16 @@ def options(campus):
     source = KINDS[campus["kind"]](campus)
     key, name = campus["id"], campus["repository"] + " (" + campus["school"] + ")"
     origin = getattr(source, "origin", None) or "/".join(campus.get("api", campus.get("base", "")).split("/")[:3])
-    shared = getattr(source, "shared", None)
+    host, shared = urllib.parse.urlsplit(origin).hostname, getattr(source, "shared", False)
     client = core.Client(origin, getattr(source, "client_key", key), 0 if shared else campus.get("interval", 2200))
+    client.xml = getattr(source, "xml", False)
     cache = core.RecordCache()
     tools = core.repository_tools(key, name, source.help, getattr(source, "search_by", "by public keywords"))[:2]
     for tool in tools:  # Some providers ask every app to show their terms and its independence.
         tool["description"] += campus.get("terms", "")
 
     async def ask(*request):
-        if shared:
-            take_turn(shared)
+        take_turn(host, shared)
         return await client.request_json(*request)
 
     async def guarded(work, refusals):
@@ -533,8 +735,7 @@ def options(campus):
             if error.code not in refusals and client.pause_until <= core.now_ms():
                 raise
             client.pause_until = max(client.pause_until, core.now_ms() + HOUR)
-            if shared:
-                take_turn(shared, client.pause_until)
+            take_turn(host, shared, client.pause_until)
             raise FinderError("busy" if error.code == "busy" else "offline") from None
 
     async def invoke(tool, args):
@@ -545,10 +746,10 @@ def options(campus):
             limit, page = core.num(args.get("limit", 5)), core.num(args.get("page", 1))
             query = trim(args["query"])
             need(not core.private_query(query), "privateQuery")
-            found = core.search_page(await guarded(source.search(ask, query, limit, page),
-                                                   ("unavailable", "redirect", "format")), page, limit)
-            if getattr(source, "note", None):
-                found["warnings"].append(source.note)
+            answer = await guarded(source.search(ask, query, limit, page), ("unavailable", "redirect", "format"))
+            found = core.search_page(answer, page, limit)
+            found["hasMore"] = answer.get("more", found["hasMore"])
+            found["warnings"] += [n for n in (getattr(source, "note", None), campus.get("note"), answer.get("note")) if n]
             return dict({"repository": name}, **found)
         rid = source.normalize(args["id"])
 
@@ -564,6 +765,8 @@ def options(campus):
         code = "invalid" if isinstance(error, core.PublicError) else getattr(error, "code", None)
         if code == "hold":
             return "This repository is on hold, so nothing was sent. " + campus["hold"]
+        if code == "expired":
+            return "The library's feed lost our place, so this search stopped. Search again to start from the beginning."
         if code == "invalid":  # The shared text also describes the citation tools.
             return ("Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup. " + source.help)
         return explain(error)

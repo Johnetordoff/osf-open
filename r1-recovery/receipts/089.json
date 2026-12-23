@@ -1,0 +1,38 @@
+[
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Treasures @ UT Dallas",
+    "finder": "utdallas_treasures",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:47Z",
+    "finished_utc": "2026-12-23T20:01:47Z",
+    "stopped": "search: HTTP 301. The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:47Z",
+        "host": "utd-ir.tdl.org",
+        "method": "GET",
+        "url": "https://utd-ir.tdl.org/server/api/discover/search/objects?query=wind+farm+modeling+scale&dsoType=item&page=0&size=5",
+        "status": 301,
+        "type": "text/html",
+        "ms": 284,
+        "headers": {
+          "server": "Apache/2.4.72 (Amazon Linux) OpenSSL/3.5.8",
+          "location": "https://search.library.utdallas.edu/nde/collectionDiscovery"
+        },
+        "rest_until": "2026-12-23T21:01:48Z"
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]
