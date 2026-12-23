@@ -58,12 +58,12 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - API terms: you shall not 'Attempt to conceal or otherwise misrepresent your identity or your application's identity'. ([official](https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use))
 - API terms: do not 'Use an unreasonable amount of bandwidth'. UVA 'reserves the right to decide what is unreasonable and may, at any time, restrict your access'. No number is given. ([official](https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use))
 - Community norms: makers of third-party apps must have their users agree to the API terms and to [Libra's general terms](https://library.virginia.edu/libra/terms-of-use), show both visibly, and state that they are not affiliated with UVA. The page says that it is not a binding contract. ([official](https://library.virginia.edu/libra/datasets/libra-data-community-norms))
-- We asked for this host's robots.txt on 23 December 2026. The site answered with a check for robots (HTTP 202), so we have not read it. Dataverse's sample file, which UVA Library also keeps in its public guides repository, lets crawlers read dataset pages, closes nearly everything else, including the search and record API, and asks for a 20-second delay. Whether UVA uses that sample is unknown. ([usual for this software, not confirmed here](https://github.com/IQSS/dataverse/blob/897aec68f684852a720cd0fe98ae8c999f3d7cb9/doc/sphinx-guides/source/_static/util/robots.txt))
+- We asked for this host's robots.txt on 23 December 2026. The site answered with a check for robots (HTTP 202), so we have not read it. Dataverse's sample file, which UVA Library also keeps in its public guides repository, lets crawlers read dataset pages, closes nearly everything else, including the search and record API, and asks for a 20-second delay. Whether UVA uses that sample is unknown. We used the API all the same, because the library offers it to other people's apps, under the terms above. ([usual for this software, not confirmed here](https://github.com/IQSS/dataverse/blob/897aec68f684852a720cd0fe98ae8c999f3d7cb9/doc/sphinx-guides/source/_static/util/robots.txt))
 
 ## Still open
 

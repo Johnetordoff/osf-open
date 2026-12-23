@@ -8,7 +8,7 @@
 
 ## Root cause
 
-The tool for this campus was never run before 23 December 2026. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
 
 Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
 
@@ -46,7 +46,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - "Due to ongoing issues related to LLM training, eScholarship currently rate limits API access to 2 request per minute. If you require a higher rate limit, contact us." (undated; an older copy says there is no set maximum, so follow the stricter text) ([official](https://help.escholarship.org/support/solutions/articles/9000223035))
 - "Please do not abuse the API with thousands of requests per hour for hours at a time." ([official](https://help.escholarship.org/support/solutions/articles/9000147730))

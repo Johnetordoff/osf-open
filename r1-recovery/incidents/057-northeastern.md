@@ -49,7 +49,7 @@ Known public records:
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - robots.txt in the source: 'User-agent: *' then 'Disallow: /'. Only Googlebot, Slurp, bingbot, Baiduspider, archive.org_bot and (since 19 Dec 2026) Claude-User are let in, and even they are refused /catalog, facet links, creator lists and /cgi. A Finder is not on that list. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/robots.txt))
 - Refused outright with 403 'Forbidden': client names containing 'python' or 'openai'; requests with no cookie, no referring page and `Accept: */*`; requests without browser headers from outside the United States; and requests from Google Cloud, Azure, Amazon, DigitalOcean, Oracle and many other hosting networks. Some of these rules skip clients that call themselves a bot, but robots.txt tells those same clients to stay out, so that is not permission. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))

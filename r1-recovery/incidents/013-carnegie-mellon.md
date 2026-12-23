@@ -10,9 +10,9 @@
 
 ## Root cause
 
-KiltHub itself was never tried. The project's existing KiltHub Finder reads OpenAlex, an index of research papers, and not KiltHub ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). No record says why. The project lacked one value: Figshare's number for Carnegie Mellon, 231 ([copy of Figshare's own list, line 122](https://github.com/coldmoon1618/harvest-figshare-metadata/blob/210b6ed0b487f92e5c822b1f1ae2bf9938e53d75/output/01b_portal_list_enriched.csv?plain=1#L122)). Without it, a search returns every institution's records. A second question is still open: whether Figshare's terms allow a search tool for other people.
+KiltHub itself was never tried before 23 December 2026. The project's existing KiltHub Finder reads OpenAlex, an index of research papers, and not KiltHub ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). No record says why. The project lacked one value: Figshare's number for Carnegie Mellon, 231 ([copy of Figshare's own list, line 122](https://github.com/coldmoon1618/harvest-figshare-metadata/blob/210b6ed0b487f92e5c822b1f1ae2bf9938e53d75/output/01b_portal_list_enriched.csv?plain=1#L122)). Without it, a search returns every institution's records. The live check of 23 December failed for another reason: the tool sent its words without naming a field, and Figshare then listed ten unrelated papers. A second question is still open: whether Figshare's terms allow a search tool for other people.
 
-Confidence: medium. To confirm: One live search with number 231 in which every result is on kilthub.cmu.edu.
+Confidence: medium. Confirmed on 23 December 2026: a search with number 231 listed ten records, all on kilthub.cmu.edu ([receipt](../receipts/013.json)).
 
 ## Correction
 
@@ -53,7 +53,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - API rate: 'We do not have automatic rate limiting in place... We recommend that clients use the API responsibly and do not make more than one request per second. We reserve the right to throttle or block requests if we detect abuse.' ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/index.html))
 - Figshare policy: public content 'can be bulk- downloaded or mined using the Figshare API, depending on the licenses the author published the content under' and needs no login. ([official](https://info.figshare.com/user-guide/figshare-policies/))

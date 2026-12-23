@@ -18,7 +18,7 @@ Confidence: high. Confirmed on 23 December 2026: the search answered HTTP 401.
 
 Ask the library to open the search (SRU). The tool that we built for Tulane could then serve Maine too, with its own settings. A login that can only read would need more work: our tools run on each user's own computer and have no place for a password. A tool must leave out the campus newspaper, the yearbook and the archives, which are in the same collection. Never try to get around the login.
 
-**Next step:** Ask the library, um.library.spc@maine.edu. The project owner decides whether the data archive could stand for the university instead.
+**Next step:** Ask the library, um.library.spc@maine.edu, to open the catalog's search for programs (SRU) to everyone, or to give us a login that can only read. If it can do neither, the project owner decides whether the data archive could stand for the university.
 
 ## Live check
 
@@ -53,7 +53,7 @@ Known public records:
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login, as this one does. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
 - Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. A tool must not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))

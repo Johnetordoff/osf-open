@@ -43,17 +43,17 @@ Known public records. The live check looks for the first one. It uses the second
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** This is the university's own repository. A search or lookup returns only items whose handle starts with `10342/`, and a lookup succeeds only if the item is public. The site also holds public test records, such as "Test title" (10342/15006), and a "Test Community". They use `10342/` too, so the tool does not leave them out yet. To leave out the community, it needs the community's ID from the site. We do not know whether "Test title" is in it.
+**Keeping to this university.** This is the university's own repository. A search or lookup returns only items whose handle, the permanent number that the repository gives each item, starts with `10342/`, and a lookup succeeds only if the item is public. The site also holds public test records, such as "Test title" (10342/15006), and a "Test Community". They use `10342/` too, so the tool does not leave them out yet. To leave out the community, it needs the community's ID from the site. We do not know whether "Test title" is in it.
 
 **Other sources.** The library also offers the same records as a harvesting feed, at `/server/oai/`. The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ecu-scholarship/README.md). It is not counted as a pass.
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - The About page says The ScholarShip "supports the Open Archives Initiative's Protocol for Metadata Harvesting (OAI-PMH) v2.0 as a data provider", base URL https://thescholarship.ecu.edu/server/oai/. So metadata harvesting is offered; nothing is said about the REST API. ([official](https://thescholarship.ecu.edu/static/about))
 - The end user agreement page holds "The ScholarShip License", a license for depositors. We found nothing there about automated use. ([official](https://thescholarship.ecu.edu/info/end-user-agreement))
-- robots file, rate limits and bot notices were not found. ([where we looked](https://thescholarship.ecu.edu))
+- We have not read the site's robots.txt, because we sent no request. Rate limits and bot notices were not found. ([where we looked](https://thescholarship.ecu.edu))
 
 ## Still open
 

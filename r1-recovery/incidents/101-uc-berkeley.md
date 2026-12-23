@@ -1,6 +1,6 @@
 # 101 · UC Berkeley
 
-**On hold: refused.** The tool for Dryad data with a Berkeley author is built and passes its offline tests. On 23 December 2026 Dryad answered its first live search with HTTP 403, and we stopped. The likely cause is the internet address of our test environment, which other programs share. The tool is switched off until Dryad answers.
+**On hold: refused.** The tool for Dryad data with a Berkeley author is built and passes its offline tests. On 23 December 2026 Dryad answered its first live search with HTTP 403, and we stopped. The likely cause is the internet address of our test environment, which other programs share. The tool is switched off until Dryad agrees and the project owner lifts the hold.
 
 ## What failed
 
@@ -10,7 +10,7 @@
 
 ## Root cause
 
-No Berkeley version of the Dryad tool was ever built. It waited for a sure way to keep results to Berkeley, and the tool has one now. Dryad then refused its first search with HTTP 403. The likely cause is the shared internet address of our test environment: Dryad's [public code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/config/initializers/rack_attack.rb#L67-L128) sends this kind of answer to addresses that it has blocked, whatever the program calls itself. The project's general Dryad Finder passed search and lookup the same day from another address ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `pass dryad complete`; the run as a whole is marked failed because of other repositories). That run had no filter for a university.
+Before 23 December 2026 the project's Dryad tool had no Berkeley version. That waited for a sure way to keep results to Berkeley. Now there is one: the tool names the university's own identifier in every search and checks it in every record. Dryad then refused its first search with HTTP 403. The likely cause is the shared internet address of our test environment: Dryad's [public code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/config/initializers/rack_attack.rb#L67-L128) sends this kind of answer to addresses that it has blocked, whatever the program calls itself. The project's general Dryad Finder passed search and lookup the same day from another address ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `pass dryad complete`; the run as a whole is marked failed because of other repositories). That run had no filter for a university.
 
 Confidence: medium. To confirm: Dryad says why it refused the search.
 
@@ -20,7 +20,7 @@ The tool searches Dryad directly, limited to Berkeley.
 
 Built: `uc_berkeley_research_data_search` and `uc_berkeley_research_data_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Dryad, through [its contact form](https://datadryad.org/contact) or help@datadryad.org, why it refused the search and whether this tool may use it. The project owner then lifts the hold and runs one live check. The owner also says whether data by Berkeley authors counts as Berkeley's own.
+**Next step:** Ask Dryad, through [its contact form](https://datadryad.org/contact) or help@datadryad.org, why it refused the search and whether this tool may use it. When Dryad agrees and the project owner lifts the hold, run one live check. If Dryad says no, stop. The owner also says whether data by Berkeley authors counts as Berkeley's own.
 
 ## Live check
 
@@ -53,7 +53,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - "Anonymous users of the API are limited to 30 requests per minute, and are not allowed to download data files." ([its public source code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/public/openapi.yml#L8))
 - "Searches do not require authenticated access" ([its public source code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/documentation/apis/search.md#L9))

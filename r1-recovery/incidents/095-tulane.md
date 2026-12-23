@@ -18,7 +18,7 @@ The tool searches the Theses and Dissertations Archive through the library catal
 
 Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
+**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -55,10 +55,10 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
-- This server's robots.txt closes `/primaws`, `/discovery/search` and `/nde/search` to all programs and asks for 10 seconds between requests. The tool uses `/view/sru`, which stays open, and now keeps that pause. We read the file on 23 December 2026 at 22:02 UTC, after the first live check, whose requests were 3 seconds apart. ([official](https://tulane.alma.exlibrisgroup.com/robots.txt))
+- This server's robots.txt closes `/primaws`, `/discovery/search` and `/nde/search` to all programs and asks for 10 seconds between requests. The tool uses `/view/sru`, which stays open, and now keeps that pause. We read the file on 23 December 2026 at 22:02 UTC, after the first live check, whose requests were 3 seconds apart. It also closes the whole server to ten named crawlers, such as GPTBot. ([official](https://tulane.alma.exlibrisgroup.com/robots.txt))
 - The library gives out whole collections of catalog entries on request, and shows one entry at a time to everyone through its "Staff View" link. ([official](https://libguides.tulane.edu/digital_collections/data))
 - The full text of a graduate thesis can stay closed for 6 or 12 months. The tool shows only the entry and its link. ([official](https://libguides.tulane.edu/digital_policy/ETD))
 - Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))

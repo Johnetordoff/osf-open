@@ -1,6 +1,6 @@
 # 089 · UT Dallas
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool for the old address is gone. The new one searches the collection "UT Da
 
 Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -29,6 +29,7 @@ Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The 
 - **23 December 2026, 21:03:01 UTC, one request.** We tried the search that the tool sends. It gave 133 theses. HTTP 200.
 - **23 December 2026, 21:11:54 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same.
 - **23 December 2026, 22:02:59 UTC, one request.** We read the server's robots.txt. It leaves the search open and asks for 10 seconds between requests. HTTP 200.
+- **23 December 2026, 23:11:35 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/089.json](../receipts/089.json). The text of the answers is not kept there.
 
@@ -56,10 +57,10 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
-- This server's robots.txt closes `/primaws`, `/discovery/search` and `/nde/search` to all programs and asks for 10 seconds between requests. The tool uses `/view/sru`, which stays open, and now keeps that pause. We read the file on 23 December 2026 at 22:02 UTC, after the first live check, whose requests were 3 seconds apart. ([official](https://utdallas.alma.exlibrisgroup.com/robots.txt))
+- This server's robots.txt closes `/primaws`, `/discovery/search` and `/nde/search` to all programs and asks for 10 seconds between requests. The tool uses `/view/sru`, which stays open, and now keeps that pause. We read the file on 23 December 2026 at 22:02 UTC, after the first live check, whose requests were 3 seconds apart. It also closes the whole server to ten named crawlers, such as GPTBot. ([official](https://utdallas.alma.exlibrisgroup.com/robots.txt))
 - The library can close the file of a thesis to people outside the university, and show only its entry. The tool shows only the entry and its link. ([official](https://tdl-ir.tdl.org/items/3cd32751-25e7-4beb-bf26-2d052c279aa1))
 - Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))
 - The catalog website can show guests a CAPTCHA. Do not try to pass or avoid it. ([official](https://knowledge.exlibrisgroup.com/Primo/Release_Notes/002Primo_VE/2026/010Primo_VE_2026_Release_Notes?mon=All))

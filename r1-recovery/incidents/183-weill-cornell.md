@@ -47,7 +47,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Another project recorded on 17 December 2026: "MIT, Harvard and Cornell `/server/api` sit behind an AWS WAF captcha (HTTP 405 with `x-amzn-waf-action: captcha`)" when called from its author's computer. A later comment there: "MIT, Harvard and Cornell DSpace return an AWS bot-check page from this host". ([outside source](https://github.com/kennylhilljr/research-mcp/issues/44))
 - "eCommons content can be embedded in your unit's website via OAI PMH, the eCommons API, RSS feed, or direct link". It is written for website managers. ([official](https://guides.library.cornell.edu/ecommons/syndication))

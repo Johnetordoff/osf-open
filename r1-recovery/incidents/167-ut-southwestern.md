@@ -46,7 +46,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Library submission form: submissions 'will be publicly available via Internet access through the repository'; copyright stays with its holder. ([official](https://library.utsouthwestern.edu/main/instrepostform.aspx))
 - Most electronic theses have a default two-year embargo from the date of the degree: 'These embargoed ETDs are unavailable until the embargo expires.' Recent theses may therefore be missing from results. ([official](https://utswmed-ir.tdl.org/communities/8ce580a3-8864-40c8-9ad9-3cf29ec165fa))

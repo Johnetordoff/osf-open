@@ -5,10 +5,11 @@
 ## What failed
 
 - **No request for this campus was on record before 23 December 2026.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
+- **23 December, 22:24:49 UTC: refused.** We asked the site for its robots.txt. CloudFront, a service in front of the site, answered HTTP 403 ([receipt](../receipts/109.json)). It had also refused an item page of [UC San Francisco](108-uc-san-francisco.md) at 21:24:46 UTC, right after the interface for programs had answered.
 
 ## Root cause
 
-The tool for this campus was never run before 23 December 2026. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
 
 Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
 
@@ -50,7 +51,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - "Due to ongoing issues related to LLM training, eScholarship currently rate limits API access to 2 request per minute. If you require a higher rate limit, contact us." (undated; an older copy says there is no set maximum, so follow the stricter text) ([official](https://help.escholarship.org/support/solutions/articles/9000223035))
 - "Please do not abuse the API with thousands of requests per hour for hours at a time." ([official](https://help.escholarship.org/support/solutions/articles/9000147730))

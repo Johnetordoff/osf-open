@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live acceptance of R1 recovery Finders against each campus's own repository.
 
-    python3 r1-recovery/live_check.py 007 101     # check these campuses, one after the other
+    python3 r1-recovery/live_check.py 133 171     # check these campuses, one after the other
     python3 r1-recovery/live_check.py             # show the last result of every campus
 
 A campus passes only when, in one run, the Finder answers over MCP, a search returns the
@@ -345,8 +345,8 @@ def main():
         for campus in finders.campuses():  # A run of an earlier Finder says nothing about this one.
             own = [run for run in runs(campus["key"]) if run["finder"] == campus["id"]]
             old = own and own[-1].get("fingerprint") != fingerprint(campus)
-            print(line(campus, own[-1] if own else None) + (" with an earlier version, so check it again" if old else "")
-                  + (". On hold: " + campus["hold"] if own and campus.get("hold") else ""))
+            print(line(campus, own[-1] if own else None) + (" with an earlier version" if old else "") + (
+                ". On hold: " + campus["hold"] if own and campus.get("hold") else ", so check it again" if old else ""))
         return 0
     import fcntl
     os.makedirs(RECEIPTS, exist_ok=True)

@@ -14,7 +14,7 @@ Confidence: low. To confirm: One permitted search. JSON with status 200 means no
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`, and accepts every handle prefix, because the repository uses at least four. The library's terms ask programs to follow the site's robots.txt, so read that first. Then run one permitted live check, once the owner lifts the hold.
+The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt, so read that first. Then run one permitted live check, once the owner lifts the hold.
 
 Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -48,12 +48,11 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - "Automated tools, such as bots, crawlers, or scrapers, are expected to conform to the robots.txt and/or sitemap published on each subdomain. Automated activity that has a negative impact on site performance may be blocked or restricted." ([official](https://www.lib.ncsu.edu/terms-of-use))
 - Annual report 2025-26: "Worked to ensure the reliability of the Libraries' mission-critical website in the face of heightened traffic and threats from Internet crawlers and bots." It speaks of the main website, not the repository. ([official](https://www.lib.ncsu.edu/sites/default/files/pdf/2026-08/Libraries-Annual-Report-2025-26.pdf))
-- The robots file of repository.lib.ncsu.edu was not found. It must be read first, because the library's terms make it binding. ([where we looked](https://repository.lib.ncsu.edu/robots.txt))
-- No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
+- We have not read the site's robots.txt, because we sent no request. It must be read first, because the library's terms make it binding. No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
 
 ## Still open
 

@@ -19,7 +19,7 @@ The tool reads the catalog's JSON pages. The library's notes say that its human 
 
 Built: `princeton_data_commons_direct_search` and `princeton_data_commons_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Princeton Research Data Service, prds@princeton.edu, whether light use of the JSON pages is welcome, and how a small read-only tool could be let through. Then one live check. It can show everything except the title on the public page, which a person compares.
+**Next step:** Ask Princeton Research Data Service, prds@princeton.edu, whether light use of the JSON pages is welcome, and how a small read-only tool could be let through. When they agree and the project owner lifts the hold, read the site's robots.txt, then run one live check. It can show everything except the title on the public page, because the human check stands in front of the record pages. A person opens the page once and compares the title. The project owner decides whether that completes the check.
 
 ## Live check
 
@@ -49,7 +49,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Bot wall: HTML pages under /discovery/catalog go to a Cloudflare Turnstile page at /challenge. The production file says 'Challenge after only 1 request' and 'everyone's getting challenged'. ([its public source code](https://github.com/pulibrary/princeton_ansible/blob/e3058dd974f435aa759d651ddb3012d52540c8ad/nomad/traefik-wall/deploy/production.hcl))
 - The library's notes say that its check "protects anything that hits the `/catalog` route or a child thereof". Addresses that end in .json are missed only because the filter looks at HTML pages by default ([its README](https://github.com/libops/captcha-protect/blob/d4d736eee614a3430afae93d6fbb2282912de14a/README.md#L167)). No page or commit says that they were left open on purpose, so this is not permission. ([its public source code](https://github.com/pulibrary/princeton_ansible/blob/e3058dd974f435aa759d651ddb3012d52540c8ad/nomad/traefik-wall/README.md#L88))

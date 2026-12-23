@@ -56,7 +56,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - The site's robots.txt closes `/search/`, `/api/search/`, `/api/relationship/`, `/api/oai-pmh/` and a few other addresses to all programs, and the whole site to a long list of AI programs. We read it on 23 December 2026 at 22:00 UTC, after our five requests to `/api/`. ([official](https://rucore.libraries.rutgers.edu/robots.txt))
 - The services are offered to outside programs: "RUcore has been developing web services that allow software applications to easily interact with our repository framework of services." The key is a "Portal key used to provide access to the API, system generated when portal is created." No sign-in or registration was seen for search; some methods of the permanent-address (PURL) service do need an authorization key. ([official](https://rucore.libraries.rutgers.edu/api/?api=search))

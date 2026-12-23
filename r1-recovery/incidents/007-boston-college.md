@@ -57,7 +57,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - LIRA's robots.txt closes `/search`, `/api`, `/uploads`, `/records/*/preview` and the account and administration pages to all programs, and asks for 10 seconds between requests. The tool needs `/api`. We read it on 23 December 2026. ([official](https://dashboard.lira.bc.edu/robots.txt))
 - A Harvard Dataverse developer on its public tracker, 19 May 2026: even new GoogleBot addresses 'need to be whitelisted w/ LTS/HUIT for silent challenges'. HUIT is Harvard's IT department. ([official](https://github.com/IQSS/dataverse.harvard.edu/issues/445))

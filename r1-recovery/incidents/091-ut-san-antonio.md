@@ -48,7 +48,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Library guide: work is 'freely available to a global audience without paywalls or copyright restrictions'. ([official](https://libguides.utsa.edu/OA/RRP))
 - Files of many theses from before fall 2023 are only for current UT San Antonio students, faculty and staff. A tool should return records and links, not files. ([official](https://libguides.utsa.edu/rrpress/FAQs))

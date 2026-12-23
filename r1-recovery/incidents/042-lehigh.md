@@ -50,7 +50,7 @@ Known public records:
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Repository policy: 'Individuals may access publicly available Lehigh Preserve items and metadata free of charge.' Reuse needs a full citation, and 'Any commercial use requires prior written permission'. ([official](https://library.lehigh.edu/about/policies-guidelines/lehigh-preserve-repository-policy))
 - Bot checks since October 2024. The library's blog: 'We only challenge a site visitor if their IP is coming from a range that is seeing increased traffic' and 'We never challenge visitors coming from our campus network.' ([official](https://github.com/lehigh-university-libraries/blog/blob/b6069f43776f0fb4a68f34b3fbd6cae27b6ce89d/posts/2024/10/23/turnstile.md))

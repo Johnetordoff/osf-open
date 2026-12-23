@@ -48,10 +48,10 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - "ScholarWorks is a tool that is open to the public and as such is accessible by search engines and through its own interface to as wide an audience as possible." ([official](https://www.lib.montana.edu/services/publication/swpolicies.html))
-- robots file, end user agreement text, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
+- We have not read the site's robots.txt, because we sent no request. The text of the end user agreement, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
 
 ## Still open
 

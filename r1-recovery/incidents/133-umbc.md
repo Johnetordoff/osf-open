@@ -55,7 +55,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - robots.txt closes `/search`, `/browse/`, the filtered lists of communities and collections, and the account and administration pages. It leaves `/server/api` open, which the tool uses, and it asks for no delay. We read it on 23 December 2026, after the first live check. ([official](https://api.mdsoar.org/robots.txt))
 - Test plan: "The backend uses the same "robots.txt" as the frontend to ensure that crawlers can access backend resources". ([its public source code](https://github.com/umd-lib/mdsoar/blob/f2597e0c6fe57ddbd64425d0344a161af585848b/dspace/docs/MdsoarTestPlan.md))

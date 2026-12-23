@@ -1,15 +1,15 @@
 # R1 repository recovery
 
-Search tools (Finders) for the repositories of the 29 R1 universities that the project's tracker counted as open on 21 December 2026.
+Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open.
 
-State on 23 December 2026, 23:04 UTC:
+State on 23 December 2026, 23:11 UTC:
 
 - **None passed** the full live check.
-- **2 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 133, 171.
-- **4 worked in an earlier version** of their tools. The present versions still need their live check: 022, 089, 095, 108.
+- **3 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 089, 133, 171.
+- **3 worked in an earlier version** of their tools. The present versions still need their live check: 022, 095, 108.
 - **4 are built, but not confirmed live**: 013, 109, 110, 138.
 - **16 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
-- **3 have no tool that can run yet**: 042, 057, 132.
+- **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
 
 Each tool asks the site that holds the records, never an index of it. Some cover less than all of a university's research:
 
@@ -23,7 +23,7 @@ More here:
 
 - [RECONCILIATION.md](RECONCILIATION.md): how the list of 29 compares with the tracker and the live directory, where each university stands, and who can unblock what.
 - [incidents/](incidents): one file per university with the failure, evidence, root cause, correction and live result.
-- [receipts/](receipts): every live request, with its time, address and HTTP status. Addresses of public pages are kept without the part after the question mark.
+- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request that we sent by hand. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in one early entry for Virginia (171).
 
 ## Use one
 
@@ -58,7 +58,7 @@ A live check passes only when one run finds a known record by search, reads the 
 | --- | --- |
 | `PASS` | All of that worked in the run at the time shown |
 | `no pass` | Something was missing, and the line says what |
-| `not run` | Nothing was sent: nobody has tried, the limits leave no room, or the host rests. The list of all universities also shows this, with the reason, for those on hold or without a tool |
+| `not run` | This tool's check has sent nothing: nobody has started it, the limits leave no room, or the host rests. The list of all universities also gives the reason for those on hold or without a tool. Requests sent by hand do not show here, only in `receipts/` |
 | `skipped` | You named a university that is on hold or has no tool |
 | `waiting` | With `--wait`: the limits leave no room yet |
 | `with an earlier version` | The tool or its settings have changed since, so check it again |
@@ -67,7 +67,7 @@ Some sites check for robots on their record pages. A program cannot open those p
 
 The runner keeps to 20 requests an hour and 5 per host. It stops at the first refusal, throttle or challenge page, rests that host for at least an hour, and never retries. Add `--wait` to check several universities in turn as the limits allow. The limits count the requests in `receipts/` of one checkout. The project shares one limit of 20 an hour, so do not run other live tests in the same hour.
 
-The runner does not read robots.txt. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first.
+The runner does not read robots.txt. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first. If the site does not show the file to a program, go on only where the site itself offers the tool's address to other people's programs, as Virginia (171) and eScholarship (108, 109 and 110) do. Otherwise put the university on hold too.
 
 The servers and the live check send the same client name, `research-metadata-check/1.0`, so a pass holds for the tool that people run. The name is set at the top of [finders.py](finders.py). After changing it, check every university again.
 

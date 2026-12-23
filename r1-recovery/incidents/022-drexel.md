@@ -1,6 +1,6 @@
 # 022 · Drexel University
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the collection of Drexel theses in the library catalog, found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
+**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the collection of Drexel theses in the library catalog, found a known record, read the same record by its ID and moved on by one page. Since then the way the tool reads the catalog's answers has changed. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool searches the collection "Drexel Electronic Theses, Dissertations, and G
 
 Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
+**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -34,7 +34,7 @@ Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code
 - **23 December 2026, 21:01:59 UTC, one request.** We read the catalog entry of that thesis. It names the library's collection of theses, but holds no link to the repository. HTTP 200.
 - **23 December 2026, 21:02:58 UTC, one request.** We tried the search that the tool sends, inside that collection. The thesis was found. HTTP 200.
 - **23 December 2026, 22:01:31 UTC, one request.** We looked for a second known thesis with the same search. It gave 15 theses, both known ones among them. HTTP 200.
-- **23 December 2026, 22:16:52 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed.
+- **23 December 2026, 22:16:52 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the way the tool reads the catalog's answers has changed. The requests are the same.
 
 Every request, with its time, address and HTTP status: [receipts/022.json](../receipts/022.json). The text of the answers is not kept there.
 
@@ -64,10 +64,10 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
-- robots.txt on this server closes `/primaws`, `/discovery/search` and `/nde/search`, which the tool does not use. It asks for 10 seconds between requests, and the tool keeps to that. We read it on 23 December 2026. ([official](https://drexel.alma.exlibrisgroup.com/robots.txt))
+- robots.txt on this server closes `/primaws`, `/discovery/search` and `/nde/search` to all programs. The tool does not use them. It asks for 10 seconds between requests, and the tool keeps to that. It also closes the whole server to ten named crawlers, such as GPTBot. We read it on 23 December 2026. ([official](https://drexel.alma.exlibrisgroup.com/robots.txt))
 - The repository also has a harvesting feed (OAI-PMH). It lists records and cannot search, so the tool does not use it. ([official](https://developers.exlibrisgroup.com/esploro/integrations/oai/))
 - A public log of 30 November 2026 records that robots.txt of the repository's website closed its file addresses, `/view/delivery/`, to a script. Do not fetch files. ([outside source](https://github.com/johanna-einsiedler/genai-at-work/blob/95f0b064020e4acea0e1e2822a2cd4423f743c6f/screening/abstract/T3/pdfs/fetch_log.csv))
 - Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))

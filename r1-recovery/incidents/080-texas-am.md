@@ -15,7 +15,7 @@ Confidence: medium. To confirm: One permitted search. JSON with status 200 clear
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`, the address that the library's own scripts use, and accepts only handles that start with `1969.1/`. Those that start with `1969.3/` come from the former repository of the Galveston campus. The library's own script expects a Cloudflare check here, so the first search may be refused.
+The tool asks DSpace's search at `/server/api`, the address that the library's own scripts use, and accepts only items whose handle, the permanent number that the repository gives each item, starts with `1969.1/`. Handles that start with `1969.3/` come from the former repository of the Galveston campus. The library's own script expects a Cloudflare check here, so the first search may be refused.
 
 Built: `tamu_oaktrust_direct_search` and `tamu_oaktrust_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -43,13 +43,13 @@ Known public records. The live check looks for the first one. It uses the second
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** This site also holds records of the wider A&M System and its partners. A search or lookup returns only items whose handle starts with `1969.1/`. That leaves out most records from the former repository of the Galveston campus (`1969.3/`). Some Galveston and partner records use `1969.1/` too and stay in. The tool says so with every search.
+**Keeping to this university.** This site also holds records of the wider A&M System and its partners. A search or lookup returns only items whose handle, the permanent number that the repository gives each item, starts with `1969.1/`. That leaves out most records from the former repository of the Galveston campus (`1969.3/`). Some Galveston and partner records use `1969.1/` too and stay in. The tool says so with every search.
 
 **Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-tamu-oaktrust/README.md). It is not counted as a pass.
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - The library's own download script stops when the REST API answers "cf-mitigated: challenge". Its message: "The OakTrust REST API is not reachable from this network without a browser; try from the TAMU network/VPN or ask the OakTrust admins to allowlist your IP." For us, only asking the admins is acceptable. ([its public source code](https://github.com/tamulib-dc-labs/download-oaktrust-solr-bundles/blob/0e5db8afba3e9e53899228b1de4b7d18ae9c4824/download_oaktrust.py))
 - End user agreement: users agree not to "Systematically retrieve data or other content from the Site to create or compile, directly or indirectly, a collection, compilation, database, or directory without written permission from us." It also bars any attempt to bypass access measures. The same text is in the library's DSpace 7 source. ([official](https://oaktrust.library.tamu.edu/info/end-user-agreement))

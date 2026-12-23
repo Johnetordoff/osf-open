@@ -8,7 +8,7 @@
     "kind": "dspace",
     "api": "https://baylor-ir.tdl.org/server/api",
     "site": "https://baylor-ir.tdl.org",
-    "hold": "The repository refused this project with HTTP 403 on 20 December 2026. The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The repository refused this project with HTTP 403 on 20 December 2026. The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
     "samples": [
       {
         "query": "Boudouard reaction thermal energy storage",
@@ -301,7 +301,7 @@
     "kind": "dspace",
     "api": "https://ttu-ir.tdl.org/server/api",
     "site": "https://ttu-ir.tdl.org",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
     "note": "ThinkTech also holds papers of outside conferences, whose authors can be from anywhere.",
     "samples": [
       {
@@ -352,7 +352,7 @@
     "kind": "dspace",
     "api": "https://rrpress.utsa.edu/server/api",
     "site": "https://rrpress.utsa.edu",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
     "samples": [
       {
         "query": "indiscernibility dreams reality",
@@ -518,7 +518,7 @@
     "kind": "dspace",
     "api": "https://uh-ir.tdl.org/server/api",
     "site": "https://uh-ir.tdl.org",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
     "samples": [
       {
         "query": "aquifer compaction GPS array",
@@ -596,7 +596,7 @@
     "kind": "dspace",
     "api": "https://utswmed-ir.tdl.org/server/api",
     "site": "https://utswmed-ir.tdl.org",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
     "samples": [
       {
         "query": "neural crest pharyngeal arch artery",

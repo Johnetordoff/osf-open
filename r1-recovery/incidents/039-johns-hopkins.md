@@ -54,9 +54,9 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
-- The site's robots.txt, read on 23 December 2026, leaves every address open to programs in general. It names training crawlers that must stay out, and it sets `search=yes, ai-train=no, use=reference`: search results with links and short excerpts are welcome, training is not. It asks for no delay. ([official](https://archive.data.jhu.edu/robots.txt))
+- The site's robots.txt, read on 23 December 2026, leaves every address open to programs in general and asks for no delay. It closes the whole site to named training crawlers, ClaudeBot and GPTBot among them. It also sets `search=yes, ai-train=no, use=reference`: search results with links and short excerpts are welcome, training is not. It leaves open whether content may be put into an AI model to answer a question (`ai-input`). An AI app does that with the tool's results, so ask about it too. ([official](https://archive.data.jhu.edu/robots.txt))
 - Deposit policy: metadata and data 'can be found and downloaded without any restrictions. There is no user registration for data downloads'. ([official](https://dataservices.library.jhu.edu/data-sharing/deposit-policy/))
 - An API directory probed /oai?verb=Identify on this host on 19 August 2026, got HTTP 403 and blames Cloudflare bot management. One outside report, not a Hopkins statement. ([outside source](https://apis.io/providers/johns-hopkins-university/))
 - Hopkins library staff, 21 October 2026, about a different address: a Cloudflare-proxied library.jhu.edu hostname 'returned a challenge page (HTTP 403) to plain HTTP requests'. ([official](https://github.com/jhu-library-devops/jh-repositories-mcp/issues/53))

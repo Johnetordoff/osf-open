@@ -8,7 +8,7 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 | --- | --- | --- |
 | 158 counted, 29 open | 21 December, 14:45 | [Tracker checkpoint](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7916084052) |
 | 159 counted, 28 open (our sum) | 21 December, 18:03 | [Rutgers release](https://github.com/Johnetordoff/osf-open/commit/44a9813eb980c8e2c15974c8286c895735f92c3a) |
-| 130 hosted, 29 in the registry, 28 pending | 23 December, 18:11 | [Live R1 directory](https://r1-research-finder.johnetordoff.chatgpt.site/), tool `r1_campuses` |
+| 130 hosted, 29 in the registry, 28 pending | 23 December, 18:11, and the same at 23:08 | [Live R1 directory](https://r1-research-finder.johnetordoff.chatgpt.site/), tool `r1_campuses` |
 
 "Hosted" means an older Finder on the project's own web addresses. "In the registry" means a newer one that is also listed in the MCP Registry, a public list of such tools. 130 and 29 make the 159. The recovery list is the 28 pending universities and Rutgers. No pending university is missing from it, and none is on it twice.
 
@@ -37,11 +37,11 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
     - Dryad (101) and Johns Hopkins (039) refused the first search with HTTP 403. At Johns Hopkins it was a check for robots.
 10. **The tracker's hold comment of 21 December also says ["resolve known source holds first"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)** for a second group: 007, 039, 067, 093, 101, 138, 171 and 183. For some of them no hold is on record. We read it this way: no request where a hold or a check for robots is known (067, 183, and Boston College's two other sites), and one careful live check for the rest.
 11. **Boston College has a second hold, and we sent one request before we connected it to our work.** Harvard Dataverse, which holds some Boston College data, answered 202 on its record page on 20 December, and the project put it on hold. On 23 December at 18:39 UTC we sent one search there. It got a redirect to an outage page. We have sent nothing since, and this tool uses the Law School's own repository instead.
-12. **We read some sites' robots.txt too late.** For Drexel (022), Rutgers (071), UT Dallas (089), Tulane (095), UC San Francisco (108), UMBC (133) and Virginia (171) our first requests went out before we had asked for it. For Maine's catalog (132) we did not ask at all: its search needs a login, and we stopped there. What we know now:
+12. **We read some sites' robots.txt too late.** For Drexel (022), Rutgers (071), UT Dallas (089), Tulane (095), UC San Francisco (108), UMBC (133) and Virginia (171) our first requests went out before we had asked for it. Four addresses we did not ask at all, and each got one request only: Maine's catalog (132), whose search needs a login; Harvard Dataverse (007); the old address of UT Dallas (089), which has moved; and UMBC's record pages at `mdsoar.org` (133). What we know now:
     - Rutgers closes the address that we had used, so that tool is on hold.
     - The catalogs of Drexel, UT Dallas and Tulane leave the search open and ask for 10 seconds between requests. We had waited 3 or more, and the tools now wait 10.
     - UMBC's service leaves our address open.
-    - Virginia and eScholarship refused to show it to a program.
+    - Virginia (171), eScholarship (108, 109 and 110) and the Texas Data Repository (093) did not show it to a program. Virginia's library and eScholarship offer the tool's address to other people's programs, so we went on there. The Texas Data Repository is on hold.
 
 ### Addresses and names
 
@@ -55,23 +55,24 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 
 ## Who can unblock what
 
-We have asked nobody yet. Each incident file has the question, and the contact where we found one.
+We have asked nobody yet. The project owner decides who writes to each library or service, and under which name. Each incident file has the question, and the contact where we found one. A site on hold gets no request until the project owner has lifted the hold.
 
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the first live check | 109, 110 |
-| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108 |
+| We | Run the live check again, because the tool has changed since | 013, 022, 095, 108 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only, or for UC Berkeley, Dryad data with a Berkeley author | 022, 071, 089, 095, 101 |
 | Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search | 108, 109, 110 |
+| Project owner | Decide before a release how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our three share one count on each computer. The five hosted ones each count on their own. | 108, 109, 110 |
 | Project owner | Say whether records of the Galveston campus and of partner organizations count for Texas A&M. Most Galveston records are left out for now. | 080 |
 | Project owner | Say whether the university's data archive could stand for Maine, if the library keeps the login | 132 |
 | Project owner | Say whether the tools may name the project when they send a request. Now they use the neutral name `research-metadata-check/1.0`. | all |
-| Project owner | Say whether a person's look at the public page completes the check, where a program cannot read that page | 013, 022, 067, 089, 095, 108, 109, 110, 133, 171 |
+| Project owner | Say whether a person's look at the public page completes the check, where a program cannot read that page. If so, open each page once, or name someone who does. | 013, 022, 067, 089, 095, 108, 109, 110, 133, 171 |
 | Project owner, or Figshare support and Carnegie Mellon University Libraries, kilthub@andrew.cmu.edu | Say whether Figshare's terms allow a free search tool for other people | 013 |
-| Texas Digital Library (TDL), support@tdl.org; for Baylor also Baylor Libraries, libraryquestions@baylor.edu | Say whether a small read-only tool may use the search. Two of its sites have refused us: Baylor's (005) on 20 December and the Texas Data Repository (093) on 23 December. Its office is closed until 1 January, and the help desk is back on 4 January 2027. When it agrees, the project owner lifts the hold. | 005, 081, 091, 093, 123, 167 |
+| Texas Digital Library (TDL), support@tdl.org, and, except for 093, the university's own library (contact in each incident file) | Say whether a small read-only tool may use the search. Two of its sites have refused us: Baylor's (005) on 20 December and the Texas Data Repository (093) on 23 December. Its office is closed until 1 January, and the help desk is back on 4 January 2027. When both agree, the project owner lifts the hold. | 005, 081, 091, 093, 123, 167 |
 | Dryad, help@datadryad.org ([contact form](https://datadryad.org/contact)) | Say why it refused the search, and whether the tool may use it | 101 |
 | Boston College Law Library, lawresearchhelp@bc.edu | Say whether the tool may use the search of LIRA, the Law School's repository. LIRA's robots.txt closes it to all programs. | 007 |
 | Boston College Libraries, urbc-ggroup@bc.edu | Permission and a documented search address for the campus repository, `ur.bc.edu`, which refused us with HTTP 403 | 007 |
@@ -97,6 +98,8 @@ Run on 23 December 2026:
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
+The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
+
 ## All 29
 
 | Key | University | Repository | State |
@@ -115,7 +118,7 @@ Run on 23 December 2026:
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |
 | 080 | [Texas A&M University](incidents/080-texas-am.md) | OAKTrust | On hold |
 | 081 | [Texas Tech University](incidents/081-texas-tech.md) | ThinkTech | On hold |
-| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup worked in an earlier version; present version not checked live |
+| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; public page not confirmed |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
 | 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup worked in an earlier version; present version not checked live |

@@ -1083,6 +1083,8 @@ class Acceptance(unittest.TestCase):
         campus, code = self.campus, live_check.source
         self.campus = dict(campus, hold="owner's hold")  # Changes nothing that the pass speaks for.
         self.assertRegex(self.main()[1], r"PASS \S+\. On hold: owner's hold\n")
+        with mock.patch.dict(self.campus, collection="campus"):  # Nobody should check it again while the hold stands.
+            self.assertRegex(self.main()[1], r"PASS \S+ with an earlier version\. On hold: owner's hold\n")
         for change in (mock.patch.dict(campus, collection="campus"), mock.patch.object(core, "USER_AGENT", "another name"),
                        mock.patch.dict(finders.KINDS, dataverse=finders.DSpace),
                        mock.patch.object(live_check, "source", lambda part: code(part).replace("def words(", "def terms(")),

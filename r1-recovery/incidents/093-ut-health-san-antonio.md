@@ -49,7 +49,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Terms of Use: no 'unreasonable or disproportionately large load', as judged by TDL, and no bypassing of measures TDL uses to restrict access. The page is several years old. ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/289079299/Terms+of+Use))
 - Community Norms, API section: app makers must have users agree to the API and general terms, show them visibly, and state that they are not affiliated with the repository. ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/292094101/Community+Norms))

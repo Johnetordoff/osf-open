@@ -19,7 +19,7 @@ The tool uses Scholarship@UMass Lowell. Its software, DSpace, documents an open 
 
 Built: `umass_lowell_scholarship_search` and `umass_lowell_scholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Try the site once more on another day. If it answers, read its robots.txt, then run one live check. If it stays silent, ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether it is closed.
+**Next step:** Try the site once more on another day, first with its robots.txt. If that leaves `/server` open, run one live check. If it closes `/server`, put the university on hold and ask the library. If the site stays silent, ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether it is closed.
 
 ## Live check
 
@@ -51,7 +51,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - One search result quoted the library's guide as saying that the older repository needs no login 'to search and view collected items'. A second search did not show that sentence, so it is not confirmed. ([where we looked](https://libguides.uml.edu/uml-ir))
 - RAD search interface (Preservica Content API): 'all of these content methods require a valid access token issued through the access token API'. ([official](https://developers.preservica.com/api-reference/8-content-api))
