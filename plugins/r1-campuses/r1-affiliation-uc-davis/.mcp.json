@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-102": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/r1-affiliation-uc-davis/mcp/claude-code"
+      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/102/mcp"
     }
   }
 }

@@ -8,7 +8,6 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from scripts import claude_icons, marketplace, openai_marketplace, r1_repositories, repository_finders
-from scripts import claude_ports, finder_routes
 
 
 class MarketplaceTests(TestCase):
@@ -22,16 +21,13 @@ class MarketplaceTests(TestCase):
         entry, = [e for e in repository_finders.catalog_entries(claude=True) if e["name"] == name]
         self.assertNotIn(name, [e["name"] for e in repository_finders.catalog_entries()])
         config = json.loads((repository_finders.ROOT / entry["source"] / ".mcp.json").read_text())
-        # Claude installs use their measured route; the gateway forwards to the hosted server.
         self.assertEqual(config, {"mcpServers": {"r1-universities": {
-            "type": "http", "url": claude_ports.gateway_url(name)}}})
-        self.assertEqual(finder_routes.routes()[name], "https://r1-research-finder.johnetordoff.chatgpt.site/all/mcp")
+            "type": "http", "url": "https://r1-research-finder.johnetordoff.chatgpt.site/all/mcp"}}})
 
     def test_each_r1_campus_has_one_plugin_and_its_own_endpoint(self):
         campuses = [e for e in repository_finders.r1_entries() if "/r1-campuses/" in e["source"]]
         site = "https://r1-research-finder.johnetordoff.chatgpt.site/campus/"
         keys = []
-        routes = finder_routes.routes()
         for entry in campuses:
             with self.subTest(plugin=entry["name"]):
                 root = repository_finders.ROOT / entry["source"]
@@ -39,8 +35,7 @@ class MarketplaceTests(TestCase):
                 (server, config), = json.loads((root / ".mcp.json").read_text())["mcpServers"].items()
                 key = server.removeprefix("r1-")
                 keys.append(key)
-                self.assertEqual(config, {"type": "http", "url": claude_ports.gateway_url(entry["name"])})
-                self.assertEqual(routes[entry["name"]], site + key + "/mcp")
+                self.assertEqual(config, {"type": "http", "url": site + key + "/mcp"})
                 skill = (root / "skills/r1-campus-research/SKILL.md").read_text()
                 self.assertIn(f"directory entry {key} ", skill)
         self.assertEqual(sorted(keys), [f"{n:03}" for n in range(1, 188)])
@@ -134,8 +129,3 @@ class MarketplaceTests(TestCase):
                 self.assertEqual(other.read_bytes(), b"original")
                 self.assertFalse(self.manifest.exists())
                 self.assertFalse(self.catalog.exists())
-
-    def test_hosted_finders_default_to_their_own_measured_route(self):
-        with patch("builtins.print"), patch("sys.argv", [finder_routes.__file__, "--check"]):
-            finder_routes.main()
-        self.assertEqual(len(finder_routes.routes()), len(list(finder_routes.configs())))

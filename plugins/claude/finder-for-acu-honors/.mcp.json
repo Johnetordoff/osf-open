@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-acu-honors": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-acu-honors/mcp/claude-code"
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/acu/mcp"
     }
   }
 }

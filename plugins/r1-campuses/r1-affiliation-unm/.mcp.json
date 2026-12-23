@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-151": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/r1-affiliation-unm/mcp/claude-code"
+      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/151/mcp"
     }
   }
 }
