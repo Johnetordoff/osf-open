@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-129": {
       "type": "http",
-      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/129/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/r1-affiliation-u-kentucky/mcp/claude-code"
     }
   }
 }

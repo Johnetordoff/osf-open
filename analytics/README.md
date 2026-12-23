@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.2.11
+# Open Scholarship Analytics 1.3.0
 
 Health checks make no automatic second GET on an upstream throttle. A registry
 run stops on a transport 429 or a tool throttle inside HTTP 200. Keep its fixed

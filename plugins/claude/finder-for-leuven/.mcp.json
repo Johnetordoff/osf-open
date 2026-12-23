@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-leuven": {
       "type": "http",
-      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/leuven/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-leuven/mcp/claude-code"
     }
   }
 }

@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-pubmed-central": {
       "type": "http",
-      "url": "https://pubmed-central-finder.johnetordoff.chatgpt.site/api/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-pubmed-central/mcp/claude-code"
     }
   }
 }

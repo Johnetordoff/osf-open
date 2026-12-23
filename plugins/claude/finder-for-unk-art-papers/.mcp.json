@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-unk-art-papers": {
       "type": "http",
-      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/unk/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-unk-art-papers/mcp/claude-code"
     }
   }
 }

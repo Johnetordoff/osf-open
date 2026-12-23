@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-ans-malacology": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/ans-malacology/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-ans-malacology/mcp/claude-code"
     }
   }
 }
