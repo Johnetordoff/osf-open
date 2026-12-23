@@ -68,12 +68,15 @@ class FinderChecks(unittest.TestCase):
         public = fs["select"](cases, ["public", "zenodo"])
         self.assertEqual(len(public), len({c["url"] for c in public}))
         self.assertTrue(all("site" not in c and "stdio" not in c for c in public))
-        self.assertEqual(len(fs["select"](cases, ["all"])), len(cases))
+        everything = fs["select"](cases, ["all"])
+        packages = fs["select"](cases, ["standalone"])
+        self.assertEqual(len(everything) + len(packages), len(cases))
+        self.assertFalse([c["key"] for c in everything if c["group"] == "standalone"], "187 more DataCite pairs need asking")
         with self.assertRaises(Problem):
             fs["select"](cases, ["no-such-finder"])
         with redirect_stdout(StringIO()) as out:
             self.assertEqual(fs["main"](["--list"]), 0)
-        self.assertEqual(len(out.getvalue().splitlines()), len(cases))
+        self.assertEqual(len(out.getvalue().splitlines()), len(everything))
 
     def test_actual_pair_with_an_unrelated_first_hit(self):
         calls, send = respond(self.case)
@@ -84,6 +87,39 @@ class FinderChecks(unittest.TestCase):
                                                         "tools/list", "tools/call", "tools/call"])
         self.assertNotIn("id", calls[1])
         self.assertEqual(calls[-1]["params"]["arguments"], self.case["lookup_args"])
+
+    def test_standalone_packages_check_the_university(self):
+        rows = [c for c in cases.values() if c["group"] == "standalone"]
+        self.assertEqual({c["key"] for c in rows}, {f"standalone-{i:03}" for i in range(1, 188)})
+        hosted = {c["campus"]: c for c in cases.values() if "campus" in c}
+        for c in rows:
+            route = hosted[c["key"][-3:]]
+            self.assertEqual("dc:" + c["id"], route["id"].lower())
+            self.assertIn(route["ror"], c["rors"])
+            self.assertNotRegex(c["title"], "</?(?:b|i|sub|sup)>|&amp;")
+        case = cases["standalone-001"]
+        record = {"id": case["id"], "title": case["title"], "url": case["source"]}
+        for affiliation, code in (({"ror": "https://ror.org/" + case["rors"][0]}, None),
+                                  ({"ror": "https://ror.org/05bnh6r87"}, "wrong_campus"), (None, "wrong_campus")):
+            found = {"records": [dict(record, affiliation=affiliation)]}
+            if code is None:
+                self.assertEqual(fs["match"](found, case)[0], case["id"])
+                continue
+            with self.assertRaises(Problem) as caught:
+                fs["match"](found, case)
+            self.assertEqual(str(caught.exception), code)
+
+    def test_a_standalone_package_is_built_and_answers(self):
+        with fs["local"](cases["standalone-019"]["stdio"]) as send:
+            hello = fs["rpc"](send, 1, "initialize", protocolVersion=fs["PROTOCOL"], capabilities={},
+                              clientInfo={"name": "t", "version": "1"})
+            self.assertEqual(hello["serverInfo"]["title"], "Finder for Cornell University")
+            self.assertIn("r1_search", [t["name"] for t in fs["rpc"](send, 2, "tools/list")["tools"]])
+
+    def test_reports_say_how_long_a_failure_took(self):
+        row = dict(key="r1-002", group="campus", stage="search", status="fail", reason="source_offline", ms=15640)
+        self.assertIn("`r1-002` fail at search (source_offline) after 15.6 s",
+                      fs["summary"]({"started_utc": "x", "results": [row]}))
 
     def test_no_lookup_on_empty_unrelated_or_untrusted_search(self):
         for rows, ro in [([], True), ([{"id": "wrong"}], True), (None, False)]:
@@ -182,10 +218,13 @@ class FinderChecks(unittest.TestCase):
                            ("The repository redirected the lookup.", "source_redirected"),
                            ("aborted due to timeout", "source_timeout"),
                            ("Could not connect to the repository.", "source_unreachable"),
+                           ("Search is unavailable. Try again later.", "source_offline"),
                            ("private detail", "tool_error")):
-            with self.assertRaises(Problem) as caught:
-                fs["decode"]({"isError": True, "content": [{"type": "text", "text": text}]})
-            self.assertEqual(str(caught.exception), code)
+            for reply in ({"content": [{"type": "text", "text": text}]},
+                          {"structuredContent": {"error": "failed", "message": text}}):
+                with self.assertRaises(Problem) as caught:
+                    fs["decode"](dict(reply, isError=True))
+                self.assertEqual(str(caught.exception), code)
 
     def test_preserve_server_deadline_and_source_hold(self):
         payload = {"error": "limit", "retryAt": "2027-01-02T12:30:00Z"}
