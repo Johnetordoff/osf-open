@@ -1,0 +1,21 @@
+[
+  {
+    "id": "govinfo:ca2",
+    "group": "federal",
+    "kind": "appeals",
+    "name": "United States Court of Appeals for the Second Circuit",
+    "region": "N/A",
+    "circuit": "2nd",
+    "source_url": "https://www.govinfo.gov/feeds",
+    "evidence_url": "https://www.govinfo.gov/help/uscourts",
+    "access": "Public opinions; production PACER disabled",
+    "technical_route": "GovInfo POST /search with courtname/courttype and exact granule lookup; free API.data.gov key needed. Official feed directory lists this court; review direct RSS URL and perform one bounded retrieval.",
+    "lookup_key": "GovInfo case package ID + opinion granule ID",
+    "priority": "first",
+    "govinfo_code": "ca2",
+    "rss_index_listed": "listed",
+    "status": "documentation_only",
+    "live_qa": "not_run",
+    "notes": "Published opinions only; court code exists in GovInfo documentation but actual date range and completeness need verification."
+  }
+]

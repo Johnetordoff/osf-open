@@ -13,7 +13,7 @@ The collection check discovers standalone packages, builds each university and d
 
 For each implementation it checks initialization, a stable tool list, required inputs, read-only declarations, invalid calls, refusal of synthetic private search terms and recovery after errors. Each search surface is exercised independently, including the directory and the source-scoped search. A nonzero exit indicates a broken contract, incomplete build or a count below the specified floor.
 
-The floor of 50 counts six repository Finders, the university directory, 29 university profiles, four direct profiles and 11 science adapters. CaltechDATA has two routes under one product ID. Raise the floor as new products merge. A new route still runs independently even when another implementation uses the same ID.
+The floor of 50 counts six repository Finders, the university directory, 29 university profiles, four direct profiles and 11 science adapters. The seven single-source Finders, such as GSK and the Internet Archive, bring the count to 57. CaltechDATA has two routes under one product ID. Raise the floor as new products merge. A new route still runs independently even when another implementation uses the same ID.
 
 ## Check across branches
 

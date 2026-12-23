@@ -1,0 +1,19 @@
+{
+  "name": "scientific-paper-translator-sw",
+  "version": "0.1.4",
+  "description": "Find scientific papers and translate permitted text, abstracts and summaries into Swahili, keeping citations, numbers and terms intact.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/scientific-paper-translator-sw",
+  "keywords": [
+    "translation",
+    "scientific papers",
+    "open access",
+    "Swahili",
+    "Kiswahili"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}
