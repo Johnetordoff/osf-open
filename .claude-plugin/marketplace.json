@@ -76,20 +76,14 @@
       "version": "1.0.1"
     },
     {
-      "name": "finder-for-berkeley-escholarship",
-      "source": "./plugins/r1-repositories/finder-for-berkeley-escholarship",
-      "description": "Search eScholarship – UC Berkeley at University of California, Berkeley via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0"
-    },
-    {
       "name": "finder-for-caltechdata",
       "source": "./plugins/r1-repositories/finder-for-caltechdata",
       "description": "Search CaltechDATA at California Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
-      "name": "finder-for-cmu-kilthub",
-      "source": "./plugins/r1-repositories/finder-for-cmu-kilthub",
+      "name": "finder-for-carnegie-mellon-kilthub",
+      "source": "./plugins/r1-repositories/finder-for-carnegie-mellon-kilthub",
       "description": "Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
@@ -100,9 +94,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "finder-for-drexel-idea",
-      "source": "./plugins/r1-repositories/finder-for-drexel-idea",
-      "description": "Search iDEA: Drexel E-Repository and Archives at Drexel University via OpenAlex. Check public citation metadata against that repository.",
+      "name": "finder-for-drexel-research-discovery",
+      "source": "./plugins/r1-repositories/finder-for-drexel-research-discovery",
+      "description": "Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
@@ -118,9 +112,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "finder-for-jhu-research-data",
-      "source": "./plugins/r1-repositories/finder-for-jhu-research-data",
-      "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via OpenAlex. Check public citation metadata against that repository.",
+      "name": "finder-for-johns-hopkins-research-data",
+      "source": "./plugins/r1-repositories/finder-for-johns-hopkins-research-data",
+      "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
@@ -172,6 +166,12 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-princeton-data-commons",
+      "source": "./plugins/r1-repositories/finder-for-princeton-data-commons",
+      "description": "Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-stanford-digital-repository",
       "source": "./plugins/r1-repositories/finder-for-stanford-digital-repository",
       "description": "Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository.",
@@ -196,15 +196,15 @@
       "version": "0.1.0"
     },
     {
-      "name": "finder-for-ucsb-escholarship",
-      "source": "./plugins/r1-repositories/finder-for-ucsb-escholarship",
-      "description": "Search eScholarship – UC Santa Barbara at University of California, Santa Barbara via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0"
-    },
-    {
       "name": "finder-for-umaine-digitalcommons",
       "source": "./plugins/r1-repositories/finder-for-umaine-digitalcommons",
       "description": "Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-uva-libradata",
+      "source": "./plugins/r1-repositories/finder-for-uva-libradata",
+      "description": "Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {

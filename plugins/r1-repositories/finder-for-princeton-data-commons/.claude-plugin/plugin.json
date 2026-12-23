@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-princeton-data-commons",
+  "version": "0.1.0",
+  "description": "Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "Princeton Data Commons",
+    "Princeton University",
+    "DataCite",
+    "public metadata",
+    "research citations"
+  ]
+}

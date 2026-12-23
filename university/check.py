@@ -4,9 +4,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
-from build import HERE, ROOT, DIRECTORY, profiles, data, generate
+from build import HERE, ROOT, DIRECTORY, build, profiles, data, generate
+
+sys.path.insert(0,str(HERE.parent/'scripts'))
+from r1_repositories import completed  # noqa: E402
 
 
 def read(path):
@@ -42,7 +46,7 @@ def run(root, key, sources=None):
     call(prefix+'_search',query='secret=abc',**scope)
     call(prefix+'_search',query='test',source='S9090909090909090909')
     call(prefix+'_search',query='test',limit=1,**scope)
-    call(prefix+'_record',id='10.18130/V3/DEMO' if key=='uva' else 'W1234',**scope)
+    call(prefix+'_record',id='10.18130/V3/DEMO' if key=='uva' else '10.1234/demo' if '.' in key else 'W1234',**scope)
     if common:
         call('find_repositories',query='TUScholarShare',country='US')
         call('university_search',query='test',source='S4377196340')
@@ -140,6 +144,10 @@ if __name__=='__main__':
             for r in profiles():
                 assert sources[r['id']]['slug']==r['slug']
                 jobs.append(pool.submit(run,out/'plugins'/r['slug'],r['id']))
+            # Built apart from the 29 profiles. The brand gate still applies before an OpenAI listing.
+            for r in completed():
+                build(Path(d)/'completed',r)
+                jobs.append(pool.submit(run,Path(d)/'completed'/r['slug'],r['id']))
             for job in jobs:
                 job.result()
         print('Offline MCP search and record verification passed for the directory and',len(jobs),'profiles.')

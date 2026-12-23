@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-carnegie-mellon-kilthub",
+  "version": "0.1.0",
+  "description": "Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "KiltHub",
+    "Carnegie Mellon University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

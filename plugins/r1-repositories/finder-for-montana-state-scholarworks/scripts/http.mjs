@@ -2,6 +2,7 @@
 const allowed = new Map([
   ["OpenAlex",["https://api.openalex.org","/works"]],
   ["OpenAIRE",["https://api.openaire.eu","/graph/v4/research-products"]],
+  ["DataCite",["https://api.datacite.org","/dois"]],
   ["Dataverse",["https://dataverse.lib.virginia.edu","/api/"]]
 ]);
 const maximum=4*1024*1024;

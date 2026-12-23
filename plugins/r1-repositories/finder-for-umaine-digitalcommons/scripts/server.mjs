@@ -4,6 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { once } from "node:events";
 import { indexed, privateText } from "./indexes.mjs";
 import { dataverse } from "./dataverse.mjs";
+import { datacite } from "./datacite.mjs";
 import { transport } from "./http.mjs";
 
 const meta=JSON.parse(readFileSync(new URL("../plugin.json",import.meta.url),"utf8"));
@@ -108,8 +109,10 @@ async function call(t,args) {
   const options=args.id!==undefined?{id:args.id}:{query:args.query.trim(),limit:args.limit??3};
   const load=url=>read(r.route,url);
   const page={omittedCount:0,warnings:[]};
-  const records=r.route==="Dataverse"?await dataverse(r.id,options,load,page):await indexed(r,options,load,page);
+  const records=r.route==="Dataverse"?await dataverse(r.id,options,load,page):
+    r.route==="DataCite"?await datacite(r.id,options,load,page):await indexed(r,options,load,page);
   return {repository:r.name,source:r.id,provider:r.route,coverage:r.route==="Dataverse"?"Published dataset metadata":
+    r.route==="DataCite"?"DataCite DOI metadata for this repository":
     r.route==="OpenAIRE"?"OpenAIRE Graph (CC BY), partial index":"OpenAlex, partial index",
     ...(options.id?{record:records[0]}:{count:records.length,records,...page})};
 }

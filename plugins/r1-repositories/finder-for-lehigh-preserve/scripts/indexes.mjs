@@ -55,7 +55,7 @@ function resolver(urls) {
   return doi ?? null;
 }
 
-function citation(id,title,authors,date,url,locations,authorCount) {
+export function citation(id,title,authors,date,url,locations,authorCount) {
   const name = clean(title,500);
   check(name && Array.isArray(authors));
   return {id,title:name,authors:authors.slice(0,12).map(x=>clean(x,150)).filter(Boolean),

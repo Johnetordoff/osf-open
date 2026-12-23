@@ -49,7 +49,20 @@ class MarketplaceTests(TestCase):
         self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.slugs()})
         for guide in root.glob("*/README.md"):
             # The builder once named a local artwork path as the metadata provider.
-            self.assertIn("record IDs go to OpenAlex, which", guide.read_text())
+            self.assertRegex(guide.read_text(), "record IDs go to (OpenAlex|DataCite), which")
+
+    def test_openai_catalog_waits_for_icon_approval(self):
+        def listed():
+            catalog = json.loads(openai_marketplace.generate()[openai_marketplace.CATALOG])
+            return {p["name"] for p in catalog["plugins"]}
+        slugs = r1_repositories.portable()
+        names = {"finder-for-" + slug for slug in slugs}
+        for slug in slugs:
+            self.assertTrue((r1_repositories.OUTPUT / f"finder-for-{slug}/mcp.json").is_file())
+        with patch.object(openai_marketplace, "branded", lambda slug: False):
+            self.assertFalse(names & listed())
+        with patch.object(openai_marketplace, "branded", lambda slug: slug == slugs[0]):
+            self.assertEqual(names & listed(), {"finder-for-" + slugs[0]})
 
     def test_packaged_r1_repository_servers_start(self):
         request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"

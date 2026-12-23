@@ -14,6 +14,16 @@ globalThis.fetch=async (href,opts)=>{
       {versionState:'RELEASED',datasetPersistentId:id,versionNumber:1,versionMinorNumber:0,
        metadataBlocks:{citation:{fields:[{typeName:'title',value:'Demo'}]}}}});
   }
+  if (u.hostname==='api.datacite.org'){
+    const client=process.env.FIXTURE_SOURCE;
+    const host={'gdcc.jhu':'archive.data.jhu.edu','pu.dataspace':'datacommons.princeton.edu','uva.libra':'dataverse.lib.virginia.edu'}[client];
+    const hit={id:'10.1234/demo',relationships:{client:{data:{id:client}}},
+      attributes:{state:'findable',titles:[{title:'Demo'}],url:'https://'+host+'/demo'}};
+    if (u.pathname==='/dois' && u.searchParams.get('client-id')===client)
+      return Response.json({data:[hit]});
+    if (u.pathname==='/dois/10.1234%2Fdemo')return Response.json({data:hit});
+    throw Error('wrong source');
+  }
   if (u.hostname!=='api.openalex.org') throw Error('unexpected host');
   const source=process.env.FIXTURE_SOURCE;
   const hit={id:'https://openalex.org/W1234',display_name:'Demo',

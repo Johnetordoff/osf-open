@@ -4,9 +4,11 @@ import json
 
 if __package__:
     from .repository_finders import catalog_entries, local_entry, marketplace_main
+    from .r1_repositories import branded, portable
     from .package import ROOT, encode, read, skill_files
 else:
     from repository_finders import catalog_entries, local_entry, marketplace_main
+    from r1_repositories import branded, portable
     from package import ROOT, encode, read, skill_files
 
 CATALOG = ROOT / ".agents/plugins/marketplace.json"
@@ -29,6 +31,7 @@ def generate():
             local_entry(manifest["name"], "./" + PLUGIN.relative_to(ROOT).as_posix(), package_info["category"]),
             local_entry("study-ledger", "./study-ledger"),
             *catalog_entries(),
+            *(local_entry("finder-for-" + slug, "./plugins/r1-repositories/finder-for-" + slug) for slug in portable() if branded(slug)),
         ],
     }
     files[CATALOG] = encode(catalog)
