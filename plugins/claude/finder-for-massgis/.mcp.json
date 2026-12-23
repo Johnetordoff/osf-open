@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-massgis": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-massgis/mcp/claude-code"
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/massgis/mcp"
     }
   }
 }

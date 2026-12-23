@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-nybg-herbarium": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-nybg-herbarium/mcp/claude-code"
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/nybg-herbarium/mcp"
     }
   }
 }

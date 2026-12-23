@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-osf-registrations": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-osf-registrations/mcp/claude-code"
+      "url": "https://finder-osf-registrations.johnetordoff.chatgpt.site/mcp-public"
     }
   }
 }

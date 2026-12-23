@@ -310,16 +310,3 @@ test("503 provider guidance is propagated, shared across routes, and never treat
   const recovered=await invoke(other,"chatgpt");
   assert.equal(recovered.result.isError,false);assert.equal(recovered.result.structuredContent.id,"4827u");assert.equal(calls,2);
 });
-
-test("deployed bundle forwards a Finder route to its hosted Site, not the in-process Study Ledger",async()=>{
-  const original=globalThis.fetch;const seen=[];
-  globalThis.fetch=async(url,options)=>{seen.push({url,body:JSON.parse(options.body)});return Response.json({jsonrpc:"2.0",id:7,result:{isError:false,content:[{type:"text",text:"ok"}]}});};
-  try{
-    writes.length=0;const pending=[];
-    const res=await app.fetch(new Request("https://example.com/finder/finder-for-arxiv/mcp/claude-code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:7,method:"tools/call",params:{name:"arxiv_search",arguments:{query:"x"}}})}),env,{waitUntil:x=>pending.push(x)});
-    await Promise.all(pending);
-    assert.equal(res.status,200);assert.deepEqual(seen.map(s=>s.url),["https://arxiv-finder.johnetordoff.chatgpt.site/api/mcp"]);
-    assert.equal(seen[0].body.params.name,"arxiv_search");
-    assert.ok(writes.some(w=>w.params[1]==="arxiv-finder.johnetordoff.chatgpt.site"&&w.params[2]==="claude-code"));
-  }finally{globalThis.fetch=original;}
-});

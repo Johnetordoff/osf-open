@@ -196,7 +196,7 @@ Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and
 
 The plugins from “Institutions and archives” on are edited in place, in `plugins/finder-for-*` and `plugins/claude-skills`. Shared code lives in `scripts/finders` and in the first skill that `scripts/sync_finders.py` lists. After a change, run `python3 -B scripts/sync_finders.py` and `python3 scripts/marketplace.py`.
 
-These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones connect to their own Claude Code route on the measurement gateway, `https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/<plugin>/mcp/claude-code`, as the [analytics release gate](../../analytics/RELEASE_GATE.md) asks. The gateway forwards each call unchanged to the Site listed in [`analytics/finder-routes.mjs`](../../analytics/finder-routes.mjs). After changing a hosted entry, run `python3 scripts/finder_routes.py`. The local ones send no usage data. None of them are Anthropic directory listings.
+These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
 ---
 
