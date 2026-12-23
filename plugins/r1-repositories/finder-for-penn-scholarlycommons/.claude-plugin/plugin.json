@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-penn-scholarlycommons",
+  "version": "0.1.0",
+  "description": "Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "ScholarlyCommons",
+    "University of Pennsylvania",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}
