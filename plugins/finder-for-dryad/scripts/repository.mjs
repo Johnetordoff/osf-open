@@ -43,6 +43,8 @@ function createClient({origin, key, interval = 1100, timeout = 30000}) {
   function checkLimit() {
     if (Date.now() < pauseUntil) throw new Error('busy');
   }
+  // Two requests may start together after an idle period. The sustained rate stays one per interval.
+  const burst = 2, maxWait = 20000;
   async function requestJSON(url, {method = 'GET', body} = {}) {
     const u = new URL(url);
     const post = method === 'POST' && key === 'figshare' && u.pathname === '/v2/articles/search';
@@ -50,9 +52,9 @@ function createClient({origin, key, interval = 1100, timeout = 30000}) {
       throw new Error('invalid');
 
     checkLimit();
-    const now = Date.now(), slot = Math.max(now, nextSlot);
-    if (slot - now > 4800) throw new Error('busy');
-    nextSlot = slot + interval;
+    const now = Date.now(), slot = Math.max(now, nextSlot - (burst - 1) * interval);
+    if (slot - now > maxWait) throw new Error('busy');
+    nextSlot = Math.max(now, nextSlot) + interval;
     if (slot > now) await new Promise(resolve => setTimeout(resolve, slot - now));
     checkLimit();
 
@@ -179,7 +181,7 @@ export function repositoryOptions(provider) {
   }
 
   return {
-    serverInfo: {name: key.replaceAll('_', '-') + '-finder', title: 'Finder for ' + name, version: '1.1.0'},
+    serverInfo: {name: key.replaceAll('_', '-') + '-finder', title: 'Finder for ' + name, version: '1.1.1'},
     tools: repositoryTools(provider), invoke, errorMessage: errorHandler(provider)
   };
 }

@@ -8,7 +8,7 @@ Find public articles and datasets, then inspect a particular published record or
 
 [Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
-**Development candidate 1.1.0:** the expanded tools, local draft editing and optional record refresh below are source-branch functionality pending the native release gate. Do not assume an existing connected app advertises them.
+**Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
 
 **Source:** Figshare public Article API · **Access:** public metadata, read-only · **Cost:** free independent software
 
@@ -86,7 +86,7 @@ To undo a field, omit it from the next `changes` object; use `changes: {}` to re
 
 ## Faster repeated record workflows
 
-Successful normalized public record metadata may be reused for up to 15 seconds in the process-local cache, with a maximum of 16 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
+Successful normalized public record metadata may be reused for up to five minutes in the process-local cache, with a maximum of 64 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
 
 ## What the record can—and cannot—tell you
 
@@ -101,6 +101,12 @@ Node.js 22 or newer is required for the local Finder. Add the marketplace once a
 ```sh
 codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add finder-for-figshare@osf-open-plugins
+```
+
+In Claude Code, install it in one step:
+
+```
+/plugin install finder-for-figshare --marketplace Johnetordoff/osf-open
 ```
 
 For another local MCP host, use `node` with the absolute path to [scripts/server.mjs](scripts/server.mjs). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](../../docs/plugins/README.md#connect-your-tools) for platform details.

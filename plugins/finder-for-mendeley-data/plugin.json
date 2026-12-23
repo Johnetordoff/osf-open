@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-mendeley-data",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "John Tordoff"
   },

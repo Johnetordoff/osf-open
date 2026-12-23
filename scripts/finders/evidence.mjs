@@ -126,18 +126,20 @@ export function compareRecords(first, second, repository) {
 }
 
 // Normalize both IDs before any network access. An alias of the same ID needs one read,
-// even on explicit refresh. Distinct reads stay sequential to honor provider cooldowns.
+// even on explicit refresh. Distinct reads start together; the client still paces requests
+// and stops new ones during a provider cooldown.
 export async function readPair({first, second, refresh}, normalize, read) {
   const left = normalize(first), right = normalize(second);
-  const a = await read(left, refresh);
-  const b = left.toLowerCase() === right.toLowerCase() ? a : await read(right, refresh);
+  const same = left.toLowerCase() === right.toLowerCase();
+  const [a, other] = await Promise.all([read(left, refresh), same ? null : read(right, refresh)]);
+  const b = same ? a : other;
   return {first: a.value, second: b.value, lookup: {first: a.lookup, second: b.lookup}};
 }
 
 // Short-lived, process-local LRU of successful *normalized public* record lookups.
 // Search terms, user edits, failed lookups and credentials are never cached.
 export const refreshOption={type:"boolean",default:false,description:"Fetch current repository metadata; bypass the brief in-memory record cache."};
-export function createRecordCache({ttlMs=15000,maxEntries=16,maxBytes=128*1024,now=()=>Date.now()}={}) {
+export function createRecordCache({ttlMs=300000,maxEntries=64,maxBytes=128*1024,now=()=>Date.now()}={}) {
   const entries = new Map(), pending = new Map();
   function receipt(entry, cacheHit, sharedRequest = false) {
     return {

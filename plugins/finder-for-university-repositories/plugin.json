@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-university-repositories",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find university repositories by institution or name and check public research citations within one selected source.",
   "author": {
     "name": "John Tordoff"

@@ -1,6 +1,6 @@
 {
   "name": "finder-for-zenodo",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
   "author": {
     "name": "John Tordoff"
@@ -21,5 +21,11 @@
     "version DOI",
     "concept DOI",
     "BibTeX"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "zenodo.org"
+    ]
+  }
 }

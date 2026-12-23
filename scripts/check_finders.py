@@ -98,7 +98,9 @@ def check():
                 install = shutil.copytree(root, Path(tmp) / name)
                 p = subprocess.run(["node", "--import", str(fixture), str(install / "scripts/server.mjs")],
                                    cwd=tmp, input=data, text=True, capture_output=True, check=True, timeout=8)
-            start, tools, denied, invalid, valid, *previews = map(json.loads,p.stdout.splitlines())
+            # Replies arrive as they are ready. Match them by id, as MCP clients do.
+            replies = sorted(map(json.loads, p.stdout.splitlines()), key=lambda r: r["id"])
+            start, tools, denied, invalid, valid, *previews = replies
             assert start["result"]["serverInfo"]["version"] == read(root / "plugin.json")["version"]
             inventory = tools["result"]["tools"]
             assert len(inventory) == (3 if directory else 6 if provider == "zenodo" else 5)

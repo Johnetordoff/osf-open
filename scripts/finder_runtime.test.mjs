@@ -273,3 +273,43 @@ test("long Retry-After intervals suppress new work until the deadline and recove
   assert.equal(fetch.mock.callCount(),2);
 });
 
+
+test("a comparison starts both lookups together and later requests keep their pace",async t=>{
+  const starts = [], began = Date.now();
+  t.mock.method(globalThis,"fetch",async url=>{
+    starts.push(Date.now()-began);
+    const doi = decodeURIComponent(new URL(url).pathname.slice(6)), row = fixture();
+    row.id = row.attributes.doi = doi;
+    return Response.json({data:row});
+  });
+  const call = client({...dataCiteProvider(provider),interval:300});
+  const results = await Promise.all([
+    call("compare",{first:id,second:"10.1594/PANGAEA.1"}),
+    call("record",{id:"10.1594/PANGAEA.2"}), call("record",{id:"10.1594/PANGAEA.3"})
+  ]);
+  assert(results.every(r=>!r.isError));
+  assert.equal(starts.length,4);
+  assert(starts[1]<200,"the first pair should not wait");
+  assert(starts[2]>=290 && starts[3]>=590,"the sustained rate stays bounded: "+starts);
+});
+
+test("a cooldown stops lookups that are already queued",async t=>{
+  const fetch = t.mock.method(globalThis,"fetch",async()=>new Response(null,{status:429}));
+  const call = client({...dataCiteProvider(provider),interval:100});
+  const results = await Promise.all([1,2,3,4].map(n=>call("record",{id:"10.1594/PANGAEA."+n})));
+  assert(results.every(r=>r.isError));
+  assert.equal(fetch.mock.callCount(),2);
+});
+
+test("a slow lookup does not hold up other replies, and every reply is sent before exit",async()=>{
+  const {spawn} = await import("node:child_process");
+  const code = `import {serve} from ${JSON.stringify(new URL("./finders/runtime.mjs",import.meta.url).href)};
+    await serve({serverInfo:{name:"t"},errorMessage:()=>"x",
+      tools:[{name:"slow",inputSchema:{}}],invoke:()=>new Promise(r=>setTimeout(r,300,{ok:true}))});`;
+  const child = spawn(process.execPath,["--input-type=module","-e",code],{stdio:["pipe","pipe","inherit"]});
+  child.stdin.end([{id:1,method:"tools/call",params:{name:"slow"}},{id:2,method:"ping"}]
+    .map(m=>JSON.stringify({jsonrpc:"2.0",...m})+"\n").join(""));
+  let out = "";
+  for await (const chunk of child.stdout) out += chunk;
+  assert.deepEqual(out.trim().split("\n").map(x=>JSON.parse(x).id),[2,1]);
+});

@@ -3,6 +3,7 @@ import concurrent.futures
 import json
 import os
 import subprocess
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,10 +75,19 @@ def check(name):
     frames = [{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}]
     for i, (_, tool, args, _) in enumerate(calls, 2):
         frames.append({"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {"name": tool, "arguments": args}})
-    run = subprocess.run(["node", "--import", str(fixtures), "scripts/server.mjs"],
-                         cwd=root, input="\n".join(json.dumps(f) for f in frames) + "\n",
-                         text=True, capture_output=True, check=True, timeout=45, env=env)
-    result = [json.loads(line) for line in run.stdout.splitlines()]
+    # Each step depends on the last (cache, refresh, cooldown), so wait for its reply.
+    with subprocess.Popen(["node", "--import", str(fixtures), "scripts/server.mjs"], cwd=root, text=True, env=env,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as run:
+        timer = threading.Timer(45, run.kill)
+        timer.start()
+        result = []
+        for frame in frames:
+            run.stdin.write(json.dumps(frame) + "\n")
+            run.stdin.flush()
+            result.append(json.loads(run.stdout.readline()))
+        extra, errors = run.communicate()
+        timer.cancel()
+    assert run.returncode == 0 and not extra, (name, errors)
     assert len(result) == len(frames), (name, "response count")
     inventory = result[0]["result"]["tools"]
     returned = {t["name"] for t in inventory}
@@ -162,7 +172,7 @@ def check(name):
         assert any("metadata" in s.lower() for s in out["compare"]["limitations"])
     # Only the two searches, two exact identifiers, refresh and 429 may reach fetch.
     expected_requests = 6
-    assert "fixture_requests=" + str(expected_requests) in run.stderr.splitlines(), (name, run.stderr)
+    assert "fixture_requests=" + str(expected_requests) in errors.splitlines(), (name, errors)
     return name, len(calls), len(inventory), expected_requests
 
 

@@ -75,7 +75,7 @@ The six Finder 1.1 candidates support the following workflows. Check your connec
 
 A draft keeps the original record separate from suggested changes. Each call starts from the source. Omit one change to undo it, or pass `changes: {}` to reset. Draft exports carry an unverified label. Check attribution and the exact version before importing. OSF Open supports a separate citation audit through its review skill.
 
-The Finders can reuse public records for up to 15 seconds in memory. Use `refresh: true` for current metadata. Searches and changes are never cached. Provider cooldowns apply even to stored records.
+The Finders can reuse public records for up to five minutes in memory. Use `refresh: true` for current metadata. Searches and changes are never cached. Provider cooldowns apply even to stored records.
 
 ## A reproducible research habit
 
