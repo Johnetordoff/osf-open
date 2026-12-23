@@ -1,0 +1,23 @@
+{
+  "name": "finder-for-msk-cbioportal",
+  "version": "0.1.0",
+  "description": "Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-msk-cbioportal",
+  "keywords": [
+    "cBioPortal",
+    "cancer genomics",
+    "MSK",
+    "studies"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "www.cbioportal.org"
+    ]
+  }
+}

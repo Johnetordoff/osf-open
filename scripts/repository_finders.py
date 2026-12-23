@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE_FINDERS = ("harvard-dataverse", "figshare", "dryad", "zenodo", "pangaea", "mendeley-data")
 DIRECTORY = "university-repositories"
 FINDERS = (*EVIDENCE_FINDERS, DIRECTORY)
+# Finders for one institution or archive, each with its own local Python server.
+SOURCE_FINDERS = ("chop-dataverse", "gsk", "internet-archive", "monell", "msk-cbioportal", "regeneron", "wistar")
 
 
 def local_entry(name, path, category="Scientific Research"):
@@ -48,16 +50,28 @@ def catalog_entries(claude=False):
     yield from repository_entries(claude)
     if claude:
         yield from r1_entries()
+        yield from source_entries()
+
+
+def packaged(manifests):
+    """Claude catalog entries read from each package's own manifest."""
+    for manifest in manifests:
+        meta = json.loads(manifest.read_text())
+        yield dict(name=meta["name"], source="./" + manifest.parent.parent.relative_to(ROOT).as_posix(),
+                   description=meta["description"], version=meta["version"])
 
 
 def r1_entries():
     """R1 Finders packaged for Claude. The hosted ChatGPT editions have their own site."""
     repositories = sorted((ROOT / "plugins/r1-repositories").glob("*/.claude-plugin/plugin.json"))
     campuses = sorted((ROOT / "plugins/r1-campuses").glob("*/.claude-plugin/plugin.json"))
-    for manifest in (ROOT / "plugins/r1-universities/.claude-plugin/plugin.json", *repositories, *campuses):
-        meta = json.loads(manifest.read_text())
-        yield dict(name=meta["name"], source="./" + manifest.parent.parent.relative_to(ROOT).as_posix(),
-                   description=meta["description"], version=meta["version"])
+    yield from packaged((ROOT / "plugins/r1-universities/.claude-plugin/plugin.json", *repositories, *campuses))
+
+
+def source_entries():
+    """Single-source Finders, then the Claude editions that are a skill with no server."""
+    yield from packaged(ROOT / f"plugins/finder-for-{key}/.claude-plugin/plugin.json" for key in SOURCE_FINDERS)
+    yield from packaged(sorted((ROOT / "plugins/claude-skills").glob("*/.claude-plugin/plugin.json")))
 
 
 def marketplace_main(description, directory, generate):

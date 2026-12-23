@@ -1,0 +1,19 @@
+{
+  "name": "scientific-paper-translator-es",
+  "version": "0.1.4",
+  "description": "Find scientific papers and translate permitted text, abstracts and summaries into Spanish, keeping citations, numbers and terms intact.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/scientific-paper-translator-es",
+  "keywords": [
+    "translation",
+    "scientific papers",
+    "open access",
+    "Spanish",
+    "Español"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

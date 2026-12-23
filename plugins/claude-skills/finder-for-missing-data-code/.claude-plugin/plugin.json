@@ -1,0 +1,25 @@
+{
+  "name": "finder-for-missing-data-code",
+  "version": "0.1.4",
+  "description": "Turn a data availability statement into a checklist of datasets, code and supplements, then check their DOI and GitHub records. Does not open files or test whether results reproduce.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-missing-data-code",
+  "keywords": [
+    "research data",
+    "code",
+    "data availability",
+    "reproducibility"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.crossref.org",
+      "api.datacite.org",
+      "api.github.com"
+    ]
+  }
+}

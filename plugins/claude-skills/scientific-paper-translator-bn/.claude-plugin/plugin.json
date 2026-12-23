@@ -1,0 +1,19 @@
+{
+  "name": "scientific-paper-translator-bn",
+  "version": "0.1.4",
+  "description": "Find scientific papers and translate permitted text, abstracts and summaries into Bengali, keeping citations, numbers and terms intact.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/scientific-paper-translator-bn",
+  "keywords": [
+    "translation",
+    "scientific papers",
+    "open access",
+    "Bengali",
+    "বাংলা"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}
