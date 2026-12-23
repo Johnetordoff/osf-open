@@ -16,6 +16,7 @@ export const rorId = value => {
 export function affiliationProvider({rors, institution, ...provider}) {
   const scope = new Set(rors.map(rorId));
   if (!scope.size || scope.has(null)) throw new Error('Expected ROR IDs');
+  const primary = rorId(rors[0]);
 
   function normalize(id) {
     if (typeof id !== 'string' || id.length > 320) throw new Error('invalid');
@@ -71,7 +72,9 @@ export function affiliationProvider({rors, institution, ...provider}) {
 
   async function search(requestJSON, query, limit, page) {
     const params = new URLSearchParams({
-      query, 'affiliation-id': [...scope].join(','), affiliation: 'true',
+      // DataCite filters on one affiliation ID, so search on the primary ROR. Records that
+      // list any of this campus's IDs, including a second official one, still verify.
+      query, 'affiliation-id': primary, affiliation: 'true',
       'page[number]': String(page), 'page[size]': String(limit), 'disable-facets': 'true'
     });
     const response = await requestJSON(origin + '/dois?' + params);
