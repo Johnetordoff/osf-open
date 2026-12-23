@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"scripts"))
 from configure_finder import configure, CLIENTS, deepseek_namespace
 RUNTIME = ROOT / "scripts/finders/runtime.mjs"
+CORE = ROOT / "scripts/finders/finder_core.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
 
@@ -84,6 +85,15 @@ class Hardening(unittest.TestCase):
         self.check_frames(["node","--input-type=module","-e",runner])
         for p in ROOT.glob("plugins/finder-for-*/scripts/runtime.mjs"):
             self.assertEqual(p.read_bytes(), RUNTIME.read_bytes(), p.name)
+
+    def test_shared_python_core(self):
+        runner = ("import sys; sys.path.insert(0, sys.argv[1]); import finder_core as c; "
+                  "c.serve({'serverInfo': {'name': 'fixture'}, 'tools': [], 'invoke': None, 'errorMessage': None})")
+        self.check_frames([sys.executable, "-I", "-B", "-c", runner, str(CORE.parent)])
+        copies = list(ROOT.glob("plugins/finder-for-*/scripts/finder_core.py"))
+        self.assertEqual(len(copies), 5)
+        for p in copies:
+            self.assertEqual(p.read_bytes(), CORE.read_bytes(), p.parent.parent.name)
 
     def test_university_runtime(self):
         with tempfile.TemporaryDirectory() as d:
