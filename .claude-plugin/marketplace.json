@@ -1330,6 +1330,246 @@
       "version": "1.0.0"
     },
     {
+      "name": "finder-for-chop-dataverse",
+      "source": "./plugins/finder-for-chop-dataverse",
+      "description": "Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-gsk",
+      "source": "./plugins/finder-for-gsk",
+      "description": "Search trial registrations with GSK as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-internet-archive",
+      "source": "./plugins/finder-for-internet-archive",
+      "description": "Search the Internet Archive for research items, read an item's metadata and file list, and check a backup against your own checksums. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-monell",
+      "source": "./plugins/finder-for-monell",
+      "description": "Search PubMed articles by Monell Chemical Senses Center authors on taste and smell, and check an exact PubMed ID. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-msk-cbioportal",
+      "source": "./plugins/finder-for-msk-cbioportal",
+      "description": "Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-regeneron",
+      "source": "./plugins/finder-for-regeneron",
+      "description": "Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-wistar",
+      "source": "./plugins/finder-for-wistar",
+      "description": "Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "court-atlas",
+      "source": "./plugins/claude-skills/court-atlas",
+      "description": "Find the official source for opinions of U.S. federal, state, territorial and specialized courts, with access notes. An offline directory of 277 entries, not a case search.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "editor-publisher-for-internet-archive",
+      "source": "./plugins/claude-skills/editor-publisher-for-internet-archive",
+      "description": "Prepare research files and metadata for an Internet Archive deposit, with a file inventory and SHA-256 checksums. You do the upload yourself.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-biogen",
+      "source": "./plugins/claude-skills/finder-for-biogen",
+      "description": "Find clinical trials with Biogen as the lead sponsor and check an exact NCT number. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "finder-for-boston-childrens-geo",
+      "source": "./plugins/claude-skills/finder-for-boston-childrens-geo",
+      "description": "Find GEO datasets submitted by Boston Children's Hospital and check an exact accession. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "finder-for-broad-depmap",
+      "source": "./plugins/claude-skills/finder-for-broad-depmap",
+      "description": "Find Broad Institute DepMap releases and datasets and check an exact version. Works through Claude's own web search.",
+      "version": "1.0.1"
+    },
+    {
+      "name": "finder-for-broad-single-cell",
+      "source": "./plugins/claude-skills/finder-for-broad-single-cell",
+      "description": "Find studies in the Broad Institute Single Cell Portal and check an exact SCP accession. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "finder-for-cshl",
+      "source": "./plugins/claude-skills/finder-for-cshl",
+      "description": "Find items in the Cold Spring Harbor Laboratory repository and check an exact record. Works through Claude's own web search.",
+      "version": "1.0.3"
+    },
+    {
+      "name": "finder-for-dana-farber-geo",
+      "source": "./plugins/claude-skills/finder-for-dana-farber-geo",
+      "description": "Find GEO datasets submitted by Dana-Farber Cancer Institute and check an exact accession. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "finder-for-missing-data-code",
+      "source": "./plugins/claude-skills/finder-for-missing-data-code",
+      "description": "Turn a data availability statement into a checklist of datasets, code and supplements, then check their DOI and GitHub records. Does not open files or test whether results reproduce.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-negative-results",
+      "source": "./plugins/claude-skills/finder-for-negative-results",
+      "description": "Find papers whose titles report null results, and check a candidate by its DOI. A title match is a lead, so read the full study before you use it.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-nygc",
+      "source": "./plugins/claude-skills/finder-for-nygc",
+      "description": "Find New York Genome Center publications and GEO datasets and check an exact record. Works through Claude's own web search.",
+      "version": "1.0.3"
+    },
+    {
+      "name": "finder-for-replications",
+      "source": "./plugins/claude-skills/finder-for-replications",
+      "description": "Find possible replications of a study and check whether one cites the original DOI. A citation alone does not show an independent replication.",
+      "version": "0.1.5"
+    },
+    {
+      "name": "finder-for-research-conflicts",
+      "source": "./plugins/claude-skills/finder-for-research-conflicts",
+      "description": "Compare the funders and affiliations on a published paper with organizations named in public disclosures. Flags shared names. Makes no misconduct findings.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-research-continuity",
+      "source": "./plugins/claude-skills/finder-for-research-continuity",
+      "description": "Rank research data, code and documents that need a backup or a new owner before access ends. Works offline, with an optional check of a public GitHub repository.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-research-funding",
+      "source": "./plugins/claude-skills/finder-for-research-funding",
+      "description": "Search open Grants.gov opportunities by topic, sorted by closing date, with missing deadlines flagged. Confirm eligibility and terms with the agency.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-retractions",
+      "source": "./plugins/claude-skills/finder-for-retractions",
+      "description": "Check a list of DOIs for retractions, corrections, withdrawals and expressions of concern in Crossref. See each notice, the paper it affects and anything left unchecked.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-reuse-rights",
+      "source": "./plugins/claude-skills/finder-for-reuse-rights",
+      "description": "Check the license evidence for papers, datasets and software, and draft conditional credit lines. Flags figures and versions that need their own check. Not legal clearance.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-rockefeller",
+      "source": "./plugins/claude-skills/finder-for-rockefeller",
+      "description": "Find theses, articles and data in Rockefeller University's Digital Commons and check an exact record. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "finder-for-study-families",
+      "source": "./plugins/claude-skills/finder-for-study-families",
+      "description": "Trace links between preprints, articles and registrations, and flag shared trial numbers or repeated DOIs before you pool results.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "finder-for-us-court-federal-scotus",
+      "source": "./plugins/claude-skills/finder-for-us-court-federal-scotus",
+      "description": "Find the official source for U.S. Supreme Court opinions, with access notes. An offline directory entry, not a case search.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-us-court-govinfo-ca2",
+      "source": "./plugins/claude-skills/finder-for-us-court-govinfo-ca2",
+      "description": "Find the official source for opinions of the U.S. Court of Appeals for the Second Circuit, with access notes. An offline directory entry, not a case search.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-us-federal-courts",
+      "source": "./plugins/claude-skills/finder-for-us-federal-courts",
+      "description": "Find where U.S. federal courts publish opinions, by court name, code or state. An offline directory of 202 entries, not a case search.",
+      "version": "0.1.2"
+    },
+    {
+      "name": "finder-for-us-specialty-courts",
+      "source": "./plugins/claude-skills/finder-for-us-specialty-courts",
+      "description": "Find official sources for specialized, military, administrative and tribal courts in the U.S. An offline directory of 19 entries, not a case search.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-us-state-courts",
+      "source": "./plugins/claude-skills/finder-for-us-state-courts",
+      "description": "Find the official court sites of the 50 states, D.C. and five territories, with access notes. An offline directory of 56 entries, not a case search.",
+      "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-whitehead-geo",
+      "source": "./plugins/claude-skills/finder-for-whitehead-geo",
+      "description": "Find GEO datasets submitted by the Whitehead Institute and check an exact accession. Works through Claude's own web search.",
+      "version": "1.0.2"
+    },
+    {
+      "name": "methodical-paper-review",
+      "source": "./plugins/claude-skills/methodical-paper-review",
+      "description": "Critically review a published journal paper: methods, bias, statistics, uncertainty and claims, with a check for retraction notices. Gives findings in words, never a score.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "osf-open-editor",
+      "source": "./plugins/claude-skills/osf-open-editor",
+      "description": "Preview, apply and undo edits to a local copy of OSF project, registration or preprint metadata before you make them on OSF. Never changes OSF itself.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "scientific-paper-translator-bn",
+      "source": "./plugins/claude-skills/scientific-paper-translator-bn",
+      "description": "Find scientific papers and translate permitted text, abstracts and summaries into Bengali, keeping citations, numbers and terms intact.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "scientific-paper-translator-es",
+      "source": "./plugins/claude-skills/scientific-paper-translator-es",
+      "description": "Find scientific papers and translate permitted text, abstracts and summaries into Spanish, keeping citations, numbers and terms intact.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "scientific-paper-translator-sw",
+      "source": "./plugins/claude-skills/scientific-paper-translator-sw",
+      "description": "Find scientific papers and translate permitted text, abstracts and summaries into Swahili, keeping citations, numbers and terms intact.",
+      "version": "0.1.4"
+    },
+    {
+      "name": "slaveholder-records",
+      "source": "./plugins/claude-skills/slaveholder-records",
+      "description": "Trace a slaveholder, an enslaved person or a family across Maryland and Southern slavery records, with roles, dates and source links. Works through Claude's own web search.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "slaveholder-records-maryland",
+      "source": "./plugins/claude-skills/slaveholder-records-maryland",
+      "description": "Search Maryland slave schedules, manumissions and freedom certificates, and read each person's role with care. Works through Claude's own web search.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "slaveholder-records-south",
+      "source": "./plugins/claude-skills/slaveholder-records-south",
+      "description": "Search Southern deeds, court petitions and newspaper notices on slavery, and read each person's role with care. Works through Claude's own web search.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-arxiv",
       "source": "./plugins/claude/finder-for-arxiv",
       "description": "Search arXiv preprints indexed by DataCite or check an arXiv ID or DOI. Public citation metadata with source links.",

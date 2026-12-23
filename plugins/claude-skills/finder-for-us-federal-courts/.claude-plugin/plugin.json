@@ -1,0 +1,18 @@
+{
+  "name": "finder-for-us-federal-courts",
+  "version": "0.1.2",
+  "description": "Find where U.S. federal courts publish opinions, by court name, code or state. An offline directory of 202 entries, not a case search.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-us-federal-courts",
+  "keywords": [
+    "courts",
+    "court opinions",
+    "legal research",
+    "public records"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

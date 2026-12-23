@@ -1,0 +1,21 @@
+{
+  "name": "slaveholder-records",
+  "version": "0.1.0",
+  "description": "Trace a slaveholder, an enslaved person or a family across Maryland and Southern slavery records, with roles, dates and source links. Works through Claude's own web search.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/slaveholder-records",
+  "keywords": [
+    "genealogy",
+    "slavery",
+    "enslavement",
+    "historical records",
+    "archives",
+    "Maryland",
+    "American South"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}
