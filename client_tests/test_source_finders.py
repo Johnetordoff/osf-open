@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest import mock
 import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,6 @@ import finder_core as core  # noqa: E402
 import lookup  # noqa: E402
 
 LOOKUPS = ("chop-dataverse", "gsk", "regeneron", "monell", "wistar", "msk-cbioportal")
-VERSION = "0.1.0"
 
 
 def load(slug):
@@ -57,7 +57,7 @@ class Case(unittest.TestCase):
         return call
 
     def finder(self, slug, handler):
-        return self.serve(lookup.lookup_options(load(slug).PROVIDER, VERSION), handler)
+        return self.serve(lookup.lookup_options(load(slug).PROVIDER, "test"), handler)
 
 
 class Packages(unittest.TestCase):
@@ -69,14 +69,18 @@ class Packages(unittest.TestCase):
                 claude = json.loads((folder / ".claude-plugin/plugin.json").read_text())
                 for key in ("name", "version", "description"):
                     self.assertEqual(portable[key], claude[key])
-                self.assertEqual((claude["name"], claude["version"]), (name, VERSION))
+                self.assertEqual(claude["name"], name)
                 for file, variable in ((".mcp.json", "CLAUDE_PLUGIN_ROOT"), ("mcp.json", "PLUGIN_ROOT")):
                     server = json.loads((folder / file).read_text())["mcpServers"][name]
                     self.assertEqual((server["command"], server["args"]), ("python3", ["${" + variable + "}/runtime.py"]))
                 runtime = load(slug)
-                options = (runtime.OPTIONS if slug == "internet-archive"
-                           else lookup.lookup_options(runtime.PROVIDER, VERSION))
-                self.assertEqual(options["serverInfo"]["version"], VERSION)
+                if slug == "internet-archive":
+                    options = runtime.OPTIONS
+                else:
+                    with mock.patch.object(runtime, "serve_lookup") as started:
+                        runtime.serve()
+                    options = lookup.lookup_options(*started.call_args.args)
+                self.assertEqual(options["serverInfo"]["version"], claude["version"])
                 self.assertEqual(len(options["tools"]), 5 if slug == "internet-archive" else 2)
                 guide = (folder / "README.md").read_text() + (folder / f"skills/{name}/SKILL.md").read_text()
                 for tool in options["tools"]:
@@ -91,7 +95,7 @@ class Trials(Case):
     @staticmethod
     def study(nct, sponsor, **extra):
         return {"protocolSection": {
-            "identificationModule": {"nctId": nct, "briefTitle": "Short", "officialTitle": "Official " + nct},
+            "identificationModule": {"nctId": nct, "briefTitle": "Brief " + nct, "officialTitle": "Official " + nct},
             "statusModule": {"overallStatus": "COMPLETED", "studyFirstPostDateStruct": {"date": "2020-02-19"}},
             "sponsorCollaboratorsModule": {"leadSponsor": {"name": sponsor}}, **extra}, "hasResults": True}
 
@@ -106,7 +110,7 @@ class Trials(Case):
         page = self.finder("gsk", handler)("gsk_search", query="asthma", limit=3, page=2)
         self.assertEqual([r["id"] for r in page["records"]], ["NCT00000005", "NCT00000006"])
         self.assertEqual((page["omittedCount"], page["reportedTotal"], page["hasMore"]), (1, 40, True))
-        self.assertEqual(page["records"][0]["title"], "Official NCT00000005")
+        self.assertEqual([page["records"][0][k] for k in ("title", "officialTitle")], ["Brief NCT00000005", "Official NCT00000005"])
         self.assertEqual(page["records"][0]["url"], "https://clinicaltrials.gov/study/NCT00000005")
 
     def test_lookup_checks_the_number_and_the_sponsor(self):
@@ -197,13 +201,15 @@ class Literature(Case):
         self.assertIn("could not be confirmed", call("monell_record", id="99"))
         self.assertIn("exact id for lookup", call("monell_search", query="AND ()"))
 
-    @staticmethod
-    def wistar(ids, missed=(), fields=(), rows=None):
+    INSTITUTE = '("The Wistar Institute"[INST] OR "Wistar Institute"[INST] OR Wistar*[INST])'
+
+    @classmethod
+    def wistar(cls, ids, missed=(), fields=(), ran=INSTITUTE, rows=None):
         def handler(u, p):
             assert u.netloc == "eutils.ncbi.nlm.nih.gov" and p["db"] == ["gds"]
             if u.path.endswith("/esearch.fcgi"):
-                assert p["term"][0].endswith(" AND Wistar[INST] AND gse[ETYP]"), p["term"]
-                return reply({"esearchresult": {"count": "31", "idlist": ids, "errorlist": {
+                assert p["term"][0].endswith(f" AND {cls.INSTITUTE} AND gse[ETYP]"), p["term"]
+                return reply({"esearchresult": {"count": "31", "idlist": ids, "querytranslation": ran, "errorlist": {
                     "phrasesnotfound": list(missed), "fieldsnotfound": list(fields)}}})
             assert p["id"] == [",".join(ids)]
             return reply({"result": rows if rows is not None else {"uids": ids, **{i: {
@@ -219,9 +225,13 @@ class Literature(Case):
         self.assertEqual((page["count"], page["reportedTotal"]), (0, 0))
 
     def test_wistar_stops_when_the_institute_limit_was_dropped(self):
-        for bad in ({"missed": ["Wistar[INST]"]}, {"fields": ["INST"]}):
+        for bad in ({"ran": "cancer[All Fields] AND gse[Entry Type]"}, {"ran": None}, {"fields": ["INST"]}):
             call = self.finder("wistar", self.wistar(["200000009"], **bad))
             self.assertIn("could not be verified", call("wistar_search", query="cancer"))
+        # One spelling that nobody used is harmless while another still limits the search.
+        call = self.finder("wistar", self.wistar(["200000009"], missed=['"Wistar Institute"[INST]'],
+                                                 ran='cancer[All Fields] AND "the wistar institute"[Submitter Institute]'))
+        self.assertEqual(call("wistar_search", query="cancer")["count"], 1)
 
     def test_wistar_lookup_needs_the_same_accession(self):
         self.assertEqual(self.finder("wistar", self.wistar(["200327032"]))("wistar_record", id="gse327032")["record"]["pmids"], ["123"])

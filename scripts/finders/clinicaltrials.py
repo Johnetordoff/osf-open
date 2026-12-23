@@ -6,7 +6,7 @@ page keeps paging simple and stays under its limit of 1,000 rows.
 """
 import re
 
-from finder_core import I, FinderError, clean, either, form_encode, get, is_safe_integer, num, text_of, trim
+from finder_core import I, FinderError, clean, form_encode, get, is_safe_integer, num, text_of, trim
 from lookup import returned_id
 
 ORIGIN = "https://clinicaltrials.gov"
@@ -33,14 +33,15 @@ def trials(lead, sponsor, example, **provider):
         if not re.match(sponsor, name, I):
             raise FinderError("unavailable")
         rid = returned_id(normalize, get(ident, "nctId"))
-        title = clean(either(get(ident, "officialTitle"), get(ident, "briefTitle")), 600)
-        if not title:
+        brief, official = clean(get(ident, "briefTitle"), 600), clean(get(ident, "officialTitle"), 600)
+        if not (brief or official):
             raise FinderError("schema")
 
         def date(field):
             return clean(get(get(status, field), "date"), 20) or None
         posted = get(row, "hasResults")
-        record = {"id": rid, "title": title, "briefTitle": clean(get(ident, "briefTitle"), 400) or None,
+        # The registry heads each study page with its brief title.
+        record = {"id": rid, "title": brief or official, "officialTitle": official or None,
                   "url": ORIGIN + "/study/" + rid, "source": "ClinicalTrials.gov registration",
                   "sponsor": name, "status": clean(get(status, "overallStatus"), 60) or None,
                   "started": date("startDateStruct"), "published": date("studyFirstPostDateStruct"),

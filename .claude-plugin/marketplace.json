@@ -1339,7 +1339,7 @@
       "name": "finder-for-gsk",
       "source": "./plugins/finder-for-gsk",
       "description": "Search trial registrations with GSK as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-internet-archive",
@@ -1363,13 +1363,13 @@
       "name": "finder-for-regeneron",
       "source": "./plugins/finder-for-regeneron",
       "description": "Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-wistar",
       "source": "./plugins/finder-for-wistar",
       "description": "Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "court-atlas",

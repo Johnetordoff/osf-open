@@ -21,7 +21,7 @@ For another local MCP client, run `python3` with the full path to [runtime.py](r
 
 ## What it covers
 
-Series (GSE) in NCBI GEO whose submitter account names the Wistar Institute. Samples (GSM) and platforms (GPL) are left out. Work that Wistar authors submitted through another institution is missed.
+Series (GSE) in NCBI GEO whose submitter account names the Wistar Institute. Samples (GSM) and platforms (GPL) are left out. Work that Wistar authors submitted through another institution, or under an unusual form of the institute's name, is missed.
 
 ## Tools
 
