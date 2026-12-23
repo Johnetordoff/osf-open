@@ -68,6 +68,12 @@
       "source": "./plugins/finder-for-university-repositories",
       "description": "Find university repositories by institution or name and check public research citations within one selected source.",
       "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-r1-universities",
+      "source": "./plugins/r1-universities",
+      "description": "Find DataCite records linked to the 187 universities on the 2025 R1 roster by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.1"
     }
   ]
 }

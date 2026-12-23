@@ -1,4 +1,5 @@
 """Guard both marketplace generators against losing listings or overwriting unrelated files."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -12,6 +13,14 @@ class MarketplaceTests(TestCase):
         for module in marketplace, openai_marketplace:
             with self.subTest(module=module.__name__), patch("sys.argv", [module.__file__, "--check"]):
                 module.main()
+
+    def test_r1_finder_is_a_claude_package_for_the_hosted_server(self):
+        name = "finder-for-r1-universities"
+        entry, = [e for e in repository_finders.catalog_entries(claude=True) if e["name"] == name]
+        self.assertNotIn(name, [e["name"] for e in repository_finders.catalog_entries()])
+        config = json.loads((repository_finders.ROOT / entry["source"] / ".mcp.json").read_text())
+        self.assertEqual(config, {"mcpServers": {"r1-universities": {
+            "type": "http", "url": "https://r1-research-finder.johnetordoff.chatgpt.site/all/mcp"}}})
 
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()

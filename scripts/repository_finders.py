@@ -46,6 +46,11 @@ def catalog_entries(claude=False):
     else:
         yield local_entry(name, path)
     yield from repository_entries(claude)
+    if claude:
+        # Hosted server. The ChatGPT edition is distributed from its own site.
+        path = "./plugins/r1-universities"
+        meta = json.loads((ROOT / path / ".claude-plugin/plugin.json").read_text())
+        yield dict(name=meta["name"], source=path, description=meta["description"], version=meta["version"])
 
 
 def marketplace_main(description, directory, generate):
