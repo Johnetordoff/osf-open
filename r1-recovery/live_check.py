@@ -319,14 +319,15 @@ def check(campus, network):
     finally:
         core.fetch = original
     run.update(finished_utc=utc(network.now()), qualified=all(checks.values()))
-    network.save()
+    if network.run:  # A run that sent nothing has no result, and the last one stays on file.
+        network.save()
     network.past, network.run = network.past + network.run, []
     return run
 
 
 def line(campus, run):
-    if not run:
-        why = campus.get("hold") or campus.get("blocked")
+    if not run or not run["requests"]:
+        why = run["stopped"] if run else campus.get("hold") or campus.get("blocked")
         state = "not run" + (". " + why if why else "")
     else:
         missing = [c for c in CHECKS if not run["checks"][c]]

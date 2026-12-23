@@ -83,7 +83,7 @@
     "pages": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma",
     "interval": 10000,
     "note": "This covers the library's collection \"Drexel Electronic Theses, Dissertations, and Graduate Projects\". The articles and data in Drexel Research Discovery are not in it.",
-    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
     "samples": [
       {
         "query": "two-dimensional metal carbides",
@@ -328,7 +328,7 @@
     "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
     "interval": 10000,
     "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Some theses in the catalog, such as an honors thesis of 2025, are not in it. Nor are the other collections of the Digital Repository.",
-    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
     "samples": [
       {
         "query": "speaker recognition",
@@ -402,7 +402,7 @@
     "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
     "interval": 10000,
     "note": "This covers the library's collection \"Tulane Theses and Dissertations Archive\". Tulane's senior theses and other digital collections are not in it.",
-    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
     "samples": [
       {
         "query": "symbolic powers ideals",

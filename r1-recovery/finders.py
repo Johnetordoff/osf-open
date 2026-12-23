@@ -99,7 +99,8 @@ def tree(text):
     """An XML answer. One that declares its own entities is refused, because they can grow without limit."""
     need(isinstance(text, str) and "<!DOCTYPE" not in text, "format")
     try:
-        return ElementTree.fromstring(text)
+        # A character that XML forbids, such as a page break pasted into an abstract, must not hide the whole answer.
+        return ElementTree.fromstring(re.sub("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", text))
     except ElementTree.ParseError:
         raise FinderError("format") from None
 
@@ -339,8 +340,8 @@ class Figshare:
     help = "An item number, item URL or DOI from this repository. A DOI ending in .v2 reads that version."
     origin = "https://api.figshare.com"
     client_key = "figshare"  # The shared client allows a POST only to Figshare's public search.
-    search_by = ("by words in the title. An item must have them all. Short and common words, and any after the eleventh, are "
-                 "left out")
+    search_by = ("by words in an item's main fields, such as its title and description. An item must have them all. Short and "
+                 "common words, and any after the eleventh, are left out")
     skipped = frozenset("and are but for into not such that the their then there these they this was will with".split())
 
     def __init__(self, campus):
@@ -372,12 +373,12 @@ class Figshare:
                       summary=clean(get(item, "description"), 1400) or None)
 
     async def search(self, ask, query, limit, page):
-        # Without a field name, a live search listed unrelated papers ahead of the item with both words in its title.
-        # Figshare reads a space as OR, takes an apostrophe for a quotation mark in its newer version, allows ten operators
-        # and does not index short and common words.
+        # Figshare wants the field named for each word. Without it, a live search listed ten unrelated papers and not the
+        # item with both words in its title. It reads a space as OR, takes an apostrophe for a quotation mark in its newer
+        # version, allows ten operators and does not index short and common words.
         text = words(query).replace("'", " ").split()
         useful = [w for w in text if len(w) > 2 and w not in self.skipped] or text
-        body = core.to_json({"search_for": " AND ".join(":title: " + w for w in useful[:11]),
+        body = core.to_json({"search_for": " AND ".join(":search_term: " + w for w in useful[:11]),
                              "institution": self.institution, "page": page, "page_size": limit})
         return {"rows": rows_of(await ask(self.origin + "/v2/articles/search", "POST", body)), "parse": self.parse,
                 "total": None}  # Figshare does not report a total.
@@ -647,6 +648,7 @@ class Alma:
 
     async def search(self, ask, query, limit, page):
         rows, total = await self.rows(ask, 'alma.all_for_ui all "' + words(query) + '"', (page - 1) * limit + 1, limit)
+        need(rows or total <= (page - 1) * limit)  # A count without its records is not an empty page.
         return {"rows": rows, "parse": self.parse, "total": total}
 
     async def record(self, ask, rid):
