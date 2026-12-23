@@ -84,7 +84,7 @@ class Hardening(unittest.TestCase):
                   "c.serve({'serverInfo': {'name': 'fixture'}, 'tools': [], 'invoke': None, 'errorMessage': None})")
         self.check_frames([sys.executable, "-I", "-B", "-c", runner, str(CORE.parent)])
         copies = list(ROOT.glob("plugins/finder-for-*/scripts/finder_core.py"))
-        self.assertEqual(len(copies), 5)
+        self.assertEqual(len(copies), 12)
         for p in copies:
             self.assertEqual(p.read_bytes(), CORE.read_bytes(), p.parent.parent.name)
 

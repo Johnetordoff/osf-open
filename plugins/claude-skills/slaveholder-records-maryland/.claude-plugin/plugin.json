@@ -1,0 +1,21 @@
+{
+  "name": "slaveholder-records-maryland",
+  "version": "0.1.0",
+  "description": "Search Maryland slave schedules, manumissions and freedom certificates, and read each person's role with care. Works through Claude's own web search.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/slaveholder-records-maryland",
+  "keywords": [
+    "genealogy",
+    "slavery",
+    "enslavement",
+    "historical records",
+    "archives",
+    "Maryland",
+    "manumissions"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

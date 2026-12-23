@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-internet-archive",
+  "version": "0.1.0",
+  "description": "Search the Internet Archive for research items, read an item's metadata and file list, and check a backup against your own checksums. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-internet-archive",
+  "keywords": [
+    "Internet Archive",
+    "archive.org",
+    "checksums",
+    "digital preservation",
+    "open science"
+  ]
+}

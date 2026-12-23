@@ -1,0 +1,25 @@
+{
+  "name": "finder-for-reuse-rights",
+  "version": "0.1.4",
+  "description": "Check the license evidence for papers, datasets and software, and draft conditional credit lines. Flags figures and versions that need their own check. Not legal clearance.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-reuse-rights",
+  "keywords": [
+    "license",
+    "reuse",
+    "attribution",
+    "Creative Commons"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.crossref.org",
+      "api.datacite.org",
+      "api.github.com"
+    ]
+  }
+}
