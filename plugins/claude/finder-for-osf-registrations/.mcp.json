@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-osf-registrations": {
+      "type": "http",
+      "url": "https://finder-osf-registrations.johnetordoff.chatgpt.site/mcp-public"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-acu-honors": {
+      "type": "http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/acu/mcp"
+    }
+  }
+}

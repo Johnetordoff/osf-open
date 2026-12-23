@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-physionet": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/physionet/mcp"
+    }
+  }
+}

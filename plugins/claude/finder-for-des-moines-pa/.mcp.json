@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-des-moines-pa": {
+      "type": "http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/dmu/mcp"
+    }
+  }
+}

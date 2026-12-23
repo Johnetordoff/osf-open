@@ -50,6 +50,8 @@ claude plugin install finder-for-zenodo@osf-open-plugins
 
 Replace the name to install another plugin: `osf-open`, `study-ledger`, `study-ledger-review`, `finder-for-harvard-dataverse`, `finder-for-figshare`, `finder-for-dryad`, `finder-for-pangaea`, `finder-for-mendeley-data` or `finder-for-university-repositories`.
 
+The [Claude edition list](CLAUDE-EDITIONS.md) has 56 more, including preprint servers, city and state open data, European universities, science agencies and paper translation.
+
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
 
 ## From a search result to a citation

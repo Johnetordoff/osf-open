@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-unk-art-papers": {
+      "type": "http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/unk/mcp"
+    }
+  }
+}

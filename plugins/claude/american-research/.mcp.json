@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "american-research": {
+      "type": "http",
+      "url": "https://american-research.johnetordoff.chatgpt.site/public/mcp"
+    }
+  }
+}

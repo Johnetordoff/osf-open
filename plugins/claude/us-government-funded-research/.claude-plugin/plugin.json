@@ -1,0 +1,12 @@
+{
+  "name": "us-government-funded-research",
+  "version": "1.1.0",
+  "description": "Trace U.S. public research funding, awards and repository sponsors in six languages.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/us-government-funded-research",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

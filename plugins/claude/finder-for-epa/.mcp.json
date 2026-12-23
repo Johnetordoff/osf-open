@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "finder-for-epa": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/finder.mjs",
+        "epa"
+      ]
+    }
+  }
+}

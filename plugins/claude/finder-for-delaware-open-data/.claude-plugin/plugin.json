@@ -1,0 +1,12 @@
+{
+  "name": "finder-for-delaware-open-data",
+  "version": "1.0.0",
+  "description": "Search State of Delaware open datasets and check an exact record. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-delaware-open-data",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

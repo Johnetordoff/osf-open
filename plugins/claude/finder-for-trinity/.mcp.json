@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-trinity": {
+      "type": "http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/trinity/mcp"
+    }
+  }
+}

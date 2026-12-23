@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-new-jersey-open-data": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/new-jersey-open-data/mcp"
+    }
+  }
+}
