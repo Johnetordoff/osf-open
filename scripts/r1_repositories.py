@@ -1,6 +1,8 @@
 """Package live-checked R1 repository Finders for Claude from the university builder."""
 import argparse
+import csv
 import gzip
+import json
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,21 +16,46 @@ from build import build, profiles  # noqa: E402
 QUALIFIED = ("caltechdata", "columbia-academic-commons", "harvard-dash", "mit-dspace", "nyu-ultraviolet",
              "penn-scholarlycommons", "penn-state-scholarsphere", "stanford-digital-repository",
              "temple-scholarshare")
+# Campuses whose own repository had no Finder yet. The term is the search that was checked live.
+COMPLETED = ROOT / "university/r1_profiles.tsv"
 FOLDERS = (".claude-plugin", "data", "scripts", "skills")
 # The server reads its identity from plugin.json. Only the ChatGPT listing uses its artwork paths.
 FILES = (".mcp.json", "LICENSE", "README.md", "plugin.json")
 
 
+def completed():
+    with COMPLETED.open(encoding="utf-8", newline="") as source:
+        return [dict(row, slug="finder-for-" + row["slug"], scope="University likely",
+                     route="DataCite" if "." in row["id"] else "OpenAlex")
+                for row in csv.DictReader(source, delimiter="\t")]
+
+
+def branded(slug):
+    """The owner has approved this Finder's icon, which the OpenAI listing requires."""
+    registry = json.loads((ROOT / "marketing/finder-logos/approved.json").read_text(encoding="utf-8"))
+    return "finder-for-" + slug in registry["approved"]
+
+
+def portable():
+    """Slugs that are also packaged for ChatGPT and Codex."""
+    return [row["slug"].removeprefix("finder-for-") for row in completed()]
+
+
+def slugs():
+    return [*QUALIFIED, *portable()]
+
+
 def generate():
-    rows = {row["slug"]: row for row in profiles()}
+    rows = {row["slug"]: row for row in [*profiles(), *completed()]}
     files = {}
     with TemporaryDirectory() as tmp:
-        for slug in QUALIFIED:
+        for slug in slugs():
             name = "finder-for-" + slug
             build(Path(tmp), rows[name])
             source = Path(tmp) / name
-            paths = [source / f for f in FILES]
-            paths += [p for folder in FOLDERS for p in (source / folder).rglob("*") if p.is_file()]
+            extra = slug in portable()
+            paths = [source / f for f in (*FILES, *["mcp.json"] * extra)]
+            paths += [p for folder in (*FOLDERS, *["assets"] * (extra and branded(slug))) for p in (source / folder).rglob("*") if p.is_file()]
             files.update({Path(name) / p.relative_to(source): p.read_bytes() for p in paths})
     return files
 
@@ -40,7 +67,7 @@ def content(path, data):
 
 def stale():
     files = generate()
-    found = {p.relative_to(OUTPUT) for p in OUTPUT.glob("*/**/*") if p.is_file()}
+    found = {p.relative_to(OUTPUT) for p in OUTPUT.glob("*/**/*") if p.is_file() and p.parts[-2:] != (".claude-plugin", "icon.png")}
     return sorted(str(p) for p in found ^ files.keys()) + sorted(
         str(p) for p in found & files.keys()
         if content(p, files[p]) != content(p, (OUTPUT / p).read_bytes()))

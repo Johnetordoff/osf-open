@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import marketplace, openai_marketplace, r1_repositories, repository_finders
+from scripts import claude_icons, marketplace, openai_marketplace, r1_repositories, repository_finders
 
 
 class MarketplaceTests(TestCase):
@@ -46,14 +46,27 @@ class MarketplaceTests(TestCase):
             self.assertEqual(r1_repositories.stale(), [])
         root = r1_repositories.OUTPUT
         listed = {e["source"] for e in repository_finders.r1_entries() if "/r1-repositories/" in e["source"]}
-        self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.QUALIFIED})
+        self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.slugs()})
         for guide in root.glob("*/README.md"):
             # The builder once named a local artwork path as the metadata provider.
-            self.assertIn("record IDs go to OpenAlex, which", guide.read_text())
+            self.assertRegex(guide.read_text(), "record IDs go to (OpenAlex|DataCite), which")
+
+    def test_openai_catalog_waits_for_icon_approval(self):
+        def listed():
+            catalog = json.loads(openai_marketplace.generate()[openai_marketplace.CATALOG])
+            return {p["name"] for p in catalog["plugins"]}
+        slugs = r1_repositories.portable()
+        names = {"finder-for-" + slug for slug in slugs}
+        for slug in slugs:
+            self.assertTrue((r1_repositories.OUTPUT / f"finder-for-{slug}/mcp.json").is_file())
+        with patch.object(openai_marketplace, "branded", lambda slug: False):
+            self.assertFalse(names & listed())
+        with patch.object(openai_marketplace, "branded", lambda slug: slug == slugs[0]):
+            self.assertEqual(names & listed(), {"finder-for-" + slugs[0]})
 
     def test_packaged_r1_repository_servers_start(self):
         request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"
-        for slug in r1_repositories.QUALIFIED:
+        for slug in r1_repositories.slugs():
             with self.subTest(slug=slug):
                 server = r1_repositories.OUTPUT / f"finder-for-{slug}/scripts/server.mjs"
                 done = subprocess.run(["node", server], input=request, text=True, capture_output=True, timeout=20)
@@ -61,6 +74,14 @@ class MarketplaceTests(TestCase):
                 prefix = slug.replace("-", "_")
                 self.assertEqual([t["name"] for t in json.loads(done.stdout)["result"]["tools"]],
                                  [prefix + "_search", prefix + "_record"])
+
+    def test_every_claude_plugin_in_this_checkout_has_a_current_icon(self):
+        self.assertEqual(claude_icons.stale(), [])
+        catalog = json.loads((repository_finders.ROOT / ".claude-plugin/marketplace.json").read_text())
+        drawn = {name for name, _, _ in claude_icons.icons()}
+        # Study Ledger and OSF Open keep their own release artwork.
+        self.assertEqual({p["name"] for p in catalog["plugins"]} - drawn,
+                         {"osf-open", "study-ledger", "study-ledger-review"})
 
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()

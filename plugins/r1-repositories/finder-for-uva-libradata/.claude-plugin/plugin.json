@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-uva-libradata",
+  "version": "0.1.0",
+  "description": "Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "LibraData",
+    "University of Virginia",
+    "DataCite",
+    "public metadata",
+    "research citations"
+  ]
+}

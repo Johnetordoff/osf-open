@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-ecu-scholarship",
+  "version": "0.1.0",
+  "description": "Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "The ScholarShip",
+    "East Carolina University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}
