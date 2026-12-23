@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-mtsu-jewlscholar": {
+      "type": "http",
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/mtsu/mcp"
+    }
+  }
+}

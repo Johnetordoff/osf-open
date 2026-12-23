@@ -34,7 +34,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
-| Claude Code | Add the same source marketplace and select the desired Finder. Native Finder compatibility is pending verification. |
+| Claude Code | Add the same source marketplace and install a plugin by name, as shown below. Checked in Claude Code 2.1.356 on 2026-12-22: all ten plugins install, and the seven Finders and OSF Open connect. Live provider lookups and the hosted Study Ledger connection were not checked in that run. |
 | Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The six Finders require Node.js 22 or newer; the OSF Open Python server requires Python 3.12 or newer. |
 
 Example for Codex:
@@ -43,6 +43,17 @@ Example for Codex:
 codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add finder-for-zenodo@osf-open-plugins
 ```
+
+Example for Claude Code:
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-zenodo@osf-open-plugins
+```
+
+Replace the name to install another plugin: `osf-open`, `study-ledger`, `study-ledger-review`, `finder-for-harvard-dataverse`, `finder-for-figshare`, `finder-for-dryad`, `finder-for-pangaea`, `finder-for-mendeley-data` or `finder-for-university-repositories`.
+
+The [Claude edition list](CLAUDE-EDITIONS.md) has 55 more, including preprint servers, city and state open data, European universities, science agencies and paper translation.
 
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
 

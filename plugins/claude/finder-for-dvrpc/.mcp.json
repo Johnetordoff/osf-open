@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-dvrpc": {
+      "type": "http",
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/dvrpc/mcp"
+    }
+  }
+}

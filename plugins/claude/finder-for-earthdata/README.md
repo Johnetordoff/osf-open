@@ -1,0 +1,26 @@
+# Finder for NASA Earthdata for Claude
+
+Search Earth observation collections and check an exact record. Public metadata with source links.
+
+## Install
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-earthdata@osf-open-plugins
+```
+
+It runs on your computer and needs Node.js 22 or newer. No account or API key is needed. Start a new session after installing.
+
+## Try it
+
+> Use Finder for NASA Earthdata to search for “Sentinel-1A”. Check the first result and cite it.
+
+Metadata does not establish that files are open to download.
+
+## Privacy
+
+Your search terms and record IDs go straight to the source API. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

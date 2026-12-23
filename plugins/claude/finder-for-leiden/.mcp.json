@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-leiden": {
+      "type": "http",
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/leiden/mcp"
+    }
+  }
+}

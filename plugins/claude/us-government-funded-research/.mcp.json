@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "us-government-funded-research": {
+      "type": "http",
+      "url": "https://us-government-funded-research.johnetordoff.chatgpt.site/public/mcp"
+    }
+  }
+}
