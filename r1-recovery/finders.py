@@ -696,6 +696,8 @@ def options(campus):
 
     async def ask(*request):
         take_turn(host, shared)
+        if campus.get("interval"):  # The site asks for a pause between any two requests. The client lets two leave together.
+            client.next_slot = max(client.next_slot, core.now_ms() + client.interval)
         return await client.request_json(*request)
 
     async def guarded(work, refusals):

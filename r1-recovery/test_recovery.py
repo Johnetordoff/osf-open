@@ -568,6 +568,8 @@ class Adapters(unittest.TestCase):
         self.assertEqual(record("<role><roleTerm>author.</roleTerm></role>")["authors"], ["Rivera, Ana"])
         self.assertEqual(record("thesis advisor.", "Author")["authors"], ["Lee, B.", "Rivera, Ana"])
         self.assertEqual(record("<role><roleTerm>thesis advisor.</roleTerm></role>")["authors"], ["Rivera, Ana"])
+        self.assertEqual(record("author.", "aut")["authors"], ["Rivera, Ana"])
+        self.assertEqual(record("author.", "thesis advisor.")["authors"], [])  # The main name of a catalog entry can be another role.
         for dates, year in (("<dateIssued>19uu</dateIssued><dateIssued>[1998?]</dateIssued>", "1998"), ("", None),
                             ("<dateOther>2015.</dateOther><dateCreated>2014</dateCreated>", "2014")):
             self.assertEqual(record(dates=dates)["date"], year)
@@ -583,7 +585,10 @@ class Adapters(unittest.TestCase):
             self.confirmed(s, "9912345678")  # One odd answer does not stop the source.
         for reply in (books(more=unknown), books(total=""), books(empty), books(book(title="")), "<html/>"):
             self.assertIn("could not be verified", Source("alma", reply).search())  # Not an empty result.
-        self.assertEqual(Source("alma", books(book("5"), book())).search()["omittedCount"], 1)
+        for odd in (book("5"), book().replace("<titleInfo><title>Tidal marsh survey</title></titleInfo>", ""),
+                    book().replace("<recordIdentifier>9912345678</recordIdentifier>", "")):
+            page = Source("alma", books(odd, book())).search()  # One odd record does not hide the others.
+            self.assertEqual([page["count"], page["omittedCount"]], [1, 1])
         self.assertEqual(Source("alma", books()).search()["count"], 0)
         for reply in ("<html><p>Are you human?</html>", '<!DOCTYPE x [<!ENTITY a "b">]>' + books(book()), "{}", "",
                       (401, {}, "")):  # Here a 401 closes the search as a whole.
@@ -637,6 +642,18 @@ class Limits(unittest.TestCase):
         for site, interval, expected in (("dspace", None, 2200), ("dryad", 5000, 5000), ("escholarship", 61000, 0)):
             campus = dict(SITES[site], id="campus", school="x", repository="y", **{"interval": interval} if interval else {})
             self.assertEqual(finders.options(campus)["client"].interval, expected)  # The shared count paces eScholarship.
+
+    def test_a_site_that_asks_for_a_pause_gets_no_two_requests_at_once(self):
+        now = core.now_ms()
+        for site, own, expected in (("dspace", {}, [2.2]), ("alma", {"interval": 10000}, [10, 20])):
+            s, waits = Source(site, *RECORDS[site][:1] * 3), []
+            s.options = finders.options(dict(SITES[site], id="campus", school="x", repository="y", **own))
+
+            async def sleep(seconds):
+                waits.append(seconds)
+            with mock.patch.object(core, "sleep", sleep), mock.patch.object(core, "now_ms", lambda: now):
+                self.assertEqual([s.search()["count"] for _ in range(3)], [1, 1, 1])
+            self.assertEqual(waits, expected)
 
     def test_the_server_watches_every_answer(self):
         refusal = core.Response(403, {}, [b""])
