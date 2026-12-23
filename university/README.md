@@ -4,17 +4,17 @@ This local beta includes a searchable [directory](../plugins/finder-for-universi
 
 ## Build and verify
 
-From the project root with Python 3.12 and Node 24, select a **new** output directory.
+From the project root with Python 3.12 or later, select a **new** output directory.
 
 ```sh
 python3 -B university/build.py --output dist/universities
 python3 -B university/build.py --output dist/selected --source S4306402624 --source S4306400425
-node --test university/*.test.mjs
+python3 -B -m unittest discover -s university -p "test_*.py"
 python3 -B university/check.py
-node plugins/finder-for-university-repositories/scripts/server.mjs
+python3 plugins/finder-for-university-repositories/runtime.py
 ```
 
-The first command produces two local marketplace catalogs and all individual packages. The second builds only Temple and MIT. Run a selected package with `node dist/selected/plugins/finder-for-mit-dspace/scripts/server.mjs` in a stdio MCP client. The directory supports name search, a country filter, exact ID lookup and local package names. For example, `finder-for-mit-dspace` resolves to `S4306400425`. Use the `localFinder` field to match a listed source to its local build. For example, send these requests one per line.
+The first command produces two local marketplace catalogs and all individual packages. The second builds only Temple and MIT. Run a selected package with `python3 dist/selected/plugins/finder-for-mit-dspace/runtime.py` in a stdio MCP client. The directory supports name search, a country filter, exact ID lookup and local package names. For example, `finder-for-mit-dspace` resolves to `S4306400425`. Use the `localFinder` field to match a listed source to its local build. For example, send these requests one per line.
 
 ```jsonl
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}
@@ -22,7 +22,7 @@ The first command produces two local marketplace catalogs and all individual pac
 {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"find_repositories","arguments":{"query":"Temple University","country":"US"}}}
 ```
 
-Search the selected source with public keywords. Check one returned ID against the same source. Do not infer findings or redistribution rights from index metadata. The directory and standalone packages deliberately use local Node.js. A private account save does not provision remote execution for mobile.
+Search the selected source with public keywords. Check one returned ID against the same source. Do not infer findings or redistribution rights from index metadata. The directory and standalone packages deliberately run locally on the Python standard library. A private account save does not provision remote execution for mobile.
 
 ## Evidence on December 20, 2026
 

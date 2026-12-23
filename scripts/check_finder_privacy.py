@@ -2,7 +2,6 @@
 import json
 import subprocess
 import sys
-from urllib.parse import quote
 
 from check_finder_workflows import CASES
 from repository_finders import DIRECTORY, EVIDENCE_FINDERS, FINDERS, ROOT
@@ -20,16 +19,6 @@ DRAFT_CASES = (
     {"creators": ["Public Name", "private-fixture@example.invalid"]},
     {"version": "https://user:private-fixture@localhost/a"},
 )
-
-# A generic transport error also produces isError. Fail the child independently
-# if a request was attempted, even when the plugin catches the exception.
-OFFLINE = """
-globalThis.fetch = async () => {
-  process.exitCode = 1;
-  throw Error('Unexpected fetch');
-};
-"""
-
 
 def check(provider):
     folder = ROOT / "plugins" / ("finder-for-" + provider)
@@ -53,9 +42,7 @@ def check(provider):
         key = "record" if provider == "zenodo" else "id"
         for changes in DRAFT_CASES:
             call(edit, {key: CASES[provider][1], "changes": changes})
-    preload = "data:text/javascript," + quote(OFFLINE)
-    command = ([sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", "runtime.py"]
-               if (folder / "runtime.py").is_file() else ["node", "--import", preload, "scripts/server.mjs"])
+    command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", "runtime.py"]
     run = subprocess.run(command, cwd=folder,
                          input="\n".join(frames) + "\n", text=True, capture_output=True, timeout=15)
     assert run.returncode == 0, (provider, "private input reached transport or runtime failed")

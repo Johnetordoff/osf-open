@@ -59,7 +59,7 @@ class FinderChecks(unittest.TestCase):
         for slug in json.loads((root / "institutional-finders/profiles.json").read_text()):
             self.assertIn("local-institution-" + slug, cases)
         for plugin in (root / "plugins").glob("finder-for-*/"):
-            if (plugin / "runtime.py").is_file() or (plugin / "scripts/server.mjs").is_file():
+            if (plugin / "runtime.py").is_file():
                 self.assertIn("local-" + plugin.name.removeprefix("finder-for-"), cases)
         for slug in json.loads((root / "european-finders/profiles.json").read_text()):
             self.assertIn("eu-" + slug, cases)
