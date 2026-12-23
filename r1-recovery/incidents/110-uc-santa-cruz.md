@@ -8,7 +8,7 @@
 
 ## Root cause
 
-The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
 
 Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
 

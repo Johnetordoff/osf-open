@@ -60,7 +60,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** The catalog covers everything that the library owns. Every request names the library's own collection of this university's theses. A lookup succeeds only if that collection holds the record, the library shows it to the public, and it has the number that was asked for.
 
-**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-drexel-research-discovery/README.md). It is not counted as a pass.
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index](../../plugins/r1-repositories/finder-for-drexel-research-discovery/README.md). It is not counted as a pass. OpenAlex lists its source, `S7407064447`, under the name of an older Drexel repository, [iDEA](https://openalex.org/S7407064447). It holds works up to 2026, so it may cover the present repository too, but we did not check that. The tracker also named a plant collection of the Academy of Natural Sciences of Drexel University as a candidate. It says that the tie to Drexel does not make the collection the campus's own, and that the repository itself stays the first choice ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912669581)). We sent nothing there.
 
 ## Limits and permission
 

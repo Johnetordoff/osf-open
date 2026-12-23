@@ -4,17 +4,19 @@
 
 ## What failed
 
-- **20 December 2026, by 05:19 UTC: unavailable.** The project's own direct call failed. Neither the address nor the status code was kept ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/README.md#L35)).
+- **18 December 2026, 18:57 UTC: one record worked.** An early tool of the project read the dataset with the DOI 10.18130/V3/LLI15D ([note](https://github.com/Johnetordoff/osf-open/pull/3#issuecomment-7850362700)).
+- **20 December, by 05:19 UTC: unavailable.** The project's own direct call failed. Neither the address nor the status code was kept ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/README.md#L35)).
 - **20 December, by 15:57 UTC: search and lookup worked** ([test list](https://github.com/Johnetordoff/osf-open/blob/e0250e6f2ec70fe12e21379de05788e8ed6b8892/analytics/finder_cases/local.json#L50)), and again on 23 December at 14:19 UTC ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `pass local-uva-libradata complete`; the run as a whole is marked failed because of other repositories). That test does not cover paging or the public page.
 - **21 December: left for later.** The tracker listed the university in a group that ends with "(resolve known source holds first)" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say whether that means this university, or which hold.
+- **23 December, by 15:04 UTC: not reached.** A pull request of the project says that LibraData was "unreachable from the test environment" ([#122](https://github.com/Johnetordoff/osf-open/pull/122)). It names no address and no status code. The reason may be that environment's own network: other pull requests of that afternoon could not reach DataCite, Dryad or OpenAlex either ([#121](https://github.com/Johnetordoff/osf-open/pull/121), [#125](https://github.com/Johnetordoff/osf-open/pull/125)).
 - **23 December, 20:01:59 UTC: the public page checks for robots.** Search and lookup worked again. The dataset page answered HTTP 202 with the header `x-amzn-waf-action: challenge`.
 - **23 December, 21:59:10 UTC: a check for robots again.** Our request for the site's robots.txt was answered the same way, HTTP 202 with the same header ([receipt](../receipts/171.json)).
 
 ## Root cause
 
-Probably a passing fault. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was. A slow answer is one possible reason: one of our own searches there took 17 seconds on 23 December, and the older tool gives up after 18. The fault does not explain why the university is still open: that tool cannot show a second page, and nobody had compared the public page.
+Probably a passing fault. One record had worked on 18 December. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was. A slow answer is one possible reason: one of our own searches there took 17 seconds on 23 December, and the older tool gives up after 18. The fault does not explain why the university is still open: that tool cannot show a second page, and nobody had compared the public page.
 
-Confidence: medium. Nobody can confirm it any more, because the status of the failed call was not kept. The same search and record have worked in every run since.
+Confidence: medium. Nobody can confirm it any more, because the status of the failed call was not kept. The same search and record have worked in every run since then that left a log.
 
 ## Correction
 
@@ -67,7 +69,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Two more exist for Virginia. One reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The other is an unreleased draft, "Finder for UVA Cultural Heritage", and reads this site (`r1-private-171` in `analytics/finder_cases/draft.json`). Which one should stay?
+- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Three more exist for Virginia. One reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). One is an unreleased draft, "Finder for UVA Cultural Heritage", and reads this site (`r1-private-171` in `analytics/finder_cases/draft.json`). The third, `uva_search`, reads this site too. It is on the unmerged branch `feature/zenodo-addon-r01`, and the project's [release checks](../../analytics/institution_checks.py) still name it. Which one should stay?
 - Virginia's terms ask apps not to hide who they are. Our client uses a neutral name, `research-metadata-check/1.0`. Should it use the project's public name instead?
 - What does this host's robots.txt say about the search? A program cannot read it.
 

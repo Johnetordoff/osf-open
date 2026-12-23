@@ -2,11 +2,11 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open.
 
-State on 23 December 2026, 23:11 UTC:
+State on 23 December 2026, 23:15 UTC:
 
 - **None passed** the full live check.
-- **3 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 089, 133, 171.
-- **3 worked in an earlier version** of their tools. The present versions still need their live check: 022, 095, 108.
+- **4 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 089, 095, 133, 171.
+- **2 worked in an earlier version** of their tools. The present versions still need their live check: 022, 108.
 - **4 are built, but not confirmed live**: 013, 109, 110, 138.
 - **16 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.

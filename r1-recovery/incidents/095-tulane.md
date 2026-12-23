@@ -1,6 +1,6 @@
 # 095 · Tulane University
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. We have not opened the record page, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. We have not opened the record page, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 
@@ -18,7 +18,7 @@ The tool searches the Theses and Dissertations Archive through the library catal
 
 Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -26,6 +26,7 @@ Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code
 - **23 December 2026, 21:03:23 UTC, one request.** We opened the library's viewer page for the known thesis. It held no title. A script fills it in. HTTP 200.
 - **23 December 2026, 21:11:44 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same.
 - **23 December 2026, 22:02:00 UTC, one request.** We read the server's robots.txt. It leaves the search open and asks for 10 seconds between requests. HTTP 200.
+- **23 December 2026, 23:15:32 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there.
 

@@ -25,7 +25,7 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 
 5. **Thirteen of the 28 pending ones have a Finder that reads an index.** [#127](https://github.com/Johnetordoff/osf-open/pull/127) added them for 013, 022, 024, 042, 051, 055, 057, 080, 081 and 132 (OpenAlex) and for 039, 067 and 171 (DataCite). We left them as they are and do not count them as passes. Maine's covers a repository that closed in June 2026.
 6. **The affiliation Finders are no evidence for a repository.** They search DataCite for records by an author's university, wherever those were published. The project hosts one for each of the 187 universities, and [`r1/`](../r1/README.md) has copies. The sample records in the live directory come from the hosted ones. None of the 29 samples is in the listed repository, and 21 are on Zenodo. In the project's [live run of 23 December, 21:38 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666), 128 of the 187 hosted ones passed, 17 of the 29 among them. We do not count these passes: they show that DataCite lists works by the university's authors, not that its repository can be searched.
-7. **Virginia (171) already had a direct Finder.** The existing [Finder for University Repositories](../plugins/finder-for-university-repositories) searches the same site. It shows at most three results and no second page, which the tracker's test asks for. The new one does both. A third, "Finder for UVA Cultural Heritage", is an unreleased draft for the same site. Keep only one in a release.
+7. **Virginia (171) already had a direct Finder.** The existing [Finder for University Repositories](../plugins/finder-for-university-repositories) searches the same site. It shows at most three results and no second page, which the tracker's test asks for. The new one does both. A third, "Finder for UVA Cultural Heritage", is an unreleased draft for the same site. A fourth, `uva_search`, dates from 18 December. It is on the unmerged branch `feature/zenodo-addon-r01`, and the project's [release checks](../analytics/institution_checks.py) still name it. Keep only one in a release.
 
 ### Holds and refusals
 
@@ -45,13 +45,16 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 
 ### Addresses and names
 
-13. **UT Dallas (089) has moved.** The directory still lists `utd-ir.tdl.org`. That address now leads to the library's new [Digital Repository](https://search.library.utdallas.edu/nde/collectionDiscovery), so the directory needs the new address.
+13. **UT Dallas (089) has moved.** The directory still lists `utd-ir.tdl.org`. That address now leads to the library's new [Digital Repository](https://search.library.utdallas.edu/nde/collectionDiscovery), so the directory needs the new address. Two files in this project have the old one too: [`institutions.json`](../study-ledger/review/institutions.json), where a new address also needs a [new ID](../study-ledger/review/INSTITUTIONS.md), and the list of sources inside the Finder for University Repositories.
 14. **Six of our tools do not cover the whole repository that the directory lists.** The project owner decides whether a pass there counts.
     - Three use another source. For Boston College (007) the directory lists `ur.bc.edu`, which refused us, and we use the Law School's repository. For UMass Lowell (138) it lists RAD, whose search needs a sign-in, and we use the older Scholarship@UMass Lowell. For Drexel (022) it lists Drexel Research Discovery, and we search the library catalog, which has its own entry for each thesis.
     - Four cover theses only: Drexel (022) again, Rutgers (071), UT Dallas (089) and Tulane (095).
-15. **A second queue names five of the 29.** [QUEUE.md](../institutional-finders/QUEUE.md) approves products for Johns Hopkins (039), UC Berkeley (101), Princeton (067), Carnegie Mellon (013) and Cornell eCommons, which holds the records of Weill Cornell (183). Our tools read the same repositories. Release each under the product name in that queue, not as a second product.
+15. **A second queue names five of the 29.** [QUEUE.md](../institutional-finders/QUEUE.md) approves products for Johns Hopkins (039), UC Berkeley (101), Princeton (067), Carnegie Mellon (013) and Cornell eCommons, which holds the records of Weill Cornell (183). Our tools read the same repositories, so none of them should become a second product. Settle the names before a release:
+    - For Johns Hopkins, Princeton and Carnegie Mellon, the index Finders of item 5 already carry the names in that queue. The project owner decides whether our direct tools replace the index there. The queue says of a similar case, Caltech, that a direct one is "an adapter upgrade, not an additional product".
+    - Berkeley's name there, `finder-for-uc-berkeley-research-data`, is still free.
+    - Our tool for Weill Cornell covers only that college's part of eCommons, so it needs a name of its own. The tracker keeps ["Weill separate"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524) from Cornell too.
 16. **UT San Antonio (091) and UT Health San Antonio (093) merged** on [1 September 2025](https://news.uthscsa.edu/utsa-and-ut-health-san-antonio-complete-merger-to-become-the-university-of-texas-at-san-antonio/). Their repositories are still separate, so we kept both entries.
-17. **Another branch covers some of the same repositories.** `claude/optimistic-hamilton-aymvg2` has unreleased Node versions for East Carolina, Boston College, Maine and Tulane, without live checks. One of its tool names equals ours, `ecu_scholarship_direct`. Keep one of the two. We suggest the Python one, because the project is moving to Python. The branch also changes the existing index Finder for Lehigh (042): its results also link to Lehigh's own record page, where the index has the link.
+17. **Another branch covers some of the same repositories.** `claude/optimistic-hamilton-aymvg2` has unreleased Node versions for East Carolina, Maine and Tulane, without live checks. It has one for Boston College too, but that one reads Harvard Dataverse, which is on hold (item 11), so do not run it. One of its tool names equals ours, `ecu_scholarship_direct`. Keep one of the two. We suggest the Python one, because the project is moving to Python. The branch also changes the existing index Finder for Lehigh (042): its results also link to Lehigh's own record page, where the index has the link.
 
 ## Who can unblock what
 
@@ -60,7 +63,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the first live check | 109, 110 |
-| We | Run the live check again, because the tool has changed since | 013, 022, 095, 108 |
+| We | Run the live check again, because the tool has changed since | 013, 022, 108 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
@@ -121,7 +124,7 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; public page not confirmed |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
-| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup worked in an earlier version; present version not checked live |
+| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; public page not confirmed |
 | 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | Dryad data with a UC Berkeley author | On hold: refused |
 | 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup worked in an earlier version; present version not checked live |
 | 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Built, not checked live |

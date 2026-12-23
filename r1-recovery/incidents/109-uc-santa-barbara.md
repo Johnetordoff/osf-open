@@ -9,7 +9,7 @@
 
 ## Root cause
 
-The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, and proof that a record belongs to the campus. eScholarship's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
 
 Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
 
@@ -47,7 +47,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
-**Other sources.** The library also runs the Alexandria Digital Research Library, which holds theses since 2011. We found no confirmation that its search is open to programs.
+**Other sources.** The library also runs the Alexandria Digital Research Library, which holds theses since 2011. We found no confirmation that its search is open to programs. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)).
 
 ## Limits and permission
 

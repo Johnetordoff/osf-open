@@ -5,7 +5,7 @@
 ## What failed
 
 - **No request to this repository is on record.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
-- **21 December, 12:49 UTC: left for later.** The tracker says that the public source code "alone is not live API authorization", and that a new version of the repository is planned, "tentatively July 2027". Our searches did not confirm that date ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)).
+- **21 December, 12:49 UTC: left for later.** The tracker says that a new version of the repository is planned, "tentatively July 2027", and that the source code of Atlas "alone is not live API authorization" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)). Atlas is the library's separate interface for repository data. The code that we cite below is another program, Cerberus. Our searches did not confirm the date.
 
 ## Root cause
 

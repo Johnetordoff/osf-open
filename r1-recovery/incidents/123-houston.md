@@ -8,7 +8,7 @@
 
 ## Root cause
 
-As far as the records show, this repository was never tested. The hold covers twelve universities together and gives no reason for this one. It looks like a precaution for a group of DSpace repositories, but that is our reading. The Texas Digital Library, which hosts this site, also runs Baylor's repository and the Texas Data Repository. Both refused us, on 20 and 23 December. So a refusal here is possible.
+As far as the records show, this repository was never tested. The hold covers twelve universities together and gives no reason for this one. The tracker calls them its "Former 12 priority", so the project had meant to try them first. It allows no live attempts "while denied/challenged or throttled", so some of them may have refused or slowed requests before. Of the nine on our list, only Baylor's refusal is on record. The Texas Digital Library, which hosts this site, also runs Baylor's repository and the Texas Data Repository. Both refused us, on 20 and 23 December. So a refusal here is possible.
 
 Confidence: medium. To confirm: The owner's record of what led to the hold, or one permitted search.
 

@@ -49,7 +49,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** Dryad serves many universities. Every search carries this university's identifier. A lookup succeeds only if an author of the dataset carries it too. So a result means "a Berkeley author", not "deposited by Berkeley".
 
-**Other sources.** eScholarship holds Berkeley's articles and theses. It offers programs no title or full-text search, but our tool for the other UC campuses would fit it with one more entry in the settings. The Library Dataverse holds licensed data behind a sign-in, so it does not fit.
+**Other sources.** eScholarship holds Berkeley's articles and theses. It offers programs no title or full-text search, but our tool for the other UC campuses would fit it with one more entry in the settings. The Library Dataverse holds licensed data behind a sign-in, so it does not fit. The project's list for depositing also names the [Berkeley Law Scholarship Repository](https://lawcat.berkeley.edu/collection/Repository). We did not look at it. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)).
 
 ## Limits and permission
 
