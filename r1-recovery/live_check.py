@@ -129,7 +129,7 @@ class Network:
     def rest(self, seconds=0):
         """Rest the host of the last request for an hour or longer, here and for every Finder on this computer."""
         entry = self.run[-1]
-        entry["rest_until"] = max(entry.get("rest_until", ""), utc(self.now() + min(max(REST, seconds), 1e9)))
+        entry["rest_until"] = max(entry.get("rest_until", ""), utc(self.now() + min(max(REST, seconds + 1), 1e9)))
         finders.take_turn(entry["host"], rest_until=int(1000 * seconds_of(entry["rest_until"])))
 
     def __call__(self, url, deadline, method="GET", body=None, headers=None):
@@ -145,7 +145,9 @@ class Network:
         self.pause(host)
         started = time.monotonic()
         # The host rests until its answer is known, in case the run is cut off and the answer was a refusal.
-        entry = {"utc": utc(self.now()), "host": host, "method": method, "url": url, "status": None,
+        # A site can put the visitor's address into a page address, so those are saved without their query.
+        address = url.split("?")[0] if "html" in headers.get("Accept", "") else url
+        entry = {"utc": utc(self.now()), "host": host, "method": method, "url": address, "status": None,
                  "rest_until": utc(self.now() + REST)}
         if body:
             entry["body"] = body.decode()

@@ -920,7 +920,10 @@ class Acceptance(unittest.TestCase):
 
     def test_one_redirect_inside_the_site_is_followed(self):
         *replies, page = self.good()
-        self.assertTrue(self.run_check(*replies, (302, {"location": "/dataset/1"}, ""), page)["qualified"])
+        run = self.run_check(*replies, (302, {"location": "/dataset/1?ip=198.51.100.23"}, ""), page)
+        self.assertTrue(run["qualified"])
+        self.assertIn("?ip=198.51.100.23", self.requests[-1][1])
+        self.assertNotIn("198.51.100.23", json.dumps(run))  # A receipt is public.
         self.clock += 7200
         twice = [(302, {"location": "/dataset/%d" % n}, "") for n in (1, 2)]
         self.assertIn("answered HTTP 302", self.run_check(*replies, *twice)["stopped"])
@@ -933,8 +936,10 @@ class Acceptance(unittest.TestCase):
         self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, "TimeoutError:", False])
 
     def test_a_refusal_rests_the_host(self):
+        self.clock += 0.9  # Receipts keep whole seconds, and a rest must not end early for that.
         run = self.run_check((429, {"retry-after": "7200", "server": "example", "set-cookie": "x"}, ""))
         self.assertEqual([len(run["requests"]), run["qualified"]], [1, False])
+        self.assertGreaterEqual(live_check.seconds_of(run["requests"][0]["rest_until"]) - self.clock, 7200)
         self.assertEqual([run["requests"][0][k] for k in ("status", "headers")],
                          [429, {"retry-after": "7200", "server": "example"}])  # Who refused, without cookies.
         self.clock += 7000
