@@ -339,6 +339,8 @@ class Figshare:
     help = "An item number, item URL or DOI from this repository. A DOI ending in .v2 reads that version."
     origin = "https://api.figshare.com"
     client_key = "figshare"  # The shared client allows a POST only to Figshare's public search.
+    search_by = ("by words in the title. An item must have them all. Short and common words, and any after the eleventh, are "
+                 "left out")
     skipped = frozenset("and are but for into not such that the their then there these they this was will with".split())
 
     def __init__(self, campus):
@@ -370,11 +372,12 @@ class Figshare:
                       summary=clean(get(item, "description"), 1400) or None)
 
     async def search(self, ask, query, limit, page):
-        # Figshare reads a space as OR and allows ten operators. Ask for every word it indexes,
-        # or for the exact phrase when there are more.
-        text = words(query)
-        useful = [w for w in text.split() if len(w) > 2 and w not in self.skipped] or text.split()
-        body = core.to_json({"search_for": " AND ".join(useful) if len(useful) <= 10 else '"' + text + '"',
+        # Without a field name, a live search listed unrelated papers ahead of the item with both words in its title.
+        # Figshare reads a space as OR, takes an apostrophe for a quotation mark in its newer version, allows ten operators
+        # and does not index short and common words.
+        text = words(query).replace("'", " ").split()
+        useful = [w for w in text if len(w) > 2 and w not in self.skipped] or text
+        body = core.to_json({"search_for": " AND ".join(":title: " + w for w in useful[:11]),
                              "institution": self.institution, "page": page, "page_size": limit})
         return {"rows": rows_of(await ask(self.origin + "/v2/articles/search", "POST", body)), "parse": self.parse,
                 "total": None}  # Figshare does not report a total.

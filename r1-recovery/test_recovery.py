@@ -416,18 +416,19 @@ class Adapters(unittest.TestCase):
         s = Source("figshare", [article(), article(1111, "https://other.example.edu")], article(), article(), [])
         page = s.search("The tidal OR marsh of an estuary", limit=2, page=4)
         self.assertEqual(s.requests[0], ("POST", "https://api.figshare.com/v2/articles/search", {
-            "search_for": "tidal AND marsh AND estuary", "institution": 7, "page": 4, "page_size": 2}))
+            "search_for": ":title: tidal AND :title: marsh AND :title: estuary", "institution": 7, "page": 4, "page_size": 2}))
         self.assertEqual([page["count"], page["omittedCount"], page["reportedTotal"]], [1, 1, None])
         self.assertIsNone(self.confirmed(s, "https://hub.example.edu/articles/dataset/Tidal/7654321")["fileStatus"])
         self.assertEqual(self.confirmed(s, "10.1184/R1/7654321.v2")["id"], "7654321.v2")
         self.assertTrue(s.requests[-1][1].endswith("/v2/articles/7654321/versions/2"))
-        s.search("one two three four five six seven eight nine ten eleven")
-        self.assertEqual(s.requests[-1][2]["search_for"], '"one two three four five six seven eight nine ten eleven"')
+        s.search("one two three four five six seven eight nine ten eleven twelve")
+        self.assertEqual(s.requests[-1][2]["search_for"].count(" AND "), 10)  # Figshare allows no more.
+        self.assertTrue(s.requests[-1][2]["search_for"].endswith(" AND :title: ten AND :title: eleven"))
         s = Source("figshare", [], [])
-        s.search("one two three four five six seven eight nine ten")
-        self.assertEqual(s.requests[-1][2]["search_for"].count(" AND "), 9)
+        s.search("Zoé's marsh")
+        self.assertEqual(s.requests[-1][2]["search_for"], ":title: zoé AND :title: marsh")
         s.search("to be or not")  # Figshare indexes none of these words.
-        self.assertEqual(s.requests[-1][2]["search_for"], "to AND be AND or AND not")
+        self.assertEqual(s.requests[-1][2]["search_for"], ":title: to AND :title: be AND :title: or AND :title: not")
         for flag in ("embargoed", "confidential"):
             found = self.confirmed(Source("figshare", article(**{"is_" + flag: True})),
                                    "https://hub.example.edu/articles/Tidal/7654321/2")
