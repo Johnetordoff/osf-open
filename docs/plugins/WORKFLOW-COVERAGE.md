@@ -1,6 +1,6 @@
 # Research workflow coverage
 
-The 1.1.0 development candidate includes six local Finders and the expanded OSF review skill. On Node 24 and Python 3.12, all 164 workflow checks and 29 unit and regression tests passed. The expanded suite made 36 simulated requests, the same number as the earlier 140-check suite. These figures measure request counts in fixtures only. Live provider and native client qualification remain open.
+Version 1.1.1 includes six local Finders and the expanded OSF review skill. On Node 24 and Python 3.12, all 164 workflow checks and 29 unit and regression tests passed. The expanded suite made 36 simulated requests, the same number as the earlier 140-check suite. These figures measure request counts in fixtures only. Live provider and native client qualification remain open.
 
 | Plugin | Core documented paths | Added research path | Offline verification |
 | --- | --- | --- | --- |

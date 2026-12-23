@@ -59,6 +59,6 @@ await serveRepository({
   name: 'Dryad',
   idHelp: 'A Dryad dataset DOI, with or without a doi: or https://doi.org/ prefix.',
   origin: 'https://datadryad.org',
-  interval: 2100,
+  interval: 2200, // Dryad allows 30 anonymous requests a minute, including the initial pair.
   normalize, search, record
 });

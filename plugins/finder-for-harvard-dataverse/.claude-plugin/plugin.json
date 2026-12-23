@@ -1,6 +1,6 @@
 {
   "name": "finder-for-harvard-dataverse",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
   "author": {
     "name": "John Tordoff"
@@ -20,5 +20,11 @@
     "published dataset",
     "data access",
     "terms of use"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "dataverse.harvard.edu"
+    ]
+  }
 }

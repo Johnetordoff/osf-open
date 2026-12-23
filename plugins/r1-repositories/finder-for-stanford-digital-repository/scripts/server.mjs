@@ -23,16 +23,16 @@ const scope=directory?{source:{type:"string",minLength:1,maxLength:200,descripti
 // Explicit Google-only mode for individual profiles; preserve canonical MCP names elsewhere.
 const compact=!directory && process.argv.slice(2).includes("--antigravity-tool-aliases");
 const prefix=directory?"university":compact?"repo":meta.name.slice(11).replaceAll("-","_");
-function tool(name,description,properties,required,remote=true) {
-  return {name,description,inputSchema:{type:"object",additionalProperties:false,properties,required},
+function tool(name,title,description,properties,required,remote=true) {
+  return {name,title,description,inputSchema:{type:"object",additionalProperties:false,properties,required},
     annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:remote}};
 }
 const tools=[
-  ...(directory?[tool("find_repositories","Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. Check institution, country and coverage before choosing.",
+  ...(directory?[tool("find_repositories","Find a repository","Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. Check institution, country and coverage before choosing.",
     {query:directoryQuery,country:{type:"string",pattern:"^[a-zA-Z]{2}$"},page:{type:"integer",minimum:1,maximum:5000,default:1}},["query"],false)]:[]),
-  tool(prefix+"_search","Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
+  tool(prefix+"_search","Search a repository","Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
     {...scope,query,limit},[...Object.keys(scope),"query"]),
-  tool(prefix+"_record","Check one exact ID from a search against the same repository. Cite the returned record link.",
+  tool(prefix+"_record","Check a repository record","Check one exact ID from a search against the same repository. Cite the returned record link.",
     {...scope,id:{type:"string",minLength:1,maxLength:240}},[...Object.keys(scope),"id"])
 ];
 const failure={

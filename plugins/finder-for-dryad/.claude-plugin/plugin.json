@@ -1,6 +1,6 @@
 {
   "name": "finder-for-dryad",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
   "author": {
     "name": "John Tordoff"
@@ -19,5 +19,11 @@
     "data availability",
     "dataset citation",
     "research data repository"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "datadryad.org"
+    ]
+  }
 }
