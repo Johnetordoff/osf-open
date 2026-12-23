@@ -61,15 +61,12 @@ python3 -B scripts/check_finders.py
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 
-# The shared JavaScript modules still serve the R1 build below.
-node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
-
 # Validate the local university directory and isolated per-repository candidates.
 python3 -B -m unittest discover -s university -p "test_*.py"
 python3 -B university/check.py
 
 # One affiliation Finder per R1 campus: all 187 offline, no provider calls.
-node --test r1/finders.test.mjs
+python3 -B -m unittest discover -s r1
 
 # European localization candidates: no provider calls in CI.
 python3 -B european-finders/test_runtime.py
