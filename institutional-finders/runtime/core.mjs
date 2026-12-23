@@ -15,6 +15,21 @@ function clean(value, max = 300) {
   return text.slice(0, max).replace(/[\ud800-\udbff]$/, '');
 }
 
+// Return names exactly as the repository supplies them: no trimming, reordering or role parsing.
+// A name that is unsafe to repeat is left out and counted, never rewritten.
+function exactNames(values) {
+  if (!Array.isArray(values)) return {authors:[], authorCount:null};
+  const safe = values.filter(v => typeof v === 'string' && v.trim() && v.length <= 500 &&
+    !controls.test(v) && !sensitive.test(v));
+  return {authors:safe.slice(0, 100), authorCount:values.length};
+}
+// Keywords only, so user text cannot act as a provider's search operators.
+function keywords(query) {
+  const words = query.match(/[\p{L}\p{M}\p{N}]+/gu);
+  if (!words) throw new Error('invalid');
+  return words.join(' ').toLowerCase();
+}
+
 async function boundedJSON(response, limit) {
   if (Number(response.headers.get('content-length')) > limit) {
     await response.body?.cancel().catch(() => {});
@@ -100,6 +115,7 @@ const failure=code=>({isError:true,content:[{type:"text",text:({
   offline:"The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
   format:"The repository did not return readable JSON. Try later.",
   busy:"Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.",
+  unconfigured:"This Finder is not connected yet. The repository's public search settings have not been confirmed, so no request was sent. This is not an empty result.",
   invalid:"Use public keywords, a limit of 1–10 and page 1–25 for search. For one record use only its id. "+provider.idHelp,
   unavailable:"A public record could not be confirmed. Check its identifier and publication status in "+provider.name+".",
   schema:"The repository response could not be verified. Check the original record before citing.",

@@ -12,7 +12,7 @@ globalThis.fetch = async (input, options) => {
   const yale = u.origin === 'https://dataverse.yale.edu', ucla = u.origin === 'https://dataverse.ucla.edu';
   const id = yale ? '10.60600/YU/TEST01' : '10.25346/S6/TEST01';
   const title = 'Synthetic institutional citation';
-  const query = u.searchParams.get('q');
+  const query = u.searchParams.get('q') ?? u.searchParams.get('query');
   if (query === 'limit fixture') return new Response(null, {status:429, headers:{'Retry-After':'90'}});
   if (query === 'offline fixture') return new Response(null, {status:404});
   if (query === 'redirect fixture') return new Response(null, {status:302, headers:{Location:'https://example.invalid/'}});
@@ -64,6 +64,26 @@ globalThis.fetch = async (input, options) => {
       return Response.json({...row,id:'wrong-scope',pids:{doi:{identifier:other+'/fixture'}}});
     }
     if (u.pathname === '/api/records/draft-test1') return Response.json({...row,id:'draft-test1',is_published:false});
+  }
+  if (u.origin === 'https://thescholarship.ecu.edu') {
+    const p = u.searchParams, value = (...names) => names.map((value, place) => ({value, place}));
+    const uuid = n => '00000000-0000-4000-8000-00000000000' + n;
+    const item = {type:'item', uuid:uuid(1), handle:'10342/101', inArchive:true, discoverable:true, withdrawn:false,
+      metadata:{'dc.title':value(title), 'dc.contributor.author':value('Example, Ada B.', 'van Sample, C.'),
+        'dc.contributor.advisor':value('never-return'), 'dc.date.issued':value('2026-01')}};
+    const next = {...item, uuid:uuid(2), handle:'10342/102', metadata:{'dc.title':value('Second citation')}};
+    if (u.pathname === '/server/api/discover/search/objects') {
+      if (p.get('dsoType') !== 'item' || /[^\p{L}\p{N} ]/u.test(query)) throw Error('unsafe scope');
+      const hidden = {...item, uuid:uuid(3), withdrawn:true, metadata:{'dc.title':value('never-return')}};
+      const found = rows(item, next, hidden, p.get('page') === '1');
+      return Response.json({_embedded:{searchResult:{page:{totalElements:found.length ? 8 : 0},
+        ...(found.length && {_embedded:{objects:found.map(indexableObject => ({_embedded:{indexableObject}}))}})}}});
+    }
+    const wanted = u.pathname.match(/^\/server\/api\/core\/items\/(.+)$/)?.[1];
+    if (wanted === uuid(4)) return Response.json({...item, uuid:wanted, handle:'99999/1'});
+    if (wanted === uuid(5)) return Response.json({...item, uuid:wanted, withdrawn:true, metadata:{}});
+    if (wanted === uuid(6)) return new Response(null, {status:401});
+    if (wanted) return Response.json(item);
   }
   throw Error('unexpected provider request');
 };

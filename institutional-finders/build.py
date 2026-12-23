@@ -7,19 +7,23 @@ import argparse
 ROOT = Path(__file__).resolve().parent
 FOOTER = json.loads((ROOT.parent / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
 PROFILES = json.loads((ROOT / "profiles.json").read_text())
+# Offline-tested adapters whose provider has not passed a live check. Never built by default.
+UNQUALIFIED = json.loads((ROOT / "unqualified.json").read_text())
+KINDS = ("dataverse", "invenio", "dspace")
+ORIGIN = r"https://[a-z0-9.-]+\.edu"
 
-def build(output):
+def build(output, profiles=PROFILES):
     output = Path(output)
-    for key, profile in PROFILES.items():
+    for key, profile in profiles.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key) or profile["slug"] != "finder-for-" + key:
             raise ValueError("Invalid institutional product ID")
-        if profile["key"] != key.replace("-", "_") or profile["kind"] not in ("dataverse", "invenio"):
+        if profile["key"] != key.replace("-", "_") or profile["kind"] not in KINDS:
             raise ValueError("Unknown adapter or incorrect tool namespace")
-        if not re.fullmatch(r"https://[a-z0-9.-]+\.edu", profile["origin"]):
+        if not re.fullmatch(ORIGIN, profile["origin"]):
             raise ValueError("Expected an institutional HTTPS origin")
         if (output / profile["slug"]).exists():
             raise FileExistsError(output / profile["slug"])
-    for key, profile in PROFILES.items():
+    for key, profile in profiles.items():
         slug = profile["slug"]
         dest = output / slug
         (dest / "scripts").mkdir(parents=True)
@@ -61,9 +65,11 @@ Run locally with Node 22+ using `node scripts/server.mjs`. Live repository and n
 
 {FOOTER}
 """)
-    return len(PROFILES)
+    return len(profiles)
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    print(f"Built {build(parser.parse_args().output)} separate development directories.")
+    parser.add_argument("--unqualified",action="store_true",help="Build only the candidates still awaiting a live check")
+    args=parser.parse_args()
+    print(f"Built {build(args.output, UNQUALIFIED if args.unqualified else PROFILES)} separate development directories.")

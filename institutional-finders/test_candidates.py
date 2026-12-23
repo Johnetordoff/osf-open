@@ -1,6 +1,6 @@
-import json, re, subprocess, tempfile, unittest
+import copy, json, re, subprocess, tempfile, unittest
 from pathlib import Path
-from build import ROOT, PROFILES, build
+from build import ROOT, PROFILES, UNQUALIFIED, build
 
 def rpc(i,method,**params):
     return json.dumps(dict(jsonrpc="2.0",id=i,method=method,params=params))+"\n"
@@ -143,6 +143,99 @@ class Candidates(unittest.TestCase):
                 self.assertTrue(all(r["isError"] for r in rows))
                 for row, phrase in zip(rows, ("maintenance", "not available right now", "size limit", "readable JSON", "cooldown", "cooldown"), strict=True):
                     self.assertIn(phrase, row["content"][0]["text"])
+
+
+def uuid(n):
+    return f"00000000-0000-4000-8000-{n:012}"
+
+
+# own record, its source link, its exact authors, then lookups that must be refused after one request.
+EXPECTED = {
+    "ecu-scholarship-direct": (uuid(1), "https://hdl.handle.net/10342/101", ["Example, Ada B.", "van Sample, C."],
+                               [uuid(4), uuid(5), uuid(6), uuid(9)]),
+}
+
+
+class Unqualified(unittest.TestCase):
+    """Adapters awaiting a live check. Every response here is a synthetic fixture."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.profiles = copy.deepcopy(UNQUALIFIED)
+        build(cls.tmp.name, cls.profiles)
+
+    def run_calls(self, key, calls, requests, folder=None):
+        p = self.profiles[key]
+        lines = "".join(rpc(i, "tools/call", name=p["key"] + "_" + op, arguments=args) for i, (op, args) in enumerate(calls))
+        run = subprocess.run(["node", "--import", str(ROOT / "fixture.mjs"), "scripts/server.mjs"],
+                             cwd=Path(folder or self.tmp.name) / p["slug"], input=lines, text=True, capture_output=True,
+                             timeout=12, check=True)
+        self.assertEqual(run.stderr.strip(), f"fixture_requests={requests}")
+        for marker in ("never-return", "secret.example"):
+            self.assertNotIn(marker, run.stdout)
+        return [json.loads(line)["result"] for line in run.stdout.splitlines()]
+
+    def test_not_built_or_listed_by_default(self):
+        self.assertEqual(set(EXPECTED), set(UNQUALIFIED))
+        self.assertFalse(set(UNQUALIFIED) & set(PROFILES))
+        for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "analytics/finder_cases/local.json"):
+            listing = (ROOT.parent / path)
+            for p in UNQUALIFIED.values():
+                self.assertTrue(p["blocker"])
+                if listing.exists():
+                    self.assertNotIn(p["slug"] + '"', listing.read_text(encoding="utf-8"))
+
+    def test_search_then_exact_record(self):
+        for key, (own, url, authors, refused) in EXPECTED.items():
+            with self.subTest(profile=key):
+                calls = [("search", dict(query="climate AND (soil:*)", limit=1)), ("record", dict(id=own))]
+                calls += [("record", dict(id=i)) for i in refused]
+                search, record, *others = self.run_calls(key, calls, len(calls))
+                row = search["structuredContent"]["records"][0]
+                self.assertEqual(row["id"], own)
+                self.assertEqual(row["title"], "Synthetic institutional citation")
+                self.assertEqual(row["url"], url)
+                self.assertEqual(row["authors"], authors)
+                self.assertEqual(row["authorCount"], len(authors))
+                self.assertEqual(record["structuredContent"]["record"], row)
+                self.assertTrue(all(r["isError"] for r in others))
+
+    def test_empty_partial_and_missing_authors(self):
+        for key in EXPECTED:
+            with self.subTest(profile=key):
+                calls = [("search", dict(query=q, page=n, limit=4)) for q, n in
+                         (("empty fixture", 1), ("invalid fixture", 1), ("climate", 2))]
+                empty, invalid, second = self.run_calls(key, calls, 3)
+                self.assertEqual(empty["structuredContent"]["records"], [])
+                self.assertFalse(empty["structuredContent"]["hasMore"])
+                self.assertTrue(invalid["isError"])
+                second = second["structuredContent"]
+                self.assertEqual((second["count"], second["omittedCount"]), (1, 3))
+                self.assertEqual(second["records"][0]["title"], "Second citation")
+                # A repository that lists no author is unknown, not zero, and is never guessed.
+                self.assertEqual(second["records"][0]["authors"], [])
+                self.assertIsNone(second["records"][0]["authorCount"])
+
+    def test_provider_errors_stop_and_explain(self):
+        for key in EXPECTED:
+            with self.subTest(profile=key):
+                calls = [("search", {"query": q + " fixture"}) for q in
+                         ("redirect", "offline", "huge", "unreadable", "limit", "climate")]
+                rows = self.run_calls(key, calls, 5)
+                for row, phrase in zip(rows, ("maintenance", "not available right now", "size limit", "readable JSON",
+                                              "cooldown", "cooldown"), strict=True):
+                    self.assertTrue(row["isError"])
+                    self.assertIn(phrase, row["content"][0]["text"])
+
+    def test_unsafe_input_sends_nothing(self):
+        for key in EXPECTED:
+            with self.subTest(profile=key):
+                calls = [("search", {"query": q}) for q in
+                         ("api_key: secret.example", "test@secret.example", "https://secret.example", "***", "x" * 161)]
+                calls += [("record", {"id": i}) for i in ("https://secret.example/private", "../../admin", "10.9999/OTHER/1", "1")]
+                self.assertTrue(all(r["isError"] for r in self.run_calls(key, calls, 0)))
 
 
 if __name__ == "__main__":

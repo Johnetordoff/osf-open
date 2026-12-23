@@ -1,0 +1,15 @@
+{
+  "ecu-scholarship-direct": {
+    "key": "ecu_scholarship_direct",
+    "name": "The ScholarShip at East Carolina University",
+    "origin": "https://thescholarship.ecu.edu",
+    "prefix": "10342",
+    "kind": "dspace",
+    "example": "an item ID returned by search",
+    "evidence": "https://thescholarship.ecu.edu/",
+    "slug": "finder-for-ecu-scholarship-direct",
+    "title": "Finder for The ScholarShip",
+    "idHelp": "An item UUID returned by a ScholarShip search.",
+    "blocker": "No live check. Issue 104 holds campus 024 after earlier provider denials."
+  }
+}
