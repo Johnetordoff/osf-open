@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "finder-for-columbia-academic-commons": {
-      "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/columbia-academic-commons/mcp"
-    }
-  }
-}

@@ -25,7 +25,6 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`finder-for-analyze-boston`](../../plugins/claude/finder-for-analyze-boston/README.md) | Search City of Boston open datasets and check an exact record. Public metadata with source links. |
 | [`finder-for-ans-malacology`](../../plugins/claude/finder-for-ans-malacology/README.md) | Search mollusk specimen records from the Academy of Natural Sciences in GBIF and check an exact record. Public metadata with source links. |
 | [`finder-for-cambridge-open-data`](../../plugins/claude/finder-for-cambridge-open-data/README.md) | Search City of Cambridge, Massachusetts open datasets and check an exact record. Public metadata with source links. |
-| [`finder-for-columbia-academic-commons`](../../plugins/claude/finder-for-columbia-academic-commons/README.md) | Search Columbia Academic Commons works by DataCite DOI and check an exact record. Public metadata with source links. |
 | [`finder-for-connecticut-open-data`](../../plugins/claude/finder-for-connecticut-open-data/README.md) | Search State of Connecticut open datasets and check an exact record. Public metadata with source links. |
 | [`finder-for-dandi`](../../plugins/claude/finder-for-dandi/README.md) | Search published neuroscience datasets in the DANDI Archive and check an exact record. Public metadata with source links. |
 | [`finder-for-delaware-open-data`](../../plugins/claude/finder-for-delaware-open-data/README.md) | Search State of Delaware open datasets and check an exact record. Public metadata with source links. |

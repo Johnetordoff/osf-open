@@ -108,18 +108,6 @@
   "note": "Results stay within this one source. Report the record type and any access note exactly as returned."
  },
  {
-  "name": "finder-for-columbia-academic-commons",
-  "title": "Finder for Columbia Academic Commons",
-  "description": "Search Columbia Academic Commons works by DataCite DOI and check an exact record. Public metadata with source links.",
-  "version": "1.0.0",
-  "family": "regional",
-  "url": "https://regional-research-finders.johnetordoff.chatgpt.site/columbia-academic-commons/mcp",
-  "search": "search",
-  "lookup": "lookup",
-  "example": "climate",
-  "note": "Results stay within this one source. Report the record type and any access note exactly as returned."
- },
- {
   "name": "finder-for-connecticut-open-data",
   "title": "Finder for Connecticut Open Data",
   "description": "Search State of Connecticut open datasets and check an exact record. Public metadata with source links.",

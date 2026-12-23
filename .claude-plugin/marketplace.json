@@ -1306,12 +1306,6 @@
       "version": "1.0.0"
     },
     {
-      "name": "finder-for-columbia-academic-commons",
-      "source": "./plugins/claude/finder-for-columbia-academic-commons",
-      "description": "Search Columbia Academic Commons works by DataCite DOI and check an exact record. Public metadata with source links.",
-      "version": "1.0.0"
-    },
-    {
       "name": "finder-for-connecticut-open-data",
       "source": "./plugins/claude/finder-for-connecticut-open-data",
       "description": "Search State of Connecticut open datasets and check an exact record. Public metadata with source links.",
