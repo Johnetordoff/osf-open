@@ -2,7 +2,7 @@
   "mcpServers": {
     "scientific-paper-translator": {
       "type": "http",
-      "url": "https://scientific-paper-translator.johnetordoff.chatgpt.site/public/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/scientific-paper-translator/mcp/claude-code"
     }
   }
 }

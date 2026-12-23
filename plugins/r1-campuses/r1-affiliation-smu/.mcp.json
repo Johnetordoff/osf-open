@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-075": {
       "type": "http",
-      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/075/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/r1-affiliation-smu/mcp/claude-code"
     }
   }
 }
