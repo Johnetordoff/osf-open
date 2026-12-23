@@ -66,7 +66,7 @@ globalThis.fetch = async (input, options) => {
     }
     if (u.pathname === '/api/records/draft-test1') return Response.json({...row,id:'draft-test1',is_published:false});
   }
-  if (u.origin === 'https://maine.primo.exlibrisgroup.com') {
+  if (['https://maine.primo.exlibrisgroup.com', 'https://library.search.tulane.edu'].includes(u.origin)) {
     const p = u.searchParams, id = n => 'alma99000000000000' + n;
     if (!p.get('vid') || p.get('tab') !== 'FIXTURE_TAB' || p.get('scope') !== 'FIXTURE_SCOPE') throw Error('unsafe scope');
     const doc = (n, display, category = 'Alma-D') => ({delivery:{deliveryCategory:[category]},

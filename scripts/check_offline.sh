@@ -51,6 +51,7 @@ node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
 
 # Include locally generated institutional profiles and every science adapter.
 python3 -B -m unittest discover -s institutional-finders -p test_candidates.py
+node --test institutional-finders/mods.test.mjs
 node --test addons/science-finders/*.test.mjs
 python3 -B scripts/check_finder_collection.py --minimum 50
 

@@ -40,5 +40,20 @@
     "title": "Finder for UMaine Specto",
     "idHelp": "An ID beginning alma returned by a Specto search.",
     "blocker": "The tab and scope values of the DigCol view are unknown, so no request can be sent. The view may also hold other University of Maine System campuses. Journals are deferred."
+  },
+  "tulane-digital-collections": {
+    "key": "tulane_digital_collections",
+    "name": "Tulane University Digital Collections",
+    "origin": "https://library.search.tulane.edu",
+    "vid": "01TUL_INST:Tulane",
+    "tab": null,
+    "scope": null,
+    "kind": "primo",
+    "example": "an item ID returned by search",
+    "evidence": "https://library.search.tulane.edu/discovery/collectionDiscovery?vid=01TUL_INST%3ATulane",
+    "slug": "finder-for-tulane-digital-collections",
+    "title": "Finder for Tulane Collections",
+    "idHelp": "An ID beginning alma returned by a Tulane Digital Collections search.",
+    "blocker": "The tab and scope values for Digital Collections are unknown, so no request can be sent. runtime/mods.mjs reads MODS records, but the address of the Staff View XML is not confirmed, so it is not connected."
   }
 }

@@ -161,6 +161,9 @@ EXPECTED = {
     "umaine-specto": ("alma990000000000001",
                       "https://maine.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990000000000001&vid=01MAINE_INST%3ADigCol",
                       ["Example, Ada B., author."], ["alma990000000000003", "alma990000000000009"]),
+    "tulane-digital-collections": ("alma990000000000001",
+                      "https://library.search.tulane.edu/discovery/fulldisplay?docid=alma990000000000001&vid=01TUL_INST%3ATulane",
+                      ["Example, Ada B., author."], ["alma990000000000003", "alma990000000000009"]),
 }
 
 
