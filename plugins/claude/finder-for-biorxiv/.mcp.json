@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-biorxiv": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-biorxiv/mcp/claude-code"
+      "url": "https://biorxiv-finder.johnetordoff.chatgpt.site/api/mcp"
     }
   }
 }

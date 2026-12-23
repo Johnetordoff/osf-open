@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-harvard-mcz": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-harvard-mcz/mcp/claude-code"
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/harvard-mcz/mcp"
     }
   }
 }

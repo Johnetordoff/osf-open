@@ -2,7 +2,7 @@
   "mcpServers": {
     "american-research": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/american-research/mcp/claude-code"
+      "url": "https://american-research.johnetordoff.chatgpt.site/public/mcp"
     }
   }
 }

@@ -16,11 +16,7 @@ const frameworkImport='import {frameworkCron, runFrameworkGroup} from "./framewo
 if(collector.split(frameworkImport).length!==2)throw Error("Framework checks insertion point missing");
 const checksImport='import {runRegistryChecks, readRegistryChecks} from "./checks.mjs";';
 if(collector.split(checksImport).length!==2)throw Error("Collector status module insertion point missing");
-const routesImport='import {finderRoutes} from "./finder-routes.mjs";';
-if(collector.split(routesImport).length!==2)throw Error("Finder route table insertion point missing");
-const routes=await read("analytics/finder-routes.mjs");
 const c=collector.replace(marker,"export default makeHandler(localDispatch);")
-  .replace(routesImport,()=>routes.replace(/^export /gm,""))
   .replace(frameworkImport,()=>framework.replace(/^export /gm,""))
   .replace(checksImport,()=>checks.replace(/^export /gm,""));
 const bundle=`${gate.replace(/^export /gm,"")}
@@ -41,9 +37,7 @@ return {dispatch, spendsBudget};
 })();
 let start=0,count=0;
 function capacity(){const t=Date.now();if(t-start>=60000){start=t;count=0;}return ++count<=15;}
-async function localDispatch(target,options,env){
-  // Study Ledger runs in-process. Allowlisted Finder routes go to their hosted Site.
-  if(target!=="https://study-ledger-research.pages.dev/mcp")return fetch(target,options);
+async function localDispatch(_,options,env){
   const msg=JSON.parse(options.body);
   const actual=rpcDispatch.spendsBudget(msg);
   if(actual&&!capacity())return Response.json({error:"Research lookup capacity reached"},{status:429,headers:{"retry-after":"60"}});
