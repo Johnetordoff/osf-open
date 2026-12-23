@@ -88,10 +88,10 @@ Use university_search with that source and public keywords. Use university_recor
     approved = json.loads(registry.read_text(encoding="utf-8"))["approved"] if registry.exists() else {}
     if name in approved:
         for icon in ("icon.png", "icon-dark.png"):
-            source = brand / name / icon
-            if hashlib.sha256(source.read_bytes()).hexdigest() != approved[name][icon]:
+            artwork = brand / name / icon
+            if hashlib.sha256(artwork.read_bytes()).hexdigest() != approved[name][icon]:
                 raise ValueError(f"Invalid reviewed branding for {name}: {icon}")
-            write(root / "assets" / icon, source.read_bytes())
+            write(root / "assets" / icon, artwork.read_bytes())
     else:
         print(f"DRAFT ONLY: {name} needs reviewed 50/50 owl art before release")
     write(root/"plugin.json",{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",**meta,

@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-harvard-dash",
+  "version": "0.1.0",
+  "description": "Search Digital Access to Scholarship at Harvard (DASH) at Harvard University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "Digital Access to Scholarship at Harvard (DASH)",
+    "Harvard University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

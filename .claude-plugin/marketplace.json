@@ -70,6 +70,1188 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-r1-universities",
+      "source": "./plugins/r1-universities",
+      "description": "Find DataCite records linked to the 187 universities on the 2025 R1 roster by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.1"
+    },
+    {
+      "name": "finder-for-caltechdata",
+      "source": "./plugins/r1-repositories/finder-for-caltechdata",
+      "description": "Search CaltechDATA at California Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-columbia-academic-commons",
+      "source": "./plugins/r1-repositories/finder-for-columbia-academic-commons",
+      "description": "Search Columbia Academic Commons at Columbia University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-harvard-dash",
+      "source": "./plugins/r1-repositories/finder-for-harvard-dash",
+      "description": "Search Digital Access to Scholarship at Harvard (DASH) at Harvard University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-mit-dspace",
+      "source": "./plugins/r1-repositories/finder-for-mit-dspace",
+      "description": "Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-nyu-ultraviolet",
+      "source": "./plugins/r1-repositories/finder-for-nyu-ultraviolet",
+      "description": "Search NYU UltraViolet at New York University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-penn-scholarlycommons",
+      "source": "./plugins/r1-repositories/finder-for-penn-scholarlycommons",
+      "description": "Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-penn-state-scholarsphere",
+      "source": "./plugins/r1-repositories/finder-for-penn-state-scholarsphere",
+      "description": "Search ScholarSphere at Pennsylvania State University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-stanford-digital-repository",
+      "source": "./plugins/r1-repositories/finder-for-stanford-digital-repository",
+      "description": "Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-temple-scholarshare",
+      "source": "./plugins/r1-repositories/finder-for-temple-scholarshare",
+      "description": "Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-r1-baylor-medicine",
+      "source": "./plugins/r1-campuses/finder-for-r1-baylor-medicine",
+      "description": "Find DataCite records linked to Baylor College of Medicine by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-baylor-university",
+      "source": "./plugins/r1-campuses/finder-for-r1-baylor-university",
+      "description": "Find DataCite records linked to Baylor University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-boston-college",
+      "source": "./plugins/r1-campuses/finder-for-r1-boston-college",
+      "description": "Find DataCite records linked to Boston College by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-carnegie-mellon",
+      "source": "./plugins/r1-campuses/finder-for-r1-carnegie-mellon",
+      "description": "Find DataCite records linked to Carnegie Mellon University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-cornell",
+      "source": "./plugins/r1-campuses/finder-for-r1-cornell",
+      "description": "Find DataCite records linked to Cornell University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-drexel",
+      "source": "./plugins/r1-campuses/finder-for-r1-drexel",
+      "description": "Find DataCite records linked to Drexel University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-east-carolina",
+      "source": "./plugins/r1-campuses/finder-for-r1-east-carolina",
+      "description": "Find DataCite records linked to East Carolina University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-emory",
+      "source": "./plugins/r1-campuses/finder-for-r1-emory",
+      "description": "Find DataCite records linked to Emory University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-florida-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-florida-state",
+      "description": "Find DataCite records linked to Florida State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-george-washington",
+      "source": "./plugins/r1-campuses/finder-for-r1-george-washington",
+      "description": "Find DataCite records linked to George Washington University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-georgetown",
+      "source": "./plugins/r1-campuses/finder-for-r1-georgetown",
+      "description": "Find DataCite records linked to Georgetown University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-iu-indianapolis",
+      "source": "./plugins/r1-campuses/finder-for-r1-iu-indianapolis",
+      "description": "Find DataCite records linked to Indiana University-Purdue University-Indianapolis by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-johns-hopkins",
+      "source": "./plugins/r1-campuses/finder-for-r1-johns-hopkins",
+      "description": "Find DataCite records linked to Johns Hopkins University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-kent-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-kent-state",
+      "description": "Find DataCite records linked to Kent State University at Kent by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-lehigh",
+      "source": "./plugins/r1-campuses/finder-for-r1-lehigh",
+      "description": "Find DataCite records linked to Lehigh University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-missouri-s-and-t",
+      "source": "./plugins/r1-campuses/finder-for-r1-missouri-s-and-t",
+      "description": "Find DataCite records linked to Missouri University of Science and Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-mizzou",
+      "source": "./plugins/r1-campuses/finder-for-r1-mizzou",
+      "description": "Find DataCite records linked to University of Missouri-Columbia by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-montana-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-montana-state",
+      "description": "Find DataCite records linked to Montana State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-nc-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-nc-state",
+      "description": "Find DataCite records linked to North Carolina State University at Raleigh by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-northeastern",
+      "source": "./plugins/r1-campuses/finder-for-r1-northeastern",
+      "description": "Find DataCite records linked to Northeastern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-ohio-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-ohio-state",
+      "description": "Find DataCite records linked to Ohio State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-penn-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-penn-state",
+      "description": "Find DataCite records linked to Pennsylvania State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-princeton",
+      "source": "./plugins/r1-campuses/finder-for-r1-princeton",
+      "description": "Find DataCite records linked to Princeton University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-rutgers",
+      "source": "./plugins/r1-campuses/finder-for-r1-rutgers",
+      "description": "Find DataCite records linked to Rutgers University-New Brunswick by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-texas-a-and-m",
+      "source": "./plugins/r1-campuses/finder-for-r1-texas-a-and-m",
+      "description": "Find DataCite records linked to Texas A&M University-College Station by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-texas-tech",
+      "source": "./plugins/r1-campuses/finder-for-r1-texas-tech",
+      "description": "Find DataCite records linked to Texas Tech University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-tufts",
+      "source": "./plugins/r1-campuses/finder-for-r1-tufts",
+      "description": "Find DataCite records linked to Tufts University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-tulane",
+      "source": "./plugins/r1-campuses/finder-for-r1-tulane",
+      "description": "Find DataCite records linked to Tulane University of Louisiana by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-florida",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-florida",
+      "description": "Find DataCite records linked to University of Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-georgia",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-georgia",
+      "description": "Find DataCite records linked to University of Georgia by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-houston",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-houston",
+      "description": "Find DataCite records linked to University of Houston by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-maine",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-maine",
+      "description": "Find DataCite records linked to University of Maine by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-michigan",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-michigan",
+      "description": "Find DataCite records linked to University of Michigan-Ann Arbor by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-minnesota",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-minnesota",
+      "description": "Find DataCite records linked to University of Minnesota-Twin Cities by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-north-dakota",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-north-dakota",
+      "description": "Find DataCite records linked to University of North Dakota by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-oklahoma",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-oklahoma",
+      "description": "Find DataCite records linked to University of Oklahoma-Norman Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-rhode-island",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-rhode-island",
+      "description": "Find DataCite records linked to University of Rhode Island by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-south-florida",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-south-florida",
+      "description": "Find DataCite records linked to University of South Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-u-virginia",
+      "source": "./plugins/r1-campuses/finder-for-r1-u-virginia",
+      "description": "Find DataCite records linked to University of Virginia-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-uc-berkeley",
+      "source": "./plugins/r1-campuses/finder-for-r1-uc-berkeley",
+      "description": "Find DataCite records linked to University of California-Berkeley by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-uc-san-francisco",
+      "source": "./plugins/r1-campuses/finder-for-r1-uc-san-francisco",
+      "description": "Find DataCite records linked to University of California-San Francisco by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-uc-santa-barbara",
+      "source": "./plugins/r1-campuses/finder-for-r1-uc-santa-barbara",
+      "description": "Find DataCite records linked to University of California-Santa Barbara by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-uc-santa-cruz",
+      "source": "./plugins/r1-campuses/finder-for-r1-uc-santa-cruz",
+      "description": "Find DataCite records linked to University of California-Santa Cruz by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-umass-lowell",
+      "source": "./plugins/r1-campuses/finder-for-r1-umass-lowell",
+      "description": "Find DataCite records linked to University of Massachusetts-Lowell by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-umbc",
+      "source": "./plugins/r1-campuses/finder-for-r1-umbc",
+      "description": "Find DataCite records linked to University of Maryland-Baltimore County by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-umkc",
+      "source": "./plugins/r1-campuses/finder-for-r1-umkc",
+      "description": "Find DataCite records linked to University of Missouri-Kansas City by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-university-at-buffalo",
+      "source": "./plugins/r1-campuses/finder-for-r1-university-at-buffalo",
+      "description": "Find DataCite records linked to University at Buffalo by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-unmc",
+      "source": "./plugins/r1-campuses/finder-for-r1-unmc",
+      "description": "Find DataCite records linked to University of Nebraska Medical Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-upenn",
+      "source": "./plugins/r1-campuses/finder-for-r1-upenn",
+      "description": "Find DataCite records linked to University of Pennsylvania by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-ut-dallas",
+      "source": "./plugins/r1-campuses/finder-for-r1-ut-dallas",
+      "description": "Find DataCite records linked to The University of Texas at Dallas by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-ut-health-san-antonio",
+      "source": "./plugins/r1-campuses/finder-for-r1-ut-health-san-antonio",
+      "description": "Find DataCite records linked to The University of Texas Health Science Center at San Antonio by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-ut-san-antonio",
+      "source": "./plugins/r1-campuses/finder-for-r1-ut-san-antonio",
+      "description": "Find DataCite records linked to The University of Texas at San Antonio by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-ut-southwestern",
+      "source": "./plugins/r1-campuses/finder-for-r1-ut-southwestern",
+      "description": "Find DataCite records linked to University of Texas Southwestern Medical Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-uthealth-houston",
+      "source": "./plugins/r1-campuses/finder-for-r1-uthealth-houston",
+      "description": "Find DataCite records linked to The University of Texas Health Science Center at Houston by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-washu-st-louis",
+      "source": "./plugins/r1-campuses/finder-for-r1-washu-st-louis",
+      "description": "Find DataCite records linked to Washington University in St Louis by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-wayne-state",
+      "source": "./plugins/r1-campuses/finder-for-r1-wayne-state",
+      "description": "Find DataCite records linked to Wayne State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finder-for-r1-weill-cornell",
+      "source": "./plugins/r1-campuses/finder-for-r1-weill-cornell",
+      "description": "Find DataCite records linked to Weill Medical College of Cornell University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-american-u",
+      "source": "./plugins/r1-campuses/r1-affiliation-american-u",
+      "description": "Find DataCite records linked to American University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-arizona-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-arizona-state",
+      "description": "Find DataCite records linked to Arizona State University Campus Immersion by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-auburn",
+      "source": "./plugins/r1-campuses/r1-affiliation-auburn",
+      "description": "Find DataCite records linked to Auburn University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-binghamton",
+      "source": "./plugins/r1-campuses/r1-affiliation-binghamton",
+      "description": "Find DataCite records linked to Binghamton University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-boston-u",
+      "source": "./plugins/r1-campuses/r1-affiliation-boston-u",
+      "description": "Find DataCite records linked to Boston University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-brandeis",
+      "source": "./plugins/r1-campuses/r1-affiliation-brandeis",
+      "description": "Find DataCite records linked to Brandeis University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-brown",
+      "source": "./plugins/r1-campuses/r1-affiliation-brown",
+      "description": "Find DataCite records linked to Brown University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-byu",
+      "source": "./plugins/r1-campuses/r1-affiliation-byu",
+      "description": "Find DataCite records linked to Brigham Young University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-caltech",
+      "source": "./plugins/r1-campuses/r1-affiliation-caltech",
+      "description": "Find DataCite records linked to California Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-case-western",
+      "source": "./plugins/r1-campuses/r1-affiliation-case-western",
+      "description": "Find DataCite records linked to Case Western Reserve University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-catholic-u",
+      "source": "./plugins/r1-campuses/r1-affiliation-catholic-u",
+      "description": "Find DataCite records linked to The Catholic University of America by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-clemson",
+      "source": "./plugins/r1-campuses/r1-affiliation-clemson",
+      "description": "Find DataCite records linked to Clemson University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-colorado-mines",
+      "source": "./plugins/r1-campuses/r1-affiliation-colorado-mines",
+      "description": "Find DataCite records linked to Colorado School of Mines by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-colorado-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-colorado-state",
+      "description": "Find DataCite records linked to Colorado State University-Fort Collins by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-columbia",
+      "source": "./plugins/r1-campuses/r1-affiliation-columbia",
+      "description": "Find DataCite records linked to Columbia University in the City of New York by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-cu-boulder",
+      "source": "./plugins/r1-campuses/r1-affiliation-cu-boulder",
+      "description": "Find DataCite records linked to University of Colorado Boulder by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-cu-denver-amc",
+      "source": "./plugins/r1-campuses/r1-affiliation-cu-denver-amc",
+      "description": "Find DataCite records linked to University of Colorado Denver/Anschutz Medical Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-cuny-gc",
+      "source": "./plugins/r1-campuses/r1-affiliation-cuny-gc",
+      "description": "Find DataCite records linked to CUNY Graduate School and University Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-dartmouth",
+      "source": "./plugins/r1-campuses/r1-affiliation-dartmouth",
+      "description": "Find DataCite records linked to Dartmouth College by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-duke",
+      "source": "./plugins/r1-campuses/r1-affiliation-duke",
+      "description": "Find DataCite records linked to Duke University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-fau",
+      "source": "./plugins/r1-campuses/r1-affiliation-fau",
+      "description": "Find DataCite records linked to Florida Atlantic University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-fiu",
+      "source": "./plugins/r1-campuses/r1-affiliation-fiu",
+      "description": "Find DataCite records linked to Florida International University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-george-mason",
+      "source": "./plugins/r1-campuses/r1-affiliation-george-mason",
+      "description": "Find DataCite records linked to George Mason University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-georgia-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-georgia-state",
+      "description": "Find DataCite records linked to Georgia State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-georgia-tech",
+      "source": "./plugins/r1-campuses/r1-affiliation-georgia-tech",
+      "description": "Find DataCite records linked to Georgia Institute of Technology-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-harvard",
+      "source": "./plugins/r1-campuses/r1-affiliation-harvard",
+      "description": "Find DataCite records linked to Harvard University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-howard",
+      "source": "./plugins/r1-campuses/r1-affiliation-howard",
+      "description": "Find DataCite records linked to Howard University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-iowa-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-iowa-state",
+      "description": "Find DataCite records linked to Iowa State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-iu-bloomington",
+      "source": "./plugins/r1-campuses/r1-affiliation-iu-bloomington",
+      "description": "Find DataCite records linked to Indiana University-Bloomington by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-kansas-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-kansas-state",
+      "description": "Find DataCite records linked to Kansas State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-loyola-chicago",
+      "source": "./plugins/r1-campuses/r1-affiliation-loyola-chicago",
+      "description": "Find DataCite records linked to Loyola University Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-lsu",
+      "source": "./plugins/r1-campuses/r1-affiliation-lsu",
+      "description": "Find DataCite records linked to Louisiana State University and Agricultural & Mechanical College by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-michigan-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-michigan-state",
+      "description": "Find DataCite records linked to Michigan State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-michigan-tech",
+      "source": "./plugins/r1-campuses/r1-affiliation-michigan-tech",
+      "description": "Find DataCite records linked to Michigan Technological University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-miss-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-miss-state",
+      "description": "Find DataCite records linked to Mississippi State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-mit",
+      "source": "./plugins/r1-campuses/r1-affiliation-mit",
+      "description": "Find DataCite records linked to Massachusetts Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-musc",
+      "source": "./plugins/r1-campuses/r1-affiliation-musc",
+      "description": "Find DataCite records linked to Medical University of South Carolina by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-nau",
+      "source": "./plugins/r1-campuses/r1-affiliation-nau",
+      "description": "Find DataCite records linked to Northern Arizona University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ndsu",
+      "source": "./plugins/r1-campuses/r1-affiliation-ndsu",
+      "description": "Find DataCite records linked to North Dakota State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-njit",
+      "source": "./plugins/r1-campuses/r1-affiliation-njit",
+      "description": "Find DataCite records linked to New Jersey Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-nmsu",
+      "source": "./plugins/r1-campuses/r1-affiliation-nmsu",
+      "description": "Find DataCite records linked to New Mexico State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-northwestern",
+      "source": "./plugins/r1-campuses/r1-affiliation-northwestern",
+      "description": "Find DataCite records linked to Northwestern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-notre-dame",
+      "source": "./plugins/r1-campuses/r1-affiliation-notre-dame",
+      "description": "Find DataCite records linked to University of Notre Dame by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-nova-se",
+      "source": "./plugins/r1-campuses/r1-affiliation-nova-se",
+      "description": "Find DataCite records linked to Nova Southeastern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-nyu",
+      "source": "./plugins/r1-campuses/r1-affiliation-nyu",
+      "description": "Find DataCite records linked to New York University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ohio-u",
+      "source": "./plugins/r1-campuses/r1-affiliation-ohio-u",
+      "description": "Find DataCite records linked to Ohio University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-oklahoma-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-oklahoma-state",
+      "description": "Find DataCite records linked to Oklahoma State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-old-dominion",
+      "source": "./plugins/r1-campuses/r1-affiliation-old-dominion",
+      "description": "Find DataCite records linked to Old Dominion University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ole-miss",
+      "source": "./plugins/r1-campuses/r1-affiliation-ole-miss",
+      "description": "Find DataCite records linked to University of Mississippi by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-oregon-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-oregon-state",
+      "description": "Find DataCite records linked to Oregon State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-pitt",
+      "source": "./plugins/r1-campuses/r1-affiliation-pitt",
+      "description": "Find DataCite records linked to University of Pittsburgh-Pittsburgh Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-purdue",
+      "source": "./plugins/r1-campuses/r1-affiliation-purdue",
+      "description": "Find DataCite records linked to Purdue University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-rice",
+      "source": "./plugins/r1-campuses/r1-affiliation-rice",
+      "description": "Find DataCite records linked to Rice University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-rpi",
+      "source": "./plugins/r1-campuses/r1-affiliation-rpi",
+      "description": "Find DataCite records linked to Rensselaer Polytechnic Institute by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-saint-louis-u",
+      "source": "./plugins/r1-campuses/r1-affiliation-saint-louis-u",
+      "description": "Find DataCite records linked to Saint Louis University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-sdsu",
+      "source": "./plugins/r1-campuses/r1-affiliation-sdsu",
+      "description": "Find DataCite records linked to San Diego State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-siu-carbondale",
+      "source": "./plugins/r1-campuses/r1-affiliation-siu-carbondale",
+      "description": "Find DataCite records linked to Southern Illinois University-Carbondale by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-smu",
+      "source": "./plugins/r1-campuses/r1-affiliation-smu",
+      "description": "Find DataCite records linked to Southern Methodist University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-southern-miss",
+      "source": "./plugins/r1-campuses/r1-affiliation-southern-miss",
+      "description": "Find DataCite records linked to University of Southern Mississippi by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-stanford",
+      "source": "./plugins/r1-campuses/r1-affiliation-stanford",
+      "description": "Find DataCite records linked to Stanford University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-stony-brook",
+      "source": "./plugins/r1-campuses/r1-affiliation-stony-brook",
+      "description": "Find DataCite records linked to Stony Brook University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-syracuse",
+      "source": "./plugins/r1-campuses/r1-affiliation-syracuse",
+      "description": "Find DataCite records linked to Syracuse University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-temple",
+      "source": "./plugins/r1-campuses/r1-affiliation-temple",
+      "description": "Find DataCite records linked to Temple University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-alabama",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-alabama",
+      "description": "Find DataCite records linked to The University of Alabama by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-arizona",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-arizona",
+      "description": "Find DataCite records linked to University of Arizona by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-arkansas",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-arkansas",
+      "description": "Find DataCite records linked to University of Arkansas by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-cincinnati",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-cincinnati",
+      "description": "Find DataCite records linked to University of Cincinnati-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-dayton",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-dayton",
+      "description": "Find DataCite records linked to University of Dayton by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-delaware",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-delaware",
+      "description": "Find DataCite records linked to University of Delaware by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-denver",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-denver",
+      "description": "Find DataCite records linked to University of Denver by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-idaho",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-idaho",
+      "description": "Find DataCite records linked to University of Idaho by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-iowa",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-iowa",
+      "description": "Find DataCite records linked to University of Iowa by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-kansas",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-kansas",
+      "description": "Find DataCite records linked to University of Kansas by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-kentucky",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-kentucky",
+      "description": "Find DataCite records linked to University of Kentucky by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-louisville",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-louisville",
+      "description": "Find DataCite records linked to University of Louisville by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-memphis",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-memphis",
+      "description": "Find DataCite records linked to University of Memphis by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-miami",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-miami",
+      "description": "Find DataCite records linked to University of Miami by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-montana",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-montana",
+      "description": "Find DataCite records linked to The University of Montana by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-oregon",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-oregon",
+      "description": "Find DataCite records linked to University of Oregon by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-rochester",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-rochester",
+      "description": "Find DataCite records linked to University of Rochester by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-toledo",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-toledo",
+      "description": "Find DataCite records linked to University of Toledo by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-utah",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-utah",
+      "description": "Find DataCite records linked to University of Utah by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-vermont",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-vermont",
+      "description": "Find DataCite records linked to University of Vermont by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-u-wyoming",
+      "source": "./plugins/r1-campuses/r1-affiliation-u-wyoming",
+      "description": "Find DataCite records linked to University of Wyoming by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uab",
+      "source": "./plugins/r1-campuses/r1-affiliation-uab",
+      "description": "Find DataCite records linked to University of Alabama at Birmingham by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ualbany",
+      "source": "./plugins/r1-campuses/r1-affiliation-ualbany",
+      "description": "Find DataCite records linked to University at Albany by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uc-davis",
+      "source": "./plugins/r1-campuses/r1-affiliation-uc-davis",
+      "description": "Find DataCite records linked to University of California-Davis by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uc-irvine",
+      "source": "./plugins/r1-campuses/r1-affiliation-uc-irvine",
+      "description": "Find DataCite records linked to University of California-Irvine by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uc-merced",
+      "source": "./plugins/r1-campuses/r1-affiliation-uc-merced",
+      "description": "Find DataCite records linked to University of California-Merced by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uc-riverside",
+      "source": "./plugins/r1-campuses/r1-affiliation-uc-riverside",
+      "description": "Find DataCite records linked to University of California-Riverside by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uc-san-diego",
+      "source": "./plugins/r1-campuses/r1-affiliation-uc-san-diego",
+      "description": "Find DataCite records linked to University of California-San Diego by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ucf",
+      "source": "./plugins/r1-campuses/r1-affiliation-ucf",
+      "description": "Find DataCite records linked to University of Central Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uchicago",
+      "source": "./plugins/r1-campuses/r1-affiliation-uchicago",
+      "description": "Find DataCite records linked to University of Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ucla",
+      "source": "./plugins/r1-campuses/r1-affiliation-ucla",
+      "description": "Find DataCite records linked to University of California-Los Angeles by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uconn",
+      "source": "./plugins/r1-campuses/r1-affiliation-uconn",
+      "description": "Find DataCite records linked to University of Connecticut by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uh-manoa",
+      "source": "./plugins/r1-campuses/r1-affiliation-uh-manoa",
+      "description": "Find DataCite records linked to University of Hawaii at Manoa by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uic",
+      "source": "./plugins/r1-campuses/r1-affiliation-uic",
+      "description": "Find DataCite records linked to University of Illinois Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uiuc",
+      "source": "./plugins/r1-campuses/r1-affiliation-uiuc",
+      "description": "Find DataCite records linked to University of Illinois Urbana-Champaign by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ul-lafayette",
+      "source": "./plugins/r1-campuses/r1-affiliation-ul-lafayette",
+      "description": "Find DataCite records linked to University of Louisiana at Lafayette by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-umass-amherst",
+      "source": "./plugins/r1-campuses/r1-affiliation-umass-amherst",
+      "description": "Find DataCite records linked to University of Massachusetts-Amherst by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-umass-boston",
+      "source": "./plugins/r1-campuses/r1-affiliation-umass-boston",
+      "description": "Find DataCite records linked to University of Massachusetts-Boston by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-umb",
+      "source": "./plugins/r1-campuses/r1-affiliation-umb",
+      "description": "Find DataCite records linked to University of Maryland, Baltimore by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-umd",
+      "source": "./plugins/r1-campuses/r1-affiliation-umd",
+      "description": "Find DataCite records linked to University of Maryland-College Park by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unc-chapel-hill",
+      "source": "./plugins/r1-campuses/r1-affiliation-unc-chapel-hill",
+      "description": "Find DataCite records linked to University of North Carolina at Chapel Hill by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unc-charlotte",
+      "source": "./plugins/r1-campuses/r1-affiliation-unc-charlotte",
+      "description": "Find DataCite records linked to University of North Carolina at Charlotte by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unh",
+      "source": "./plugins/r1-campuses/r1-affiliation-unh",
+      "description": "Find DataCite records linked to University of New Hampshire-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unl",
+      "source": "./plugins/r1-campuses/r1-affiliation-unl",
+      "description": "Find DataCite records linked to University of Nebraska-Lincoln by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unlv",
+      "source": "./plugins/r1-campuses/r1-affiliation-unlv",
+      "description": "Find DataCite records linked to University of Nevada-Las Vegas by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unm",
+      "source": "./plugins/r1-campuses/r1-affiliation-unm",
+      "description": "Find DataCite records linked to University of New Mexico-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unr",
+      "source": "./plugins/r1-campuses/r1-affiliation-unr",
+      "description": "Find DataCite records linked to University of Nevada-Reno by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-unt",
+      "source": "./plugins/r1-campuses/r1-affiliation-unt",
+      "description": "Find DataCite records linked to University of North Texas by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uofsc",
+      "source": "./plugins/r1-campuses/r1-affiliation-uofsc",
+      "description": "Find DataCite records linked to University of South Carolina-Columbia by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-usc",
+      "source": "./plugins/r1-campuses/r1-affiliation-usc",
+      "description": "Find DataCite records linked to University of Southern California by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ut-arlington",
+      "source": "./plugins/r1-campuses/r1-affiliation-ut-arlington",
+      "description": "Find DataCite records linked to The University of Texas at Arlington by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ut-austin",
+      "source": "./plugins/r1-campuses/r1-affiliation-ut-austin",
+      "description": "Find DataCite records linked to The University of Texas at Austin by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-ut-knoxville",
+      "source": "./plugins/r1-campuses/r1-affiliation-ut-knoxville",
+      "description": "Find DataCite records linked to The University of Tennessee-Knoxville by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-utah-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-utah-state",
+      "description": "Find DataCite records linked to Utah State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-utep",
+      "source": "./plugins/r1-campuses/r1-affiliation-utep",
+      "description": "Find DataCite records linked to The University of Texas at El Paso by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uthsc",
+      "source": "./plugins/r1-campuses/r1-affiliation-uthsc",
+      "description": "Find DataCite records linked to The University of Tennessee Health Science Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uw-madison",
+      "source": "./plugins/r1-campuses/r1-affiliation-uw-madison",
+      "description": "Find DataCite records linked to University of Wisconsin-Madison by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uw-milwaukee",
+      "source": "./plugins/r1-campuses/r1-affiliation-uw-milwaukee",
+      "description": "Find DataCite records linked to University of Wisconsin-Milwaukee by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-uw-seattle",
+      "source": "./plugins/r1-campuses/r1-affiliation-uw-seattle",
+      "description": "Find DataCite records linked to University of Washington-Seattle Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-vanderbilt",
+      "source": "./plugins/r1-campuses/r1-affiliation-vanderbilt",
+      "description": "Find DataCite records linked to Vanderbilt University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-vcu",
+      "source": "./plugins/r1-campuses/r1-affiliation-vcu",
+      "description": "Find DataCite records linked to Virginia Commonwealth University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-virginia-tech",
+      "source": "./plugins/r1-campuses/r1-affiliation-virginia-tech",
+      "description": "Find DataCite records linked to Virginia Polytechnic Institute and State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-wash-state",
+      "source": "./plugins/r1-campuses/r1-affiliation-wash-state",
+      "description": "Find DataCite records linked to Washington State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-william-and-mary",
+      "source": "./plugins/r1-campuses/r1-affiliation-william-and-mary",
+      "description": "Find DataCite records linked to William & Mary by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-wpi",
+      "source": "./plugins/r1-campuses/r1-affiliation-wpi",
+      "description": "Find DataCite records linked to Worcester Polytechnic Institute by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-wvu",
+      "source": "./plugins/r1-campuses/r1-affiliation-wvu",
+      "description": "Find DataCite records linked to West Virginia University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "r1-affiliation-yale",
+      "source": "./plugins/r1-campuses/r1-affiliation-yale",
+      "description": "Find DataCite records linked to Yale University by a creator or contributor affiliation. Verify citations and prepare research translations.",
+      "version": "1.0.0"
+    },
+    {
       "name": "finder-for-arxiv",
       "source": "./plugins/claude/finder-for-arxiv",
       "description": "Search arXiv preprints indexed by DataCite or check an arXiv ID or DOI. Public citation metadata with source links.",
