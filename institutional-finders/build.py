@@ -9,8 +9,8 @@ FOOTER = json.loads((ROOT.parent / "docs/finders/footer.json").read_text(encodin
 PROFILES = json.loads((ROOT / "profiles.json").read_text())
 # Offline-tested adapters whose provider has not passed a live check. Never built by default.
 UNQUALIFIED = json.loads((ROOT / "unqualified.json").read_text())
-KINDS = ("dataverse", "invenio", "dspace")
-ORIGIN = r"https://[a-z0-9.-]+\.edu"
+KINDS = ("dataverse", "invenio", "dspace", "primo")
+ORIGIN = r"https://(?:[a-z0-9.-]+\.edu|[a-z0-9-]+\.primo\.exlibrisgroup\.com)"
 
 def build(output, profiles=PROFILES):
     output = Path(output)

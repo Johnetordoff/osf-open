@@ -13,11 +13,12 @@ globalThis.fetch = async (input, options) => {
   const id = yale ? '10.60600/YU/TEST01' : '10.25346/S6/TEST01';
   const title = 'Synthetic institutional citation';
   const query = u.searchParams.get('q') ?? u.searchParams.get('query');
-  if (query === 'limit fixture') return new Response(null, {status:429, headers:{'Retry-After':'90'}});
-  if (query === 'offline fixture') return new Response(null, {status:404});
-  if (query === 'redirect fixture') return new Response(null, {status:302, headers:{Location:'https://example.invalid/'}});
-  if (query === 'huge fixture') return new Response('{}', {headers:{'Content-Length':'8000001'}});
-  if (query === 'unreadable fixture') return new Response('invalid');
+  const asked = query?.replace(/^any,contains,/, '');
+  if (asked === 'limit fixture') return new Response(null, {status:429, headers:{'Retry-After':'90'}});
+  if (asked === 'offline fixture') return new Response(null, {status:404});
+  if (asked === 'redirect fixture') return new Response(null, {status:302, headers:{Location:'https://example.invalid/'}});
+  if (asked === 'huge fixture') return new Response('{}', {headers:{'Content-Length':'8000001'}});
+  if (asked === 'unreadable fixture') return new Response('invalid');
   function rows(row, next, hidden, secondPage) {
     if (query === 'empty fixture') return [];
     if (query === 'invalid fixture') return [null, hidden];
@@ -64,6 +65,26 @@ globalThis.fetch = async (input, options) => {
       return Response.json({...row,id:'wrong-scope',pids:{doi:{identifier:other+'/fixture'}}});
     }
     if (u.pathname === '/api/records/draft-test1') return Response.json({...row,id:'draft-test1',is_published:false});
+  }
+  if (u.origin === 'https://maine.primo.exlibrisgroup.com') {
+    const p = u.searchParams, id = n => 'alma99000000000000' + n;
+    if (!p.get('vid') || p.get('tab') !== 'FIXTURE_TAB' || p.get('scope') !== 'FIXTURE_SCOPE') throw Error('unsafe scope');
+    const doc = (n, display, category = 'Alma-D') => ({delivery:{deliveryCategory:[category]},
+      pnx:{control:{recordid:[id(n)]}, display}});
+    const row = doc(1, {title:[title], creator:['Example, Ada B., author.$$QExample, Ada B.'],
+      contributor:['Sample, C., thesis advisor.$$QSample, C.'], creationdate:['2026']});
+    if (u.pathname === '/primaws/rest/pub/pnxs') {
+      const words = query?.match(/^any,contains,([\p{L}\p{N} ]+)$/u)?.[1];
+      if (!words) throw Error('unsafe query');
+      if (words === 'empty fixture') return Response.json({docs:[], info:{total:0}});
+      const print = doc(3, {title:['never-return']}, 'Alma-P');
+      if (words === 'invalid fixture') return Response.json({docs:[null, print], info:{total:8}});
+      const next = doc(2, {title:['Second citation']});
+      return Response.json({docs:p.get('offset') === '4' ? [null, print, next, next] : [row], info:{total:8}});
+    }
+    const wanted = u.pathname.split('/primaws/rest/pub/pnxs/L/')[1];
+    if (wanted === id(3)) return Response.json(doc(3, {title:['never-return']}, 'Alma-P'));
+    if (wanted) return Response.json(row);
   }
   if (u.origin === 'https://dataverse.harvard.edu') {
     const p = u.searchParams, bc = '10.7910/DVN/BCTEST';

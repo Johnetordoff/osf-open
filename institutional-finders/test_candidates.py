@@ -158,6 +158,9 @@ EXPECTED = {
                                  ["Example, Ada  B. (Thesis advisor)", "O\u2019Sample, Zo\u00eb",
                                   "Example Research Center;  Boston College"],
                                  ["10.7910/DVN/BCTEST9", "10.7910/DVN/ELSEWHERE"]),
+    "umaine-specto": ("alma990000000000001",
+                      "https://maine.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990000000000001&vid=01MAINE_INST%3ADigCol",
+                      ["Example, Ada B., author."], ["alma990000000000003", "alma990000000000009"]),
 }
 
 
@@ -169,6 +172,9 @@ class Unqualified(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.profiles = copy.deepcopy(UNQUALIFIED)
+        for p in cls.profiles.values():
+            if p["kind"] == "primo":
+                p.update(tab="FIXTURE_TAB", scope="FIXTURE_SCOPE")
         build(cls.tmp.name, cls.profiles)
 
     def run_calls(self, key, calls, requests, folder=None):
@@ -233,6 +239,20 @@ class Unqualified(unittest.TestCase):
                                               "cooldown", "cooldown"), strict=True):
                     self.assertTrue(row["isError"])
                     self.assertIn(phrase, row["content"][0]["text"])
+
+    def test_unconfirmed_library_settings_send_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            build(tmp, UNQUALIFIED)
+            for key, p in UNQUALIFIED.items():
+                if p["kind"] != "primo":
+                    continue
+                with self.subTest(profile=key):
+                    self.assertIsNone(p["tab"])
+                    self.assertIsNone(p["scope"])
+                    calls = [("search", {"query": "climate"}), ("record", {"id": EXPECTED[key][0]})]
+                    for row in self.run_calls(key, calls, 0, tmp):
+                        self.assertTrue(row["isError"])
+                        self.assertIn("not connected yet", row["content"][0]["text"])
 
     def test_unsafe_input_sends_nothing(self):
         for key in EXPECTED:

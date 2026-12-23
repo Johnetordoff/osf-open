@@ -25,5 +25,20 @@
     "title": "Finder for Boston College Data",
     "idHelp": "A public DOI beginning 10.7910/ in the Boston College collection; DOI or DOI resolver link.",
     "blocker": "This adapter has no live check. The hosted route passed search and lookup on 2026-12-20, but its source page check is on hold. The University Repository (ur.bc.edu) refused access with HTTP 403 and is not covered."
+  },
+  "umaine-specto": {
+    "key": "umaine_specto",
+    "name": "Specto at the University of Maine",
+    "origin": "https://maine.primo.exlibrisgroup.com",
+    "vid": "01MAINE_INST:DigCol",
+    "tab": null,
+    "scope": null,
+    "kind": "primo",
+    "example": "an item ID returned by search",
+    "evidence": "https://library.umaine.edu/new-institutional-repository/",
+    "slug": "finder-for-umaine-specto",
+    "title": "Finder for UMaine Specto",
+    "idHelp": "An ID beginning alma returned by a Specto search.",
+    "blocker": "The tab and scope values of the DigCol view are unknown, so no request can be sent. The view may also hold other University of Maine System campuses. Journals are deferred."
   }
 }
