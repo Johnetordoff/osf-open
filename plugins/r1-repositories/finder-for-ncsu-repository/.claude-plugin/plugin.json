@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-ncsu-repository",
+  "version": "0.1.0",
+  "description": "Search NC State Repository at North Carolina State University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "NC State Repository",
+    "North Carolina State University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

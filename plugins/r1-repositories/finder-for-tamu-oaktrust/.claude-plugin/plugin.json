@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-tamu-oaktrust",
+  "version": "0.1.0",
+  "description": "Search OAKTrust at Texas A&M University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "OAKTrust",
+    "Texas A&M University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

@@ -2,7 +2,7 @@
 
 Read NNN.zip files from a local folder, as downloaded from
 https://r1-research-finder.johnetordoff.chatgpt.site/campus/NNN/plugin.zip
-Skills are copied unchanged. The shared artwork is omitted.
+Skills are copied unchanged. Icons come from claude_icons.py instead of the shared artwork.
 """
 import argparse
 import json

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-lehigh-preserve",
+  "version": "0.1.0",
+  "description": "Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "Lehigh Preserve",
+    "Lehigh University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Lehigh Preserve",
+        "shortDescription": "Find research by repository",
+        "longDescription": "Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository.\n\nIndependent read-only beta by John Tordoff. Index coverage can be partial. No sign-in, files, deposits or institutional endorsement.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Find one record about “bridges” in Lehigh Preserve. Check its ID and cite the source."
+        ],
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

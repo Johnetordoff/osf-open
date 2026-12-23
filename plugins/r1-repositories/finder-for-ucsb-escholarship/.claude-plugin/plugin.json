@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-ucsb-escholarship",
+  "version": "0.1.0",
+  "description": "Search eScholarship – UC Santa Barbara at University of California, Santa Barbara via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "eScholarship – UC Santa Barbara",
+    "University of California, Santa Barbara",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

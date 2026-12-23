@@ -1,0 +1,266 @@
+plugin	motif	color	accent	label
+r1/baylor-medicine	helix	#1F4E79	#C0392B	BAYLOR MEDICINE
+r1/baylor-university	book	#1B5E3B	#E0A100	BAYLOR
+r1/boston-college	lamp	#7A1C2E	#B8975A	BOSTON COLLEGE
+r1/carnegie-mellon	gear	#B31B2C	#6D7278	CARNEGIE MELLON
+r1/cornell	bell	#A61C1C	#6D7278	CORNELL
+r1/drexel	flask	#0B3C6F	#E8AE00	DREXEL
+r1/east-carolina	ship	#512D7A	#E0A81C	EAST CAROLINA
+r1/emory	heart	#0F2F7A	#C79A2B	EMORY
+r1/florida-state	palm	#7A2F40	#B89D62	FLORIDA STATE
+r1/george-washington	capitol	#0A3A66	#B99B62	GEORGE WASHINGTON
+r1/georgetown	globe	#14305A	#7F8790	GEORGETOWN
+r1/iu-indianapolis	network	#98111E	#6D7278	IU INDIANAPOLIS
+r1/johns-hopkins	cross	#0B3A7E	#5AA0DC	JOHNS HOPKINS
+r1/kent-state	sun	#0B2F6B	#E5A812	KENT STATE
+r1/lehigh	bridge	#5E3A1F	#B78B4A	LEHIGH
+r1/missouri-s-and-t	diamond	#0B5C3A	#C6A14A	MISSOURI S&T
+r1/mizzou	columns	#1F1F1F	#D9A51E	MIZZOU
+r1/montana-state	mountain	#143A78	#D9A92B	MONTANA STATE
+r1/nc-state	leaf	#C01A1A	#6D7278	NC STATE
+r1/northeastern	compass	#C31B28	#1F1F1F	NORTHEASTERN
+r1/ohio-state	grid	#B0151C	#7B8287	OHIO STATE
+r1/penn-state	mountain	#0B2A5B	#8DB4DE	PENN STATE
+r1/princeton	lamp	#1F1F1F	#E57B16	PRINCETON
+r1/rutgers	flask	#BF1030	#6D7278	RUTGERS
+r1/texas-a-and-m	star	#560F12	#8A8D8F	TEXAS A&M
+r1/texas-tech	wheat	#B51218	#1F1F1F	TEXAS TECH
+r1/tufts	globe	#3A78B0	#7A4A2A	TUFTS
+r1/tulane	flower	#14603F	#6DB7DD	TULANE
+r1/u-florida	sun	#0C3A9A	#EE6A1F	U FLORIDA
+r1/u-georgia	columns	#B31222	#1F1F1F	U GEORGIA
+r1/u-houston	rocket	#BE1524	#6D7278	U HOUSTON
+r1/u-maine	lighthouse	#0B3462	#6CA9DC	U MAINE
+r1/u-michigan	book	#0B2A4D	#E8B600	U MICHIGAN
+r1/u-minnesota	snowflake	#7A1224	#E3A81A	U MINNESOTA
+r1/u-north-dakota	wheat	#0A7A46	#6D7278	U NORTH DAKOTA
+r1/u-oklahoma	sun	#841C22	#B98F55	U OKLAHOMA
+r1/u-rhode-island	ship	#0B3A66	#5BA3DB	U RHODE ISLAND
+r1/u-south-florida	palm	#0A6246	#BDA96A	U SOUTH FLORIDA
+r1/u-virginia	columns	#1E2C4C	#E3731B	U VIRGINIA
+r1/uc-berkeley	bridge	#0B3262	#E0A21A	UC BERKELEY
+r1/uc-san-francisco	helix	#0B2A50	#18A3AC	UC SAN FRANCISCO
+r1/uc-santa-barbara	wave	#0B3A66	#E3AE1C	UC SANTA BARBARA
+r1/uc-santa-cruz	pine	#0B4C80	#D9A200	UC SANTA CRUZ
+r1/umass-lowell	canal	#0B5FA8	#C32A2F	UMASS LOWELL
+r1/umbc	cube	#1F1F1F	#E3AA0C	UMBC
+r1/umkc	heart	#0B5DA8	#E3AE1C	UMKC
+r1/university-at-buffalo	bolt	#0B55B5	#6D7278	BUFFALO
+r1/unmc	cross	#A81C28	#6D7278	UNMC
+r1/upenn	key	#0C2A66	#A31C2E	UPENN
+r1/ut-dallas	orbit	#175C43	#D8651D	UT DALLAS
+r1/ut-health-san-antonio	heart	#B4500F	#0B5A6B	UT HEALTH SA
+r1/ut-san-antonio	star	#12305A	#E0651B	UT SAN ANTONIO
+r1/ut-southwestern	flask	#0B4C80	#4FA0C8	UT SOUTHWESTERN
+r1/uthealth-houston	heart	#A8431A	#6D7278	UTHEALTH
+r1/washu-st-louis	compass	#9E1B24	#175C43	WASHU
+r1/wayne-state	gear	#0B5543	#E3AE1C	WAYNE STATE
+r1/weill-cornell	cross	#B01E22	#D8682A	WEILL CORNELL
+r1/american-u	globe	#0B4A97	#C81E32	AMERICAN U
+r1/arizona-state	cactus	#851E40	#E8AE1E	ARIZONA STATE
+r1/auburn	oak	#0B2445	#DB5B14	AUBURN
+r1/binghamton	oak	#0A6245	#6D7278	BINGHAMTON
+r1/boston-u	ship	#BE1212	#6D7278	BOSTON U
+r1/brandeis	torch	#0B3A85	#6C9BD0	BRANDEIS
+r1/brown	sun	#4C2F27	#C02430	BROWN
+r1/byu	mountain	#0B2F60	#8FA6BF	BYU
+r1/caltech	orbit	#E05F10	#6D7278	CALTECH
+r1/case-western	bolt	#0B3262	#6D7278	CASE WESTERN
+r1/catholic-u	book	#8A1C2C	#6D7278	CATHOLIC U
+r1/clemson	leaf	#D9601A	#522D80	CLEMSON
+r1/colorado-mines	diamond	#1F3A63	#C0392B	COLORADO MINES
+r1/colorado-state	mountain	#1E5138	#C6B26A	COLORADO STATE
+r1/columbia	columns	#1F4E8C	#78ADDD	COLUMBIA
+r1/cu-boulder	mountain	#1F1F1F	#BFA05A	CU BOULDER
+r1/cu-denver-amc	skyline	#1F1F1F	#BFA05A	CU DENVER
+r1/cuny-gc	skyline	#0B4DA2	#E59B1A	CUNY GC
+r1/dartmouth	snowflake	#0B6A3C	#6D7278	DARTMOUTH
+r1/duke	oak	#0B2D7F	#6C93C9	DUKE
+r1/fau	shell	#0B3470	#C01B2B	FAU
+r1/fiu	database	#0B2247	#C99A2E	FIU
+r1/george-mason	table	#0B6338	#E3AE1C	GEORGE MASON
+r1/georgia-state	skyline	#0B3AA2	#C5202B	GEORGIA STATE
+r1/georgia-tech	gear	#0B2A4D	#B5A066	GEORGIA TECH
+r1/harvard	document	#9C1B2F	#1F1F1F	HARVARD
+r1/howard	torch	#0B3563	#DA2130	HOWARD
+r1/iowa-state	wheat	#B5152B	#E3AA1C	IOWA STATE
+r1/iu-bloomington	flower	#98111E	#C9B58B	IU BLOOMINGTON
+r1/kansas-state	wheat	#512888	#8D7BB0	KANSAS STATE
+r1/loyola-chicago	skyline	#6E1A2F	#D9A21B	LOYOLA CHICAGO
+r1/lsu	flower	#461D7C	#E3AE1C	LSU
+r1/michigan-state	leaf	#18453B	#6FA287	MICHIGAN STATE
+r1/michigan-tech	snowflake	#1F1F1F	#E3AE1C	MICHIGAN TECH
+r1/miss-state	wheat	#660F20	#6D7278	MISS. STATE
+r1/mit	cube	#A21B32	#6D7278	MIT
+r1/musc	palm	#12487A	#6D7278	MUSC
+r1/nau	pine	#0B3466	#E3AE1C	NAU
+r1/ndsu	wheat	#0A5640	#E3AE1C	NDSU
+r1/njit	network	#C8202B	#0B2A5B	NJIT
+r1/nmsu	cactus	#8A1538	#6D7278	NMSU
+r1/northwestern	wave	#4E2A84	#9A86BE	NORTHWESTERN
+r1/notre-dame	lamp	#0C2340	#C99700	NOTRE DAME
+r1/nova-se	shell	#0B3A80	#6D7278	NOVA SE
+r1/nyu	skyline	#57068C	#A06CC9	NYU
+r1/ohio-u	oak	#0B6A45	#B8975A	OHIO U
+r1/oklahoma-state	wheat	#D9601A	#1F1F1F	OKLAHOMA STATE
+r1/old-dominion	anchor	#0B3560	#7FA9CF	OLD DOMINION
+r1/ole-miss	feather	#14213D	#C81E32	OLE MISS
+r1/oregon-state	fish	#D0430F	#1F1F1F	OREGON STATE
+r1/pitt	bridge	#0B3594	#E3A81C	PITT
+r1/purdue	rocket	#1F1F1F	#BFA05A	PURDUE
+r1/rice	orbit	#0B2A66	#6D7278	RICE
+r1/rpi	bridge	#C8141E	#6D7278	RPI
+r1/saint-louis-u	compass	#0B3DA5	#6D7278	SAINT LOUIS U
+r1/sdsu	sun	#A6192E	#1F1F1F	SDSU
+r1/siu-carbondale	oak	#720F2A	#6D7278	SIU CARBONDALE
+r1/smu	star	#C5202B	#0B3A85	SMU
+r1/southern-miss	pine	#1F1F1F	#E3A81C	SOUTHERN MISS
+r1/stanford	chart	#8C1515	#2E6E60	STANFORD
+r1/stony-brook	wave	#990F1A	#6D7278	STONY BROOK
+r1/syracuse	snowflake	#D44500	#0B2A5B	SYRACUSE
+r1/temple	document	#9D2235	#6D7278	TEMPLE
+r1/u-alabama	flower	#9E1B32	#828A8F	U ALABAMA
+r1/u-arizona	cactus	#0C234B	#AB0520	U ARIZONA
+r1/u-arkansas	diamond	#9D2235	#6D7278	U ARKANSAS
+r1/u-cincinnati	bridge	#C8141E	#1F1F1F	U CINCINNATI
+r1/u-dayton	rocket	#0B3A85	#CE1141	U DAYTON
+r1/u-delaware	lighthouse	#0B5C9E	#E3AE1C	U DELAWARE
+r1/u-denver	mountain	#8B2332	#A89968	U DENVER
+r1/u-idaho	pine	#1F1F1F	#C9A227	U IDAHO
+r1/u-iowa	feather	#1F1F1F	#E3AE1C	U IOWA
+r1/u-kansas	sun	#0B51BA	#E8000D	U KANSAS
+r1/u-kentucky	leaf	#0B33A0	#6D7278	U KENTUCKY
+r1/u-louisville	bridge	#AD0B14	#1F1F1F	U LOUISVILLE
+r1/u-memphis	wave	#0B3087	#898D8D	U MEMPHIS
+r1/u-miami	palm	#0B5030	#F47321	U MIAMI
+r1/u-montana	mountain	#70122B	#999999	U MONTANA
+r1/u-oregon	pine	#154733	#D9B800	U OREGON
+r1/u-rochester	folders	#0B3C71	#E3AE1C	U ROCHESTER
+r1/u-toledo	lighthouse	#15397F	#E3AE1C	U TOLEDO
+r1/u-utah	hive	#B0121C	#6D7278	U UTAH
+r1/u-vermont	mountain	#154734	#D9A21B	U VERMONT
+r1/u-wyoming	mountain	#492F24	#E3AE1C	U WYOMING
+r1/uab	heart	#1E6B52	#D9A21B	UAB
+r1/ualbany	capitol	#46166B	#D9A21B	UALBANY
+r1/uc-davis	leaf	#0B2855	#C99A2E	UC DAVIS
+r1/uc-irvine	sun	#0B5A94	#E3AE1C	UC IRVINE
+r1/uc-merced	flower	#0B2856	#D9A21B	UC MERCED
+r1/uc-riverside	leaf	#0B3DA5	#E3AA1C	UC RIVERSIDE
+r1/uc-san-diego	shell	#182B49	#C69214	UC SAN DIEGO
+r1/ucf	rocket	#1F1F1F	#C9A227	UCF
+r1/uchicago	cube	#800000	#767676	UCHICAGO
+r1/ucla	grid	#2774AE	#E3AE1C	UCLA
+r1/uconn	oak	#0B1F3F	#7C878E	UCONN
+r1/uh-manoa	flower	#024731	#8FB3A1	UH MANOA
+r1/uic	folders	#0B1F62	#D50032	UIC
+r1/uiuc	chart	#13294B	#E84A27	UIUC
+r1/ul-lafayette	fish	#CE181E	#1F1F1F	UL LAFAYETTE
+r1/umass-amherst	book	#881C1C	#6D7278	UMASS AMHERST
+r1/umass-boston	wave	#0B5A8B	#8FB8D2	UMASS BOSTON
+r1/umb	heart	#C8102E	#E3AE1C	UMB
+r1/umd	shell	#C8102E	#E3AE1C	UMD
+r1/unc-chapel-hill	columns	#13294B	#5B9BD0	UNC CHAPEL HILL
+r1/unc-charlotte	pin	#0B5035	#A49665	UNC CHARLOTTE
+r1/unh	lighthouse	#0B2F73	#6D7278	UNH
+r1/unl	wheat	#D00000	#6D7278	UNL
+r1/unlv	spark	#B10202	#666666	UNLV
+r1/unm	sun	#BA0C2F	#63666A	UNM
+r1/unr	mountain	#0B2E62	#8A8D8F	UNR
+r1/unt	leaf	#0A7A3F	#1F1F1F	UNT
+r1/uofsc	palm	#73000A	#1F1F1F	UOFSC
+r1/usc	table	#990000	#E3AE1C	USC
+r1/ut-arlington	star	#0B4F91	#F58025	UT ARLINGTON
+r1/ut-austin	capitol	#B8500C	#333F48	UT AUSTIN
+r1/ut-knoxville	mountain	#D9730D	#58595B	UT KNOXVILLE
+r1/utah-state	hive	#0F2439	#8A8D8F	UTAH STATE
+r1/utep	mountain	#0B2F6B	#F0801F	UTEP
+r1/uthsc	cross	#0B6B4A	#F0801F	UTHSC
+r1/uw-madison	capitol	#C5050C	#282728	UW MADISON
+r1/uw-milwaukee	wave	#1F1F1F	#E3AE1C	UW MILWAUKEE
+r1/uw-seattle	mountain	#4B2E83	#B7A57A	UW SEATTLE
+r1/vanderbilt	oak	#1F1F1F	#B49248	VANDERBILT
+r1/vcu	helix	#1F1F1F	#E3A81C	VCU
+r1/virginia-tech	gear	#630031	#CF4420	VIRGINIA TECH
+r1/wash-state	wheat	#981E32	#5E6A71	WASH. STATE
+r1/william-and-mary	feather	#115740	#B9975B	WILLIAM & MARY
+r1/wpi	gear	#AC2B37	#8A8D8F	WPI
+r1/wvu	mountain	#0B2855	#E3A900	WVU
+r1/yale	book	#0B356B	#6A95C9	YALE
+finder-for-r1-universities	columns	#244F45	#8FD3BA	R1
+finder-for-caltechdata	cube	#E05F10	#E05F10	CALTECHDATA
+finder-for-harvard-dash	document	#9C1B2F	#1F1F1F	HARVARD DASH
+finder-for-penn-scholarlycommons	book	#0C2A66	#A31C2E	PENN COMMONS
+finder-for-penn-state-scholarsphere	globe	#0B2A5B	#8DB4DE	SCHOLARSPHERE
+finder-for-stanford-digital-repository	layers	#8C1515	#2E6E60	STANFORD SDR
+finder-for-cmu-kilthub	grid	#B31B2C	#6D7278	KILTHUB
+finder-for-drexel-idea	lamp	#0B3C6F	#E8AE00	DREXEL IDEA
+finder-for-ecu-scholarship	ship	#512D7A	#E0A81C	SCHOLARSHIP
+finder-for-jhu-research-data	database	#0B3A7E	#5AA0DC	JHU DATA
+finder-for-lehigh-preserve	box	#5E3A1F	#B78B4A	LEHIGH PRESERVE
+finder-for-montana-state-scholarworks	document	#143A78	#D9A92B	MONTANA STATE
+finder-for-ncsu-repository	folders	#C01A1A	#6D7278	NC STATE
+finder-for-northeastern-drs	layers	#C31B28	#1F1F1F	NORTHEASTERN
+finder-for-tamu-oaktrust	oak	#560F12	#8A8D8F	OAKTRUST
+finder-for-ttu-thinktech	lamp	#B51218	#1F1F1F	THINKTECH
+finder-for-berkeley-escholarship	document	#0B3262	#E0A21A	BERKELEY
+finder-for-ucsb-escholarship	document	#0B3A66	#4E9BC9	UC SANTA BARBARA
+finder-for-umaine-digitalcommons	book	#0B3462	#6CA9DC	UMAINE
+finder-for-zenodo	layers	#1F5FA8	#5AA0DC	ZENODO
+finder-for-dryad	leaf	#3F7A2B	#A7C957	DRYAD
+finder-for-figshare	folders	#5A3A82	#E0567A	FIGSHARE
+finder-for-harvard-dataverse	grid	#B3401F	#E59B4A	HARVARD DATAVERSE
+finder-for-mendeley-data	network	#A11D2C	#6D7278	MENDELEY DATA
+finder-for-pangaea	globe	#0B5C7A	#58A9BF	PANGAEA
+finder-for-biorxiv	helix	#B5301C	#E57B16	bioRxiv
+finder-for-medrxiv	cross	#0B62B0	#5AA0DC	medRxiv
+finder-for-osf-preprints	document	#1F4E79	#5AA0DC	OSF PREPRINTS
+finder-for-osf-registrations	compass	#1F4E79	#D9A21B	REGISTRATIONS
+finder-for-analyze-boston	ship	#0B3A66	#C0392B	ANALYZE BOSTON
+finder-for-ans-malacology	shell	#8A4B2A	#D9A21B	MALACOLOGY
+finder-for-cambridge-open-data	bridge	#7A1C2E	#6D7278	CAMBRIDGE
+finder-for-connecticut-open-data	oak	#0B3A7E	#8A5A2B	CONNECTICUT
+finder-for-dandi	neuron	#3A3F8F	#E0567A	DANDI
+finder-for-delaware-open-data	chart	#0B5C9E	#D9A21B	DELAWARE
+finder-for-dvrpc	network	#0B5C7A	#E57B16	DVRPC
+finder-for-genie	helix	#5A3A82	#18A3AC	GENIE
+finder-for-gnomad	chart	#2E6E60	#E57B16	gnomAD
+finder-for-harvard-herbaria	flower	#3F7A2B	#C77DA0	HERBARIA
+finder-for-harvard-mcz	fish	#8A1538	#D9A21B	HARVARD MCZ
+finder-for-jpal-dataverse	chart	#C1471C	#2E6E60	J-PAL
+finder-for-massgis	pin	#0B4C80	#D9A21B	MASSGIS
+finder-for-new-jersey-open-data	wave	#0B3A7E	#D9A21B	NEW JERSEY
+finder-for-nybg-herbarium	leaf	#2D6A3E	#C77DA0	NYBG
+finder-for-nyc-open-data	skyline	#0B3A9A	#E57B16	NYC OPEN DATA
+finder-for-open-data-philly	bell	#0B4C80	#D9A21B	PHILLY
+finder-for-open-new-york	table	#1F2F5C	#D9A21B	OPEN NEW YORK
+finder-for-physionet	heart	#B3202C	#6D7278	PHYSIONET
+finder-for-tufts-dataverse	grid	#3A78B0	#7A4A2A	TUFTS
+finder-for-amsterdam	canal	#C01A1A	#1F1F1F	AMSTERDAM
+finder-for-barcelona	sun	#0B4C80	#D9601A	BARCELONA
+finder-for-freiburg	pine	#0B4C80	#8A5A2B	FREIBURG
+finder-for-heidelberg	bridge	#B01E22	#D9A21B	HEIDELBERG
+finder-for-helsinki	snowflake	#0B3A9A	#5AA0DC	HELSINKI
+finder-for-leiden	key	#0B2A66	#D9601A	LEIDEN
+finder-for-leuven	book	#1D6A8A	#8FB8D2	LEUVEN
+finder-for-lund	oak	#8A5A1A	#0B2A66	LUND
+finder-for-milan	columns	#0B3A66	#6D7278	MILAN
+finder-for-trinity	lamp	#0B5C9E	#E57B16	TRINITY DUBLIN
+finder-for-acu-honors	star	#461D7C	#6D7278	ACU HONORS
+finder-for-des-moines-pa	cross	#5A3A82	#D9A21B	DES MOINES
+finder-for-mtsu-jewlscholar	diamond	#0B5CA8	#6D7278	JEWLSCHOLAR
+finder-for-oakland-university-repository	oak	#7A5A1A	#1F1F1F	OAKLAND
+finder-for-unk-art-papers	feather	#0B3A85	#D9A21B	UNK ART
+finder-for-earthdata	orbit	#0B3D91	#D9441F	EARTHDATA
+finder-for-sciencebase	contour	#0A6245	#8A5A2B	SCIENCEBASE
+finder-for-osti	bolt	#0B4DA2	#E3AE1C	DOE OSTI
+finder-for-smithsonian	spark	#0B3A66	#E3A81C	SMITHSONIAN
+finder-for-crick	helix	#B3202C	#1F1F1F	CRICK
+finder-for-janelia	neuron	#0A6245	#D9A21B	JANELIA
+finder-for-usda	wheat	#0B4F3A	#D9A21B	USDA
+finder-for-epa	leaf	#0B5CA8	#5E9732	EPA
+finder-for-noaa	wave	#0B3A85	#18A3AC	NOAA
+finder-for-blm	mountain	#5E3A1F	#D9A21B	BLM
+finder-for-bls	chart	#9E1B24	#0B2A5B	BLS
+scientific-paper-translator	translate	#244F45	#D9A21B	TRANSLATE
+american-research	flask	#0B2A5B	#C01A1A	AMERICAN RESEARCH
+us-government-funded-research	capitol	#0B2A5B	#C01A1A	US FUNDED
