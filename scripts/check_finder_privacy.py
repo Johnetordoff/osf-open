@@ -1,6 +1,7 @@
 """Exercise each installed Finder over stdio with synthetic, private-looking inputs."""
 import json
 import subprocess
+import sys
 from urllib.parse import quote
 
 from check_finder_workflows import CASES
@@ -53,7 +54,9 @@ def check(provider):
         for changes in DRAFT_CASES:
             call(edit, {key: CASES[provider][1], "changes": changes})
     preload = "data:text/javascript," + quote(OFFLINE)
-    run = subprocess.run(["node", "--import", preload, "scripts/server.mjs"], cwd=folder,
+    command = ([sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", "runtime.py"]
+               if (folder / "runtime.py").is_file() else ["node", "--import", preload, "scripts/server.mjs"])
+    run = subprocess.run(command, cwd=folder,
                          input="\n".join(frames) + "\n", text=True, capture_output=True, timeout=15)
     assert run.returncode == 0, (provider, "private input reached transport or runtime failed")
     assert "private-fixture" not in run.stdout + run.stderr, (provider, "input echoed")

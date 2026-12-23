@@ -329,7 +329,8 @@ def local(command):
             subprocess.run([sys.executable, "-I", "-B", str(ROOT / "institutional-finders/build.py"), output],
                            check=True, capture_output=True, timeout=30)
             path = Path(output) / entry.split("/", 1)[1]
-        with subprocess.Popen(["node", str(path), *args], cwd=path.parent, stdin=subprocess.PIPE,
+        runtime = [sys.executable, "-I", "-B"] if path.suffix == ".py" else ["node"]
+        with subprocess.Popen([*runtime, str(path), *args], cwd=path.parent, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
             timer = threading.Timer(65, process.kill)
             timer.start()
@@ -377,7 +378,8 @@ def catalog():
             if group == "local":
                 entry, *args = c["stdio"]
                 require((not args and re.fullmatch(
-                    "(plugins|institutional-finders)/finder-for-[a-z0-9-]+/scripts/server.mjs", entry))
+                    "(plugins|institutional-finders)/finder-for-[a-z0-9-]+/scripts/server.mjs"
+                    "|plugins/finder-for-[a-z0-9-]+/runtime.py", entry))
                     or (entry == "addons/science-finders/finder.mjs" and args == [key.removeprefix("local-")]),
                     "bad_stdio")
             by_key[key] = dict(c, group=group)

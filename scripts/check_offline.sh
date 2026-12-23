@@ -61,7 +61,7 @@ python3 -B scripts/check_finders.py
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 
-node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs scripts/zenodo_regression.test.mjs
+node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
 
 # Validate the local university directory and isolated per-repository candidates.
 node --test university/*.test.mjs

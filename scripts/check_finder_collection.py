@@ -34,7 +34,8 @@ def packages(directory, kind):
                         and all(p.is_file() and p.stat().st_size > 0 for p in folder.iterdir())):
                     continue
                 raise ValueError("Missing manifest in " + folder.name)
-            yield Target(folder.name, kind, folder / "scripts/server.mjs")
+            python = folder / "runtime.py"
+            yield Target(folder.name, kind, python if python.is_file() else folder / "scripts/server.mjs")
 
 
 def discover(root, work):
@@ -72,8 +73,11 @@ def require(condition, reason):
 def exchange(target, calls):
     payload = "".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": method, "params": args}) + "\n"
                       for i, (method, args) in enumerate(calls, 1))
-    proc = subprocess.run(["node", "--import", "data:text/javascript," + quote(OFFLINE),
-                           str(target.entry), *target.args], cwd=target.entry.parent,
+    if target.entry.suffix == ".py":
+        command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", str(target.entry)]
+    else:
+        command = ["node", "--import", "data:text/javascript," + quote(OFFLINE), str(target.entry)]
+    proc = subprocess.run([*command, *target.args], cwd=target.entry.parent,
                           input=payload, text=True, capture_output=True, timeout=20)
     require("private-fixture" not in proc.stdout + proc.stderr, "private input echoed")
     require(proc.returncode == 0, "runtime failure or attempted fetch")

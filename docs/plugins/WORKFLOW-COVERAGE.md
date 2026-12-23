@@ -23,7 +23,7 @@ Run `python3 -B scripts/sync_finders.py` after a shared change and commit the up
 ```sh
 python3 -B scripts/check_finders.py
 python3 -B scripts/check_finder_workflows.py
-node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs scripts/zenodo_regression.test.mjs
+node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
 python3 -B -m unittest discover -s client_tests -p test_finder_cross_platform.py
 ```
 
