@@ -3,6 +3,7 @@
 
 Series in NCBI GEO whose submitter account names the institute.
 https://www.ncbi.nlm.nih.gov/geo/info/geo_paccess.html
+https://www.ncbi.nlm.nih.gov/geo/info/qqtutorial.html
 """
 import os
 import re
@@ -15,7 +16,9 @@ from lookup import returned_id, serve as serve_lookup  # noqa: E402
 
 ORIGIN = "https://eutils.ncbi.nlm.nih.gov"
 API = ORIGIN + "/entrez/eutils/"
-SCOPE = " AND Wistar[INST] AND gse[ETYP]"
+# The institute field matches a whole name as the submitter typed it, not single words.
+SCOPE = ' AND ("The Wistar Institute"[INST] OR "Wistar Institute"[INST] OR Wistar*[INST]) AND gse[ETYP]'
+INSTITUTE = re.compile(r"\[[^\[\]]*inst[^\[\]]*\]", I)
 
 
 def normalize(rid):
@@ -56,14 +59,14 @@ async def find(request_json, term, size, start):
     found = get(await request_json(API + "esearch.fcgi?" + form_encode(
         params + [("term", term + SCOPE), ("retmax", text_of(size)), ("retstart", text_of(start))])), "esearchresult")
     ids, missed = get(found, "idlist"), get(found, "errorlist")
-    unknown = [text_of(p) for p in get(missed, "phrasesnotfound") or []]
-    # NCBI can drop a part it does not recognize. Without the institute limit the rows mean nothing.
-    if (not isinstance(ids, list) or get(missed, "fieldsnotfound")
-            or any(re.search(r"\[(?:inst|etyp)\]", p, I) for p in unknown)):
+    if not isinstance(ids, list) or get(missed, "fieldsnotfound"):
         raise FinderError("schema")
-    if not ids or unknown:
+    # NCBI drops a word it does not know and searches for the rest. That is no match here.
+    if not ids or any(not INSTITUTE.search(text_of(p)) for p in get(missed, "phrasesnotfound") or []):
         return [], 0
-    if not all(isinstance(i, str) and re.fullmatch("[0-9]{1,12}", i) for i in ids):
+    # Rows mean nothing unless the search that NCBI ran kept the institute limit.
+    if (not INSTITUTE.search(text_of(get(found, "querytranslation")))
+            or not all(isinstance(i, str) and re.fullmatch("[0-9]{1,12}", i) for i in ids)):
         raise FinderError("schema")
     result = get(await request_json(API + "esummary.fcgi?" + form_encode(
         params + [("id", ",".join(ids[:size]))])), "result")
@@ -95,7 +98,7 @@ PROVIDER = {
 
 
 def serve():
-    serve_lookup(PROVIDER, "0.1.0")
+    serve_lookup(PROVIDER, "0.1.1")
 
 
 if __name__ == "__main__":

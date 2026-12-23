@@ -1,6 +1,6 @@
 {
   "name": "finder-for-regeneron",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
   "author": {
     "name": "John Tordoff"
