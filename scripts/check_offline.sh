@@ -63,6 +63,9 @@ python3 -B scripts/check_finder_workflows.py
 
 node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
 
+# Exercise the hosted sites' request limits against fixtures.
+node --test hosted/hosted.test.mjs
+
 # Validate the local university directory and isolated per-repository candidates.
 node --test university/*.test.mjs
 python3 -B university/check.py
