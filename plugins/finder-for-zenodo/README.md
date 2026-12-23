@@ -100,7 +100,7 @@ Use public keywords and record IDs only. Do not include passwords, private proje
 
 ## Install the local plugin
 
-Node.js 22 or newer is required for the local Finder.
+Python 3.12 or newer is required for the local Finder. It uses only the standard library.
 
 ```sh
 codex plugin marketplace add Johnetordoff/osf-open
@@ -113,7 +113,7 @@ In Claude Code, install it in one step:
 /plugin install finder-for-zenodo --marketplace Johnetordoff/osf-open
 ```
 
-Other local MCP hosts may launch `node` with the absolute path to [scripts/server.mjs](scripts/server.mjs). The source catalog is not public ChatGPT directory approval; use the exact connected plugin name if it is already available in ChatGPT.
+Other local MCP hosts may launch `python3` with the absolute path to [runtime.py](runtime.py). The source catalog is not public ChatGPT directory approval; use the exact connected plugin name if it is already available in ChatGPT.
 
 ## About this tool
 

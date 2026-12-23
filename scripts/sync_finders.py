@@ -7,6 +7,8 @@ SOURCE = ROOT / "scripts" / "finders"
 
 
 def modules(provider):
+    if provider == "zenodo":  # Python standard-library runtime.py; no shared JavaScript modules.
+        return
     yield "runtime.mjs"
     yield "evidence.mjs"
     if provider != "zenodo":

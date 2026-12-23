@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import struct
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -62,7 +63,9 @@ def check():
                 assert len(image) < 5 * 1024 * 1024
             cfg = read(root / (".mcp.json" if claude else "mcp.json"))["mcpServers"][name]
             var = "$"+"{"+("CLAUDE_" if claude else "")+"PLUGIN_ROOT}"
-            assert cfg["command"] == "node" and cfg["args"] == [var+"/scripts/server.mjs"]
+            python = cfg["command"] == "python3"
+            assert (python and cfg["args"] == [var+"/runtime.py"]) or (
+                cfg["command"] == "node" and cfg["args"] == [var+"/scripts/server.mjs"])
             assert (root / "skills" / name / "SKILL.md").is_file()
             if claude:
                 continue
@@ -96,7 +99,9 @@ def check():
             # Launch an isolated install. A relative import outside the plugin must fail.
             with TemporaryDirectory() as tmp:
                 install = shutil.copytree(root, Path(tmp) / name)
-                p = subprocess.run(["node", "--import", str(fixture), str(install / "scripts/server.mjs")],
+                command = ([sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), str(install / "runtime.py")]
+                           if python else ["node", "--import", str(fixture), str(install / "scripts/server.mjs")])
+                p = subprocess.run(command,
                                    cwd=tmp, input=data, text=True, capture_output=True, check=True, timeout=8)
             # Replies arrive as they are ready. Match them by id, as MCP clients do.
             replies = sorted(map(json.loads, p.stdout.splitlines()), key=lambda r: r["id"])
