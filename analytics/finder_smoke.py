@@ -378,8 +378,7 @@ def catalog():
             if group == "local":
                 entry, *args = c["stdio"]
                 require((not args and re.fullmatch(
-                    "plugins/finder-for-[a-z0-9-]+/scripts/server.mjs"
-                    "|(plugins|institutional-finders)/finder-for-[a-z0-9-]+/runtime.py", entry))
+                    "(plugins|institutional-finders)/finder-for-[a-z0-9-]+/runtime.py", entry))
                     or (entry == "addons/science-finders/finder.py" and args == [key.removeprefix("local-")]),
                     "bad_stdio")
             by_key[key] = dict(c, group=group)

@@ -1,7 +1,7 @@
 """Deterministic network substitute for Python Finder smoke/workflow tests. No live traffic.
 
 Usage: python3 -I -B scripts/finder_fixture.py [--offline] PLUGIN/runtime.py [PROFILE]
-The Python counterpart of finder_fixture.mjs. --offline fails on any request.
+--offline fails on any request.
 """
 import atexit
 import importlib.util
@@ -71,7 +71,7 @@ def indexed(doi, client):
 
 
 def upstream(reply, limited, method, url, body):
-    """Answer one request the way finder_fixture.mjs does, or raise to report a network failure."""
+    """Answer one request from fixed fixtures, or raise to report a network failure."""
     u = urllib.parse.urlsplit(url)
     params = {k: v[0] for k, v in urllib.parse.parse_qs(u.query, keep_blank_values=True).items()}
     blocked = "rate limit test" in params.get("q", params.get("query", ""))

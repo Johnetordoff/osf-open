@@ -98,12 +98,12 @@ class Hardening(unittest.TestCase):
     def test_university_runtime(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / DIRECTORY.name
-            shutil.copytree(DIRECTORY / "scripts", target / "scripts")
+            shutil.copyfile(DIRECTORY / "runtime.py", target / "runtime.py")
             shutil.copyfile(DIRECTORY / "plugin.json", target / "plugin.json")
             (target / "data").mkdir()
             # No actual repository calls are made; synthetic minimal index.
             (target / "data/sources.json.gz").write_bytes(gzip.compress(b'[{"id":"S123","name":"Fixture","institution":"Fixture","url":"https://example.invalid"}]'))
-            self.check_frames(["node", str(target / "scripts/server.mjs")])
+            self.check_frames([sys.executable, "-I", "-B", str(target / "runtime.py")])
 
     def test_institutional_runtime(self):
         spec = importlib.util.spec_from_file_location("institutional_build", ROOT/"institutional-finders/build.py")
