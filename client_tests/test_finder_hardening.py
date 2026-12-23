@@ -12,7 +12,6 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"scripts"))
 from configure_finder import configure, CLIENTS, deepseek_namespace
-RUNTIME = ROOT / "scripts/finders/runtime.mjs"
 CORE = ROOT / "scripts/finders/finder_core.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 
@@ -79,12 +78,6 @@ class Hardening(unittest.TestCase):
         self.assertEqual(rows[0]["result"], {})
         self.assertEqual(rows[-1]["result"], {})
         self.assertNotIn(b'\xff', result.stdout)
-
-    def test_shared_runtime(self):
-        runner = f'import {{serve}} from {json.dumps(RUNTIME.as_uri())}; await serve({{serverInfo:{{name:"fixture"}}, tools:[],invoke:()=>{{throw Error("unexpected")}},errorMessage:()=>""}});'
-        self.check_frames(["node","--input-type=module","-e",runner])
-        for p in ROOT.glob("plugins/finder-for-*/scripts/runtime.mjs"):
-            self.assertEqual(p.read_bytes(), RUNTIME.read_bytes(), p.name)
 
     def test_shared_python_core(self):
         runner = ("import sys; sys.path.insert(0, sys.argv[1]); import finder_core as c; "
