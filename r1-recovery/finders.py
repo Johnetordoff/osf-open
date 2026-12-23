@@ -589,89 +589,60 @@ class RUcore:
         return found
 
 
-# --- Harvesting feeds, for a library that offers programs nothing else ---------
-# https://www.openarchives.org/OAI/openarchivesprotocol.html
-class Feed:
-    """Looks for words in the part of the feed that it has read. A search reads one more part when it needs to."""
+# --- Library catalogs on Ex Libris Alma ---------------------------------------
+# https://developers.exlibrisgroup.com/alma/integrations/sru/
+class Alma:
+    """The catalog holds every book that the library owns, so each request names its collection of theses."""
     xml = True
-    help = "A feed ID from this tool's search, such as oai:alma.01DRXU_INST:11321467790004721."
-    search_by = ("by title and author words in the library's public feed. The feed arrives in parts, and each search reads "
-                 "one more part if it needs to, so repeat a search to read on. No hit does not mean that the repository "
-                 "lacks the work")
-    oai, dc = "{http://www.openarchives.org/OAI/2.0/}", "{http://purl.org/dc/elements/1.1/}"
+    help = "A catalog number (MMS ID) from this tool's search, or its record URL."
+    note = "The library lists hits by title, not by best match, so use specific words."
+    names = {"s": "http://www.loc.gov/zing/srw/", "m": "http://www.loc.gov/mods/v3"}
 
     def __init__(self, campus):
-        self.feed, self.set, self.ids, self.pages = campus["feed"], campus["set"], campus["ids"], campus["pages"]
-        self.origin, self.lock = "/".join(self.feed.split("/")[:3]), asyncio.Lock()
-        self.forget()
-
-    def forget(self):
-        self.seen, self.token, self.until = {}, None, core.now_ms() + HOUR
+        self.origin, self.pages = campus["origin"], campus["pages"]
+        self.service = self.origin + "/view/sru/" + campus["library"] + "?"
+        self.within = campus["within"] + " and alma.mms_tagSuppressed=false and "
 
     def normalize(self, rid):
         text = trim(rid)
-        need(re.fullmatch(re.escape(self.ids) + "[0-9]{1,25}", text), "invalid")
-        return text
+        found = re.fullmatch("99[0-9]{6,17}", text[len(self.pages):] if text.startswith(self.pages) else text)
+        need(found, "invalid")
+        return found[0]
+
+    def texts(self, parent, *paths):
+        return [trim(e.text) for path in paths for e in parent.findall(path, self.names) if trim(e.text or "")]
 
     def parse(self, row):
-        fields = row["fields"]
-        links = [x for x in fields.get("identifier", []) if x.startswith(self.pages)]
-        need(row["id"].startswith(self.ids) and self.set in row["sets"] and not row["deleted"] and links, "unavailable")
-        doi = next((d for d in map(doi_of, fields["identifier"]) if d), None)
-        kinds = [x for x in fields.get("type", []) if x != "text"]
-        return result(row["id"], one(fields.get("title")), links[0], doi=doi,
-                      permalink="https://doi.org/" + doi if doi else None, **people(fields.get("creator")),
-                      date=clean(one(fields.get("date")), 40) or None, type=clean(one(kinds or None), 80) or None,
-                      summary=clean(one(fields.get("description")), 1400) or None)
+        rid, work = one(self.texts(row["xml"], "s:recordIdentifier")) or "", row["xml"].find("s:recordData/m:mods", self.names)
+        need(work is not None)
+        title = next((t for t in work.findall("m:titleInfo", self.names) if not t.get("type")), None)
+        need(title is not None)
+        title = [" ".join(self.texts(title, "m:nonSort", "m:title")), *self.texts(title, "m:subTitle")]
+        authors = []
+        for name in work.findall("m:name[@type='personal']", self.names):
+            roles = {text.strip(" .,").lower() for text in self.texts(name, "m:role/m:roleTerm")}
+            if roles & {"author", "aut"} or not roles and name.get("usage") == "primary":  # Not the advisors.
+                authors += self.texts(name, "m:namePart")[:1]  # A second part is a year of birth.
+        dates = self.texts(work, "m:originInfo/m:dateIssued", "m:originInfo/m:dateCreated")
+        return result(self.normalize(rid), ": ".join(filter(None, title)), self.pages + rid, **people(authors),
+                      date=one(re.findall("[0-9]{4}", " ".join(dates))),
+                      summary=clean(one(self.texts(work, "m:abstract")), 1400) or None)
 
-    async def records(self, ask, verb, *pairs):
-        """The records of one answer as plain data, and the feed's bookmark for the next part."""
-        root = tree(await ask(self.feed + "?" + form_encode([("verb", verb), *pairs])))
-        need(root.tag == self.oai + "OAI-PMH")
-        error, part, rows = root.find(self.oai + "error"), root.find(self.oai + verb), []
-        if error is not None:
-            code = error.get("code")
-            if code == "badResumptionToken":  # A bookmark lasts only a while.
-                self.forget()
-            need(code != "badResumptionToken", "expired")
-            need(code != "idDoesNotExist", "unavailable")
-            need(code == "noRecordsMatch")
-            return [], None
-        need(part is not None)
-        for record in part.findall(self.oai + "record"):
-            head, fields = record.find(self.oai + "header"), {}
-            need(head is not None)
-            for field in record.iter():
-                if field.tag.startswith(self.dc) and trim(field.text or ""):
-                    fields.setdefault(field.tag[len(self.dc):], []).append(trim(field.text))
-            rows.append({"id": trim(head.findtext(self.oai + "identifier") or ""), "fields": fields,
-                         "sets": [trim(x.text or "") for x in head.findall(self.oai + "setSpec")],
-                         "deleted": head.get("status") == "deleted",
-                         "words": plain(" ".join(fields.get("title", []) + fields.get("creator", [])))})
-        return rows, trim(part.findtext(self.oai + "resumptionToken") or "") or None
+    async def rows(self, ask, query, start, size):
+        root = tree(await ask(self.service + urllib.parse.urlencode({
+            "version": "1.2", "operation": "searchRetrieve", "recordSchema": "mods", "startRecord": start,
+            "maximumRecords": size, "query": self.within + query}, quote_via=urllib.parse.quote)))
+        total = root.findtext("s:numberOfRecords", "", self.names)
+        # A search that the library did not understand comes back with a count of zero and a diagnostic.
+        need(re.fullmatch("[0-9]{1,9}", total) and not any(e.tag.endswith("}diagnostic") for e in root.iter()))
+        return [{"xml": record} for record in root.findall("s:records/s:record", self.names)], int(total)
 
     async def search(self, ask, query, limit, page):
-        wanted = [w.strip(".'") for w in words(query).split()]
-
-        def matches():
-            return [row for row in self.seen.values() if all(w in row["words"] for w in wanted)]
-        async with self.lock:
-            if core.now_ms() > self.until:
-                self.forget()
-            if not self.seen or self.token and len(matches()) <= page * limit:
-                rows, token = await self.records(ask, "ListRecords", *(
-                    [("resumptionToken", self.token)] if self.token else [("metadataPrefix", "oai_dc"), ("set", self.set)]))
-                before = len(self.seen)
-                self.seen.update((row["id"], row) for row in rows)
-                self.token = token if len(self.seen) > before else None  # A feed that stands still has ended.
-            found, more = matches(), self.token is not None
-            note = "Searched the first %d records of the feed%s." % (
-                len(self.seen), ". Repeat the search to read on" if more else ", which is all of it")
-        return {"rows": found[(page - 1) * limit:], "parse": self.parse, "total": None, "note": note,
-                "more": more or len(found) > page * limit}
+        rows, total = await self.rows(ask, 'alma.all_for_ui all "' + words(query) + '"', (page - 1) * limit + 1, limit)
+        return {"rows": rows, "parse": self.parse, "total": total}
 
     async def record(self, ask, rid):
-        rows, _ = await self.records(ask, "GetRecord", ("metadataPrefix", "oai_dc"), ("identifier", rid))
+        rows, _ = await self.rows(ask, "alma.mms_id==" + rid, 1, 2)
         need(len(rows) == 1, "unavailable")
         found = self.parse(rows[0])
         need(found["id"] == rid)
@@ -679,7 +650,7 @@ class Feed:
 
 
 KINDS = {"dspace": DSpace, "dataverse": Dataverse, "dryad": Dryad, "figshare": Figshare, "escholarship": EScholarship,
-         "datacommons": DataCommons, "invenio": Invenio, "rucore": RUcore, "feed": Feed}
+         "datacommons": DataCommons, "invenio": Invenio, "rucore": RUcore, "alma": Alma}
 
 
 # --- One campus as an MCP server ----------------------------------------------
@@ -700,7 +671,8 @@ def watched(fetch, client):
             headers = dict(headers or {}, Accept="application/xml, text/xml")
         response = fetch(url, deadline, method, body, headers)
         moved = 300 <= response.status < 400 and "/not_found" not in (response.headers.get("location") or "")
-        if response.status in REFUSALS or moved:
+        # A 401 can mean one hidden record. From a library search it means that the search needs a login.
+        if response.status in REFUSALS or moved or client.xml and response.status == 401:
             client.pause_until = core.now_ms() + HOUR
         if client.xml and response.status == 200:
             response.chunks = quoted(response.chunks)
@@ -748,8 +720,7 @@ def options(campus):
             need(not core.private_query(query), "privateQuery")
             answer = await guarded(source.search(ask, query, limit, page), ("unavailable", "redirect", "format"))
             found = core.search_page(answer, page, limit)
-            found["hasMore"] = answer.get("more", found["hasMore"])
-            found["warnings"] += [n for n in (getattr(source, "note", None), campus.get("note"), answer.get("note")) if n]
+            found["warnings"] += [n for n in (getattr(source, "note", None), campus.get("note")) if n]
             return dict({"repository": name}, **found)
         rid = source.normalize(args["id"])
 
@@ -765,8 +736,6 @@ def options(campus):
         code = "invalid" if isinstance(error, core.PublicError) else getattr(error, "code", None)
         if code == "hold":
             return "This repository is on hold, so nothing was sent. " + campus["hold"]
-        if code == "expired":
-            return "The library's feed lost our place, so this search stopped. Search again to start from the beginning."
         if code == "invalid":  # The shared text also describes the citation tools.
             return ("Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup. " + source.help)
         return explain(error)

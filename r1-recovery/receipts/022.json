@@ -153,5 +153,129 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "Read what the feed's site asks of programs.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:59:58Z",
+    "finished_utc": "2026-12-23T20:59:58Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:59:58Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/robots.txt",
+        "status": 200,
+        "type": "",
+        "ms": 530
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "See whether a search by title words alone finds a known thesis.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:00:53Z",
+    "finished_utc": "2026-12-23T21:00:55Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:00:53Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=dc&maximumRecords=5&startRecord=1&query=alma.title%20all%20%22capacitive%20performance%20dimensional%20metal%20carbides%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2104
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "See whether the catalogue entry of a known thesis links to the repository.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:01:59Z",
+    "finished_utc": "2026-12-23T21:01:59Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:01:59Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=5&startRecord=1&query=alma.mms_id=991007976159704721%20or%20alma.mms_id=991014632163204721",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 749
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Research Discovery",
+    "finder": null,
+    "purpose": "Test the search that the tool would send: keywords inside the library's collection of Drexel theses.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:02:58Z",
+    "finished_utc": "2026-12-23T21:03:00Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:02:58Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&maximumRecords=3&startRecord=1&query=alma.iepa_pid==61152559660004721%20and%20alma.mms_tagSuppressed=false%20and%20alma.all_for_ui%20all%20%22capacitive%20metal%20carbides%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1857
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

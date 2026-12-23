@@ -1,0 +1,64 @@
+[
+  {
+    "campus": "095",
+    "school": "Tulane University",
+    "repository": "Tulane University Digital Collections",
+    "finder": null,
+    "purpose": "Ask whether the library's documented SRU search is open, inside the theses collection.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:01:10Z",
+    "finished_utc": "2026-12-23T21:01:14Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:01:10Z",
+        "host": "tulane.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&maximumRecords=5&startRecord=1&query=alma.mms_memberOfDeep=%2281432617840006326%22%20and%20alma.title%20all%20%22symbolic%20powers%20ideals%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 3374
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "095",
+    "school": "Tulane University",
+    "repository": "Tulane University Digital Collections",
+    "finder": null,
+    "purpose": "See whether the public item page names the title in a form that a program can read.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:03:23Z",
+    "finished_utc": "2026-12-23T21:03:23Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:03:23Z",
+        "host": "tulane.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://tulane.alma.exlibrisgroup.com/discovery/delivery/01TUL_INST:Tulane/9945843276606326",
+        "status": 200,
+        "type": "text/html",
+        "ms": 369
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

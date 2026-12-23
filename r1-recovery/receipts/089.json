@@ -34,5 +34,67 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
+    "finder": null,
+    "purpose": "Ask whether the library's documented SRU search is open, and where three known theses are now.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:01:21Z",
+    "finished_utc": "2026-12-23T21:01:22Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:01:21Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=5&startRecord=1&query=alma.title%20all%20%22knowledge%20guided%20learning%20sparse%20structured%20domains%22%20or%20alma.title%20all%20%22artificial%20software%20diversification%20program%20synthesis%22%20or%20alma.mms_id=9928452084101421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1619
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
+    "finder": null,
+    "purpose": "Test the search that the tool would send: keywords inside the library's collection of UT Dallas theses.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:03:00Z",
+    "finished_utc": "2026-12-23T21:03:03Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:03:01Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&maximumRecords=3&startRecord=1&query=alma.iepa_pid==61266513520001421%20and%20alma.mms_tagSuppressed=false%20and%20alma.all_for_ui%20all%20%22program%20synthesis%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2524
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

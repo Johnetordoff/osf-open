@@ -1,0 +1,32 @@
+[
+  {
+    "campus": "138",
+    "school": "UMass Lowell",
+    "repository": "Scholarship@UMass Lowell",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:59:09Z",
+    "finished_utc": "2026-12-23T20:59:10Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:59:09Z",
+        "host": "uml.dspacedirect.org",
+        "method": "GET",
+        "url": "https://uml.dspacedirect.org/robots.txt",
+        "status": null,
+        "error": "URLError:"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

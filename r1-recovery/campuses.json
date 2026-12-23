@@ -70,11 +70,11 @@
   },
   {
     "key": "022",
-    "id": "drexel_research_discovery_direct",
+    "id": "drexel_theses_direct",
     "school": "Drexel University",
-    "repository": "Drexel Research Discovery",
+    "repository": "Drexel Electronic Theses, Dissertations, and Graduate Projects",
     "incident": "incidents/022-drexel.md",
-    "blocked": "We found a harvesting feed that lists records by date, but no keyword search for programs. The project owner decides whether that is enough."
+    "blocked": "The library's open search finds Drexel's theses, and the tool for it needs one more known record."
   },
   {
     "key": "024",
@@ -293,11 +293,29 @@
   },
   {
     "key": "089",
-    "id": "utdallas_treasures",
+    "id": "utdallas_theses_direct",
     "school": "UT Dallas",
-    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
     "incident": "incidents/089-ut-dallas.md",
-    "blocked": "The repository has moved: on 23 December 2026 its address led to the library catalogue. Ask UT Dallas Libraries whether programs may search the new place."
+    "kind": "alma",
+    "origin": "https://utdallas.alma.exlibrisgroup.com",
+    "library": "01UT_DALLAS",
+    "within": "alma.iepa_pid==61266513520001421",
+    "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
+    "note": "This covers the theses in the library catalog, not the other collections of the Digital Repository.",
+    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "samples": [
+      {
+        "query": "speaker recognition",
+        "id": "9927940413901421",
+        "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification"
+      },
+      {
+        "query": "software diversification program synthesis",
+        "id": "9928415266701421",
+        "title": "Artificial Software Diversification Through Program Synthesis"
+      }
+    ]
   },
   {
     "key": "091",
@@ -347,11 +365,29 @@
   },
   {
     "key": "095",
-    "id": "tulane_digital_collections",
+    "id": "tulane_theses_direct",
     "school": "Tulane University",
-    "repository": "Tulane University Digital Collections",
+    "repository": "Tulane Theses and Dissertations Archive",
     "incident": "incidents/095-tulane.md",
-    "blocked": "We found no published address where programs can search the collections. Ask Tulane's digital collections team first."
+    "kind": "alma",
+    "origin": "https://tulane.alma.exlibrisgroup.com",
+    "library": "01TUL_INST",
+    "within": "alma.mms_memberOfDeep=\"81432617840006326\"",
+    "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
+    "note": "This covers the theses in the library catalog, not Tulane's other digital collections.",
+    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "samples": [
+      {
+        "query": "symbolic powers ideals",
+        "id": "9945843276606326",
+        "title": "Symbolic powers of ideals: From interpolation to rational extensions"
+      },
+      {
+        "query": "automorphism group compact semigroups",
+        "id": "9945513014506326",
+        "title": "On the Automorphism Group of Certain Types of Compact Semigroups"
+      }
+    ]
   },
   {
     "key": "101",
@@ -470,7 +506,7 @@
     "school": "University of Maine",
     "repository": "Specto, University of Maine Collections",
     "incident": "incidents/132-maine.md",
-    "blocked": "We found no published address where programs can search the new repository. The university's older data archive did not answer."
+    "blocked": "On 23 December 2026 the library search for programs answered that it needs a login (HTTP 401). Ask the library first."
   },
   {
     "key": "133",

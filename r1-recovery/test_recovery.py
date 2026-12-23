@@ -38,8 +38,8 @@ SITES = {
     "datacommons": {"kind": "datacommons", "base": "https://dc.example.edu/discovery"},
     "invenio": {"kind": "invenio", "origin": "https://rdm.example.edu"},
     "rucore": {"kind": "rucore", "origin": "https://ru.example.edu", "portal": "ETD", "collections": ["c1", "c2"]},
-    "feed": {"kind": "feed", "feed": "https://lib.example.edu/oai/X1/request", "set": "works", "ids": "oai:lib.X1:",
-             "pages": "https://works.example.edu/outputs/"},
+    "alma": {"kind": "alma", "origin": "https://lib.example.edu", "library": "01X_INST", "within": "alma.iepa_pid==61",
+             "pages": "https://search.example.edu/fulldisplay?vid=01X&docid=alma"},
 }
 
 
@@ -139,23 +139,21 @@ def theses(*rows, total=None):
     return {"@attributes": {"version": "0.3"}, "results": found}
 
 
-def entry(number=12345, title="Tidal marsh survey", sets=("works",), page="https://works.example.edu/outputs/%d", **changes):
-    fields = dict(identifier=["10.1234/abc", "998", page % number], title=title, type=["text", "Dataset"],
-                  creator="Rivera, Ana", contributor="Lee, B.", date="2020", description="Notes") | changes
-    marks = "".join("<setSpec>%s</setSpec>" % name for name in sets)
-    text = "".join("<dc:%s>%s</dc:%s>" % (k, v, k) for k, vs in fields.items() for v in ([vs] if isinstance(vs, str) else vs))
-    return ("<record><header><identifier>oai:lib.X1:%d</identifier>%s</header><metadata><o:dc xmlns:o=\"o\" "
-            "xmlns:dc=\"http://purl.org/dc/elements/1.1/\">%s</o:dc></metadata></record>" % (number, marks, text))
+def book(number=9912345678, title="<title>Tidal marsh survey</title>", dates="<dateIssued>2020</dateIssued>"):
+    """A thesis as a library sends it. The number inside the description is the library's own business."""
+    return ("""<record><recordData><mods xmlns="http://www.loc.gov/mods/v3">
+        <titleInfo type="alternative"><title>Marsh report</title></titleInfo><titleInfo>%s</titleInfo>
+        <name type="personal"><namePart>Lee, B.</namePart><role><roleTerm>thesis advisor.</roleTerm></role></name>
+        <name type="personal" usage="primary"><namePart>Rivera, Ana</namePart><namePart type="date">1990-</namePart>
+          <role><roleTerm>author.</roleTerm></role></name>
+        <name type="corporate"><namePart>Example University</namePart></name>
+        <originInfo>%s</originInfo><abstract>Notes</abstract><recordInfo><recordIdentifier>5</recordIdentifier></recordInfo>
+        </mods></recordData><recordIdentifier>%s</recordIdentifier></record>""" % (title, dates, number))
 
 
-def feed(*entries, verb="ListRecords", token=None, error=None):
-    inside = "<error code=\"%s\"/>" % error if error else "<%s>%s%s</%s>" % (verb, "".join(entries), "" if token is None else (
-        "<resumptionToken completeListSize=\"9\">%s</resumptionToken>" % token), verb)
-    return "<?xml version=\"1.0\"?><OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\">" + inside + "</OAI-PMH>"
-
-
-def one_entry(*entries, **more):
-    return feed(*entries, verb="GetRecord", **more)
+def books(*rows, total=None, more=""):
+    return ("""<?xml version="1.0"?><searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><numberOfRecords>%s</numberOfRecords>
+        <records>%s</records>%s</searchRetrieveResponse>""" % (len(rows) if total is None else total, "".join(rows), more))
 
 
 class Source:
@@ -219,9 +217,8 @@ RECORDS = {
     "rucore": (theses(thesis()), theses(thesis()), "rutgers-lib:74700", dict(
         SAME, url="https://ru.example.edu/rutgers-lib/74700/", doi="10.1234/abc", authors=["Rivera, Ana"],
         permalink="https://doi.org/10.1234/abc", date="2020-05", type="Ph.D.")),
-    "feed": (feed(entry()), one_entry(entry()), "oai:lib.X1:12345", dict(
-        SAME, url="https://works.example.edu/outputs/12345", doi="10.1234/abc", authors=["Rivera, Ana"],
-        permalink="https://doi.org/10.1234/abc", date="2020", type="Dataset")),
+    "alma": (books(book()), books(book()), "9912345678", dict(
+        SAME, url="https://search.example.edu/fulldisplay?vid=01X&docid=alma9912345678", authors=["Rivera, Ana"], date="2020")),
 }
 
 
@@ -261,11 +258,7 @@ class Adapters(unittest.TestCase):
             self.assertEqual([record.get("summary"), record.get("type")], [None, None], site)
             for title in (None, "", " "):  # A record without a title is a broken reply.
                 s = Source(site, swapped(found, **{"Tidal marsh survey": title}), swapped(one, **{"Tidal marsh survey": title}))
-                if site != "feed":  # There, a search compares titles, so this record is no hit.
-                    self.assertIn("could not be verified", s.search(), site)
-                    s.replies[:-1] = []
-                else:
-                    del s.replies[0]
+                self.assertIn("could not be verified", s.search(), site)
                 self.refused(s, rid, "could not be verified")
 
     def confirmed(self, source, rid, title="Tidal marsh survey"):
@@ -549,68 +542,59 @@ class Adapters(unittest.TestCase):
         for reply in (theses(thesis(5)), {"error": "maintenance"}):
             self.refused(Source("rucore", reply), "rutgers-lib:74700", "could not be verified")
 
+    def test_library_catalog(self):
+        long = "<nonSort>The</nonSort><title>marsh</title><subTitle>a tidal survey</subTitle>"
+        s = Source("alma", books(book(), book(9912345679, long), total=12), books(book(9912345679, long)), books(book()))
+        page = s.search('Tidal: "marsh" OR title=*', limit=2, page=4)
+        inside = "alma.iepa_pid==61 and alma.mms_tagSuppressed=false and "
+        self.assertEqual(s.params(), {"version": "1.2", "operation": "searchRetrieve", "recordSchema": "mods", "startRecord": "7",
+                                      "maximumRecords": "2", "query": inside + 'alma.all_for_ui all "tidal marsh or title"'})
+        self.assertTrue(s.requests[-1][1].startswith("https://lib.example.edu/view/sru/01X_INST?version=1.2&"))
+        self.assertNotIn("+", s.requests[-1][1])
+        self.assertEqual([[r["id"] for r in page["records"]], page["reportedTotal"], page["hasMore"]],
+                         [["9912345678", "9912345679"], 12, True])
+        self.assertIn("by title, not by best match", page["warnings"][0])
+        self.confirmed(s, " 9912345679 ", "The marsh: a tidal survey")
+        self.assertEqual([s.params()[k] for k in ("startRecord", "maximumRecords", "query")],
+                         ["1", "2", inside + "alma.mms_id==9912345679"])
+        self.confirmed(s, "https://search.example.edu/fulldisplay?vid=01X&docid=alma9912345678")
+        for rid in ("12345678", "991234", "9912345678 or 1", "https://other.example.edu/fulldisplay?vid=01X&docid=alma9912345678"):
+            self.assertIn("MMS ID", s.record(rid))
+        self.assertEqual(len(s.requests), 3)
 
-    def test_feed(self):
-        more = entry(5, "Marsh birds &amp; tidal-flat plants", creator="de Souza, Zoé")
-        s = Source("feed", feed(entry(), entry(4, "Desert survey"), token="a b"), feed(more, token=""), one_entry(more))
-        first = {"verb": "ListRecords", "metadataPrefix": "oai_dc", "set": "works"}
-        page = s.search("Tidal marsh.")
-        self.assertEqual([page["count"], page["reportedTotal"], page["hasMore"], page["warnings"]], [
-            1, None, True, ["Searched the first 2 records of the feed. Repeat the search to read on."]])
-        self.assertEqual(s.params(), first)
-        page = s.search("Tidal marsh.")  # Reads on where the first search stopped.
-        self.assertEqual([[r["id"] for r in page["records"]], page["hasMore"], page["warnings"]], [
-            ["oai:lib.X1:12345", "oai:lib.X1:5"], False, ["Searched the first 3 records of the feed, which is all of it."]])
-        self.assertEqual(s.params(), {"verb": "ListRecords", "resumptionToken": "a b"})
-        page = s.search("Tidal marsh.", limit=1, page=2)
-        self.assertEqual([[r["id"] for r in page["records"]], page["hasMore"]], [["oai:lib.X1:5"], False])
-        self.assertEqual([s.search("souza TIDAL")["count"], s.search("souza desert")["count"]], [1, 0])
-        self.assertEqual(len(s.requests), 2)  # The whole feed is read, so nothing more is sent.
-        self.assertEqual(self.confirmed(s, "oai:lib.X1:5", "Marsh birds & tidal-flat plants")["authors"], ["de Souza, Zoé"])
-        self.assertEqual(s.params(), {"verb": "GetRecord", "metadataPrefix": "oai_dc", "identifier": "oai:lib.X1:5"})
-        with mock.patch.object(core, "now_ms", lambda now=core.now_ms(): now + finders.HOUR + 5000):
-            s.replies.append(feed(error="noRecordsMatch"))
-            self.assertEqual(s.search()["count"], 0)  # After an hour it starts again.
-            self.assertEqual(s.params(), first)
+    def test_library_catalog_authors_and_dates(self):
+        def record(old="", new="", **changes):
+            return self.confirmed(Source("alma", books(book(**changes).replace(old, new))), "9912345678")
+        self.assertEqual(record("<role><roleTerm>author.</roleTerm></role>")["authors"], ["Rivera, Ana"])
+        self.assertEqual(record("thesis advisor.", "Author")["authors"], ["Lee, B.", "Rivera, Ana"])
+        self.assertEqual(record("<role><roleTerm>thesis advisor.</roleTerm></role>")["authors"], ["Rivera, Ana"])
+        for dates, year in (("<dateIssued>19uu</dateIssued><dateIssued>[1998?]</dateIssued>", "1998"), ("", None),
+                            ("<dateOther>2015.</dateOther><dateCreated>2014</dateCreated>", "2014")):
+            self.assertEqual(record(dates=dates)["date"], year)
 
-    def test_feed_reads_only_as_much_as_a_page_needs(self):
-        parts = [feed(*(entry(10 * n + k) for k in range(3)), token="t%d" % n) for n in range(4)]
-        s = Source("feed", *parts)
-        page = s.search(limit=2)
-        self.assertEqual([page["count"], page["hasMore"], len(s.requests)], [2, True, 1])
-        self.assertEqual([[r["id"][-1] for r in s.search(limit=1, page=2)["records"]], len(s.requests)], [["1"], 1])
-        self.assertEqual([s.search(limit=2, page=2)["count"], len(s.requests)], [2, 2])
-        s = Source("feed", feed(entry(), token="a"), feed(entry(), token="b"))  # A feed that repeats itself has ended.
-        s.search()
-        self.assertFalse(s.search()["hasMore"])
-
-    def test_feed_refuses_other_records_and_broken_answers(self):
-        gone = entry().replace("<header>", '<header status="deleted">')
-        for bad in (gone, entry(sets=("catalog",)), entry(page="https://elsewhere.example/%d")):
-            self.refused(Source("feed", one_entry(bad)), "oai:lib.X1:12345")
-            if bad != gone:
-                self.assertEqual(Source("feed", feed(bad, entry(6))).search()["omittedCount"], 1)
-        for reply, message in ((one_entry(error="idDoesNotExist"), "could not be confirmed"),
-                               (one_entry(error="noRecordsMatch"), "could not be confirmed"),
-                               (one_entry(entry(), entry(6)), "could not be confirmed"),
-                               (one_entry(entry(6)), "could not be verified"), (one_entry(error="badVerb"), "could not be verified"),
-                               (feed(entry()), "could not be verified"), ("<html/>", "could not be verified")):
-            s = Source("feed", reply, one_entry(entry()))
-            self.refused(s, "oai:lib.X1:12345", message)
-            self.confirmed(s, "oai:lib.X1:12345")  # One odd record does not stop the source.
-        s = Source("feed", feed(entry(), token="a"), feed(error="badResumptionToken"), feed(entry(6)))
-        s.search()
-        self.assertIn("lost our place", s.search())
-        self.assertEqual([[r["id"] for r in s.search()["records"]], s.params()["set"]], [["oai:lib.X1:6"], "works"])
-        for reply in ("<html><p>Are you human?</html>", '<!DOCTYPE x [<!ENTITY a "b">]>' + feed(entry()), "{}", ""):
-            for ask in (Source.search, lambda source: source.record("oai:lib.X1:12345")):
-                s = Source("feed", reply)
+    def test_library_catalog_refuses_other_records_and_broken_answers(self):
+        unknown = "<diagnostics><diagnostic xmlns=\"http://www.loc.gov/zing/srw/diagnostic/\">Unsupported index</diagnostic></diagnostics>"
+        empty = "<record><recordData/><recordIdentifier>9912345678</recordIdentifier></record>"
+        for reply, message in ((books(), "could not be confirmed"), (books(book(), book()), "could not be confirmed"),
+                               (books(book(9912345679)), "could not be verified"), (books(empty), "could not be verified"),
+                               (books(book(), more=unknown), "could not be verified"), ("<html/>", "could not be verified")):
+            s = Source("alma", reply, books(book()))
+            self.refused(s, "9912345678", message)
+            self.confirmed(s, "9912345678")  # One odd answer does not stop the source.
+        for reply in (books(more=unknown), books(total=""), books(empty), books(book(title="")), "<html/>"):
+            self.assertIn("could not be verified", Source("alma", reply).search())  # Not an empty result.
+        self.assertEqual(Source("alma", books(book("5"), book())).search()["omittedCount"], 1)
+        self.assertEqual(Source("alma", books()).search()["count"], 0)
+        for reply in ("<html><p>Are you human?</html>", '<!DOCTYPE x [<!ENTITY a "b">]>' + books(book()), "{}", "",
+                      (401, {}, "")):  # Here a 401 closes the search as a whole.
+            for ask in (Source.search, lambda source: source.record("9912345678")):
+                s = Source("alma", reply)
                 self.assertIn("not available right now", ask(s), reply)
                 self.assertIn("temporarily limited", ask(s))
-        self.assertIn("exceeds the safe size", Source("feed", feed(entry(description="x" * 4000000))).search())
+        self.assertIn("exceeds the safe size", Source("alma", books(book(), more=" " * 4000000)).search())
 
-    def test_only_a_feed_is_asked_for_xml(self):
-        for site, accept in (("feed", "application/xml, text/xml"), ("dspace", "application/json")):
+    def test_only_a_library_catalog_is_asked_for_xml(self):
+        for site, accept in (("alma", "application/xml, text/xml"), ("dspace", "application/json")):
             s, seen = Source(site, *RECORDS[site][:1]), []
             with mock.patch.object(s, "fetch", lambda *request, fetch=s.fetch: seen.append(request[4]) or fetch(*request)):
                 s.search()
