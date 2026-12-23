@@ -156,7 +156,7 @@ class Network:
         try:
             response = self.fetch(url, started + 30, method, body, headers)
         except Exception as error:
-            entry["error"] = core.clean(type(error).__name__ + ": " + str(error), 200)
+            entry["error"] = core.clean(type(error).__name__ + ": " + str(getattr(error, "reason", None) or error), 200)
             del entry["rest_until"]
             raise
         del entry["rest_until"]

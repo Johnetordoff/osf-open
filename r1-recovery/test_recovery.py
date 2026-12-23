@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.error
 import urllib.parse
 from unittest import mock
 
@@ -929,11 +930,12 @@ class Acceptance(unittest.TestCase):
         self.assertIn("answered HTTP 302", self.run_check(*replies, *twice)["stopped"])
 
     def test_requests_that_fail_are_counted(self):
-        def broken(*request):
-            raise TimeoutError
-        with mock.patch.object(self, "fetch", broken):
-            run = self.run_check()
-        self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, "TimeoutError:", False])
+        for error, saved in ((TimeoutError(), "TimeoutError:"), (urllib.error.URLError(OSError("Tunnel connection failed: 502 Bad Gateway")),
+                                                                 "URLError: Tunnel connection failed: 502 Bad Gateway")):
+            self.clock += 7200
+            with mock.patch.object(self, "fetch", side_effect=error):
+                run = self.run_check()
+            self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, saved, False])
 
     def test_a_refusal_rests_the_host(self):
         self.clock += 0.9  # Receipts keep whole seconds, and a rest must not end early for that.
@@ -1130,7 +1132,7 @@ class Campuses(unittest.TestCase):
 
     def test_roster(self):
         self.assertEqual(len(self.campuses), 29)
-        self.assertLessEqual(set("005 024 051 055 067 080 081 091 123 167 183".split()),  # Only the owner lifts a hold.
+        self.assertLessEqual(set("005 007 024 051 055 067 071 080 081 091 093 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
         for field in ("key", "id", "school"):
             values = [c[field] for c in self.campuses]

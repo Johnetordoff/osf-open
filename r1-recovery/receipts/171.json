@@ -68,5 +68,41 @@
       "url": "https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH",
       "doi": "10.18130/V3/C1HNCH"
     }
+  },
+  {
+    "campus": "171",
+    "school": "University of Virginia",
+    "repository": "LibraData, University of Virginia Dataverse",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the next check.",
+    "commit": "76cfb3d35b2cd51c27e103b92c4aa93b2d1b60db",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:59:10Z",
+    "finished_utc": "2026-12-23T21:59:11Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:59:10Z",
+        "host": "dataverse.lib.virginia.edu",
+        "method": "GET",
+        "url": "https://dataverse.lib.virginia.edu/robots.txt",
+        "status": 202,
+        "type": "text/html",
+        "ms": 580,
+        "headers": {
+          "server": "awselb/2.0",
+          "x-amzn-waf-action": "challenge"
+        },
+        "rest_until": "2026-12-23T22:59:12Z"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

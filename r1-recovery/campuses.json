@@ -30,6 +30,8 @@
     "incident": "incidents/007-boston-college.md",
     "kind": "invenio",
     "origin": "https://dashboard.lira.bc.edu",
+    "interval": 10000,
+    "hold": "The site's robots.txt closes its search and its API to programs. Ask the Law Library first.",
     "note": "This is the Law School's repository. It also holds its law reviews, whose authors can be from anywhere.",
     "samples": [
       {
@@ -74,7 +76,26 @@
     "school": "Drexel University",
     "repository": "Drexel Electronic Theses, Dissertations, and Graduate Projects",
     "incident": "incidents/022-drexel.md",
-    "blocked": "The library's open search finds Drexel's theses, and the tool for it needs one more known record."
+    "kind": "alma",
+    "origin": "https://drexel.alma.exlibrisgroup.com",
+    "library": "01DRXU_INST",
+    "within": "alma.iepa_pid==61152559660004721",
+    "pages": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma",
+    "interval": 10000,
+    "note": "This covers the theses in the library catalog, not the articles and data in Drexel Research Discovery.",
+    "landing_needs_a_person": "A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "samples": [
+      {
+        "query": "two-dimensional metal carbides",
+        "id": "991007976159704721",
+        "title": "Capacitive Performance of Two-Dimensional Metal Carbides"
+      },
+      {
+        "query": "transition metal carbides MXenes chemistry",
+        "id": "991001688209704721",
+        "title": "Chemistry of two-dimensional transition metal carbides (MXenes)"
+      }
+    ]
   },
   {
     "key": "024",
@@ -222,6 +243,7 @@
     "kind": "rucore",
     "origin": "https://rucore.libraries.rutgers.edu",
     "portal": "ETD-RU",
+    "hold": "The site's robots.txt closes its search service to programs and the whole site to AI assistants. Ask Rutgers University Libraries first.",
     "collections": [
       "rucore10001600001",
       "rucore19991600001",
@@ -350,6 +372,7 @@
     "kind": "dataverse",
     "origin": "https://dataverse.tdl.org",
     "collection": "uthscsa",
+    "hold": "The Texas Data Repository refused the first request of this check with HTTP 403 on 23 December 2026. Ask the Texas Digital Library first.",
     "terms": " This tool is independent of the Texas Data Repository. By using it you accept the repository's terms: https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/289079299/Terms+of+Use and https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/292094101/Community+Norms",
     "samples": [
       {

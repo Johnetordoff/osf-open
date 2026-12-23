@@ -277,5 +277,36 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "022",
+    "school": "Drexel University",
+    "repository": "Drexel Electronic Theses, Dissertations, and Graduate Projects",
+    "finder": null,
+    "purpose": "Find a second known thesis in the library's collection of Drexel theses, with the search that the tool sends.",
+    "commit": "fed5902f5e4ea5651266620cd52f11a0a0366c04",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:01:31Z",
+    "finished_utc": "2026-12-23T22:01:34Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:01:31Z",
+        "host": "drexel.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22two%20dimensional%20metal%20carbides%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2748
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

@@ -1,0 +1,33 @@
+[
+  {
+    "campus": "039",
+    "school": "Johns Hopkins University",
+    "repository": "Johns Hopkins Research Data Repository",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check.",
+    "commit": "fed5902f5e4ea5651266620cd52f11a0a0366c04",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:01:11Z",
+    "finished_utc": "2026-12-23T22:01:11Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:01:11Z",
+        "host": "archive.data.jhu.edu",
+        "method": "GET",
+        "url": "https://archive.data.jhu.edu/robots.txt",
+        "status": 200,
+        "type": "text/plain",
+        "ms": 190
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]
