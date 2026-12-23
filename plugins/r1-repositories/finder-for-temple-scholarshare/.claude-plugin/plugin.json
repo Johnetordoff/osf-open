@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-temple-scholarshare",
+  "version": "0.1.0",
+  "description": "Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "TUScholarShare",
+    "Temple University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

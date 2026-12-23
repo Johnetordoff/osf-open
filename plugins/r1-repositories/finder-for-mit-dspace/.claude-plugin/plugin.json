@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-mit-dspace",
+  "version": "0.1.0",
+  "description": "Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "DSpace@MIT",
+    "Massachusetts Institute of Technology",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

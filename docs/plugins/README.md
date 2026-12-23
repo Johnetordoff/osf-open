@@ -19,8 +19,11 @@ Independent, repository-specific AI research tools maintained by John Tordoff. S
 | Dryad | Dataset metadata, publication dates and reuse information | [Finder for Dryad](../../plugins/finder-for-dryad/README.md) |
 | PANGAEA | Earth science dataset title phrases and DOI records in DataCite | [Finder for PANGAEA](../../plugins/finder-for-pangaea/README.md) |
 | Mendeley Data | DataCite-indexed dataset citations and versioned DOI lookup | [Finder for Mendeley Data](../../plugins/finder-for-mendeley-data/README.md) |
+| 187 R1 universities | DataCite records by university affiliation, across all campuses or a selection (hosted server, Claude package) | [Finder for R1 Universities](../../plugins/r1-universities/README.md) |
+| One R1 university | DataCite records for a single campus, with one Claude plugin per university | [R1 campus Finders](../../plugins/r1-campuses/README.md) |
+| Nine R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex (local, Claude packages) | [R1 repository Finders](../../plugins/r1-repositories/README.md) |
 
-Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these seven plugins edits a source repository.
+Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these plugins edits a source repository.
 
 ## Connect your tools
 
