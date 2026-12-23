@@ -2,11 +2,10 @@
 
 Search tools (Finders) for the repositories of the 29 R1 universities that the project's tracker counted as open on 21 December 2026.
 
-State on 23 December 2026, 22:32 UTC:
+State on 23 December 2026, 22:38 UTC:
 
 - **None passed** the full live check.
-- **1 works on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 022.
-- **5 worked in an earlier version** of their tools. The present versions still need their live check: 089, 095, 108, 133, 171.
+- **6 worked in an earlier version** of their tools. The present versions still need their live check: 022, 089, 095, 108, 133, 171.
 - **5 are built, but not confirmed live**: 013, 039, 109, 110, 138.
 - **15 are built and on hold**, so nothing is sent: 005, 007, 024, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool that can run yet**: 042, 057, 132.
@@ -17,7 +16,7 @@ Each tool asks the site that holds the records, never an index of it. Some cover
 - **Theses only:** Drexel (022), UT Dallas (089) and Tulane (095), through the open search of their library catalogs, and Rutgers (071).
 - **Data only:** Johns Hopkins (039), Princeton (067), UT Health San Antonio (093), Virginia (171) and UC Berkeley (101), where it is Dryad data with a Berkeley author.
 
-Two kinds of search are narrow. For three University of California campuses (108, 109 and 110) a search looks only at an item's own keywords. For Carnegie Mellon (013) it looks only at titles.
+One kind of search is narrow: for three University of California campuses (108, 109 and 110), it looks only at an item's own keywords.
 
 More here:
 

@@ -1,6 +1,6 @@
 # 095 · Tulane University
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
+**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. We have not opened the record page, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 

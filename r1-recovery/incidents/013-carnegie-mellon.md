@@ -1,11 +1,12 @@
 # 013 · Carnegie Mellon University
 
-**Built, not checked live.** The tool for KiltHub is built and passes its offline tests. On 23 December 2026 the live check of an earlier version failed: it looked for the words in all fields, and Figshare listed ten unrelated papers first. The tool now looks for them in titles, and one separate search showed that this finds the known record. The present version has not run live yet.
+**Built, not checked live.** The tool for KiltHub is built and passes its offline tests. On 23 December 2026 the live check of an earlier version failed. The tool sent its words without naming a field, and Figshare listed ten unrelated papers. Now it names the field for each word, as Figshare's guide asks. One separate search showed that this finds the known record. The present version has not run live yet.
 
 ## What failed
 
 - **No request to this repository was on record before 23 December 2026.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
 - **20 December: approved, not built.** The project's [product queue](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/institutional-finders/QUEUE.md#L21) lists KiltHub with the note "Confirm institutional Figshare scope".
+- **23 December, 22:26:05 UTC: the first live check did not find the known record.** The tool had sent its words without naming a field. Figshare answered HTTP 200 with ten unrelated papers. The tool now names the field for each word.
 
 ## Root cause
 
@@ -15,7 +16,7 @@ Confidence: medium. To confirm: One live search with number 231 in which every r
 
 ## Correction
 
-The tool searches Carnegie Mellon's own section through Figshare's public API, the one that the project's general Figshare Finder already uses. It looks for the words in titles. When it looked in every field, Figshare listed unrelated papers first.
+The tool searches Carnegie Mellon's own section through Figshare's public API, the one that the project's general Figshare Finder already uses. It looks for the words in an item's main fields, such as its title and description, and names the field for each word, as [Figshare's guide](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/index.html) asks. Without that, Figshare listed unrelated papers.
 
 Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -24,8 +25,9 @@ Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_dire
 ## Live check
 
 - **23 December 2026, 22:11:39 UTC, one request.** We asked Figshare's interface for its robots.txt. It has none. HTTP 404.
-- **23 December 2026, 22:26:05 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the tool searches titles only.
-- **23 December 2026, 22:28:13 UTC, one request.** We asked for the same words again, this time in the title only. The known record was the only result. HTTP 200.
+- **23 December 2026, 22:26:05 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the tool names a field for each word, as Figshare's guide asks.
+- **23 December 2026, 22:28:13 UTC, one request.** We asked for the same words in the title, and named that field for each word. The known record was the only result. HTTP 200.
+- **23 December 2026, 22:34:09 UTC, one request.** We asked for them in all main fields, again named for each word. Three records came back, the known one among them. The tool now searches this way. HTTP 200.
 
 Every request, with its time, address and HTTP status: [receipts/013.json](../receipts/013.json). The text of the answers is not kept there.
 
@@ -40,7 +42,7 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [KiltHub](https://kilthub.cmu.edu/) ([official](https://guides.library.cmu.edu/kilthub)) |
 | Software | Figshare for Institutions, public API v2 ([official](https://guides.library.cmu.edu/kilthub)) |
-| Search | `POST https://api.figshare.com/v2/articles/search {"search_for":":title: aviation AND :title: trajectory","institution":231,"page":1,"page_size":5}` ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/swagger_parsed.json)) |
+| Search | `POST https://api.figshare.com/v2/articles/search {"search_for":":search_term: aviation AND :search_term: trajectory","institution":231,"page":1,"page_size":5}` ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/swagger_parsed.json)) |
 | Exact record | `GET https://api.figshare.com/v2/articles/14866251` ([official](https://github.com/figshare/user_documentation/blob/4a649fd92fea9307b0bef85fad74ec01843fc6a3/swagger_documentation/swagger_parsed.json)) |
 | Public page | `https://kilthub.cmu.edu/articles/{type}/{slug}/{id}` ([outside source](https://api.datacite.org/dois/10.1184/r1/12841247)) |
 | Sign-in | none |

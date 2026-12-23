@@ -11,7 +11,7 @@
 
 Not established. Princeton's own site was never tried. The project's existing Finder reads DataCite, a register of DOIs, and not Princeton's site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The reason is not on record. The tracker may mean a hold here, but does not say so. It may reflect the human check in front of Princeton's catalog.
 
-Confidence: low. To confirm: the project owner says what the hold was, or Princeton's research data team says whether programs may use its JSON addresses.
+Confidence: low. To confirm: The project owner says what the hold was, or Princeton's research data team says whether programs may use its JSON addresses.
 
 ## Correction
 

@@ -25,7 +25,7 @@ Built: `uc_berkeley_research_data_search` and `uc_berkeley_research_data_record`
 ## Live check
 
 - **23 December 2026, 22:11:12 UTC, one request.** We asked Dryad for its robots.txt. It leaves the address of the search open and asks for 5 seconds between requests. HTTP 200.
-- **23 December 2026, 22:15:09 UTC, no pass.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
+- **23 December 2026, 22:15:09 UTC, no pass with an earlier version.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
 

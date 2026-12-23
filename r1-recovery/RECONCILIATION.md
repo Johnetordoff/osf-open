@@ -60,7 +60,7 @@ We have asked nobody yet. Each incident file has the question, and the contact w
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the first live check | 013, 039, 109, 110 |
-| We | Run the live check again, because the tool has changed since | 089, 095, 108, 133, 171 |
+| We | Run the live check again, because the tool has changed since | 022, 089, 095, 108, 133, 171 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
@@ -91,7 +91,7 @@ Run on 23 December 2026:
 
 | Test | Code | Result |
 | --- | --- | --- |
-| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 71 of 71 pass |
+| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 73 of 73 pass |
 | All offline checks of the project, the commands of `scripts/check_offline.sh` | commit `a5101db` | all 22 groups pass |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
@@ -102,7 +102,7 @@ Run on 23 December 2026:
 | 005 | [Baylor University](incidents/005-baylor.md) | BEARdocs | On hold: refused |
 | 007 | [Boston College](incidents/007-boston-college.md) | LIRA, Boston College Law School | On hold: closed to programs |
 | 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Built; an earlier version failed, the present one is not checked live |
-| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup work; public page not confirmed |
+| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup worked in an earlier version; present version not checked live |
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | Built, not checked live |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
