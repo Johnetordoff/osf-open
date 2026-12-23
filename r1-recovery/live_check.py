@@ -279,10 +279,11 @@ def check(campus, network):
             query = run["paging_query"] = campus["samples"][1]["query"]
             ids = [r["id"] for r in call("_search", query=query, limit=10)["records"]]
         if len(ids) > 1:
-            # Page 2 of five is the end of the first ten, also where both leave out the same unusable rows.
+            # Page 2 of five is the end of the first ten, also where both leave out the same unusable rows. The first
+            # five rows hold at most five of the usable ones, so page 2 has to hold at least the rest.
             size = 5 if len(ids) > 5 else 1
             second = [r["id"] for r in call("_search", query=query, limit=size, page=2)["records"]]
-            checks["pagination_pass"] = second == (ids[-len(second):] if size > 1 and second else ids[1:2])
+            checks["pagination_pass"] = second == (ids[-max(len(second), len(ids) - 5):] if size > 1 else ids[1:2])
         else:
             run["pagination_note"] = "The search found one record, so there was no second page to read."
 

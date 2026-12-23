@@ -1039,9 +1039,10 @@ class Acceptance(unittest.TestCase):
         run = self.run_check(hits(*rows), lookup, hits(*rows[5:]), page)
         self.assertTrue(run["qualified"], run)
         self.assertIn("&per_page=5&start=5&", self.requests[2][1])
-        self.clock += 7200
-        run = self.run_check(hits(*rows), lookup, hits(*rows[:5]), page)  # The page number is ignored.
-        self.assertFalse(run["checks"]["pagination_pass"])
+        for wrong in (rows[:5], rows[9:], []):  # The page number is ignored, or page 2 lacks some or all of its records.
+            self.clock += 7200
+            run = self.run_check(hits(*rows), lookup, hits(*wrong), page)
+            self.assertFalse(run["checks"]["pagination_pass"], wrong)
 
     def test_text_from_a_site_cannot_steer_the_terminal(self):
         *replies, page = self.good()
