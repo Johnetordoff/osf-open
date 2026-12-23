@@ -4,6 +4,7 @@
 
 ## What failed
 
+- **20 December 2026, 06:35:13 UTC: nothing in an index.** OpenAIRE, an outside index of repositories, returned no records for this one ([run 50591840344](https://github.com/Johnetordoff/osf-open/actions/runs/50591840344)). That says nothing about the repository itself.
 - **20 December 2026, 06:37:33 UTC: throttled or challenged.** `GET https://preserve.lehigh.edu/do/oai/?verb=ListRecords&metadataPrefix=oai_dc` answered HTTP 429 after 377 ms ([run 50592060929](https://github.com/Johnetordoff/osf-open/actions/runs/50592060929)). The log kept neither headers nor body. The log does not print the address. [The script](https://github.com/Johnetordoff/osf-open/blob/59a4844489bc993d5b90f199d60f4c5c838ae639/institutional-finders/r1_openaire_probe.py) builds it. It ran on a GitHub cloud machine and named itself `IndependentResearchFinderQA/0.1`.
 
 ## Root cause
@@ -43,17 +44,19 @@ Known public records:
 - This lists records; it is not a keyword search. No documented keyword search was found. The path is Islandora's default and unconfirmed here. COAR lists /lehigh-scholarship/oai instead and marks it offline ([entry](https://ird.coar-repositories.org/systems/2c8a9192-0dc6-40e2-bba2-2d061ec694d6?lang=en)). The website's own keyword page, /browse-items/{collection number}?search_api_fulltext={query}, is HTML from an older public module, not a documented interface.
 - The ID format is confirmed by OpenAlex, which stores Lehigh records under these IDs, and matches the Islandora OAI module's code. The request address is only the Islandora default.
 
-**Keeping to this university.** The host holds only Lehigh's repository. Accept only preserve.lehigh.edu, and for lookup only IDs that start with oai:preserve.lehigh.edu:node-. The site also holds photographs, archives and collection pages, so to keep to research output accept only records whose page address starts with /lehigh-scholarship/.
+**Keeping to this university.** The host holds only Lehigh's repository. Accept only preserve.lehigh.edu, and for lookup only IDs that start with oai:preserve.lehigh.edu:node-. The site also holds photographs, archives and collection pages, so to keep to research output accept only records whose page address starts with /lehigh-scholarship/. This means the readable address, as in the known records above, not `/node/{number}`. It cannot be built from the number.
+
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-lehigh-preserve/README.md). It is not counted as a pass.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Repository policy: 'Individuals may access publicly available Lehigh Preserve items and metadata free of charge.' Reuse needs a full citation, and 'Any commercial use requires prior written permission'. ([official](https://library.lehigh.edu/about/policies-guidelines/lehigh-preserve-repository-policy))
 - Bot checks since October 2024. The library's blog: 'We only challenge a site visitor if their IP is coming from a range that is seeing increased traffic' and 'We never challenge visitors coming from our campus network.' ([official](https://github.com/lehigh-university-libraries/blog/blob/b6069f43776f0fb4a68f34b3fbd6cae27b6ce89d/posts/2024/10/23/turnstile.md))
 - The library's developers publish a newer filter, captcha-protect. By default it sends a visitor to a page at /challenge that answers with status 200. Its guide adds: "When `challengeURL` is blank, the default is `429`." So it sends 429 only if a library chose to show the check in place. We have not seen Lehigh's setting. ([official](https://github.com/libops/captcha-protect-docs/blob/6ffe8918aaccd0c4fa6ecf48379b04fb1559c445/configuration.md#L293-L306))
 - Use on this site: search summaries of the library's own site repository say that its Traefik settings exempt guest network addresses from captcha-protect, and that requests pass through captcha-protect before they reach Drupal. The files were not opened, so the protected and exempt paths are unknown. ([official](https://github.com/lehigh-university-libraries/isle-preserve))
-- robots.txt, harvesting terms and a published rate limit were not found.
+- We have not read the site's robots.txt. Harvesting terms and a published rate limit were not found. ([where we looked](https://preserve.lehigh.edu/))
 
 ## Still open
 

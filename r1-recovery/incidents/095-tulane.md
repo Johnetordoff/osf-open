@@ -1,6 +1,6 @@
 # 095 · Tulane University
 
-**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: a script builds the library's record pages in the browser, so a person has to open it. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
+**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 
@@ -18,15 +18,16 @@ The tool searches the Theses and Dissertations Archive through the library catal
 
 Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
+**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
-- **23 December 2026, 21:01:10 UTC, one look.** Ask whether the library's documented SRU search is open, inside the theses collection. HTTP 200.
-- **23 December 2026, 21:03:23 UTC, one look.** See whether the public item page names the title in a form that a program can read. HTTP 200.
-- **23 December 2026, 21:11:44 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **23 December 2026, 21:01:10 UTC, one request.** We asked whether the catalog's search for library systems (SRU) is open, inside the theses collection. It is. HTTP 200.
+- **23 December 2026, 21:03:23 UTC, one request.** We opened the library's viewer page for the known thesis. It held no title. A script fills it in. HTTP 200.
+- **23 December 2026, 21:11:44 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the tool has changed: it waits 10 seconds between requests, not 3. The requests are the same.
+- **23 December 2026, 22:02:00 UTC, one request.** We read the server's robots.txt. It leaves the search open and asks for 10 seconds between requests. HTTP 200.
 
-Every request and answer: [receipts/095.json](../receipts/095.json).
+Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there.
 
 To finish it, a person opens [the public page](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) and compares its title with "Symbolic powers of ideals: From interpolation to rational extensions".
 
@@ -43,20 +44,21 @@ Known public records. The live check looks for the first one. It uses the second
 | Software | Ex Libris Alma Digital, shown in the Primo VE catalog ([official](https://library.tulane.edu/news/tulane-university-libraries-elevates-digital-access-alma-digital-platform)) |
 | Search | `GET https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=5&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22symbolic%20powers%20ideals%22` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
 | Exact record | `GET https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9945843276606326` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
-| Public page | `https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma{id}` ([outside source](https://github.com/TheDaniel166/TZ-Research/blob/f705da65e14883b5789f2a1cde4082b76b337ae3/tools/mop284_build_summary.py)) |
+| Public page | `https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma{id}` (put together by us, and not opened yet) |
 | Sign-in | none |
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
 **Keeping to this university.** The catalog covers everything that the library owns. Every request names the library's own collection of this university's theses. A lookup succeeds only if that collection holds the record, the library shows it to the public, and it has the number that was asked for.
 
-**Other sources.** The Louisiana Digital Library copies Tulane's records, so a pass there would not count as Tulane's own. The university's journals are a separate service. We used neither.
+**Other sources.** The Louisiana Digital Library copies Tulane's records. The tracker accepts it as an alternative only if a scholarly collection that Tulane owns and a permitted interface are verified ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)). Neither is verified yet. The university's journals are a separate service. We used neither.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
+- This server's robots.txt closes `/primaws`, `/discovery/search` and `/nde/search` to all programs and asks for 10 seconds between requests. The tool uses `/view/sru`, which stays open, and now keeps that pause. We read the file on 23 December 2026 at 22:02 UTC, after the first live check, whose requests were 3 seconds apart. ([official](https://tulane.alma.exlibrisgroup.com/robots.txt))
 - The library gives out whole collections of catalog entries on request, and shows one entry at a time to everyone through its "Staff View" link. ([official](https://libguides.tulane.edu/digital_collections/data))
 - The full text of a graduate thesis can stay closed for 6 or 12 months. The tool shows only the entry and its link. ([official](https://libguides.tulane.edu/digital_policy/ETD))
 - Ex Libris calls the catalog website's own data address, `/primaws/rest/pub`, an internal path. The tool does not use it. ([official](https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/Go_VE/Step_3:_Configuration/080Go_VE:_Converting_Primo_APIs_for_Use_in_Primo_VE))

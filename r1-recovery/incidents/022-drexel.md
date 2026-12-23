@@ -1,42 +1,49 @@
 # 022 · Drexel University
 
-**Built, not checked live.** The tool for the collection of Drexel theses in the library catalog is built and passes its offline tests. The live check has not run yet. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched the collection of Drexel theses in the library catalog, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
 
 ## What failed
 
+- **20 December 2026, 06:35:06 UTC: nothing in an index.** OpenAIRE, an outside index of repositories, returned no records for this one ([run 50591840344](https://github.com/Johnetordoff/osf-open/actions/runs/50591840344)). That says nothing about the repository itself.
 - **20 December 2026, 06:37:28 UTC: no search found.** `GET https://researchdiscovery.drexel.edu/view/google/siteindex.xml` answered HTTP 200 with a site map ([run 50592060929](https://github.com/Johnetordoff/osf-open/actions/runs/50592060929)). A site map lists links. It cannot be searched. The log does not print the address. [The script](https://github.com/Johnetordoff/osf-open/blob/59a4844489bc993d5b90f199d60f4c5c838ae639/institutional-finders/r1_openaire_probe.py) builds it. It ran on a GitHub cloud machine and named itself `IndependentResearchFinderQA/0.1`.
 - **23 December, 19:59 to 20:01 UTC: no search of the repository's own entries.** We sent five requests to the library's server, and all answered HTTP 200. The harvesting feed returned a known thesis by its ID. The open search (SRU) found library books for "MXenes batteries", but not that thesis: the repository's own entry for it has no title there.
 
 ## Root cause
 
-The check of 20 December read only the website's site map, which cannot be searched. The repository's website offers programs a feed that lists records, but we found no keyword search. The library catalog runs on the same system, and it has one (SRU). There the library keeps Drexel's theses as a collection of its own, with full entries.
+The check of 20 December read only the website's site map, which cannot be searched. The library's server offers programs a feed that lists the repository's records, but we found no keyword search of the repository itself. The library catalog runs on the same system, and it has one (SRU). There the library keeps Drexel's theses as a collection of its own, with full entries.
 
-Confidence: high. Confirmed on 23 December 2026: a search by title words found a thesis of 2015.
+Confidence: high. Confirmed on 23 December 2026: the live check found a known thesis in that collection.
 
 ## Correction
 
-The tool searches the collection "Drexel Electronic Theses, Dissertations, and Graduate Projects" through the library catalog's open search (SRU). The collection's number, 61152559660004721, stands in the catalog entries themselves. A thesis has two entries: one in the catalog, which the search finds, and one in the repository, which it does not. So the tool links to the catalog page.
+The tool searches the collection "Drexel Electronic Theses, Dissertations, and Graduate Projects" through the library catalog's open search (SRU). The collection's number, 61152559660004721, stands in the catalog entries themselves. The one thesis that we followed has two entries: one in the catalog, which the search finds, and one in the repository, which it does not. We do not know whether every thesis has both. The tool links to the catalog page.
 
-**Next step:** Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
+Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
+
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
-- **23 December 2026, 19:59:55 UTC, one look.** Read one known record to learn the name of its set. HTTP 200.
-- **23 December 2026, 20:00:50 UTC, one look.** Ask whether the library offers the documented SRU search. HTTP 200.
-- **23 December 2026, 20:01:10 UTC, one look.** See whether the SRU search covers the research repository. HTTP 200.
-- **23 December 2026, 20:01:17 UTC, one look.** See whether the SRU service holds the known thesis, by its exact ID. HTTP 200.
-- **23 December 2026, 20:01:33 UTC, one look.** See whether title words find the known thesis, and what its Dublin Core view holds. HTTP 200.
-- **23 December 2026, 20:59:58 UTC, one look.** Read what the feed's site asks of programs. HTTP 200.
-- **23 December 2026, 21:00:53 UTC, one look.** See whether a search by title words alone finds a known thesis. HTTP 200.
-- **23 December 2026, 21:01:59 UTC, one look.** See whether the catalog entry of a known thesis links to the repository. HTTP 200.
-- **23 December 2026, 21:02:58 UTC, one look.** Test the search that the tool would send: keywords inside the library's collection of Drexel theses. HTTP 200.
+- **23 December 2026, 19:59:55 UTC, one request.** We read one known record in the repository's feed, to learn the name of its set. The set is `drexelpublished`. HTTP 200.
+- **23 December 2026, 20:00:50 UTC, one request.** We asked whether the library's server offers the search for library systems (SRU). It does. HTTP 200.
+- **23 December 2026, 20:01:10 UTC, one request.** We searched it for "MXenes batteries". It gave 38 results, and the five shown were library books. HTTP 200.
+- **23 December 2026, 20:01:17 UTC, one request.** We asked it for a known thesis by its ID. It gave one entry, without a title. HTTP 200.
+- **23 December 2026, 20:01:33 UTC, one request.** We searched it for title words of the same thesis. No result. HTTP 200.
+- **23 December 2026, 20:59:58 UTC, one request.** We read the server's robots.txt. It leaves the feed and the search open and asks for 10 seconds between requests. HTTP 200.
+- **23 December 2026, 21:00:53 UTC, one request.** We searched for title words of other theses. One thesis of 2015 was found. HTTP 200.
+- **23 December 2026, 21:01:59 UTC, one request.** We read the catalog entry of that thesis. It names the library's collection of theses, but holds no link to the repository. HTTP 200.
+- **23 December 2026, 21:02:58 UTC, one request.** We tried the search that the tool sends, inside that collection. The thesis was found. HTTP 200.
+- **23 December 2026, 22:01:31 UTC, one request.** We looked for a second known thesis with the same search. It gave 15 theses, both known ones among them. HTTP 200.
+- **23 December 2026, 22:16:52 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
-Every request and answer: [receipts/022.json](../receipts/022.json).
+Every request, with its time, address and HTTP status: [receipts/022.json](../receipts/022.json). The text of the answers is not kept there.
 
-Known public records:
+To finish it, a person opens [the public page](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) and compares its title with "Capacitive Performance of Two-Dimensional Metal Carbides".
 
-- [MXenes a new family of two-dimensional materials and its application as electrodes for Li-ion batteries](https://researchdiscovery.drexel.edu/esploro/outputs/doctoral/MXenes/991014632679004721) (`10.17918/etd-4526`, feed ID `oai:alma.01DRXU_INST:11321467790004721`)
-- [Fused deposition of ceramics: a comprehensive experimental, analytical and computational study of material behavior, fabrication process and equipment design](https://researchdiscovery.drexel.edu/esploro/outputs/doctoral/Fused-deposition-of-ceramics/991014632507704721) (`10.17918/etd-22`, feed ID `oai:alma.01DRXU_INST:11321414060004721`)
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+
+- [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721), with the search "two-dimensional metal carbides"
+- [Chemistry of two-dimensional transition metal carbides (MXenes)](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991001688209704721), with the search "transition metal carbides MXenes chemistry"
 
 ## Repository and search
 
@@ -44,18 +51,20 @@ Known public records:
 | --- | --- |
 | Official repository | [Drexel Research Discovery](https://researchdiscovery.drexel.edu/) ([official](https://libguides.library.drexel.edu/researchDiscovery)) |
 | Software | Repository: Ex Libris Esploro. Catalog, which the tool searches: Ex Libris Alma. ([official](https://library.drexel.edu/improvingdiscoverability)) |
-| Search | `GET https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
-| Pages and total | startRecord counts from 1. Total: numberOfRecords. |
-| Exact record | `https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
-| Public page | `https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma{id}` ([outside source](https://github.com/DrexelTriangle/Scalene)) |
+| Search | `GET https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=5&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22two%20dimensional%20metal%20carbides%22` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Exact record | `GET https://drexel.alma.exlibrisgroup.com/view/sru/01DRXU_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61152559660004721%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D991007976159704721` ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/)) |
+| Public page | `https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma{id}` (put together by us, and not opened yet) |
 | Sign-in | none |
 
+The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** 01DRXU_INST belongs to Drexel alone, so no campus filter is needed. The feed also carries library sets that are not research: legacycenter_all_mods, legacycenter_all_mods_enriched, legacycenter_inhor_dc and PALCI_RESHARE. Use only the set drexelpublished. For a list and for a lookup, keep a record only if its setSpec is drexelpublished, its id starts with oai:alma.01DRXU_INST: and its link is on researchdiscovery.drexel.edu/esploro/outputs/.
+**Keeping to this university.** The catalog covers everything that the library owns. Every request names the library's own collection of this university's theses. A lookup succeeds only if that collection holds the record, the library shows it to the public, and it has the number that was asked for.
+
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-drexel-research-discovery/README.md). It is not counted as a pass.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - Ex Libris, which runs the catalog, offers this search to other library systems. It does not support bulk export, and one search gives at most 10,000 records. Each library switches the search on and can ask for a login. ([official](https://developers.exlibrisgroup.com/alma/integrations/sru/))
 - robots.txt on this server closes `/primaws`, `/discovery/search` and `/nde/search`, which the tool does not use. It asks for 10 seconds between requests, and the tool keeps to that. We read it on 23 December 2026. ([official](https://drexel.alma.exlibrisgroup.com/robots.txt))
@@ -66,7 +75,7 @@ Pages outside GitHub were read through search results only, because this environ
 ## Still open
 
 - Does the library welcome a small public search tool here? The supplier describes this search as a service for other library systems. We have not asked.
-- Does the library still add new theses to this collection? The one that we saw is from 2015.
+- Does the library still add new theses to this collection? The newest of the ten that we read is from 2023.
 - May the theses stand for the repository? It also lists articles and data, which this tool does not find.
 
 ---

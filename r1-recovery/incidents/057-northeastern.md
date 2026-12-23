@@ -5,7 +5,7 @@
 ## What failed
 
 - **No request to this repository is on record.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
-- **21 December, 12:49 UTC: left for later.** The tracker says that the public source code "alone is not live API authorization", and that a new version of the repository is planned, "tentatively July 2027" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)).
+- **21 December, 12:49 UTC: left for later.** The tracker says that the public source code "alone is not live API authorization", and that a new version of the repository is planned, "tentatively July 2027". Our searches did not confirm that date ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912532027)).
 
 ## Root cause
 
@@ -45,23 +45,25 @@ Known public records:
 
 **Keeping to this university.** The whole host belongs to Northeastern, so no shared-service filter is needed. If the library agrees, search only the collection or set it names, keep records whose active_fedora_model_ssi is CoreFile, and accept a lookup only when the returned pid equals the requested neu: id.
 
+**Other sources.** The repository also has a harvesting feed (OAI-PMH, a way for programs to list records) at `/catalog/oai`. A directory of repositories lists it as online ([entry](https://ird.coar-repositories.org/systems/366ee795-7839-474b-90e7-f2254b8accb7?lang=en)). It has no keyword search, and robots.txt closes it. The library made an exception for the University of Cape Town, so ask about this feed too. The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-northeastern-drs/README.md). It is not counted as a pass.
+
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - robots.txt in the source: 'User-agent: *' then 'Disallow: /'. Only Googlebot, Slurp, bingbot, Baiduspider, archive.org_bot and (since 19 Dec 2026) Claude-User are let in, and even they are refused /catalog, facet links, creator lists and /cgi. A Finder is not on that list. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/robots.txt))
 - Refused outright with 403 'Forbidden': client names containing 'python' or 'openai'; requests with no cookie, no referring page and `Accept: */*`; requests without browser headers from outside the United States; and requests from Google Cloud, Azure, Amazon, DigitalOcean, Oracle and many other hosting networks. Some of these rules skip clients that call themselves a bot, but robots.txt tells those same clients to stay out, so that is not permission. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
 - Challenged: any other outside client that arrives without the site's cookie gets HTTP 418 and a Cloudflare browser check, or 503 when the site is busy. /api/ is not exempt; staff note that without an exception the check would 'answer every API call with the challenge page'. Three unanswered checks, each within an hour of the last, block that address for 24 hours. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
-- Let through: campus networks, signed-in users, and named partners (among them the University of Cape Town, added 11 Aug 2025 'for OAI consumption', Bielefeld and KAUST). The filter also lets through pages and files of single dataset records when load is low, though robots.txt still applies. Staff can add one address by hand. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
+- Let through: campus networks, signed-in users, and named partners (among them the University of Cape Town, added 11 Aug 2025 'for OAI consumption' ([commit](https://github.com/NEU-Libraries/cerberus/commit/5fa1fc18f1acac42e07b5a84099ceceec19c7a84)), Bielefeld and KAUST). The filter also lets through pages and files of single dataset records when load is low, though robots.txt still applies. Staff can add one address by hand. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/config/initializers/zoo_rack_attack.rb))
 - The Claude-User exception covers only Anthropic's own fetcher, checked by its published addresses and capped at one request every 2 seconds. It does not cover a Finder. ([its public source code](https://github.com/NEU-Libraries/cerberus/commit/e721b606d33225ac113a8f963b47fa5020e1abdd))
 - 'Advanced features include batch upload, file statistics, and access to the DRS API.' The same page gives Library-Repository-Team@northeastern.edu as the contact. So the library does offer API access, but no public terms or documentation were found. ([official](https://dsg.northeastern.edu/services/drs/))
-- When the site is busy, it answers with status 503 and a page that says the DRS is 'prioritizing traffic to users who are on campus, on the VPN or are logged in'. The page sends anyone who thinks it is an error to 'DRS Staff' at the library's repository team. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/429.html))
+- When the site is busy, or a client asks too often, it answers with status 503 and a page titled "Too many requests". The page says that the DRS is 'prioritizing traffic to users who are on campus, on the VPN or are logged in'. It sends anyone who thinks it is an error to 'DRS Staff' at the library's repository team. ([its public source code](https://github.com/NEU-Libraries/cerberus/blob/614e339255b0d8b7f6b4ab9ec31089670dccfcd6/public/429.html))
 
 ## Still open
 
 - Will the library allow a named read-only tool? At what rate, and from which address?
 - Which public collection should it search? The API cannot search the whole repository at once.
-- Will the new version have a public API? The tracker expects it "tentatively July 2027".
+- Will the new version have a public API? The tracker cites the library's migration page for the date, "tentatively July 2027". Our searches did not confirm it.
 
 ---
 

@@ -1,16 +1,18 @@
 # 171 · University of Virginia
 
-**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched LibraData, University of Virginia Dataverse, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: it answered our client with a check for robots, so a person has to open it.
+**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the whole University of Virginia Dataverse, found a known record, read the same record by its ID and moved on by one page. Now it searches only LibraData and leaves out the College at Wise. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
 - **20 December 2026, by 05:19 UTC: unavailable.** The project's own direct call failed. Neither the address nor the status code was kept ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/README.md#L35)).
 - **20 December, by 15:57 UTC: search and lookup worked** ([test list](https://github.com/Johnetordoff/osf-open/blob/e0250e6f2ec70fe12e21379de05788e8ed6b8892/analytics/finder_cases/local.json#L50)), and again on 23 December at 14:19 UTC ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `pass local-uva-libradata complete`; the run as a whole is marked failed because of other repositories). That test does not cover paging or the public page.
+- **21 December: left for later.** The tracker listed the university in a group that ends with "(resolve known source holds first)" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say whether that means this university, or which hold.
 - **23 December, 20:01:59 UTC: the public page checks for robots.** Search and lookup worked again. The dataset page answered HTTP 202 with the header `x-amzn-waf-action: challenge`.
+- **23 December, 21:59:10 UTC: a check for robots again.** Our request for the site's robots.txt was answered the same way, HTTP 202 with the same header ([receipt](../receipts/171.json)).
 
 ## Root cause
 
-Probably a passing fault. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was.
+Probably a passing fault. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was. The fault does not explain why the university is still open: the project's older tool cannot show a second page, and nobody had compared the public page.
 
 Confidence: medium. To confirm: One complete live check that keeps the status and headers.
 
@@ -20,13 +22,14 @@ The tool searches the university's own Dataverse, where LibraData lives. Its des
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check.
+**Next step:** Run the live check once more with the present tool. If the search answers with a check for robots too, stop. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
 
 ## Live check
 
-- **23 December 2026, 20:01:59 UTC, no pass.** 4 requests, last answer HTTP 202. Not shown: title on the public page.
+- **23 December 2026, 20:01:59 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 202. Not shown: title on the public page. Now it searches only LibraData and leaves out the College at Wise.
+- **23 December 2026, 21:59:10 UTC, one request.** We asked the site for its robots.txt. It answered with a check for robots. HTTP 202.
 
-Every request and answer: [receipts/171.json](../receipts/171.json).
+Every request, with its time, address and HTTP status: [receipts/171.json](../receipts/171.json). The text of the answers is not kept there.
 
 To finish it, a person opens [the public page](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) and compares its title with "The University of Virginia Rotunda 3D Data".
 
@@ -54,17 +57,18 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - API terms: you shall not 'Attempt to conceal or otherwise misrepresent your identity or your application's identity'. ([official](https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use))
 - API terms: do not 'Use an unreasonable amount of bandwidth'. UVA 'reserves the right to decide what is unreasonable and may, at any time, restrict your access'. No number is given. ([official](https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use))
 - Community norms: makers of third-party apps must have their users agree to the API terms and to [Libra's general terms](https://library.virginia.edu/libra/terms-of-use), show both visibly, and state that they are not affiliated with UVA. The page says that it is not a binding contract. ([official](https://library.virginia.edu/libra/datasets/libra-data-community-norms))
-- This host's live robots.txt was not read. Dataverse's sample file, which UVA Library also keeps in its public guides repository, lets crawlers read dataset pages, closes nearly everything else, including the search and record API, and asks for a 20-second delay. Whether UVA uses that sample is unknown. ([usual for this software, not confirmed here](https://github.com/IQSS/dataverse/blob/897aec68f684852a720cd0fe98ae8c999f3d7cb9/doc/sphinx-guides/source/_static/util/robots.txt))
+- We asked for this host's robots.txt on 23 December 2026. The site answered with a check for robots (HTTP 202), so we have not read it. Dataverse's sample file, which UVA Library also keeps in its public guides repository, lets crawlers read dataset pages, closes nearly everything else, including the search and record API, and asks for a 20-second delay. Whether UVA uses that sample is unknown. ([usual for this software, not confirmed here](https://github.com/IQSS/dataverse/blob/897aec68f684852a720cd0fe98ae8c999f3d7cb9/doc/sphinx-guides/source/_static/util/robots.txt))
 
 ## Still open
 
-- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Which one should stay?
+- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Two more exist for Virginia. One reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The other is an unreleased draft, "Finder for UVA Cultural Heritage", and reads this site (`r1-private-171` in `analytics/finder_cases/draft.json`). Which one should stay?
 - Virginia's terms ask apps not to hide who they are. Our client uses a neutral name, `research-metadata-check/1.0`. Should it use the project's public name instead?
+- What does this host's robots.txt say about the search? A program cannot read it.
 
 ---
 

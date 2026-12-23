@@ -4,22 +4,22 @@
 
 ## What failed
 
-- **On hold by 20 December 2026, 15:43 UTC, because of a challenge.** The tracker says "no direct probes", so the project itself had sent nothing ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947)). On 21 December it added: "Original eCommons and ScholarSpace holds remain; Weill separate" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524)).
+- **On hold by 20 December 2026, 15:43 UTC, because of a challenge.** The tracker says "no direct probes", so the project itself had sent nothing ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947)). On 21 December it added: "Original eCommons and ScholarSpace holds remain; Weill separate" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524)). We read it this way: that day's tools for the law schools of Cornell and George Washington University did not end the holds on the two universities' main repositories, eCommons and ScholarSpace. Weill Cornell counts on its own.
 - **Outside report, 17 December: challenged.** Another project's notes say that the API of Cornell's repository answered HTTP 405 with a CAPTCHA ([report](https://github.com/kennylhilljr/research-mcp/issues/44)).
 
 ## Root cause
 
 Cornell's repository most likely puts a human check in front of programs. An outside report describes one on this API, which fits the hold in the tracker. We have no answer of our own from this site.
 
-Confidence: medium. To confirm: Cornell University Library says whether its firewall may let in a small read-only client.
+Confidence: medium. To confirm: Cornell University Library says whether its site shows programs a human check at `/server/api`.
 
 ## Correction
 
-Send nothing for now. Ask Cornell University Library, through its [feedback form](https://ecommons.cornell.edu/info/feedback), to allow a small read-only client, and which route it prefers: the API or OAI-PMH.
+Send nothing for now. Ask Cornell University Library, through its [feedback form](https://ecommons.cornell.edu/info/feedback), to allow a small read-only client. Also ask which way in it prefers: the search interface for programs (API) or the harvesting feed (OAI-PMH).
 
 Built: `weill_cornell_ecommons_search` and `weill_cornell_ecommons_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Cornell University Library gives permission, the hold is lifted, then one live check.
+**Next step:** Ask Cornell University Library for permission. When it agrees and the owner lifts the hold, read https://ecommons.cornell.edu/robots.txt, then run one live check.
 
 ## Live check
 
@@ -47,7 +47,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Another project recorded on 17 December 2026: "MIT, Harvard and Cornell `/server/api` sit behind an AWS WAF captcha (HTTP 405 with `x-amzn-waf-action: captcha`)" when called from its author's computer. A later comment there: "MIT, Harvard and Cornell DSpace return an AWS bot-check page from this host". ([outside source](https://github.com/kennylhilljr/research-mcp/issues/44))
 - "eCommons content can be embedded in your unit's website via OAI PMH, the eCommons API, RSS feed, or direct link". It is written for website managers. ([official](https://guides.library.cornell.edu/ecommons/syndication))

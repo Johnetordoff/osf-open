@@ -4,13 +4,14 @@
 
 ## What failed
 
-- **No request to this repository is on record.** On 21 December the tracker listed the university for later, with the condition "resolve known source holds first" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say which hold it means for this university.
+- **No request to this repository is on record.** On 21 December the tracker listed the university for later, in a group that ends with "(resolve known source holds first)" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say whether that means this university, or which hold.
+- **20 December: approved, not built.** The project's [product queue](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/institutional-finders/QUEUE.md#L17) lists this repository with the note "Confirm current PDC endpoint; not legacy DataSpace".
 
 ## Root cause
 
-Not established. Princeton's own site was never tried. The project used DataCite instead, and the reason is not on record. The tracker names a hold without explaining it. It may reflect the human check in front of Princeton's catalog.
+Not established. Princeton's own site was never tried. The project's existing Finder reads DataCite, a register of DOIs, and not Princeton's site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The reason is not on record. The tracker may mean a hold here, but does not say so. It may reflect the human check in front of Princeton's catalog.
 
-Confidence: low. To confirm: Princeton's research data team says whether programs may use its JSON addresses.
+Confidence: low. To confirm: the project owner says what the hold was, or Princeton's research data team says whether programs may use its JSON addresses.
 
 ## Correction
 
@@ -48,7 +49,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - Bot wall: HTML pages under /discovery/catalog go to a Cloudflare Turnstile page at /challenge. The production file says 'Challenge after only 1 request' and 'everyone's getting challenged'. ([its public source code](https://github.com/pulibrary/princeton_ansible/blob/e3058dd974f435aa759d651ddb3012d52540c8ad/nomad/traefik-wall/deploy/production.hcl))
 - The library's notes say that its check "protects anything that hits the `/catalog` route or a child thereof". Addresses that end in .json are missed only because the filter looks at HTML pages by default ([its README](https://github.com/libops/captcha-protect/blob/d4d736eee614a3430afae93d6fbb2282912de14a/README.md#L167)). No page or commit says that they were left open on purpose, so this is not permission. ([its public source code](https://github.com/pulibrary/princeton_ansible/blob/e3058dd974f435aa759d651ddb3012d52540c8ad/nomad/traefik-wall/README.md#L88))

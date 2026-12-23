@@ -2,44 +2,47 @@
 
 Search tools (Finders) for the repositories of the 29 R1 universities that the project's tracker counted as open on 21 December 2026.
 
-State on 23 December 2026, 21:45 UTC:
+State on 23 December 2026, 22:32 UTC:
 
 - **None passed** the full live check.
-- **5 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 089, 095, 108, 133, 171.
-- **10 are built, but not confirmed live**: 007, 013, 022, 039, 071, 093, 101, 109, 110, 138.
-- **11 are built and on hold**, so nothing is sent: 005, 024, 051, 055, 067, 080, 081, 091, 123, 167, 183.
+- **1 works on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 022.
+- **5 worked in an earlier version** of their tools. The present versions still need their live check: 089, 095, 108, 133, 171.
+- **5 are built, but not confirmed live**: 013, 039, 109, 110, 138.
+- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool that can run yet**: 042, 057, 132.
 
 Each tool asks the site that holds the records, never an index of it. Some cover less than all of a university's research:
 
-- **Another source than the listed repository:** the Law School's repository for Boston College (007) and the older of two repositories for UMass Lowell (138).
+- **Another source than the listed repository:** the Law School's repository for Boston College (007), the library catalog for Drexel (022) and the older of two repositories for UMass Lowell (138).
 - **Theses only:** Drexel (022), UT Dallas (089) and Tulane (095), through the open search of their library catalogs, and Rutgers (071).
 - **Data only:** Johns Hopkins (039), Princeton (067), UT Health San Antonio (093), Virginia (171) and UC Berkeley (101), where it is Dryad data with a Berkeley author.
+
+Two kinds of search are narrow. For three University of California campuses (108, 109 and 110) a search looks only at an item's own keywords. For Carnegie Mellon (013) it looks only at titles.
 
 More here:
 
 - [RECONCILIATION.md](RECONCILIATION.md): how the list of 29 compares with the tracker and the live directory, where each university stands, and who can unblock what.
 - [incidents/](incidents): one file per university with the failure, evidence, root cause, correction and live result.
-- [receipts/](receipts): every live request, with its time, address and answer.
+- [receipts/](receipts): every live request, with its time, address and HTTP status. Addresses of public pages are kept without the part after the question mark.
 
 ## Use one
 
-You need Python 3.12 or later and a client that speaks MCP, such as Claude Desktop. Nothing else is installed, and no key is needed.
+You need Python 3.12 or later and an AI app that can use outside tools over MCP (Model Context Protocol), such as Claude Desktop. Nothing else is installed, and no key is needed.
 
 ```sh
 python3 r1-recovery/finders.py          # list the universities
 python3 r1-recovery/finders.py 133      # run one as a local MCP server
 ```
 
-The second command prints nothing and waits for a client. To let your client start it, add it to the client's settings with the full path on your computer. [Connect your tools](../docs/plugins/README.md#connect-your-tools) shows where.
+The second command prints nothing and waits for the app. To let your app start it, add it to the app's settings with the full path on your computer. [Connect your tools](../docs/plugins/README.md#connect-your-tools) shows where.
 
 ```json
 {"mcpServers": {"umbc": {"command": "python3", "args": ["/full/path/osf-open/r1-recovery/finders.py", "133"]}}}
 ```
 
-Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools wait until the university passes its live check.
+Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools wait until the university passes its live check, and so do licenses and lists of files.
 
-When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The three University of California servers share eScholarship's limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only.
+When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The three servers that use eScholarship (108, 109 and 110) share its limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only.
 
 ## Test
 
@@ -55,15 +58,16 @@ A live check passes only when one run finds a known record by search, reads the 
 | --- | --- |
 | `PASS` | All of that worked in the run at the time shown |
 | `no pass` | Something was missing, and the line says what |
-| `not run` | Nothing was sent, because the limits leave no room, the host rests, or nobody has tried |
-| `skipped` | The university is on hold or has no tool |
+| `not run` | Nothing was sent: nobody has tried, the limits leave no room, or the host rests. The list of all universities also shows this, with the reason, for those on hold or without a tool |
+| `skipped` | You named a university that is on hold or has no tool |
+| `waiting` | With `--wait`: the limits leave no room yet |
 | `with an earlier version` | The tool or its settings have changed since, so check it again |
 
 Some sites check for robots on their record pages. A program cannot open those pages, so such a run ends as `no pass` with only the title missing. A person then opens the page in a browser and compares the title. The project owner decides whether that completes the check. Write the date and the title that the person saw into the incident file.
 
 The runner keeps to 20 requests an hour and 5 per host. It stops at the first refusal, throttle or challenge page, rests that host for at least an hour, and never retries. Add `--wait` to check several universities in turn as the limits allow. The limits count the requests in `receipts/` of one checkout. The project shares one limit of 20 an hour, so do not run other live tests in the same hour.
 
-The runner does not read robots.txt. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, and the library does not invite programs in another way, ask first.
+The runner does not read robots.txt. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first.
 
 The servers and the live check send the same client name, `research-metadata-check/1.0`, so a pass holds for the tool that people run. The name is set at the top of [finders.py](finders.py). After changing it, check every university again.
 
@@ -71,7 +75,7 @@ The servers and the live check send the same client name, `research-metadata-che
 
 Settings are in [campuses.json](campuses.json). A server that is already running keeps its old settings until it starts again.
 
-- `hold` keeps both the server and the live check from contacting the repository. Remove it only when the owner or the library has cleared it, and say so in the incident file.
+- `hold` keeps both the server and the live check from contacting the repository. Remove it only when the project owner lifts the hold, for example after the library gave permission, and say so in the incident file.
 - `blocked` says why there is no tool.
 - `landing_needs_a_person` says why a program cannot read the title on the public page. The runner does not open that page.
 - `terms` is shown in the tool's description, because the library asks that of every app.

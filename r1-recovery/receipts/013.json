@@ -118,5 +118,37 @@
         "url": "https://kilthub.cmu.edu/articles/preprint/Using_AI_to_enhance_collective_intelligence_in_virtual_teams_augmenting_cognition_with_technology_to_help_teams_adapt_to_complexity/23732097"
       }
     ]
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Find out why the search did not list the known record: ask for its title words with the documented title search.",
+    "commit": "404b713c09cd2e7e80d9d0ba31e2689d735b017e",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:28:13Z",
+    "finished_utc": "2026-12-23T22:28:14Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:28:13Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":title: aviation AND :title: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 698
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

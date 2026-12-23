@@ -19,7 +19,7 @@ The tool asks DSpace's search at `/server/api`. The site shows that address, but
 
 Built: `ecu_scholarship_direct_search` and `ecu_scholarship_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold, then one live check. If it is refused, stop and ask ECU's Joyner Library, scholarlycomm@ecu.edu.
+**Next step:** The owner lifts the hold. Then read https://thescholarship.ecu.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask ECU's Joyner Library, scholarlycomm@ecu.edu.
 
 ## Live check
 
@@ -35,7 +35,7 @@ Known public records. The live check looks for the first one. It uses the second
 | | |
 | --- | --- |
 | Official repository | [The ScholarShip](https://thescholarship.ecu.edu) ([official](https://thescholarship.ecu.edu/)) |
-| Software | DSpace 7 or later. The exact release is not known. ([official](https://thescholarship.ecu.edu/server/api/core/bitstreams/ac3bc6ab-b7e8-48f3-9048-2dbc1e6c8b50/content)) |
+| Software | DSpace 7 or later, judging by [the form of its file addresses](https://thescholarship.ecu.edu/server/api/core/bitstreams/ac3bc6ab-b7e8-48f3-9048-2dbc1e6c8b50/content). The exact release is not known. |
 | Search | `GET https://thescholarship.ecu.edu/server/api/discover/search/objects?query=tuscarora+warriors+mercenaries+AND+handle%3A10342*&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
 | Exact record | `GET https://thescholarship.ecu.edu/server/api/core/items/abdef0d0-f3ff-42d8-a30f-eac1632ba4f4` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://thescholarship.ecu.edu/items/{id}` ([official](https://thescholarship.ecu.edu/items/abdef0d0-f3ff-42d8-a30f-eac1632ba4f4)) |
@@ -43,13 +43,13 @@ Known public records. The live check looks for the first one. It uses the second
 
 The search and the lookup are the ones the tool sends for the first known record above.
 
-**Keeping to this university.** This site holds only this university's work. A search or lookup returns only items whose handle starts with `10342/`, and a lookup succeeds only if the item is public. The site also holds public test records, such as "Test title" (10342/15006) in a "Test Community". They use `10342/` too, so the tool does not leave them out yet. To do that, it needs the community's ID from the site.
+**Keeping to this university.** This is the university's own repository. A search or lookup returns only items whose handle starts with `10342/`, and a lookup succeeds only if the item is public. The site also holds public test records, such as "Test title" (10342/15006), and a "Test Community". They use `10342/` too, so the tool does not leave them out yet. To leave out the community, it needs the community's ID from the site. We do not know whether "Test title" is in it.
 
-**Other sources.** The library also offers the same records as a harvesting feed, at `/server/oai/`.
+**Other sources.** The library also offers the same records as a harvesting feed, at `/server/oai/`. The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ecu-scholarship/README.md). It is not counted as a pass.
 
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - The About page says The ScholarShip "supports the Open Archives Initiative's Protocol for Metadata Harvesting (OAI-PMH) v2.0 as a data provider", base URL https://thescholarship.ecu.edu/server/oai/. So metadata harvesting is offered; nothing is said about the REST API. ([official](https://thescholarship.ecu.edu/static/about))
 - The end user agreement page holds "The ScholarShip License", a license for depositors. We found nothing there about automated use. ([official](https://thescholarship.ecu.edu/info/end-user-agreement))

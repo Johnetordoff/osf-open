@@ -14,11 +14,11 @@ Confidence: low. To confirm: One permitted search. JSON with status 200 means no
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`. The site shows that address, but we have not seen the search answer. It leaves out the Billings campus. It needs one permitted live check, once the owner lifts the hold.
+The tool asks DSpace's search at `/server/api`. The site shows that address, but we have not seen the search answer. It leaves out the work of Montana State University Billings, a separate university on the same site. It needs one permitted live check, once the owner lifts the hold.
 
 Built: `montana_state_scholarworks_direct_search` and `montana_state_scholarworks_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold, then one live check. If it is refused, stop and ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)).
+**Next step:** The owner lifts the hold. Then read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)).
 
 ## Live check
 
@@ -34,9 +34,9 @@ Known public records. The live check looks for the first one. It uses the second
 | | |
 | --- | --- |
 | Official repository | [ScholarWorks](https://scholarworks.montana.edu) ([official](https://scholarworks.montana.edu/home)) |
-| Software | DSpace 7 or later. The exact release is not known. ([official](https://scholarworks.montana.edu/server/api/core/bitstreams/90ba98ec-406f-4ea0-8007-767768d67c68/content)) |
+| Software | DSpace 7 or later, judging by [the form of its file addresses](https://scholarworks.montana.edu/server/api/core/bitstreams/90ba98ec-406f-4ea0-8007-767768d67c68/content). The exact release is not known. |
 | Search | `GET https://scholarworks.montana.edu/server/api/discover/search/objects?query=counterfactual+explanations+neural+network+AND+NOT+location.comm%3A%22610c29f4-db2a-4271-823e-579af0f45922%22&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
-| Exact record | `GET https://scholarworks.montana.edu/server/api/core/items/7ec4e6a4-ffa5-4405-9cc7-66048b8919ad?embed=owningCollection/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity` ([usual for this software, not confirmed here](https://github.com/DSpace/DSpace/blob/dspace-7.6/dspace/solr/search/conf/schema.xml#L240-L276)) |
+| Exact record | `GET https://scholarworks.montana.edu/server/api/core/items/7ec4e6a4-ffa5-4405-9cc7-66048b8919ad?embed=owningCollection/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://scholarworks.montana.edu/items/{id}` ([official](https://scholarworks.montana.edu/items/8a33aa80-f149-4c45-b1f5-6a596180cbfc)) |
 | Sign-in | none by default in this software, not confirmed here |
 
@@ -44,9 +44,11 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This site also holds the work of Montana State University Billings, a separate university. Every search leaves that part out, and a lookup succeeds only if the item is public and lies outside it.
 
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-montana-state-scholarworks/README.md). It is not counted as a pass.
+
 ## Limits and permission
 
-Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
+Most pages outside GitHub were read through search results only, because this environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
 
 - "ScholarWorks is a tool that is open to the public and as such is accessible by search engines and through its own interface to as wide an audience as possible." ([official](https://www.lib.montana.edu/services/publication/swpolicies.html))
 - robots file, end user agreement text, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
