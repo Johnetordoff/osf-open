@@ -19,12 +19,12 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 1. **Rutgers (071) is counted, but its repository is not covered.** The release covers one record: the citation for a bryophyte collection at the Chrysler Herbarium, hosted on another site. Rutgers stays on this list until its own repository passes.
 2. **Fifteen others are counted through another source than the repository the directory lists.** Eleven use a law school's collection (019, 025, 028, 030, 031, 097, 120, 121, 141, 142, 157). Kent State (041) has a plant collection's citation, Penn State (066) map layers, Tufts (094) its data on Harvard Dataverse, and Harvard (034) Harvard Dataverse instead of DASH. We did not reopen them. If the rule for Rutgers holds, it holds for them too.
 3. **34 of the 130 hosted Finders read an index**, DataCite (28) or OpenAIRE (6), and not the repository. The [test settings](https://github.com/Johnetordoff/osf-open/blob/8a56d797187982657b2f2bdf74037bbef5c8db86/analytics/finder_cases/connected.json) show which.
-4. **We did not check the 158 again.** The tracker itself calls the 130 hosted ones [not requalified](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7888462837). The project's [live run of 23 December](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549) could not check 129 of the 130 hosted ones, because they need a sign-in, and the check of the last one, Harvard Dataverse, failed.
+4. **We did not check the 158 again.** The tracker itself calls the 130 hosted ones [not requalified](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7888462837). The project's [live run of 23 December, 14:18 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549) could not check 129 of the 130 hosted ones, because they need a sign-in, and the check of the last one, Harvard Dataverse, failed.
 
 ### Finders that are not evidence for the 29
 
 5. **Thirteen of the 28 pending ones have a Finder that reads an index.** [#127](https://github.com/Johnetordoff/osf-open/pull/127) added them for 013, 022, 024, 042, 051, 055, 057, 080, 081 and 132 (OpenAlex) and for 039, 067 and 171 (DataCite). We left them as they are and do not count them as passes. Maine's covers a repository that closed in June 2026.
-6. **The affiliation Finders are no evidence for a repository.** They search DataCite for records by an author's university, wherever those were published. The project hosts one for each of the 187 universities, and [`r1/`](../r1/README.md) has copies. The sample records in the live directory come from the hosted ones. None of the 29 samples is in the listed repository, and 21 are on Zenodo.
+6. **The affiliation Finders are no evidence for a repository.** They search DataCite for records by an author's university, wherever those were published. The project hosts one for each of the 187 universities, and [`r1/`](../r1/README.md) has copies. The sample records in the live directory come from the hosted ones. None of the 29 samples is in the listed repository, and 21 are on Zenodo. In the project's [live run of 23 December, 21:38 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666), 128 of the 187 hosted ones passed, 17 of the 29 among them. We do not count these passes: they show that DataCite lists works by the university's authors, not that its repository can be searched.
 7. **Virginia (171) already had a direct Finder.** The existing [Finder for University Repositories](../plugins/finder-for-university-repositories) searches the same site. It shows at most three results and no second page, which the tracker's test asks for. The new one does both. A third, "Finder for UVA Cultural Heritage", is an unreleased draft for the same site. Keep only one in a release.
 
 ### Holds and refusals
@@ -92,7 +92,8 @@ Run on 23 December 2026:
 | Test | Code | Result |
 | --- | --- | --- |
 | Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 73 of 73 pass |
-| All offline checks of the project, the commands of `scripts/check_offline.sh` | commit `a5101db` | all 22 groups pass |
+| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `65a0603` | pass: 635 Python tests, 193 Node tests, and its checks of downloads, routes, bundles and plugins |
+| GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
 ## All 29
