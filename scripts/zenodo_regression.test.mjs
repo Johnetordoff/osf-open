@@ -121,3 +121,28 @@ test('A chunked response is bounded even without a Content-Length header',async 
   await assert.rejects(inspect('259'),/too large/);
   assert.equal(cancelled,true);
 });
+
+test('A stalled Zenodo read is repeated, but refusals and errors are not',async t=>{
+  const stall=()=>{throw new DOMException('stalled','TimeoutError');};
+  let replies=[];
+  const request=mock(t,()=>replies.shift()());
+  replies=[stall,()=>Response.json(sample(251))];
+  assert.equal((await inspect('251')).record.id,'251');
+  assert.equal(request.mock.callCount(),2);
+
+  replies=[stall,stall,stall,()=>assert.fail('No fourth request')];
+  await assert.rejects(inspect('251'),/timed out/);
+  assert.equal(request.mock.callCount(),5);
+
+  for(const [reply,message] of [
+    [()=>new Response(null,{status:500}),/HTTP 500/],
+    [()=>new Response(null,{status:404}),/did not find/],
+    [()=>{throw new TypeError('offline');},/could not be reached/],
+    [()=>new Response(null,{status:429,headers:{'Retry-After':'60'}}),/rate limit/]
+  ]){
+    const before=request.mock.callCount();
+    replies=[reply,()=>assert.fail('Unexpected repeat')];
+    await assert.rejects(inspect('251'),message);
+    assert.equal(request.mock.callCount(),before+1);
+  }
+});

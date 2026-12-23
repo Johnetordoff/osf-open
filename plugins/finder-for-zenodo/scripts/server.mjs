@@ -221,12 +221,22 @@ function checkLimit(){
   if(resumeAt>Date.now())fail('Zenodo rate limit reached. Wait at least '+Math.ceil((resumeAt-Date.now())/1000)+' seconds before trying again.');
 }
 const headers = {Accept: 'application/json', 'User-Agent': 'FinderForZenodo/'+version+' (+'+base+'/support)'};
+// Zenodo usually answers within two seconds but can stall for half a minute.
+// Repeat timed-out reads within a common 60-second client limit. Never repeat
+// a refusal or an error response.
+const waits=[12000,15000,20000];
+async function read(url) {
+  for(let i=0;;i++){
+    try{ return await fetch(url,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(waits[i]),headers}); }
+    catch(e){ if(e?.name!=='TimeoutError'||i===waits.length-1)throw e; }
+    checkLimit();
+  }
+}
 async function fromZenodo(path) {
   checkLimit();
   let r;
   try{
-    r=await fetch(zenodo+path,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(12000),
-      headers});
+    r=await read(zenodo+path);
     // Follow only the repository's redirect from a concept to a concrete version.
     if([301,302,303,307,308].includes(r.status)){
       await r.body?.cancel().catch(()=>{});
@@ -249,7 +259,7 @@ async function fromZenodo(path) {
   }catch(e){
     if(e instanceof PublicError)throw e;
     if(e.message==='too large')fail('This record is too large to display. Open it directly in Zenodo.');
-    fail(e.name==='TimeoutError'?'Zenodo timed out. Please try again later.':'Zenodo could not be reached or returned an unreadable response. Please try again later.');
+    fail(e.name==='TimeoutError'?'Zenodo is responding very slowly right now and timed out. Wait a minute, then try again.':'Zenodo could not be reached or returned an unreadable response. Please try again later.');
   }
 }
 async function getRecord(id) {

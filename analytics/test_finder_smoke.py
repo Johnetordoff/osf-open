@@ -144,6 +144,48 @@ class FinderChecks(unittest.TestCase):
                 fs["decode"](result)
         self.assertFalse(Budget("different").stopped)
 
+    def test_shared_site_pause_does_not_stop_the_upstream(self):
+        def reply(payload):
+            return lambda msg: {"jsonrpc": "2.0", "id": 4, "result": payload}
+
+        throttled = reply({"isError": True, "structuredContent": {"outcome": "throttled", "records": []}})
+        site = fs["Site"](0)
+        with self.assertRaisesRegex(Problem, "site_cooldown"):
+            self.budget.call(throttled, 4, "search", {}, site)
+        self.assertTrue(site.stopped)
+        self.assertIsNone(self.budget.stopped)
+        # The next Finder on that site is deferred without a request. Others continue.
+        with patch("urllib.request.OpenerDirector.open", side_effect=AssertionError):
+            row = fs["check"](cases["dandi"], self.budget, {}, site)
+        self.assertEqual((row["status"], row["reason"]), ("deferred", "site_cooldown"))
+        ok = reply({"structuredContent": {"records": []}})
+        self.assertEqual(self.budget.call(ok, 4, "search", {}), {"records": []})
+        # A deadline from the upstream still stops every route to it.
+        timed = reply({"isError": True, "structuredContent": {"error": "limit", "retryAt": "2027-01-02T12:30:00Z"}})
+        with self.assertRaisesRegex(Problem, "cooldown"):
+            self.budget.call(timed, 4, "search", {}, fs["Site"](0))
+        self.assertTrue(self.budget.stopped)
+
+    def test_shared_sites_are_spaced(self):
+        hosts = {c["url"].split("/")[2] for c in cases.values() if c["group"] in ("regional", "repositories")}
+        self.assertEqual(hosts, set(fs["SITE_PAUSE"]))
+        site = fs["Site"](20)
+        send = lambda msg: {"jsonrpc": "2.0", "id": 4, "result": {"structuredContent": {"records": []}}}
+        with patch("time.sleep") as sleep, patch("time.monotonic", return_value=100):
+            site.call(send, 4, "search", {})
+            site.call(send, 4, "lookup", {})
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [0, 20])
+
+    def test_failures_name_a_fixed_cause_only(self):
+        for text, code in (("private OSF API returned HTTP 500; x", "source_http_500"),
+                           ("The repository redirected the lookup.", "source_redirected"),
+                           ("aborted due to timeout", "source_timeout"),
+                           ("Could not connect to the repository.", "source_unreachable"),
+                           ("private detail", "tool_error")):
+            with self.assertRaises(Problem) as caught:
+                fs["decode"]({"isError": True, "content": [{"type": "text", "text": text}]})
+            self.assertEqual(str(caught.exception), code)
+
     def test_preserve_server_deadline_and_source_hold(self):
         payload = {"error": "limit", "retryAt": "2027-01-02T12:30:00Z"}
         with self.assertRaises(Problem) as caught:

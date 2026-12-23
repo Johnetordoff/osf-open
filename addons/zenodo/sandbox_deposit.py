@@ -1,6 +1,7 @@
 """Sandbox-only end-to-end synthetic test paper deposit; never targets production."""
 import argparse, getpass, hashlib, json, os, re, sys
 from pathlib import Path
+from http.client import HTTPException
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
@@ -62,7 +63,7 @@ def request_json(method, url, token, payload=None, content_type="application/jso
             raw = r.read(MAX_BYTES + 1)
     except HTTPError as e:
         raise AdapterError(f"Sandbox {method} HTTP {e.code}; no automatic retry") from None
-    except (URLError, TimeoutError, OSError):
+    except (URLError, TimeoutError, OSError, HTTPException):
         raise AdapterError(f"Sandbox {method} connection failed; reconcile any uncertain write before retry") from None
     if len(raw) > MAX_BYTES:
         raise AdapterError("Response exceeds bound")

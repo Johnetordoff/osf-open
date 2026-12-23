@@ -14,6 +14,7 @@ globalThis.fetch = async (input, options) => {
   const title = 'Synthetic institutional citation';
   const query = u.searchParams.get('q');
   if (query === 'limit fixture') return new Response(null, {status:429, headers:{'Retry-After':'90'}});
+  if (query === 'offline fixture') return new Response(null, {status:404});
   if (query === 'redirect fixture') return new Response(null, {status:302, headers:{Location:'https://example.invalid/'}});
   if (query === 'huge fixture') return new Response('{}', {headers:{'Content-Length':'8000001'}});
   if (query === 'unreadable fixture') return new Response('invalid');

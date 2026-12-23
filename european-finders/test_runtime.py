@@ -1,8 +1,9 @@
 import unittest,json,tempfile,sqlite3
+from http.client import IncompleteRead
 from unittest.mock import patch
 from urllib.error import HTTPError
 from pathlib import Path
-from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure,SharedRateGate
+from runtime import Finder,PROFILES,LOCALES,rpc,public_query,Failure,SharedRateGate,safe_link
 class Tests(unittest.TestCase):
     def test_profiles_and_locales(self):
         self.assertEqual(len(PROFILES),10)
@@ -45,6 +46,23 @@ class Tests(unittest.TestCase):
         a=f.invoke('search',{'query':'Forschung','locale':'de'})
         self.assertFalse(a['data']['complete']);self.assertEqual(a['data']['scope'],'one_recent_oai_page_title_author_filter')
         self.assertEqual(a['data']['notice'],LOCALES['de']['limited'])
+    def test_dropped_response_does_not_stop_the_server(self):
+        with patch('runtime.build_opener') as opener:
+            opener.return_value.open.return_value.__enter__.return_value.read.side_effect=IncompleteRead(b'')
+            r=rpc(Finder('freiburg'),{'id':1,'method':'tools/call','params':{'name':'freiburg_search','arguments':{'query':'climate'}}})
+            self.assertTrue(r['result']['isError']);self.assertIn('network',r['result']['content'][0]['text'])
+    def test_lund_joins_several_words_as_a_valid_query(self):
+        sent=[]
+        def capture(url,params,xml):
+            sent.append(params['q']);return b'{"hits":[],"total":0}'
+        for query in ['climate change','klimat',"women's  health"]:
+            self.assertNotIn('error',Finder('lund',transport=capture).invoke('search',{'query':query}))
+        self.assertEqual(sent,['"climate" and "change"','"klimat"','"women\'s" and "health"'])
+    def test_one_malformed_record_keeps_its_neighbours(self):
+        good={'id':1,'titles':[{'value':'Good'}]};bad={'id':2,'titles':[{'value':'Bad'}],'publication_year':None}
+        data=Finder('freiburg',transport=lambda *_:json.dumps({'docs':[good,bad]}).encode()).invoke('search',{'query':'climate'})['data']
+        self.assertEqual(([r['id'] for r in data['records']],data['omittedCount']),(['1'],1))
+        self.assertIsNone(safe_link('https://[broken'))
     def test_provider_cooldown(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/'qa.sqlite'

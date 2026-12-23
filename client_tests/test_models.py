@@ -4,6 +4,7 @@ All URLs target in-memory fixtures. No network or real credentials required.
 """
 import gzip
 import hashlib
+import http.client
 import io
 import unittest
 from contextlib import nullcontext
@@ -263,6 +264,68 @@ class Models(unittest.TestCase):
         self.store.create_file("a", SimpleNamespace(read=io.BytesIO(b"third").read), update=True)
         self.assertEqual(self.store.last_action, "skipped")
         self.assertEqual(self.mock.calls, [("GET", "ls/")])
+
+    def test_forced_identical_update_accepts_an_unchanged_version(self):
+        # OSF Storage returns the current version when the content hash is unchanged.
+        self.store.create_file("a", io.BytesIO(b"same"))
+
+        def keep(url, *, data, **kwargs):
+            data.read()
+            return response({"data": {}}, 200)
+
+        with patch.object(self.mock, "put", side_effect=keep) as put:
+            self.store.create_file("a", io.BytesIO(b"same"), force=True)
+            put.assert_called_once()
+        self.assertEqual(self.store.last_action, "updated")
+        self.assertEqual(self.store.resolve("a").version, 1)
+
+        # Changed bytes must still produce exactly the next version.
+        def stale(url, *, data, **kwargs):
+            payload = data.read()
+            self.mock.data["get/a"] = payload
+            self.mock._item("/a").update(resource("/a", data=payload, version=1))
+            return response({"data": {}}, 200)
+
+        with patch.object(self.mock, "put", side_effect=stale), self.assertRaises(IndeterminateWrite):
+            self.store.create_file("a", io.BytesIO(b"new"), force=True)
+
+    def test_interrupted_or_corrupt_bodies_are_reported_as_transport_errors(self):
+        damaged = bytearray(gzip.compress(b"data" * 100))
+        damaged[15] ^= 0xFF
+        damaged[16] ^= 0xFF
+
+        def dropped(size=-1):
+            raise http.client.IncompleteRead(b"")
+
+        bodies = {
+            "dropped": lambda: SimpleNamespace(read=dropped),
+            "corrupt": lambda: gzip.GzipFile(fileobj=io.BytesIO(bytes(damaged))),
+            "truncated": lambda: gzip.GzipFile(fileobj=io.BytesIO(gzip.compress(b"data")[:12])),
+            "not gzip": lambda: gzip.GzipFile(fileobj=io.BytesIO(b"plain text")),
+        }
+        self.store.create_file("a", io.BytesIO(b"data"))
+        item = self.store.resolve("a")
+        for name, body in bodies.items():
+            reply = SimpleNamespace(status_code=200, headers={}, raw=body(), close=lambda: None)
+            with self.subTest(name=name), patch.object(self.mock, "get", return_value=reply):
+                with self.assertRaises(TransportError):
+                    item.write_to(io.BytesIO())
+
+        # A failed readback after an upload must still warn against a blind retry.
+        real = self.mock.get
+
+        def readback(url, stream=False):
+            if stream:
+                return SimpleNamespace(status_code=200, headers={}, raw=bodies["dropped"](),
+                                       close=lambda: None)
+            reply = real(url)
+            payload = reply.json()
+            for row in payload["data"] if isinstance(payload["data"], list) else [payload["data"]]:
+                row["attributes"].pop("extra", None)
+            return response(payload)
+
+        with patch.object(self.mock, "get", side_effect=readback), self.assertRaises(IndeterminateWrite):
+            self.store.create_file("b", io.BytesIO(b"data"))
 
     def test_create_conflict_only_skips_equal_unforced_updates(self):
         winner = resource("/a")

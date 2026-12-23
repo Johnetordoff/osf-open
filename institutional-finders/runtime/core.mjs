@@ -43,7 +43,7 @@ async function requestJSON(url) {
   let response;
   try {
     response = await fetch(u.href, {
-      method:'GET', redirect:'manual', signal:AbortSignal.timeout(12000),
+      method:'GET', redirect:'manual', signal:AbortSignal.timeout(20000),
       headers:{Accept:'application/json', 'User-Agent':'OpenScholarshipFinder/1.0 (+https://github.com/Johnetordoff/osf-open)'}
     });
   } catch { throw new Error('network'); }
@@ -96,7 +96,8 @@ const tools=[
 ].map(t=>({...t,securitySchemes:[{type:"noauth"}],annotations:{readOnlyHint:true,openWorldHint:true,destructiveHint:false,idempotentHint:true}}));
 const failure=code=>({isError:true,content:[{type:"text",text:({
   network:"Could not connect to the repository. Check service availability and try later.",
-  redirect:"The repository redirected the lookup. No redirect was followed.",
+  redirect:"The repository redirected the lookup, often a sign of maintenance. No redirect was followed. Check the repository website and try later.",
+  offline:"The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
   format:"The repository did not return readable JSON. Try later.",
   busy:"Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.",
   invalid:"Use public keywords, a limit of 1–10 and page 1–25 for search. For one record use only its id. "+provider.idHelp,
@@ -112,7 +113,9 @@ async function invoke(which,args){
       if(Object.keys(args).some(k=>!["query","limit","page"].includes(k)))return failure("invalid");
       const {query,limit=5,page=1}=args;
       if(typeof query!=="string"||!query.trim()||query.length>160||/https?:\/\//i.test(query)||controls.test(query)||sensitive.test(query)||!Number.isInteger(limit)||limit<1||limit>10||!Number.isInteger(page)||page<1||page>25)return failure("invalid");
-      output=pageResult(await search(query.trim(),limit,page),page,limit);
+      // A missing search service is an outage, not an unknown record identifier.
+      const found=await search(query.trim(),limit,page).catch(e=>{throw e.message==="unavailable"?new Error("offline"):e;});
+      output=pageResult(found,page,limit);
     }else{
       if(Object.keys(args).length!==1||typeof args.id!=="string"||args.id.length>320) return failure("invalid");
       output={repository:provider.name,record:await record(args.id)};

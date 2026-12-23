@@ -168,7 +168,9 @@ def _parent(path, *, create=True):
                 parent.mkdir(exist_ok=True)
         yield None
         return
-    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    # Shared systems often allow entering a parent directory but not listing it.
+    # O_PATH needs only that search permission. Fall back where it is missing.
+    flags = getattr(os, "O_PATH", os.O_RDONLY) | os.O_DIRECTORY | os.O_NOFOLLOW
     fd = os.open(base.anchor, flags)
     try:
         for part in base.parts[1:]:

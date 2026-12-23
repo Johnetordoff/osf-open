@@ -164,7 +164,8 @@ export function createFinder(key,{fetcher=fetch,now=Date.now,sleep=delay}={}){
       if(stamp<pause)throw new Error('busy');
     }
     next=stamp+1100;
-    let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(12000)});}
+    // DataCite and ScienceBase searches can take 12 to 20 seconds.
+    let r;try{r=await fetcher(url.href,{method:'GET',redirect:'manual',headers:{Accept:'application/json','User-Agent':'OpenScholarshipFinder/0.1 prototype (+https://github.com/Johnetordoff/osf-open)',...(key==='earthdata'?{'Client-Id':'OpenScholarshipFinder'}:{})},signal:AbortSignal.timeout(30000)});}
     catch{throw new Error('network');}
     if(r.status===429||r.status===503){
       const raw=r.headers.get('Retry-After')?.trim()||'';

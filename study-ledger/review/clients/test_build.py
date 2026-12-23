@@ -19,7 +19,9 @@ class Verify(unittest.TestCase):
                     name = out / f"{build.NAME}-{client}.zip"
                     with ZipFile(name) as archive:
                         self.assertEqual(build.validate(client, archive.read(member)), build.endpoint(client))
-                        self.assertIn(build.HOME.encode(), archive.read("skills/review-study/SKILL.md"))
+                        skill = archive.read("skills/review-study/SKILL.md")
+                        self.assertIn(build.HOME.encode(), skill)
+                        self.assertNotIn(b"node review/cli.mjs", skill)
                         self.assertEqual(archive.read("assets/icon.png"), archive.read("assets/icon-dark.png"))
                         self.assertNotIn(b"X-Analytics-Installation", archive.read(member))
                         self.assertIn(b"study-ledger/gateway-v1", archive.read("Publishing-Gateway.html"))

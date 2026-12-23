@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -35,7 +36,7 @@ def request_json(url):
     except HTTPError as error:
         retry = error.headers.get("Retry-After") if error.code == 429 else None
         raise AdapterError(f"OpenAIRE HTTP {error.code}" + ("; respect Retry-After" if retry else "")) from None
-    except (URLError, TimeoutError, OSError):
+    except (URLError, TimeoutError, OSError, HTTPException):
         raise AdapterError("OpenAIRE connection unavailable") from None
     if len(raw) > MAX_BYTES:
         raise AdapterError("Response too large")

@@ -1,5 +1,6 @@
 """Experimental, read-only repository-scoped MCP stdio adapter. Python standard library only."""
 import argparse, datetime as dt, json, os, re, sqlite3, sys, time, unicodedata
+from http.client import HTTPException
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote
@@ -30,7 +31,8 @@ def text(v): return v.strip()[:600] if isinstance(v,str) else ''
 def names(v): return [text(x) for x in v if text(x)][:12]
 def safe_link(v):
     if not isinstance(v,str): return None
-    u=urlsplit(v)
+    try: u=urlsplit(v)
+    except ValueError: return None
     if u.scheme!='https' or not u.hostname or u.username or u.password or u.query or u.fragment: return None
     if re.search(r'\.pdf$|/download/|/bitstreams/|/files/',u.path,re.I): return None
     return v[:1000]
@@ -121,7 +123,7 @@ class Finder:
                                 c.execute('INSERT INTO cooldown VALUES(?,?) ON CONFLICT(provider) DO UPDATE SET until_epoch=MAX(until_epoch,excluded.until_epoch)',(self.key,self.provider_until))
                         except sqlite3.Error: pass
                 raise Failure('http_'+str(e.code))
-            except (URLError,TimeoutError,OSError): raise Failure('network')
+            except (URLError,TimeoutError,OSError,HTTPException): raise Failure('network')
         if len(raw)>4_000_000: raise Failure('response_too_large')
         try:
             if xml:
@@ -240,12 +242,14 @@ class Finder:
             j=self.get(endpoint,{'search':q,'maxRows':limit,'maxPers':12,'lang':locale,'field':'id,link,titles,publication_year,persons,persons_stat'})
             docs=j['docs'];total=j.get('numFound')
         else:
-            j=self.get(endpoint,{'q':q,'format':'json','limit':limit})
+            # LUP reads q as CQL and rejects several bare words with HTTP 400.
+            words=' and '.join('"'+w+'"' for w in q.split())
+            j=self.get(endpoint,{'q':words,'format':'json','limit':limit})
             docs=j['hits'];total=j.get('total')
         rows=[]; skipped=0
         for d in docs[:limit]:
             try: rows.append(self.row(d))
-            except (Failure,KeyError,TypeError,ValueError,IndexError): skipped+=1
+            except (Failure,KeyError,TypeError,ValueError,IndexError,AttributeError): skipped+=1
         return dict(records=rows,scope='provider_search',total=total,omittedCount=skipped,complete=False)
     def record(self,id,locale):
         if not self.id_valid(id): raise Failure('invalid_identifier')
