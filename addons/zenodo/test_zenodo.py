@@ -1,4 +1,7 @@
 import unittest
+from http.client import IncompleteRead
+from unittest.mock import patch
+import zenodo
 from urllib.parse import urlsplit, parse_qs
 from zenodo import search, fetch, normalize, AdapterError
 
@@ -57,6 +60,15 @@ class Tests(unittest.TestCase):
                 fetch("1234", lambda _: {**RECORD, **changed})
         row = fetch("1234", lambda _: {**RECORD, "doi": RECORD["metadata"]["doi"].upper()})
         self.assertEqual((row["title"], row["doi"]), ("Example", "10.5281/zenodo.1234"))
+
+    def test_dropped_response_is_a_connection_error(self):
+        with patch("zenodo.build_opener") as opener:
+            reply = opener.return_value.open.return_value.__enter__.return_value
+            reply.status = 200
+            reply.read.side_effect = IncompleteRead(b"")
+            with self.assertRaisesRegex(AdapterError, "connection unavailable"):
+                zenodo.request_json("https://zenodo.org/api/records/1")
+
 
 if __name__ == "__main__":
     unittest.main()

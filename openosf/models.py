@@ -1,9 +1,11 @@
 """OSF JSON:API records, targeted navigation and verified file operations."""
 import gzip
 import hashlib
+import http.client
 import io
 import re
 import tempfile
+import zlib
 from contextlib import contextmanager
 from dataclasses import dataclass
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -202,7 +204,7 @@ class Project(OSFCore):
         try:
             _expect(response, 200)
             limit = 16 * 1024**2
-            content = response.raw.read(limit + 1)
+            content = _read(response.raw, limit + 1)
             if len(content) > limit:
                 raise IntegrityError("Wiki content exceeded the 16 MiB limit.")
             return content
@@ -215,11 +217,19 @@ def _binary(fp):
         raise ValueError("File has to be opened in binary mode.")
 
 
+def _read(source, length):
+    """Report a dropped or corrupt body as a client error that callers handle."""
+    try:
+        return source.read(length)
+    except (http.client.HTTPException, EOFError, zlib.error, gzip.BadGzipFile):
+        raise TransportError("Response body interrupted.") from None
+
+
 def _copy(source, sink, length, *digests):
     n = 0
     if length <= 0:
         raise ValueError("A positive buffer length is required.")
-    while chunk := source.read(length):
+    while chunk := _read(source, length):
         if not isinstance(chunk, (bytes, memoryview, bytearray)):
             raise ValueError("File has to be opened in binary mode.")
         if sink is not None and sink.write(chunk) != len(chunk):
@@ -579,8 +589,12 @@ class File(_Entry):
             observed = fresh._fresh()
             if not observed._matches(source, verify=True):
                 raise IntegrityError("Updated content differs from the input.")
-            if (type(self.version) is int and type(observed.version) is int
-                    and observed.version != self.version + 1):
+            # OSF Storage keeps the current version when the bytes are unchanged.
+            versions = {self.version + 1} if type(self.version) is int else set()
+            if versions and fresh.size == source.size and fresh._digest() == (
+                    "sha256", source.digests["sha256"]):
+                versions.add(self.version)
+            if versions and type(observed.version) is int and observed.version not in versions:
                 raise IntegrityError("Unexpected version after update.")
             return observed
 

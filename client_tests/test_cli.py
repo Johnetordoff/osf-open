@@ -500,6 +500,38 @@ class CLI(unittest.TestCase):
         self.assertEqual(list(dest.parent.iterdir()), [dest])
 
     @unittest.skipUnless(os.name == "posix", "POSIX volume paths and directory descriptors")
+    @unittest.skipUnless(hasattr(os, "O_PATH") and hasattr(os, "fork"), "Linux only")
+    def test_R16_output_below_a_parent_that_cannot_be_listed(self):
+        # Shared home directories are often mode 711: enter, but do not list.
+        with TemporaryDirectory() as tmp:
+            parent = Path(tmp) / "home"
+            own = parent / "user"
+            own.mkdir(parents=True)
+            root = os.geteuid() == 0
+            if root:
+                os.chmod(tmp, 0o755)
+                os.chown(own, 65534, 65534)
+            os.chmod(parent, 0o111)
+            try:
+                pid = os.fork()
+                if not pid:
+                    status = 1
+                    try:
+                        if root:
+                            os.setgroups([])
+                            os.setgid(65534)
+                            os.setuid(65534)
+                        with cli._atomic(own / "new" / "file") as fp:
+                            fp.write(b"saved")
+                        status = 0
+                    finally:
+                        os._exit(status)
+                self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 0)
+                os.chmod(parent, 0o755)
+                self.assertEqual((own / "new" / "file").read_bytes(), b"saved")
+            finally:
+                os.chmod(parent, 0o755)
+
     def test_R16_unmounted_external_drive_refused_before_directory_creation(self):
         with patch.object(cli.sys, "platform", "darwin"), \
                 patch.object(Path, "is_mount", autospec=True, return_value=False) as mounted, \
