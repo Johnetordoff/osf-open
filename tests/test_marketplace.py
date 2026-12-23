@@ -1,11 +1,12 @@
 """Guard both marketplace generators against losing listings or overwriting unrelated files."""
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import marketplace, openai_marketplace, repository_finders
+from scripts import marketplace, openai_marketplace, r1_repositories, repository_finders
 
 
 class MarketplaceTests(TestCase):
@@ -21,6 +22,45 @@ class MarketplaceTests(TestCase):
         config = json.loads((repository_finders.ROOT / entry["source"] / ".mcp.json").read_text())
         self.assertEqual(config, {"mcpServers": {"r1-universities": {
             "type": "http", "url": "https://r1-research-finder.johnetordoff.chatgpt.site/all/mcp"}}})
+
+    def test_each_r1_campus_has_one_plugin_and_its_own_endpoint(self):
+        campuses = [e for e in repository_finders.r1_entries() if "/r1-campuses/" in e["source"]]
+        site = "https://r1-research-finder.johnetordoff.chatgpt.site/campus/"
+        keys = []
+        for entry in campuses:
+            with self.subTest(plugin=entry["name"]):
+                root = repository_finders.ROOT / entry["source"]
+                self.assertEqual(root.name, entry["name"])
+                (server, config), = json.loads((root / ".mcp.json").read_text())["mcpServers"].items()
+                key = server.removeprefix("r1-")
+                keys.append(key)
+                self.assertEqual(config, {"type": "http", "url": site + key + "/mcp"})
+                skill = (root / "skills/r1-campus-research/SKILL.md").read_text()
+                self.assertIn(f"directory entry {key} ", skill)
+        self.assertEqual(sorted(keys), [f"{n:03}" for n in range(1, 188)])
+        names = [entry["name"] for entry in repository_finders.catalog_entries(claude=True)]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_r1_repository_finders_match_the_builder(self):
+        with patch("builtins.print"):
+            self.assertEqual(r1_repositories.stale(), [])
+        root = r1_repositories.OUTPUT
+        listed = {e["source"] for e in repository_finders.r1_entries() if "/r1-repositories/" in e["source"]}
+        self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.QUALIFIED})
+        for guide in root.glob("*/README.md"):
+            # The builder once named a local artwork path as the metadata provider.
+            self.assertIn("record IDs go to OpenAlex, which", guide.read_text())
+
+    def test_packaged_r1_repository_servers_start(self):
+        request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"
+        for slug in r1_repositories.QUALIFIED:
+            with self.subTest(slug=slug):
+                server = r1_repositories.OUTPUT / f"finder-for-{slug}/scripts/server.mjs"
+                done = subprocess.run(["node", server], input=request, text=True, capture_output=True, timeout=20)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                prefix = slug.replace("-", "_")
+                self.assertEqual([t["name"] for t in json.loads(done.stdout)["result"]["tools"]],
+                                 [prefix + "_search", prefix + "_record"])
 
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()

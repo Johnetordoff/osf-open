@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "finder-for-caltechdata": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/server.mjs"
+      ]
+    }
+  }
+}

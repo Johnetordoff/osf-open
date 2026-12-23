@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "r1-182": {
+      "type": "http",
+      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/182/mcp"
+    }
+  }
+}
