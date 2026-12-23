@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-johns-hopkins-research-data",
+  "version": "0.1.0",
+  "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "Johns Hopkins Research Data Repository",
+    "Johns Hopkins University",
+    "DataCite",
+    "public metadata",
+    "research citations"
+  ]
+}

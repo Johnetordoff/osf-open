@@ -1,0 +1,18 @@
+# Finder for LibraData
+
+Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.
+
+Find one record about “climate” in LibraData. Check its ID and cite the source.
+
+| Tool | Input | Result |
+| --- | --- | --- |
+| `uva_libradata_search` | `query` and optional `limit` (1–3) | Source-checked matches with omitted count and warnings |
+| `uva_libradata_record` | One returned `id` | Verified citation metadata for that exact record |
+
+Both tools are fixed to **LibraData** (`uva.libra`). Keep the record ID from the search. Check the returned authors and source link before citing. A missing author count leaves attribution unknown. A partial result has `omittedCount` and `warnings`. An unverifiable page returns an error.
+
+Run locally with Node.js 22 or later using `node scripts/server.mjs` over MCP stdio. John Tordoff's independent beta has no institutional endorsement. No credentials, direct downloads, saved queries or analytics. Public keywords and record IDs go to DataCite, which may log them. Verify attribution at the original source. Metadata indexes can be incomplete. Source metadata retains its own terms. Code is MIT.
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

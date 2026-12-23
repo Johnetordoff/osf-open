@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-montana-state-scholarworks",
+  "version": "0.1.0",
+  "description": "Search Montana State ScholarWorks at Montana State University via OpenAlex. Check public citation metadata against that repository.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "Montana State ScholarWorks",
+    "Montana State University",
+    "OpenAlex",
+    "public metadata",
+    "research citations"
+  ]
+}

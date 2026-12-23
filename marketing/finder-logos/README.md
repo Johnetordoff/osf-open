@@ -8,3 +8,9 @@ Owner-approved 2026-12-20. Applies to every current and future Finder, across na
 - Before a package ships run `python3 marketing/finder-logos/check.py path/to/finder-package`. A missing or mismatched approval is a release blocker, not an instruction to reuse generic art. A draft package can still be built for offline functional QA but cannot be listed as branded or released.
 - For App-backed plugins, use the authorized presentation editor; verify the actual displayed icon after update and record the plugin ID, version, theme, and receipt. Package or source changes do not prove a native icon update. Preserve app bindings, tool behavior, existing release history, and audience.
 - No paid services, no duplicate apps, and no change to research/telemetry gates. Current source assets are reusable across corresponding paired native and packaged editions when authorized. The approval registry records source assets only, not public directory status.
+
+## Claude plugin icons
+
+`icons.tsv` gives each Claude plugin a symbol, two colors and a short name. `python3 scripts/claude_icons.py` combines them with a vector owl traced from `master.png`, writes the SVG to `svg/`, and renders the 512×512 PNG that Claude's plugin directory accepts to the plugin's `.claude-plugin/icon.png`. The seven icons already in `approved.json` are reused unchanged. Symbols are independent subject or place motifs, never university seals, logos or mascots.
+
+John Tordoff requested this set on 23 December 2026. The new icons are not in `approved.json`, which still governs the ChatGPT and portable packages. Letter outlines in `letters.json` come from Inter Bold ([SIL Open Font License 1.1](https://openfontlicense.org)).

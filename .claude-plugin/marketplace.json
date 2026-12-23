@@ -82,9 +82,27 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-carnegie-mellon-kilthub",
+      "source": "./plugins/r1-repositories/finder-for-carnegie-mellon-kilthub",
+      "description": "Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-columbia-academic-commons",
       "source": "./plugins/r1-repositories/finder-for-columbia-academic-commons",
       "description": "Search Columbia Academic Commons at Columbia University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-drexel-research-discovery",
+      "source": "./plugins/r1-repositories/finder-for-drexel-research-discovery",
+      "description": "Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ecu-scholarship",
+      "source": "./plugins/r1-repositories/finder-for-ecu-scholarship",
+      "description": "Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
@@ -94,9 +112,39 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-johns-hopkins-research-data",
+      "source": "./plugins/r1-repositories/finder-for-johns-hopkins-research-data",
+      "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-lehigh-preserve",
+      "source": "./plugins/r1-repositories/finder-for-lehigh-preserve",
+      "description": "Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-mit-dspace",
       "source": "./plugins/r1-repositories/finder-for-mit-dspace",
       "description": "Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-montana-state-scholarworks",
+      "source": "./plugins/r1-repositories/finder-for-montana-state-scholarworks",
+      "description": "Search Montana State ScholarWorks at Montana State University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ncsu-repository",
+      "source": "./plugins/r1-repositories/finder-for-ncsu-repository",
+      "description": "Search NC State Repository at North Carolina State University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-northeastern-drs",
+      "source": "./plugins/r1-repositories/finder-for-northeastern-drs",
+      "description": "Search Digital Repository Service at Northeastern University via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
@@ -118,15 +166,45 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-princeton-data-commons",
+      "source": "./plugins/r1-repositories/finder-for-princeton-data-commons",
+      "description": "Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-stanford-digital-repository",
       "source": "./plugins/r1-repositories/finder-for-stanford-digital-repository",
       "description": "Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-tamu-oaktrust",
+      "source": "./plugins/r1-repositories/finder-for-tamu-oaktrust",
+      "description": "Search OAKTrust at Texas A&M University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
       "name": "finder-for-temple-scholarshare",
       "source": "./plugins/r1-repositories/finder-for-temple-scholarshare",
       "description": "Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ttu-thinktech",
+      "source": "./plugins/r1-repositories/finder-for-ttu-thinktech",
+      "description": "Search ThinkTech at Texas Tech University via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-umaine-digitalcommons",
+      "source": "./plugins/r1-repositories/finder-for-umaine-digitalcommons",
+      "description": "Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-uva-libradata",
+      "source": "./plugins/r1-repositories/finder-for-uva-libradata",
+      "description": "Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.",
       "version": "0.1.0"
     },
     {

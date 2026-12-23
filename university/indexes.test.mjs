@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {indexed} from '../plugins/finder-for-university-repositories/scripts/indexes.mjs';
+import {datacite} from '../plugins/finder-for-university-repositories/scripts/datacite.mjs';
 import {transport} from '../plugins/finder-for-university-repositories/scripts/http.mjs';
 
 const alex={route:'OpenAlex',id:'S123'};
@@ -120,4 +121,27 @@ test('rejected response streams are cancelled before use',async()=>{
     await assert.rejects(get('OpenAlex','https://api.openalex.org/works/W10'),expected);
     assert.equal(cancelled,true);
   }
+});
+
+test('DataCite needs both the repository account and its host, and keywords stay literal',async()=>{
+  const source='gdcc.jhu';
+  const row={id:'10.7281/t1/abc',relationships:{client:{data:{id:'gdcc.jhu'}}},attributes:{state:'findable',
+    titles:[{title:'River'}],creators:[{name:'Lee, A'}],publicationYear:2020,url:'https://archive.data.jhu.edu/x'}};
+  const [r]=await datacite(source,{query:'river) OR client:*',limit:1},async link=>{
+    const p=new URL(link).searchParams;
+    assert.equal(p.get('client-id'),'gdcc.jhu');
+    assert.equal(p.get('query'),'river AND or AND client');
+    return {data:[row]};
+  });
+  assert.deepEqual(r,{id:row.id,title:'River',authors:['Lee, A'],authorCount:1,date:'2020',
+    url:'https://doi.org/10.7281/t1/abc',resolver:'https://doi.org/10.7281/t1/abc'});
+  assert.deepEqual(await datacite(source,{id:r.id},async()=>({data:row})),[r]);
+  const other={...row,relationships:{client:{data:{id:'kmot.rdr'}}}};
+  const elsewhere={...row,attributes:{...row.attributes,url:'https://other.example/archive.data.jhu.edu'}};
+  const draft={...row,attributes:{...row.attributes,state:'registered'}};
+  for(const data of [other,elsewhere,draft,{...row,id:'10.7281/other'},undefined])
+    await assert.rejects(datacite(source,{id:r.id},async()=>({data})),/schema/);
+  await assert.rejects(datacite('cern.zenodo',{id:r.id},()=>assert.fail()),/invalid/);
+  for(const id of ['W1','10.7281/../x','10.7281/a?b',''])
+    await assert.rejects(datacite(source,{id},()=>assert.fail()),/invalid/);
 });

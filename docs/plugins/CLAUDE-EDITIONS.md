@@ -104,7 +104,7 @@ The Finders that need a ChatGPT sign-in (CHOP, Cold Spring Harbor, GSK, Monell, 
 
 Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and `python3 scripts/marketplace.py`. Also run both after changing `addons/science-finders`.
 
-These editions do not yet have the approved icons or Claude-specific measured routes that the [logo](../../marketing/finder-logos/README.md) and [analytics](../../analytics/RELEASE_GATE.md) release gates ask for. They are not Anthropic directory listings.
+These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). They do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. They are not Anthropic directory listings.
 
 ---
 

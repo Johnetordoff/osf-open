@@ -96,7 +96,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Report drift without writing")
     check = parser.parse_args().check
     files = generate()
-    extra = [p for p in OUTPUT.rglob("*") if p.is_symlink() or (p.is_file() and p not in files)]
+    extra = [p for p in OUTPUT.rglob("*") if p.is_symlink() or (p.is_file() and p not in files and p.name != "icon.png")]
     if extra:
         raise SystemExit(f"Unexpected file. Review {extra[0].relative_to(ROOT)} before regenerating.")
     for path, data in files.items():
