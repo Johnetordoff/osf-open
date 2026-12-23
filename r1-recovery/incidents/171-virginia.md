@@ -41,7 +41,7 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [LibraData, in the University of Virginia Dataverse](https://dataverse.lib.virginia.edu/dataverse/libradata) ([official](https://library.virginia.edu/news/2026/uva-fair-and-libradata-10-years-making-data-more-open)) |
 | Software | Dataverse. The library's search settings were updated for version 6.8 in February 2026. The version that runs today is not known. ([its public source code](https://github.com/uvalib/dataverse-solr-config/blob/97442926dd77a5eb105207699a59724efdd9c220/production/collection1/conf/schema.xml)) |
-| Search | `GET https://dataverse.lib.virginia.edu/api/search?q=rotunda+3d+data&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&show_relevance=false&show_facets=false&subtree=libradata&fq=-identifierOfDataverse%3AUVAWise` ([official](https://guides.dataverse.org/en/latest/api/search.html)) |
+| Search | `GET https://dataverse.lib.virginia.edu/api/search?q=rotunda+3d+data&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&subtree=libradata&fq=-identifierOfDataverse%3AUVAWise` ([official](https://guides.dataverse.org/en/latest/api/search.html)) |
 | Exact record | `GET https://dataverse.lib.virginia.edu/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.18130%2FV3%2FC1HNCH&excludeFiles=true&returnOwners=true` ([official](https://guides.dataverse.org/en/latest/api/native-api.html)) |
 | Public page | `https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi:{doi}` ([official](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi:10.18130/V3/C1HNCH)) |
 | Sign-in | none |

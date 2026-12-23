@@ -36,7 +36,7 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [Johns Hopkins Research Data Repository](https://archive.data.jhu.edu/) ([official](https://dataservices.library.jhu.edu/data-sharing/)) |
 | Software | Dataverse, version 6.10.1 in the library's source code of October 2026 ([its public source code](https://github.com/jhu-library-devops/jh-repositories-mcp/blob/11678f59b02399d6cf135e896ff52f9b70ab9731/config/repositories/jhrdr-profile.ts)) |
-| Search | `GET https://archive.data.jhu.edu/api/search?q=mosquito+human&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&show_relevance=false&show_facets=false` ([outside source](https://dateno.io/registry/catalog/cdi00001673/)) |
+| Search | `GET https://archive.data.jhu.edu/api/search?q=mosquito+human&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0` ([outside source](https://dateno.io/registry/catalog/cdi00001673/)) |
 | Exact record | `GET https://archive.data.jhu.edu/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.7281%2FT1RMWUYT&excludeFiles=true&returnOwners=true` ([its public source code](https://github.com/jhu-library-devops/jh-repositories-mcp/blob/11678f59b02399d6cf135e896ff52f9b70ab9731/docs/spike/jhrdr-schema-spike.md)) |
 | Public page | `https://archive.data.jhu.edu/dataset.xhtml?persistentId=doi:{doi}` ([official](https://archive.data.jhu.edu/dataset.xhtml?persistentId=doi%3A10.7281%2FT1%2FC304HZ)) |
 | Sign-in | none by default in this software, not confirmed here |

@@ -35,7 +35,7 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [UT Health San Antonio Dataverse Repository, in the Texas Data Repository](https://dataverse.tdl.org/dataverse/uthscsa) ([official](https://library.uthscsa.edu/data-sharing-preservation/)) |
 | Software | Dataverse, run by the Texas Digital Library (TDL). Version 6.10 was planned for April 2026. ([official](https://tdl-ir.tdl.org/server/api/core/bitstreams/90e793fe-3b1f-4cbb-b773-870ce18ccfc8/content)) |
-| Search | `GET https://dataverse.tdl.org/api/search?q=personal+exposure+inventory&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&show_relevance=false&show_facets=false&subtree=uthscsa` ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/4859953153/APIs+-+Introduction+to+Dataverse+APIs)) |
+| Search | `GET https://dataverse.tdl.org/api/search?q=personal+exposure+inventory&type=dataset&fq=isHarvested%3Afalse&per_page=5&start=0&subtree=uthscsa` ([official](https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/4859953153/APIs+-+Introduction+to+Dataverse+APIs)) |
 | Exact record | `GET https://dataverse.tdl.org/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.18738%2FT8%2FNGVMUS&excludeFiles=true&returnOwners=true` ([official](https://guides.dataverse.org/en/latest/api/native-api.html)) |
 | Public page | `https://dataverse.tdl.org/dataset.xhtml?persistentId=doi:{doi}` ([official](https://dataverse.tdl.org/dataset.xhtml?persistentId=doi:10.18738/T8/TYAUS3)) |
 | Sign-in | none |

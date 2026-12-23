@@ -100,7 +100,8 @@ def article(rid=7654321, site="https://hub.example.edu", **changes):
 def paper(rid="ab12cd34", **changes):
     return dict({"id": "ark:/13030/qt" + rid, "status": "PUBLISHED", "title": "Tidal marsh survey",
                  "published": "2020-01-02", "authors": {"total": 1, "nodes": [{"name": "Rivera, A."}]},
-                 "units": [{"id": "ucx_series", "parents": [{"id": "ucx_dept", "parents": [{"id": "ucx"}]}]}]}, **changes)
+                 "units": [{"id": "ucy_series", "parents": [{"id": "ucy_dept", "parents": [{"id": "ucy"}]}]},
+                           {"id": "ucx_series", "parents": [{"id": "ucx_dept", "parents": [{"id": "ucx"}]}]}]}, **changes)
 
 
 def work(state="approved"):
@@ -128,7 +129,7 @@ def thesis(number=74700, collection="c1", **changes):
                               "abstract": {"display": "Notes"}},
                  "metatags": {"citation_author": "Rivera, Ana", "citation_doi": "doi:10.1234/abc",
                               "citation_dissertation_name": "Ph.D."},
-                 "system": {"partOf": [{"@attributes": {"id": ""}}, {"@attributes": {"id": collection}}]}}, **changes)
+                 "system": {"partOf": [{"@attributes": {"id": i}} for i in ("", "all", collection)]}}, **changes)
 
 
 def theses(*rows, total=None):
@@ -291,7 +292,9 @@ class Adapters(unittest.TestCase):
         self.refused(Source("dspace", item(OTHER)), UUID, "could not be verified")
         self.refused(Source("dspace", dspace()), "9999/5")
         self.refused(Source("dspace", dspace(item())), "9999/5", "could not be verified")
-        self.assertIn("could not be verified", Source("dspace", {}).search())  # Not an empty result.
+        for site, broken in (("dspace", {}), ("dspace", dspace(total=3)), ("dataverse", {"status": "OK", "data": {}}),
+                             ("rucore", {"@attributes": {}})):
+            self.assertIn("could not be verified", Source(site, broken).search())  # Not an empty result.
         self.assertIn("handle", Source("dspace").record("10.1234/abc"))  # A DOI is not a handle.
         empty = Source("dspace", dspace()).search()
         self.assertEqual([empty["count"], empty["reportedTotal"], empty["hasMore"]], [0, 0, False])
@@ -343,7 +346,7 @@ class Adapters(unittest.TestCase):
         page = s.search(limit=5, page=3)
         self.assertEqual([page["count"], page["omittedCount"]], [1, 4])
         self.assertEqual(s.params(), {"q": "tidal marsh", "type": "dataset", "fq": "isHarvested:false", "per_page": "5",
-                                      "start": "10", "show_relevance": "false", "show_facets": "false"})
+                                      "start": "10"})
         record = self.confirmed(s, "https://doi.org/10.1234/ABC")
         self.assertIn("/versions/:latest-published?persistentId=doi%3A10.1234%2FABC", s.requests[-1][1])
         self.assertEqual([record["version"], record["authors"]], ["1.0", ["Rivera, A."]])
@@ -389,6 +392,9 @@ class Adapters(unittest.TestCase):
         self.assertTrue(s.requests[-1][1].endswith("/api/v2/datasets/doi%3A10.5061%2Fdryad.abc"))
         self.assertEqual([record["authors"], record["status"]], [["Ana Rivera"], "Published"])
         self.assertNotIn("@", json.dumps(record))
+        for authors in ([{"lastName": "Lee", "affiliationROR": ROR}, {"lastName": "Rivera"}],  # One from here is enough.
+                        [{"lastName": "Lee", "affiliations": [{"identifier": ROR}, {"identifier": "https://ror.org/x"}]}]):
+            self.confirmed(Source("dryad", dataset(authors=authors)), "10.5061/dryad.abc")
         for status in ("Embargoed", "Curation"):  # Public, and the status says why to look twice.
             found = self.confirmed(Source("dryad", dataset(curationStatus=status)), "10.5061/dryad.abc")
             self.assertEqual(found["status"], status)
@@ -397,7 +403,8 @@ class Adapters(unittest.TestCase):
                     {"identifier": "doi:10.5061/dryad.abc", "message": "Identifier cannot be viewed."}):
             self.refused(Source("dryad", bad), "10.5061/dryad.abc")
         self.refused(Source("dryad", dataset(identifier="doi:10.5061/dryad.xyz")), "10.5061/dryad.abc", "could not be verified")
-        self.refused(Source("dryad"), "10.5061/dryad.wp-login.php", "A Dryad dataset DOI")  # Dryad would block us for this.
+        for name in ("x.php", "wp-x", "wordpress"):  # Dryad would block us for these.
+            self.refused(Source("dryad"), "10.5061/dryad." + name, "A Dryad dataset DOI")
 
     def test_figshare(self):
         s = Source("figshare", [article(), article(1111, "https://other.example.edu")], article(), article(), [])
@@ -487,6 +494,7 @@ class Adapters(unittest.TestCase):
         s = Source("datacommons", (302, {"location": "https://dc.example.edu/discovery/errors/not_found"}, ""), work())
         self.refused(s, "10.34770/none-0000")
         self.confirmed(s, "10.34770/ab12-cd34")
+        self.refused(Source("datacommons", (200, {}, "<title>Are you human?</title>")), "10.34770/ab12-cd34", "not available right now")
         for place in ("/discovery/errors/network_error", "/challenge?destination=%2Fdiscovery", None):
             s = Source("datacommons", (302, {"location": place} if place else {}, ""))
             self.refused(s, "10.34770/ab12-cd34", "not available right now")
@@ -502,7 +510,7 @@ class Adapters(unittest.TestCase):
         self.assertEqual(s.requests[-1][1], "https://rdm.example.edu/api/records/ab1cd-2ef34")
         self.assertEqual([record["url"], record["doi"], record["authors"], record["type"], record["summary"]],
                          ["https://rdm.example.edu/records/ab1cd-2ef34", "10.1234/x", ["Rivera, Ana"], "Dataset", "Notes"])
-        for bad in (deposit(is_published=False), deposit(access={"record": "restricted"})):
+        for bad in (deposit(is_published=False), deposit(is_published=None), deposit(access={"record": "restricted"})):
             self.refused(Source("invenio", bad), "ab1cd-2ef34")
         self.refused(Source("invenio", deposit("zz1cd-2ef34")), "ab1cd-2ef34", "could not be verified")
         with mock.patch.dict(SITES["invenio"], note="Authors can be from anywhere."):  # What one campus must tell.
@@ -529,7 +537,8 @@ class Adapters(unittest.TestCase):
 
     def test_rutgers_leaves_out_other_campuses(self):
         newark, unnamed = thesis(5, "newark"), thesis(6, system={"partOf": {"@attributes": {"id": ["c1"]}}})
-        s = Source("rucore", theses(newark, newark, total=30), theses(newark, unnamed, thesis(7, "c2")), theses(unnamed))
+        single = thesis(7, system={"partOf": {"@attributes": {"id": "c2"}}})
+        s = Source("rucore", theses(newark, newark, total=30), theses(newark, unnamed, single), theses(unnamed))
         page = s.search()  # A page of other campuses' theses is empty, but it is not the end.
         self.assertEqual([page["count"], page["omittedCount"], page["reportedTotal"], page["hasMore"]], [0, 0, 30, True])
         page = s.search()
@@ -590,7 +599,7 @@ class Adapters(unittest.TestCase):
             page = Source("alma", books(odd, book())).search()  # One odd record does not hide the others.
             self.assertEqual([page["count"], page["omittedCount"]], [1, 1])
         self.assertEqual(Source("alma", books()).search()["count"], 0)
-        for reply in ("<html><p>Are you human?</html>", '<!DOCTYPE x [<!ENTITY a "b">]>' + books(book()), "{}", "",
+        for reply in ("<html><p>Are you human?</html>", books(book()).replace("?>", '?><!DOCTYPE x [<!ENTITY a "b">]>'), "{}", "",
                       (401, {}, "")):  # Here a 401 closes the search as a whole.
             for ask in (Source.search, lambda source: source.record("9912345678")):
                 s = Source("alma", reply)
@@ -756,7 +765,7 @@ class Limits(unittest.TestCase):
     def test_bad_identifiers_are_never_looked_up(self):
         for site in SITES:
             for rid in ("../../x", "10.1234/a/../x", '10.1234/a" OR dsPersistentId:"x', "x" * 40, "https://evil.example/items/" + UUID, "1234/5?x=1", "a b",
-                        '1234/5" OR handle:"1234/6'):
+                        '1234/5" OR handle:"1234/6', *(known[2] + "?x=1" for known in RECORDS.values())):
                 s = Source(site)
                 self.assertIsInstance(s.record(rid), str, (site, rid))
                 self.assertEqual(s.requests, [], (site, rid))
@@ -801,14 +810,14 @@ class Acceptance(unittest.TestCase):
         return hits(hit(), hit("10.1234/DEF")), version(), hits(hit("10.1234/DEF"), total=2), self.page
 
     def test_a_complete_run_passes(self):
-        run = self.run_check(*self.good())
+        run = self.run_check(*self.good(), samples=self.campus["samples"] * 2)  # No need for the second one here.
         self.assertEqual(run["checks"], dict.fromkeys(live_check.CHECKS, True), run.get("stopped"))
         self.assertTrue(run["qualified"])
         self.assertEqual(len(run["requests"]), 4)
         times = [t for t, _, _ in self.requests]
         self.assertTrue(all(b - a >= 2.2 for a, b in zip(times, times[1:])))
-        self.assertIn("&per_page=10&start=0&", self.requests[0][1])
-        self.assertIn("&per_page=1&start=1&", self.requests[2][1])
+        self.assertIn("&per_page=10&start=0", self.requests[0][1])
+        self.assertIn("&per_page=1&start=1", self.requests[2][1])
         self.assertEqual({h["User-Agent"] for _, _, h in self.requests}, {run["user_agent"]})  # The Finder's own name.
         # Every request is on file before it leaves, so a run that is cut off still counts.
         self.assertEqual([(len(r["requests"]), r["qualified"], r["stopped"]) for r in self.saved],
@@ -899,7 +908,7 @@ class Acceptance(unittest.TestCase):
         self.assertTrue(self.run_check(*replies, (302, {"location": "/dataset/1"}, ""), page)["qualified"])
         self.clock += 7200
         twice = [(302, {"location": "/dataset/%d" % n}, "") for n in (1, 2)]
-        self.assertFalse(self.run_check(*replies, *twice)["qualified"])
+        self.assertIn("answered HTTP 302", self.run_check(*replies, *twice)["stopped"])
 
     def test_requests_that_fail_are_counted(self):
         def broken(*request):
@@ -920,8 +929,19 @@ class Acceptance(unittest.TestCase):
         self.assertTrue(self.run_check(*self.good())["qualified"])
         for reply in ((403, {}, ""), (401, {}, ""), (405, {}, ""), (302, {}, ""), (200, {}, "<title>Are you human?</title>"),
                       (429, {"retry-after": "9" * 18}, "")):
-            self.clock += 7200
-            self.assertIn("rest_until", self.run_check(reply)["requests"][0], reply)
+            for n, before in enumerate(((), self.good()[:1])):  # In answer to a search, and to a lookup.
+                self.clock += 7200
+                last = self.run_check(*before, reply, origin="https://data%d.example.edu" % n)["requests"][-1]
+                self.assertGreater(live_check.seconds_of(last["rest_until"]) - self.clock, 3590, reply)
+        with self.assertRaises(live_check.Resting):  # The newest of all the rests on file counts.
+            self.run_check(origin="https://data0.example.edu")
+        with self.assertRaises(finders.FinderError):  # Every Finder on this computer knows it too.
+            finders.take_turn("data0.example.edu")
+
+    def test_a_sixth_request_is_never_sent(self):
+        self.run_check(hits(hit("10.1234/DEF")))
+        run = self.run_check(*self.good()[:3], (302, {"location": "/dataset/1"}, ""), self.page)
+        self.assertEqual([len(self.requests), run["qualified"]], [5, False])
 
     def test_hourly_limits_hold_across_runs(self):
         self.run_check(*self.good())
@@ -945,6 +965,17 @@ class Acceptance(unittest.TestCase):
         self.run_check(*self.good(), interval=31000)
         times = [t for t, _, _ in self.requests]
         self.assertTrue(all(31 <= b - a < 35 for a, b in zip(times, times[1:])))
+
+    def test_a_library_catalog_is_checked_too(self):
+        run = self.run_check(*[(200, {}, books(book()))] * 2, samples=[
+            {"query": "tidal", "id": "9912345678", "title": "Tidal marsh survey"}], **SITES["alma"])
+        self.assertTrue(run["checks"]["search_and_lookup_match"], run)
+
+    def test_a_turn_is_counted_when_its_request_leaves(self):
+        taken = []
+        with mock.patch.object(finders, "take_turn", lambda *host: taken.append(self.clock)):
+            self.run_check(*self.good(), interval=31000)
+        self.assertEqual(taken, [t for t, _, _ in self.requests[:3]])
 
     def main(self, *argv):
         network, both = live_check.Network, [dict(self.campus, key=key) for key in ("000", "001")]
@@ -976,25 +1007,30 @@ class Acceptance(unittest.TestCase):
         self.assertNotIn("PASS", text)
 
     def test_the_overview_shows_runs_of_the_current_finder_only(self):
+        self.run_check(hits())  # An older run without a pass.
+        self.clock += 7200
         self.run_check(*self.good())
         self.assertIn("000  Example University (Example): PASS", self.main()[1])
         self.assertNotIn("earlier version", self.main()[1])
         campus = self.campus
-        self.campus = dict(campus, collection="campus", hold="owner's hold")
-        self.assertRegex(self.main()[1], "PASS .* with an earlier version, so check it again. On hold: owner's hold\n")
-        with mock.patch.object(core, "USER_AGENT", "another name"):
+        self.campus = dict(campus, hold="owner's hold")  # Changes nothing that the pass speaks for.
+        self.assertRegex(self.main()[1], r"PASS \S+\. On hold: owner's hold\n")
+        for change in (mock.patch.dict(campus, collection="campus"), mock.patch.object(core, "USER_AGENT", "another name"),
+                       mock.patch.dict(finders.KINDS, dataverse=finders.DSpace)):
             self.campus = campus
-            self.assertIn("with an earlier version", self.main()[1])
+            with change:
+                self.assertIn("with an earlier version, so check it again", self.main()[1])
         self.campus = dict(self.campus, id="other_finder", hold="owner's hold")
         self.assertIn("000  Example University (Example): not run. owner's hold", self.main()[1])
 
     def test_only_one_runner_at_a_time(self):
-        import fcntl
-        lock = os.open(live_check.RECEIPTS, os.O_RDONLY)
-        self.addCleanup(os.close, lock)
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        with mock.patch.object(sys, "argv", ["x", "000"]), self.assertRaisesRegex(SystemExit, "Another live check"):
-            live_check.main()
+        def busy(campus, network):  # Start a second one while the first is at work.
+            with (mock.patch.object(live_check, "check", side_effect=AssertionError("two at once")),
+                  self.assertRaisesRegex(SystemExit, "Another live check")):
+                live_check.main()
+            raise live_check.Later("no room", 0)
+        with mock.patch.object(live_check, "check", busy):
+            self.assertIn("no room", self.main("000")[1])
 
     def test_a_hold_added_during_a_wait_counts(self):
         states = [[self.campus], [self.campus], [dict(self.campus, hold="owner's hold")]]
@@ -1039,7 +1075,7 @@ class Acceptance(unittest.TestCase):
         rows = [hit(), hit(type="file"), *(hit("10.1234/%d" % n) for n in range(6)), hit(type="file"), hit("10.1234/9")]
         run = self.run_check(hits(*rows), lookup, hits(*rows[5:]), page)
         self.assertTrue(run["qualified"], run)
-        self.assertIn("&per_page=5&start=5&", self.requests[2][1])
+        self.assertIn("&per_page=5&start=5", self.requests[2][1])
         for wrong in (rows[:5], rows[9:], []):  # The page number is ignored, or page 2 lacks some or all of its records.
             self.clock += 7200
             run = self.run_check(hits(*rows), lookup, hits(*wrong), page)
@@ -1063,6 +1099,8 @@ class Campuses(unittest.TestCase):
 
     def test_roster(self):
         self.assertEqual(len(self.campuses), 29)
+        self.assertLessEqual(set("005 024 051 055 067 080 081 091 123 167 183".split()),  # Only the owner lifts a hold.
+                             {c["key"] for c in self.campuses if c.get("hold")})
         for field in ("key", "id", "school"):
             values = [c[field] for c in self.campuses]
             self.assertEqual(len(set(values)), 29, field)

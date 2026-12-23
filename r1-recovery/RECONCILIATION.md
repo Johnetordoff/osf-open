@@ -72,7 +72,7 @@ Run on 23 December 2026:
 
 | Test | Code | Result |
 | --- | --- | --- |
-| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 66 of 66 pass |
+| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 69 of 69 pass |
 | All offline checks of the project, the commands of `scripts/check_offline.sh` | commit `a5101db` | all 22 groups pass |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 

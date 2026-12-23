@@ -97,7 +97,7 @@ def words(query):
 
 def tree(text):
     """An XML answer. One that declares its own entities is refused, because they can grow without limit."""
-    need(isinstance(text, str) and not re.search("<!DOCTYPE|<!ENTITY", text, re.I), "format")
+    need(isinstance(text, str) and "<!DOCTYPE" not in text, "format")
     try:
         return ElementTree.fromstring(text)
     except ElementTree.ParseError:
@@ -253,7 +253,7 @@ class Dataverse:
     async def find(self, ask, query, limit, start):
         # Harvested entries are copies of other repositories' records.
         pairs = [("q", query), ("type", "dataset"), ("fq", "isHarvested:false"), ("per_page", text_of(limit)),
-                 ("start", text_of(start)), ("show_relevance", "false"), ("show_facets", "false")]
+                 ("start", text_of(start))]
         if self.collection:
             pairs.append(("subtree", self.collection))  # An unknown collection is an HTTP 400, not a wider search.
         if self.without:

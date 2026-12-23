@@ -52,7 +52,7 @@ The search and the lookup are the ones the tool sends for the first known record
 Pages outside GitHub were read through search results only, because this environment could not open them when this was written.
 
 - The About page says The ScholarShip "supports the Open Archives Initiative's Protocol for Metadata Harvesting (OAI-PMH) v2.0 as a data provider", base URL https://thescholarship.ecu.edu/server/oai/. So metadata harvesting is offered; nothing is said about the REST API. ([official](https://thescholarship.ecu.edu/static/about))
-- The end user agreement page holds "The ScholarShip License", a licence for depositors. We found nothing there about automated use. ([official](https://thescholarship.ecu.edu/info/end-user-agreement))
+- The end user agreement page holds "The ScholarShip License", a license for depositors. We found nothing there about automated use. ([official](https://thescholarship.ecu.edu/info/end-user-agreement))
 - robots file, rate limits and bot notices were not found. ([where we looked](https://thescholarship.ecu.edu))
 
 ## Still open
