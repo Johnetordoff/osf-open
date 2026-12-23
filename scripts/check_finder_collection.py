@@ -7,9 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from urllib.parse import quote
 
-from check_finder_privacy import OFFLINE, QUERIES
+from check_finder_privacy import QUERIES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,8 +33,7 @@ def packages(directory, kind):
                         and all(p.is_file() and p.stat().st_size > 0 for p in folder.iterdir())):
                     continue
                 raise ValueError("Missing manifest in " + folder.name)
-            python = folder / "runtime.py"
-            yield Target(folder.name, kind, python if python.is_file() else folder / "scripts/server.mjs")
+            yield Target(folder.name, kind, folder / "runtime.py")
 
 
 def discover(root, work):
@@ -72,10 +70,7 @@ def require(condition, reason):
 def exchange(target, calls):
     payload = "".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": method, "params": args}) + "\n"
                       for i, (method, args) in enumerate(calls, 1))
-    if target.entry.suffix == ".py":
-        command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", str(target.entry)]
-    else:
-        command = ["node", "--import", "data:text/javascript," + quote(OFFLINE), str(target.entry)]
+    command = [sys.executable, "-I", "-B", str(ROOT / "scripts/finder_fixture.py"), "--offline", str(target.entry)]
     proc = subprocess.run([*command, *target.args], cwd=target.entry.parent,
                           input=payload, text=True, capture_output=True, timeout=20)
     require("private-fixture" not in proc.stdout + proc.stderr, "private input echoed")

@@ -3,9 +3,9 @@
   "mcpServers": {
     "finder-for-carnegie-mellon-kilthub": {
       "type": "stdio",
-      "command": "node",
+      "command": "python3",
       "args": [
-        "${PLUGIN_ROOT}/scripts/server.mjs"
+        "${PLUGIN_ROOT}/runtime.py"
       ],
       "cwd": "${PLUGIN_ROOT}"
     }

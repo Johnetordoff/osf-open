@@ -4,17 +4,17 @@ One independent Finder per R1 university on the 2025 Carnegie list. Each one sea
 
 ## Build and offline verification
 
-From the repository root, with Python 3.12+ and Node 22+, choose a **new** output directory:
+From the repository root, with Python 3.12+, choose a **new** output directory:
 
 ```sh
 python3 -B r1/build.py --output dist/r1
 python3 -B r1/build.py --output dist/r1-selected --campus finder-for-cornell-university --campus 187
-node --test r1/finders.test.mjs
+python3 -B -m unittest discover -s r1
 ```
 
-The build writes `plugins/finder-for-<school>/` for each campus plus `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`. Each package has the five read-only tools `r1_search`, `r1_record`, `r1_cite`, `r1_compare` and `r1_edit_draft`, shares `scripts/finders/runtime.mjs`, `evidence.mjs` and `repository.mjs` with the other Finders, and adds `scripts/finders/affiliation.mjs`.
+The build writes `plugins/finder-for-<school>/` for each campus plus `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`. Each package has the five read-only tools `r1_search`, `r1_record`, `r1_cite`, `r1_compare` and `r1_edit_draft`, starts with `python3 runtime.py`, uses only the Python standard library, shares `scripts/finders/finder_core.py` with the repository Finders and adds `scripts/finders/affiliation.py`.
 
-The offline tests stub `fetch` and cover, for all 187 campuses: the search request carries that campus's ROR ID, its known record is accepted, a different campus's record is omitted from search and refused on lookup, and creator or contributor affiliations both count. They also check unpublished records, non-ROR identifiers, mismatched DOIs, an all-omitted page versus a genuinely empty one, zero requests for private or malformed input, and that three generated packages start and list their tools over stdio. All 187 packages pass `claude plugin validate`.
+The offline tests stub the network and cover, for all 187 campuses: the search request carries that campus's ROR ID, its known record is accepted, a different campus's record is omitted from search and refused on lookup, and creator or contributor affiliations both count. They also check unpublished records, non-ROR identifiers, mismatched DOIs, an all-omitted page versus a genuinely empty one, zero requests for private or malformed input, and that three generated packages start and list their tools over stdio. All 187 packages pass `claude plugin validate`.
 
 ## Not yet verified
 
