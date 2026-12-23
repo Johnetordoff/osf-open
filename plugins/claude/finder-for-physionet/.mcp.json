@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-physionet": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/physionet/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-physionet/mcp/claude-code"
     }
   }
 }

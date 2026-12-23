@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-tufts-dataverse": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/tufts-dataverse/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-tufts-dataverse/mcp/claude-code"
     }
   }
 }

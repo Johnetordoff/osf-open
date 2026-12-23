@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-barcelona": {
       "type": "http",
-      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/barcelona/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-barcelona/mcp/claude-code"
     }
   }
 }

@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-jpal-dataverse": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/jpal-dataverse/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-jpal-dataverse/mcp/claude-code"
     }
   }
 }

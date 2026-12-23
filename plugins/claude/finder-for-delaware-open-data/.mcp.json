@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-delaware-open-data": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/delaware-open-data/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-delaware-open-data/mcp/claude-code"
     }
   }
 }

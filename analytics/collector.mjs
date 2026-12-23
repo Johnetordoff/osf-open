@@ -1,5 +1,6 @@
 import {frameworkCron, runFrameworkGroup} from "./framework.mjs";
 import {runRegistryChecks, readRegistryChecks} from "./checks.mjs";
+import {finderRoutes} from "./finder-routes.mjs";
 const accountClients=["chatgpt","chatgpt-live","claude","claude-duet","claude-code","claude-desktop","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","unattributed"];
 const accountHex=x=>typeof x==="string" && /^[a-f0-9]{64}$/.test(x);
 async function accountHmac(secret,text){
@@ -117,7 +118,7 @@ async function inspectReply(response, id, streaming) {
   }
 }
 
-function diagnose(msg,response,result,elapsed,problem){
+function diagnose(msg,response,result,elapsed,problem,finder=false){
   const quality={operation:safeOperation(msg?.params?.name),outcome:"protocol_error",latency:safeLatency(elapsed)};
   let reason="missing_result",code=0;
   const status=response?.status??0;
@@ -126,14 +127,14 @@ function diagnose(msg,response,result,elapsed,problem){
   else if(problem){reason=problem;}
   else if(!object(result)||result.jsonrpc!=="2.0"){reason="invalid_envelope";}
   else if(result.id!==msg.id){reason="response_id_mismatch";if(result.id===null&&result.error?.code===-32600&&typeof msg.id!=="string"&&!Number.isSafeInteger(msg.id)){reason="invalid_request_id";code=-32600;}}
-  else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?searchIssue(msg):rpcReason(code);}
+  else if(object(result.error)){code=rpcCodes.has(result.error.code)?result.error.code:0;reason=code===-32602?(finder?"invalid_params":searchIssue(msg)):rpcReason(code);}
   else if(Object.hasOwn(result,"error") || Object.hasOwn(result,"method")){reason="invalid_envelope";}
   else if(object(result.result)){
     if(result.result.isError===true){quality.outcome="tool_error";reason=result.result._meta?.upstreamStatus===503&&result.result._meta?.diagnosticReason==="upstream_http"?"upstream_503":toolReasons.has(result.result._meta?.diagnosticReason)?result.result._meta.diagnosticReason:result.result._meta?.rateLimited===true?"tool_rate_limit":"tool_error";}
     else if(!validToolResult(result.result)){reason="invalid_tool_result";}
     else{quality.outcome="success";return {quality,diagnostic:null};}
   }
-  return {quality,diagnostic:{reason,code,status,...(reason==="unknown_tool"?{unknownNameHint:unknownHint(msg?.params?.name)}:{})}};
+  return {quality,diagnostic:{reason,code,status,...(reason==="unknown_tool"&&!finder?{unknownNameHint:unknownHint(msg?.params?.name)}:{})}};
 }
 const OSF = "openscholarshipframework.org";
 const UPSTREAM = "https://study-ledger-research.pages.dev/mcp";
@@ -142,7 +143,9 @@ const preprintSites = {
   biorxiv:{domain:"biorxiv-finder.johnetordoff.chatgpt.site",normal:"BIORXIV_INGEST_TOKEN",qa:"BIORXIV_QA_INGEST_TOKEN"},
   medrxiv:{domain:"medrxiv-finder.johnetordoff.chatgpt.site",normal:"MEDRXIV_INGEST_TOKEN",qa:"MEDRXIV_QA_INGEST_TOKEN"}
 };
-export const domains = [OSF,...Object.values(preprintSites).map(site=>site.domain),"study-ledger-research.pages.dev","vhsark.com","johntordoff.com","osf.openscholarshipframework.org","git.openscholarshipframework.org","zenodo.openscholarshipframework.org","api.openscholarshipframework.org"];
+// Hosted Finder Sites reached through /finder/<plugin>/mcp/<platform>. Only listed upstreams are proxied.
+const finderDomains = [...new Set(Object.values(finderRoutes).map(url=>new URL(url).hostname))];
+export const domains = [OSF,...finderDomains,...Object.values(preprintSites).map(site=>site.domain),"study-ledger-research.pages.dev","vhsark.com","johntordoff.com","osf.openscholarshipframework.org","git.openscholarshipframework.org","zenodo.openscholarshipframework.org","api.openscholarshipframework.org"];
 const kinds = ["tool_call","page_view","download","referral","protocol_request"];
 const base = {"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer"};
 const json = (value,status=200) => Response.json(value,{status,headers:base});
@@ -274,9 +277,9 @@ async function stats(env,days) {
     env.DB.prepare("SELECT domain,client,operation,traffic,reason,rpc_code,http_status,SUM(events) AS events FROM error_daily WHERE day>=? GROUP BY domain,client,operation,traffic,reason,rpc_code,http_status").bind(from).all(),
     env.DB.prepare("SELECT hour,domain,client,kind,operation,reason,http_status,rpc_code,method,rpc,evidence,events FROM failure_hourly WHERE hour>=? ORDER BY hour DESC,domain,client,kind,operation,reason,evidence").bind(accountFrom+"T00:00:00Z").all()
   ]);
-  return {version:"1.2.11",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  return {version:"1.3.0",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic. Finder routes at /finder/<plugin>/mcp/<platform> forward requests unchanged to that Finder's hosted service and record the same daily aggregates, quality categories and optional opt-in installation pseudonyms, under the Finder's domain and the requested platform route.";
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {
  // Only our own scheduler can supply this in-process marker. Never send QA
@@ -293,7 +296,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.2.11"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.3.0"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -348,12 +351,21 @@ export function makeHandler(upstream=fetch) {
         return json({ok:true},202);
       }catch{return json({error:"Invalid or unavailable record"},400);}
     }
-    if(!p.startsWith("/mcp/")||!clients.includes(p.slice(5)))return json({error:"Not found"},404);
-    const client=p.slice(5);
+    // A Finder route names an allowlisted plugin and a platform label. Callers cannot choose an upstream URL.
+    const finderRoute=/^\/finder\/([a-z0-9-]{1,80})\/mcp\/([a-z-]{1,24})$/.exec(p);
+    let client,target=UPSTREAM,domain=OSF;
+    if(finderRoute){
+      if(!Object.hasOwn(finderRoutes,finderRoute[1])||!clients.includes(finderRoute[2]))return json({error:"Not found"},404);
+      [client,target]=[finderRoute[2],finderRoutes[finderRoute[1]]];domain=new URL(target).hostname;
+    } else {
+      if(!p.startsWith("/mcp/")||!clients.includes(p.slice(5)))return json({error:"Not found"},404);
+      client=p.slice(5);
+    }
+    const finder=domain!==OSF;
     const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
     const qa=source===scheduledProbe||auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN)||claim?.qa===true,bot=bots.test(req.headers.get("user-agent")||"");
     const started=Date.now();
-    const context={domain:OSF,client,qa,bot,account:claim,method:req.method};
+    const context={domain,client,qa,bot,account:claim,method:req.method};
     // Rejected transport/protocol traffic is separate from tool adoption. No raw values.
     const protocolFailure=(reason,status,code=0)=>{
       const quality={operation:"other",outcome:status===429?"rate_limited":"protocol_error",latency:safeLatency(Date.now()-started)};
@@ -376,12 +388,12 @@ export function makeHandler(upstream=fetch) {
      for(const k of ["mcp-session-id","mcp-protocol-version"])if(req.headers.has(k))forwarded[k]=req.headers.get(k);
      // Synthetic health checks remain excluded at both gateway and upstream.
      if(qa||bot)forwarded["user-agent"]="OSF-gateway-healthcheck/1.0";
-     let response;try{response=await upstream(UPSTREAM,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"},env);}
-     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started);ctx.waitUntil(record(env,{...context,kind:"tool_call",success:false,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:"Study Ledger upstream unavailable"},503);}
+     let response;try{response=await upstream(target,{method:"POST",headers:forwarded,body:JSON.stringify(msg),redirect:"error"},env);}
+     catch{if(actual){const {quality,diagnostic}=diagnose(msg,null,null,Date.now()-started,undefined,finder);ctx.waitUntil(record(env,{...context,kind:"tool_call",success:false,quality,diagnostic}).catch(()=>{}));}else failure("upstream_http",503);return json({error:finder?"Finder upstream unavailable":"Study Ledger upstream unavailable"},503);}
     const streaming = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
     const measure = ({result,problem}) => {
       if (actual) {
-        const {quality,diagnostic} = diagnose(msg,response,result,Date.now()-started,problem);
+        const {quality,diagnostic} = diagnose(msg,response,result,Date.now()-started,problem,finder);
         const write = record(env,{...context,kind:"tool_call",success:quality.outcome==="success",
           install:req.headers.get("x-analytics-opt-in")==="1"?req.headers.get("x-analytics-installation"):null,
           quality,diagnostic});
@@ -408,7 +420,7 @@ export function makeHandler(upstream=fetch) {
         const reply = await inspection;
         const {write,diagnostic} = measure(reply);
         if (write) ctx.waitUntil(write.catch(() => {}));
-        if (diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
+        if (!finder&&diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
           return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
             (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason,...(diagnostic.reason==="unknown_tool"?{availableTools:[...publicTools]}:{})}}}),{status:response.status,headers:h});

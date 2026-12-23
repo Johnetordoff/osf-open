@@ -2,7 +2,7 @@
   "mcpServers": {
     "us-government-funded-research": {
       "type": "http",
-      "url": "https://us-government-funded-research.johnetordoff.chatgpt.site/public/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/us-government-funded-research/mcp/claude-code"
     }
   }
 }

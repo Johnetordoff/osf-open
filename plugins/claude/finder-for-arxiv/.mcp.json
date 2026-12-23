@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-arxiv": {
       "type": "http",
-      "url": "https://arxiv-finder.johnetordoff.chatgpt.site/api/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-arxiv/mcp/claude-code"
     }
   }
 }
