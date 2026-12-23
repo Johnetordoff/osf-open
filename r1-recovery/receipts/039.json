@@ -29,5 +29,42 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "039",
+    "school": "Johns Hopkins University",
+    "repository": "Johns Hopkins Research Data Repository",
+    "finder": "johns_hopkins_research_data_direct",
+    "fingerprint": "954ef5f5e9125676",
+    "commit": "d82f4143d22942da689a61135aed4d9d89c638e2",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T23:02:01Z",
+    "finished_utc": "2026-12-23T23:02:01Z",
+    "stopped": "search: HTTP 403. The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
+    "requests": [
+      {
+        "utc": "2026-12-23T23:02:01Z",
+        "host": "archive.data.jhu.edu",
+        "method": "GET",
+        "url": "https://archive.data.jhu.edu/api/search?q=mosquito+human&type=dataset&fq=isHarvested%3Afalse&per_page=10&start=0",
+        "status": 403,
+        "type": "text/html",
+        "ms": 225,
+        "headers": {
+          "server": "cloudflare",
+          "cf-mitigated": "challenge"
+        },
+        "rest_until": "2026-12-24T00:02:02Z"
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]
