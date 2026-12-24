@@ -40,7 +40,8 @@ def main(path):
                            "metadataBlocks": {"citation": {"fields": [{"typeName": "title", "value": "Demo"}]}}}})
         if u.hostname == "api.datacite.org":
             host = {"gdcc.jhu": "archive.data.jhu.edu", "pu.dataspace": "datacommons.princeton.edu",
-                    "uva.libra": "dataverse.lib.virginia.edu"}.get(source)
+                    "uva.libra": "dataverse.lib.virginia.edu", "bl.ucld": "rdr.ucl.ac.uk",
+                    "cern.cds": "repository.cern", "monash.repo": "bridges.monash.edu"}.get(source)
             hit = {"id": "10.1234/demo", "relationships": {"client": {"data": {"id": source}}},
                    "attributes": {"state": "findable", "titles": [{"title": "Demo"}], "url": "https://" + str(host) + "/demo"}}
             if u.path == "/dois" and params.get("client-id") == source:

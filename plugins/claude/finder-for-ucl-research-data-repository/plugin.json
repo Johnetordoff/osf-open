@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-ucl-research-data-repository",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for UCL Research Data Repository"
+      }
+    }
+  }
+}

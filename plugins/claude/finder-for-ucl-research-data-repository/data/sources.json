@@ -1,0 +1,12 @@
+[
+  {
+    "id": "bl.ucld",
+    "slug": "finder-for-ucl-research-data-repository",
+    "name": "UCL Research Data Repository",
+    "institution": "University College London",
+    "country": "GB",
+    "term": "climate",
+    "scope": "University likely",
+    "route": "DataCite"
+  }
+]

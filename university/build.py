@@ -17,12 +17,12 @@ REPO = "https://github.com/Johnetordoff/osf-open"
 AUTHOR = {"name": "John Tordoff"}
 
 
-def profiles():
-    with (HERE / "profiles.tsv").open(encoding="utf-8") as stream:
+def profiles(table="profiles.tsv"):
+    with (HERE / table).open(encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     for r in rows:
         r.update(slug="finder-for-"+r["slug"], scope="University likely",
-                 route="Dataverse" if r["id"] == "uva" else "OpenAlex")
+                 route="Dataverse" if r["id"] == "uva" else "DataCite" if "." in r["id"] else "OpenAlex")
     for key in ("id", "slug"):
         if len({r[key] for r in rows}) != len(rows):
             raise ValueError("Duplicate profile " + key)
