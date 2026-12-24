@@ -93,6 +93,8 @@ class Package(TestCase):
         self.assertLessEqual(len(files), 512)
         self.assertFalse((PLUGIN / "bin").exists())
         self.assertFalse((PLUGIN / ".mcp.json").exists())
+        # Claude Code knows a "network" field, but the directory's checklist does not name it. The README lists the sites.
+        self.assertNotIn("network", json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8")))
         for path in files:
             with self.subTest(path.relative_to(PLUGIN)):
                 self.assertLess(path.stat().st_size, 256 * 1024)

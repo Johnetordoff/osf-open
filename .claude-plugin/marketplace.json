@@ -15,7 +15,7 @@
       "name": "open-scholarship-finders",
       "source": "./plugins/open-scholarship-finders",
       "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "study-ledger",
