@@ -2,7 +2,7 @@
 
 The December 21, 2026 snapshot, updated December 24, covers the 187 campuses in the independent Open Scholarship Framework R1 Finder. All 187 have an author guidance route, including 40 scoped instructions that stand alone. 98 campuses have multiple choices. All 187 have Finder profile links. Other institutions are outside this snapshot.
 
-The 305 destinations comprise 161 repository landing pages, 104 narrower collections and 40 additional author guidance routes. Of these 305, 227 have an author guide and 78 have only a landing page. A guide can describe library assistance, a thesis workflow, or a deposit request. It may cover fewer types of work than the whole repository. A collection can be limited to one school, work type, year or series. A shared host may serve several campuses. The 42 separate discovery links include pending sources, access holds and metadata services. Keep these out of the list of selectable publishing destinations.
+The 305 destinations comprise 161 repository landing pages, 104 narrower collections and 40 additional author guidance routes. Of these 305, 235 have an author guide and 70 have only a landing page. A guide can describe library assistance, a thesis workflow, or a deposit request. It may cover fewer types of work than the whole repository. A collection can be limited to one school, work type, year or series. A shared host may serve several campuses. The 42 separate discovery links include pending sources, access holds and metadata services. Keep these out of the list of selectable publishing destinations.
 
 A listing establishes no submission rights, partnership, price, supported API, current availability or acceptance. The destination controls authentication, permissions, embargoes and the submission process. Never send files, credentials or metadata automatically to a listed URL. The directory contains only public metadata. The generator makes zero network calls.
 
@@ -13,9 +13,9 @@ Each destination has one `route`, from the December 23–24 survey of campus dep
 | Route | Meaning | Destinations |
 | --- | --- | ---: |
 | `api` | A page shows that affiliates can deposit, and the platform documents deposit with a token | 63 |
-| `mediated` | The institution receives, reviews or uploads the work | 138 |
+| `mediated` | The institution receives, reviews or uploads the work | 149 |
 | `manual` | Authors deposit on the repository's website | 82 |
-| `unverified` | No deposit route confirmed on a page that was read | 22 |
+| `unverified` | No deposit route confirmed on a page that was read | 11 |
 
 The route is a description, not access. Study Ledger never sends a deposit, whatever the route. The update added 40 `api` destinations, mostly campus Dataverse collections and Dryad memberships. LibraData at Virginia and Dryad at Berkeley moved out of `discovery` after an official page confirmed how researchers deposit there. The Publishers directory keeps the page, date and finding behind each route.
 

@@ -5,9 +5,9 @@ Surveyed December 23–24, 2026. Generated from [routes.json](../deposit/routes.
 | Class | Destinations | Universities by best confirmed route |
 | --- | ---: | ---: |
 | Authenticated API | 63 | 62 |
-| Institutional or mediated | 154 | 87 |
-| Manual submission | 95 | 37 |
-| Unverified | 37 | 1 |
+| Institutional or mediated | 172 | 90 |
+| Manual submission | 96 | 35 |
+| Unverified | 18 | 0 |
 | Total | 349 | 187 |
 
 A destination can be a whole repository, one collection or a shared repository that the university offers its researchers, such as Dryad. Each has one class.
@@ -18,9 +18,9 @@ A destination can be a whole repository, one collection or a shared repository t
 | Arizona State University Campus Immersion | Authenticated API | [ASU Research Data Repository](https://dataverse.asu.edu/) | 1 api, 1 mediated |
 | Auburn University | Institutional or mediated | — | 1 mediated |
 | Baylor College of Medicine | Manual submission | — | 3 manual |
-| Baylor University | Authenticated API | [BEARdata (Baylor University in the Texas Data Repository)](https://dataverse.tdl.org/dataverse/baylor) | 1 api, 1 mediated, 1 unverified |
+| Baylor University | Authenticated API | [BEARdata (Baylor University in the Texas Data Repository)](https://dataverse.tdl.org/dataverse/baylor) | 1 api, 2 mediated |
 | Binghamton University | Institutional or mediated | — | 1 mediated |
-| Boston College | Institutional or mediated | — | 1 mediated, 2 unverified |
+| Boston College | Institutional or mediated | — | 2 mediated, 1 unverified |
 | Boston University | Institutional or mediated | — | 2 mediated |
 | Brandeis University | Institutional or mediated | — | 1 mediated |
 | Brigham Young University | Manual submission | — | 2 manual |
@@ -37,7 +37,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | Dartmouth College | Authenticated API | [Dartmouth Dataverse](https://dataverse.dartmouth.edu) | 1 api, 1 mediated |
 | Drexel University | Institutional or mediated | — | 1 mediated, 1 manual |
 | Duke University | Institutional or mediated | — | 2 mediated, 1 manual |
-| East Carolina University | Institutional or mediated | — | 1 mediated, 1 unverified |
+| East Carolina University | Institutional or mediated | — | 2 mediated |
 | Emory University | Authenticated API | [Emory Dataverse](https://dataverse.unc.edu/dataverse/Emory) | 1 api, 2 mediated |
 | Florida Atlantic University | Manual submission | — | 1 manual |
 | Florida International University | Authenticated API | [FIU Research Data Portal](https://dataverse.fiu.edu/) | 1 api, 1 mediated |
@@ -67,7 +67,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | Montana State University | Authenticated API | [Dryad (Montana State membership)](https://datadryad.org/) | 1 api, 1 mediated |
 | New Jersey Institute of Technology | Manual submission | — | 1 manual |
 | New Mexico State University-Main Campus | Manual submission | — | 2 manual |
-| New York University | Institutional or mediated | — | 1 mediated, 1 unverified |
+| New York University | Institutional or mediated | — | 2 mediated |
 | North Carolina State University at Raleigh | Authenticated API | [Dryad (NC State membership)](https://datadryad.org/) | 1 api, 1 manual |
 | North Dakota State University-Main Campus | Manual submission | — | 2 manual |
 | Northeastern University | Manual submission | — | 1 manual |
@@ -79,7 +79,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | Oklahoma State University-Main Campus | Manual submission | — | 2 manual |
 | Old Dominion University | Manual submission | — | 1 manual |
 | Oregon State University | Institutional or mediated | — | 1 mediated |
-| Pennsylvania State University-Main Campus | Manual submission | — | 2 manual, 1 unverified |
+| Pennsylvania State University-Main Campus | Institutional or mediated | — | 1 mediated, 2 manual |
 | Princeton University | Institutional or mediated | — | 1 mediated |
 | Purdue University-Main Campus | Institutional or mediated | — | 1 mediated |
 | Rensselaer Polytechnic Institute | Institutional or mediated | — | 1 mediated |
@@ -87,7 +87,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | Rutgers University-New Brunswick | Manual submission | — | 1 manual |
 | Saint Louis University | Manual submission | — | 1 manual |
 | San Diego State University | Institutional or mediated | — | 1 mediated |
-| Southern Illinois University-Carbondale | Authenticated API | [Dryad (SIU Carbondale membership)](https://libguides.lib.siu.edu/siuc-oa-policy/dryad) | 1 api, 1 manual, 1 unverified |
+| Southern Illinois University-Carbondale | Authenticated API | [Dryad (SIU Carbondale membership)](https://libguides.lib.siu.edu/siuc-oa-policy/dryad) | 1 api, 1 mediated, 1 manual |
 | Southern Methodist University | Authenticated API | [SMU Dataverse Repository](https://dataverse.tdl.org/dataverse/smu) | 1 api, 1 mediated |
 | Stanford University | Manual submission | — | 1 manual |
 | Stony Brook University | Authenticated API | [Dryad (Stony Brook library guide)](https://guides.library.stonybrook.edu/dryad) | 1 api, 1 manual |
@@ -95,7 +95,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | Temple University | Authenticated API | [Dryad (Temple membership)](https://guides.temple.edu/dryad) | 1 api, 1 mediated |
 | Texas A&M University-College Station | Authenticated API | [Texas Data Repository, Texas A&M collection](https://dataverse.tdl.org/dataverse/tamu) | 1 api, 1 mediated |
 | Texas Tech University | Authenticated API | [Texas Tech University Dataverse Collection](https://dataverse.tdl.org/dataverse/ttu) | 1 api, 1 mediated |
-| The Catholic University of America | Institutional or mediated | — | 1 mediated, 1 unverified |
+| The Catholic University of America | Institutional or mediated | — | 2 mediated |
 | The University of Alabama | Manual submission | — | 1 manual |
 | The University of Montana | Institutional or mediated | — | 1 mediated |
 | The University of Tennessee Health Science Center | Institutional or mediated | — | 1 mediated |
@@ -106,7 +106,7 @@ A destination can be a whole repository, one collection or a shared repository t
 | The University of Texas at El Paso | Manual submission | — | 1 manual |
 | The University of Texas at San Antonio | Institutional or mediated | — | 1 mediated |
 | The University of Texas Health Science Center at Houston | Manual submission | — | 2 manual |
-| The University of Texas Health Science Center at San Antonio | Unverified | — | 1 unverified |
+| The University of Texas Health Science Center at San Antonio | Authenticated API | [UT Health San Antonio Dataverse · Research data](https://library.uthscsa.edu/data-sharing-preservation/) | 1 api |
 | Tufts University | Authenticated API | [Tufts Dataverse research-data collection (Harvard hosted)](https://dataverse.harvard.edu/dataverse/tufts) | 1 api, 1 manual |
 | Tulane University of Louisiana | Institutional or mediated | — | 1 mediated |
 | University at Albany | Manual submission | — | 1 manual |
@@ -131,9 +131,9 @@ A destination can be a whole repository, one collection or a shared repository t
 | University of Colorado Denver/Anschutz Medical Campus | Institutional or mediated | — | 1 mediated |
 | University of Connecticut | Manual submission | — | 1 manual |
 | University of Dayton | Manual submission | — | 1 manual |
-| University of Delaware | Authenticated API | [UD Dataverse](https://dataverse.udel.edu) | 1 api, 1 mediated |
+| University of Delaware | Institutional or mediated | — | 2 mediated |
 | University of Denver | Institutional or mediated | — | 1 mediated |
-| University of Florida | Institutional or mediated | — | 1 mediated, 1 unverified |
+| University of Florida | Institutional or mediated | — | 2 mediated |
 | University of Georgia | Institutional or mediated | — | 1 mediated, 1 manual |
 | University of Hawaii at Manoa | Manual submission | — | 1 manual |
 | University of Houston | Authenticated API | [University of Houston Dataverse Repository](https://dataverse.tdl.org/dataverse/uh) | 1 api, 1 mediated |
@@ -165,12 +165,12 @@ A destination can be a whole repository, one collection or a shared repository t
 | University of Nevada-Reno | Authenticated API | [Dryad (UNR Libraries guidance)](https://library.unr.edu/places/delamare-library/research-data-services/dryad/dryad-faq) | 1 api, 1 mediated |
 | University of New Hampshire-Main Campus | Institutional or mediated | — | 1 mediated, 1 manual |
 | University of New Mexico-Main Campus | Institutional or mediated | — | 2 mediated |
-| University of North Carolina at Chapel Hill | Authenticated API | [UNC Dataverse](https://dataverse.unc.edu) | 1 api, 1 mediated, 1 unverified |
+| University of North Carolina at Chapel Hill | Authenticated API | [UNC Dataverse](https://dataverse.unc.edu) | 1 api, 2 mediated |
 | University of North Carolina at Charlotte | Manual submission | — | 1 manual, 1 unverified |
 | University of North Dakota | Institutional or mediated | — | 2 mediated |
-| University of North Texas | Institutional or mediated | — | 1 mediated, 1 unverified |
-| University of Notre Dame | Authenticated API | [CurateND](https://curate.nd.edu/) | 1 api, 1 unverified |
-| University of Oklahoma-Norman Campus | Authenticated API | [Dryad (University of Oklahoma)](https://datadryad.org/) | 1 api, 1 manual, 1 unverified |
+| University of North Texas | Institutional or mediated | — | 2 mediated |
+| University of Notre Dame | Authenticated API | [CurateND](https://curate.nd.edu/) | 1 api, 1 mediated |
+| University of Oklahoma-Norman Campus | Authenticated API | [Dryad (University of Oklahoma)](https://datadryad.org/) | 1 api, 1 mediated, 1 manual |
 | University of Oregon | Authenticated API | [Dryad (University of Oregon)](https://researchguides.uoregon.edu/data-management/dryad) | 1 api, 1 mediated, 1 unverified |
 | University of Pennsylvania | Manual submission | — | 1 manual, 2 unverified |
 | University of Pittsburgh-Pittsburgh Campus | Manual submission | — | 1 manual, 1 unverified |
@@ -184,9 +184,9 @@ A destination can be a whole repository, one collection or a shared repository t
 | University of Toledo | Manual submission | — | 1 manual |
 | University of Utah | Authenticated API | [The Hive](https://hive.utah.edu/) | 1 api, 1 mediated, 1 manual |
 | University of Vermont | Institutional or mediated | — | 2 mediated |
-| University of Virginia-Main Campus | Authenticated API | [LibraData](https://dataverse.lib.virginia.edu/dataverse/libradata) | 1 api, 1 manual, 1 unverified |
+| University of Virginia-Main Campus | Authenticated API | [LibraData](https://dataverse.lib.virginia.edu/dataverse/libradata) | 1 api, 2 manual |
 | University of Washington-Seattle Campus | Authenticated API | [Dryad (University of Washington membership)](https://datadryad.org/) | 1 api, 2 mediated, 1 manual |
-| University of Wisconsin-Madison | Authenticated API | [Dryad (UW-Madison membership)](https://datadryad.org/) | 1 api, 1 mediated, 1 unverified |
+| University of Wisconsin-Madison | Authenticated API | [Dryad (UW-Madison membership)](https://datadryad.org/) | 1 api, 2 mediated |
 | University of Wisconsin-Milwaukee | Institutional or mediated | — | 1 mediated |
 | University of Wyoming | Authenticated API | [University of Wyoming Dataverse Collection](https://dataverse.arcc.uwyo.edu/dataverse/uwyoming) | 1 api, 1 manual |
 | Utah State University | Institutional or mediated | — | 1 mediated, 1 manual |
@@ -195,9 +195,9 @@ A destination can be a whole repository, one collection or a shared repository t
 | Virginia Polytechnic Institute and State University | Authenticated API | [Virginia Tech Data Repository](https://data.lib.vt.edu) | 1 api, 1 mediated |
 | Washington State University | Institutional or mediated | — | 1 mediated |
 | Washington University in St Louis | Institutional or mediated | — | 1 mediated, 1 manual, 1 unverified |
-| Wayne State University | Manual submission | — | 1 manual, 2 unverified |
+| Wayne State University | Institutional or mediated | — | 2 mediated, 1 manual |
 | Weill Medical College of Cornell University | Institutional or mediated | — | 1 mediated |
 | West Virginia University | Authenticated API | [Dryad (West Virginia University)](https://datadryad.org/) | 1 api, 1 manual |
-| William & Mary | Institutional or mediated | — | 1 mediated, 1 unverified |
+| William & Mary | Institutional or mediated | — | 2 mediated |
 | Worcester Polytechnic Institute | Institutional or mediated | — | 1 mediated |
-| Yale University | Authenticated API | [Yale Dataverse](https://dataverse.yale.edu/) | 1 api, 1 mediated, 1 unverified |
+| Yale University | Authenticated API | [Yale Dataverse](https://dataverse.yale.edu/) | 1 api, 2 mediated |
