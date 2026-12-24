@@ -69,5 +69,83 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": null,
+    "purpose": "Count the items of the campus that have keywords, because the search sees only those.",
+    "commit": "734ef87f8ca4867953c413833a8e0fda66250c11",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:27:31Z",
+    "finished_utc": "2026-12-24T01:27:32Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:27:31Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Ball%3Aitems%28first%3A1%29%7Btotal%7D+keywords%3Aitems%28first%3A1%2Ctags%3A%5B%22keyword%3A%22%5D%29%7Btotal%7D+subjects%3Aitems%28first%3A1%2Ctags%3A%5B%22subject%3A%22%5D%29%7Btotal%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 997
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": "ucsc_escholarship",
+    "fingerprint": "d690fb89fffdd8f6",
+    "commit": "734ef87f8ca4867953c413833a8e0fda66250c11",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:31:23Z",
+    "finished_utc": "2026-12-24T01:32:25Z",
+    "stopped": "no room under 5 requests an hour to escholarship.org until 2026-12-24T01:32:35Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:31:23Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Amosquito+evolution%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 9288
+      },
+      {
+        "utc": "2026-12-24T01:32:25Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt4gj774jj%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 414
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "sample": {
+      "id": "4gj774jj",
+      "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission",
+      "url": "https://escholarship.org/uc/item/4gj774jj"
+    }
   }
 ]

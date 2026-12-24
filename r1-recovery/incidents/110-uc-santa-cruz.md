@@ -1,11 +1,12 @@
 # 110 · UC Santa Cruz
 
-**No pass.** The tool for eScholarship, UC Santa Cruz is built, but its live check failed: it found another record than the known one. The fault was in the check, not in the tool: its two search words are not among the keywords that eScholarship keeps for the known thesis. The check now uses one of the thesis's own keywords and has to run again. Search matches an item's own keywords, not its title or text, so it misses items that have none.
+**No pass.** The tool for eScholarship, UC Santa Cruz is built, but its live check did not finish. The run of 24 December, 01:32 UTC, found the known record and read the same record by its ID, but did not reach page 2. The search gave a single result, so the check needed a second search, and our own limit of 5 requests an hour to one site left no room for that. The site refused nothing. The check has to run again. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
 - **No request for this campus was on record before 24 December 2026.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
 - **24 December, 00:27:23 UTC: the live check did not find the known record.** eScholarship answered HTTP 200 with one record, [a paper by the thesis's author](https://escholarship.org/uc/item/8n19z338), and not the thesis that the check looks for. The search was right and the check was wrong. We had taken its two search words from a web search result for the thesis's PDF. A single request at 00:32:33 UTC showed that eScholarship keeps other keywords for the thesis, and those two for the paper ([receipt](../receipts/110.json)). The same request showed that our second test record has no keywords at all, so this kind of search cannot find it. We have replaced both test searches.
+- **24 December, 01:32:25 UTC: page 2 not reached.** With the new test search the check found the known record, and the lookup gave the same one. The search had a single result, so page 2 needed a second search. Our own limit of 5 requests an hour to one site left no room for it, by ten seconds, and the check stopped. The site refused nothing ([receipt](../receipts/110.json)).
 
 ## Root cause
 
@@ -19,12 +20,14 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsc_escholarship_search` and `ucsc_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check again with the corrected test search, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** Run the live check again when there is room for all its requests, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
 
 ## Live check
 
 - **24 December 2026, 00:27:31 UTC, no pass.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 - **24 December 2026, 00:32:34 UTC, one request.** We asked eScholarship for the keywords of three known records. The thesis of the live check has "climate change", "Disease Ecology", "mosquito borne disease", "mosquito evolution" and "temperature tolerance". The paper that the check had found instead has "Thermal response" and "Vector-borne disease" among many others. Our second test record, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none. HTTP 200.
+- **24 December 2026, 01:27:31 UTC, one request.** We asked how many of the campus's public items have keywords: 18,241 of 20,933, which is 87%. Subjects are on 3,536. HTTP 200.
+- **24 December 2026, 01:32:25 UTC, no pass.** 2 requests, last answer HTTP 200. Not shown: second page, title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/110.json](../receipts/110.json). The text of the answers is not kept there.
 
@@ -66,7 +69,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. Our second test record at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
+- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 
 ---

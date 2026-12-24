@@ -1,15 +1,15 @@
 # 138 · UMass Lowell
 
-**Built, but the site did not answer.** The tool for Scholarship@UMass Lowell is built and passes its offline tests. On 23 December 2026 we tried twice to reach the site, and no connection came about, so the live check has not run. The university's current repository, RAD, offers no open search for programs, so the project owner decides whether the older one counts.
+**Built, but the site did not answer.** The tool for Scholarship@UMass Lowell is built and passes its offline tests. On 23 and 24 December 2026 we tried three times to reach the site, and no connection came about, so the live check has not run. The university's current repository, RAD, offers no open search for programs, so the project owner decides whether the older one counts.
 
 ## What failed
 
 - **No request to this repository was on record before 23 December 2026.** On 21 December the tracker listed the university for later, in a group that ends with "(resolve known source holds first)" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). It does not say whether that means this university, or which hold.
-- **23 December, 20:59:09 and 22:03:02 UTC: no connection.** We asked `uml.dspacedirect.org` for its robots.txt twice. Both times no connection came about, so nothing came from the site itself. The second receipt says why: the gateway of our test environment answered HTTP 502 in the site's place. The first gives no reason.
+- **23 December, 20:59:09 and 22:03:02 UTC, and 24 December, 01:18:01 UTC: no connection.** We asked `uml.dspacedirect.org` for its robots.txt three times. No connection came about, so nothing came from the site itself. The two later receipts say why: the gateway of our test environment answered HTTP 502 in the site's place. The first gives no reason.
 
 ## Root cause
 
-The repository was never tried before 23 December 2026. The project knew only two repository addresses: RAD, whose search for programs needs a sign-in, and `libspace.uml.edu`, for which we found no public page ([list](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/supplements.jsonl#L608)). The present address of the older repository was missing. On 23 December we could not reach it. We do not know whether it is closed.
+The repository was never tried before 23 December 2026. The project knew only two repository addresses: RAD, whose search for programs needs a sign-in, and `libspace.uml.edu`, for which we found no public page ([list](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/supplements.jsonl#L608)). The present address of the older repository was missing. On 23 and 24 December we could not reach it. We do not know whether it is closed.
 
 Confidence: medium. To confirm: One live search on the older repository that finds a known record.
 
@@ -19,12 +19,13 @@ The tool uses Scholarship@UMass Lowell. Its software, DSpace, documents an open 
 
 Built: `umass_lowell_scholarship_search` and `umass_lowell_scholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Try the site once more on another day, first with its robots.txt. If that leaves `/server` open, run one live check. If it closes `/server`, put the university on hold and ask the library. If the site stays silent, ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether it is closed.
+**Next step:** A person opens https://uml.dspacedirect.org in a browser, which shows whether the site still runs. If it does not, ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether it is closed. If it runs, read its robots.txt. If that leaves `/server` open, run one live check. If it closes `/server`, put the university on hold and ask the library.
 
 ## Live check
 
 - **23 December 2026, 20:59:09 UTC, one request.** We asked the site for its robots.txt. No answer.
 - **23 December 2026, 22:03:02 UTC, one request.** We tried once more. No answer.
+- **24 December 2026, 01:18:01 UTC, one request.** We tried a third time. No answer.
 
 Every request, with its time, address and HTTP status: [receipts/138.json](../receipts/138.json). The text of the answers is not kept there. The check of the tool has not run.
 
@@ -57,11 +58,11 @@ Most pages outside GitHub were read through search results only, because our tes
 - RAD search interface (Preservica Content API): 'all of these content methods require a valid access token issued through the access token API'. ([official](https://developers.preservica.com/api-reference/8-content-api))
 - RAD harvesting (Preservica OAI-PMH, route /OAI-PMH): 'All requests to the Preservica OAI-PMH Data Provider require authentication', and unauthenticated access 'is no longer supported'. It still accepts a username and password, which only the library can issue. ([official](https://developers.preservica.com/api-reference/oai-pmh-data-provider))
 - LYRASIS says its DSpace hosting includes 'Continuous performance and bot monitoring' and 'Proactive bot management to prevent performance issues'. No published request limit was found. ([official](https://lyrasis.org/dspace-direct/))
-- DSpace's standard robots file keeps crawlers off the /search web pages and does not mention /server/api. We asked for this site's own file twice on 23 December 2026, and no connection came about. ([usual for this software, not confirmed here](https://github.com/DSpace/dspace-angular/blob/dspace-9_x/src/robots.txt.ejs))
+- DSpace's standard robots file keeps crawlers off the /search web pages and does not mention /server/api. We asked for this site's own file three times on 23 and 24 December 2026, and no connection came about. ([usual for this software, not confirmed here](https://github.com/DSpace/dspace-angular/blob/dspace-9_x/src/robots.txt.ejs))
 
 ## Still open
 
-- Is the older site still running? Our two tries got no connection.
+- Is the older site still running? Our three tries got no connection.
 - May the older repository stand for the university? The newest item that we saw is from April 2021. According to search results, the [announcement of RAD](https://www.uml.edu/myuml/submissions/2025/2025-10-27-15-27-55-introducing-umass-lowell-rad-resea.aspx) in October 2025 does not say what happens to the older one. A university publishing fund named it in [2022](https://www.uml.edu/office-sustainability/curriculum-research/sustainable-publishing-fund.aspx), and a [newer page](https://www.uml.edu/office-sustainability/curriculum-research/open-access-publishing-fund.aspx) of the fund's office no longer does.
 - Would the library issue a read-only login for RAD?
 

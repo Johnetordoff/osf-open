@@ -58,5 +58,35 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "138",
+    "school": "UMass Lowell",
+    "repository": "Scholarship@UMass Lowell",
+    "finder": null,
+    "purpose": "Try a third and last time to read what the site asks of programs.",
+    "commit": "734ef87f8ca4867953c413833a8e0fda66250c11",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:18:01Z",
+    "finished_utc": "2026-12-24T01:18:01Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:18:01Z",
+        "host": "uml.dspacedirect.org",
+        "method": "GET",
+        "url": "https://uml.dspacedirect.org/robots.txt",
+        "status": null,
+        "error": "URLError: Tunnel connection failed: 502 Bad Gateway"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

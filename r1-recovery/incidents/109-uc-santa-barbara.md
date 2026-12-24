@@ -68,7 +68,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. Our second test record at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
+- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 - Should the library's own thesis repository represent the campus instead?
 

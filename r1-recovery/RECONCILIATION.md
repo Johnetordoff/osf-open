@@ -66,12 +66,11 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the live check again with a corrected test search | 110 |
-| We | Try the site once more on another day | 138 |
+| We | Run the live check again. The last run found the known record, but our own limit left no room for page 2. | 110 |
 | Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only, or for UC Berkeley, Dryad data with a Berkeley author | 022, 071, 089, 095, 101 |
-| Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search. It misses items that have no keywords. | 108, 109, 110 |
+| Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search. It misses items that have no keywords. At UC Santa Cruz 87% have some. | 108, 109, 110 |
 | Project owner | Decide before a release how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our three share one count on each computer. The five hosted ones each count on their own. | 108, 109, 110 |
 | Project owner | Say whether records of the Galveston campus and of partner organizations count for Texas A&M. Most Galveston records are left out for now. | 080 |
 | Project owner | Say whether the university's data archive could stand for Maine, if the library keeps the login | 132 |
@@ -91,7 +90,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Lehigh Libraries, preserve@lehigh.edu | Permission and the current harvesting address | 042 |
 | Northeastern University Library, Library-Repository-Team@northeastern.edu | Permission, and which public collection to search | 057 |
 | University of Maine library, um.library.spc@maine.edu | Open the catalog's search for programs, or give us a login that can only read | 132 |
-| UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository still runs, if a third try stays without an answer | 138 |
+| UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository still runs. Our three tries got no connection. A person can also open https://uml.dspacedirect.org in a browser to see. | 138 |
 | Drexel University Libraries, libsystems@drexel.edu; UT Dallas Libraries, libspco@utdallas.edu; Tulane University Libraries, digital@tulane.edu | Say whether they welcome the tool, before a release. Their search is open, but its supplier describes it as a service for library systems. | 022, 089, 095 |
 
 ## Pages for a person to open
