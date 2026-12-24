@@ -82,7 +82,7 @@
     "within": "alma.iepa_pid==61152559660004721",
     "pages": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma",
     "interval": 10000,
-    "note": "This covers the library's collection \"Drexel Electronic Theses, Dissertations, and Graduate Projects\". The articles and data in Drexel Research Discovery are not in it.",
+    "note": "This covers the library's collection \"Drexel Electronic Theses, Dissertations, and Graduate Projects\". It may not have every thesis. The articles and data in Drexel Research Discovery are not in it.",
     "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
     "samples": [
       {
@@ -328,7 +328,7 @@
     "within": "alma.iepa_pid==61266513520001421",
     "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
     "interval": 10000,
-    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Some theses in the catalog, such as an honors thesis of 2025, are not in it. Nor are the other collections of the Digital Repository.",
+    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Theses from before December 2020 may be missing. Some later ones, such as an honors thesis of 2025, are not in it either. Nor are the other collections of the Digital Repository.",
     "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
     "samples": [
       {
@@ -426,7 +426,7 @@
     "kind": "escholarship",
     "unit": "ucb",
     "interval": 61000,
-    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address. This tool does not search Berkeley's research data on Dryad.",
     "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
