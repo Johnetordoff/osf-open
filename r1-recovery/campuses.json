@@ -1,0 +1,669 @@
+[
+  {
+    "key": "005",
+    "id": "baylor_beardocs",
+    "school": "Baylor University",
+    "repository": "BEARdocs",
+    "incident": "incidents/005-baylor.md",
+    "kind": "dspace",
+    "api": "https://baylor-ir.tdl.org/server/api",
+    "site": "https://baylor-ir.tdl.org",
+    "hold": "The repository refused this project with HTTP 403 on 20 December 2026. The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
+    "samples": [
+      {
+        "query": "Boudouard reaction thermal energy storage",
+        "id": "cf9a761b-598a-449c-8e0d-a40d8733e40b",
+        "title": "The Boudouard reaction for thermal energy storage and transport."
+      },
+      {
+        "query": "American Buddhism sociological perspective",
+        "id": "7c22a7d2-631e-41d8-b42c-5d7e6e417104",
+        "title": "American Buddhism : a sociological perspective."
+      }
+    ]
+  },
+  {
+    "key": "007",
+    "id": "boston_college_law_lira",
+    "school": "Boston College",
+    "repository": "LIRA, Boston College Law School",
+    "incident": "incidents/007-boston-college.md",
+    "kind": "invenio",
+    "origin": "https://dashboard.lira.bc.edu",
+    "interval": 10000,
+    "hold": "The site's robots.txt closes its search and its API to programs. Ask the Law Library first.",
+    "note": "This is the Law School's repository. It also holds its law reviews, whose authors can be from anywhere.",
+    "samples": [
+      {
+        "query": "whole-of-government approach worker power",
+        "id": "ygdzk-gw008",
+        "title": "A Whole-of-Government Approach to Increasing Worker Power"
+      },
+      {
+        "query": "mutual funds",
+        "id": "7x5r6-w4996",
+        "title": "Overtaking Mutual Funds: The Hidden Rise and Risk of Collective Investment Trusts"
+      }
+    ]
+  },
+  {
+    "key": "013",
+    "id": "carnegie_mellon_kilthub_direct",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "incident": "incidents/013-carnegie-mellon.md",
+    "kind": "figshare",
+    "institution": 231,
+    "site": "https://kilthub.cmu.edu",
+    "doi": "10.1184/R1/",
+    "landing_needs_a_person": "KiltHub's website answered our program with a check for robots on 24 December 2026.",
+    "samples": [
+      {
+        "query": "aviation trajectory",
+        "id": "14866251",
+        "title": "TrajAir: A General Aviation Trajectory Dataset"
+      },
+      {
+        "query": "insider threat",
+        "id": "12841247",
+        "title": "Insider Threat Test Dataset"
+      }
+    ]
+  },
+  {
+    "key": "022",
+    "id": "drexel_theses_direct",
+    "school": "Drexel University",
+    "repository": "Drexel Electronic Theses, Dissertations, and Graduate Projects",
+    "incident": "incidents/022-drexel.md",
+    "kind": "alma",
+    "origin": "https://drexel.alma.exlibrisgroup.com",
+    "library": "01DRXU_INST",
+    "within": "alma.iepa_pid==61152559660004721",
+    "pages": "https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma",
+    "interval": 10000,
+    "note": "This covers the library's collection \"Drexel Electronic Theses, Dissertations, and Graduate Projects\". It may not have every thesis. The articles and data in Drexel Research Discovery are not in it.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "samples": [
+      {
+        "query": "two-dimensional metal carbides",
+        "id": "991007976159704721",
+        "title": "Capacitive Performance of Two-Dimensional Metal Carbides"
+      },
+      {
+        "query": "transition metal carbides MXenes chemistry",
+        "id": "991001688209704721",
+        "title": "Chemistry of two-dimensional transition metal carbides (MXenes)"
+      }
+    ]
+  },
+  {
+    "key": "024",
+    "id": "ecu_scholarship_direct",
+    "school": "East Carolina University",
+    "repository": "The ScholarShip",
+    "incident": "incidents/024-east-carolina.md",
+    "kind": "dspace",
+    "api": "https://thescholarship.ecu.edu/server/api",
+    "site": "https://thescholarship.ecu.edu",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "handles": "10342/",
+    "samples": [
+      {
+        "query": "Tuscarora warriors mercenaries",
+        "id": "abdef0d0-f3ff-42d8-a30f-eac1632ba4f4",
+        "title": "From Warriors to Mercenaries: Tuscarora Serving as Tributaries in North Carolina 1715-1761"
+      },
+      {
+        "query": "postpartum depression social emotional development",
+        "id": "933d427a-bb1a-4867-9993-ac40d0fa52dc",
+        "title": "Postpartum Depression and Children’s Social-Emotional Development from Early Childhood Through Young Adulthood"
+      }
+    ]
+  },
+  {
+    "key": "039",
+    "id": "johns_hopkins_research_data_direct",
+    "school": "Johns Hopkins University",
+    "repository": "Johns Hopkins Research Data Repository",
+    "incident": "incidents/039-johns-hopkins.md",
+    "kind": "dataverse",
+    "origin": "https://archive.data.jhu.edu",
+    "dois": [
+      "10.7281/",
+      "10.34976/",
+      "10.48732/"
+    ],
+    "hold": "Cloudflare, a service in front of the site, answered the first search with a check for robots (HTTP 403) on 23 December 2026. Ask Hopkins Data Services first.",
+    "samples": [
+      {
+        "query": "mosquito human",
+        "id": "10.7281/T1RMWUYT",
+        "title": "Data associated with the publication: Coordinated mosquito biting dynamics at the human skin interface"
+      },
+      {
+        "query": "object drops",
+        "id": "10.7281/T1/EP0W7Y",
+        "title": "Dataset: Audio-visual representations of object drops"
+      }
+    ]
+  },
+  {
+    "key": "042",
+    "id": "lehigh_preserve_direct",
+    "school": "Lehigh University",
+    "repository": "The Lehigh Preserve",
+    "incident": "incidents/042-lehigh.md",
+    "blocked": "No keyword search for programs is documented, and the site answered this project's only request with HTTP 429. Ask Lehigh Libraries first."
+  },
+  {
+    "key": "051",
+    "id": "montana_state_scholarworks_direct",
+    "school": "Montana State University",
+    "repository": "ScholarWorks",
+    "incident": "incidents/051-montana-state.md",
+    "kind": "dspace",
+    "api": "https://scholarworks.montana.edu/server/api",
+    "site": "https://scholarworks.montana.edu",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "without": "610c29f4-db2a-4271-823e-579af0f45922",
+    "samples": [
+      {
+        "query": "counterfactual explanations neural network",
+        "id": "7ec4e6a4-ffa5-4405-9cc7-66048b8919ad",
+        "title": "Counterfactual Explanations of Neural Network-Generated Response Curves"
+      },
+      {
+        "query": "evaluating AI features library resources",
+        "id": "8a33aa80-f149-4c45-b1f5-6a596180cbfc",
+        "title": "Viewfinder Case Study: Evaluating AI features in licensed library resources"
+      }
+    ]
+  },
+  {
+    "key": "055",
+    "id": "ncsu_repository_direct",
+    "school": "NC State University",
+    "repository": "NC State Repository",
+    "incident": "incidents/055-nc-state.md",
+    "kind": "dspace",
+    "api": "https://repository.lib.ncsu.edu/server/api",
+    "site": "https://repository.lib.ncsu.edu",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "note": "This repository also holds the Winter Simulation Conference proceedings, whose authors can be from anywhere.",
+    "samples": [
+      {
+        "query": "southern leaf blight near-isogenic lines maize",
+        "id": "69d2aee4-447c-4a95-bf78-afeaa2165714",
+        "title": "Genetic Analysis of Southern Leaf Blight, Gray Leaf Spot, and Northern Leaf Blight Resistance Using Near-Isogenic Lines and Mapping Populations in Maize"
+      },
+      {
+        "query": "QLCS mesovortices dual-doppler",
+        "id": "79d8314a-8817-4332-9da8-5ffbf02237a7",
+        "title": "Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS."
+      }
+    ]
+  },
+  {
+    "key": "057",
+    "id": "northeastern_drs_direct",
+    "school": "Northeastern University",
+    "repository": "Digital Repository Service",
+    "incident": "incidents/057-northeastern.md",
+    "blocked": "The library's robots.txt and site filter keep out programs it has not approved, and its interface has no public documentation. Ask the library's repository team first."
+  },
+  {
+    "key": "067",
+    "id": "princeton_data_commons_direct",
+    "school": "Princeton University",
+    "repository": "Princeton Data Commons",
+    "incident": "incidents/067-princeton.md",
+    "kind": "datacommons",
+    "base": "https://datacommons.princeton.edu/discovery",
+    "hold": "Princeton's library says its human check is meant to cover the catalog addresses that this Finder calls. Ask prds@princeton.edu first.",
+    "landing_needs_a_person": "Princeton puts a human check in front of its record pages.",
+    "samples": [
+      {
+        "query": "turbulent pipe flow",
+        "id": "doi-10-34770-3qmb-ne46",
+        "title": "Drag reduction measurements in an azimuthally oscillating turbulent pipe flow"
+      },
+      {
+        "query": "magnetic flux ropes torus",
+        "id": "doi-10-34770-k547-cq20",
+        "title": "Laboratory study of the failed torus mechanism in arched, line-tied, magnetic flux ropes"
+      }
+    ]
+  },
+  {
+    "key": "071",
+    "id": "rutgers_rucore",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore theses",
+    "incident": "incidents/071-rutgers.md",
+    "kind": "rucore",
+    "origin": "https://rucore.libraries.rutgers.edu",
+    "portal": "ETD-RU",
+    "hold": "The site's robots.txt closes its search service to programs and the whole site to AI assistants. Ask Rutgers University Libraries first.",
+    "collections": [
+      "rucore10001600001",
+      "rucore19991600001",
+      "rucore10001500001",
+      "rucore10001800001",
+      "rucore10000700001",
+      "rucore10001900001",
+      "rucore10003400001"
+    ],
+    "samples": [
+      {
+        "query": "storage caching",
+        "id": "rutgers-lib:74700",
+        "title": "Evolving modern storage stack: I/O abstraction, caching, and prefetching"
+      },
+      {
+        "query": "controlling long-horizon behavior",
+        "id": "rutgers-lib:74366",
+        "title": "Controlling long-horizon behavior in reinforcement learning"
+      }
+    ]
+  },
+  {
+    "key": "080",
+    "id": "tamu_oaktrust_direct",
+    "school": "Texas A&M University",
+    "repository": "OAKTrust",
+    "incident": "incidents/080-texas-am.md",
+    "kind": "dspace",
+    "api": "https://oaktrust.library.tamu.edu/server/api",
+    "site": "https://oaktrust.library.tamu.edu",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "handles": "1969.1/",
+    "note": "This repository also holds some records of the Galveston campus and of partner organizations.",
+    "samples": [
+      {
+        "query": "river flow alterations environmental flow standards",
+        "id": "f0487703-cc6c-4e66-a7cf-b15f9d400742",
+        "title": "River Flow Alterations and Environmental Flow Standards in Texas"
+      },
+      {
+        "query": "water availability modeling Lower Rio Grande Valley",
+        "id": "d26f6c1d-29aa-46cc-91c4-6e766af731a5",
+        "title": "Water Availability Modeling to Support Water Management in the Lower Rio Grande Valley of Texas"
+      }
+    ]
+  },
+  {
+    "key": "081",
+    "id": "ttu_thinktech_direct",
+    "school": "Texas Tech University",
+    "repository": "ThinkTech",
+    "incident": "incidents/081-texas-tech.md",
+    "kind": "dspace",
+    "api": "https://ttu-ir.tdl.org/server/api",
+    "site": "https://ttu-ir.tdl.org",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
+    "note": "ThinkTech also holds papers of outside conferences, whose authors can be from anywhere.",
+    "samples": [
+      {
+        "query": "cotton maturity irrigation timing",
+        "id": "6d085aaf-9168-43b1-bfba-241597b6484d",
+        "title": "Cotton maturity and the irrigation timing paradigm"
+      },
+      {
+        "query": "glycerolipid metabolism germinating cotton",
+        "id": "9244b7a2-a201-4098-95bf-cbff7a36ca06",
+        "title": "Regulation of glycerolipid metabolism in germinating cotton (Gossypium hirsutum L.) seeds in response to cold stress"
+      }
+    ]
+  },
+  {
+    "key": "089",
+    "id": "utdallas_theses_direct",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "incident": "incidents/089-ut-dallas.md",
+    "kind": "alma",
+    "origin": "https://utdallas.alma.exlibrisgroup.com",
+    "library": "01UT_DALLAS",
+    "within": "alma.iepa_pid==61266513520001421",
+    "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
+    "interval": 10000,
+    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Theses from before December 2020 may be missing. Some later ones, such as an honors thesis of 2025, are not in it either. Nor are the other collections of the Digital Repository.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "samples": [
+      {
+        "query": "speaker recognition",
+        "id": "9927940413901421",
+        "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification"
+      },
+      {
+        "query": "software diversification program synthesis",
+        "id": "9928415266701421",
+        "title": "Artificial Software Diversification Through Program Synthesis"
+      }
+    ]
+  },
+  {
+    "key": "091",
+    "id": "utsa_runner_research_press",
+    "school": "UT San Antonio",
+    "repository": "Runner Research Press",
+    "incident": "incidents/091-ut-san-antonio.md",
+    "kind": "dspace",
+    "api": "https://rrpress.utsa.edu/server/api",
+    "site": "https://rrpress.utsa.edu",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
+    "samples": [
+      {
+        "query": "indiscernibility dreams reality",
+        "id": "dd4233d1-72c8-41ae-bdb0-f8d80cb40426",
+        "title": "The Indiscernibility of Dreams and Reality"
+      },
+      {
+        "query": "delay tolerant network critical architectures",
+        "id": "4e04625d-c33b-4285-935b-8d23573bd4ec",
+        "title": "Leveraging a Delay Tolerant Network Approach for Critical Network Architectures"
+      }
+    ]
+  },
+  {
+    "key": "093",
+    "id": "uthscsa_dataverse",
+    "school": "UT Health San Antonio",
+    "repository": "UT Health San Antonio Dataverse, Texas Data Repository",
+    "incident": "incidents/093-ut-health-san-antonio.md",
+    "kind": "dataverse",
+    "origin": "https://dataverse.tdl.org",
+    "collection": "uthscsa",
+    "hold": "The Texas Data Repository refused the first request of this check with HTTP 403 on 23 December 2026. Ask the Texas Digital Library first.",
+    "terms": " This tool is independent of the Texas Data Repository. By using it you accept the repository's terms: https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/289079299/Terms+of+Use and https://texasdigitallibrary.atlassian.net/wiki/spaces/TDRUD/pages/292094101/Community+Norms",
+    "samples": [
+      {
+        "query": "personal exposure inventory",
+        "id": "10.18738/T8/NGVMUS",
+        "title": "Personal Exposure Inventory 1"
+      },
+      {
+        "query": "firearm dental",
+        "id": "10.18738/T8/TYAUS3",
+        "title": "Community Firearm Violence and Dental Care Use in Middle Adulthood: Testa et al."
+      }
+    ]
+  },
+  {
+    "key": "095",
+    "id": "tulane_theses_direct",
+    "school": "Tulane University",
+    "repository": "Tulane Theses and Dissertations Archive",
+    "incident": "incidents/095-tulane.md",
+    "kind": "alma",
+    "origin": "https://tulane.alma.exlibrisgroup.com",
+    "library": "01TUL_INST",
+    "within": "alma.mms_memberOfDeep=\"81432617840006326\"",
+    "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
+    "interval": 10000,
+    "note": "This covers the library's collection \"Tulane Theses and Dissertations Archive\". Tulane's senior theses and other digital collections are not in it.",
+    "landing_needs_a_person": "This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "samples": [
+      {
+        "query": "symbolic powers ideals",
+        "id": "9945843276606326",
+        "title": "Symbolic powers of ideals: From interpolation to rational extensions"
+      },
+      {
+        "query": "automorphism group compact semigroups",
+        "id": "9945513014506326",
+        "title": "On the Automorphism Group of Certain Types of Compact Semigroups"
+      }
+    ]
+  },
+  {
+    "key": "101",
+    "id": "ucb_escholarship",
+    "school": "UC Berkeley",
+    "repository": "eScholarship, UC Berkeley",
+    "incident": "incidents/101-uc-berkeley.md",
+    "kind": "escholarship",
+    "unit": "ucb",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address. This tool does not search Berkeley's research data on Dryad.",
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "samples": [
+      {
+        "query": "crowdsourcing, smoke",
+        "id": "29x334z7",
+        "title": "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California"
+      },
+      {
+        "query": "environmental exposure",
+        "id": "56k1d7r2",
+        "title": "A scoping review of wildfire smoke risk communications: issues, gaps, and recommendations"
+      }
+    ]
+  },
+  {
+    "key": "108",
+    "id": "ucsf_escholarship",
+    "school": "UC San Francisco",
+    "repository": "eScholarship, UC San Francisco",
+    "incident": "incidents/108-uc-san-francisco.md",
+    "kind": "escholarship",
+    "unit": "ucsf",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "samples": [
+      {
+        "query": "social determinants of health, nursing students",
+        "id": "9g6346d8",
+        "title": "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School"
+      },
+      {
+        "query": "brain neoplasms",
+        "id": "5jd0x77q",
+        "title": "The children's brain tumor network (CBTN) - Accelerating research in pediatric central nervous system tumors through collaboration and open science"
+      }
+    ]
+  },
+  {
+    "key": "109",
+    "id": "ucsb_escholarship",
+    "school": "UC Santa Barbara",
+    "repository": "eScholarship, UC Santa Barbara",
+    "incident": "incidents/109-uc-santa-barbara.md",
+    "kind": "escholarship",
+    "unit": "ucsb",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "samples": [
+      {
+        "query": "dark triad",
+        "id": "6kq360ss",
+        "title": "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions"
+      },
+      {
+        "query": "fisheries",
+        "id": "5kv9j162",
+        "title": "Catalyzing sustainable fisheries management through behavior change interventions"
+      }
+    ]
+  },
+  {
+    "key": "110",
+    "id": "ucsc_escholarship",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "incident": "incidents/110-uc-santa-cruz.md",
+    "kind": "escholarship",
+    "unit": "ucsc",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "samples": [
+      {
+        "query": "mosquito evolution",
+        "id": "4gj774jj",
+        "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission"
+      },
+      {
+        "query": "climate change",
+        "id": "8n19z338",
+        "title": "Geographic variation in the response of Culex pipiens life history traits to temperature"
+      }
+    ]
+  },
+  {
+    "key": "123",
+    "id": "houston_uhir",
+    "school": "University of Houston",
+    "repository": "University of Houston Institutional Repository",
+    "incident": "incidents/123-houston.md",
+    "kind": "dspace",
+    "api": "https://uh-ir.tdl.org/server/api",
+    "site": "https://uh-ir.tdl.org",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
+    "samples": [
+      {
+        "query": "aquifer compaction GPS array",
+        "id": "09c4141f-a26c-4076-81c5-51657b803fd9",
+        "title": "Aquifer Compaction at Different Depths: Observations from a Vertical GPS Array at the University of Houston Coastal Center, Texas"
+      },
+      {
+        "query": "Southern Baptists Houston history",
+        "id": "33acd6bb-8e46-4baa-b804-003fb063cf37",
+        "title": "A history of Southern Baptists in Houston (1836-1900)"
+      }
+    ]
+  },
+  {
+    "key": "132",
+    "id": "umaine_specto_direct",
+    "school": "University of Maine",
+    "repository": "Specto, University of Maine Collections",
+    "incident": "incidents/132-maine.md",
+    "blocked": "On 23 December 2026 the library search for programs answered that it needs a login (HTTP 401). Ask the library first."
+  },
+  {
+    "key": "133",
+    "id": "umbc_scholarworks",
+    "school": "University of Maryland, Baltimore County",
+    "repository": "ScholarWorks@UMBC",
+    "incident": "incidents/133-umbc.md",
+    "kind": "dspace",
+    "api": "https://api.mdsoar.org/server/api",
+    "site": "https://mdsoar.org",
+    "community": "b1076c89-bcbc-455c-b2df-ec2af2d813a2",
+    "landing_needs_a_person": "The site refused this page to the check with HTTP 400 on 23 December 2026.",
+    "samples": [
+      {
+        "query": "laser fault injection",
+        "id": "7cf04977-3414-476a-a89a-8e7e44135a45",
+        "title": "Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors"
+      },
+      {
+        "query": "optical flare gamma-ray active FSRQ",
+        "id": "a7eb237b-d883-418e-bdd1-f3f3a7833a40",
+        "title": "Optical Flare in the gamma-ray active FSRQ PKS 2032+117"
+      }
+    ]
+  },
+  {
+    "key": "138",
+    "id": "umass_lowell_scholarship",
+    "school": "UMass Lowell",
+    "repository": "Scholarship@UMass Lowell",
+    "incident": "incidents/138-umass-lowell.md",
+    "kind": "dspace",
+    "api": "https://uml.dspacedirect.org/server/api",
+    "site": "https://uml.dspacedirect.org",
+    "note": "This is the older of the university's two repositories. The current one, RAD, offers programs no open search.",
+    "samples": [
+      {
+        "query": "educational intervention nurses",
+        "id": "45d05d35-db84-4ac1-a780-7e37129b9a1f",
+        "title": "An Educational Intervention to Improve Knowledge and Communication Skills for Nurses"
+      },
+      {
+        "query": "qualitative research software doctoral students",
+        "id": "ab28947d-47e8-4178-ac8d-ba8cb2fd2978",
+        "title": "Teaching and Learning with Qualitative Research Software: Challenges for Doctoral Students and Dissertation Advisors"
+      }
+    ]
+  },
+  {
+    "key": "167",
+    "id": "utsouthwestern_repository",
+    "school": "UT Southwestern",
+    "repository": "UT Southwestern Institutional Repository",
+    "incident": "incidents/167-ut-southwestern.md",
+    "kind": "dspace",
+    "api": "https://utswmed-ir.tdl.org/server/api",
+    "site": "https://utswmed-ir.tdl.org",
+    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts. Ask the Texas Digital Library first.",
+    "samples": [
+      {
+        "query": "neural crest pharyngeal arch artery",
+        "id": "460e28c0-7c4c-4d96-9512-ef0ec7c40018",
+        "title": "Transcriptional Regulation of Neural Crest-Derived Pharyngeal Arch Artery Development"
+      },
+      {
+        "query": "Leishmania amazonensis macrophages internalization",
+        "id": "e54e079b-c596-4535-85d6-e769417c715e",
+        "title": "ERK1/2 Activation in Macrophages Is Necessary for Efficient Leishmania amazonensis Internalization and Pathogenesis"
+      }
+    ]
+  },
+  {
+    "key": "171",
+    "id": "uva_libradata_direct",
+    "school": "University of Virginia",
+    "repository": "LibraData, University of Virginia Dataverse",
+    "incident": "incidents/171-virginia.md",
+    "kind": "dataverse",
+    "origin": "https://dataverse.lib.virginia.edu",
+    "collection": "libradata",
+    "without": "UVAWise",
+    "dois": [
+      "10.18130/V3/"
+    ],
+    "landing_needs_a_person": "Virginia's dataset page answered our program with a check for robots on 23 December 2026.",
+    "terms": " This tool is independent of the University of Virginia. By using it you accept the library's API terms, https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use , and general terms, https://library.virginia.edu/libra/terms-of-use",
+    "samples": [
+      {
+        "query": "Rotunda 3D data",
+        "id": "10.18130/V3/C1HNCH",
+        "title": "The University of Virginia Rotunda 3D Data"
+      },
+      {
+        "query": "metabolic network models",
+        "id": "10.18130/V3/XF0AVD",
+        "title": "Antimicrobial target discovery with metabolic network models"
+      }
+    ]
+  },
+  {
+    "key": "183",
+    "id": "weill_cornell_ecommons",
+    "school": "Weill Cornell Medicine",
+    "repository": "Weill Cornell Medicine in eCommons",
+    "incident": "incidents/183-weill-cornell.md",
+    "kind": "dspace",
+    "api": "https://ecommons.cornell.edu/server/api",
+    "site": "https://ecommons.cornell.edu",
+    "community": "cd8a2b75-935e-4ffc-8fda-5b00877ab0bc",
+    "hold": "An outside report says that Cornell's repository puts a human check in front of programs, so the project keeps its challenge hold. Ask Cornell University Library first.",
+    "samples": [
+      {
+        "query": "predeath grief family caregivers dementia",
+        "id": "53f6b380-5b84-4d4d-bcd6-96c78bdc18f0",
+        "title": "Digital Reminiscence for Predeath Grief Among Family Caregivers of Patients With Dementia: A Pilot Randomized Clinical Trial"
+      },
+      {
+        "query": "WCM beneficiaries predictor cost hospitalization",
+        "id": "bb5760f7-cae0-43b1-b9b3-720fab269b7f",
+        "title": "6 years of data from WCM beneficiaries as a predictor of cost and hospitalization"
+      }
+    ]
+  }
+]

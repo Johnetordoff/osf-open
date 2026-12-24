@@ -1,0 +1,37 @@
+[
+  {
+    "campus": "093",
+    "school": "UT Health San Antonio",
+    "repository": "UT Health San Antonio Dataverse, Texas Data Repository",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check.",
+    "commit": "fed5902f5e4ea5651266620cd52f11a0a0366c04",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:01:22Z",
+    "finished_utc": "2026-12-23T22:01:22Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:01:22Z",
+        "host": "dataverse.tdl.org",
+        "method": "GET",
+        "url": "https://dataverse.tdl.org/robots.txt",
+        "status": 403,
+        "type": "text/html",
+        "ms": 224,
+        "headers": {
+          "server": "CloudFront"
+        },
+        "rest_until": "2026-12-23T23:01:23Z"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "campus": "132",
+    "school": "University of Maine",
+    "repository": "Maine Dataverse Network",
+    "finder": null,
+    "purpose": "Read the site's rules for programs before anything else.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:56Z",
+    "finished_utc": "2026-12-23T20:00:28Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:58Z",
+        "host": "dataverse.acg.maine.edu",
+        "method": "GET",
+        "url": "https://dataverse.acg.maine.edu/robots.txt",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "132",
+    "school": "University of Maine",
+    "repository": "Specto, University of Maine Collections",
+    "finder": null,
+    "purpose": "Ask whether the library's documented SRU search is open, inside the university's collection.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:01:30Z",
+    "finished_utc": "2026-12-23T21:01:30Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:01:30Z",
+        "host": "maine.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://maine.alma.exlibrisgroup.com/view/sru/01MAINE_INST?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=5&startRecord=1&query=alma.mms_memberOfDeep=%2281521275480008681%22%20and%20alma.title%20all%20%22wild%20food%20procurement%22",
+        "status": 401,
+        "type": "text/html",
+        "ms": 452,
+        "headers": {},
+        "rest_until": "2026-12-23T22:01:31Z"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

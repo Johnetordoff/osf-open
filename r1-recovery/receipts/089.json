@@ -1,0 +1,446 @@
+[
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Treasures @ UT Dallas",
+    "finder": "utdallas_treasures",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:01:47Z",
+    "finished_utc": "2026-12-23T20:01:47Z",
+    "stopped": "search: HTTP 301. The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:01:47Z",
+        "host": "utd-ir.tdl.org",
+        "method": "GET",
+        "url": "https://utd-ir.tdl.org/server/api/discover/search/objects?query=wind+farm+modeling+scale&dsoType=item&page=0&size=5",
+        "status": 301,
+        "type": "text/html",
+        "ms": 284,
+        "headers": {
+          "server": "Apache/2.4.72 (Amazon Linux) OpenSSL/3.5.8",
+          "location": "https://search.library.utdallas.edu/nde/collectionDiscovery"
+        },
+        "rest_until": "2026-12-23T21:01:48Z"
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
+    "finder": null,
+    "purpose": "Ask whether the library's documented SRU search is open, and where three known theses are now.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:01:21Z",
+    "finished_utc": "2026-12-23T21:01:22Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:01:21Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=marcxml&maximumRecords=5&startRecord=1&query=alma.title%20all%20%22knowledge%20guided%20learning%20sparse%20structured%20domains%22%20or%20alma.title%20all%20%22artificial%20software%20diversification%20program%20synthesis%22%20or%20alma.mms_id=9928452084101421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1619
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "Digital Repository, formerly Treasures @ UT Dallas",
+    "finder": null,
+    "purpose": "Test the search that the tool would send: keywords inside the library's collection of UT Dallas theses.",
+    "commit": "fd0bc5c79b8ab58c03ce88d5443491ae6d6428fa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:03:00Z",
+    "finished_utc": "2026-12-23T21:03:03Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:03:01Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&maximumRecords=3&startRecord=1&query=alma.iepa_pid==61266513520001421%20and%20alma.mms_tagSuppressed=false%20and%20alma.all_for_ui%20all%20%22program%20synthesis%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2524
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "d3e28a0c4af7e6e5",
+    "commit": "c8c918f5a5a695eda53c6214cb0686f5adb461bc",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T21:11:47Z",
+    "finished_utc": "2026-12-23T21:11:54Z",
+    "stopped": "landing page not opened: A script builds the library's record pages in the browser, so a program finds no title in them.",
+    "requests": [
+      {
+        "utc": "2026-12-23T21:11:47Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1859
+      },
+      {
+        "utc": "2026-12-23T21:11:50Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 667
+      },
+      {
+        "utc": "2026-12-23T21:11:53Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1131
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": null,
+    "purpose": "Read what the library's server asks of programs.",
+    "commit": "fed5902f5e4ea5651266620cd52f11a0a0366c04 with local changes",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:02:59Z",
+    "finished_utc": "2026-12-23T22:02:59Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:02:59Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/robots.txt",
+        "status": 200,
+        "type": "",
+        "ms": 248
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "9e112c4147f98e81",
+    "commit": "fec8fa9c2e0eda09306ea0ee11799feb25d5bb53",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T23:11:13Z",
+    "finished_utc": "2026-12-23T23:11:35Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-23T23:11:13Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2098
+      },
+      {
+        "utc": "2026-12-23T23:11:24Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 410
+      },
+      {
+        "utc": "2026-12-23T23:11:35Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 760
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "72a3c91d56d5b574",
+    "commit": "2938192785b3539ca8b40540b6181e4ac009b539",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:11:14Z",
+    "finished_utc": "2026-12-24T00:11:36Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:11:14Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1912
+      },
+      {
+        "utc": "2026-12-24T00:11:25Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 804
+      },
+      {
+        "utc": "2026-12-24T00:11:36Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 960
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "093902b39ff36265",
+    "commit": "87396f674077963a9773ecd919c64d76b7e9ed63",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:50:12Z",
+    "finished_utc": "2026-12-24T01:50:38Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:50:15Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1596
+      },
+      {
+        "utc": "2026-12-24T01:50:26Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 366
+      },
+      {
+        "utc": "2026-12-24T01:50:37Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1500
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "b48f0237b8eea45e",
+    "commit": "b24c5d5eece1825d581fe93bf473df170b81d40c",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T03:50:52Z",
+    "finished_utc": "2026-12-24T03:51:16Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-24T03:50:54Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 2023
+      },
+      {
+        "utc": "2026-12-24T03:51:05Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 559
+      },
+      {
+        "utc": "2026-12-24T03:51:16Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 730
+      }
+    ],
+    "pages": [
+      {
+        "query": "speaker recognition",
+        "limit": 10,
+        "page": 1,
+        "total": 18,
+        "omitted": 0,
+        "ids": [
+          "9927940413901421",
+          "9927728214001421",
+          "9927764814001421",
+          "9928049496101421",
+          "9928234458601421",
+          "9928417878501421",
+          "9927877310301421",
+          "9927861908201421",
+          "9927941300201421",
+          "9927861300101421"
+        ]
+      },
+      {
+        "query": "speaker recognition",
+        "limit": 5,
+        "page": 2,
+        "total": 18,
+        "omitted": 0,
+        "ids": [
+          "9928417878501421",
+          "9927877310301421",
+          "9927861908201421",
+          "9927941300201421",
+          "9927861300101421"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
+  }
+]
