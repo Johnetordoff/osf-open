@@ -5,9 +5,11 @@ Request-limit fixes for the two shared ChatGPT Sites:
 - `regional/`: https://regional-research-finders.johnetordoff.chatgpt.site
 - `repositories/`: https://r1-repository-mcp-finders.johnetordoff.chatgpt.site
 
-**The live sites are newer than this source.** The repository site lists 33 routes and this copy has 7. The regional copy may also differ. Do not deploy these folders over a live site. Apply the changes below to each site's current source.
+**The live sites are newer than this source.** The repository site lists 33 routes and this copy has 7 of them. The regional copy may also differ. Do not deploy these folders over a live site. Apply the changes below to each site's current source.
 
 The copies come from the `regional-mcp-registry-2026-12-20` and `r1-mcp-registry-2026-12-20` branches.
+
+`repositories/r1.mjs` adds 13 R1 routes that are not live yet. See [how to deploy them](../university/OPENAI-HANDOFF.md#deploy-the-13-routes).
 
 ## What was wrong
 
