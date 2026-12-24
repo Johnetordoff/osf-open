@@ -279,6 +279,90 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-ut-dallas-theses",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-ut-dallas-theses"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-tulane-theses",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-tulane-theses"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-uc-berkeley-escholarship",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-uc-berkeley-escholarship"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-ucsf-escholarship",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-ucsf-escholarship"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-uc-santa-barbara-escholarship",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-uc-santa-barbara-escholarship"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-uc-santa-cruz-escholarship",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-uc-santa-cruz-escholarship"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-umbc-scholarworks",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-direct/finder-for-umbc-scholarworks"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
     }
   ]
 }

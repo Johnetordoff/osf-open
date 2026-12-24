@@ -19,7 +19,7 @@ These ask the university's own repository or library catalog, never an index of 
 
 **Title check pending.** Search, exact lookup and page 2 worked for all seven on 24 December 2026. The public pages could not be read by a program, so a person still has to compare a title there. Until then these do not count as passes in [R1 recovery](../../r1-recovery/README.md).
 
-The packages also hold a `plugin.json` and `mcp.json` for Codex. They join the [OpenAI catalog](../../.agents/plugins/marketplace.json) once John Tordoff approves their icons.
+The packages also hold a `plugin.json` and `mcp.json` for Codex. John Tordoff approved their icons on 24 December 2026, so they are in the [OpenAI catalog](../../.agents/plugins/marketplace.json).
 
 Do not edit the packages. Change `r1-recovery/` or `scripts/r1_direct.py`, then run `python3 scripts/r1_direct.py`, `python3 scripts/marketplace.py` and `python3 scripts/claude_icons.py`.
 

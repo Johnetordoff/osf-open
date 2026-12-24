@@ -27,7 +27,11 @@
         ],
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
         "brandColor": "#244F45",
-        "brandColorDark": "#8FD3BA"
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIconDark": "./assets/icon-dark.png"
       },
       "requires_local_executor": true
     }
