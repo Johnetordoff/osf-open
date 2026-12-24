@@ -94,6 +94,21 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository still runs, if a third try stays without an answer | 138 |
 | Drexel University Libraries, libsystems@drexel.edu; UT Dallas Libraries, libspco@utdallas.edu; Tulane University Libraries, digital@tulane.edu | Say whether they welcome the tool, before a release. Their search is open, but its supplier describes it as a service for library systems. | 022, 089, 095 |
 
+## Pages for a person to open
+
+These tools work on the live site, and only the title on the public page is still open. Open each title below. The page should show the same title. Then write the date and the title that the person saw into the incident file, also when the page does not open or shows something else. The links for Drexel (022) and Tulane (095) follow the usual pattern of this kind of catalog. We put them together ourselves, and nobody has opened them yet.
+
+| Key | University | Title and link | Our program |
+| --- | --- | --- | --- |
+| 013 | Carnegie Mellon University | [TrajAir: A General Aviation Trajectory Dataset](https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251) | not tried |
+| 022 | Drexel University | [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) | not tried |
+| 089 | UT Dallas | [Advancements in domain adaptation for speaker recognition and effective speaker de-identification](https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421) | not tried |
+| 095 | Tulane University | [Symbolic powers of ideals: From interpolation to rational extensions](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) | not tried |
+| 108 | UC San Francisco | [Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School](https://escholarship.org/uc/item/9g6346d8) | refused, HTTP 403 |
+| 109 | UC Santa Barbara | [Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions](https://escholarship.org/uc/item/6kq360ss) | not tried, the same site as 108 |
+| 133 | University of Maryland, Baltimore County | [Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45) | refused, HTTP 400 |
+| 171 | University of Virginia | [The University of Virginia Rotunda 3D Data](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) | a check for robots, HTTP 202 |
+
 ## Tests
 
 Run on 23 and 24 December 2026 (UTC):
@@ -105,7 +120,7 @@ Run on 23 and 24 December 2026 (UTC):
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
-The tools and their settings last changed in commit `dfab7a8`. Commit `b045ec7` merged the project's `main` of 24 December, 00:45 UTC. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs, and two of those ran while 16 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December).
+The tools and their settings last changed in commit `dfab7a8`. Commit `b045ec7` merged the project's `main` of 24 December, 00:45 UTC. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
