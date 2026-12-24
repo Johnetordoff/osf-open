@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "finder-for-umbc-scholarworks": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/finders.py",
+        "133"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

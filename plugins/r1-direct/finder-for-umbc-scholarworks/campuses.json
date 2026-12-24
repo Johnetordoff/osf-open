@@ -1,0 +1,12 @@
+[
+  {
+    "key": "133",
+    "id": "umbc_scholarworks",
+    "school": "University of Maryland, Baltimore County",
+    "repository": "ScholarWorks@UMBC",
+    "kind": "dspace",
+    "api": "https://api.mdsoar.org/server/api",
+    "site": "https://mdsoar.org",
+    "community": "b1076c89-bcbc-455c-b2df-ec2af2d813a2"
+  }
+]

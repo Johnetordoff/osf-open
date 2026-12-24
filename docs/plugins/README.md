@@ -23,6 +23,7 @@ Independent, repository-specific AI research tools maintained by John Tordoff. S
 | 187 R1 universities | DataCite records by university affiliation, across all campuses or a selection (hosted server, Claude package) | [Finder for R1 Universities](../../plugins/r1-universities/README.md) |
 | One R1 university | DataCite records for a single campus, with one Claude plugin per university | [R1 campus Finders](../../plugins/r1-campuses/README.md) |
 | 22 R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex or DataCite (local, Claude packages) | [R1 repository Finders](../../plugins/r1-repositories/README.md) |
+| 7 R1 repositories, direct | Records asked from the university's own repository or library catalog, such as ScholarWorks@UMBC. Title check pending (local, Claude packages) | [Direct R1 Finders](../../plugins/r1-direct/README.md) |
 
 Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these plugins edits a source repository.
 
@@ -54,7 +55,7 @@ claude plugin install finder-for-zenodo@osf-open-plugins
 
 Replace the name to install another plugin: `osf-open`, `study-ledger`, `study-ledger-review`, `finder-for-harvard-dataverse`, `finder-for-figshare`, `finder-for-dryad`, `finder-for-pangaea`, `finder-for-mendeley-data` or `finder-for-university-repositories`.
 
-For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 343 single plugins into one: `claude plugin install open-scholarship-finders@osf-open-plugins`.
+For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 343 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`.
 
 The [Claude edition list](CLAUDE-EDITIONS.md) has 123 more, including preprint servers, city and state open data, European universities, repositories from Oxford to Cape Town, science agencies, retraction and replication checks, U.S. court sources and paper translation.
 

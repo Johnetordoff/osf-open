@@ -1,0 +1,18 @@
+{
+  "name": "finder-for-ucsf-escholarship",
+  "version": "0.1.0",
+  "description": "Search eScholarship, UC San Francisco (UC San Francisco) and check one exact public record. Asks the source directly. Title check pending.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "UC San Francisco",
+    "eScholarship, UC San Francisco",
+    "public metadata",
+    "research citations"
+  ],
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-ucsf-escholarship",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-uc-berkeley-escholarship",
+  "version": "0.1.0",
+  "description": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly. Title check pending.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "UC Berkeley",
+    "eScholarship, UC Berkeley",
+    "public metadata",
+    "research citations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for UC Berkeley eScholarship",
+        "shortDescription": "Find research by repository",
+        "longDescription": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly. Title check pending.\n\nIndependent read-only beta by John Tordoff. eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address. This tool does not search Berkeley's research data on Dryad. No sign-in, files, deposits or institutional endorsement.",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "defaultPrompt": [
+          "Use Finder for UC Berkeley eScholarship to search for “crowdsourcing, smoke”. Check one result by its ID and cite the source."
+        ],
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

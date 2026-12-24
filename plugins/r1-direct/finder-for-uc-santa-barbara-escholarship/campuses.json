@@ -1,0 +1,12 @@
+[
+  {
+    "key": "109",
+    "id": "ucsb_escholarship",
+    "school": "UC Santa Barbara",
+    "repository": "eScholarship, UC Santa Barbara",
+    "kind": "escholarship",
+    "unit": "ucsb",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address."
+  }
+]
