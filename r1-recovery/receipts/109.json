@@ -99,5 +99,121 @@
       "url": "https://escholarship.org/uc/item/6kq360ss"
     },
     "paging_query": "savanna"
+  },
+  {
+    "campus": "109",
+    "school": "UC Santa Barbara",
+    "repository": "eScholarship, UC Santa Barbara",
+    "finder": "ucsb_escholarship",
+    "fingerprint": "80746571b7ba1903",
+    "commit": "483775736081913e364bd89249ffce865edf7fbd",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T05:52:23Z",
+    "finished_utc": "2026-12-24T05:55:30Z",
+    "stopped": "landing page not opened: eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T05:52:23Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsb%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Adark+triad%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 8887
+      },
+      {
+        "utc": "2026-12-24T05:53:25Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt6kq360ss%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 473
+      },
+      {
+        "utc": "2026-12-24T05:54:27Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsb%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Afisheries%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 1373
+      },
+      {
+        "utc": "2026-12-24T05:55:29Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsb%22%29%7Bitems%28first%3A20%2Ctags%3A%5B%22keyword%3Afisheries%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 1706
+      }
+    ],
+    "pages": [
+      {
+        "query": "dark triad",
+        "limit": 10,
+        "page": 1,
+        "total": 1,
+        "omitted": 0,
+        "ids": [
+          "6kq360ss"
+        ]
+      },
+      {
+        "query": "fisheries",
+        "limit": 10,
+        "page": 1,
+        "total": 117,
+        "omitted": 0,
+        "ids": [
+          "9v22x63j",
+          "5pr8f9sr",
+          "0xw0g724",
+          "9tb951hx",
+          "5229p8b7",
+          "7bq4t9jz",
+          "3ds1d71d",
+          "5dw478q9",
+          "67j491pb",
+          "0f88v126"
+        ]
+      },
+      {
+        "query": "fisheries",
+        "limit": 10,
+        "page": 2,
+        "total": 117,
+        "omitted": 0,
+        "ids": [
+          "8nw7j1v7",
+          "9hx8j9sg",
+          "929658v1",
+          "8m21b7dq",
+          "8hg8r9dm",
+          "6wj3922s",
+          "6d38z92j",
+          "5q9165nf",
+          "4087k9cb",
+          "3v57h3bv"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "sample": {
+      "id": "6kq360ss",
+      "title": "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions",
+      "url": "https://escholarship.org/uc/item/6kq360ss"
+    },
+    "paging_query": "fisheries"
   }
 ]
