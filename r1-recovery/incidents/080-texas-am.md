@@ -19,7 +19,7 @@ The tool asks DSpace's search at `/server/api`, the address that the library's o
 
 Built: `tamu_oaktrust_direct_search` and `tamu_oaktrust_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold. Then read https://oaktrust.library.tamu.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop. In any case, ask Texas A&M University Libraries, digital@library.tamu.edu, before a release whether a tool that shows a few results at a time fits their user agreement.
+**Next step:** Ask Texas A&M University Libraries, digital@library.tamu.edu, first whether a tool that shows a few results at a time fits their user agreement. Their own script expects a check for robots on this search. When they agree and the owner lifts the hold, read https://oaktrust.library.tamu.edu/robots.txt. If it leaves `/server` open, run one live check, and stop at the first refusal.
 
 ## Live check
 

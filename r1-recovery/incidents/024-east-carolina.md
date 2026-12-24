@@ -19,7 +19,7 @@ The tool asks DSpace's search at `/server/api`. The site shows that address, but
 
 Built: `ecu_scholarship_direct_search` and `ecu_scholarship_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold. Then read https://thescholarship.ecu.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask ECU's Joyner Library, scholarlycomm@ecu.edu.
+**Next step:** Ask ECU's Joyner Library, scholarlycomm@ecu.edu, first, because a project note mentions earlier refusals. When it agrees and the owner lifts the hold, read https://thescholarship.ecu.edu/robots.txt. If it leaves `/server` open, run one live check, and stop at the first refusal.
 
 ## Live check
 
