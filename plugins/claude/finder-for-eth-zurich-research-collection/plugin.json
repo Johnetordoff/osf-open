@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-eth-zurich-research-collection",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for ETH Zurich Research Collection"
+      }
+    }
+  }
+}

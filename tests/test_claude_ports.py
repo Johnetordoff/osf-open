@@ -1,7 +1,10 @@
 """Check the generated Claude editions offline."""
+from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.parse import urlsplit
@@ -44,7 +47,7 @@ class ClaudePorts(TestCase):
     def test_local_servers_start_from_their_own_folder(self):
         listing = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"
         for item in claude_ports.load():
-            if "profile" not in item:
+            if "url" in item:
                 continue
             with self.subTest(item["name"]):
                 folder = claude_ports.OUTPUT / item["name"]
@@ -54,3 +57,27 @@ class ClaudePorts(TestCase):
                                        text=True, timeout=15, check=True, cwd=ROOT.parent).stdout
                 self.assertEqual([t["name"] for t in json.loads(reply)["result"]["tools"]],
                                  [item["search"], item["lookup"]])
+
+    def test_repository_finders_search_and_look_up_a_simulated_record(self):
+        def simulate(item):
+            folder = claude_ports.OUTPUT / item["name"]
+            row, = json.loads((folder / "data/sources.json").read_text(encoding="utf-8"))
+            calls = [(item["search"], {"query": item["example"], "limit": 1}),
+                     (item["lookup"], {"id": "10.1234/demo" if row["route"] == "DataCite" else "W1234"})]
+            reply = subprocess.run(
+                [sys.executable, "-I", "-B", str(ROOT / "university/fixture.py"), str(folder / "runtime.py")],
+                input="".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": "tools/call",
+                                          "params": {"name": name, "arguments": args}}) + "\n"
+                              for i, (name, args) in enumerate(calls)),
+                capture_output=True, text=True, timeout=20, check=True, env={**os.environ, "FIXTURE_SOURCE": row["id"]})
+            return folder, row, [json.loads(line)["result"]["structuredContent"] for line in reply.stdout.splitlines()]
+
+        items = [item for item in claude_ports.load() if item.get("builder") == "university"]
+        # Each server waits a second between its two calls.
+        with ThreadPoolExecutor(8) as pool:
+            for item, (folder, row, (found, checked)) in zip(items, pool.map(simulate, items), strict=True):
+                with self.subTest(item["name"]):
+                    self.assertEqual(found["records"], [checked["record"]])
+                    self.assertEqual(checked["repository"], row["name"])
+                    manifest = json.loads((folder / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+                    self.assertEqual(manifest["network"], {"hosts": [f"api.{row['route'].lower()}.org"]})
