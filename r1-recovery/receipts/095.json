@@ -315,5 +315,86 @@
       "title": "Symbolic powers of ideals: From interpolation to rational extensions",
       "url": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326"
     }
+  },
+  {
+    "campus": "095",
+    "school": "Tulane University",
+    "repository": "Tulane Theses and Dissertations Archive",
+    "finder": "tulane_theses_direct",
+    "fingerprint": "3552a011e28a9af7",
+    "commit": "b24c5d5eece1825d581fe93bf473df170b81d40c",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T03:51:16Z",
+    "finished_utc": "2026-12-24T03:51:41Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-24T03:51:19Z",
+        "host": "tulane.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22symbolic%20powers%20ideals%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 653
+      },
+      {
+        "utc": "2026-12-24T03:51:30Z",
+        "host": "tulane.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9945843276606326",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 760
+      },
+      {
+        "utc": "2026-12-24T03:51:41Z",
+        "host": "tulane.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://tulane.alma.exlibrisgroup.com/view/sru/01TUL_INST?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=2&maximumRecords=1&query=alma.mms_memberOfDeep%3D%2281432617840006326%22%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22symbolic%20powers%20ideals%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 469
+      }
+    ],
+    "pages": [
+      {
+        "query": "symbolic powers ideals",
+        "limit": 10,
+        "page": 1,
+        "total": 4,
+        "omitted": 0,
+        "ids": [
+          "9945513255506326",
+          "9945843276606326",
+          "9945512880206326",
+          "9945512998706326"
+        ]
+      },
+      {
+        "query": "symbolic powers ideals",
+        "limit": 1,
+        "page": 2,
+        "total": 4,
+        "omitted": 0,
+        "ids": [
+          "9945843276606326"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 4,
+    "sample": {
+      "id": "9945843276606326",
+      "title": "Symbolic powers of ideals: From interpolation to rational extensions",
+      "url": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326"
+    }
   }
 ]

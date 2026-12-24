@@ -67,7 +67,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the first live check | 101 |
-| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108, 109, 110, 133, 171 |
+| We | Run the live check again, because the tool has changed since | 109, 110, 171 |
 | Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. So we suggest starting with Montana State (051) and NC State (055), where nothing points to a refusal. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022), eScholarship instead of Dryad (101) or an older repository (138) | 007, 022, 101, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only | 022, 071, 089, 095 |
@@ -121,12 +121,12 @@ Run on 23 and 24 December 2026 (UTC):
 
 | Test | Code | Result |
 | --- | --- | --- |
-| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 80 of 80 pass |
-| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `e43e845` | pass: 667 Python tests, 201 Node tests, and its checks of downloads, routes, bundles and plugins |
+| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 83 of 83 pass |
+| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `b24c5d5` | pass: 670 Python tests, 201 Node tests, and its checks of downloads, routes, bundles and plugins |
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
-The tools last changed in commit `fc04706`. Later commits change only receipts and documents, except `e43e845`, which merged the project's `main` of 24 December, 03:17 UTC, and changed no file. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
+The tools last changed in commit `b24c5d5`. Later commits change only receipts and documents. The branch holds the project's `main` of 24 December, 03:17 UTC. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
@@ -136,8 +136,8 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | --- | --- | --- | --- |
 | 005 | [Baylor University](incidents/005-baylor.md) | BEARdocs | On hold: refused |
 | 007 | [Boston College](incidents/007-boston-college.md) | LIRA, Boston College Law School | On hold: closed to programs |
-| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Search and lookup worked in an earlier version; present version not checked live |
-| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup worked in an earlier version; present version not checked live |
+| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Search and lookup work; public page not confirmed |
+| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup work; public page not confirmed |
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
@@ -148,17 +148,17 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |
 | 080 | [Texas A&M University](incidents/080-texas-am.md) | OAKTrust | On hold |
 | 081 | [Texas Tech University](incidents/081-texas-tech.md) | ThinkTech | On hold |
-| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup worked in an earlier version; present version not checked live |
+| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; public page not confirmed |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
-| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup worked in an earlier version; present version not checked live |
+| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; public page not confirmed |
 | 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | eScholarship, UC Berkeley | Built, not checked live |
-| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup worked in an earlier version; present version not checked live |
+| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; public page not confirmed |
 | 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup worked in an earlier version; present version not checked live |
 | 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Search and lookup worked in an earlier version; present version not checked live |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
-| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup worked in an earlier version; present version not checked live |
+| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
 | 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |

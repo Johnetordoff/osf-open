@@ -1,6 +1,6 @@
 # 022 · Drexel University
 
-**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched the collection of Drexel theses in the library catalog, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched the collection of Drexel theses in the library catalog, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers theses and dissertations, not the articles and data in Drexel Research Discovery.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool searches the collection "Drexel Electronic Theses, Dissertations, and G
 
 Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Drexel Libraries, libsystems@drexel.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -37,6 +37,7 @@ Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code
 - **23 December 2026, 22:16:52 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the way the tool reads the catalog's answers has changed. The requests are the same.
 - **24 December 2026, 00:06:49 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 01:50:12 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
+- **24 December 2026, 03:50:52 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/022.json](../receipts/022.json). The text of the answers is not kept there.
 
