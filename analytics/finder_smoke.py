@@ -4,6 +4,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
+import html
 import http.client
 import json
 from pathlib import Path
@@ -131,7 +132,7 @@ def cause(text):
     if status:
         return "source_http_" + status[1]
     for code, pattern in (("source_redirected", "redirect"), ("source_timeout", "timeout|timed out"),
-                          ("source_offline", "search is not available"),
+                          ("source_offline", "search is (?:not available|unavailable)"),
                           ("source_unreachable", "could not connect|endpoint unavailable|service is unavailable"),
                           ("record_unavailable", "could not be (?:confirmed|verified)")):
         if re.search(pattern, text, re.I):
@@ -154,7 +155,7 @@ def decode(result):
         raise Problem("cooldown", data.get("retryAt") or (result.get("_meta") or {}).get("retryAfterSeconds"))
     require(not result.get("isError") and not data.get("error")
             and data.get("outcome") in (None, "success", "ok", "empty"),
-            "tool_error")
+            cause(data.get("message")))
     return data
 
 
@@ -181,7 +182,7 @@ def identity(row):
 
 
 def match(data, case, *, exact=False, expected=None):
-    if not exact and case["search"] == "r1_search":
+    if not exact and case["search"] == "r1_search" and "rors" not in case:
         count = 1 if "campus" in case else 187
         require(data.get("requested") == data.get("queried") == count
                 and data.get("partial") is False and data.get("failed") == [], "partial_scope")
@@ -212,6 +213,10 @@ def match(data, case, *, exact=False, expected=None):
         campuses, rors = record.get("campusKeys"), record.get("organizationIDs")
         require(isinstance(campuses, list) and case["campus"] in campuses
                 and isinstance(rors, list) and case["ror"] in rors, "wrong_campus")
+    if "rors" in case:
+        affiliation = record.get("affiliation")
+        require(isinstance(affiliation, dict)
+                and affiliation.get("ror") in ["https://ror.org/" + r for r in case["rors"]], "wrong_campus")
     if expected:
         require(value == expected, "lookup_mismatch")
     return value
@@ -329,6 +334,12 @@ def local(command):
             subprocess.run([sys.executable, "-I", "-B", str(ROOT / "institutional-finders/build.py"), output],
                            check=True, capture_output=True, timeout=30)
             path = Path(output) / entry.split("/", 1)[1]
+        elif entry.startswith("r1/"):
+            # The package a user installs, built from this commit for this one university.
+            name = entry.split("/")[1]
+            subprocess.run([sys.executable, "-I", "-B", str(ROOT / "r1/build.py"), "--output", output + "/r1",
+                            "--campus", name], check=True, capture_output=True, timeout=30)
+            path = Path(output) / "r1/plugins" / name / "runtime.py"
         with subprocess.Popen([sys.executable, "-I", "-B", str(path), *args], cwd=path.parent, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
             timer = threading.Timer(65, process.kill)
@@ -351,19 +362,37 @@ def local(command):
 
 PUBLIC = ("core", "regional", "europe", "repositories", "campus")
 GROUPS = (*PUBLIC, "local", "connected", "manual", "draft")
+# The 187 R1 packages that run on a user's computer. Run them by name only: they share DataCite with `campus`.
+STANDALONE = "standalone"
 # Known shared service holds. Later server-side holds always take precedence.
 HOLDS = {"openalex": "2026-12-20T20:46:00+00:00", "ncbi": "2026-12-20T16:49:00+00:00"}
 
 
+def shown(title):
+    """A title as people read it. The packages leave out styling tags, which DataCite keeps."""
+    return clean(html.unescape(re.sub("</?(?:b|i|sub|sup)>", "", title)))
+
+
+def standalone():
+    """The known record of each campus route, read by the locally built package instead of the hosted one."""
+    hosted = {c["campus"]: c for c in json.loads((CATALOG / "campus.json").read_text(encoding="utf-8")) if "campus" in c}
+    for row in run_path(str(ROOT / "r1/build.py"))["campuses"]():
+        case, doi = hosted[row["campus"]], row["known_id"].lower()
+        yield dict(key="standalone-" + row["campus"], name=case["name"], provider="datacite", search="r1_search",
+                   args={"query": row["known_query"], "limit": 8}, lookup="r1_record", lookup_args={"id": doi}, id=doi,
+                   title=shown(case["title"]), source="https://doi.org/" + doi, rors=row["rors"], evidence=case["evidence"],
+                   stdio=["r1/" + row["slug"] + "/runtime.py"], group=STANDALONE)
+
+
 def catalog():
-    by_key = {}
+    by_key = {c["key"]: c for c in standalone()}
     for group in GROUPS:
         entries = json.loads((CATALOG / (group + ".json")).read_text(encoding="utf-8"))
         require(entries, "empty_group")
         for c in entries:
             key = c["key"]
             require(re.fullmatch("[a-z0-9-]+", key) and key not in by_key
-                    and key not in (*GROUPS, "all", "public"), "duplicate_or_invalid_key")
+                    and key not in (*GROUPS, STANDALONE, "all", "public"), "duplicate_or_invalid_key")
             require(c["title"] and c["provider"] and c["source"].startswith("https://"), "bad_work")
             if group != "manual":
                 require(c["args"] and c["search"] and c["lookup"], "missing_test")
@@ -391,7 +420,7 @@ def select(cases, selectors):
             chosen[selector] = cases[selector]
         else:
             groups = {"all": GROUPS, "public": PUBLIC}.get(selector, (selector,))
-            require(all(g in GROUPS for g in groups), "unknown_selector")
+            require(all(g in (*GROUPS, STANDALONE) for g in groups), "unknown_selector")
             chosen.update((k, c) for k, c in cases.items() if c["group"] in groups)
     require(chosen, "empty_selection")
     return list(chosen.values())
@@ -422,7 +451,7 @@ def check_one(case, budget, access, site=Direct):
             raise Problem("reserved")
         if site.stopped:
             raise Problem("site_cooldown")
-        if group == "local":
+        if group in ("local", STANDALONE):
             with local(case["stdio"]) as send:
                 verify(case, send, budget, report, site)
         else:
@@ -467,14 +496,15 @@ def run(cases, access):
         for job in as_completed(futures):
             row = job.result()
             results.append(row)
-            print(row["status"], row["key"], row["stage"], row.get("reason", ""), flush=True)
+            print(row["status"], row["key"], row["stage"], row.get("reason", "-"),
+                  f"{row['ms']} ms" if "ms" in row else "", flush=True)
     return sorted(results, key=lambda r: r["key"])
 
 
 def summary(report):
     lines = ["## Finder live checks", "", report["started_utc"], "",
              "| Group | Pass | Fail | Deferred | Blocked |", "|---|---:|---:|---:|---:|"]
-    for group in (*GROUPS, "total"):
+    for group in (*GROUPS, STANDALONE, "total"):
         totals = Counter(r["status"] for r in report["results"] if group in ("total", r["group"]))
         if totals:
             lines.append(f"| {group} | {totals['pass']} | {totals['fail']} | "
@@ -483,6 +513,7 @@ def summary(report):
     for row in report["results"]:
         if row["status"] != "pass":
             lines.append("- `{key}` {status} at {stage} ({reason})".format(**row)
+                         + (f" after {row['ms'] / 1000:.1f} s" if "ms" in row else "")
                          + (" until " + row["retry_not_before"] if row.get("retry_not_before") else ""))
     return "\n".join(lines) + "\n"
 
