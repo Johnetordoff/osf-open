@@ -1,5 +1,6 @@
 {
   "name": "finder-for-zenodo",
+  "displayName": "Finder for Zenodo",
   "version": "1.1.1",
   "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
   "author": {
@@ -23,6 +24,10 @@
     "BibTeX"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-zenodo",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "zenodo.org"

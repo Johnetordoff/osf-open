@@ -1,12 +1,10 @@
-<img src="assets/icon.png" width="72" alt="">
-
 # Finder for Figshare
 
 *Find and cite research outputs.*
 
 Find public articles and datasets, then inspect a particular published record or version for a DOI, authors, date, type, license and available file metadata.
 
-[Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+[Research plugin field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md) · [Installation and troubleshooting](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
 **Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
 
@@ -109,13 +107,13 @@ In Claude Code, install it in one step:
 /plugin install finder-for-figshare --marketplace Johnetordoff/osf-open
 ```
 
-For another local MCP host, use `python3` with the absolute path to [runtime.py](runtime.py). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](../../docs/plugins/README.md#connect-your-tools) for platform details.
+For another local MCP host, use `python3` with the absolute path to [runtime.py](runtime.py). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) for platform details.
 
 ## About this tool
 
 This plugin is maintained independently by John Tordoff and is not an official product of Figshare. It sends public queries to api.figshare.com, does not upload or modify records, and does not store searches in the local tool. Your AI client and provider may retain logs. The [MIT software license](LICENSE) does not license source datasets.
 
-[All open-science plugins](../../docs/plugins/README.md)
+[All open-science plugins](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md)
 
 ---
 
