@@ -1,0 +1,278 @@
+"""Check Open Scholarship Finders, the one plugin that holds the other Finders. No network."""
+import ast
+import asyncio
+import glob
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from unittest import TestCase
+from unittest.mock import patch
+from urllib.error import URLError
+from urllib.parse import unquote, urlsplit
+
+from scripts import claude_bundle
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = claude_bundle.OUTPUT
+SCRIPTS = PLUGIN / "skills/find-research/scripts"
+NOTICE = json.loads((ROOT / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
+CONFIG = claude_bundle.load()
+# An ID in the form each source uses. Sources not listed here take a DOI.
+IDS = {"zenodo": "7029064", "figshare": "35472640", "dryad": "10.5061/dryad.x1", "harvard-dataverse": "10.7910/DVN/ABC123",
+       "mendeley-data": "10.17632/mp83gpv84b.1", "pangaea": "10.1594/PANGAEA.943818", "internet-archive": "demo-item",
+       "arxiv": "1706.03762", "earthdata": "C2586786218-POCLOUD", "sciencebase": "4f4e4770e4b07f02db47e1ac", "osti": "3484888",
+       "smithsonian": "10.25573/data.35083114", "usda": "10.15482/usda.adc/34716858.v1", "epa": "0076WLNRCVPMB19",
+       "noaa": "8443970", "blm": "recreation", "bls": "survey:CE", "yale-dataverse": "10.60600/YU/HZ2OY5",
+       "ucla-dataverse": "10.25346/S6/ABC123", "northwestern-prism": "abcde-12345", "chop-dataverse": "10.7910/DVN/ABC123",
+       "gsk": "NCT01234567", "regeneron": "NCT01234567", "monell": "12345678", "msk-cbioportal": "demo_study_2020",
+       "wistar": "GSE12345", "crick": "10.25418/crick.35367037.v1", "janelia": "10.25378/janelia.23712957.v1"}
+
+
+class Reply(io.BytesIO):
+    """What a site sends back."""
+
+    def __init__(self, body, status=200, **headers):
+        super().__init__(json.dumps(body).encode())
+        self.status, self.headers = status, {"content-type": "application/json", **headers}
+
+
+def run(request, python=sys.executable):
+    text = request if isinstance(request, str) else json.dumps(request)
+    done = subprocess.run([python, "-I", "-B", str(SCRIPTS / "find.py")], input=text, capture_output=True, text=True,
+                          timeout=30, encoding="utf-8")
+    return done.returncode, json.loads(done.stdout)["results"]
+
+
+class Package(TestCase):
+    def test_generated_files_match_checkout(self):
+        with patch("sys.argv", ["claude_bundle.py", "--check"]):
+            claude_bundle.marketplace_main("test", PLUGIN, claude_bundle.generate)
+
+    def test_every_other_plugin_is_covered_or_left_out_once(self):
+        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]
+        self.assertIn(*claude_bundle.catalog_entries(), market)
+        places = [name for item in CONFIG["leftOut"] for name in item["plugins"]]
+        left_out = len(places)
+        places += [name for names in CONFIG["written"].values() for name in names]
+        for item in CONFIG["skills"]:
+            places += [Path(item["from"]).parts[2], *item.get("covers", ())]
+        known = claude_bundle.sources(CONFIG)
+        places += ["finder-for-" + s["key"] for s in known["sources"]]
+        places += [name for s in CONFIG["sources"] for name in s.get("wider", ())]
+        places += known["aliases"]
+        homepages = {path.parts[-3]: json.loads(path.read_text(encoding="utf-8"))["homepage"]
+                     for path in (ROOT / "plugins/r1-campuses").glob("*/.claude-plugin/plugin.json")}
+        self.assertEqual({url.rsplit("/", 1)[1] for url in homepages.values()}, {c["campus"] for c in claude_bundle.CAMPUSES()})
+        self.assertEqual(len(homepages), len(known["universities"]))
+        others = [p["name"] for p in market if p["name"] != CONFIG["name"]]
+        self.assertEqual(sorted([*places, *homepages]), sorted(others))
+        count = len(others) - left_out
+        self.assertIn(f"holds the work of {count} single Finder plugins", self.readme())
+        guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
+        self.assertIn(f"holds the work of {count} of the single plugins", guide)
+        self.assertIn(f"/{CONFIG['name']}/README.md) | {CONFIG['description']} |", guide)
+        self.assertIn(f"puts {count} of the single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
+
+    def readme(self):
+        return (PLUGIN / "README.md").read_text(encoding="utf-8")
+
+    def test_files_stay_within_the_directory_limits(self):
+        files = [p for p in PLUGIN.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+        self.assertLessEqual(len(files), 512)
+        self.assertFalse((PLUGIN / "bin").exists())
+        self.assertFalse((PLUGIN / ".mcp.json").exists())
+        for path in files:
+            with self.subTest(path.relative_to(PLUGIN)):
+                self.assertLess(path.stat().st_size, 256 * 1024)
+                if path.name != "icon.png":
+                    text = path.read_text(encoding="utf-8")
+                    if path.suffix in (".md", ".py"):
+                        self.assertNotRegex(text, r"[\w.+-]+@[\w-]+\.(?:com|org|net)|/Users/|/home/(?!case-information)")
+
+    def test_readme_names_every_site_and_skill(self):
+        readme = self.readme()
+        self.assertTrue(readme.endswith("\n\n---\n\n" + NOTICE + "\n"))
+        self.assertIn(CONFIG["description"], readme)
+        self.assertIn(f"claude plugin install {CONFIG['name']}@osf-open-plugins", readme)
+        for host in claude_bundle.hosts(CONFIG):
+            self.assertEqual(readme.count(f"| `{host}` |"), 1, host)
+        for folder in (PLUGIN / "skills").iterdir():
+            self.assertEqual(readme.count(f"| `{folder.name}` |"), 1, folder.name)
+        rows = [json.loads(line.rstrip(",")) for path in (PLUGIN / "skills/find-research/data").glob("repositories-*.json")
+                for line in path.read_text(encoding="utf-8").splitlines()[1:-1]]
+        searchable = sum(row[claude_bundle.COLUMNS.index("route")] != "Directory only" for row in rows)
+        claim = (f"{len(CONFIG['sources'])} named sources, {len(claude_bundle.CAMPUSES())} U.S. research universities "
+                 f"and more than {searchable // 1000},000 repositories")
+        self.assertIn(claim, readme)
+
+    def test_skills_name_only_what_the_plugin_has(self):
+        folders = {p.name for p in (PLUGIN / "skills").iterdir()}
+        others = {Path(item["from"]).name for item in CONFIG["skills"]} - folders
+        for home in (PLUGIN / "skills").iterdir():
+            with self.subTest(home.name):
+                text = (home / "SKILL.md").read_text(encoding="utf-8")
+                self.assertTrue(text.startswith(f"---\nname: {home.name}\ndescription: \"Use when "))
+                text += "".join(p.read_text(encoding="utf-8") for p in home.glob("references/*.md"))
+                self.assertNotRegex(text, r"(?i)chatgpt|codex|\bprivate (?:development )?beta\b|gateway tools|\bthis plugin's? (?:tool|server)")
+                for path in re.findall(r"(?:scripts|references)/[\w.-]+\.(?:py|md)", text):
+                    self.assertTrue((home / path).is_file(), path)
+                for name in others:  # A copied skill has a new name here.
+                    self.assertNotRegex(text, rf"`{name}`|the {name} (?:directory|folder|skill)")
+
+    def test_guide_lists_every_named_source(self):
+        text = (PLUGIN / "skills/find-research/SKILL.md").read_text(encoding="utf-8")
+        table = text.split("## Named sources", 1)[1].split("## Actions", 1)[0]
+        named = [key for row in re.findall(r"^\| (`.*?) \|", table, re.M) for key in re.findall(r"`([^`]+)`", row)]
+        self.assertEqual(sorted(named), sorted(s["key"] for s in CONFIG["sources"]))
+
+
+class Python(TestCase):
+    """Claude runs the scripts with whatever Python it finds."""
+
+    def test_an_old_python_gets_a_message_instead_of_a_syntax_error(self):
+        ast.parse((SCRIPTS / "find.py").read_text(encoding="utf-8"), feature_version=(3, 8))
+        for path in (PLUGIN / "skills").rglob("*.py"):
+            with self.subTest(path.relative_to(PLUGIN)):
+                ast.parse(path.read_text(encoding="utf-8"), feature_version=(3, 10))
+
+    def test_every_finder_loads_on_the_oldest_python_here(self):
+        found = [python for minor in range(10, sys.version_info.minor) for python in (
+            shutil.which(f"python3.{minor}"),
+            *glob.glob(os.environ.get("RUNNER_TOOL_CACHE", "/nowhere") + f"/Python/3.{minor}.*/*/bin/python3")) if python]
+        if not found:
+            self.skipTest("There is no older Python here.")
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); import find; "
+                "print(len([find.dispatcher(k) for k in [*find.SOURCES, 'r1/duke-university']]))")
+        done = subprocess.run([found[0], "-I", "-B", "-c", code, str(SCRIPTS)], capture_output=True, text=True, timeout=30)
+        self.assertEqual((done.stdout.strip(), done.stderr), (str(len(CONFIG["sources"]) + 1), ""))
+        self.assertEqual(run({"action": "sources", "query": "cape town"}, found[0])[0], 0)
+
+
+class CommandLine(TestCase):
+    def test_a_source_lookup_stays_on_the_device(self):
+        code, (named, school, city) = run([{"action": "sources"}, {"action": "sources", "query": "Michigan State"},
+                                           {"action": "sources", "query": "University of Cape Town", "country": "ZA"}])
+        self.assertEqual(code, 0)
+        self.assertEqual([s["source"] for s in named["result"]["sources"]], [s["key"] for s in CONFIG["sources"]])
+        self.assertIn("r1/michigan-state-university", {u["source"] for u in school["result"]["universities"]})
+        self.assertIn("S4306402101", {r["source"] for r in city["result"]["repositories"]})
+        self.assertEqual(run({"action": "sources", "query": "MIT"})[1][0]["result"]["sources"], [])  # Not Smithsonian.
+
+    def test_unusable_input_is_explained(self):
+        cases = {"not json": "not JSON", "[]": "1 to 10", json.dumps([{"action": "sources"}] * 11): "1 to 10",
+                 '{"action": "search", "source": "nowhere", "query": "x"}': "No source has the key",
+                 '{"action": "search", "source": "osf", "query": "x"}': "review-osf-study",
+                 '{"action": "cite", "source": "gsk", "id": "NCT01234567"}': "supports these actions: search, record",
+                 '{"action": "search", "query": "x"}': "Name a source", '{"action": "sources", "country": "KE"}': "Add a query", '["x"]': "JSON object", " " * 70000: "64 KB"}
+        for text, message in cases.items():
+            with self.subTest(text[:60]):
+                code, (result,) = run(text)
+                self.assertEqual(code, 2)
+                self.assertIn(message, result["error"])
+
+
+class Requests(TestCase):
+    """Load find.py afresh for each test. A substitute answers in place of every site."""
+
+    def setUp(self):
+        self.enterContext(patch.dict(sys.modules))
+        self.enterContext(patch.object(sys, "path", [str(SCRIPTS), *sys.path]))
+        for path in SCRIPTS.glob("*.py"):
+            sys.modules.pop(path.stem, None)
+        spec = importlib.util.spec_from_file_location("find", SCRIPTS / "find.py")
+        self.find = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.find)
+        self.sent, self.reply, self.waited, clock = [], lambda url: None, 0, time.time
+
+        def answer(_opener, request, *_args, **_kwargs):
+            self.sent.append(request.full_url)
+            reply = self.reply(request.full_url)
+            if reply is None:
+                raise URLError("offline")
+            return reply
+
+        def wait(seconds):  # The pause between two requests, without the wait.
+            self.waited += seconds
+
+        async def wait_async(seconds):
+            wait(seconds)
+        self.enterContext(patch("urllib.request.OpenerDirector.open", answer))
+        self.enterContext(patch("time.time", lambda: clock() + self.waited))
+        self.enterContext(patch("time.sleep", wait))
+        self.enterContext(patch("asyncio.sleep", wait_async))
+
+    def ask(self, *requests):
+        self.sent.clear()
+        return asyncio.run(self.find.answer(list(requests)))
+
+    def test_each_action_reaches_only_the_site_named_for_its_source(self):
+        extra = {"cite": {"format": "bibtex"}, "draft": {"changes": {"title": "A new title"}}, "search": {"limit": 7},
+                 "verify": {"name": "data.csv", "sha256": "0" * 64}}
+        for key in [*self.find.SOURCES, "r1/duke-university", "finder-for-leiden", "bl.ucld"]:
+            source = self.find.resolve(key)
+            for action in self.find.actions(source):
+                with self.subTest(source=key, action=action):
+                    target = IDS.get(key, "10.5281/zenodo.1")
+                    given = {"search": {"query": "coral"}, "compare": {"first": target, "second": target[:-1] + "9"}}
+                    if key == "internet-archive" and action == "compare":
+                        given["compare"] = {"id": target, "expected": [{"name": "data.csv", "size": 3}]}
+                    result, = self.ask({"action": action, "source": key, "language": "es", **given.get(action, {"id": target}),
+                                        **extra.get(action, {})})
+                    # A request goes out only after the Finder accepts the arguments.
+                    self.assertEqual({urlsplit(url).netloc for url in self.sent}, {source["host"]}, result)
+                    self.assertIn("error", result)
+
+    def test_arxiv_accepts_what_people_copy(self):
+        doi = "10.48550/arxiv.1706.03762"
+        self.reply = lambda url: Reply({"data": {"id": doi, "type": "dois", "attributes": {
+            "doi": doi, "state": "findable", "titles": [{"title": "A paper"}], "creators": [{"name": "Lee, Kim"}],
+            "publisher": "arXiv", "publicationYear": 2017, "types": {"resourceTypeGeneral": "Preprint"}, "version": "7"},
+            "relationships": {"client": {"data": {"id": "arxiv.content", "type": "clients"}}}}})
+        for given in "1706.03762", "arXiv:1706.03762v5", "https://arxiv.org/abs/1706.03762v2", "https://arxiv.org/pdf/1706.03762.pdf", doi:
+            with self.subTest(given):
+                result, = self.ask({"action": "record", "source": "arxiv", "id": given, "refresh": True})
+                self.assertEqual(result["result"]["record"]["title"], "A paper", result)
+                self.assertIn(doi, unquote(self.sent[0]))
+
+    def test_a_doi_or_pmc_number_finds_the_index_record(self):
+        paper = {"id": "https://openalex.org/W42"}
+        self.reply = lambda url: Reply(paper) if "select=id" in url and "/works/" in url else None
+        for source, given, path in (("biorxiv", "https://doi.org/10.1101/2020.02.07.937862", "/works/doi:10.1101/2020.02.07.937862"),
+                                    ("pubmed-central", "pmc4792175", "/works/pmcid:PMC4792175")):
+            with self.subTest(source):
+                self.ask({"action": "record", "source": source, "id": given})
+                self.assertEqual(urlsplit(self.sent[0]).path, path)
+                self.assertIn("W42", self.sent[1])
+
+    def test_a_broken_answer_does_not_lose_the_others(self):
+        self.reply = lambda url: Reply({"unexpected": []}) if "openalex" in url else None
+        broken, other = self.ask({"action": "record", "source": "biorxiv", "id": "10.1101/2020.02.07.937862"},
+                                 {"action": "search", "source": "osti", "query": "coral"})
+        self.assertIn("No record was confirmed", broken["error"])
+        self.assertIn("error", other)
+        self.assertEqual({urlsplit(url).netloc for url in self.sent}, {"api.openalex.org", "www.osti.gov"})
+
+    def test_a_limited_site_gets_no_further_request(self):
+        self.reply = lambda url: Reply({}, 429, **{"retry-after": "30"}) if "figshare" in url else None
+        first, second, other = self.ask(*({"action": "search", "source": s, "query": "coral"} for s in ("figshare", "figshare", "osti")))
+        self.assertEqual((first["retryAfter"], second["retryAfter"]), ("30", "30"))
+        self.assertIn("Not sent", second["error"])
+        self.assertNotIn("retryAfter", other)
+        self.assertEqual(sorted(urlsplit(url).netloc for url in self.sent), ["api.figshare.com", "www.osti.gov"])
+
+    def test_counted_matches_that_never_arrive_are_an_error(self):
+        self.reply = lambda url: Reply({"data": [], "meta": {"total": 1}})
+        one, past = self.ask({"action": "search", "source": "r1/duke-university", "query": "coral"},
+                             {"action": "search", "source": "r1/duke-university", "query": "coral", "page": 2})
+        self.assertIn("counted 1 matches but sent none", one["error"])
+        self.assertEqual(past["result"]["records"], [])
+        self.reply = lambda url: Reply({"data": [], "meta": {"total": 0}})
+        empty, = self.ask({"action": "search", "source": "arxiv", "query": "coral"})
+        self.assertEqual(empty["result"]["count"], 0)

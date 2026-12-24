@@ -1,0 +1,478 @@
+{
+  "name": "open-scholarship-finders",
+  "displayName": "Open Scholarship Finders",
+  "version": "0.1.0",
+  "description": "Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.",
+  "keywords": [
+    "research data",
+    "datasets",
+    "preprints",
+    "university repositories",
+    "citation",
+    "DOI",
+    "retractions",
+    "reuse rights",
+    "replication",
+    "open science",
+    "Zenodo",
+    "arXiv",
+    "OSF"
+  ],
+  "sources": [
+    {
+      "key": "zenodo",
+      "name": "Zenodo",
+      "holds": "Datasets, software, papers and posters from every field",
+      "id": "record number or 10.5281/zenodo DOI",
+      "finder": "zenodo",
+      "host": "zenodo.org"
+    },
+    {
+      "key": "figshare",
+      "name": "Figshare",
+      "holds": "Datasets, figures, code and papers from every field",
+      "id": "article number or Figshare DOI",
+      "finder": "figshare",
+      "host": "api.figshare.com"
+    },
+    {
+      "key": "dryad",
+      "name": "Dryad",
+      "holds": "Curated datasets, strongest in ecology and biology",
+      "id": "Dryad DOI",
+      "finder": "dryad",
+      "host": "datadryad.org"
+    },
+    {
+      "key": "harvard-dataverse",
+      "name": "Harvard Dataverse",
+      "holds": "Datasets, strongest in social science, from many institutions",
+      "id": "dataset DOI",
+      "finder": "harvard_dataverse",
+      "host": "dataverse.harvard.edu",
+      "wider": [
+        "finder-for-jpal-dataverse",
+        "finder-for-tufts-dataverse"
+      ]
+    },
+    {
+      "key": "mendeley-data",
+      "name": "Mendeley Data",
+      "holds": "Datasets behind journal articles",
+      "id": "10.17632 DOI",
+      "finder": "mendeley_data",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "pangaea",
+      "name": "PANGAEA",
+      "holds": "Earth and environmental datasets, searched by a phrase from the title",
+      "id": "10.1594/PANGAEA DOI",
+      "finder": "pangaea",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "internet-archive",
+      "name": "Internet Archive",
+      "holds": "Texts, data, software, audio and video on archive.org",
+      "id": "item identifier",
+      "finder": "internet_archive",
+      "host": "archive.org"
+    },
+    {
+      "key": "arxiv",
+      "name": "arXiv",
+      "holds": "Preprints in physics, mathematics, computer science and nearby fields",
+      "id": "arXiv ID or 10.48550 DOI",
+      "finder": "arxiv",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "biorxiv",
+      "name": "bioRxiv",
+      "holds": "Biology preprints",
+      "repository": "S4306402567"
+    },
+    {
+      "key": "medrxiv",
+      "name": "medRxiv",
+      "holds": "Health science preprints",
+      "repository": "S3005729997"
+    },
+    {
+      "key": "pubmed-central",
+      "name": "PubMed Central",
+      "holds": "Free full-text biomedical articles",
+      "repository": "S2764455111"
+    },
+    {
+      "key": "dandi",
+      "name": "DANDI Archive",
+      "holds": "Neuroscience datasets",
+      "repository": "S7407051056"
+    },
+    {
+      "key": "physionet",
+      "name": "PhysioNet",
+      "holds": "Physiological signals and clinical datasets",
+      "repository": "S7407052086"
+    },
+    {
+      "key": "earthdata",
+      "name": "NASA Earthdata",
+      "holds": "Earth observation collections",
+      "id": "CMR concept ID, such as C1234-PROVIDER",
+      "finder": "agencies",
+      "host": "cmr.earthdata.nasa.gov"
+    },
+    {
+      "key": "sciencebase",
+      "name": "USGS ScienceBase",
+      "holds": "Geology, water, wildlife and mapping items",
+      "id": "24-character item ID",
+      "finder": "agencies",
+      "host": "www.sciencebase.gov"
+    },
+    {
+      "key": "osti",
+      "name": "DOE OSTI",
+      "holds": "Energy and physical science reports, articles and datasets",
+      "id": "OSTI number",
+      "finder": "agencies",
+      "host": "www.osti.gov"
+    },
+    {
+      "key": "smithsonian",
+      "name": "Smithsonian Research Data",
+      "holds": "Datasets from Smithsonian researchers",
+      "id": "10.25573 DOI",
+      "finder": "agencies",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "usda",
+      "name": "USDA Ag Data Commons",
+      "holds": "Agriculture and food datasets",
+      "id": "10.15482 DOI",
+      "finder": "agencies",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "epa",
+      "name": "EPA Toxics Release Inventory",
+      "holds": "Industrial facilities, searched by facility name",
+      "id": "15-character TRI facility ID",
+      "finder": "agencies",
+      "host": "data.epa.gov"
+    },
+    {
+      "key": "noaa",
+      "name": "NOAA CO-OPS",
+      "holds": "Water level stations, searched by name, ID or state",
+      "id": "7-digit station ID",
+      "finder": "agencies",
+      "host": "api.tidesandcurrents.noaa.gov"
+    },
+    {
+      "key": "blm",
+      "name": "BLM National GIS",
+      "holds": "Public land map services, searched by folder name",
+      "id": "folder or service path",
+      "finder": "agencies",
+      "host": "gis.blm.gov"
+    },
+    {
+      "key": "bls",
+      "name": "Bureau of Labor Statistics",
+      "holds": "Labor surveys, searched by survey name, and exact data series",
+      "id": "survey:XX or a series ID",
+      "finder": "agencies",
+      "host": "api.bls.gov"
+    },
+    {
+      "key": "yale-dataverse",
+      "name": "Yale Dataverse",
+      "holds": "Datasets from Yale University",
+      "id": "10.60600 DOI",
+      "finder": "yale_dataverse",
+      "host": "dataverse.yale.edu"
+    },
+    {
+      "key": "ucla-dataverse",
+      "name": "UCLA Dataverse",
+      "holds": "Datasets from UCLA",
+      "id": "10.25346 DOI",
+      "finder": "ucla_dataverse",
+      "host": "dataverse.ucla.edu"
+    },
+    {
+      "key": "northwestern-prism",
+      "name": "Prism",
+      "holds": "Works from Northwestern University's Feinberg School of Medicine",
+      "id": "record ID",
+      "finder": "northwestern_prism",
+      "host": "prism.northwestern.edu"
+    },
+    {
+      "key": "chop-dataverse",
+      "name": "CHOP Dataverse",
+      "holds": "Datasets from the Children's Hospital of Philadelphia",
+      "id": "dataset DOI",
+      "finder": "chop_dataverse",
+      "host": "dataverse.harvard.edu"
+    },
+    {
+      "key": "gsk",
+      "name": "GSK Study Register",
+      "holds": "Clinical trials that GSK leads",
+      "id": "NCT number",
+      "finder": "gsk",
+      "host": "clinicaltrials.gov"
+    },
+    {
+      "key": "regeneron",
+      "name": "Regeneron Clinical Research",
+      "holds": "Clinical trials that Regeneron leads",
+      "id": "NCT number",
+      "finder": "regeneron",
+      "host": "clinicaltrials.gov"
+    },
+    {
+      "key": "monell",
+      "name": "Monell Chemical Senses Center",
+      "holds": "PubMed articles on taste and smell by Monell authors",
+      "id": "PubMed ID",
+      "finder": "monell",
+      "host": "www.ebi.ac.uk"
+    },
+    {
+      "key": "msk-cbioportal",
+      "name": "Memorial Sloan Kettering cBioPortal",
+      "holds": "Cancer genomics studies",
+      "id": "study ID",
+      "finder": "msk_cbioportal",
+      "host": "www.cbioportal.org"
+    },
+    {
+      "key": "wistar",
+      "name": "The Wistar Institute",
+      "holds": "GEO datasets from the institute",
+      "id": "GSE accession",
+      "finder": "wistar",
+      "host": "eutils.ncbi.nlm.nih.gov"
+    },
+    {
+      "key": "crick",
+      "name": "Francis Crick Institute",
+      "holds": "Datasets from the institute",
+      "id": "10.25418 DOI",
+      "finder": "agencies",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "janelia",
+      "name": "Janelia Research Campus",
+      "holds": "Neuroscience and imaging datasets",
+      "id": "10.25378 DOI",
+      "finder": "agencies",
+      "host": "api.datacite.org"
+    },
+    {
+      "key": "cshl",
+      "name": "Cold Spring Harbor Laboratory",
+      "holds": "Articles, data and theses in the laboratory's repository",
+      "repository": "S4306402288"
+    },
+    {
+      "key": "rockefeller",
+      "name": "Rockefeller University Digital Commons",
+      "holds": "Theses, articles and data",
+      "repository": "S4377196535"
+    }
+  ],
+  "repositories": {
+    "finder-for-amsterdam": "opendoar____::bc6dc48b743dc5d013b1abaebd2faed2",
+    "finder-for-barcelona": "opendoar____::1ce927f875864094e3906a4a0b5ece68",
+    "finder-for-freiburg": "S4306401057",
+    "finder-for-heidelberg": "opendoar____::f770b62bc8f42a0b66751fe636fc6eb0",
+    "finder-for-helsinki": "opendoar____::06a81a4fb98d149f2d31c68828fa6eb2",
+    "finder-for-leiden": "S4306400850",
+    "finder-for-leuven": "opendoar____::fe709c654eac84d5239d1a12a4f71877",
+    "finder-for-lund": "opendoar____::d042be1b4b72c110d21287b3dad13867",
+    "finder-for-milan": "opendoar____::17326d10d511828f6b34fa6d751739e2",
+    "finder-for-trinity": "S4306400387",
+    "finder-for-mtsu-jewlscholar": "opendoar____::09853c7fb1d3f8ee67a61b6bf4a7f8e6",
+    "finder-for-oakland-university-repository": "opendoar____::e9de722f5fee30a9bb44216eaa70ae09",
+    "finder-for-acu-honors": "S4377196697",
+    "finder-for-des-moines-pa": "S7407097582",
+    "finder-for-unk-art-papers": "S7407097581"
+  },
+  "skills": [
+    {
+      "name": "check-retractions",
+      "from": "plugins/claude-skills/finder-for-retractions/skills/check-notices",
+      "description": "Use when the user wants DOIs or a reference list checked for retractions, corrections, withdrawals or expressions of concern, for example before submitting a paper."
+    },
+    {
+      "name": "check-reuse-rights",
+      "from": "plugins/claude-skills/finder-for-reuse-rights/skills/review-rights",
+      "description": "Use when the user wants to know what license evidence exists for reusing a paper, figure, dataset or code repository, or wants a credit line drafted."
+    },
+    {
+      "name": "check-data-and-code",
+      "from": "plugins/claude-skills/finder-for-missing-data-code/skills/check-materials",
+      "description": "Use when the user wants the data, code or supplements promised in a paper or availability statement checked, or wants missing dataset and repository links found."
+    },
+    {
+      "name": "find-replications",
+      "from": "plugins/claude-skills/finder-for-replications/skills/review-replications",
+      "description": "Use when the user wants replication studies on a topic, or wants to know whether a paper cites the original study it claims to replicate."
+    },
+    {
+      "name": "find-null-results",
+      "from": "plugins/claude-skills/finder-for-negative-results/skills/review-negative",
+      "description": "Use when the user wants studies that report null, negative or no-association results on a topic, or wants a DOI checked for null-result wording."
+    },
+    {
+      "name": "link-related-studies",
+      "from": "plugins/claude-skills/finder-for-study-families/skills/trace-studies",
+      "description": "Use when the user is screening studies for a review and wants to know which preprints, articles or registrations report the same study, or which reports share a trial number."
+    },
+    {
+      "name": "compare-funders-and-disclosures",
+      "from": "plugins/claude-skills/finder-for-research-conflicts/skills/review-conflicts",
+      "description": "Use when the user wants to compare a paper's funders, author affiliations and public disclosures for shared organizations, for example in editorial review."
+    },
+    {
+      "name": "plan-research-handover",
+      "from": "plugins/claude-skills/finder-for-research-continuity/skills/review-continuity",
+      "description": "Use when the user is leaving a lab or institution, handing a project over, or wants to know which research files need a backup or a new owner before access ends."
+    },
+    {
+      "name": "find-grants",
+      "from": "plugins/claude-skills/finder-for-research-funding/skills/review-funding",
+      "description": "Use when the user wants open U.S. federal grants on a topic, closing dates on Grants.gov or the eligibility points to check before applying."
+    },
+    {
+      "name": "find-court-sources",
+      "from": "plugins/claude-skills/court-atlas/skills/court-source-directory",
+      "description": "Use when the user wants to know where a U.S. court publishes its opinions or records, and what access requires. Covers federal, state, territorial and specialized courts.",
+      "covers": [
+        "finder-for-us-federal-courts",
+        "finder-for-us-state-courts",
+        "finder-for-us-specialty-courts",
+        "finder-for-us-court-federal-scotus",
+        "finder-for-us-court-govinfo-ca2"
+      ]
+    },
+    {
+      "name": "find-slavery-records",
+      "from": "plugins/claude-skills/slaveholder-records/skills/compare-slavery-records",
+      "description": "Use when the user is researching a possible slaveholder, an enslaved ancestor or a family in historical U.S. slavery records from Maryland or the South.",
+      "covers": [
+        "slaveholder-records-maryland",
+        "slaveholder-records-south"
+      ],
+      "replace": [
+        [
+          "This plugin has no search tool of its own.",
+          "This skill has no search tool of its own."
+        ]
+      ]
+    },
+    {
+      "name": "review-published-paper",
+      "from": "plugins/claude-skills/methodical-paper-review/skills/review-published-paper",
+      "description": "Use when the user wants a critical review of a published journal paper, including its methods, sample, bias, statistics, uncertainty, claims, corrections or retractions. Not for drafts, preprints or study design."
+    },
+    {
+      "name": "prepare-archive-deposit",
+      "from": "plugins/claude-skills/editor-publisher-for-internet-archive/skills/prepare-archive-deposit",
+      "description": "Use when the user wants to prepare research files, metadata or a snapshot for upload to the Internet Archive, plan an edit to an item there, or check a deposit afterwards.",
+      "replace": [
+        [
+          "With the Finder for Internet Archive plugin, call `archive_compare` with `refresh: true`, then `archive_verify_file` with SHA-256 values from the manifest.",
+          "With this plugin's `find-research` skill, use the source `internet-archive`: run `compare` with `\"refresh\": true` and the expected files, then `verify` with SHA-256 values from the manifest."
+        ]
+      ]
+    },
+    {
+      "name": "preview-osf-edits",
+      "from": "plugins/claude-skills/osf-open-editor/skills/osf-metadata-editor",
+      "description": "Use when the user wants to change the title, description, tags or contributors of an OSF project, registration or preprint and wants to preview the edit safely first."
+    }
+  ],
+  "written": {
+    "find-research": [
+      "finder-for-university-repositories",
+      "finder-for-r1-universities"
+    ],
+    "find-institute-data": [
+      "finder-for-biogen",
+      "finder-for-boston-childrens-geo",
+      "finder-for-broad-depmap",
+      "finder-for-broad-single-cell",
+      "finder-for-dana-farber-geo",
+      "finder-for-nygc",
+      "finder-for-whitehead-geo"
+    ],
+    "review-osf-study": [
+      "osf-open",
+      "finder-for-osf-preprints",
+      "finder-for-osf-registrations"
+    ],
+    "translate-paper": [
+      "scientific-paper-translator-es",
+      "scientific-paper-translator-bn",
+      "scientific-paper-translator-sw"
+    ]
+  },
+  "leftOut": [
+    {
+      "why": "Hosted only. City, state and regional open data.",
+      "plugins": [
+        "finder-for-analyze-boston",
+        "finder-for-cambridge-open-data",
+        "finder-for-connecticut-open-data",
+        "finder-for-delaware-open-data",
+        "finder-for-dvrpc",
+        "finder-for-massgis",
+        "finder-for-new-jersey-open-data",
+        "finder-for-nyc-open-data",
+        "finder-for-open-data-philly",
+        "finder-for-open-new-york"
+      ]
+    },
+    {
+      "why": "Hosted only. Museum and herbarium specimens in GBIF.",
+      "plugins": [
+        "finder-for-ans-malacology",
+        "finder-for-harvard-herbaria",
+        "finder-for-harvard-mcz",
+        "finder-for-nybg-herbarium"
+      ]
+    },
+    {
+      "why": "Hosted only. Genomics references.",
+      "plugins": [
+        "finder-for-genie",
+        "finder-for-gnomad"
+      ]
+    },
+    {
+      "why": "Hosted only. Research services in six languages.",
+      "plugins": [
+        "american-research",
+        "us-government-funded-research",
+        "scientific-paper-translator"
+      ]
+    },
+    {
+      "why": "A separate app and its hosted service.",
+      "plugins": [
+        "study-ledger",
+        "study-ledger-review"
+      ]
+    }
+  ]
+}
