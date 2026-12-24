@@ -1,4 +1,4 @@
-"""Build Open Scholarship Finders, one Claude plugin that holds the Finders which need no hosted service.
+"""Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
 
 It ships skills and no server: a local server does not run in Claude chat, and 343 plugins would load too
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
@@ -179,10 +179,14 @@ def generate():
     files |= {RESEARCH + "data/" + name: data for name, data in split(repositories()).items()}
     known = sources(config)
     files[RESEARCH + "data/sources.json"] = (json.dumps(known, ensure_ascii=False, indent=1) + "\n").encode()
-    osf = ROOT / "plugins/osf-open/skills/review-study/scripts"
-    files |= {f"{OSF}scripts/{name}": (osf / name).read_bytes() for name in ("osf.py", "osf_api.py", "server.py", "tools.json")}
-    version = json.loads((osf / "plugin.json").read_text(encoding="utf-8"))["version"]
-    files[OSF + "scripts/plugin.json"] = encode({"name": "osf-open", "version": version})
+    # Study Ledger's code is the newer one. OSF Open adds the script that a skill can run.
+    files[OSF + "scripts/osf.py"] = (ROOT / "plugins/osf-open/skills/review-study/scripts/osf.py").read_bytes()
+    files |= {f"{OSF}scripts/{name}": (ROOT / "study-ledger" / name).read_bytes() for name in ("osf_api.py", "server.py", "tools.json")}
+    version = json.loads((ROOT / "study-ledger/plugin.json").read_text(encoding="utf-8"))["version"]
+    files[OSF + "scripts/plugin.json"] = encode({"name": "study-ledger", "version": version})
+    batch = ROOT / "plugins/study-ledger-review-claude-code"
+    files |= {f"{OSF}scripts/{path.relative_to(batch).as_posix()}": path.read_bytes()
+              for path in (batch / "cases.json", batch / "chatgpt/osf.mjs", *sorted((batch / "review").glob("*.mjs")))}
     for item in config["skills"]:
         files.update(skill(item))
     for name in WRITTEN:

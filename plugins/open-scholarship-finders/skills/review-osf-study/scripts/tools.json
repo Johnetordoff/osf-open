@@ -43,13 +43,15 @@
       "readOnlyHint": true,
       "openWorldHint": true,
       "destructiveHint": false,
-      "idempotentHint": true
+      "idempotentHint": true,
+      "title": "Search public study titles"
     },
     "securitySchemes": [
       {
         "type": "noauth"
       }
-    ]
+    ],
+    "title": "Search public study titles"
   },
   {
     "name": "osf_fetch",
@@ -83,13 +85,15 @@
       "readOnlyHint": true,
       "openWorldHint": true,
       "destructiveHint": false,
-      "idempotentHint": true
+      "idempotentHint": true,
+      "title": "Read a public study record"
     },
     "securitySchemes": [
       {
         "type": "noauth"
       }
-    ]
+    ],
+    "title": "Read a public study record"
   },
   {
     "name": "osf_files",
@@ -141,13 +145,15 @@
       "readOnlyHint": true,
       "openWorldHint": true,
       "destructiveHint": false,
-      "idempotentHint": true
+      "idempotentHint": true,
+      "title": "List public file metadata"
     },
     "securitySchemes": [
       {
         "type": "noauth"
       }
-    ]
+    ],
+    "title": "List public file metadata"
   },
   {
     "name": "osf_contributors",
@@ -194,12 +200,53 @@
       "readOnlyHint": true,
       "openWorldHint": true,
       "destructiveHint": false,
-      "idempotentHint": true
+      "idempotentHint": true,
+      "title": "Check contributor credits"
     },
     "securitySchemes": [
       {
         "type": "noauth"
       }
-    ]
+    ],
+    "title": "Check contributor credits"
+  },
+  {
+    "name": "osf_compare",
+    "description": "Compare a public OSF registration and preprint. Check explicit preregistration links, citation metadata and evidence gaps. Report calendar date order only when the preprint explicitly links to the registration. Posting dates do not establish data-collection timing or adherence. Example arguments {\"registration\":\"h79ws\",\"preprint\":\"kqxy8_v1\"}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "registration": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 512,
+          "description": "Public registration ID, clean OSF link, canonical typed OSF API URL or OSF registration DOI. Omit all private keys."
+        },
+        "preprint": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 512,
+          "description": "Exact public preprint ID (retain the version), clean OSF link or canonical typed OSF API URL. Omit all private keys."
+        }
+      },
+      "required": [
+        "registration",
+        "preprint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "title": "Compare registration and preprint"
+    },
+    "securitySchemes": [
+      {
+        "type": "noauth"
+      }
+    ],
+    "title": "Compare registration and preprint"
   }
 ]

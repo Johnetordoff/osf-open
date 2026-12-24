@@ -2,7 +2,7 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-One plugin holds the work of 341 single Finder plugins. If you install it, you do not need those as well.
+This plugin holds the work of all 343 single plugins. If you install it, you do not need those as well.
 
 ## Install
 
@@ -11,7 +11,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
-Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. No account or API key is needed.
+Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
 
 In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
 
@@ -38,7 +38,7 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 | Skill | Use it to |
 | --- | --- |
 | `find-research` | Search 52 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
-| `review-osf-study` | Search the Open Science Framework (OSF) and compare a registered plan with the paper |
+| `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and make a report on up to 50 studies |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
 | `check-data-and-code` | Check whether the data and code promised in a paper can be found |
@@ -56,6 +56,8 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 | `find-institute-data` | Find records from Biogen, the Broad Institute, Dana-Farber and four more institutes |
 | `find-court-sources` | Find the official source for a U.S. court's opinions |
 | `find-slavery-records` | Compare public records of slavery in the United States |
+
+The plan comparison and the report come from [Study Ledger](https://study-ledger-research.pages.dev/), which is also an app of its own.
 
 ## Sites it contacts
 
@@ -115,14 +117,11 @@ The scripts send a request only to the site that holds the records you ask for.
 | --- | --- |
 | The site could not be reached | In Claude chat or Cowork, allow that site under Settings > Capabilities, then ask again |
 | Python 3.10 or newer is needed | Update Python on your computer |
+| Node.js 22 or newer is needed | Update Node.js, or ask for the comparison without a report file |
 | Requests are limited | Wait for the time that Claude gives, or use another source |
 | A source key is not known | Ask Claude to look up the repository by the name of its university |
 
 If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
-
-## Not included
-
-The two Study Ledger plugins belong to a separate app with its own service. They are still single plugins in [the same marketplace](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/CLAUDE-EDITIONS.md).
 
 ## Where the lists come from
 
@@ -139,7 +138,7 @@ The MIT license covers the code. Each source's own terms still apply to its data
 
 ## Privacy
 
-Your search words and record IDs go to the site you search. The scripts save nothing and send nothing to the plugin's author. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the site you search. The scripts save nothing, except a report file that you ask for, and send nothing to the plugin's author. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 

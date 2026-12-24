@@ -21,7 +21,7 @@ The default `public` selection covers all public MCP routes. `all` adds local pa
 | `repositories` | Direct repository and collection searches for R1 institutions |
 | `campus` | 187 DataCite affiliation routes and `r1-all`. A campus match checks ROR and campus key. The combined search must cover all 187. Affiliation alone does not verify repository deposit. |
 | `standalone` | The 187 R1 packages from [r1/](../../r1/README.md), each built from the checked-out commit and run over stdio. A match checks the university's ROR ID. Run it by name: `all` leaves it out, because it sends up to 374 requests to the DataCite service that `campus` also uses. One package is `standalone-001`. |
-| `local` | Local MCP over stdio, including the university directory scoped to each profile and temporary institutional builds. Sources that only [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) has as scripts run through [bundle_source.py](../bundle_source.py), such as `local-nyc-open-data`. |
+| `local` | Local MCP over stdio, including the university directory scoped to each profile and temporary institutional builds. Sources that only [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) has as scripts run through [bundle_source.py](../bundle_source.py), such as `local-nyc-open-data`. Its OSF skill has the key `local-osf-study`. |
 | `connected` | Restricted MCP routes. The public workflow has no private access. |
 | `manual` | Skill-only Finders. In the installed skill, request the listed ID and check the title and original source. |
 | `draft` | Known works for adapters awaiting deployment or explicitly held for source verification |

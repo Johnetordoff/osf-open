@@ -559,7 +559,9 @@
     "review-osf-study": [
       "osf-open",
       "finder-for-osf-preprints",
-      "finder-for-osf-registrations"
+      "finder-for-osf-registrations",
+      "study-ledger",
+      "study-ledger-review"
     ],
     "translate-paper": [
       "scientific-paper-translator-es",
@@ -571,13 +573,5 @@
       "us-government-funded-research"
     ]
   },
-  "leftOut": [
-    {
-      "why": "A separate app and its hosted service.",
-      "plugins": [
-        "study-ledger",
-        "study-ledger-review"
-      ]
-    }
-  ]
+  "leftOut": []
 }

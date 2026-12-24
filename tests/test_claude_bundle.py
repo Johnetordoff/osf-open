@@ -79,11 +79,11 @@ class Package(TestCase):
         others = [p["name"] for p in market if p["name"] != CONFIG["name"]]
         self.assertEqual(sorted([*places, *homepages]), sorted(others))
         count = len(others) - left_out
-        self.assertIn(f"holds the work of {count} single Finder plugins", self.readme())
+        self.assertIn(f"holds the work of all {count} single plugins", self.readme())
         guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
-        self.assertIn(f"holds the work of {count} of the single plugins", guide)
+        self.assertIn(f"holds the work of all {count} single plugins", guide)
         self.assertIn(f"/{CONFIG['name']}/README.md) | {CONFIG['description']} |", guide)
-        self.assertIn(f"puts {count} of the single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
+        self.assertIn(f"puts all {count} single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
 
     def readme(self):
         return (PLUGIN / "README.md").read_text(encoding="utf-8")

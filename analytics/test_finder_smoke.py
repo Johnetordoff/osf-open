@@ -73,7 +73,7 @@ class FinderChecks(unittest.TestCase):
         listed = json.loads((HERE.parent / "scripts/claude_bundle.json").read_text(encoding="utf-8"))["sources"]
         scripts = {"open_data", "specimens", "gnomad", "genie", "us_research"}
         bridged = {key: c for key, c in cases.items() if c.get("stdio", [""])[0] == "analytics/bundle_source.py"}
-        self.assertEqual({"local-" + s["key"] for s in listed if s.get("finder") in scripts}, set(bridged))
+        self.assertEqual({"local-" + s["key"] for s in listed if s.get("finder") in scripts} | {"local-osf-study"}, set(bridged))
         for key, case in bridged.items():
             with self.subTest(key), fs["local"](case["stdio"]) as send:
                 hello = fs["rpc"](send, 1, "initialize", protocolVersion=fs["PROTOCOL"], capabilities={}, clientInfo={})
