@@ -213,5 +213,121 @@
       "url": "https://escholarship.org/uc/item/4gj774jj"
     },
     "paging_query": "climate change"
+  },
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": "ucsc_escholarship",
+    "fingerprint": "b67530c8b29c7724",
+    "commit": "bff8e59856d83d5e76fcff353f78cbc4ebe84ffd",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T06:54:28Z",
+    "finished_utc": "2026-12-24T06:57:34Z",
+    "stopped": "landing page not opened: eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T06:54:28Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Amosquito+evolution%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 9165
+      },
+      {
+        "utc": "2026-12-24T06:55:30Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt4gj774jj%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 513
+      },
+      {
+        "utc": "2026-12-24T06:56:32Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aclimate+change%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 831
+      },
+      {
+        "utc": "2026-12-24T06:57:34Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A20%2Ctags%3A%5B%22keyword%3Aclimate+change%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 966
+      }
+    ],
+    "pages": [
+      {
+        "query": "mosquito evolution",
+        "limit": 10,
+        "page": 1,
+        "total": 1,
+        "omitted": 0,
+        "ids": [
+          "4gj774jj"
+        ]
+      },
+      {
+        "query": "climate change",
+        "limit": 10,
+        "page": 1,
+        "total": 404,
+        "omitted": 0,
+        "ids": [
+          "8n3853sc",
+          "8np6k2ph",
+          "213493qt",
+          "9s90549w",
+          "4759k0sj",
+          "3tz7t05d",
+          "4vb980nx",
+          "92b3c5h0",
+          "1r06n541",
+          "0cz5n5kq"
+        ]
+      },
+      {
+        "query": "climate change",
+        "limit": 10,
+        "page": 2,
+        "total": 404,
+        "omitted": 0,
+        "ids": [
+          "6808030m",
+          "6m64n1tz",
+          "91d1k0bk",
+          "3j68t131",
+          "1ts7x7mj",
+          "54b4b0w7",
+          "2zj8z3bq",
+          "8h51p38k",
+          "5vr556wx",
+          "4z83m76q"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "sample": {
+      "id": "4gj774jj",
+      "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission",
+      "url": "https://escholarship.org/uc/item/4gj774jj"
+    },
+    "paging_query": "climate change"
   }
 ]
