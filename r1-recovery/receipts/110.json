@@ -147,5 +147,71 @@
       "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission",
       "url": "https://escholarship.org/uc/item/4gj774jj"
     }
+  },
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": "ucsc_escholarship",
+    "fingerprint": "9fc98055e5d086b3",
+    "commit": "bee2efd5252d38cf3a82742f0024430552652cbb",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T02:32:45Z",
+    "finished_utc": "2026-12-24T02:35:51Z",
+    "stopped": "landing page not opened: eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T02:32:45Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Amosquito+evolution%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 9545
+      },
+      {
+        "utc": "2026-12-24T02:33:47Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt4gj774jj%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 619
+      },
+      {
+        "utc": "2026-12-24T02:34:49Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aclimate+change%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 998
+      },
+      {
+        "utc": "2026-12-24T02:35:51Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aclimate+change%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 888
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "sample": {
+      "id": "4gj774jj",
+      "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission",
+      "url": "https://escholarship.org/uc/item/4gj774jj"
+    },
+    "paging_query": "climate change"
   }
 ]
