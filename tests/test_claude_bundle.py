@@ -142,16 +142,17 @@ class Python(TestCase):
             with self.subTest(path.relative_to(PLUGIN)):
                 ast.parse(path.read_text(encoding="utf-8"), feature_version=(3, 10))
 
-    def test_every_finder_loads_on_the_oldest_supported_python(self):
-        cached = glob.glob(os.environ.get("RUNNER_TOOL_CACHE", "/nowhere") + "/Python/3.10.*/*/bin/python3")
-        python = shutil.which("python3.10") or (cached and cached[0])
-        if not python:
-            self.skipTest("Python 3.10 is not installed here.")
+    def test_every_finder_loads_on_the_oldest_python_here(self):
+        found = [python for minor in range(10, sys.version_info.minor) for python in (
+            shutil.which(f"python3.{minor}"),
+            *glob.glob(os.environ.get("RUNNER_TOOL_CACHE", "/nowhere") + f"/Python/3.{minor}.*/*/bin/python3")) if python]
+        if not found:
+            self.skipTest("There is no older Python here.")
         code = ("import sys; sys.path.insert(0, sys.argv[1]); import find; "
                 "print(len([find.dispatcher(k) for k in [*find.SOURCES, 'r1/duke-university']]))")
-        done = subprocess.run([python, "-I", "-B", "-c", code, str(SCRIPTS)], capture_output=True, text=True, timeout=30)
+        done = subprocess.run([found[0], "-I", "-B", "-c", code, str(SCRIPTS)], capture_output=True, text=True, timeout=30)
         self.assertEqual((done.stdout.strip(), done.stderr), (str(len(CONFIG["sources"]) + 1), ""))
-        self.assertEqual(run({"action": "sources", "query": "cape town"}, python)[0], 0)
+        self.assertEqual(run({"action": "sources", "query": "cape town"}, found[0])[0], 0)
 
 
 class CommandLine(TestCase):

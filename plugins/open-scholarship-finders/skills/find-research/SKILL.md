@@ -71,7 +71,7 @@ OSF projects, registrations and preprints have their own skill, `review-osf-stud
 | `sources` | `query`, `country`, `page`. With no query it lists the named sources | On the device |
 | `search` | `query`, `limit`, `page` | Every source. Repositories in an index give one page of up to 10 |
 | `record` | `id` | Every source |
-| `cite` | `id`, `format`: `apa`, `bibtex`, `ris` or `json` | `zenodo`, `figshare`, `dryad`, `harvard-dataverse`, `mendeley-data`, `pangaea`, `arxiv` and `r1/` keys |
+| `cite` | `id`, `format`: `apa`, `bibtex`, `ris` or, except for `zenodo`, `json` | `zenodo`, `figshare`, `dryad`, `harvard-dataverse`, `mendeley-data`, `pangaea`, `arxiv` and `r1/` keys |
 | `compare` | `first`, `second` | The same sources |
 | `draft` | `id`, `changes` | The same sources. Previews a corrected citation and changes nothing at the source |
 | `brief` | `id` | `zenodo` |
