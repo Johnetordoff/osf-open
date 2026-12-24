@@ -22,7 +22,7 @@ Packages are in [`plugins/r1-repositories`](../plugins/r1-repositories/README.md
 
 ## What is left
 
-1. **Icon approval.** The proposed icons are in [`marketing/finder-logos/svg`](../marketing/finder-logos/svg). John Tordoff approves them under the [logo standard](../marketing/finder-logos/README.md). Add the approved PNGs and hashes there, then run `python3 scripts/r1_repositories.py` and `python3 scripts/openai_marketplace.py`. The second command lists only approved Finders, so none of the 13 is in the OpenAI catalog yet.
+1. **Icon approval: done.** John Tordoff approved the 13 icons on 24 December 2026. All 13 are in the [OpenAI catalog](../.agents/plugins/marketplace.json).
 2. **Hosting.** The packaged servers run on the user's computer, which suits Codex. ChatGPT on the web and mobile needs a hosted HTTPS MCP route. Reuse `indexed()` in `indexes.mjs` or `datacite()` in `datacite.mjs`, with the row's fixed source. Keep the two tools read-only and the `transport()` host limits.
 3. **Release checks.** Complete the [listing](../docs/finders/RELEASE-GATE.md) and [analytics](../analytics/RELEASE_GATE.md) gates, then change the campus from `pending` to `hosted`.
 
