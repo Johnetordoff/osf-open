@@ -86,6 +86,7 @@ function mountGateway(host, {institutions, labels:t, title='', initial='', onSav
     }
     el(info,'h3',selected.name).dir='auto';
     el(info,'div',selected.url,'gw-address').dir='ltr';
+    if(selected.route)el(info,'p',t['route'+selected.route[0].toUpperCase()+selected.route.slice(1)]);
     if(selected.scope==='collection')el(info,'p',t.limited,'gw-muted');
     if(t.heading==='Publishing gateway' && selected.note)el(info,'p',selected.note,'gw-muted');
     if(selected.fees)el(info,'p',t.fee);
