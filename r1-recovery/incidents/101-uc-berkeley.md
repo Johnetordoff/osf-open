@@ -1,6 +1,6 @@
 # 101 · UC Berkeley
 
-**Built, not checked live.** The tool for eScholarship, UC Berkeley is built and passes its offline tests. The live check has not run yet. Search matches an item's own keywords, not its title or text, so it misses items that have none. The project's directory lists Dryad for this university, so the project owner decides whether eScholarship may stand for it.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched eScholarship, UC Berkeley, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none. The project's directory lists Dryad for this university, so the project owner decides whether eScholarship may stand for it.
 
 ## What failed
 
@@ -13,7 +13,7 @@
 
 The project's directory lists Dryad for this university, a service for research data that many universities share. The project had no Berkeley version of its Dryad tool. That waited for a sure way to keep results to Berkeley. On 23 December 2026 we built one, and Dryad refused its first search with HTTP 403. The likely cause is the shared internet address of our test environment: Dryad's [public code](https://github.com/datadryad/dryad-app/blob/517da1f3a1707e84c372a1475217899dcfdba1d1/config/initializers/rack_attack.rb#L67-L128) sends this kind of answer to addresses that it has blocked, whatever the program calls itself. The project's general Dryad Finder passed search and lookup the same day from another address, before our refusal ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `pass dryad complete`) and after it ([run 51465151354](https://github.com/Johnetordoff/osf-open/actions/runs/51465151354), line `pass local-dryad complete`). Both runs as a whole are marked failed because of other repositories, and neither had a filter for a university. Berkeley's own articles and theses are in another place, eScholarship, the repository of the University of California. No request for Berkeley's part of it was on record before 24 December 2026.
 
-Confidence: medium. To confirm: One live search, one lookup and one second page on eScholarship, limited to Berkeley.
+Confidence: medium. Confirmed on 24 December 2026: search, lookup and page 2 worked on eScholarship.
 
 ## Correction
 
@@ -21,7 +21,7 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run one live check, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough, and whether eScholarship may stand for Dryad, which the project's directory lists.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough, and whether eScholarship may stand for Dryad, which the project's directory lists.
 
 ## Live check
 
@@ -29,8 +29,11 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 - **23 December 2026, 22:15:09 UTC, no pass with an earlier tool for Dryad data with a UC Berkeley author.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 - **24 December 2026, 03:18:01 UTC, one request.** To choose test searches, we put ten searches for four campuses into one request to eScholarship. That was too much for one request, and we will not send such a one again. No answer.
 - **24 December 2026, 04:18:08 UTC, one request.** We asked eScholarship for four records by their IDs. All four have the keywords that the new test searches use, and the two for this campus are in Berkeley's part of eScholarship. HTTP 200.
+- **24 December 2026, 04:53:26 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
 
-Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there. On 23 December 2026 the same site answered a search and a lookup for [UC San Francisco](108-uc-san-francisco.md), and refused its item page with HTTP 403.
+Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
+
+To finish it, a person opens [the public page](https://escholarship.org/uc/item/29x334z7) and compares its title with "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 

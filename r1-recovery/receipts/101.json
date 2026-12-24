@@ -126,5 +126,121 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "101",
+    "school": "UC Berkeley",
+    "repository": "eScholarship, UC Berkeley",
+    "finder": "ucb_escholarship",
+    "fingerprint": "2055e282d8357ab2",
+    "commit": "cb6ea83c91b626bef647f738cbeccd036baf62bc",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T04:50:18Z",
+    "finished_utc": "2026-12-24T04:53:26Z",
+    "stopped": "landing page not opened: eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T04:50:18Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucb%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Acrowdsourcing%22%2C%22keyword%3Asmoke%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 9284
+      },
+      {
+        "utc": "2026-12-24T04:51:20Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt29x334z7%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 421
+      },
+      {
+        "utc": "2026-12-24T04:52:22Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucb%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aenvironmental+exposure%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 2194
+      },
+      {
+        "utc": "2026-12-24T04:53:24Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucb%22%29%7Bitems%28first%3A20%2Ctags%3A%5B%22keyword%3Aenvironmental+exposure%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 2362
+      }
+    ],
+    "pages": [
+      {
+        "query": "crowdsourcing, smoke",
+        "limit": 10,
+        "page": 1,
+        "total": 1,
+        "omitted": 0,
+        "ids": [
+          "29x334z7"
+        ]
+      },
+      {
+        "query": "environmental exposure",
+        "limit": 10,
+        "page": 1,
+        "total": 329,
+        "omitted": 0,
+        "ids": [
+          "9cg9z8z2",
+          "6p92p697",
+          "4912x100",
+          "1mp1z40q",
+          "0st7z94s",
+          "1jd2q667",
+          "23q551t1",
+          "9xj171cm",
+          "7v79012h",
+          "6hm7k5mr"
+        ]
+      },
+      {
+        "query": "environmental exposure",
+        "limit": 10,
+        "page": 2,
+        "total": 329,
+        "omitted": 0,
+        "ids": [
+          "07f773tf",
+          "963339jr",
+          "3m01p5s8",
+          "2h2820q9",
+          "0ww171g7",
+          "3r4691xq",
+          "42d0c63w",
+          "14t7g4w5",
+          "9577k8z0",
+          "8wv8j315"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "sample": {
+      "id": "29x334z7",
+      "title": "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California",
+      "url": "https://escholarship.org/uc/item/29x334z7"
+    },
+    "paging_query": "environmental exposure"
   }
 ]
