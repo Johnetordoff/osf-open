@@ -1,8 +1,8 @@
 # Open Scholarship Finders
 
-Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.
+Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-One plugin holds the work of 322 single Finder plugins. If you install it, you do not need those as well.
+This plugin holds the work of all 343 single plugins. If you install it, you do not need those as well.
 
 ## Install
 
@@ -11,7 +11,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
-Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. No account or API key is needed.
+Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
 
 In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
 
@@ -27,14 +27,18 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 > May I reuse a figure from this paper? Show me the license evidence.
 
+> Which U.S. agencies funded this paper, and what else came from the same grant?
+
+> Which open datasets do New York City and Boston have on air quality?
+
 > Compare the outcomes in this OSF registration with the ones the paper reports.
 
 ## What it can do
 
 | Skill | Use it to |
 | --- | --- |
-| `find-research` | Search 35 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
-| `review-osf-study` | Search the Open Science Framework (OSF) and compare a registered plan with the paper |
+| `find-research` | Search 52 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
+| `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and make a report on up to 50 studies |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
 | `check-data-and-code` | Check whether the data and code promised in a paper can be found |
@@ -43,7 +47,8 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 | `link-related-studies` | See which preprints, articles and registrations report the same study |
 | `compare-funders-and-disclosures` | Compare a paper's funders and affiliations with public disclosures |
 | `review-published-paper` | Review the methods, statistics and claims of a published paper |
-| `translate-paper` | Translate a paper that you may translate, or summarize it in another language |
+| `trace-us-funding` | See who funded a paper, what an award produced and which U.S. agencies fund a topic |
+| `translate-paper` | Read an open paper, translate it if its license allows that, and check the numbers in a translation |
 | `find-grants` | Search open U.S. federal grants by topic and closing date |
 | `plan-research-handover` | List the research files that need a backup or a new owner |
 | `prepare-archive-deposit` | Prepare files and metadata for the Internet Archive. You upload them |
@@ -51,6 +56,8 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 | `find-institute-data` | Find records from Biogen, the Broad Institute, Dana-Farber and four more institutes |
 | `find-court-sources` | Find the official source for a U.S. court's opinions |
 | `find-slavery-records` | Compare public records of slavery in the United States |
+
+The plan comparison and the report come from [Study Ledger](https://study-ledger-research.pages.dev/), which is also an app of its own.
 
 ## Sites it contacts
 
@@ -62,7 +69,7 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.figshare.com` | Figshare |
 | `datadryad.org` | Dryad |
 | `api.datacite.org` | arXiv, Mendeley Data, PANGAEA, U.S. universities, Smithsonian, USDA, the Francis Crick Institute, Janelia, and dataset checks |
-| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet and thousands of university repositories |
+| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet, U.S. research, thousands of university repositories, funders, awards and papers to translate |
 | `api.openaire.eu` | Thousands more repositories, most of them in Europe |
 | `api.osf.io` | OSF projects, registrations and preprints |
 | `api.crossref.org` | Retractions, licenses, replications, null results, related studies and funders |
@@ -82,14 +89,23 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.bls.gov` | Bureau of Labor Statistics |
 | `clinicaltrials.gov` | GSK and Regeneron trials |
 | `eutils.ncbi.nlm.nih.gov` | Wistar datasets in GEO |
-| `www.ebi.ac.uk` | Articles by Monell authors |
+| `www.ebi.ac.uk` | Articles by Monell authors and about Project GENIE |
+| `pmc-oa-opendata.s3.amazonaws.com` | Full text of open articles, from the National Library of Medicine's PMC Article Datasets |
 | `www.cbioportal.org` | Memorial Sloan Kettering studies |
+| `api.us.socrata.com` | Open data of New York City, New York State, New Jersey, Connecticut, Delaware and Cambridge, Massachusetts |
+| `data.boston.gov` | Analyze Boston |
+| `gis.data.mass.gov` | MassGIS |
+| `opendataphilly.org` | OpenDataPhilly |
+| `arcgis.dvrpc.org` | Traffic counts in the Philadelphia region |
+| `api.gbif.org` | Specimens at Harvard, the New York Botanical Garden and the Academy of Natural Sciences |
+| `gnomad.broadinstitute.org` | gnomAD genes |
 
-`find-institute-data` and `translate-paper` have no script. Claude uses its own web search there.
+`find-institute-data` has no script. Claude uses its own web search there.
 
 ## Limits
 
 - Results are public metadata. The plugin does not download datasets or prove what a paper found.
+- Funding comes from what papers and award lists say. If they name no funder, the funding is unknown.
 - The indexes hold part of each repository, so an empty result does not mean that nothing exists. University results include only records that name the university by its ROR ID, and many do not.
 - A missing license is not permission to reuse. License evidence is not legal advice, and trial listings are not medical advice.
 - Some sites limit how many lookups they accept in a day. The plugin then stops and says when to try again.
@@ -101,29 +117,28 @@ The scripts send a request only to the site that holds the records you ask for.
 | --- | --- |
 | The site could not be reached | In Claude chat or Cowork, allow that site under Settings > Capabilities, then ask again |
 | Python 3.10 or newer is needed | Update Python on your computer |
+| Node.js 22 or newer is needed | Update Node.js, or ask for the comparison without a report file |
 | Requests are limited | Wait for the time that Claude gives, or use another source |
 | A source key is not known | Ask Claude to look up the repository by the name of its university |
 
 If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
-## Not included
+## Where the lists come from
 
-These run only through a hosted service or a separate app, so they are still single plugins in [the same marketplace](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/CLAUDE-EDITIONS.md): 10 for city, state and regional open data, 4 for museum and herbarium specimens, gnomAD, Project GENIE, American Research, U.S. Government Funded Research, the hosted Scientific Paper Translator and the two Study Ledger plugins.
-
-## Where the repository list comes from
-
-The list of repositories was compiled in December 2026 from these sources:
+The lists of repositories and funders were compiled in December 2026 from these sources:
 
 - [OpenAlex](https://openalex.org/), CC0.
 - P. Manghi et al., [OpenAIRE Graph v12.0.0](https://doi.org/10.5281/zenodo.23496168), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Limited to institutional and data repositories, with some names shortened.
 - [Research Organization Registry (ROR) v2.17](https://doi.org/10.5281/zenodo.25205091), CC0.
+- The [Open Funder Registry](https://www.crossref.org/documentation/funder-registry/), CC0, for the U.S. public agencies. Some names were made clearer.
+- [re3data.org](https://www.re3data.org/), CC0, for the data repositories with a U.S. funder.
 - The public lists of [Dataverse](https://dataverse.org/installations/), [DSpace](https://dspace.org/registry/) and [APIs.io](https://apis.io/), and pages of the institutions.
 
 The MIT license covers the code. Each source's own terms still apply to its data.
 
 ## Privacy
 
-Your search words and record IDs go to the site you search. The scripts save nothing and send nothing to the plugin's author. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the site you search. The scripts save nothing, except a report file that you ask for, and send nothing to the plugin's author. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 

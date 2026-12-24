@@ -49,6 +49,7 @@ def call(params):
     validate_arguments(spec["inputSchema"], args)
     functions = {
         "osf_search": osf_api.search,
+        "osf_compare": osf_api.compare,
         "osf_fetch": osf_api.fetch,
         "osf_files": osf_api.files,
         "osf_contributors": osf_api.contributors,
@@ -100,6 +101,12 @@ def dispatch(raw):
             return error(rid, -32603, "Could not process this record")
     else:
         return error(rid, -32601, "Method not found")
+    meta = params.get("_meta")
+    if (isinstance(meta, dict) and meta.get("io.modelcontextprotocol/protocolVersion") == "2026-07-28"
+            and method in ("tools/list", "tools/call")):
+        result["resultType"] = "complete"
+        if method == "tools/list":
+            result.update(ttlMs=0, cacheScope="private")
     return {"jsonrpc": "2.0", "id": rid, "result": result}
 
 

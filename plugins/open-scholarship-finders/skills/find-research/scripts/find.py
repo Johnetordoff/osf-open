@@ -25,6 +25,7 @@ from pathlib import Path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # python3 -I leaves this folder out.
+import bundle_text  # noqa: E402,F401
 import finder_core  # noqa: E402
 from affiliation import affiliation_provider  # noqa: E402
 from lookup import lookup_options  # noqa: E402
@@ -182,9 +183,8 @@ def dispatcher(key):
         return module.dispatch
     if hasattr(module, "OPTIONS"):
         return finder_core.dispatcher(module.OPTIONS)
-    options = (finder_core.repository_options(module.PROVIDER) if kind in CITING
-               else lookup_options(module.PROVIDER, "1"))
-    return finder_core.dispatcher(options)
+    provider = module.PROVIDERS[source["key"]] if hasattr(module, "PROVIDERS") else module.PROVIDER
+    return finder_core.dispatcher(finder_core.repository_options(provider) if kind in CITING else lookup_options(provider, "1"))
 
 
 def note_limits(module, limited):

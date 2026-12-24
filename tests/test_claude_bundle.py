@@ -32,7 +32,12 @@ IDS = {"zenodo": "7029064", "figshare": "35472640", "dryad": "10.5061/dryad.x1",
        "noaa": "8443970", "blm": "recreation", "bls": "survey:CE", "yale-dataverse": "10.60600/YU/HZ2OY5",
        "ucla-dataverse": "10.25346/S6/ABC123", "northwestern-prism": "abcde-12345", "chop-dataverse": "10.7910/DVN/ABC123",
        "gsk": "NCT01234567", "regeneron": "NCT01234567", "monell": "12345678", "msk-cbioportal": "demo_study_2020",
-       "wistar": "GSE12345", "crick": "10.25418/crick.35367037.v1", "janelia": "10.25378/janelia.23712957.v1"}
+       "wistar": "GSE12345", "crick": "10.25418/crick.35367037.v1", "janelia": "10.25378/janelia.23712957.v1",
+       "us-research": "W2302501749", "genie": "12345678", "gnomad": "ENSG00000012048", "analyze-boston": "demo-dataset",
+       "massgis": "d61fe64bd5824eb3a678294e419a2597", "open-data-philly": "demo-dataset", "dvrpc": "187163",
+       **dict.fromkeys(("ans-malacology", "harvard-mcz", "harvard-herbaria", "nybg-herbarium"), "865016301"),
+       **dict.fromkeys(("nyc-open-data", "open-new-york", "new-jersey-open-data", "connecticut-open-data", "delaware-open-data",
+                        "cambridge-open-data"), "abcd-1234")}
 
 
 class Reply(io.BytesIO):
@@ -64,7 +69,7 @@ class Package(TestCase):
         for item in CONFIG["skills"]:
             places += [Path(item["from"]).parts[2], *item.get("covers", ())]
         known = claude_bundle.sources(CONFIG)
-        places += ["finder-for-" + s["key"] for s in known["sources"]]
+        places += [s.get("plugin", "finder-for-" + s["key"]) for s in CONFIG["sources"]]
         places += [name for s in CONFIG["sources"] for name in s.get("wider", ())]
         places += known["aliases"]
         homepages = {path.parts[-3]: json.loads(path.read_text(encoding="utf-8"))["homepage"]
@@ -74,11 +79,11 @@ class Package(TestCase):
         others = [p["name"] for p in market if p["name"] != CONFIG["name"]]
         self.assertEqual(sorted([*places, *homepages]), sorted(others))
         count = len(others) - left_out
-        self.assertIn(f"holds the work of {count} single Finder plugins", self.readme())
+        self.assertIn(f"holds the work of all {count} single plugins", self.readme())
         guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
-        self.assertIn(f"holds the work of {count} of the single plugins", guide)
+        self.assertIn(f"holds the work of all {count} single plugins", guide)
         self.assertIn(f"/{CONFIG['name']}/README.md) | {CONFIG['description']} |", guide)
-        self.assertIn(f"puts {count} of the single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
+        self.assertIn(f"puts all {count} single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
 
     def readme(self):
         return (PLUGIN / "README.md").read_text(encoding="utf-8")
@@ -178,7 +183,7 @@ class CommandLine(TestCase):
                 self.assertIn(message, result["error"])
 
 
-class Requests(TestCase):
+class Offline(TestCase):
     """Load find.py afresh for each test. A substitute answers in place of every site."""
 
     def setUp(self):
@@ -212,6 +217,8 @@ class Requests(TestCase):
         self.sent.clear()
         return asyncio.run(self.find.answer(list(requests)))
 
+
+class Requests(Offline):
     def test_each_action_reaches_only_the_site_named_for_its_source(self):
         extra = {"cite": {"format": "bibtex"}, "draft": {"changes": {"title": "A new title"}}, "search": {"limit": 7},
                  "verify": {"name": "data.csv", "sha256": "0" * 64}}

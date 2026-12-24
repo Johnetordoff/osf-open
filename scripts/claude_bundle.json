@@ -1,8 +1,8 @@
 {
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
-  "version": "0.1.0",
-  "description": "Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.",
+  "version": "0.2.0",
+  "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
   "keywords": [
     "research data",
     "datasets",
@@ -13,6 +13,9 @@
     "retractions",
     "reuse rights",
     "replication",
+    "research funding",
+    "open data",
+    "translation",
     "open science",
     "Zenodo",
     "arXiv",
@@ -288,6 +291,143 @@
       "name": "Rockefeller University Digital Commons",
       "holds": "Theses, articles and data",
       "repository": "S4377196535"
+    },
+    {
+      "key": "us-research",
+      "name": "U.S. research",
+      "holds": "Papers, datasets and theses with an author at a U.S. institution and an open copy in a repository",
+      "id": "DOI or OpenAlex ID",
+      "finder": "us_research",
+      "host": "api.openalex.org",
+      "plugin": "american-research"
+    },
+    {
+      "key": "genie",
+      "name": "AACR Project GENIE",
+      "holds": "PubMed articles that name this cancer genomics project",
+      "id": "PubMed ID",
+      "finder": "genie",
+      "host": "www.ebi.ac.uk"
+    },
+    {
+      "key": "gnomad",
+      "name": "gnomAD",
+      "holds": "Reference records of human genes on GRCh38, without variants",
+      "id": "gene symbol or Ensembl gene ID",
+      "finder": "gnomad",
+      "host": "gnomad.broadinstitute.org"
+    },
+    {
+      "key": "ans-malacology",
+      "name": "Academy of Natural Sciences Malacology",
+      "holds": "Mollusk specimens from the academy in Philadelphia",
+      "id": "GBIF occurrence number",
+      "finder": "specimens",
+      "host": "api.gbif.org"
+    },
+    {
+      "key": "harvard-mcz",
+      "name": "Harvard Museum of Comparative Zoology",
+      "holds": "Animal specimens",
+      "id": "GBIF occurrence number",
+      "finder": "specimens",
+      "host": "api.gbif.org"
+    },
+    {
+      "key": "harvard-herbaria",
+      "name": "Harvard University Herbaria",
+      "holds": "Plant and fungus specimens",
+      "id": "GBIF occurrence number",
+      "finder": "specimens",
+      "host": "api.gbif.org"
+    },
+    {
+      "key": "nybg-herbarium",
+      "name": "New York Botanical Garden Herbarium",
+      "holds": "Plant and fungus specimens",
+      "id": "GBIF occurrence number",
+      "finder": "specimens",
+      "host": "api.gbif.org"
+    },
+    {
+      "key": "nyc-open-data",
+      "name": "NYC Open Data",
+      "holds": "New York City datasets",
+      "id": "dataset ID, such as c3uy-2p5r",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "open-new-york",
+      "name": "Open New York State",
+      "holds": "New York State datasets",
+      "id": "dataset ID, such as 9uuk-x7vh",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "new-jersey-open-data",
+      "name": "New Jersey Open Data",
+      "holds": "New Jersey datasets",
+      "id": "dataset ID, such as k9xb-zgh4",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "connecticut-open-data",
+      "name": "Connecticut Open Data",
+      "holds": "Connecticut datasets",
+      "id": "dataset ID, such as a2dg-ei3x",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "delaware-open-data",
+      "name": "Delaware Open Data",
+      "holds": "Delaware datasets",
+      "id": "dataset ID, such as uf6s-32ap",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "cambridge-open-data",
+      "name": "Cambridge Open Data",
+      "holds": "Datasets of Cambridge, Massachusetts",
+      "id": "dataset ID, such as vj95-me7d",
+      "finder": "open_data",
+      "host": "api.us.socrata.com"
+    },
+    {
+      "key": "analyze-boston",
+      "name": "Analyze Boston",
+      "holds": "City of Boston datasets",
+      "id": "dataset ID or the short name in its link",
+      "finder": "open_data",
+      "host": "data.boston.gov"
+    },
+    {
+      "key": "massgis",
+      "name": "MassGIS Data Hub",
+      "holds": "Massachusetts map layers and other geographic data",
+      "id": "32-character item ID",
+      "finder": "open_data",
+      "host": "gis.data.mass.gov"
+    },
+    {
+      "key": "open-data-philly",
+      "name": "OpenDataPhilly",
+      "holds": "Datasets about Philadelphia and its region",
+      "id": "short name in the dataset's link",
+      "finder": "open_data",
+      "host": "opendataphilly.org"
+    },
+    {
+      "key": "dvrpc",
+      "name": "DVRPC traffic counts",
+      "holds": "Traffic counts in the Philadelphia region, by road, route, municipality or county",
+      "id": "record number",
+      "finder": "open_data",
+      "host": "arcgis.dvrpc.org"
     }
   ],
   "repositories": {
@@ -419,60 +559,19 @@
     "review-osf-study": [
       "osf-open",
       "finder-for-osf-preprints",
-      "finder-for-osf-registrations"
+      "finder-for-osf-registrations",
+      "study-ledger",
+      "study-ledger-review"
     ],
     "translate-paper": [
       "scientific-paper-translator-es",
       "scientific-paper-translator-bn",
-      "scientific-paper-translator-sw"
+      "scientific-paper-translator-sw",
+      "scientific-paper-translator"
+    ],
+    "trace-us-funding": [
+      "us-government-funded-research"
     ]
   },
-  "leftOut": [
-    {
-      "why": "Hosted only. City, state and regional open data.",
-      "plugins": [
-        "finder-for-analyze-boston",
-        "finder-for-cambridge-open-data",
-        "finder-for-connecticut-open-data",
-        "finder-for-delaware-open-data",
-        "finder-for-dvrpc",
-        "finder-for-massgis",
-        "finder-for-new-jersey-open-data",
-        "finder-for-nyc-open-data",
-        "finder-for-open-data-philly",
-        "finder-for-open-new-york"
-      ]
-    },
-    {
-      "why": "Hosted only. Museum and herbarium specimens in GBIF.",
-      "plugins": [
-        "finder-for-ans-malacology",
-        "finder-for-harvard-herbaria",
-        "finder-for-harvard-mcz",
-        "finder-for-nybg-herbarium"
-      ]
-    },
-    {
-      "why": "Hosted only. Genomics references.",
-      "plugins": [
-        "finder-for-genie",
-        "finder-for-gnomad"
-      ]
-    },
-    {
-      "why": "Hosted only. Research services in six languages.",
-      "plugins": [
-        "american-research",
-        "us-government-funded-research",
-        "scientific-paper-translator"
-      ]
-    },
-    {
-      "why": "A separate app and its hosted service.",
-      "plugins": [
-        "study-ledger",
-        "study-ledger-review"
-      ]
-    }
-  ]
+  "leftOut": []
 }
