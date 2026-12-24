@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finder-for-zenodo": {
+      "type": "http",
+      "url": "https://zenodo-finder.johnetordoff.chatgpt.site/mcp"
+    }
+  }
+}
