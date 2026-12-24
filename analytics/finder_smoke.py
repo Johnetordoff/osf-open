@@ -407,7 +407,8 @@ def catalog():
                 entry, *args = c["stdio"]
                 require((not args and re.fullmatch(
                     "(plugins(/claude)?|institutional-finders)/finder-for-[a-z0-9-]+/runtime.py", entry))
-                    or (entry == "addons/science-finders/finder.py" and args == [key.removeprefix("local-")]),
+                    or (entry in ("addons/science-finders/finder.py", "analytics/bundle_source.py")
+                        and args == [key.removeprefix("local-")]),
                     "bad_stdio")
             by_key[key] = dict(c, group=group)
     return by_key

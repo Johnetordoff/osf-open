@@ -7,9 +7,9 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-arxiv@osf-open-plugins
 ```
 
-## One plugin for most of them
+## One plugin for all of them
 
-Open Scholarship Finders holds the work of 322 of the single plugins, the R1 university Finders included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below, apart from the hosted ones that its README lists as not included.
+Open Scholarship Finders holds the work of all 343 single plugins, the R1 university Finders and Study Ledger included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below.
 
 ```sh
 claude plugin install open-scholarship-finders@osf-open-plugins
@@ -17,7 +17,7 @@ claude plugin install open-scholarship-finders@osf-open-plugins
 
 | Plugin | What it does |
 | --- | --- |
-| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only. |
+| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only. |
 
 ## Preprints, articles and registrations
 

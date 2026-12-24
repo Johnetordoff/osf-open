@@ -1,7 +1,11 @@
 """Small, unauthenticated read-only client for https://developer.osf.io/."""
 
+from datetime import date
+from email.utils import parsedate_to_datetime
 import json
+import math
 import re
+import time
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -11,6 +15,7 @@ _BASE = "https://api.osf.io/v2/"
 _ENDPOINTS = {"project": "nodes", "registration": "registrations", "preprint": "preprints"}
 _REGISTRATION_DOI = r"10\.17605/osf\.io/([a-z0-9]{5,12})/?"
 _MAX_BYTES = 4 * 1024 * 1024
+_MAX_RETRY_SECONDS = 2
 # Also enforced by the standalone public transport, which ships separately.
 _PRIVATE_QUERY = re.compile(
     r"https?://|\S+@\S+\.\S+|\bbearer\s+|"
@@ -41,13 +46,50 @@ class _NoRedirect(HTTPRedirectHandler):
 _http = build_opener(_NoRedirect())
 
 
+def _retry_seconds(value):
+    """Accept a bounded delta or a standard HTTP date. Ignore unknown signals."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if re.fullmatch(r"[0-9]{1,9}", value):
+        return max(1, int(value))
+    if re.fullmatch(r"[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT", value):
+        try:
+            return max(1, math.ceil(parsedate_to_datetime(value).timestamp() - time.time()))
+        except (ValueError, OverflowError, OSError):
+            pass
+    return None
+
+
+def _open_get(req):
+    """Retry a rate-limited public GET at most once within its original timeout."""
+    timeout = 10
+    deadline = time.monotonic() + timeout
+    for attempt in range(2):
+        try:
+            return _http.open(req, timeout=timeout)
+        except HTTPError as exc:
+            if exc.code != 429:
+                raise
+            exc.close()
+            delay = _retry_seconds((exc.headers or {}).get("Retry-After"))
+            if (attempt or delay is None or delay > _MAX_RETRY_SECONDS
+                    or delay >= deadline - time.monotonic()):
+                when = f"in {delay} seconds" if delay else "later"
+                raise OSFError(f"OSF rate limit reached. Please try again {when}.") from None
+            time.sleep(delay)
+            timeout = deadline - time.monotonic()
+            if timeout <= 0:
+                raise OSFError("OSF rate limit reached. Please try again later.") from None
+
+
 def _read(path):
     req = Request(_BASE + path, headers={
         "Accept": "application/vnd.api+json",
-        "User-Agent": "osf-open/0.3 (+https://github.com/Johnetordoff/osf-open)",
+        "User-Agent": "osf-open/0.3.2 (+https://github.com/Johnetordoff/osf-open)",
     })
     try:
-        with _http.open(req, timeout=10) as response:
+        with _open_get(req) as response:
             body = response.read(_MAX_BYTES + 1)
         if len(body) > _MAX_BYTES:
             raise OSFError("OSF response too large. Try fewer results.")
@@ -59,8 +101,6 @@ def _read(path):
         exc.close()
         if exc.code in (401, 403, 404, 410):
             raise OSFError("Public OSF record unavailable.") from None
-        if exc.code == 429:
-            raise OSFError("OSF rate limit reached. Please try again later.") from None
         raise OSFError(f"OSF returned HTTP {exc.code}.") from None
     except (OSError, HTTPException):
         raise OSFError("Unable to reach OSF. Please try again later.") from None
@@ -113,6 +153,13 @@ def _link(value):
         return False
 
 
+def _prereg_link(value):
+    """Match the public client's OSF DOI normalization without following the link."""
+    if isinstance(value, str) and re.fullmatch(_REGISTRATION_DOI, value, re.ASCII | re.I):
+        return "https://doi.org/" + value
+    return value
+
+
 def _record(item, kind, *, detail):
     if not isinstance(item, dict) or item.get("type") != _ENDPOINTS[kind]:
         raise OSFError("Unexpected OSF record type.")
@@ -152,7 +199,10 @@ def _record(item, kind, *, detail):
         for key in ("data_links", "prereg_links"):
             values = attrs.get(key)
             if isinstance(values, list):
-                result[key] = [v for v in values[:10] if _link(v)]
+                candidates = values[:10]
+                if key == "prereg_links":
+                    candidates = [_prereg_link(v) for v in candidates]
+                result[key] = [v for v in candidates if _link(v)]
                 truncated |= len(result[key]) < len(values)
         answers = attrs.get("registration_responses")
         if isinstance(answers, dict):
@@ -166,10 +216,10 @@ def _record(item, kind, *, detail):
                 # File attachments and nested metadata are out of scope.
                 if isinstance(value, list) and all(isinstance(x, str) for x in value):
                     value = "\n".join(value)
-                if not isinstance(value, str) or len(key) > 128 or len(key) >= remaining:
+                if not isinstance(value, str) or len(key) > 128:
                     truncated = True
                     continue
-                excerpt = value[:min(remaining - len(key), 2000)]
+                excerpt = value[:min(remaining, 2000)]
                 selected[key] = excerpt
                 remaining -= len(key) + len(excerpt)
                 truncated |= len(excerpt) < len(value)
@@ -213,7 +263,6 @@ def _list(path, page, limit, convert):
     if not isinstance(data, list):
         raise OSFError("Expected a list of OSF records.")
     links = _mapping(payload.get("links"))
-    # OSF moved pagination metadata out of links in API 2.1.
     total = _count(_nested(payload, "meta", "total"))
     if total is None:
         total = _count(_nested(links, "meta", "total"))
@@ -229,14 +278,7 @@ def _list(path, page, limit, convert):
     }
 
 
-# Only the fields consumed by a registration search result. A detail fetch still
-# requests the complete registration and bounds the excerpts as before.
-_REGISTRATION_FIELDS = ("title,public,description,date_modified,withdrawn,embargoed,"
-                        "date_withdrawn,date_registered,registration_supplement,"
-                        "article_doi,doi,date_published")
-
-
-def search(kind, query, limit=5, page=1, *, compact=False):
+def search(kind, query, limit=5, page=1):
     """Search public titles by case-insensitive substring, returning one page."""
     endpoint = _endpoint(kind)
     if not isinstance(query, str):
@@ -246,12 +288,7 @@ def search(kind, query, limit=5, page=1, *, compact=False):
         raise OSFError("Enter 1 to 200 printable characters.")
     if _PRIVATE_QUERY.search(query):
         raise OSFError("Use public title keywords only. Omit URLs, email addresses and credentials.")
-    fields = {"filter[title][icontains]": query, **_page_params(limit, page)}
-    if type(compact) is not bool or (compact and kind != "registration"):
-        raise OSFError("Compact mode is available for registration searches only.")
-    if compact:
-        fields["fields[registrations]"] = _REGISTRATION_FIELDS
-    params = urlencode(fields)
+    params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
 
     malformed = False
 
@@ -285,9 +322,9 @@ def fetch(kind, identifier):
     return record
 
 
-def _related(parent, relation, params, page, limit, convert):
-    """Use a freshly fetched public parent, including the resolved preprint version."""
-    kind = parent["kind"]
+def _related(kind, identifier, relation, params, page, limit, convert):
+    # Resolve unversioned preprints and verify the public parent before listing.
+    parent = fetch(kind, identifier)
     if parent["withdrawn"]:
         raise OSFError("Listings are unavailable for withdrawn records.")
     path = f"{_endpoint(kind)}/{parent['id']}/{relation}/?{urlencode(params)}"
@@ -330,7 +367,7 @@ def files(kind, identifier, limit=10, page=1, folder_id=None):
         if not isinstance(folder_id, str) or not re.fullmatch(r"[0-9a-f]{24}", folder_id):
             raise OSFError("Use a folder ID returned by osf_files.")
         relation += "/" + folder_id
-    return _related(fetch(kind, identifier), relation, params, page, limit, _file)
+    return _related(kind, identifier, relation, params, page, limit, _file)
 
 
 def _contributor(row, _parent_id):
@@ -358,20 +395,77 @@ def _contributor(row, _parent_id):
 def contributors(kind, identifier, limit=10, page=1):
     """List public names and citation credit, excluding unrelated profile details."""
     params = {"embed": "users", **_page_params(limit, page)}
-    return _related(fetch(kind, identifier), "contributors", params, page, limit, _contributor)
+    return _related(kind, identifier, "contributors", params, page, limit, _contributor)
 
 
-def study(kind, identifier, limit=3):
-    """Read a record and first pages of contributors and root files in three GETs.
+def _calendar_day(value):
+    """Compare just the calendar portion published by OSF, without inferring a zone."""
+    if isinstance(value, str) and re.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}(T|$)", value):
+        try:
+            return date.fromisoformat(value[:10])
+        except ValueError:
+            pass
+    return None
 
-    Share a single parent check within this call. If either listing fails,
-    raise OSFError instead of presenting an incomplete study as complete.
-    """
-    params = _page_params(limit, 1)
-    parent = fetch(kind, identifier)
+
+def compare_records(plan, paper):
+    """A link and date audit of two already-validated public record snapshots."""
+    def cite(record):
+        keys = ("id", "kind", "title", "url", "api_url", "doi", "preprint_doi",
+                "article_doi", "date_registered", "date_published", "truncated", "withdrawn")
+        return {k: record[k] for k in keys if k in record}
+
+    withdrawn = plan["withdrawn"] or paper["withdrawn"]
+    matched = None
+    for link in paper.get("prereg_links", []) if not withdrawn else ():
+        try:
+            if _identifier("registration", link) == plan["id"].lower():
+                matched = link
+                break
+        except OSFError:
+            continue  # Never follow an outside link, even if a title or ID matches.
+    start = _calendar_day(plan.get("date_registered"))
+    end = _calendar_day(paper.get("date_published"))
+    gaps = []
+    if withdrawn:
+        gaps.append("Withdrawn record. Do not draw study conclusions.")
+    elif not matched:
+        gaps.append("No matching public preregistration link found. Confirm study identity; date order is not interpretable as a registration/publication chronology.")
+    if plan["truncated"] or paper["truncated"]:
+        gaps.append("Some source fields were omitted or shortened.")
+    if not start or not end:
+        gaps.append("Registration or publication date unavailable.")
+    answers = {} if withdrawn else plan.get("registration_responses", {})
+    fields = [key for key, value in answers.items() if value.strip()]
+    if not fields:
+        gaps.append("No readable registration answers available.")
+    if not paper.get("description", "").strip() or withdrawn:
+        gaps.append("No usable preprint summary available.")
+    days = (end - start).days if start and end and matched and not withdrawn else None
+    chronology_status = ("withdrawn" if withdrawn else
+                         "unconfirmed_study_identity" if not matched else
+                         "dates_unavailable" if days is None else
+                         "registration_before_publication" if days > 0 else
+                         "registration_after_publication" if days < 0 else "same_calendar_day")
+    if days is not None and days < 0:
+        gaps.append("The preprint posting date precedes registration; do not infer prospective preregistration.")
+    if days == 0:
+        gaps.append("Same calendar day does not establish temporal ordering.")
     return {
-        "record": parent,
-        "contributors": _related(parent, "contributors", {"embed": "users", **params},
-                                 1, limit, _contributor),
-        "files": _related(parent, "files/osfstorage", params, 1, limit, _file),
+        "registration": cite(plan), "preprint": cite(paper),
+        "link_status": "withdrawn" if withdrawn else "explicit" if matched else "unconfirmed",
+        "matching_prereg_link": matched,
+        "chronology_status": chronology_status,
+        "publication_minus_registration_days": days,
+        "registration_fields": fields, "evidence_gaps": gaps,
+        "scope": "Calendar posting dates and explicit links only. A date gap is shown only for an explicit matching registration link. "
+                 "Even registration before publication does not establish preregistration before data collection or adherence; check the full methods and outcomes.",
     }
+
+
+def compare(registration, preprint):
+    """Validate both identifiers before either lookup."""
+    registration = _identifier("registration", registration)
+    preprint = _identifier("preprint", preprint)
+    return compare_records(fetch("registration", registration), fetch("preprint", preprint))
+

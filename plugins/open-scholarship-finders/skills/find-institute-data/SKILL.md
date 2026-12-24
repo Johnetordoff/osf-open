@@ -1,6 +1,6 @@
 ---
 name: find-institute-data
-description: "Use when the user wants Biogen clinical trials, DepMap releases, Single Cell Portal studies, or GEO datasets from Boston Children's Hospital, Dana-Farber, the Whitehead Institute or the New York Genome Center, or wants one of their record IDs checked."
+description: "Use when the user wants Biogen clinical trials, DepMap releases, Single Cell Portal studies, Project GENIE releases, or GEO datasets from Boston Children's Hospital, Dana-Farber, the Whitehead Institute or the New York Genome Center, or wants one of their record IDs checked."
 ---
 
 # Find institute data
@@ -12,6 +12,7 @@ These catalogs have no script here. Use web search and page reading on the offic
 | Biogen clinical research | [Biogen Trial Transparency](https://biogentrialtransparency.com/data-sharing) and [ClinicalTrials.gov](https://clinicaltrials.gov/) | The NCT number matches and Biogen is the lead sponsor. [Vivli](https://vivli.org/ourmember/biogen/) takes applications for patient-level data, which is not open. |
 | Broad Institute DepMap | [DepMap portal](https://depmap.org/portal/) | The release name, dataset name and version appear on the portal's own page. A release version does not identify a cohort. |
 | Broad Institute Single Cell Portal | [Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/) | The SCP accession and title appear on the study's own page. The portal also hosts work from outside Broad, so check who did the study. |
+| AACR Project GENIE releases | [GENIE data page](https://aacrprojectgenie.org/data/) | The release name and version appear on the project's own page. Patient-level data has its own access terms. For articles, use the `find-research` skill with the source `genie`. |
 | Boston Children's Hospital in GEO | [GEO DataSets](https://www.ncbi.nlm.nih.gov/gds/) | The accession page names Boston Children's Hospital as the submitter. |
 | Dana-Farber Cancer Institute in GEO | [GEO DataSets](https://www.ncbi.nlm.nih.gov/gds/) | The accession page names Dana-Farber Cancer Institute as the submitter. A different hyphen is fine. |
 | Whitehead Institute in GEO | [GEO DataSets](https://www.ncbi.nlm.nih.gov/gds/) | The accession page names the Whitehead Institute as the submitter. A mention elsewhere is not enough. |

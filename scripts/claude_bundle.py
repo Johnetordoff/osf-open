@@ -1,4 +1,4 @@
-"""Build Open Scholarship Finders, one Claude plugin that holds the Finders which need no hosted service.
+"""Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
 
 It ships skills and no server: a local server does not run in Claude chat, and 343 plugins would load too
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
@@ -21,12 +21,17 @@ CONFIG = ROOT / "scripts/claude_bundle.json"
 OUTPUT = ROOT / "plugins/open-scholarship-finders"
 RESEARCH = "skills/find-research/"
 OSF = "skills/review-osf-study/"
+FUNDING = "skills/trace-us-funding/"
 REPO = "https://github.com/Johnetordoff/osf-open"
 # Anthropic's directory holds a plugin for review when a text file passes 256 KiB.
 MAXIMUM = 240_000
 WRITTEN = (".claude-plugin/icon.png", "README.md", RESEARCH + "SKILL.md", RESEARCH + "scripts/find.py",
-           RESEARCH + "scripts/finders/arxiv.py",
-           "skills/find-institute-data/SKILL.md", OSF + "SKILL.md", "skills/translate-paper/SKILL.md")
+           RESEARCH + "scripts/bundle_text.py",
+           *(f"{RESEARCH}scripts/finders/{name}.py" for name in (
+               "arxiv", "genie", "gnomad", "open_data", "specimens", "us_research")),
+           "skills/find-institute-data/SKILL.md", OSF + "SKILL.md", "skills/translate-paper/SKILL.md",
+           "skills/translate-paper/scripts/paper.py", FUNDING + "SKILL.md", FUNDING + "scripts/funding.py", FUNDING + "scripts/web.py",
+           *(f"{FUNDING}data/{name}.json" for name in ("agencies", "portals", "repositories")))
 MODULES = ("finder_core.py", "finder_text.py", "affiliation.py", "clinicaltrials.py", "lookup.py")
 FINDERS = {name.replace("-", "_"): ROOT / f"plugins/finder-for-{name}/runtime.py" for name in (
     "figshare", "dryad", "harvard-dataverse", "mendeley-data", "pangaea", "zenodo", "internet-archive",
@@ -141,7 +146,8 @@ def hosts(config):
     checks = {h for item in config["skills"]
               for h in json.loads((ROOT / item["from"]).parents[1].joinpath(".claude-plugin/plugin.json").read_text())
               .get("network", {}).get("hosts", ())}
-    return sorted(named | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io"})
+    return sorted(named | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io",
+                                   "pmc-oa-opendata.s3.amazonaws.com"})
 
 
 def manifest(config):
@@ -155,7 +161,7 @@ def manifest(config):
 
 def sources(config):
     """What find.py reads: named sources, the universities, and the single plugins' names for a repository."""
-    named = [{k: v for k, v in s.items() if k != "wider"} for s in config["sources"]]
+    named = [{k: v for k, v in s.items() if k not in ("wider", "plugin")} for s in config["sources"]]
     universities = [[r["slug"].removeprefix("finder-for-"), r["name"], r["rors"]] for r in CAMPUSES()]
     aliases = {**{name: row["id"] for name, row in singles().items()}, **config["repositories"]}
     return {"sources": named, "aliases": dict(sorted(aliases.items())), "universities": universities}
@@ -173,15 +179,20 @@ def generate():
     files |= {RESEARCH + "data/" + name: data for name, data in split(repositories()).items()}
     known = sources(config)
     files[RESEARCH + "data/sources.json"] = (json.dumps(known, ensure_ascii=False, indent=1) + "\n").encode()
-    osf = ROOT / "plugins/osf-open/skills/review-study/scripts"
-    files |= {f"{OSF}scripts/{name}": (osf / name).read_bytes() for name in ("osf.py", "osf_api.py", "server.py", "tools.json")}
-    version = json.loads((osf / "plugin.json").read_text(encoding="utf-8"))["version"]
-    files[OSF + "scripts/plugin.json"] = encode({"name": "osf-open", "version": version})
+    # Study Ledger's code is the newer one. OSF Open adds the script that a skill can run.
+    files[OSF + "scripts/osf.py"] = (ROOT / "plugins/osf-open/skills/review-study/scripts/osf.py").read_bytes()
+    files |= {f"{OSF}scripts/{name}": (ROOT / "study-ledger" / name).read_bytes() for name in ("osf_api.py", "server.py", "tools.json")}
+    version = json.loads((ROOT / "study-ledger/plugin.json").read_text(encoding="utf-8"))["version"]
+    files[OSF + "scripts/plugin.json"] = encode({"name": "study-ledger", "version": version})
+    batch = ROOT / "plugins/study-ledger-review-claude-code"
+    files |= {f"{OSF}scripts/{path.relative_to(batch).as_posix()}": path.read_bytes()
+              for path in (batch / "cases.json", batch / "chatgpt/osf.mjs", *sorted((batch / "review").glob("*.mjs")))}
     for item in config["skills"]:
         files.update(skill(item))
     for name in WRITTEN:
         if (OUTPUT / name).is_file():
             files[name] = (OUTPUT / name).read_bytes()
+    files["skills/translate-paper/scripts/web.py"] = files[FUNDING + "scripts/web.py"]
     return {OUTPUT / name: data for name, data in files.items()}
 
 

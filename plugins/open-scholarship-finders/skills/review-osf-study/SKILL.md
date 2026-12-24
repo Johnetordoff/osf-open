@@ -1,6 +1,6 @@
 ---
 name: review-osf-study
-description: "Use when the user asks about a project, registration or preprint on the Open Science Framework (OSF), wants its contributors or files listed, or wants a registered plan compared with the paper that reports the study."
+description: "Use when the user asks about a project, registration or preprint on the Open Science Framework (OSF), wants its contributors or files listed, or wants a registered plan compared with the paper that reports it, for one study or a list of studies."
 ---
 
 # Review a study on OSF
@@ -23,6 +23,7 @@ JSON
 | `osf_fetch` | `kind`, `identifier` |
 | `osf_contributors` | `kind`, `identifier`, `limit`, `page` |
 | `osf_files` | `kind`, `identifier`, `folder_id`, `limit`, `page` |
+| `osf_compare` | `registration`, `preprint`: an ID or link for each. Says whether the preprint links to the registration, how many days lie between their dates, and what is missing |
 
 `kind` is `project`, `registration` or `preprint`. `identifier` is an OSF ID or a plain `https://osf.io/` link. The script needs Python 3.10 or newer and access to api.osf.io. If it reports an error, say what was not checked. Never use a remembered result in place of a live one.
 
@@ -34,10 +35,30 @@ JSON
 
 ## Compare the plan with the report
 
-1. Make sure that both records are about the same study. Look for a link between the registration and the paper, or ask the user to confirm the pair. A similar title is not enough. Give the versions and dates you read.
+1. Make sure that both records are about the same study. For two OSF records, use `osf_compare`. Otherwise look for a link to the registration in the paper, or ask the user to confirm the pair. A similar title is not enough. Give the versions and dates you read. Dates do not show when data collection began or whether the authors followed the plan.
 2. For the main outcomes, sampling, exclusion rules and analysis, show the registered plan, what the paper reports, the source of each and your assessment. Point to the record link and field, or to the page of a manuscript the user gave you. Keep the authors' explanations apart from your own reading.
 3. Label each one "consistent", "difference for review" or "not enough evidence". A detail missing from an abstract is not enough evidence. Never infer misconduct. Say which section or file would settle an open question.
 4. Start your answer with the best supported finding.
+
+## Compare several studies, or make a report
+
+For a list of studies, or when the user wants a file to keep, write the cases to a JSON file and run the batch report. It needs Node.js 22 or newer.
+
+```sh
+node scripts/review/cli.mjs scripts/cases.json > review.html
+```
+
+`scripts/cases.json` is an invented example. A file holds a list of 1 to 50 cases, and each case can have:
+
+- `label`, `plan` and `report`. The plan and the report each take a `source`, such as a field or page, and `primary`, `secondary`, `sample` and `analysis` in the source's own words. For English, one `text` can stand in for those four.
+- `registration` and `preprint`, to read a public OSF pair. Give both IDs, with the preprint's version. If the preprint does not link to the registration, the case is blocked.
+- `finders`: up to five public records to check against the `doi` you expect, such as `zenodo:10916799` or `crossref:10.1038/sdata.2016.18`.
+
+Add `--json` for JSON. The excerpts stay on the device. Only the public IDs go to OSF, Zenodo, Figshare, Harvard Dataverse, Crossref or DataCite. If the report cannot reach OSF, look the pair up with `osf.py` and copy the wording into the case.
+
+The report compares wording, not meaning. Before you repeat a row marked `different`, `uncertain` or `missing`, check it in the sources. Say how many cases were reviewed, blocked or failed. The file can hold the user's excerpts, so ask before you share it.
+
+## Other requests
 
 For a reading list or a citation check, give one row for each confirmed record: title, kind, ID and version, DOI if there is one, link, date and any warning. Mark records you could not reach.
 
