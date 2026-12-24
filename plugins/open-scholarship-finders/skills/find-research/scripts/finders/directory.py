@@ -548,6 +548,7 @@ def verified_page(rows, limit, parse, page):
 # Indexes are queried with fixed repository IDs. Never follow a result or campus URL.
 ALEX = "https://api.openalex.org/works"
 AIRE = "https://api.openaire.eu/graph/v4/research-products"
+AIRE_ID = AIRE + "?filter=id:"  # Its v4 API finds one record with a filter. There is no path for an ID.
 KEY = re.compile(r"[a-zA-Z0-9_]{1,64}::[a-zA-Z0-9._-]{1,128}")
 SOURCE_ID = re.compile(r"S[1-9][0-9]{0,19}")
 WORK_ID = re.compile(r"W[1-9][0-9]{0,19}")
@@ -600,7 +601,7 @@ def aire_record(hit, source):
     check(locations)
     urls = [u for loc in locations for u in (loc["urls"] if isinstance(loc.get("urls"), list) else [])]
     return citation(hid, get(hit, "mainTitle"), [get(a, "fullName") for a in authors or []],
-                    get(hit, "publicationDate"), AIRE + "/" + hid, urls, _count(authors))
+                    get(hit, "publicationDate"), AIRE_ID + hid, urls, _count(authors))
 
 
 def indexed(row, args, read, page):
@@ -618,7 +619,13 @@ def indexed(row, args, read, page):
     if "id" in args:
         rid = args["id"]
         check(len(args) == 1 and isinstance(rid, str) and (WORK_ID if alex else KEY).fullmatch(rid), "invalid")
-        hit = parse(read(endpoint + "/" + rid + ("?select=" + fields if alex else "")))
+        found = read((ALEX + "/" + rid + "?select=" if alex else AIRE_ID + rid + "&page_size=1&select=") + fields)
+        if not alex:
+            found = get(found, "results")
+            check(isinstance(found, list) and len(found) < 2)
+            check(found, "unavailable")
+            found = found[0]
+        hit = parse(found)
         check(hit["id"] == rid)
         return [hit]
     query, limit = args.get("query"), args.get("limit")
