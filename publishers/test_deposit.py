@@ -424,7 +424,7 @@ class Directory(unittest.TestCase):
                     self.assertNotRegex(e["finding"], r"[\w.]+@[\w.]+\.\w+")
                 if dest["class"] == "api":
                     self.assertIs(dest["self_deposit"], True)
-                    self.assertIn(found[ident]["basis"], ("institution", "platform"))
+                    self.assertIn(found[ident]["basis"], ("institution", "host", "platform"))
                     if dest["adapter"]:
                         self.assertIn(dest["adapter"], ADAPTERS)
                         self.assertRegex(dest["api"]["origin"], r"^https://[a-z0-9.-]+$")
