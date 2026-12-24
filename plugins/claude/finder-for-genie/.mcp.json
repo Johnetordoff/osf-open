@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-genie": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-genie/mcp/claude-code"
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/genie/mcp"
     }
   }
 }

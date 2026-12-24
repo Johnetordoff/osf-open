@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-072": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/r1-affiliation-saint-louis-u/mcp/claude-code"
+      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/072/mcp"
     }
   }
 }

@@ -2,7 +2,7 @@
   "mcpServers": {
     "r1-161": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-r1-u-rhode-island/mcp/claude-code"
+      "url": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/161/mcp"
     }
   }
 }
