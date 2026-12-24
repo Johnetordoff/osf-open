@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-ucl-research-data-repository",
+  "version": "0.1.0",
+  "description": "Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-ucl-research-data-repository",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.datacite.org"
+    ]
+  }
+}

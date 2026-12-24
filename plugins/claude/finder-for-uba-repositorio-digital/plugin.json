@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-uba-repositorio-digital",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Universidad de Buenos Aires"
+      }
+    }
+  }
+}

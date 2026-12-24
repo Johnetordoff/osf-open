@@ -378,7 +378,7 @@ class Transport:
             sleep(delay)
         self.wait_until[origin] = now_ms() + 1100
         try:
-            r = fetch(link, time.monotonic() + 18, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
+            r = fetch(link, time.monotonic() + 30, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
         except Exception:
             raise Fail("network") from None
         too_large = js_number(r.headers.get("content-length")) > MAXIMUM
@@ -668,6 +668,9 @@ REPOSITORIES = {
     "gdcc.jhu": ("archive.data.jhu.edu", ""),
     "pu.dataspace": ("datacommons.princeton.edu", " AND prefix:10.34770"),
     "uva.libra": ("dataverse.lib.virginia.edu", ' AND publisher:"University of Virginia Dataverse"'),
+    "bl.ucld": ("rdr.ucl.ac.uk", ""),
+    "cern.cds": ("repository.cern", " AND NOT types.resourceTypeGeneral:Audiovisual"),
+    "monash.repo": ("bridges.monash.edu", ""),
 }
 DOI = re.compile(r"10\.[0-9]{4,9}/[a-z0-9._()/-]{1,200}", I)
 
@@ -801,11 +804,14 @@ def fold(s):
 # --- Tools ---------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 META = json.loads((HERE / "plugin.json").read_text(encoding="utf-8"))
-_PACKED = (HERE / "data/sources.json.gz").read_bytes()
-_INFLATE = zlib.decompressobj(16 + zlib.MAX_WBITS)
-ROWS = json.loads(_INFLATE.decompress(_PACKED, 24 * 1024 * 1024))
-if _INFLATE.unconsumed_tail:
-    raise ValueError("Repository index exceeds its size limit")
+_PLAIN = HERE / "data/sources.json"
+if _PLAIN.is_file():  # Claude's plugin directory holds packages with compressed files for review.
+    ROWS = json.loads(_PLAIN.read_text(encoding="utf-8"))
+else:
+    _INFLATE = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    ROWS = json.loads(_INFLATE.decompress((HERE / "data/sources.json.gz").read_bytes(), 24 * 1024 * 1024))
+    if _INFLATE.unconsumed_tail:
+        raise ValueError("Repository index exceeds its size limit")
 SOURCES = {r["id"]: r for r in ROWS}
 DIRECTORY = META["name"] == "finder-for-university-repositories"
 if not ROWS or len(SOURCES) != len(ROWS) or (not DIRECTORY and (len(ROWS) != 1 or ROWS[0].get("slug") != META["name"])):

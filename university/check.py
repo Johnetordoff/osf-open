@@ -145,7 +145,7 @@ if __name__=='__main__':
                 assert sources[r['id']]['slug']==r['slug']
                 jobs.append(pool.submit(run,out/'plugins'/r['slug'],r['id']))
             # Built apart from the 29 profiles. The brand gate still applies before an OpenAI listing.
-            for r in completed():
+            for r in [*completed(),*profiles('queue_profiles.tsv')]:
                 build(Path(d)/'completed',r)
                 jobs.append(pool.submit(run,Path(d)/'completed'/r['slug'],r['id']))
             for job in jobs:
