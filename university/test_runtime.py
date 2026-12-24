@@ -80,8 +80,45 @@ class Dataverse(unittest.TestCase):
         records = rt.dataverse("uva", {"id": hit["id"]}, read, {})
         self.assertEqual(records, [dict(hit, version="1.0", date=VERSION["releaseTime"])])
         self.assertEqual(requests, [
-            ORIGIN + "/api/search?q=river+%26+lakes&type=dataset&fq=publicationStatus%3APublished&per_page=1",
+            ORIGIN + "/api/search?q=river+lakes&type=dataset&fq=publicationStatus%3APublished&per_page=1",
             ORIGIN + "/api/datasets/:persistentId/versions/:latest-published?persistentId=doi%3A10.18130%2FV3%2FFIXTURE&excludeFiles=true"])
+
+    def test_a_pasted_title_is_searched_as_words(self):
+        for typed, words in [("COVID-19: impact (2020)?", "COVID-19 impact 2020"), ('"river survey" AND lakes', '"river survey" lakes'),
+                             ('open "quote', "open quote"), ("a/b -c – d", "a b c d"), ("Вода: анализ", "Вода анализ")]:
+            sent = []
+            rt.dataverse("uva", {"query": typed, "limit": 1}, lambda url: sent.append(url) or ok({"items": []}), {})
+            self.assertEqual(urllib.parse.parse_qs(urllib.parse.urlsplit(sent[0]).query)["q"], [words])
+
+    def test_styled_titles_keep_their_words(self):
+        for title, shown in [("<i>Kcna3</i> and Ca<sup>2+</sup>-dependent H<sub>2</sub>O", "Kcna3 and Ca2+-dependent H2O"),
+                             ("Trust &amp; care: caf&eacute;s &#8211; a study", "Trust & care: cafés – a study"),
+                             ("One<br/>two", "One two"), ("a &lt; b", "a < b")]:
+            self.assertEqual(rt.clean(title), shown)
+        self.assertEqual(rt.clean("Mail a&#64;b.example"), "", "an encoded address stays private")
+
+    def test_messages_follow_the_language_and_records_do_not(self):
+        for sentence in [*rt.FAILURE.values(), "Published dataset metadata", "OpenAlex, partial index"]:
+            self.assertEqual(len(rt.TEXT[sentence]), 5)
+        saved = rt.READ.read
+        self.addCleanup(setattr, rt.READ, "read", saved)
+        rt.READ.read = lambda *_: ok({"items": [ITEM, dict(ITEM, published_at=None)]})
+        source = next(r["id"] for r in rt.ROWS if r.get("route") == "Dataverse")
+
+        def ask(**args):
+            return rt.dispatch({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                "params": {"name": "university_search", "arguments": dict(args, source=source)}})["result"]
+        plain = ask(query="river")["structuredContent"]
+        self.assertNotIn("language", plain)
+        for language in rt.LANGUAGES[1:]:
+            with self.subTest(language=language):
+                found = ask(query="river", language=language)["structuredContent"]
+                self.assertEqual((found["language"], found["direction"]), (language, "rtl" if language == "ar" else "ltr"))
+                self.assertEqual((found["records"], found["omittedCount"]), (plain["records"], 1))
+                self.assertFalse({found["coverage"], *found["warnings"]} & {plain["coverage"], *plain["warnings"]})
+                refused = ask(query="token=private", language=language)
+                self.assertEqual(refused["content"][0]["text"], rt.say(rt.FAILURE["invalid"], language))
+        self.assertTrue(ask(query="river", language="de")["isError"])
 
     def test_only_uva_and_invalid_inputs_never_reach_a_provider(self):
         for key in ["pku", "harvard", "UVA", ORIGIN, "__proto__", ["uva"]]:

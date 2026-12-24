@@ -14,6 +14,7 @@ import textwrap
 import threading
 import time
 import unittest
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -462,6 +463,29 @@ class Repository(unittest.TestCase):
         self.assertEqual(partial["omittedCount"], 1)
         self.assertIs(core.search_page({"rows": [ok], "parse": parse, "total": 5}, 1, 3)["hasMore"], True)
         self.assertIs(core.search_page({"rows": [ok], "parse": parse, "total": 5}, 2, 3)["hasMore"], False)
+
+    def test_styled_titles_keep_their_words(self):
+        for title, shown in [("<i>Kcna3</i> and Ca<sup>2+</sup>-dependent H<sub>2</sub>O", "Kcna3 and Ca2+-dependent H2O"),
+                             ("<b>Table S5</b><b>:</b><b> Array data</b>", "Table S5: Array data"),
+                             ("<jats:italic>E. coli</jats:italic><jats:p>next</jats:p>", "E. coli next"),
+                             ("Trust &amp;amp; care, caf&eacute;s &#8211; &LT;3", "Trust & care, cafés – <3"),
+                             ("<article>a</article><aside>b</aside>", "a b"), ("a < b and c > d", "a < b and c > d"),
+                             ("<scr<b>ipt>x</scr</b>ipt>y", "y"), ("&unknown; AT&T;", "&unknown; AT&T;")]:
+            self.assertEqual(core.clean(title), shown)
+        started = time.monotonic()
+        core.clean("<a " * 200000, 300000)
+        self.assertLess(time.monotonic() - started, 2)
+
+    def test_datacite_search_sends_words_and_reads_only_what_it_needs(self):
+        async def body():
+            self.responses = lambda _url: reply({"data": [], "meta": {"total": 0}})
+            call = self.client(title_only=False)
+            await call("search", {"query": 'Coral: "reef growth" (2020)?'})
+            sent = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(self.requests[-1]["url"]).query))
+            self.assertEqual(sent["query"], 'Coral "reef growth" 2020')
+            self.assertIn("client", sent["fields[dois]"].split(","))  # Proves which repository holds the record.
+            self.assertNotIn("descriptions", sent["fields[dois]"])
+        run(body())
 
     def test_wrong_account_mismatched_doi_and_hidden_data_are_not_cached(self):
         async def body():

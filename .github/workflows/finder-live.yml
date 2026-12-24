@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'public, all, a group or one Finder key (for example zenodo or r1-001)'
+        description: 'public, all, standalone, a group or one Finder key (for example zenodo or r1-001)'
         required: true
         type: string
         default: public

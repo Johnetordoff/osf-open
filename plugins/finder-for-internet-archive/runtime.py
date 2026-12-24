@@ -16,10 +16,14 @@ import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 from finder_core import (  # noqa: E402
-    I, REFRESH_OPTION, Client, FinderError, PublicError, RecordCache, _retry_ms, clean, form_encode, get,
+    I, LANGUAGE_OPTION, REFRESH_OPTION, Client, FinderError, PublicError, RecordCache, _retry_ms, clean, form_encode, get,
     is_safe_integer, js_number, make_tool, now_ms, num, private_query, search_page, serve as serve_options, text_of,
     trim, validate)
 import finder_core  # noqa: E402
+from archive_text import TEXT as ARCHIVE_TEXT  # noqa: E402
+from finder_text import TEXT, say  # noqa: E402
+
+TEXT.update(ARCHIVE_TEXT)
 
 ORIGIN = "https://archive.org"
 MAX_FILE = 16 * 1024 * 1024
@@ -226,6 +230,8 @@ TOOLS = [
                              "description": "A SHA-256 you got from somewhere other than this item."}},
               ["identifier", "name", "sha256"]),
 ]
+for _tool in TOOLS:
+    _tool["inputSchema"]["properties"]["language"] = LANGUAGE_OPTION
 
 
 async def archive_search(args):
@@ -304,8 +310,8 @@ async def archive_verify_file(args):
     actual, size = await client.sha256(found["url"])
     return {"identifier": ident, "name": name, "bytes": size, "expectedSha256": expected, "actualSha256": actual,
             "match": actual == expected,
-            "limitations": ["A match shows this copy equals the file you hashed. "
-                            "It does not show the content is correct."]}
+            "limitations": [say("A match shows this copy equals the file you hashed. "
+                                "It does not show the content is correct.")]}
 
 
 async def invoke(tool, args):
@@ -333,10 +339,10 @@ MESSAGES = {
 def error_message(error):
     code = "invalid" if isinstance(error, PublicError) else error.code if isinstance(error, FinderError) else None
     if code in MESSAGES:
-        return MESSAGES[code]
+        return say(MESSAGES[code])
     if code and re.fullmatch("http[45][0-9]{2}", code):
-        return "archive.org returned HTTP " + code[4:] + ". Try later."
-    return "Unexpected response. Nothing was confirmed."
+        return say("archive.org returned HTTP {status}. Try later.", status=code[4:])
+    return say("Unexpected response. Nothing was confirmed.")
 
 
 OPTIONS = {"serverInfo": {"name": "internet-archive-finder", "title": "Finder for Internet Archive",

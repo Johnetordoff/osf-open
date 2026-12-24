@@ -7,8 +7,8 @@ beside finder_core.py. https://support.datacite.org/docs/api-queries
 import re
 import urllib.parse
 
-from finder_core import (DATACITE, WS, FinderError, I, clean, form_encode, get, is_integer, join, length,
-                         repository_options, serve, text_of, trim, truthy, string_of)
+from finder_core import (DATACITE, DATACITE_FIELDS, WS, FinderError, I, clean, form_encode, get, is_integer, join, length,
+                         query_words, repository_options, serve, text_of, trim, truthy, string_of)
 
 _DOI = re.compile(r"10\.[0-9]{4,9}/[^" + WS + r'"<>\\]{1,280}')
 _ROR = re.compile(r"(?:https?://ror\.org/)?(0[a-hj-km-np-tv-z0-9]{6}[0-9]{2})", I)
@@ -97,10 +97,16 @@ def affiliation_provider(rors, institution, **provider):
         return result
 
     async def search(request_json, query, limit, page):
-        # DataCite filters on one affiliation ID, so search on the primary ROR. Records that
-        # list any of this campus's IDs, including a second official one, still verify.
-        params = form_encode([("query", query), ("affiliation-id", primary), ("affiliation", "true"),
-                              ("page[number]", text_of(page)), ("page[size]", text_of(limit)), ("disable-facets", "true")])
+        words, scoped = query_words(query), [("affiliation-id", primary)]
+        if len(scope) > 1:
+            # The filter reads one ID. A campus with two official ones names both in the query instead.
+            either = " OR ".join('"https://ror.org/' + r + '"' for r in scope)
+            words = "(" + words + ") AND (" + " OR ".join(
+                role + ".affiliation.affiliationIdentifier:(" + either + ")" for role in ("creators", "contributors")) + ")"
+            scoped = []
+        params = form_encode([("query", words), *scoped, ("affiliation", "true"), ("page[number]", text_of(page)),
+                              ("page[size]", text_of(limit)), ("disable-facets", "true"),
+                              ("fields[dois]", DATACITE_FIELDS + ",contributors,types")])
         response = await request_json(DATACITE + "/dois?" + params)
         if not isinstance(get(response, "data"), list):
             raise FinderError("schema")
