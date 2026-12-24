@@ -29,6 +29,58 @@
     "finder-for-university-repositories": {
       "icon.png": "fb66abbdbad3afadc7733d59cfc0f9ef02377fc5904421b04ba3b7b85d17a201",
       "icon-dark.png": "fb66abbdbad3afadc7733d59cfc0f9ef02377fc5904421b04ba3b7b85d17a201"
+    },
+    "finder-for-carnegie-mellon-kilthub": {
+      "icon.png": "8230814671daa169e1295b4e19e4087c8a312e299246c19a43f48eeea3ebdd09",
+      "icon-dark.png": "8230814671daa169e1295b4e19e4087c8a312e299246c19a43f48eeea3ebdd09"
+    },
+    "finder-for-drexel-research-discovery": {
+      "icon.png": "ee688c21e8889ca39b91b14819973a781f99d1fa169cf785fbf878b11f3c1173",
+      "icon-dark.png": "ee688c21e8889ca39b91b14819973a781f99d1fa169cf785fbf878b11f3c1173"
+    },
+    "finder-for-ecu-scholarship": {
+      "icon.png": "856672b75f1f94074ccdd8933b0a692ed31089e9492fe6563d9b8323fc729ddb",
+      "icon-dark.png": "856672b75f1f94074ccdd8933b0a692ed31089e9492fe6563d9b8323fc729ddb"
+    },
+    "finder-for-lehigh-preserve": {
+      "icon.png": "af7207eee3d3a319584812bb0e61b4c3ad6db639fb5b6717b64d24efa9a3a3d4",
+      "icon-dark.png": "af7207eee3d3a319584812bb0e61b4c3ad6db639fb5b6717b64d24efa9a3a3d4"
+    },
+    "finder-for-montana-state-scholarworks": {
+      "icon.png": "fac31371df197001e6ef48d7878eabc1ece246ae052a7b89e8829bcdc1d42293",
+      "icon-dark.png": "fac31371df197001e6ef48d7878eabc1ece246ae052a7b89e8829bcdc1d42293"
+    },
+    "finder-for-ncsu-repository": {
+      "icon.png": "4dee1d1ede7e712a507da62aa8bf0ae611173ef870c2cafe0d8aac4cfbbe52a5",
+      "icon-dark.png": "4dee1d1ede7e712a507da62aa8bf0ae611173ef870c2cafe0d8aac4cfbbe52a5"
+    },
+    "finder-for-northeastern-drs": {
+      "icon.png": "66ed87700cc0513e05551d456ff4e4f6dbdcdf3b3ce5c3aafb51b41c1481ae39",
+      "icon-dark.png": "66ed87700cc0513e05551d456ff4e4f6dbdcdf3b3ce5c3aafb51b41c1481ae39"
+    },
+    "finder-for-tamu-oaktrust": {
+      "icon.png": "6df79c05ea817ea84918badf2beb72d98440467bd5d511cd517cf89f7ebe9085",
+      "icon-dark.png": "6df79c05ea817ea84918badf2beb72d98440467bd5d511cd517cf89f7ebe9085"
+    },
+    "finder-for-ttu-thinktech": {
+      "icon.png": "c4caf68fe6029f095b5f38b8c7539482fe8b978216bc1fdffb039c1d840cf97b",
+      "icon-dark.png": "c4caf68fe6029f095b5f38b8c7539482fe8b978216bc1fdffb039c1d840cf97b"
+    },
+    "finder-for-umaine-digitalcommons": {
+      "icon.png": "4526a625494cb65adeeeb37efd826b849b302d8b88e3a0cc006e8317dacc40d4",
+      "icon-dark.png": "4526a625494cb65adeeeb37efd826b849b302d8b88e3a0cc006e8317dacc40d4"
+    },
+    "finder-for-johns-hopkins-research-data": {
+      "icon.png": "4b4d108503f60a9a689a0ba051dfd01d95fe5b88d42b6cc41931c75466e3fa03",
+      "icon-dark.png": "4b4d108503f60a9a689a0ba051dfd01d95fe5b88d42b6cc41931c75466e3fa03"
+    },
+    "finder-for-princeton-data-commons": {
+      "icon.png": "0ceb12b26b51832b6475ab735811abc217717a0e7c7a35be25d87e65848369c8",
+      "icon-dark.png": "0ceb12b26b51832b6475ab735811abc217717a0e7c7a35be25d87e65848369c8"
+    },
+    "finder-for-uva-libradata": {
+      "icon.png": "7852e67e963fce0e858cf43d96ab8ee3b43089fe6625d5178c6bf703b8a21402",
+      "icon-dark.png": "7852e67e963fce0e858cf43d96ab8ee3b43089fe6625d5178c6bf703b8a21402"
     }
   }
 }

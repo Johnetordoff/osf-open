@@ -123,6 +123,162 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-carnegie-mellon-kilthub",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-carnegie-mellon-kilthub"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-drexel-research-discovery",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-drexel-research-discovery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-ecu-scholarship",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-ecu-scholarship"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-lehigh-preserve",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-lehigh-preserve"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-montana-state-scholarworks",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-montana-state-scholarworks"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-ncsu-repository",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-ncsu-repository"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-northeastern-drs",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-northeastern-drs"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-tamu-oaktrust",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-tamu-oaktrust"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-ttu-thinktech",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-ttu-thinktech"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-umaine-digitalcommons",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-umaine-digitalcommons"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-johns-hopkins-research-data",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-johns-hopkins-research-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-princeton-data-commons",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-princeton-data-commons"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
+    },
+    {
+      "name": "finder-for-uva-libradata",
+      "source": {
+        "source": "local",
+        "path": "./plugins/r1-repositories/finder-for-uva-libradata"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Scientific Research"
     }
   ]
 }
