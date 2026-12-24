@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-leiden": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-leiden/mcp/claude-code"
+      "url": "https://european-mcp-finders.johnetordoff.chatgpt.site/leiden/mcp"
     }
   }
 }

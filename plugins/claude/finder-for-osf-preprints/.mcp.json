@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-osf-preprints": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-osf-preprints/mcp/claude-code"
+      "url": "https://finder-osf-preprints.johnetordoff.chatgpt.site/mcp-public"
     }
   }
 }

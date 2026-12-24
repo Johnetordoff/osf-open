@@ -24,8 +24,6 @@ check_route claude-code plugins/study-ledger-claude/.mcp.json "$release/study-le
 check_route chatgpt "$release/study-ledger-chatgpt.zip::mcp.json"
 check_route claude "$release/study-ledger-claude.zip::.mcp.json"
 check_route deepseek "$release/study-ledger-deepseek.zip::study-ledger-deepseek/harness/cordis.patch.yml"
-# Every hosted Finder edition defaults to its own Claude Code route on the gateway.
-python3 -B scripts/finder_routes.py --check
 
 # Build in a scratch directory so failures never replace a developer's local bundle.
 tmp=$(mktemp -d)

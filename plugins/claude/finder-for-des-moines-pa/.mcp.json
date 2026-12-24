@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-des-moines-pa": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-des-moines-pa/mcp/claude-code"
+      "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/dmu/mcp"
     }
   }
 }
