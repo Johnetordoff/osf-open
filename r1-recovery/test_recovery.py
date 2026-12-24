@@ -242,7 +242,7 @@ class Adapters(unittest.TestCase):
             self.assertEqual([page["repository"], page["page"], page["limit"], answer["repository"], answer["lookup"]["cacheHit"]],
                              ["Example Repository (Example University)", 1, 5, "Example Repository (Example University)", False])
 
-    @mock.patch.object(finders, "take_turn")
+    @mock.patch.object(finders, "take_turn", return_value=0)
     def test_long_and_empty_fields(self, _):
         def swapped(reply, **changes):
             xml = isinstance(reply, str)
@@ -449,7 +449,7 @@ class Adapters(unittest.TestCase):
         self.refused(Source("figshare", article()), "7654321.v1", "could not be verified")
         self.assertIn("DOI", Source("figshare").record("https://other.example.edu/articles/dataset/Tidal/7654321"))
 
-    @mock.patch.object(finders, "take_turn")
+    @mock.patch.object(finders, "take_turn", return_value=0)
     def test_escholarship(self, _):
         nodes = [paper("ab12cd3%d" % n) for n in range(7)]
         s = Source("escholarship", {"data": {"unit": {"items": {"total": 9, "nodes": nodes}}}}, {"data": {"item": paper()}})
@@ -460,6 +460,10 @@ class Adapters(unittest.TestCase):
         several.search("tidal marsh, nursing students,")
         self.assertIn('tags:["keyword:tidal marsh","keyword:nursing students"]', several.params()["query"])
         self.assertIn("Use public keywords", Source("escholarship").search(' , "'))
+        for total, page, told in ((9, 1, True), (9, 2, True), (9, 3, False), (0, 1, False)):  # Five to a page.
+            none = Source("escholarship", {"data": {"unit": {"items": {"total": total, "nodes": []}}}}).search(page=page)
+            self.assertEqual([none["count"], none["warnings"]],
+                             [0, ["The repository counts 9 results, but none could be shown on this page."] * told])
         record = self.confirmed(s, "https://escholarship.org/uc/item/ab12cd34")
         self.assertEqual(record["url"], "https://escholarship.org/uc/item/ab12cd34")
         self.assertIn('item(id:"ark:/13030/qtab12cd34")', s.params()["query"])
@@ -707,12 +711,21 @@ class Limits(unittest.TestCase):
         empty = {"data": {"unit": {"items": {"total": 0, "nodes": []}}}}
         servers = [Source("escholarship", *replies, turns=os.path.join(folder.name, "shared.sqlite"))
                    for replies in ([empty], [empty], [], [(403, {}, "")], [])]
-        now = core.now_ms()
-        for wait, server, answer in ((0, 0, "count"), (0, 1, "count"), (60000, 2, "temporarily limited"),
+        now, waits = core.now_ms(), []
+
+        async def sleep(seconds):
+            waits.append(seconds)
+        for wait, server, answer in ((0, 0, "count"), (1000, 1, "count"), (60000, 2, "temporarily limited"),
                                      (62000, 3, "not available right now"), (3600000, 4, "temporarily limited")):
-            with mock.patch.object(core, "now_ms", lambda: now + wait):
+            with mock.patch.object(core, "now_ms", lambda: now + wait), mock.patch.object(core, "sleep", sleep):
                 self.assertIn(answer, servers[server].search())
         self.assertEqual([len(s.requests) for s in servers], [1, 1, 0, 1, 0])
+        self.assertEqual(waits, [3])  # The second request leaves four seconds after the first.
+        with mock.patch.object(finders, "TURNS", os.path.join(folder.name, "clock.sqlite")):
+            with mock.patch.object(core, "now_ms", lambda: now + 3600000):
+                self.assertEqual(finders.take_turn("example.edu", 4000), 0)
+            with mock.patch.object(core, "now_ms", lambda: now):  # The clock was set back by an hour.
+                self.assertEqual(finders.take_turn("example.edu", 4000), 4000)
         s = Source("escholarship", turns="/dev/null/turns.sqlite")  # Without a count, nothing is sent.
         self.assertIn("temporarily limited", s.search())
         s = Source("dspace", dspace(), turns="/dev/null/turns.sqlite")  # Other hosts do not count together.
@@ -780,6 +793,13 @@ class Limits(unittest.TestCase):
                        Source("figshare").record("x")):
             self.assertIn("for search, or one exact id for lookup. An item number, item URL or DOI", answer)
             self.assertNotIn("citation", answer)
+
+    def test_the_shared_messages_come_in_the_language_asked_for(self):
+        wrong = Source("figshare").call("record", id="x", language="fr")
+        self.assertTrue(wrong.startswith("Recherche"), wrong)
+        self.assertTrue(wrong.endswith(finders.Figshare.help), wrong)  # What a tool says of its own repository is English.
+        page = Source("dspace", dspace(item())).call("search", query="tidal marsh", language="es")
+        self.assertEqual([page["count"], page["language"]], [1, "es"])
 
     def test_nothing_private_or_empty_is_sent(self):
         for site in SITES:

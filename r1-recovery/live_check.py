@@ -84,7 +84,7 @@ def commit():
     def git(*args):
         return subprocess.run(["git", "-C", HERE, *args], capture_output=True, text=True).stdout.strip()
     code = [os.path.join(HERE, n) for n in (
-        "finders.py", "live_check.py", "campuses.json", "../scripts/finders/finder_core.py")]
+        "finders.py", "live_check.py", "campuses.json", "../scripts/finders/finder_core.py", "../scripts/finders/finder_text.py")]
     changed = git("status", "--porcelain", "--", *code)
     return (git("rev-parse", "HEAD") or "unknown") + (" with local changes" if changed else "")
 
@@ -93,7 +93,8 @@ source = functools.lru_cache(None)(inspect.getsource)
 
 
 def fingerprint(campus):
-    """What a pass speaks for: the client name, this campus's settings, its adapter and the code that all Finders share."""
+    """What a pass speaks for: the client name, this campus's settings, its adapter and the code that all Finders share.
+    Not the translated messages in finder_text.py, which change no request and no record."""
     settings = {k: v for k, v in campus.items() if k not in (
         "hold", "incident", "note", "samples", "terms", "landing_needs_a_person")}
     adapter, shared = finders.KINDS.get(campus.get("kind")), source(finders) + source(core)

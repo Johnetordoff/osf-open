@@ -113,22 +113,26 @@ TURNS = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.
                      "r1-recovery-turns.sqlite")
 
 
-def take_turn(host, shared=False, rest_until=None):
+def take_turn(host, shared=0, rest_until=None):
     """Send nothing to a host that rests. Every campus is its own server, and clients start servers again
     with each session, so one local file tells them all. Some hosts count their campuses together and
-    allow two requests a minute: for these the file also keeps the turns. A rest takes both turns until it ends."""
+    allow two requests a minute: for these the file also keeps the turns, at least "shared" milliseconds
+    apart. A rest takes both turns until it ends. Returns the milliseconds to wait before sending."""
     now, minute = core.now_ms(), 61000
+    start = now
     try:
         os.makedirs(os.path.dirname(TURNS), exist_ok=True)
         with contextlib.closing(sqlite3.connect(TURNS, timeout=5, isolation_level="IMMEDIATE")) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS turns(host TEXT, taken INTEGER)")
             db.execute("DELETE FROM turns WHERE taken <= ?", (now - minute,))
-            used = db.execute("SELECT count(*) FROM turns WHERE host = ?", (host,)).fetchone()[0]
-            need(rest_until or used < 2, "busy")
-            times = [rest_until - minute] * 2 if rest_until else [now] if shared else []
+            used = [taken for taken, in db.execute("SELECT taken FROM turns WHERE host = ?", (host,))]
+            need(rest_until or len(used) < 2, "busy")
+            start = max([now] + [min(taken, now) + shared for taken in used])  # The clock may have been set back.
+            times = [rest_until - minute] * 2 if rest_until else [start] if shared else []
             db.executemany("INSERT INTO turns VALUES(?, ?)", [(host, t) for t in times])
     except (OSError, sqlite3.Error):
         need(not shared, "busy")  # Without a count, send nothing. Other hosts still rest in this server's memory.
+    return start - now
 
 
 # --- DSpace 7 and later -------------------------------------------------------
@@ -396,7 +400,9 @@ class Figshare:
 # https://github.com/eScholarship/escholAPI/blob/master/lib/access/accessSchema.rb
 # Abstracts are outside the open metadata policy, so they are not read.
 class EScholarship:
-    shared = True  # One limit of two requests a minute for all campuses.
+    # One limit of two requests a minute for all campuses. The site's code asks every program to leave 4 seconds in between:
+    # https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/server.rb#L387
+    shared = 4000
     help = "An eScholarship item URL, ARK or qt number from this campus."
     search_by = ("by the item's own keywords, newest first. Separate several keywords with commas; an item must have "
                  "them all. Titles and full text are not searched")
@@ -706,7 +712,7 @@ def options(campus):
     source = KINDS[campus["kind"]](campus)
     key, name = campus["id"], campus["repository"] + " (" + campus["school"] + ")"
     origin = getattr(source, "origin", None) or "/".join(campus.get("api", campus.get("base", "")).split("/")[:3])
-    host, shared = urllib.parse.urlsplit(origin).hostname, getattr(source, "shared", False)
+    host, shared = urllib.parse.urlsplit(origin).hostname, getattr(source, "shared", 0)
     client = core.Client(origin, getattr(source, "client_key", key), 0 if shared else campus.get("interval", 2200))
     client.xml = getattr(source, "xml", False)
     cache = core.RecordCache()
@@ -715,7 +721,9 @@ def options(campus):
         tool["description"] += campus.get("terms", "")
 
     async def ask(*request):
-        take_turn(host, shared)
+        wait = take_turn(host, shared)
+        if wait:
+            await core.sleep(wait / 1000)
         if campus.get("interval"):  # The site asks for a pause between any two requests. The client lets two leave together.
             client.next_slot = max(client.next_slot, core.now_ms() + client.interval)
         return await client.request_json(*request)
@@ -742,6 +750,9 @@ def options(campus):
             need(not core.private_query(query), "privateQuery")
             answer = await guarded(source.search(ask, query, limit, page), ("unavailable", "redirect", "format"))
             found = core.search_page(answer, page, limit)
+            if not found["records"] and (page - 1) * limit < (found["reportedTotal"] or 0):
+                found["warnings"].append("The repository counts %d results, but none could be shown on this page."
+                                         % found["reportedTotal"])
             found["warnings"] += [n for n in (getattr(source, "note", None), campus.get("note")) if n]
             return dict({"repository": name}, **found)
         rid = source.normalize(args["id"])
@@ -759,7 +770,7 @@ def options(campus):
         if code == "hold":
             return "This repository is on hold, so nothing was sent. " + campus["hold"]
         if code == "invalid":  # The shared text also describes the citation tools.
-            return ("Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup. " + source.help)
+            return core.say("Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup.") + " " + source.help
         return explain(error)
 
     return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name, "version": "0.1.0"},
