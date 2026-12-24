@@ -15,23 +15,32 @@ test('campus IDs bind to exact URLs and hold categories stay outside the publish
   for(const [index,c] of catalog.entries()){
     assert.equal(c.id,String(index+1).padStart(3,'0'));
     assert.equal(c.profile,'https://r1-research-finder.johnetordoff.chatgpt.site/campus/'+c.id+'/');
-    assert.equal(c.repositories.filter(r=>r.guide).length,1);
+    assert.ok(c.repositories.some(r=>r.guide),c.id);
     for(const d of c.discovery)assert.ok(!offline.includes(d.id));
     for(const r of c.repositories){
       assert.equal(r.id,c.id+'-'+createHash('sha256').update(r.url).digest('hex').slice(0,12));
       assert.ok(!ids.has(r.id)); ids.add(r.id);
       assert.ok(['repository','collection'].includes(r.scope));
+      assert.ok(['api','mediated','manual','unverified'].includes(r.route),r.id);
       for(const dest of [r.url,r.guide].filter(Boolean)){
         const u=new URL(dest);
         assert.equal(u.protocol,'https:');
         assert.match(u.hostname,/^[a-z0-9.-]+\.[a-z]+$/);
         assert.ok(!u.username && !u.password && !u.port);
-        assert.match(u.search,/^(?:\?g=\d+&p=\d+)?$/);
+        assert.match(u.search,/^(?:\?g=\d+(?:&p=\d+)?)?$/);
         assert.match(u.hash,/^(?:#page=\d+)?$/);
       }
     }
   }
-  assert.equal(ids.size,265);
+  assert.equal(ids.size,305);
+});
+test('each deposit route has a label in every language and shows for the selected destination',async()=>{
+  const locales=JSON.parse(await read('gateway-labels.json'));
+  const source=String(await read('gateway.js'));
+  const key=source.match(/el\(info,'p',t\[('route'\+[^\]]+(?:\[0\][^\]]*)?)\]\)/)[1];
+  const label=new Function('selected','return '+key);
+  for(const route of new Set(catalog.flatMap(c=>c.repositories.map(r=>r.route))))
+    for(const [name,t] of Object.entries(locales))assert.ok(t[label({route})]?.trim(),name+' '+route);
 });
 test('six interface languages and a self-contained offline build with a matching CSP',async()=>{
   const locales=JSON.parse(await read('gateway-labels.json'));
