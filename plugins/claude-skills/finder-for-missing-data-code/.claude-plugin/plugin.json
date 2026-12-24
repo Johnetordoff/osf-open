@@ -1,5 +1,6 @@
 {
   "name": "finder-for-missing-data-code",
+  "displayName": "Finder for Missing Data & Code",
   "version": "0.1.4",
   "description": "Turn a data availability statement into a checklist of datasets, code and supplements, then check their DOI and GitHub records. Does not open files or test whether results reproduce.",
   "author": {
@@ -15,6 +16,10 @@
     "reproducibility"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-missing-data-code",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.crossref.org",
