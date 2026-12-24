@@ -80,7 +80,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Project owner | Say whether the university's data archive, or the journal Maine Policy Review, which the tracker names, could stand for Maine if the library keeps the login | 132 |
 | Project owner | Change the address of UT Dallas in the live directory (item 13) | 089 |
 | Project owner | Say whether the tools may name the project when they send a request. Now they use the neutral name `research-metadata-check/1.0`. | all |
-| Project owner | Say whether a person's look at the public page completes the check, where a program cannot read that page. If so, open each page once, or name someone who does. | 013, 022, 067, 089, 095, 101, 108, 109, 110, 133, 171 |
+| Project owner | Say whether a person's look at the public page completes the check, where a program cannot read that page. The titles of 089, 095, 101, 108, 109, 110 and 133 are confirmed. For the others, open each page once, or name someone who does. | 013, 022, 067, 089, 095, 101, 108, 109, 110, 133, 171 |
 | Project owner, or Figshare support and Carnegie Mellon University Libraries, kilthub@andrew.cmu.edu | Say whether Figshare's terms allow a free search tool for other people | 013 |
 | Texas Digital Library (TDL), support@tdl.org, and, except for 093, the university's own library (contact in each incident file) | Say whether a small read-only tool may use the search. Two of its sites have refused us: Baylor's (005) on 20 December and the Texas Data Repository (093) on 23 December. Its office is closed until 1 January, and the help desk is back on 4 January 2027. When both agree, the project owner lifts the hold. A yes for the Texas Data Repository also opens the data of 080 (item 19). | 005, 081, 091, 093, 123, 167 |
 | Dryad, help@datadryad.org ([contact form](https://datadryad.org/contact)) | Only if the project owner wants research data too: say why Dryad refused our search, and whether a tool may use it. A yes opens the data of six universities (item 19). | 051, 055, 101, 108, 109, 110 |
@@ -100,19 +100,14 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 ## Pages for a person to open
 
-Each of these tools found a known record on the live site and read it by its ID. The title on the public page is still open. For Virginia (171), the live check also has to run once more. Open each title below. The page should show the same title. Then write the date and the title that the person saw into the incident file, also when the page does not open or shows something else. The links for Drexel (022) and Tulane (095) follow the usual pattern of this kind of catalog. We put them together ourselves, and nobody has opened them yet.
+Each of these tools found a known record on the live site and read it by its ID. The title on the public page is still open. For Virginia (171), the live check also has to run once more. Open each title below. The page should show the same title. Then write the date and the title that the person saw into the incident file, also when the page does not open or shows something else. The links for Drexel (022) and Tulane (095) follow the usual pattern of this kind of catalog. We put them together ourselves, and nobody has opened Drexel's yet.
+
+John Tordoff opened the pages for 089, 095, 101, 108, 109, 110 and 133 on 24 December 2026. All seven showed the expected title, so they are no longer listed here.
 
 | Key | University | Title and link | Our program |
 | --- | --- | --- | --- |
 | 013 | Carnegie Mellon University | [TrajAir: A General Aviation Trajectory Dataset](https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251) | the site checks for robots, HTTP 202 |
 | 022 | Drexel University | [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) | not tried |
-| 089 | UT Dallas | [Advancements in domain adaptation for speaker recognition and effective speaker de-identification](https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421) | not tried |
-| 095 | Tulane University | [Symbolic powers of ideals: From interpolation to rational extensions](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) | not tried |
-| 101 | UC Berkeley | [Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California](https://escholarship.org/uc/item/29x334z7) | not tried, the same site as 108 |
-| 108 | UC San Francisco | [Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School](https://escholarship.org/uc/item/9g6346d8) | refused, HTTP 403 |
-| 109 | UC Santa Barbara | [Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions](https://escholarship.org/uc/item/6kq360ss) | not tried, the same site as 108 |
-| 110 | UC Santa Cruz | [The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission](https://escholarship.org/uc/item/4gj774jj) | not tried, the same site as 108 |
-| 133 | University of Maryland, Baltimore County | [Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45) | refused, HTTP 400 |
 | 171 | University of Virginia | [The University of Virginia Rotunda 3D Data](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) | a check for robots, HTTP 202 |
 
 Two more pages to open, which our program could not read:
@@ -153,17 +148,17 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |
 | 080 | [Texas A&M University](incidents/080-texas-am.md) | OAKTrust | On hold |
 | 081 | [Texas Tech University](incidents/081-texas-tech.md) | ThinkTech | On hold |
-| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; public page not confirmed |
+| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; title confirmed by a person |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
-| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; public page not confirmed |
-| 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | eScholarship, UC Berkeley | Search and lookup work; public page not confirmed |
-| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; public page not confirmed |
-| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup work; public page not confirmed |
-| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Search and lookup work; public page not confirmed |
+| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; title confirmed by a person |
+| 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | eScholarship, UC Berkeley | Search and lookup work; title confirmed by a person |
+| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; title confirmed by a person |
+| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup work; title confirmed by a person |
+| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Search and lookup work; title confirmed by a person |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
-| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
+| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; title confirmed by a person |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
 | 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |

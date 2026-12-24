@@ -91,7 +91,7 @@ class MarketplaceTests(TestCase):
         campuses = r1_direct.campuses()
         for key, name, _ in r1_direct.PLUGINS:
             with self.subTest(plugin=name):
-                self.assertIn("Title check pending", listed[name]["description"])
+                self.assertNotIn("pending", listed[name]["description"].lower())
                 folder = r1_direct.OUTPUT / name
                 self.assertEqual([c["key"] for c in json.loads((folder / "campuses.json").read_text())], [key])
                 done = subprocess.run([sys.executable, "-B", folder / "finders.py", key], input=calls, text=True,

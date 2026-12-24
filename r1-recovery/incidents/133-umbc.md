@@ -1,6 +1,6 @@
 # 133 · University of Maryland, Baltimore County
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: `mdsoar.org` answered our client with HTTP 400, so a person has to open it.
+**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: `mdsoar.org` answered our client with HTTP 400. John Tordoff opened it on 24 December 2026 and the title matched.
 
 ## What failed
 
@@ -19,7 +19,7 @@ The tool searches the UMBC part of MD-SOAR. It asks `api.mdsoar.org` and links t
 
 Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check.
+**Next step:** The title is confirmed. The project owner decides whether that completes the check.
 
 ## Live check
 
@@ -28,6 +28,7 @@ Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in
 - **23 December 2026, 23:02:10 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 01:51:11 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
 - **24 December 2026, 03:51:50 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors".
 
 Every request, with its time, address and HTTP status: [receipts/133.json](../receipts/133.json). The text of the answers is not kept there.
 

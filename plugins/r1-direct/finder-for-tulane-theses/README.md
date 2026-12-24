@@ -1,6 +1,6 @@
 # Finder for Tulane Theses
 
-Search Tulane Theses and Dissertations Archive (Tulane University) and check one exact public record. Asks the source directly. Title check pending.
+Search Tulane Theses and Dissertations Archive (Tulane University) and check one exact public record. Asks the source directly.
 
 > Use Finder for Tulane Theses to search for “symbolic powers ideals”. Check one result by its ID and cite the source.
 
@@ -9,7 +9,7 @@ Search Tulane Theses and Dissertations Archive (Tulane University) and check one
 | `tulane_theses_direct_search` | Search with a few specific public keywords. Up to 10 results a page. |
 | `tulane_theses_direct_record` | Reads one exact record by its ID and confirms that it belongs here. |
 
-**Title check pending:** search, exact lookup and page 2 worked on 24 December 2026, but no person has yet compared a record's title with its public page. [See the check](https://github.com/Johnetordoff/osf-open/blob/main/r1-recovery/incidents/095-tulane.md).
+**Checked on 24 December 2026:** search, exact lookup and page 2 worked, and a person confirmed one record's title on its public page. [See the check](https://github.com/Johnetordoff/osf-open/blob/main/r1-recovery/incidents/095-tulane.md).
 
 This covers the library's collection "Tulane Theses and Dissertations Archive". Tulane's senior theses and other digital collections are not in it.
 
