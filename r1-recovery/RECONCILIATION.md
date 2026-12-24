@@ -24,7 +24,7 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 ### Finders that are not evidence for the 29
 
 5. **Thirteen of the 28 pending ones have a Finder that reads an index.** [#127](https://github.com/Johnetordoff/osf-open/pull/127) added them for 013, 022, 024, 042, 051, 055, 057, 080, 081 and 132 (OpenAlex) and for 039, 067 and 171 (DataCite). We left them as they are and do not count them as passes. Maine's covers a repository that closed in June 2026.
-6. **The affiliation Finders are no evidence for a repository.** They search DataCite for records by an author's university, wherever those were published. The project hosts one for each of the 187 universities, and [`r1/`](../r1/README.md) has copies. The sample records in the live directory come from the hosted ones. None of the 29 samples is in the listed repository, and 21 are on Zenodo. In the project's [live run of 23 December, 21:38 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666), 128 of the 187 hosted ones passed, 17 of the 29 among them. We do not count these passes: they show that DataCite lists works by the university's authors, not that its repository can be searched.
+6. **The affiliation Finders are no evidence for a repository.** They search DataCite for records by an author's university, wherever those were published. The project hosts one for each of the 187 universities, and [`r1/`](../r1/README.md) has copies. The sample records in the live directory come from the hosted ones. None of the 29 samples is in the listed repository, and 21 are on Zenodo. In the project's [live run of 23 December, 23:40 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51465619904), 161 of the 187 hosted ones passed, 26 of the 29 among them. [Two hours earlier](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) it was 128 and 17. We do not count these passes: they show that DataCite lists works by the university's authors, not that its repository can be searched.
 7. **Virginia (171) already had a direct Finder.** The existing [Finder for University Repositories](../plugins/finder-for-university-repositories) searches the same site. It shows at most three results and no second page, which the tracker's test asks for. The new one does both. A third, "Finder for UVA Cultural Heritage", is an unreleased draft for the same site. Keep only one in a release. An early search function, `uva_search`, reads the same site too. It is part of an unmerged Zenodo add-on and is not a Finder.
 
 ### Holds and refusals
@@ -53,9 +53,10 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
 15. **A second queue names five of the 29.** [QUEUE.md](../institutional-finders/QUEUE.md) approves products for Johns Hopkins (039), UC Berkeley (101), Princeton (067), Carnegie Mellon (013) and Cornell eCommons, which holds the records of Weill Cornell (183). Our tools read the same repositories, so none of them should become a second product. Settle the names before a release:
     - For Johns Hopkins, Princeton and Carnegie Mellon, the index Finders of item 5 already carry the names in that queue. The project owner decides whether our direct tools replace the index there. The queue says of a similar case, Caltech, that a direct one is "an adapter upgrade, not an additional product".
     - Berkeley's name there, `finder-for-uc-berkeley-research-data`, is still free.
-    - Our tool for Weill Cornell covers only that college's part of eCommons, so it needs a name of its own. The tracker keeps ["Weill separate"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524) from Cornell too.
+    - Our tool for Weill Cornell covers only that college's part of eCommons, so it needs a name of its own. An open pull request, [#141](https://github.com/Johnetordoff/osf-open/pull/141), gives Cornell's name in that queue to an index Finder. The tracker keeps ["Weill separate"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524) from Cornell too.
 16. **UT San Antonio (091) and UT Health San Antonio (093) merged** on [1 September 2025](https://news.uthscsa.edu/utsa-and-ut-health-san-antonio-complete-merger-to-become-the-university-of-texas-at-san-antonio/). Their repositories are still separate, so we kept both entries.
 17. **Another branch covers some of the same repositories.** `claude/optimistic-hamilton-aymvg2` has unreleased Node versions for East Carolina, Maine and Tulane, without live checks. It has one for Boston College too, but that one reads the university's data on Harvard Dataverse. The project's Finder for that data is on hold (item 11), so do not run it. One of its tool names equals ours, `ecu_scholarship_direct`. Keep one of the two. We suggest the Python one, because the project is moving to Python. The branch also changes the existing index Finder for Lehigh (042): its results also link to Lehigh's own record page, where the index has the link.
+18. **Two open pull requests change the code that our tools share.** [#140](https://github.com/Johnetordoff/osf-open/pull/140) and [#142](https://github.com/Johnetordoff/osf-open/pull/142) edit `finder_core.py`. Our 73 offline tests pass with both versions. But after either merge every tool counts as changed, and its live check has to run again. We suggest to merge those two first, then this branch, and to run the live checks after that.
 
 ## Who can unblock what
 
@@ -64,7 +65,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the first live check | 110 |
-| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108 |
+| We | Run the live check again, because the tool has changed since | 089, 095, 108 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
@@ -94,14 +95,16 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 ## Tests
 
-Run on 23 December 2026:
+Run on 23 and 24 December 2026 (UTC):
 
 | Test | Code | Result |
 | --- | --- | --- |
 | Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 73 of 73 pass |
-| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `65a0603` | pass: 635 Python tests, 193 Node tests, and its checks of downloads, routes, bundles and plugins |
-| GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand |
+| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `792910a` | pass: 639 Python tests, 200 Node tests, and its checks of downloads, routes, bundles and plugins |
+| GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
+
+The tools and their settings are those of commit `792910a`. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs, and two of those ran while 16 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December).
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
@@ -111,8 +114,8 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | --- | --- | --- | --- |
 | 005 | [Baylor University](incidents/005-baylor.md) | BEARdocs | On hold: refused |
 | 007 | [Boston College](incidents/007-boston-college.md) | LIRA, Boston College Law School | On hold: closed to programs |
-| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Built; an earlier version failed, the present one is not checked live |
-| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup worked in an earlier version; present version not checked live |
+| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Search and lookup work; public page not confirmed |
+| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup work; public page not confirmed |
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |

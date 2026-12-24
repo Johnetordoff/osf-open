@@ -1,6 +1,6 @@
 # 013 · Carnegie Mellon University
 
-**Built, not confirmed live.** The tool for KiltHub is built and passes its offline tests. On 23 December 2026 the live check of an earlier version failed. The tool sent its words without naming a field, and Figshare listed ten unrelated papers. Now it names the field for each word, as Figshare's guide asks. One separate search showed that this finds the known record. The present version has not run live yet.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched KiltHub, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: KiltHub's pages are reported to answer programs with a browser check, so a person has to open it.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool searches Carnegie Mellon's own section through Figshare's public API, t
 
 Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run one live check of the search and the lookup. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Before a release, settle the question about Figshare's terms: the project owner decides, or we ask Figshare support and KiltHub, kilthub@andrew.cmu.edu.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. Before a release, settle the question about Figshare's terms: the project owner decides, or we ask Figshare support and KiltHub, kilthub@andrew.cmu.edu.
 
 ## Live check
 
@@ -28,8 +28,11 @@ Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_dire
 - **23 December 2026, 22:26:05 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the tool names a field for each word, as Figshare's guide asks.
 - **23 December 2026, 22:28:13 UTC, one request.** We asked for the same words in the title, and named that field for each word. The known record was the only result. HTTP 200.
 - **23 December 2026, 22:34:09 UTC, one request.** We asked for them in all main fields, again named for each word. Three records came back, the known one among them. The tool now searches this way. HTTP 200.
+- **24 December 2026, 00:07:02 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/013.json](../receipts/013.json). The text of the answers is not kept there.
+
+To finish it, a person opens [the public page](https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251) and compares its title with "TrajAir: A General Aviation Trajectory Dataset".
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
