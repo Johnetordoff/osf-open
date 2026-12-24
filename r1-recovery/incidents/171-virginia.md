@@ -1,6 +1,6 @@
 # 171 · University of Virginia
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched the whole University of Virginia Dataverse, found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched LibraData, the university's own collection, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
@@ -24,13 +24,14 @@ The tool searches LibraData, the university's own collection in its Dataverse, a
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more with the present tool. If the search answers with a check for robots too, stop. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
 
 ## Live check
 
 - **23 December 2026, 20:01:59 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 202. Not shown: title on the public page. Now it searches only LibraData and leaves out the College at Wise.
 - **23 December 2026, 21:59:10 UTC, one request.** We asked the site for its robots.txt. It answered with a check for robots. HTTP 202.
 - **23 December 2026, 23:01:22 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **24 December 2026, 02:51:38 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/171.json](../receipts/171.json). The text of the answers is not kept there.
 

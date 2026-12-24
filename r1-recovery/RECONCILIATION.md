@@ -66,7 +66,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the live check again, because the tool has changed since | 108, 109, 171 |
+| We | Run the live check again, because the tool has changed since | 108, 109 |
 | Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only, or for UC Berkeley, Dryad data with a Berkeley author | 022, 071, 089, 095, 101 |
@@ -155,7 +155,7 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
-| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |
+| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup work; public page not confirmed |
 | 183 | [Weill Cornell Medicine](incidents/183-weill-cornell.md) | Weill Cornell Medicine in eCommons | On hold: human check |
 
 ---
