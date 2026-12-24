@@ -239,5 +239,61 @@
       "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
       "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
     }
+  },
+  {
+    "campus": "089",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "finder": "utdallas_theses_direct",
+    "fingerprint": "72a3c91d56d5b574",
+    "commit": "2938192785b3539ca8b40540b6181e4ac009b539",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:11:14Z",
+    "finished_utc": "2026-12-24T00:11:36Z",
+    "stopped": "landing page not opened: This kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there.",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:11:14Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=10&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 1912
+      },
+      {
+        "utc": "2026-12-24T00:11:25Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=1&maximumRecords=2&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.mms_id%3D%3D9927940413901421",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 804
+      },
+      {
+        "utc": "2026-12-24T00:11:36Z",
+        "host": "utdallas.alma.exlibrisgroup.com",
+        "method": "GET",
+        "url": "https://utdallas.alma.exlibrisgroup.com/view/sru/01UT_DALLAS?version=1.2&operation=searchRetrieve&recordSchema=mods&startRecord=6&maximumRecords=5&query=alma.iepa_pid%3D%3D61266513520001421%20and%20alma.mms_tagSuppressed%3Dfalse%20and%20alma.all_for_ui%20all%20%22speaker%20recognition%22",
+        "status": 200,
+        "type": "text/xml",
+        "ms": 960
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 18,
+    "sample": {
+      "id": "9927940413901421",
+      "title": "Advancements in domain adaptation for speaker recognition and effective speaker de-identification",
+      "url": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421"
+    }
   }
 ]
