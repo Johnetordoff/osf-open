@@ -1,5 +1,6 @@
 {
   "name": "finder-for-retractions",
+  "displayName": "Finder for Retractions & Corrections",
   "version": "0.1.4",
   "description": "Check a list of DOIs for retractions, corrections, withdrawals and expressions of concern in Crossref. See each notice, the paper it affects and anything left unchecked.",
   "author": {
@@ -16,6 +17,10 @@
     "expression of concern"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-retractions",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.crossref.org"
