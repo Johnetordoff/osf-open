@@ -57,7 +57,17 @@
     "routeApi": "Deposit through an authenticated API is documented for this platform.",
     "routeMediated": "The institution receives, reviews or uploads the work.",
     "routeManual": "Authors deposit on the repository’s own website.",
-    "routeUnverified": "No deposit route has been confirmed. Ask the institution first."
+    "routeUnverified": "No deposit route has been confirmed. Ask the institution first.",
+    "depositHeading": "Add a deposit result",
+    "depositHelp": "Paste the result file that the Publisher tool wrote after you submitted. Save its destination first.",
+    "depositSave": "Save result",
+    "depositInvalid": "That is not a deposit result for a destination saved in this project.",
+    "depositPublished": "Reported as published",
+    "depositReview": "Submitted, waiting for review. Not public yet.",
+    "depositProcessing": "Submitted, still being processed. Not public yet.",
+    "depositDraft": "Returned to draft",
+    "depositUnknown": "Submitted, state not known",
+    "depositSource": "This comes from your result file. Study Ledger has not checked it with the repository."
   },
   "es": {
     "heading": "Portal de publicación",
@@ -117,7 +127,17 @@
     "routeApi": "Esta plataforma documenta el depósito mediante una API con autenticación.",
     "routeMediated": "La institución recibe, revisa o sube el trabajo.",
     "routeManual": "Los autores depositan en el sitio web del repositorio.",
-    "routeUnverified": "No se ha confirmado ninguna vía de depósito. Consulta primero a la institución."
+    "routeUnverified": "No se ha confirmado ninguna vía de depósito. Consulta primero a la institución.",
+    "depositHeading": "Añadir el resultado de un depósito",
+    "depositHelp": "Pega el archivo de resultado que generó la herramienta Publisher tras el envío. Guarda antes su destino.",
+    "depositSave": "Guardar resultado",
+    "depositInvalid": "No es un resultado de depósito para un destino guardado en este proyecto.",
+    "depositPublished": "Indicado como publicado",
+    "depositReview": "Enviado, pendiente de revisión. Aún no es público.",
+    "depositProcessing": "Enviado, aún en proceso. Aún no es público.",
+    "depositDraft": "Devuelto a borrador",
+    "depositUnknown": "Enviado, estado desconocido",
+    "depositSource": "Procede de tu archivo de resultado. Study Ledger no lo ha comprobado con el repositorio."
   },
   "fr": {
     "heading": "Portail de publication",
@@ -177,7 +197,17 @@
     "routeApi": "Cette plateforme documente le dépôt par une API authentifiée.",
     "routeMediated": "L’établissement reçoit, vérifie ou met en ligne le travail.",
     "routeManual": "Les auteurs déposent sur le site du dépôt.",
-    "routeUnverified": "Aucune voie de dépôt n’a été confirmée. Renseignez-vous d’abord auprès de l’établissement."
+    "routeUnverified": "Aucune voie de dépôt n’a été confirmée. Renseignez-vous d’abord auprès de l’établissement.",
+    "depositHeading": "Ajouter le résultat d’un dépôt",
+    "depositHelp": "Collez le fichier de résultat créé par l’outil Publisher après l’envoi. Enregistrez d’abord sa destination.",
+    "depositSave": "Enregistrer le résultat",
+    "depositInvalid": "Ce n’est pas un résultat de dépôt pour une destination enregistrée dans ce projet.",
+    "depositPublished": "Indiqué comme publié",
+    "depositReview": "Soumis, en attente de relecture. Pas encore public.",
+    "depositProcessing": "Soumis, encore en traitement. Pas encore public.",
+    "depositDraft": "Revenu à l’état de brouillon",
+    "depositUnknown": "Soumis, état inconnu",
+    "depositSource": "Cette information vient de votre fichier de résultat. Study Ledger ne l’a pas vérifiée auprès du dépôt."
   },
   "ru": {
     "heading": "Портал публикации",
@@ -237,7 +267,17 @@
     "routeApi": "Для этой платформы описано размещение через API с авторизацией.",
     "routeMediated": "Учреждение принимает, проверяет или загружает работу.",
     "routeManual": "Авторы размещают работы на сайте репозитория.",
-    "routeUnverified": "Способ размещения не подтверждён. Сначала обратитесь в учреждение."
+    "routeUnverified": "Способ размещения не подтверждён. Сначала обратитесь в учреждение.",
+    "depositHeading": "Добавить результат размещения",
+    "depositHelp": "Вставьте файл результата, созданный инструментом Publisher после отправки. Сначала сохраните место размещения.",
+    "depositSave": "Сохранить результат",
+    "depositInvalid": "Это не результат размещения для места, сохранённого в проекте.",
+    "depositPublished": "По данным инструмента, опубликовано",
+    "depositReview": "Отправлено, ожидает проверки. Пока не опубликовано.",
+    "depositProcessing": "Отправлено, обрабатывается. Пока не опубликовано.",
+    "depositDraft": "Возвращено в черновики",
+    "depositUnknown": "Отправлено, состояние неизвестно",
+    "depositSource": "Это сведения из вашего файла. Study Ledger не проверял их в репозитории."
   },
   "ar": {
     "heading": "بوابة النشر",
@@ -297,7 +337,17 @@
     "routeApi": "توثّق هذه المنصة الإيداع عبر واجهة برمجية تتطلب المصادقة.",
     "routeMediated": "تتسلّم المؤسسة العمل أو تراجعه أو ترفعه.",
     "routeManual": "يودع المؤلفون أعمالهم في موقع المستودع نفسه.",
-    "routeUnverified": "لم يُؤكَّد أي مسار للإيداع. اسأل المؤسسة أولاً."
+    "routeUnverified": "لم يُؤكَّد أي مسار للإيداع. اسأل المؤسسة أولاً.",
+    "depositHeading": "إضافة نتيجة إيداع",
+    "depositHelp": "الصق ملف النتيجة الذي أنشأته أداة Publisher بعد التقديم. احفظ وجهته أولاً.",
+    "depositSave": "حفظ النتيجة",
+    "depositInvalid": "هذه ليست نتيجة إيداع لوجهة محفوظة في هذا المشروع.",
+    "depositPublished": "مُبلّغ عنه كمنشور",
+    "depositReview": "قُدّم وينتظر المراجعة. ليس عامًا بعد.",
+    "depositProcessing": "قُدّم ولا يزال قيد المعالجة. ليس عامًا بعد.",
+    "depositDraft": "أُعيد إلى مسودة",
+    "depositUnknown": "قُدّم والحالة غير معروفة",
+    "depositSource": "هذه المعلومة من ملف النتيجة لديك. لم يتحقق منها Study Ledger لدى المستودع."
   },
   "zh-hans": {
     "heading": "发布入口",
@@ -357,6 +407,16 @@
     "routeApi": "该平台提供了通过需身份验证的 API 存缴的文档。",
     "routeMediated": "由机构接收、审核或上传作品。",
     "routeManual": "作者在存储库网站上自行存缴。",
-    "routeUnverified": "尚未确认存缴途径。请先咨询该机构。"
+    "routeUnverified": "尚未确认存缴途径。请先咨询该机构。",
+    "depositHeading": "添加存缴结果",
+    "depositHelp": "粘贴 Publisher 工具在提交后生成的结果文件。请先保存其目标。",
+    "depositSave": "保存结果",
+    "depositInvalid": "这不是本项目已保存目标的存缴结果。",
+    "depositPublished": "报告为已发布",
+    "depositReview": "已提交，等待审核，尚未公开。",
+    "depositProcessing": "已提交，处理中，尚未公开。",
+    "depositDraft": "已退回为草稿",
+    "depositUnknown": "已提交，状态未知",
+    "depositSource": "此信息来自您的结果文件，Study Ledger 未向存储库核实。"
   }
 }
