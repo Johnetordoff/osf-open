@@ -238,6 +238,15 @@ class Requests(Offline):
                     self.assertEqual({urlsplit(url).netloc for url in self.sent}, {source["host"]}, result)
                     self.assertIn("error", result)
 
+    def test_science_and_campus_finders_explain_errors_in_the_chosen_language(self):
+        for source in ("osti", "yale-dataverse", "ucla-dataverse", "northwestern-prism"):
+            with self.subTest(source):
+                english, french = self.ask(*({"action": "search", "source": source, "query": "https://example.org", "language": language}
+                                             for language in ("en", "fr")))
+                self.assertIn("Use public keywords", english["error"])
+                self.assertIn("mots-clés publics", french["error"])
+        self.assertEqual(self.sent, [])
+
     def test_arxiv_accepts_what_people_copy(self):
         doi = "10.48550/arxiv.1706.03762"
         self.reply = lambda url: Reply({"data": {"id": doi, "type": "dois", "attributes": {
