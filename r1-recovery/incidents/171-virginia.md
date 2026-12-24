@@ -1,6 +1,6 @@
 # 171 · University of Virginia
 
-**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched LibraData, the university's own collection, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched LibraData, the university's own collection, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it. The live check of the present version waits, because a person should first read the site's rules for programs, which the site does not show to ours.
 
 ## What failed
 
@@ -14,7 +14,7 @@
 
 ## Root cause
 
-Probably a passing fault. One record had worked on 18 December. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was. A slow answer is one possible reason: one of our own searches there took 17 seconds on 23 December, and the older tool gives up after 18. The fault does not explain why the university is still open: that tool cannot show a second page, and nobody had compared the public page.
+Probably a passing fault. One record had worked on 18 December. The project's own test list records the same search and record as working on 20 December too, and both worked again on 23 December. The project's tool reports "unavailable" for several different answers, and nobody kept which one it was. A slow answer is one possible reason: one of our own searches there took 17 seconds on 23 December, and the older tool then gave up after 18. Since 24 December it waits 30. The fault does not explain why the university is still open: that tool cannot show a second page, and nobody had compared the public page.
 
 Confidence: medium. Nobody can confirm it any more, because the status of the failed call was not kept. The same search and record have worked in every run since then that left a log.
 
@@ -24,7 +24,7 @@ The tool searches LibraData, the university's own collection in its Dataverse, a
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more with the present tool. If the search answers with a check for robots too, stop. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
+**Next step:** A person opens https://dataverse.lib.virginia.edu/robots.txt and notes what it says about `/api`, the address that the tool uses. If it closes `/api`, put the tool on hold until the library agrees. If not, run the live check once more with the present tool, and stop if the search answers with a check for robots too. A person then opens the public page once and compares the title. The project owner decides whether that completes the check.
 
 ## Live check
 

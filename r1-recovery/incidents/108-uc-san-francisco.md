@@ -6,7 +6,7 @@
 
 - **No request for this campus was on record before 23 December 2026.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
 - **23 December, 21:24:46 UTC: the public page refused our program.** Search and lookup had just worked on eScholarship's interface for programs. The item page answered HTTP 403 from CloudFront, the service in front of the site.
-- **24 December, about 03:00 UTC: our check of page 2 had proved nothing.** Every answer of eScholarship starts with the first record, and the tool cuts out the page. So for page 2 of five the check had sent the same request as for page 1 of ten, and comparing the two could not fail. The present check asks for page 2 of ten, which has to bring records that page 1 did not have.
+- **24 December, about 03:00 UTC: our check of page 2 had proved nothing.** Every answer of eScholarship starts with the first record, and the tool cuts out the page. The first search here finds only two records. After asking for the first ten, the check had asked for the first two again and taken the second as page 2, so comparing the answers could not fail. The present check asks for page 2 of ten, which has to bring records that page 1 did not have.
 
 ## Root cause
 
@@ -24,8 +24,8 @@ Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in
 
 ## Live check
 
-- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: second page, title on the public page. The check of page 2 sent the same request twice, which proves nothing. Since then the code that all tools share has changed.
-- **24 December 2026, 00:31:30 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 sent the same request twice, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: second page, title on the public page. The check of page 2 asked for the same first records again, which proves nothing. Since then the code that all tools share has changed.
+- **24 December 2026, 00:31:30 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 asked for the same first records again, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 03:50:19 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/108.json](../receipts/108.json). The text of the answers is not kept there.

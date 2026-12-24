@@ -1,6 +1,6 @@
 # 109 · UC Santa Barbara
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched eScholarship, UC Santa Barbara, found a known record and read the same record by its ID. Its check of page 2 proved nothing, because it sent the same request twice. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none.
+**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched eScholarship, UC Santa Barbara, found a known record and read the same record by its ID. Its check of page 2 proved nothing, because it asked for the same first records again. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
@@ -25,7 +25,7 @@ Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in
 ## Live check
 
 - **23 December 2026, 22:24:49 UTC, one request.** We asked the site for its robots.txt. It refused: "Request blocked". HTTP 403.
-- **23 December 2026, 23:28:26 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 sent the same request twice, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 23:28:26 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 asked for the same first records again, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 
 Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there.
 

@@ -2,11 +2,11 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 03:57 UTC:
+State on 24 December 2026, 04:12 UTC:
 
 - **None passed** the full live check.
 - **6 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A person still has to compare the title on the public page, because these sites do not show it to a program, or are not expected to: 013, 022, 089, 095, 108, 133.
-- **3 worked in an earlier version** of their tools. The present versions still need their live check: 109, 110, 171.
+- **3 found and read a known record in an earlier version** of their tools. The present versions still need their live check: 109, 110, 171. For Virginia (171), a person should first read the site's rules for programs.
 - **2 are built, but not confirmed live**: 101, 138.
 - **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
@@ -23,7 +23,7 @@ More here:
 
 - [RECONCILIATION.md](RECONCILIATION.md): how the list of 29 compares with the tracker and the live directory, where each university stands, and who can unblock what.
 - [incidents/](incidents): one file per university with the failure, evidence, root cause, correction and live result.
-- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request that we sent by hand. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). Early checks of 108, 109 and 110, the ones without a `pages` entry, say that page 2 passed. That proves nothing, because they sent the same request twice.
+- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request that we sent by hand. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). At eScholarship, four early checks without a `pages` entry, two for 108 and one each for 109 and 110, say that page 2 passed. That proves nothing, because the check asked for the same first records again.
 
 ## Use one
 
