@@ -141,7 +141,7 @@ def skill(item):
 
 
 def hosts(config):
-    """Every site the scripts contact."""
+    """Every site the scripts contact. The README lists them."""
     named = {s["host"] for s in config["sources"] if "host" in s}
     checks = {h for item in config["skills"]
               for h in json.loads((ROOT / item["from"]).parents[1].joinpath(".claude-plugin/plugin.json").read_text())
@@ -156,7 +156,7 @@ def manifest(config):
                 author={"name": "John Tordoff"}, license="MIT", repository=REPO, homepage=page,
                 keywords=config["keywords"], privacyPolicyUrl=REPO + "/blob/main/docs/finders/PRIVACY.md",
                 termsOfServiceUrl=REPO + "/blob/main/docs/finders/TERMS.md", supportUrl=REPO + "/issues",
-                documentationUrl=page, icon="./.claude-plugin/icon.png", network={"hosts": hosts(config)})
+                documentationUrl=page, icon="./.claude-plugin/icon.png")
 
 
 def sources(config):

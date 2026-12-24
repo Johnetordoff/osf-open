@@ -1,7 +1,7 @@
 {
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
   "author": {
     "name": "John Tordoff"
@@ -31,43 +31,5 @@
   "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
   "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/open-scholarship-finders",
-  "icon": "./.claude-plugin/icon.png",
-  "network": {
-    "hosts": [
-      "api.bls.gov",
-      "api.crossref.org",
-      "api.datacite.org",
-      "api.figshare.com",
-      "api.gbif.org",
-      "api.github.com",
-      "api.grants.gov",
-      "api.openaire.eu",
-      "api.openalex.org",
-      "api.osf.io",
-      "api.tidesandcurrents.noaa.gov",
-      "api.us.socrata.com",
-      "arcgis.dvrpc.org",
-      "archive.org",
-      "clinicaltrials.gov",
-      "cmr.earthdata.nasa.gov",
-      "data.boston.gov",
-      "data.epa.gov",
-      "datadryad.org",
-      "dataverse.harvard.edu",
-      "dataverse.ucla.edu",
-      "dataverse.yale.edu",
-      "eutils.ncbi.nlm.nih.gov",
-      "gis.blm.gov",
-      "gis.data.mass.gov",
-      "gnomad.broadinstitute.org",
-      "opendataphilly.org",
-      "pmc-oa-opendata.s3.amazonaws.com",
-      "prism.northwestern.edu",
-      "www.cbioportal.org",
-      "www.ebi.ac.uk",
-      "www.osti.gov",
-      "www.sciencebase.gov",
-      "zenodo.org"
-    ]
-  }
+  "icon": "./.claude-plugin/icon.png"
 }

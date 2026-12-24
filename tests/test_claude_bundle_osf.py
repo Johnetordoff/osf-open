@@ -78,7 +78,7 @@ class Report(TestCase):
         self.assertIn("1–50 cases", done.stderr)
 
     def test_it_names_only_known_sites(self):
-        allowed = set(json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["network"]["hosts"])
+        allowed = set(re.findall(r"^\| `([^`]+)` \|", (PLUGIN / "README.md").read_text(encoding="utf-8"), re.MULTILINE))
         links = {"osf.io", "doi.org", "figshare.com", "github.com", "study-ledger-research.pages.dev", "openscholarshipframework.org"}
         for path in (SKILL / "scripts").rglob("*.mjs"):
             with self.subTest(path.name):
