@@ -26,7 +26,7 @@ Built: `johns_hopkins_research_data_direct_search` and `johns_hopkins_research_d
 ## Live check
 
 - **23 December 2026, 22:01:11 UTC, one request.** We asked the site for its robots.txt. It leaves every address open to programs in general, names training crawlers that must stay out, and asks for no delay. HTTP 200.
-- **23 December 2026, 23:02:01 UTC, no pass.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
+- **23 December 2026, 23:02:01 UTC, no pass with an earlier version.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/039.json](../receipts/039.json). The text of the answers is not kept there.
 

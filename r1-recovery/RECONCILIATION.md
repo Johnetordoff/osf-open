@@ -56,7 +56,7 @@ Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, pl
     - Our tool for Weill Cornell covers only that college's part of eCommons, so it needs a name of its own. Since 24 December, 00:45 UTC, an index Finder has the queue's name for Cornell ([#141](https://github.com/Johnetordoff/osf-open/pull/141)). The tracker keeps ["Weill separate"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524) from Cornell too.
 16. **UT San Antonio (091) and UT Health San Antonio (093) merged** on [1 September 2025](https://news.uthscsa.edu/utsa-and-ut-health-san-antonio-complete-merger-to-become-the-university-of-texas-at-san-antonio/). Their repositories are still separate, so we kept both entries.
 17. **Another branch covers some of the same repositories.** `claude/optimistic-hamilton-aymvg2` has unreleased Node versions for East Carolina, Maine and Tulane, without live checks. It has one for Boston College too, but that one reads the university's data on Harvard Dataverse. The project's Finder for that data is on hold (item 11), so do not run it. One of its tool names equals ours, `ecu_scholarship_direct`. Keep one of the two. We suggest the Python one, because the project is moving to Python. The branch also changes the existing index Finder for Lehigh (042): its results also link to Lehigh's own record page, where the index has the link.
-18. **Four open pull requests change the code that our tools share.** [#140](https://github.com/Johnetordoff/osf-open/pull/140), [#142](https://github.com/Johnetordoff/osf-open/pull/142), [#143](https://github.com/Johnetordoff/osf-open/pull/143) and [#144](https://github.com/Johnetordoff/osf-open/pull/144) edit `finder_core.py`, and #144 contains the other three. A trial merge of this branch with #144 passes all offline checks of the project (658 Python tests, 201 Node tests). But after any of these merges every tool counts as changed, and its live check has to run again. We suggest to merge them first, then this branch, and to run the live checks after that. Two small changes to our own shared code can wait for the same moment, because they have the same effect: 4 seconds between any two requests to eScholarship, and a warning when a site counts hits but sends none.
+18. **The project changed the code that our tools share, so we checked them again.** On 24 December, from 01:41 UTC, [#144](https://github.com/Johnetordoff/osf-open/pull/144) and [#143](https://github.com/Johnetordoff/osf-open/pull/143) went into `main` with a new `finder_core.py`. This branch contains them. We used the moment for three small changes of our own: 4 seconds between any two requests to eScholarship, a warning when a site counts hits but none can be shown, and one message in the languages that the new code offers. After such a change every tool counts as changed, and its live check has to run again. [#140](https://github.com/Johnetordoff/osf-open/pull/140) and [#142](https://github.com/Johnetordoff/osf-open/pull/142) are still open, but `main` already has their content.
 19. **Since 24 December the project's list of institutions names a data repository for twelve of the 29** ([#146](https://github.com/Johnetordoff/osf-open/pull/146)). For UC Berkeley (101) and Virginia (171) it is the one that our tools read. For Baylor (005), Texas A&M (080), Texas Tech (081), Houston (123) and UT Southwestern (167) it is a collection in the Texas Data Repository. For Montana State (051), NC State (055), UC San Francisco (108), UC Santa Barbara (109) and UC Santa Cruz (110) it is Dryad. Both services refused our requests on 23 December, so they are no way around a hold. If they agree, the tools for 093 and 101 can search these too, each with its own settings.
 
 
@@ -66,7 +66,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the live check again. The last run found the known record, but our own limit left no room for page 2. | 110 |
+| We | Run the live check again, because the tool has changed since | 013, 022, 089, 095, 108, 109, 110, 133, 171 |
 | Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only, or for UC Berkeley, Dryad data with a Berkeley author | 022, 071, 089, 095, 101 |
@@ -114,12 +114,12 @@ Run on 23 and 24 December 2026 (UTC):
 
 | Test | Code | Result |
 | --- | --- | --- |
-| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 73 of 73 pass |
+| Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 74 of 74 pass |
 | All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `b045ec7` | pass: 640 Python tests, 201 Node tests, and its checks of downloads, routes, bundles and plugins |
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
-The tools last changed in commit `f660349`, and the test searches in `dfab7a8`. Commit `b045ec7` merged the project's `main` of 24 December, 00:45 UTC. Later commits change only receipts, documents and, for Carnegie Mellon (013), the note in the settings that says why a person has to open the page. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
+The tools last changed in commit `cfede88`, right after `70ad07a` merged the project's `main` of 24 December, 01:45 UTC. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
@@ -129,8 +129,8 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | --- | --- | --- | --- |
 | 005 | [Baylor University](incidents/005-baylor.md) | BEARdocs | On hold: refused |
 | 007 | [Boston College](incidents/007-boston-college.md) | LIRA, Boston College Law School | On hold: closed to programs |
-| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Search and lookup work; public page not confirmed |
-| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup work; public page not confirmed |
+| 013 | [Carnegie Mellon University](incidents/013-carnegie-mellon.md) | KiltHub | Search and lookup worked in an earlier version; present version not checked live |
+| 022 | [Drexel University](incidents/022-drexel.md) | Drexel Electronic Theses, Dissertations, and Graduate Projects | Search and lookup worked in an earlier version; present version not checked live |
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
@@ -141,20 +141,20 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |
 | 080 | [Texas A&M University](incidents/080-texas-am.md) | OAKTrust | On hold |
 | 081 | [Texas Tech University](incidents/081-texas-tech.md) | ThinkTech | On hold |
-| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; public page not confirmed |
+| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup worked in an earlier version; present version not checked live |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
-| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; public page not confirmed |
+| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup worked in an earlier version; present version not checked live |
 | 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | Dryad data with a UC Berkeley author | On hold: refused |
-| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; public page not confirmed |
-| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup work; public page not confirmed |
-| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | No pass |
+| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup worked in an earlier version; present version not checked live |
+| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup worked in an earlier version; present version not checked live |
+| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Built; an earlier version failed, the present one is not checked live |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
-| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
+| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup worked in an earlier version; present version not checked live |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
-| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup work; public page not confirmed |
+| 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |
 | 183 | [Weill Cornell Medicine](incidents/183-weill-cornell.md) | Weill Cornell Medicine in eCommons | On hold: human check |
 
 ---

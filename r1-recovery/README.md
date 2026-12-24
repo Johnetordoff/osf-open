@@ -2,10 +2,10 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 01:42 UTC:
+State on 24 December 2026, 01:49 UTC:
 
 - **None passed** the full live check.
-- **8 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A person still has to compare the title on the public page, because these sites do not show it to a program, or are not expected to: 013, 022, 089, 095, 108, 109, 133, 171.
+- **8 worked in an earlier version** of their tools. The present versions still need their live check: 013, 022, 089, 095, 108, 109, 133, 171.
 - **2 are built, but not confirmed live**: 110, 138.
 - **16 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
@@ -39,7 +39,7 @@ The second command prints nothing and waits for the app. To let your app start i
 {"mcpServers": {"umbc": {"command": "python3", "args": ["/full/path/osf-open/r1-recovery/finders.py", "133"]}}}
 ```
 
-Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools wait until the university passes its live check, and so do licenses and lists of files.
+Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools wait until the university passes its live check, and so do licenses and lists of files. General messages and warnings come in the project's six languages, if the app asks for one. What a tool says about its own repository is in English only.
 
 When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The three servers that use eScholarship (108, 109 and 110) share its limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only.
 
@@ -79,7 +79,7 @@ Settings are in [campuses.json](campuses.json). A server that is already running
 - `landing_needs_a_person` says why a program cannot read the title on the public page. The runner does not open that page.
 - `terms` is shown in the tool's description, because the library asks that of every app.
 - `note` is shown with every search, where a result needs a warning.
-- `interval` is the pause between two requests in milliseconds, where a site asks for more than the usual 2.2 seconds. The three eScholarship tools (108, 109, 110) differ: only the live check waits that long. On one computer they share two requests a minute, and those two can leave at the same moment.
+- `interval` is the pause between two requests in milliseconds, where a site asks for more than the usual 2.2 seconds. The three eScholarship tools (108, 109, 110) differ: only the live check waits that long. On one computer they share two requests a minute, at least four seconds apart.
 
 ---
 

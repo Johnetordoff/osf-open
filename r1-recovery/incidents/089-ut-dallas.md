@@ -1,6 +1,6 @@
 # 089 · UT Dallas
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
 
 ## What failed
 
@@ -20,17 +20,17 @@ The tool for the old address is gone. The new one searches the collection "UT Da
 
 Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
+**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
 - **23 December 2026, 20:01:47 UTC, no pass with an earlier tool for Treasures @ UT Dallas.** 1 request, last answer HTTP 301. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 - **23 December 2026, 21:01:21 UTC, one request.** We asked whether the catalog's search for library systems (SRU) is open, and where three known theses are now. It is open. Two of them are in the collection that the tool searches. The third, an honors thesis of 2025, is in the catalog but not in that collection. HTTP 200.
 - **23 December 2026, 21:03:01 UTC, one request.** We tried the search that the tool sends. It gave 133 theses. HTTP 200.
-- **23 December 2026, 21:11:54 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the tool has changed: it waits 10 seconds between requests, and it reads the catalog's answers in a new way. The requests are the same.
+- **23 December 2026, 21:11:54 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **23 December 2026, 22:02:59 UTC, one request.** We read the server's robots.txt. It leaves the search open and asks for 10 seconds between requests. HTTP 200.
-- **23 December 2026, 23:11:35 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then one detail has changed: a stray control character in a record no longer hides the whole answer. The requests are the same.
-- **24 December 2026, 00:11:36 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **23 December 2026, 23:11:35 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **24 December 2026, 00:11:36 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 
 Every request, with its time, address and HTTP status: [receipts/089.json](../receipts/089.json). The text of the answers is not kept there.
 
