@@ -57,7 +57,9 @@ def fold(value):
 
 
 def matches(query, *texts):
-    return set(fold(query)) <= set(fold(" ".join(texts)))
+    """Whether every word of the query is there. A longer word may be part of one, as in USAspending."""
+    known = fold(" ".join(texts))
+    return all(word in known or len(word) > 4 and word in " ".join(known) for word in fold(query))
 
 
 def brief(agency):

@@ -190,14 +190,16 @@ def read(request):
 # --- Check a translation ------------------------------------------------------------
 NUMBER = r"\d{1,3}(?:[ '’]\d{3})+(?:[.,]\d+)?(?!\d)|\d+(?:[.,]\d+)*|(?<!\d)\.\d+"
 CLOSE = NUMBER.replace(r"[ '’]", "['’]")  # The same, where a space never joins two numbers.
-SIGN = r"(?:(?<![\w)\].,])-)?"
+# A letter or digit, except in Chinese, Japanese, Thai and Lao, which put no space before a number.
+LETTER = r"[^\W\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]"
+SIGN = rf"(?:(?<!{LETTER})(?<![)\].,])-)?"
 COMPARED = r"<=|>=|[<>≤≥=±≈~]"
-IDENTIFIER = re.compile(r"https?://[^\s<>\"]+|\b10\.\d{4,9}/[^\s<>\"]+|\b(?:[A-Z]{2,7}\d{4,}(?:\.\d+)?|rs\d{3,})\b")
+IDENTIFIER = re.compile(rf"https?://[!-~]+|(?<!{LETTER})(?:10\.\d{{4,9}}/[!-~]+|(?:[A-Z]{{2,7}}\d{{4,}}(?:\.\d+)?|rs\d{{3,}})(?!{LETTER}))")
 FORMULA = re.compile(r"\$[^$]+\$")
 CITED = re.compile(r"\[(\s*\d{1,3}(?:\s*[-,;]\s*\d{1,3})*\s*)\]")
 UNITS = ("kg|mg|μg|ng|pg|g|mL|μL|nL|dL|L|km|cm|mm|μm|nm|m|ms|μs|ns|s|min|h|kHz|MHz|GHz|Hz|°C|°F|K|kPa|MPa|GPa|Pa|mmHg|mmol|μmol|nmol|pmol|"
          "mol|mM|μM|nM|pM|M|kDa|Da|bp|kb|Mb|kW|MW|W|mV|kV|V|mA|A|kJ|J|keV|MeV|GeV|TeV|eV|IU|kcal|ppm|ppb|rpm|dB|%|‰")
-UNIT = re.compile(rf"(?<=\d) ?({UNITS})(?![\w°])")
+UNIT = re.compile(rf"(?<=\d) ?({UNITS})(?!{LETTER}|°)")
 
 
 def plain(value):
