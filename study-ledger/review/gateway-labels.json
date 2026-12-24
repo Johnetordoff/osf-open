@@ -53,7 +53,11 @@
     "fee": "The institution may charge fees for this route. Check before continuing.",
     "attribution": "Directory sources",
     "thesis": "Thesis or dissertation",
-    "unsaved": "Download your draft before saving a destination. Saving reloads the project."
+    "unsaved": "Download your draft before saving a destination. Saving reloads the project.",
+    "routeApi": "Deposit through an authenticated API is documented for this platform.",
+    "routeMediated": "The institution receives, reviews or uploads the work.",
+    "routeManual": "Authors deposit on the repository’s own website.",
+    "routeUnverified": "No deposit route has been confirmed. Ask the institution first."
   },
   "es": {
     "heading": "Portal de publicación",
@@ -109,7 +113,11 @@
     "fee": "La institución podría cobrar por esta vía. Compruébalo antes de continuar.",
     "attribution": "Fuentes del directorio",
     "thesis": "Tesis o disertación",
-    "unsaved": "Descarga el borrador antes de guardar el destino. Al guardar se recarga el proyecto."
+    "unsaved": "Descarga el borrador antes de guardar el destino. Al guardar se recarga el proyecto.",
+    "routeApi": "Esta plataforma documenta el depósito mediante una API con autenticación.",
+    "routeMediated": "La institución recibe, revisa o sube el trabajo.",
+    "routeManual": "Los autores depositan en el sitio web del repositorio.",
+    "routeUnverified": "No se ha confirmado ninguna vía de depósito. Consulta primero a la institución."
   },
   "fr": {
     "heading": "Portail de publication",
@@ -165,7 +173,11 @@
     "fee": "Cette procédure peut entraîner des frais. Vérifiez auprès de l’établissement avant de poursuivre.",
     "attribution": "Sources du répertoire",
     "thesis": "Mémoire ou thèse",
-    "unsaved": "Téléchargez le brouillon avant d’enregistrer la destination. Le projet sera rechargé."
+    "unsaved": "Téléchargez le brouillon avant d’enregistrer la destination. Le projet sera rechargé.",
+    "routeApi": "Cette plateforme documente le dépôt par une API authentifiée.",
+    "routeMediated": "L’établissement reçoit, vérifie ou met en ligne le travail.",
+    "routeManual": "Les auteurs déposent sur le site du dépôt.",
+    "routeUnverified": "Aucune voie de dépôt n’a été confirmée. Renseignez-vous d’abord auprès de l’établissement."
   },
   "ru": {
     "heading": "Портал публикации",
@@ -221,7 +233,11 @@
     "fee": "Учреждение может взимать плату. Уточните условия перед продолжением.",
     "attribution": "Источники каталога",
     "thesis": "Дипломная работа или диссертация",
-    "unsaved": "Скачайте черновик перед сохранением места размещения. После сохранения проект перезагрузится."
+    "unsaved": "Скачайте черновик перед сохранением места размещения. После сохранения проект перезагрузится.",
+    "routeApi": "Для этой платформы описано размещение через API с авторизацией.",
+    "routeMediated": "Учреждение принимает, проверяет или загружает работу.",
+    "routeManual": "Авторы размещают работы на сайте репозитория.",
+    "routeUnverified": "Способ размещения не подтверждён. Сначала обратитесь в учреждение."
   },
   "ar": {
     "heading": "بوابة النشر",
@@ -277,7 +293,11 @@
     "fee": "قد تفرض المؤسسة رسومًا لهذا المسار. تحقّق قبل المتابعة.",
     "attribution": "مصادر الدليل",
     "thesis": "رسالة جامعية أو أطروحة",
-    "unsaved": "نزّل مسودتك قبل حفظ الوجهة. سيُعاد تحميل المشروع عند الحفظ."
+    "unsaved": "نزّل مسودتك قبل حفظ الوجهة. سيُعاد تحميل المشروع عند الحفظ.",
+    "routeApi": "توثّق هذه المنصة الإيداع عبر واجهة برمجية تتطلب المصادقة.",
+    "routeMediated": "تتسلّم المؤسسة العمل أو تراجعه أو ترفعه.",
+    "routeManual": "يودع المؤلفون أعمالهم في موقع المستودع نفسه.",
+    "routeUnverified": "لم يُؤكَّد أي مسار للإيداع. اسأل المؤسسة أولاً."
   },
   "zh-hans": {
     "heading": "发布入口",
@@ -333,6 +353,10 @@
     "fee": "该机构可能收取费用。请先核实再继续。",
     "attribution": "目录来源",
     "thesis": "学位论文",
-    "unsaved": "请先下载草稿，再保存目标。保存后项目将重新加载。"
+    "unsaved": "请先下载草稿，再保存目标。保存后项目将重新加载。",
+    "routeApi": "该平台提供了通过需身份验证的 API 存缴的文档。",
+    "routeMediated": "由机构接收、审核或上传作品。",
+    "routeManual": "作者在存储库网站上自行存缴。",
+    "routeUnverified": "尚未确认存缴途径。请先咨询该机构。"
   }
 }
