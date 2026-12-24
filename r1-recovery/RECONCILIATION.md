@@ -123,7 +123,7 @@ Run on 23 and 24 December 2026 (UTC):
 | --- | --- | --- |
 | Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 83 of 83 pass |
 | All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `b24c5d5` | pass: 670 Python tests, 201 Node tests, and its checks of downloads, routes, bundles and plugins |
-| GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
+| The same script on GitHub, [started by hand](https://github.com/Johnetordoff/osf-open/actions/runs/51504313511) | commit `4ecfdd7` | pass |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
 The tools last changed in commit `b24c5d5`. Later commits change only receipts and documents. The branch holds the project's `main` of 24 December, 03:17 UTC. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
