@@ -1,6 +1,6 @@
 # 108 · UC San Francisco
 
-**Search and lookup worked in an earlier version.** On 23 December 2026, an earlier version of the tool searched eScholarship, UC San Francisco, found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed. The present version has not run live yet. The title on the public page is not confirmed: `escholarship.org` answered our client with HTTP 403 there, so a person has to open it. Search matches an item's own keywords, not its title or text.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched eScholarship, UC San Francisco, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: `escholarship.org` answered our client with HTTP 403 there, so a person has to open it. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
@@ -19,11 +19,12 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
 
 ## Live check
 
 - **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: title on the public page. Since then the code that all tools share has changed.
+- **24 December 2026, 00:31:30 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/108.json](../receipts/108.json). The text of the answers is not kept there.
 
@@ -65,7 +66,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough?
+- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. Our second test record at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 - Would eScholarship let a program read its item pages? It refused the check there, although its interface for programs had just answered.
 

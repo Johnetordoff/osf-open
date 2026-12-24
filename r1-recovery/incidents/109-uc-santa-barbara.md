@@ -1,6 +1,6 @@
 # 109 · UC Santa Barbara
 
-**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
@@ -68,7 +68,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough?
+- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. Our second test record at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 - Should the library's own thesis repository represent the campus instead?
 

@@ -62,7 +62,7 @@ Most pages outside GitHub were read through search results only, because our tes
 ## Still open
 
 - Is the older site still running? Our two tries got no connection.
-- May the older repository stand for the university? The newest item that we saw is from April 2021.
+- May the older repository stand for the university? The newest item that we saw is from April 2021. According to search results, the [announcement of RAD](https://www.uml.edu/myuml/submissions/2025/2025-10-27-15-27-55-introducing-umass-lowell-rad-resea.aspx) in October 2025 does not say what happens to the older one. A university publishing fund named it in [2022](https://www.uml.edu/office-sustainability/curriculum-research/sustainable-publishing-fund.aspx), and a [newer page](https://www.uml.edu/office-sustainability/curriculum-research/open-access-publishing-fund.aspx) of the fund's office no longer does.
 - Would the library issue a read-only login for RAD?
 
 ---

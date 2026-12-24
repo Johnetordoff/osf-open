@@ -2,11 +2,10 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 00:16 UTC:
+State on 24 December 2026, 00:34 UTC:
 
 - **None passed** the full live check.
-- **7 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 013, 022, 089, 095, 109, 133, 171.
-- **1 worked in an earlier version** of the tool. The present version still needs its live check: 108.
+- **8 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 013, 022, 089, 095, 108, 109, 133, 171.
 - **2 are built, but not confirmed live**: 110, 138.
 - **16 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 101, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
@@ -17,7 +16,7 @@ Each tool asks the site that holds the records, never an index of it. Some cover
 - **Theses only:** Drexel (022), UT Dallas (089) and Tulane (095), through the open search of their library catalogs, and Rutgers (071).
 - **Data only:** Johns Hopkins (039), Princeton (067), UT Health San Antonio (093), Virginia (171) and UC Berkeley (101), where it is Dryad data with a Berkeley author.
 
-One kind of search is narrow: for three University of California campuses (108, 109 and 110), it looks only at an item's own keywords.
+One kind of search is narrow: for three University of California campuses (108, 109 and 110), it looks only at an item's own keywords. Some items have none, and a search cannot find those.
 
 More here:
 

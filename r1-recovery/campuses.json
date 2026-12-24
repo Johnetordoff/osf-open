@@ -449,6 +449,7 @@
     "kind": "escholarship",
     "unit": "ucsf",
     "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
     "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
@@ -472,6 +473,7 @@
     "kind": "escholarship",
     "unit": "ucsb",
     "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
     "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
@@ -495,17 +497,18 @@
     "kind": "escholarship",
     "unit": "ucsc",
     "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
     "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
-        "query": "vector-borne disease, thermal response",
+        "query": "mosquito evolution",
         "id": "4gj774jj",
         "title": "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission"
       },
       {
-        "query": "charitable giving",
-        "id": "0n95f6v3",
-        "title": "Managing People and Organizations: Three Field Experiments in Firms"
+        "query": "climate change",
+        "id": "8n19z338",
+        "title": "Geographic variation in the response of Culex pipiens life history traits to temperature"
       }
     ]
   },

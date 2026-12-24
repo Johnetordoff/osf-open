@@ -1197,7 +1197,7 @@ class Campuses(unittest.TestCase):
         self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 101 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
         for field, keys in (("landing_needs_a_person", "013 022 067 089 095 108 109 110 133 171"),  # Pages that the check must not open.
-                            ("note", "007 022 055 080 081 089 095 138"),
+                            ("note", "007 022 055 080 081 089 095 108 109 110 138"),
                             ("terms", "093 171"),  # Both ask an app to show their terms.
                             ("interval", "007 022 089 095 101 108 109 110"),  # These sites get longer pauses.
                             ("community", "133 183"), ("collection", "093 171"), ("without", "051 171"),  # These keep other records out.

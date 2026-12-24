@@ -1,14 +1,15 @@
 # 110 · UC Santa Cruz
 
-**Built, not checked live.** The tool for eScholarship, UC Santa Cruz is built and passes its offline tests. The live check has not run yet. Search matches an item's own keywords, not its title or text.
+**No pass.** The tool for eScholarship, UC Santa Cruz is built, but its live check failed: it found another record than the known one. The fault was in the check, not in the tool: its two search words are not among the keywords that eScholarship keeps for the known thesis. The check now uses one of the thesis's own keywords and has to run again. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
-- **No request for this campus is on record.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
+- **No request for this campus was on record before 24 December 2026.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
+- **24 December, 00:27:23 UTC: the live check did not find the known record.** eScholarship answered HTTP 200 with one record, [a paper by the thesis's author](https://escholarship.org/uc/item/8n19z338), and not the thesis that the check looks for. The search was right and the check was wrong. We had taken its two search words from a web search result for the thesis's PDF. A single request at 00:32:33 UTC showed that eScholarship keeps other keywords for the thesis, and those two for the paper ([receipt](../receipts/110.json)). The same request showed that our second test record has no keywords at all, so this kind of search cannot find it. We have replaced both test searches.
 
 ## Root cause
 
-The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus was never run before 24 December 2026. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
 
 Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
 
@@ -18,16 +19,19 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsc_escholarship_search` and `ucsc_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run one live check, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** Run the live check again with the corrected test search, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
 
 ## Live check
 
-Not run. On 23 December 2026 the same site answered a search, a lookup and a second page for [UC San Francisco](108-uc-san-francisco.md), and refused its item page with HTTP 403.
+- **24 December 2026, 00:27:31 UTC, no pass.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page.
+- **24 December 2026, 00:32:34 UTC, one request.** We asked eScholarship for the keywords of three known records. The thesis of the live check has "climate change", "Disease Ecology", "mosquito borne disease", "mosquito evolution" and "temperature tolerance". The paper that the check had found instead has "Thermal response" and "Vector-borne disease" among many others. Our second test record, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none. HTTP 200.
+
+Every request, with its time, address and HTTP status: [receipts/110.json](../receipts/110.json). The text of the answers is not kept there.
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
-- [The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission](https://escholarship.org/uc/item/4gj774jj), with the search "vector-borne disease, thermal response"
-- [Managing People and Organizations: Three Field Experiments in Firms](https://escholarship.org/uc/item/0n95f6v3), with the search "charitable giving"
+- [The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission](https://escholarship.org/uc/item/4gj774jj), with the search "mosquito evolution"
+- [Geographic variation in the response of Culex pipiens life history traits to temperature](https://escholarship.org/uc/item/8n19z338), with the search "climate change"
 
 ## Repository and search
 
@@ -35,7 +39,7 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [eScholarship, UC Santa Cruz](https://escholarship.org/uc/ucsc) ([official](https://guides.library.ucsc.edu/etds)) |
 | Software | eScholarship's own software, by the California Digital Library (CDL) ([its public source code](https://github.com/eScholarship/escholapi)) |
-| Search | `GET https://escholarship.org/graphql?query={unit(id:"ucsc"){items(first:5,tags:["keyword:vector-borne disease","keyword:thermal response"]){total nodes{id status title published authors(first:5){total nodes{name}}}}}}` ([official](https://help.escholarship.org/support/solutions/articles/9000147730)) |
+| Search | `GET https://escholarship.org/graphql?query={unit(id:"ucsc"){items(first:5,tags:["keyword:mosquito evolution"]){total nodes{id status title published authors(first:5){total nodes{name}}}}}}` ([official](https://help.escholarship.org/support/solutions/articles/9000147730)) |
 | Exact record | `GET https://escholarship.org/graphql?query={item(id:"ark:/13030/qt4gj774jj"){id status title published authors(first:30){total nodes{name}} units{id parents{id parents{id parents{id parents{id parents{id parents{id }}}}}}}}}` ([its public source code](https://github.com/eScholarship/escholapi/blob/744b8c68e45780d85df87383351ca86cbba40966/lib/access/accessSchema.rb#L1258)) |
 | Public page | `https://escholarship.org/uc/item/{the 8 characters after qt}` ([its public source code](https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/jsx/pages/ItemPage.jsx)) |
 | Sign-in | none |
@@ -46,7 +50,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - "Due to ongoing issues related to LLM training, eScholarship currently rate limits API access to 2 request per minute. If you require a higher rate limit, contact us." (undated; an older copy says there is no set maximum, so follow the stricter text) ([official](https://help.escholarship.org/support/solutions/articles/9000223035))
 - "Please do not abuse the API with thousands of requests per hour for hours at a time." ([official](https://help.escholarship.org/support/solutions/articles/9000147730))
@@ -60,7 +64,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough?
+- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. Our second test record at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 
 ---

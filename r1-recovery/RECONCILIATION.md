@@ -56,7 +56,7 @@ Checked on 23 December 2026. The list of 29 matches the pending queue, plus Rutg
     - Our tool for Weill Cornell covers only that college's part of eCommons, so it needs a name of its own. An open pull request, [#141](https://github.com/Johnetordoff/osf-open/pull/141), gives Cornell's name in that queue to an index Finder. The tracker keeps ["Weill separate"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7914267524) from Cornell too.
 16. **UT San Antonio (091) and UT Health San Antonio (093) merged** on [1 September 2025](https://news.uthscsa.edu/utsa-and-ut-health-san-antonio-complete-merger-to-become-the-university-of-texas-at-san-antonio/). Their repositories are still separate, so we kept both entries.
 17. **Another branch covers some of the same repositories.** `claude/optimistic-hamilton-aymvg2` has unreleased Node versions for East Carolina, Maine and Tulane, without live checks. It has one for Boston College too, but that one reads the university's data on Harvard Dataverse. The project's Finder for that data is on hold (item 11), so do not run it. One of its tool names equals ours, `ecu_scholarship_direct`. Keep one of the two. We suggest the Python one, because the project is moving to Python. The branch also changes the existing index Finder for Lehigh (042): its results also link to Lehigh's own record page, where the index has the link.
-18. **Two open pull requests change the code that our tools share.** [#140](https://github.com/Johnetordoff/osf-open/pull/140) and [#142](https://github.com/Johnetordoff/osf-open/pull/142) edit `finder_core.py`. Our 73 offline tests pass with both versions. But after either merge every tool counts as changed, and its live check has to run again. We suggest to merge those two first, then this branch, and to run the live checks after that. Two small changes to our own shared code can wait for the same moment, because they have the same effect: 4 seconds between any two requests to eScholarship, and a warning when a site counts hits but sends none.
+18. **Two open pull requests change the code that our tools share.** [#140](https://github.com/Johnetordoff/osf-open/pull/140) and [#142](https://github.com/Johnetordoff/osf-open/pull/142) edit `finder_core.py`. A trial merge of this branch with both passes all offline checks of the project (655 Python tests, 200 Node tests). But after either merge every tool counts as changed, and its live check has to run again. We suggest to merge those two first, then this branch, and to run the live checks after that. Two small changes to our own shared code can wait for the same moment, because they have the same effect: 4 seconds between any two requests to eScholarship, and a warning when a site counts hits but sends none.
 
 ## Who can unblock what
 
@@ -64,13 +64,12 @@ We have asked nobody yet. The project owner decides who writes to each library o
 
 | Who | What we need | Universities |
 | --- | --- | --- |
-| We | Run the first live check | 110 |
-| We | Run the live check again, because the tool has changed since | 108 |
+| We | Run the live check again with a corrected test search | 110 |
 | We | Try the site once more on another day | 138 |
 | Project owner | Lift the hold, so that one live check can run, usually 3 or 4 requests to each site. We found no record of a refusal. But a project note speaks of "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. | 024, 051, 055, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only, or for UC Berkeley, Dryad data with a Berkeley author | 022, 071, 089, 095, 101 |
-| Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search | 108, 109, 110 |
+| Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search. It misses items that have no keywords. | 108, 109, 110 |
 | Project owner | Decide before a release how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our three share one count on each computer. The five hosted ones each count on their own. | 108, 109, 110 |
 | Project owner | Say whether records of the Galveston campus and of partner organizations count for Texas A&M. Most Galveston records are left out for now. | 080 |
 | Project owner | Say whether the university's data archive could stand for Maine, if the library keeps the login | 132 |
@@ -131,9 +130,9 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
 | 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; public page not confirmed |
 | 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | Dryad data with a UC Berkeley author | On hold: refused |
-| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup worked in an earlier version; present version not checked live |
+| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; public page not confirmed |
 | 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup work; public page not confirmed |
-| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Built, not checked live |
+| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | No pass |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
 | 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; public page not confirmed |
