@@ -64,6 +64,9 @@ python3 -B r1-recovery/test_recovery.py
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 
+# Exercise the hosted sites' request limits against fixtures.
+node --test hosted/hosted.test.mjs
+
 # Validate the local university directory and isolated per-repository candidates.
 python3 -B -m unittest discover -s university -p "test_*.py"
 python3 -B university/check.py
