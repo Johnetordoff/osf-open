@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-ucla-dataverse",
+  "version": "0.1.0",
+  "description": "Search published datasets in UCLA Dataverse and check an exact record. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-ucla-dataverse",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "dataverse.ucla.edu"
+    ]
+  }
+}
