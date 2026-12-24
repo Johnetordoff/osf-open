@@ -1,6 +1,6 @@
 # 013 · Carnegie Mellon University
 
-**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched KiltHub, found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: KiltHub's website answered our program with a check for robots, so a person has to open it.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched KiltHub, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: KiltHub's website answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
@@ -21,16 +21,17 @@ The tool searches Carnegie Mellon's own section through Figshare's public API, t
 
 Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. Before a release, settle the question about Figshare's terms: the project owner decides, or we ask Figshare support and KiltHub, kilthub@andrew.cmu.edu.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. Before a release, settle the question about Figshare's terms: the project owner decides, or we ask Figshare support and KiltHub, kilthub@andrew.cmu.edu.
 
 ## Live check
 
 - **23 December 2026, 22:11:39 UTC, one request.** We asked Figshare's interface for its robots.txt. It has none. HTTP 404.
-- **23 December 2026, 22:26:05 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 22:26:05 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the tool names a field for each word, as Figshare's guide asks.
 - **23 December 2026, 22:28:13 UTC, one request.** We asked for the same words in the title, and named that field for each word. The known record was the only result. HTTP 200.
 - **23 December 2026, 22:34:09 UTC, one request.** We asked for them in all main fields, again named for each word. Three records came back, the known one among them. The tool now searches this way. HTTP 200.
 - **24 December 2026, 00:07:02 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 01:41:31 UTC, one request.** We asked KiltHub's website for its own robots.txt. It answered with a check for robots, so we do not open its pages. HTTP 202.
+- **24 December 2026, 01:49:47 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 
 Every request, with its time, address and HTTP status: [receipts/013.json](../receipts/013.json). The text of the answers is not kept there.
 

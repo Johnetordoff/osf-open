@@ -27,7 +27,7 @@ Built: `ucsc_escholarship_search` and `ucsc_escholarship_record`. The code is in
 - **24 December 2026, 00:27:31 UTC, no pass with an earlier version.** 1 request, last answer HTTP 200. Not shown: known record found by search, same record by lookup, second page, title on the public page. Since then the code that all tools share has changed.
 - **24 December 2026, 00:32:34 UTC, one request.** We asked eScholarship for the keywords of three known records. The thesis of the live check has "climate change", "Disease Ecology", "mosquito borne disease", "mosquito evolution" and "temperature tolerance". The paper that the check had found instead has "Thermal response" and "Vector-borne disease" among many others. Our second test record, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none. HTTP 200.
 - **24 December 2026, 01:27:31 UTC, one request.** We asked how many of the campus's public items have keywords: 18,241 of 20,933, which is 87%. Subjects are on 3,536. HTTP 200.
-- **24 December 2026, 01:32:25 UTC, no pass with an earlier version.** 2 requests, last answer HTTP 200. Not shown: second page, title on the public page. Since then the code that all tools share has changed.
+- **24 December 2026, 01:32:25 UTC, no pass with an earlier version.** 2 requests, last answer HTTP 200. Not shown: second page, title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 
 Every request, with its time, address and HTTP status: [receipts/110.json](../receipts/110.json). The text of the answers is not kept there.
 

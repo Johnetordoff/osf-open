@@ -28,7 +28,7 @@ Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code
 
 ## Live check
 
-- **23 December 2026, 20:01:59 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 202. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 20:01:59 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 202. Not shown: title on the public page. Now it searches only LibraData and leaves out the College at Wise.
 - **23 December 2026, 21:59:10 UTC, one request.** We asked the site for its robots.txt. It answered with a check for robots. HTTP 202.
 - **23 December 2026, 23:01:22 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 

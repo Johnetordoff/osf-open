@@ -277,5 +277,64 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": "carnegie_mellon_kilthub_direct",
+    "fingerprint": "f98212186e61a430",
+    "commit": "87396f674077963a9773ecd919c64d76b7e9ed63",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:49:41Z",
+    "finished_utc": "2026-12-24T01:49:47Z",
+    "stopped": "landing page not opened: KiltHub's website answered our program with a check for robots on 24 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:49:41Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 795
+      },
+      {
+        "utc": "2026-12-24T01:49:44Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/v2/articles/14866251",
+        "status": 200,
+        "type": "application/json",
+        "ms": 621
+      },
+      {
+        "utc": "2026-12-24T01:49:47Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":2,\"page_size\":1}",
+        "type": "application/json",
+        "ms": 510
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": null,
+    "sample": {
+      "id": "14866251",
+      "title": "TrajAir: A General Aviation Trajectory Dataset",
+      "url": "https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251",
+      "doi": "10.1184/R1/14866251.v1"
+    }
   }
 ]

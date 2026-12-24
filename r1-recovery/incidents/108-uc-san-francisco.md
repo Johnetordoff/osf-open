@@ -23,7 +23,7 @@ Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in
 
 ## Live check
 
-- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: title on the public page. Since then the code that all tools share has changed.
 - **24 December 2026, 00:31:30 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 
 Every request, with its time, address and HTTP status: [receipts/108.json](../receipts/108.json). The text of the answers is not kept there.
