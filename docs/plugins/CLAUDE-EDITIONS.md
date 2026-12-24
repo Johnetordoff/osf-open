@@ -88,6 +88,8 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 
 Each one is fixed to a single repository. OpenAlex limits how many anonymous requests you can make each day.
 
+UCLA Library switched off its Dataverse for the winter closure, so `finder-for-ucla-dataverse` could not be checked live on 24 December 2026. It reports that the repository is unavailable until the site is back.
+
 | Plugin | What it does |
 | --- | --- |
 | [`finder-for-oxford-ora`](../../plugins/claude/finder-for-oxford-ora/README.md) | Search public research records in the Oxford University Research Archive (ORA) through the OpenAlex index and check an exact record. Metadata with source links. |
