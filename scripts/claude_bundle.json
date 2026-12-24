@@ -561,17 +561,14 @@
     "translate-paper": [
       "scientific-paper-translator-es",
       "scientific-paper-translator-bn",
-      "scientific-paper-translator-sw"
+      "scientific-paper-translator-sw",
+      "scientific-paper-translator"
+    ],
+    "trace-us-funding": [
+      "us-government-funded-research"
     ]
   },
   "leftOut": [
-    {
-      "why": "Hosted only. Research services in six languages.",
-      "plugins": [
-        "us-government-funded-research",
-        "scientific-paper-translator"
-      ]
-    },
     {
       "why": "A separate app and its hosted service.",
       "plugins": [

@@ -21,6 +21,7 @@ CONFIG = ROOT / "scripts/claude_bundle.json"
 OUTPUT = ROOT / "plugins/open-scholarship-finders"
 RESEARCH = "skills/find-research/"
 OSF = "skills/review-osf-study/"
+FUNDING = "skills/trace-us-funding/"
 REPO = "https://github.com/Johnetordoff/osf-open"
 # Anthropic's directory holds a plugin for review when a text file passes 256 KiB.
 MAXIMUM = 240_000
@@ -28,7 +29,9 @@ WRITTEN = (".claude-plugin/icon.png", "README.md", RESEARCH + "SKILL.md", RESEAR
            RESEARCH + "scripts/bundle_text.py",
            *(f"{RESEARCH}scripts/finders/{name}.py" for name in (
                "arxiv", "genie", "gnomad", "open_data", "specimens", "us_research")),
-           "skills/find-institute-data/SKILL.md", OSF + "SKILL.md", "skills/translate-paper/SKILL.md")
+           "skills/find-institute-data/SKILL.md", OSF + "SKILL.md", "skills/translate-paper/SKILL.md",
+           "skills/translate-paper/scripts/paper.py", FUNDING + "SKILL.md", FUNDING + "scripts/funding.py", FUNDING + "scripts/web.py",
+           *(f"{FUNDING}data/{name}.json" for name in ("agencies", "portals", "repositories")))
 MODULES = ("finder_core.py", "finder_text.py", "affiliation.py", "clinicaltrials.py", "lookup.py")
 FINDERS = {name.replace("-", "_"): ROOT / f"plugins/finder-for-{name}/runtime.py" for name in (
     "figshare", "dryad", "harvard-dataverse", "mendeley-data", "pangaea", "zenodo", "internet-archive",
@@ -143,7 +146,8 @@ def hosts(config):
     checks = {h for item in config["skills"]
               for h in json.loads((ROOT / item["from"]).parents[1].joinpath(".claude-plugin/plugin.json").read_text())
               .get("network", {}).get("hosts", ())}
-    return sorted(named | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io"})
+    return sorted(named | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io",
+                                   "pmc-oa-opendata.s3.amazonaws.com"})
 
 
 def manifest(config):
@@ -184,6 +188,7 @@ def generate():
     for name in WRITTEN:
         if (OUTPUT / name).is_file():
             files[name] = (OUTPUT / name).read_bytes()
+    files["skills/translate-paper/scripts/web.py"] = files[FUNDING + "scripts/web.py"]
     return {OUTPUT / name: data for name, data in files.items()}
 
 
