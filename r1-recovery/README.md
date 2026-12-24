@@ -2,7 +2,7 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 00:34 UTC:
+State on 24 December 2026, 00:36 UTC:
 
 - **None passed** the full live check.
 - **8 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. A program could not read the title on the public page, so a person has to compare it: 013, 022, 089, 095, 108, 109, 133, 171.

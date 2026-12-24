@@ -99,11 +99,11 @@ Run on 23 and 24 December 2026 (UTC):
 | Test | Code | Result |
 | --- | --- | --- |
 | Offline tests of these tools, `r1-recovery/test_recovery.py` | the files in this folder | 73 of 73 pass |
-| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `792910a` | pass: 639 Python tests, 200 Node tests, and its checks of downloads, routes, bundles and plugins |
+| All offline checks of the project, `scripts/check_offline.sh`, on a fresh clone | commit `dfab7a8` | pass: 639 Python tests, 200 Node tests, and its checks of downloads, routes, bundles and plugins |
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
-The tools and their settings are those of commit `792910a`. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs, and two of those ran while 16 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December).
+The tools and their settings are those of commit `dfab7a8`. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs, and two of those ran while 16 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December).
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
