@@ -14,7 +14,7 @@ Confidence: low. To confirm: One permitted search. JSON with status 200 means no
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt, so read that first. Then run one permitted live check, once the owner lifts the hold.
+The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt. So once the owner lifts the hold, read that file first, then run one live check.
 
 Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 

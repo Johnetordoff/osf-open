@@ -6,7 +6,7 @@
 
 - **20 December 2026, 06:34:59 UTC: nothing in an index.** OpenAIRE, an outside index of repositories, returned no records for this one ([run 50591840344](https://github.com/Johnetordoff/osf-open/actions/runs/50591840344)). That says nothing about the repository itself.
 - **20 December 2026, 06:37:20 UTC: refused.** `GET https://ur.bc.edu/oai/request?verb=ListRecords&metadataPrefix=oai_dc` answered HTTP 403 after 91 ms ([run 50592060929](https://github.com/Johnetordoff/osf-open/actions/runs/50592060929)). The log kept neither headers nor body. The log does not print the address. [The script](https://github.com/Johnetordoff/osf-open/blob/59a4844489bc993d5b90f199d60f4c5c838ae639/institutional-finders/r1_openaire_probe.py) builds it. It ran on a GitHub cloud machine and named itself `IndependentResearchFinderQA/0.1`.
-- **20 December: challenged elsewhere.** Harvard Dataverse holds some Boston College data. Search and lookup worked there, but the record page answered HTTP 202, the sign of a check for robots. The project put that source on hold ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947)). Its Finder for that data, `boston-college-dataverse`, exists but is switched off.
+- **20 December: challenged elsewhere.** Harvard Dataverse holds some Boston College data. Search and lookup worked there, but the record page answered HTTP 202, the sign of a check for robots. The project put its Finder for that data, `boston-college-dataverse`, on hold ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947)).
 - **23 December, 14:19:18 UTC: held back.** A live run of the project's checks sent nothing for Boston College, because the project's Finder for its Harvard Dataverse data is on hold ([run 51354057549](https://github.com/Johnetordoff/osf-open/actions/runs/51354057549), line `blocked boston-college-dataverse preflight source_page_hold`). In the same run, the check of Harvard Dataverse itself had failed a minute earlier.
 - **23 December, 18:39:56 UTC: outage, and our mistake.** We sent one search to Harvard Dataverse before we had connected it to that hold. It answered HTTP 301 to Harvard's status page, which reports an outage since 22 December ([status](https://support.dataverse.harvard.edu/status)). We have sent nothing there since ([receipt](../receipts/007.json)).
 - **23 December, 21:59:59 UTC: closed to programs.** The robots.txt of LIRA, the Law School's repository, closes `/api` and `/search` to all programs. Our tool needs `/api` ([receipt](../receipts/007.json)).
@@ -19,7 +19,7 @@ Confidence: medium. To confirm: Boston College Libraries say whether harvesting 
 
 ## Correction
 
-Send nothing more to ur.bc.edu or to Harvard Dataverse: the first refused us, and the second is on hold. Ask Boston College Libraries for a documented search address. The tool that we built searches LIRA, the Law School's open repository, but its robots.txt closes the search to programs, so ask there too.
+For Boston College, send nothing more to ur.bc.edu or to Harvard Dataverse: the first refused us, and the project's Finder for the second is on hold. Ask Boston College Libraries for a documented search address. The tool that we built searches LIRA, the Law School's open repository, but its robots.txt closes the search to programs, so ask there too.
 
 Built: `boston_college_law_lira_search` and `boston_college_law_lira_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -53,7 +53,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This site holds the Law School's own work and its law reviews, which also print authors from other universities. So a result means "held by Boston College Law School's repository", not "by Boston College". A lookup succeeds only if the record is published and public.
 
-**Other sources.** Harvard Dataverse holds some Boston College data. It is on hold, because its record page answered HTTP 202, the sign of a check for robots. If LIRA answers a lookup with HTTP 403, for example for a restricted record, the tool stops asking for an hour.
+**Other sources.** Harvard Dataverse holds some Boston College data. The project's Finder for that data is on hold, because the record page answered HTTP 202, the sign of a check for robots. If LIRA answers a lookup with HTTP 403, for example for a restricted record, the tool stops asking for an hour.
 
 ## Limits and permission
 

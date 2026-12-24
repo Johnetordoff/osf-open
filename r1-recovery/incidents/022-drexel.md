@@ -6,7 +6,7 @@
 
 - **20 December 2026, 06:35:06 UTC: nothing in an index.** OpenAIRE, an outside index of repositories, returned no records for this one ([run 50591840344](https://github.com/Johnetordoff/osf-open/actions/runs/50591840344)). That says nothing about the repository itself.
 - **20 December 2026, 06:37:28 UTC: no search found.** `GET https://researchdiscovery.drexel.edu/view/google/siteindex.xml` answered HTTP 200 with a site map ([run 50592060929](https://github.com/Johnetordoff/osf-open/actions/runs/50592060929)). A site map lists links. It cannot be searched. The log does not print the address. [The script](https://github.com/Johnetordoff/osf-open/blob/59a4844489bc993d5b90f199d60f4c5c838ae639/institutional-finders/r1_openaire_probe.py) builds it. It ran on a GitHub cloud machine and named itself `IndependentResearchFinderQA/0.1`.
-- **23 December, 19:59 to 20:01 UTC: no search of the repository's own entries.** We sent five requests to the library's server, and all answered HTTP 200. The harvesting feed returned a known thesis by its ID. The open search (SRU) found library books for "MXenes batteries", but not that thesis: the repository's own entry for it has no title there.
+- **23 December, 19:59 to 20:01 UTC: no search of the repository's own entries.** We sent five requests to the library's server, and all answered HTTP 200. The harvesting feed returned a known thesis by its ID. The open search (SRU) holds the repository's entry for that thesis too, but without a title or other words, so a search by words does not find that entry. For "MXenes batteries" it gave 38 results. We read five, and they were library books.
 
 ## Root cause
 
@@ -28,9 +28,9 @@ Built: `drexel_theses_direct_search` and `drexel_theses_direct_record`. The code
 - **23 December 2026, 20:00:50 UTC, one request.** We asked whether the library's server offers the search for library systems (SRU). It does. HTTP 200.
 - **23 December 2026, 20:01:10 UTC, one request.** We searched it for "MXenes batteries". It gave 38 results, and the five shown were library books. HTTP 200.
 - **23 December 2026, 20:01:17 UTC, one request.** We asked it for a known thesis by its ID. It gave one entry, without a title. HTTP 200.
-- **23 December 2026, 20:01:33 UTC, one request.** We searched it for title words of the same thesis. No result. HTTP 200.
+- **23 December 2026, 20:01:33 UTC, one request.** We asked for the same entry again, this time only if it holds the words "MXenes batteries". No result, so a search by words does not find that entry. HTTP 200.
 - **23 December 2026, 20:59:58 UTC, one request.** We read the server's robots.txt. It leaves the feed and the search open and asks for 10 seconds between requests. HTTP 200.
-- **23 December 2026, 21:00:53 UTC, one request.** We searched for title words of other theses. One thesis of 2015 was found. HTTP 200.
+- **23 December 2026, 21:00:53 UTC, one request.** We searched for title words of another known thesis, from 2015. It was the only result. HTTP 200.
 - **23 December 2026, 21:01:59 UTC, one request.** We read the catalog entry of that thesis. It names the library's collection of theses, but holds no link to the repository. HTTP 200.
 - **23 December 2026, 21:02:58 UTC, one request.** We tried the search that the tool sends, inside that collection. The thesis was found. HTTP 200.
 - **23 December 2026, 22:01:31 UTC, one request.** We looked for a second known thesis with the same search. It gave 15 theses, both known ones among them. HTTP 200.
@@ -60,7 +60,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** The catalog covers everything that the library owns. Every request names the library's own collection of this university's theses. A lookup succeeds only if that collection holds the record, the library shows it to the public, and it has the number that was asked for.
 
-**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index](../../plugins/r1-repositories/finder-for-drexel-research-discovery/README.md). It is not counted as a pass. OpenAlex still lists its source, `S7407064447`, under the name of an older Drexel repository, [iDEA](https://openalex.org/S7407064447), but its entries come from the feed of Drexel Research Discovery and link there. The tracker also named a plant collection of the Academy of Natural Sciences of Drexel University as a candidate. It says that the tie to Drexel does not make the collection the campus's own, and that the repository itself stays the first choice ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912669581)). We sent nothing there.
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index](../../plugins/r1-repositories/finder-for-drexel-research-discovery/README.md). It is not counted as a pass. OpenAlex still lists its source, `S7407064447`, under the name of an older Drexel repository, [iDEA](https://openalex.org/S7407064447), but most of the entries that we looked at come from the feed of Drexel Research Discovery and link there. The tracker also named a plant collection of the Academy of Natural Sciences of Drexel University as a candidate. It says that the tie to Drexel does not by itself make the collection the campus's own, and that the repository itself stays the first choice ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7912669581)). We sent nothing there.
 
 ## Limits and permission
 

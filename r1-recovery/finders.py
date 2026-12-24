@@ -340,8 +340,8 @@ class Figshare:
     help = "An item number, item URL or DOI from this repository. A DOI ending in .v2 reads that version."
     origin = "https://api.figshare.com"
     client_key = "figshare"  # The shared client allows a POST only to Figshare's public search.
-    search_by = ("by words in an item's main fields, such as its title and description. An item must have them all. Short and "
-                 "common words, and any after the eleventh, are left out")
+    search_by = ("by words in an item's main fields, such as its title and description, newest first. An item must have them "
+                 "all. Short and common words, and any after the eleventh, are left out")
     skipped = frozenset("and are but for into not such that the their then there these they this was will with".split())
 
     def __init__(self, campus):
@@ -375,8 +375,10 @@ class Figshare:
     async def search(self, ask, query, limit, page):
         # Figshare wants the field named for each word. Without it, a live search listed ten unrelated papers and not the
         # item with both words in its title. It reads a space as OR, takes an apostrophe for a quotation mark in its newer
-        # version, allows ten operators and does not index short and common words.
-        text = words(query).replace("'", " ").split()
+        # version, and allows ten operators. An item must have every word that is sent, so short and common words are left
+        # out: one that Figshare does not index would empty the result. Its guide does not say which words those are.
+        text = " ".join(w.strip("._") for w in words(query).replace("'", " ").split()).split()
+        need(text, "invalid")
         useful = [w for w in text if len(w) > 2 and w not in self.skipped] or text
         body = core.to_json({"search_for": " AND ".join(":search_term: " + w for w in useful[:11]),
                              "institution": self.institution, "page": page, "page_size": limit})
@@ -636,10 +638,18 @@ class Alma:
                       date=one(re.findall("[0-9]{4}", " ".join(dates))), fileStatus=clean(one(access), 200) or None,
                       summary=clean(one(self.texts(work, "m:abstract")), 1400) or None)
 
+    def legal(self, found):
+        """A space for a character that XML forbids. It keeps the words on both sides apart."""
+        code = int(found[1]) if found[1] else int(found[2], 16) if found[2] else 0
+        allowed = code in (9, 10, 13) or 31 < code < 0xD800 or 0xDFFF < code < 0xFFFE or 0xFFFF < code < 0x110000
+        return found[0] if allowed else " "
+
     async def rows(self, ask, query, start, size):
-        root = tree(await ask(self.service + urllib.parse.urlencode({
+        text = await ask(self.service + urllib.parse.urlencode({
             "version": "1.2", "operation": "searchRetrieve", "recordSchema": "mods", "startRecord": start,
-            "maximumRecords": size, "query": self.within + query}, quote_via=urllib.parse.quote)))
+            "maximumRecords": size, "query": self.within + query}, quote_via=urllib.parse.quote))
+        # One forbidden character in one record would hide the whole answer. It can come as it is or spelled out, as in &#12;.
+        root = tree(re.sub("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]|&#(?:([0-9]{1,8})|x([0-9A-Fa-f]{1,8}));", self.legal, text))
         need(root.tag == "{%s}searchRetrieveResponse" % self.names["s"], "format")  # A login page can be proper XML too.
         total = root.findtext("s:numberOfRecords", "", self.names)
         # A search that the library did not understand comes back with a count of zero and a diagnostic.

@@ -1,6 +1,6 @@
 # 109 · UC Santa Barbara
 
-**Built, not checked live.** The tool for eScholarship, UC Santa Barbara is built and passes its offline tests. The live check has not run yet. Search matches an item's own keywords, not its title or text.
+**Search and lookup work, not yet a pass.** On 23 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text.
 
 ## What failed
 
@@ -9,9 +9,9 @@
 
 ## Root cause
 
-The tool for this campus has not run yet. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
+The tool for this campus was never run before 23 December 2026. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
 
-Confidence: medium. To confirm: One live search and one lookup, within the shared limit.
+Confidence: medium. Confirmed on 23 December 2026: search, lookup and page 2 worked.
 
 ## Correction
 
@@ -19,13 +19,16 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Run one live check, within the shared limit of two requests a minute. A person then opens the public page once and compares the title, because eScholarship refused such a page to our program. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
 
 ## Live check
 
 - **23 December 2026, 22:24:49 UTC, one request.** We asked the site for its robots.txt. It refused: "Request blocked". HTTP 403.
+- **23 December 2026, 23:28:26 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
 
-Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there. On 23 December 2026 the same site answered a search, a lookup and a second page for [UC San Francisco](108-uc-san-francisco.md), and refused its item page with HTTP 403.
+Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there.
+
+To finish it, a person opens [the public page](https://escholarship.org/uc/item/6kq360ss) and compares its title with "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions".
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
 
@@ -59,8 +62,8 @@ Most pages outside GitHub were read through search results only, because our tes
 - Site terms: "you are welcome to use eScholarship content for text mining via our public API, so long as you respect the eScholarship API Terms of Use". ([official](https://escholarship.org/terms))
 - Notice of September 15, 2026: "ongoing, unscheduled, intermittent outages" affecting the website, the API and OAI-PMH, caused by "bot swarms". The site may be taken down on purpose to contain costs, and visitors may be asked to verify they are human. No permanent fix. ([official](https://help.escholarship.org/support/solutions/articles/9000276571))
 - Open metadata policy encourages use of titles, authors and dates through OAI-PMH or the API; abstracts are excluded, so do not republish them. ([official](https://help.escholarship.org/support/solutions/articles/9000210775))
-- The site's public code answers a request for robots.txt with two rules for all programs: stay out of `/search`, and leave 4 seconds between requests. This rules out the website's own title search for a tool. It leaves `/graphql`, which the tool uses, and `/uc/item` open. We asked for the live file on 23 December 2026 at 22:24 UTC, and the site refused with HTTP 403 ([receipt](../receipts/109.json)). ([official](https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/server.rb#L387))
-- An outside project's test used an eScholarship page until 13 October 2026. Then it moved to another site, because eScholarship "is now behind an AWS WAF CAPTCHA", a check for robots. On 23 December 2026 the interface for programs, `/graphql`, answered our three requests for [UC San Francisco](108-uc-san-francisco.md) without such a check. An item page and robots.txt answered HTTP 403 (receipts [108](../receipts/108.json) and [109](../receipts/109.json)). ([outside source](https://github.com/sul-dlss-labs/doi-pdf/blob/328b933fd168287d4bbdfc953a1b11bcb9da9897/tests/test_browser.py#L130))
+- The site's public code answers a request for robots.txt with two rules for all programs: stay out of `/search`, and leave 4 seconds between requests. This rules out the website's own title search for a tool. It leaves `/graphql`, which the tool uses, and `/uc/item` open. Our tool keeps to two requests a minute, but those two can leave at the same moment. We asked for the live file on 23 December 2026 at 22:24 UTC, and the site refused with HTTP 403 ([receipt](../receipts/109.json)). ([official](https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/server.rb#L387))
+- An outside project's test used an eScholarship page until 13 October 2026. Then it moved to another site, because eScholarship "is now behind an AWS WAF CAPTCHA", a check for robots. On 23 December 2026 the interface for programs, `/graphql`, answered all our requests without such a check. An item page and robots.txt answered HTTP 403 (receipts [108](../receipts/108.json) and [109](../receipts/109.json)). ([outside source](https://github.com/sul-dlss-labs/doi-pdf/blob/328b933fd168287d4bbdfc953a1b11bcb9da9897/tests/test_browser.py#L130))
 - The project's tracker says OAI-PMH is restricted during upgrades. No official text saying so was found in repeated searches, so treat OAI-PMH as off limits until the provider confirms it. ([where we looked](https://help.escholarship.org/support/solutions/articles/9000133474))
 
 ## Still open

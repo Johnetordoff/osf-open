@@ -19,7 +19,7 @@ Send nothing for now. Ask Cornell University Library, through its [feedback form
 
 Built: `weill_cornell_ecommons_search` and `weill_cornell_ecommons_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Cornell University Library for permission. When it agrees and the owner lifts the hold, read https://ecommons.cornell.edu/robots.txt, then run one live check.
+**Next step:** Ask Cornell University Library, through its [feedback form](https://ecommons.cornell.edu/info/feedback), for permission. When it agrees and the owner lifts the hold, read https://ecommons.cornell.edu/robots.txt, then run one live check.
 
 ## Live check
 

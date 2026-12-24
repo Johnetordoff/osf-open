@@ -19,7 +19,7 @@ The tool searches RUcore directly and keeps the theses of New Brunswick schools.
 
 Built: `rutgers_rucore_search` and `rutgers_rucore_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Rutgers University Libraries, rucore@libraries.rutgers.edu, whether a small read-only tool may use `/api/search/`. The site's robots.txt closes that address to programs, although the library's own page offers it to them. When they agree and the project owner lifts the hold, run one live check: no second page has been read yet. The owner also says whether theses alone count.
+**Next step:** Ask Rutgers University Libraries, rucore@libraries.rutgers.edu, whether a small read-only tool that people use from AI apps may use `/api/search/`. The site's robots.txt closes that address to all programs, and the whole site to many AI programs, although the library's own page offers the service to programs. When they agree and the project owner lifts the hold, run one live check: no second page has been read yet. The owner also says whether theses alone count.
 
 ## Live check
 

@@ -11,7 +11,7 @@
 
 The repository was never tried before 23 December 2026. The tracker already knew the address of its interface. It still lacked the ID of the UMBC part of the shared service, and a public record to prove the match. It also had to wait for a pause that the project kept for shared DSpace sites. The ID was near at hand. It stands in the address of UMBC's own page, which the project's [directory](https://github.com/Johnetordoff/osf-open/blob/8ca9003ab22eb08f1048206d833e801af9fccdda/study-ledger/review/institutions.json#L134) has listed since 21 December, and in the service's [public settings](https://github.com/umd-lib/mdsoar-angular/blob/da2406e687828cbae342e1829274d9f5a04c8d11/config/config.yml#L88-L91).
 
-Confidence: high. To confirm: One search limited to UMBC that finds a known record. This worked on 23 December.
+Confidence: high. Confirmed on 23 December 2026: one search limited to UMBC found a known record.
 
 ## Correction
 
@@ -23,7 +23,7 @@ Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in
 
 ## Live check
 
-- **23 December 2026, 20:02:20 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 400. Not shown: title on the public page. Since then the code that all tools share has changed.
+- **23 December 2026, 20:02:20 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 400. Not shown: title on the public page. Since then the tool has changed, also in how a lookup checks that a record belongs to UMBC. The search and the lookup send the same requests.
 - **23 December 2026, 22:11:42 UTC, one request.** We asked the service's interface for its robots.txt. It leaves the address of the search open and asks for no delay. HTTP 200.
 - **23 December 2026, 23:02:10 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 

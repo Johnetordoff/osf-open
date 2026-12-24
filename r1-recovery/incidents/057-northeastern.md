@@ -17,7 +17,7 @@ Confidence: medium. To confirm: A written answer from the library.
 
 Send nothing without permission. Ask the library's repository team for access for a named read-only tool, and which public collection it may search.
 
-**Next step:** Ask the library's repository team, Library-Repository-Team@northeastern.edu, for access.
+**Next step:** Ask the library's repository team, Library-Repository-Team@northeastern.edu, for access for a named read-only tool, and which public collection it may search.
 
 ## Live check
 

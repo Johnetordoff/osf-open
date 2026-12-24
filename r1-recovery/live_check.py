@@ -263,8 +263,9 @@ def check(campus, network):
         if reply.get("isError"):
             if options["client"].pause_until > core.now_ms() and network.run:  # The Finder took this for a refusal.
                 network.rest()
-            raise network.stopped or Stop(tool[1:] + (": HTTP %s. " % network.run[-1]["status"] if network.run else ": ")
-                                          + reply["content"][0]["text"])
+            last = network.run[-1] if network.run else {}  # A request without an answer has an error and no status.
+            cause = "HTTP %s. " % last["status"] if last.get("status") else last.get("error", "").rstrip(":") + ". "
+            raise network.stopped or Stop(tool[1:] + ": " + (cause if last else "") + reply["content"][0]["text"])
         return reply["structuredContent"]
 
     core.fetch, original = finders.watched(network, options["client"]), core.fetch

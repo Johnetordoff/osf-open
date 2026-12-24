@@ -425,10 +425,19 @@ class Adapters(unittest.TestCase):
         self.assertEqual(s.requests[-1][2]["search_for"].count(" AND "), 10)  # Figshare allows no more.
         self.assertTrue(s.requests[-1][2]["search_for"].endswith(" AND :search_term: ten AND :search_term: eleven"))
         s = Source("figshare", [], [])
+        s.search("Tidal marsh ... et al. ___")  # Dots and lines are no words, and a dot makes no word longer.
+        self.assertEqual(s.requests[-1][2]["search_for"], ":search_term: tidal AND :search_term: marsh")
+        s.search("to be ...")
+        self.assertEqual(s.requests[-1][2]["search_for"], ":search_term: to AND :search_term: be")
+        self.assertIn("Use public keywords", s.search("___"))
+        s = Source("figshare", [], [])
         s.search("Zoé's marsh")
         self.assertEqual(s.requests[-1][2]["search_for"], ":search_term: zoé AND :search_term: marsh")
-        s.search("to be or not")  # Figshare indexes none of these words.
+        s.search("to be or not")  # There are no other words, so these are sent.
         self.assertEqual(s.requests[-1][2]["search_for"], ":search_term: to AND :search_term: be AND :search_term: or AND :search_term: not")
+        s = Source("figshare", [])
+        s.search("and are but for into not such that the their then there these they this was will with marsh")
+        self.assertEqual(s.requests[-1][2]["search_for"], ":search_term: marsh")  # Each common word is left out.
         for flag in ("embargoed", "confidential"):
             found = self.confirmed(Source("figshare", article(**{"is_" + flag: True})),
                                    "https://hub.example.edu/articles/Tidal/7654321/2")
@@ -608,10 +617,14 @@ class Adapters(unittest.TestCase):
             page = Source("alma", books(odd, book())).search()  # One odd record does not hide the others.
             self.assertEqual([page["count"], page["omittedCount"]], [1, 1])
         self.assertEqual(Source("alma", books()).search()["count"], 0)
-        self.assertEqual(Source("alma", books(total=3)).search(page=2)["count"], 0)  # Past the last page.
-        pasted = Source("alma", books(book()).replace("Notes", "No\x0c\x01tes"))  # XML forbids both characters.
-        self.assertEqual(pasted.search()["records"][0]["summary"], "Notes")
-        for reply in ("<html><p>Are you human?</html>", "<html><title>Sign in</title></html>", books(book()).replace("?>", '?><!DOCTYPE x [<!ENTITY a "b">]>'), "{}", "",
+        self.assertEqual(Source("alma", books(total=5)).search(page=2)["count"], 0)  # Past the last page.
+        self.assertIn("could not be verified", Source("alma", books(total=6)).search(page=2))  # Page 2 should hold the sixth.
+        for c in "\x00 \x08 \x0b \x0c \x0e \x1f \ufffe \uffff &#0; &#12; &#x1F; &#xffff; &#55357; &#x110000;".split(" "):  # XML forbids them all.
+            pasted = Source("alma", books(book()).replace("Notes", "Field" + c + "notes, Zo&#235; &#x1F989;"))
+            self.assertEqual(pasted.search()["records"][0]["summary"], "Field notes, Zoë \U0001f989", ascii(c))
+        # An answer must not declare entities, also not behind a character that is taken out before the reading.
+        declared = [books(book()).replace("?>", '?><!%s x [<!ENTITY a "b">]>' % word) for word in ("DOCTYPE", "DOC\x00TYPE", "DOC&#0;TYPE")]
+        for reply in ("<html><p>Are you human?</html>", "<html><title>Sign in</title></html>", *declared, "{}", "",
                       (401, {}, ""), (404, {}, ""), (410, {}, "")):  # Here a 401 or a 404 closes the search as a whole.
             for ask in (Source.search, lambda source: source.record("9912345678")):
                 s = Source("alma", reply)
@@ -725,7 +738,8 @@ class Limits(unittest.TestCase):
         self.assertEqual(len(s.requests), 2)
 
     def test_what_a_client_is_told(self):
-        for site, how in (("dspace", "by public keywords"), ("escholarship", "Titles and full text are not searched")):
+        for site, how in (("dspace", "by public keywords"), ("escholarship", "Titles and full text are not searched"),
+                          ("figshare", "newest first. An item must have them all. Short and common words")):
             with mock.patch.dict(SITES[site], terms=" Terms apply."):
                 options = Source(site).options
             self.assertEqual(options["serverInfo"], {"name": "campus-finder", "version": "0.1.0", "title":
@@ -948,11 +962,14 @@ class Acceptance(unittest.TestCase):
             with mock.patch.object(self, "fetch", side_effect=error):
                 run = self.run_check()
             self.assertEqual([len(run["requests"]), run["requests"][0]["error"], run["qualified"]], [1, saved, False])
+            self.assertIn("search: " + saved.rstrip(":") + ". Could not connect", run["stopped"])
             self.clock += 7200
             answers = [core.Response(200, {"content-type": "application/json"}, [json.dumps(r).encode()]) for r in self.good()[:3]]
             with mock.patch.object(self, "fetch", side_effect=answers + [error]):  # Only the public page is out of reach.
                 run = self.run_check()
             self.assertEqual([len(run["requests"]), run["stopped"], run["qualified"]], [4, saved, False])
+
+        self.assertEqual(live_check.reason(ValueError("\x1b[2K" + "x" * 500)), "ValueError: [2K" + "x" * 185)
 
     def test_a_refusal_rests_the_host(self):
         self.clock += 0.9  # Receipts keep whole seconds, and a rest must not end early for that.
@@ -1179,6 +1196,13 @@ class Campuses(unittest.TestCase):
         self.assertEqual(len(self.campuses), 29)
         self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 101 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
+        for field, keys in (("landing_needs_a_person", "013 022 067 089 095 108 109 110 133 171"),  # Pages that the check must not open.
+                            ("note", "007 022 055 080 081 089 095 138"),
+                            ("terms", "093 171"),  # Both ask an app to show their terms.
+                            ("interval", "007 022 089 095 101 108 109 110"),  # These sites get longer pauses.
+                            ("community", "133 183"), ("collection", "093 171"), ("without", "051 171"),  # These keep other records out.
+                            ("handles", "024 080"), ("dois", "039 171")):
+            self.assertLessEqual(set(keys.split()), {c["key"] for c in self.campuses if c.get(field)}, field)
         for field in ("key", "id", "school"):
             values = [c[field] for c in self.campuses]
             self.assertEqual(len(set(values)), 29, field)

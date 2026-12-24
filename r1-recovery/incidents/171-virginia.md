@@ -20,7 +20,7 @@ Confidence: medium. Nobody can confirm it any more, because the status of the fa
 
 ## Correction
 
-The tool searches the university's own Dataverse, where LibraData lives. Its description shows the library's API terms and general terms, as the library asks of every app.
+The tool searches LibraData, the university's own collection in its Dataverse, and leaves out the College at Wise. Its description shows the library's API terms and general terms, as the library asks of every app.
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -69,7 +69,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Three more exist for Virginia. One reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). One is an unreleased draft, "Finder for UVA Cultural Heritage", and reads this site (`r1-private-171` in `analytics/finder_cases/draft.json`). The third, `uva_search`, reads this site too. It is on the unmerged branch `feature/zenodo-addon-r01`, and the project's [release checks](../../analytics/institution_checks.py) still name it. Which one should stay?
+- The project already has a direct Finder for this site, in [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md). It shows three results at most and has no second page. Ours adds pages and leaves out the College at Wise. Two more exist for Virginia. One reads DataCite, a register of DOIs, and not this site ([#127](https://github.com/Johnetordoff/osf-open/pull/127)). The other is an unreleased draft, "Finder for UVA Cultural Heritage", and reads this site (`r1-private-171` in `analytics/finder_cases/draft.json`). Which one should stay?
 - Virginia's terms ask apps not to hide who they are. Our client uses a neutral name, `research-metadata-check/1.0`. Should it use the project's public name instead?
 - What does this host's robots.txt say about the search? A program cannot read it.
 
