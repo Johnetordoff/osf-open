@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-cambridge-apollo",
+  "version": "0.1.0",
+  "description": "Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-cambridge-apollo",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.openalex.org"
+    ]
+  }
+}

@@ -1882,6 +1882,174 @@
       "version": "0.1.0"
     },
     {
+      "name": "finder-for-oxford-ora",
+      "source": "./plugins/claude/finder-for-oxford-ora",
+      "description": "Search public research records in the Oxford University Research Archive (ORA) through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-cambridge-apollo",
+      "source": "./plugins/claude/finder-for-cambridge-apollo",
+      "description": "Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ucl-research-data-repository",
+      "source": "./plugins/claude/finder-for-ucl-research-data-repository",
+      "description": "Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-edinburgh-datashare",
+      "source": "./plugins/claude/finder-for-edinburgh-datashare",
+      "description": "Search public datasets in Edinburgh DataShare, the University of Edinburgh data repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-zurich-zora",
+      "source": "./plugins/claude/finder-for-zurich-zora",
+      "description": "Search public research records in the Zurich Open Repository and Archive (ZORA) of the University of Zurich through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-eth-zurich-research-collection",
+      "source": "./plugins/claude/finder-for-eth-zurich-research-collection",
+      "description": "Search public research records in the ETH Zurich Research Collection through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-epfl-infoscience",
+      "source": "./plugins/claude/finder-for-epfl-infoscience",
+      "description": "Search public research records in Infoscience, the EPFL repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-cern-institutional-repository",
+      "source": "./plugins/claude/finder-for-cern-institutional-repository",
+      "description": "Search public research records in the CERN Repository through DataCite and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-toronto-tspace",
+      "source": "./plugins/claude/finder-for-toronto-tspace",
+      "description": "Search public research records in TSpace, the University of Toronto repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ubc-circle",
+      "source": "./plugins/claude/finder-for-ubc-circle",
+      "description": "Search public research records in cIRcle, the University of British Columbia repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-cornell-ecommons",
+      "source": "./plugins/claude/finder-for-cornell-ecommons",
+      "description": "Search public research records in eCommons, the Cornell University repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-michigan-deep-blue",
+      "source": "./plugins/claude/finder-for-michigan-deep-blue",
+      "description": "Search public research records in Deep Blue, the University of Michigan repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-yale-dataverse",
+      "source": "./plugins/claude/finder-for-yale-dataverse",
+      "description": "Search published datasets in Yale Dataverse and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-ucla-dataverse",
+      "source": "./plugins/claude/finder-for-ucla-dataverse",
+      "description": "Search published datasets in UCLA Dataverse and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-northwestern-prism",
+      "source": "./plugins/claude/finder-for-northwestern-prism",
+      "description": "Search published records in Prism, the Northwestern University repository for health sciences, and check an exact record. Public metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-tec-de-monterrey",
+      "source": "./plugins/claude/finder-for-tec-de-monterrey",
+      "description": "Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-unam-tesis-digitales",
+      "source": "./plugins/claude/finder-for-unam-tesis-digitales",
+      "description": "Search public theses in Tesis Digitales, the thesis collection of Universidad Nacional Autónoma de México, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-uba-repositorio-digital",
+      "source": "./plugins/claude/finder-for-uba-repositorio-digital",
+      "description": "Search public research records in the Repositorio Digital Institucional of Universidad de Buenos Aires through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-kyoto-kurenai",
+      "source": "./plugins/claude/finder-for-kyoto-kurenai",
+      "description": "Search public research records in KURENAI, the Kyoto University repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-utokyo-repository",
+      "source": "./plugins/claude/finder-for-utokyo-repository",
+      "description": "Search public research records in the University of Tokyo repository through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-nus-scholarbank",
+      "source": "./plugins/claude/finder-for-nus-scholarbank",
+      "description": "Search public research records in ScholarBank@NUS, the National University of Singapore repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-melbourne-minerva-access",
+      "source": "./plugins/claude/finder-for-melbourne-minerva-access",
+      "description": "Search public research records in Minerva Access, the University of Melbourne repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-monash-bridges",
+      "source": "./plugins/claude/finder-for-monash-bridges",
+      "description": "Search public datasets, theses and other outputs in Bridges, the Monash University repository, through DataCite and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-unsworks",
+      "source": "./plugins/claude/finder-for-unsworks",
+      "description": "Search public research records in UNSWorks, the UNSW Sydney repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-auckland-researchspace",
+      "source": "./plugins/claude/finder-for-auckland-researchspace",
+      "description": "Search public research records in ResearchSpace, the University of Auckland repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-nairobi-research-archive",
+      "source": "./plugins/claude/finder-for-nairobi-research-archive",
+      "description": "Search public research records in the University of Nairobi Research Archive through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-pretoria-upspace",
+      "source": "./plugins/claude/finder-for-pretoria-upspace",
+      "description": "Search public research records in UPSpace, the University of Pretoria repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "finder-for-cape-town-zivahub",
+      "source": "./plugins/claude/finder-for-cape-town-zivahub",
+      "description": "Search public datasets and other outputs in ZivaHub, the University of Cape Town data repository, through the OpenAlex index and check an exact record. Metadata with source links.",
+      "version": "0.1.0"
+    },
+    {
       "name": "scientific-paper-translator",
       "source": "./plugins/claude/scientific-paper-translator",
       "description": "Translate public scientific papers between Arabic, Chinese, English, French, Russian and Spanish, then check numbers, units and citations.",

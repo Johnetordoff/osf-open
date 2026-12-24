@@ -56,6 +56,10 @@ class FinderChecks(unittest.TestCase):
             for row in csv.DictReader(stream, delimiter="\t"):
                 case = cases["local-" + row["slug"]]
                 self.assertEqual(case["args"]["source"], row["id"])
+        with (root / "university/queue_profiles.tsv").open() as stream:
+            queued = {row["slug"] for row in csv.DictReader(stream, delimiter="\t")}
+        self.assertEqual(queued, {key.removeprefix("local-") for key, c in cases.items()
+                                  if c.get("stdio", [""])[0].startswith("plugins/claude/")})
         for slug in json.loads((root / "institutional-finders/profiles.json").read_text()):
             self.assertIn("local-institution-" + slug, cases)
         for plugin in (root / "plugins").glob("finder-for-*/"):
