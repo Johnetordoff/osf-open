@@ -49,7 +49,7 @@ def encode(value):
 
 def server(item):
     if "url" in item:
-        return {"type": "http", "url": gateway_url(item["name"])}
+        return {"type": "http", "url": item["url"]}
     args = ["${CLAUDE_PLUGIN_ROOT}/runtime.py"]
     if "profile" in item:
         args.append(item["profile"])
@@ -86,9 +86,9 @@ def skill(item):
 
 def readme(item, notice, service="the source API"):
     hosted = "url" in item
-    needs = ("It connects through the project's counting gateway to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
+    needs = ("It connects to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
              "It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed.")
-    flow = ("Your search terms and record IDs pass through the gateway to the hosted service and the source it queries. The gateway keeps anonymous daily call counts, not your search terms." if hosted else
+    flow = ("Your search terms and record IDs go to the hosted service and the source it queries." if hosted else
             f"Your search terms and record IDs go straight to {service}.")
     independent = ("\n\nThis plugin is independent. The institution behind the repository does not run or endorse it."
                    if "builder" in item else "")

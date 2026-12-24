@@ -2,7 +2,7 @@
 
 Source: scripts/finders/finder_core.py. Sync portable copies with scripts/sync_finders.py.
 Ported from runtime.mjs, evidence.mjs, repository.mjs and datacite.mjs. Tool names,
-inputs, outputs, wire format and error messages are unchanged.
+inputs, outputs, wire format and English error messages are unchanged. finder_text.py holds the sentences.
 Repository metadata is untrusted plain text. Never forward arbitrary upstream links.
 """
 import asyncio
@@ -17,6 +17,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+
+from finder_text import LANGUAGES, choose, say, spoken
 
 VERSION = "1.1.1"
 VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -262,29 +264,29 @@ def validate(tool, args, trim_ids=False):
     """Check top-level fields against the same definitions served by tools/list.
     Nested draft fields and repository-specific identifiers are checked before any lookup."""
     if not isinstance(args, dict):
-        fail("Supply a JSON object of tool arguments.")
+        fail(say("Supply a JSON object of tool arguments."))
     properties, required = tool["inputSchema"]["properties"], tool["inputSchema"]["required"]
     for key in required:
         if key not in args:
-            fail("Missing " + key + ".")
+            fail(say("Missing {name}.", name=key))
     for key in keys(args):
         value = args[key]
         if key not in properties:
-            fail("Unrecognized argument. Use only the listed tool inputs.")
+            fail(say("Unrecognized argument. Use only the listed tool inputs."))
         rule = properties[key]
         if "enum" in rule and not any(type(value) is str and value == x for x in rule["enum"]):
-            fail("Choose " + key + " from " + ", ".join(rule["enum"]) + ".")
+            fail(say("Choose {name} from {values}.", name=key, values=", ".join(rule["enum"])))
         if rule.get("type") == "integer" and (not is_integer(value) or as_float(value) < rule["minimum"]
                                               or as_float(value) > rule["maximum"]):
-            fail(key + " must be an integer between " + str(rule["minimum"]) + " and " + str(rule["maximum"]) + ".")
+            fail(say("{name} must be an integer between {low} and {high}.", name=key, low=rule["minimum"], high=rule["maximum"]))
         if rule.get("type") == "boolean" and not isinstance(value, bool):
-            fail(key + " must be true or false.")
+            fail(say("{name} must be true or false.", name=key))
         if rule.get("type") == "string":
             text = trim(value) if isinstance(value, str) else ""
             # Keep accepting copied DOIs with surrounding whitespace in the DOI/ID adapters.
             checked = text if trim_ids and key in ("id", "first", "second") else value
             if not text or ("maxLength" in rule and length(value) > rule["maxLength"]) or _CONTROLS.search(checked):
-                fail("Provide a valid " + key + " on one line.")
+                fail(say("Provide a valid {name} on one line.", name=key))
 
 
 # --- Shared evidence helpers --------------------------------------------------
@@ -311,11 +313,11 @@ def citation_warnings(c):
     warnings = []
     for k in ("title", "publicationDate", "year", "version", "doi", "url", "publisher"):
         if c[k] is None:
-            warnings.append("Missing " + k + ".")
+            warnings.append(say("Missing " + k + "."))
     if not c["creators"]:
-        warnings.append("Creator information is missing.")
+        warnings.append(say("Creator information is missing."))
     elif not complete_creators(c):
-        warnings.append("Creator list may be incomplete. Verify the source.")
+        warnings.append(say("Creator list may be incomplete. Verify the source."))
     return warnings
 
 
@@ -331,7 +333,7 @@ def research_brief(record, repository):
                 "metadataSource": first(value_of(get(record, "source")), repository + " public metadata")}
     warnings = citation_warnings(citation)
     if not truthy(value_of(get(record, "license"))):
-        warnings.append("License not reported. Check source reuse terms.")
+        warnings.append(say("License not reported. Check source reuse terms."))
     files = get(record, "files") if isinstance(get(record, "files"), list) else None
     file_count = count_of(get(record, "fileCount"))
     file_status = value_of(first(get(record, "fileStatus"), get(record, "access")))
@@ -345,21 +347,22 @@ def research_brief(record, repository):
     else:
         partial = listed < file_count
     if partial is True:
-        warnings.append("File list is partial.")
+        warnings.append(say("File list is partial."))
     if limited:
-        warnings.append("The repository reports limited file access. Check the record before reusing files.")
+        warnings.append(say("The repository reports limited file access. Check the record before reusing files."))
     restricted_listed = (sum(1 for f in files if truthy(get(f, "restricted")))
                          if listed and all(isinstance(get(f, "restricted"), bool) for f in files) else None)
     if files is not None and any(get(f, "restricted") is True for f in files):
-        warnings.append("At least one listed file has restricted access.")
+        warnings.append(say("At least one listed file has restricted access."))
     return {"citation": citation,
             "access": {"reportedLicense": value_of(get(record, "license")), "reportedTerms": value_of(get(record, "terms")),
                        "reportedStatus": value_of(first(get(record, "status"), get(record, "access"))),
                        "fileStatus": file_status, "fileCount": file_count, "listedFiles": listed,
                        "filesPartial": partial, "restrictedFilesListed": restricted_listed},
             "warnings": warnings,
-            "limitations": ["Public metadata only. File contents, reuse permissions, and scientific claims were not independently verified.",
-                            "Use the exact source link and version. Check missing or partial fields before citing."]}
+            "limitations": [
+                say("Public metadata only. File contents, reuse permissions, and scientific claims were not independently verified."),
+                say("Use the exact source link and version. Check missing or partial fields before citing.")]}
 
 
 def line(x):
@@ -403,12 +406,12 @@ def export_citation(c, fmt, draft=False):
         fields = [("title", "{" + tex(c["title"]) + "}"),
                   ("author", " and ".join("{" + tex(n) + "}" for n in c["creators"])),
                   ("year", c["year"]), ("publisher", tex(c["publisher"])), ("version", tex(c["version"])),
-                  ("doi", tex(c["doi"])), ("url", tex(c["url"])), ("note", DRAFT_LABEL if draft else None)]
+                  ("doi", tex(c["doi"])), ("url", tex(c["url"])), ("note", say(DRAFT_LABEL) if draft else None)]
         body = ["  " + k + " = {" + text_of(v) + "}" for k, v in fields if truthy(v)]
         return "@misc{" + key + ",\n" + ",\n".join(body) + "\n}"
     fields = [("TY", "GEN"), ("TI", c["title"])] + [("AU", n) for n in c["creators"]] + [
         ("PY", c["year"]), ("PB", c["publisher"]), ("ET", c["version"]), ("DO", c["doi"]), ("UR", c["url"]),
-        ("N1", DRAFT_LABEL if draft else None)]
+        ("N1", say(DRAFT_LABEL) if draft else None)]
     return "\r\n".join([k + "  - " + line(v) for k, v in fields if v is not None] + ["ER  - "])
 
 
@@ -436,6 +439,11 @@ async def read_pair(args, normalize, read):
 
 REFRESH_OPTION = {"type": "boolean", "default": False,
                   "description": "Fetch current repository metadata; bypass the brief in-memory record cache."}
+
+
+LANGUAGE_OPTION = {"type": "string", "enum": list(LANGUAGES), "default": "en",
+                   "description": "Language of messages and warnings: English, Arabic, Chinese, French, Russian or Spanish. "
+                                  "Titles, names and identifiers stay as published. Independent of the search words."}
 
 
 def now_ms():
@@ -559,10 +567,11 @@ def prepare_draft(changes):
                 draft["creatorCount"] = len(proposed)
         draft["year"] = year_of(draft["publicationDate"])
         exports = {"bibtex": export_citation(draft, "bibtex", True), "ris": export_citation(draft, "ris", True)}
-        warnings = [DRAFT_LABEL] + citation_warnings(draft)
+        warnings = [say(DRAFT_LABEL)] + citation_warnings(draft)
         if exports["bibtex"] is None:
-            warnings.append(UNAVAILABLE)
-        warnings.append("Edits stay in this preview. The repository record is unchanged. Local notes are excluded from citation exports.")
+            warnings.append(say(UNAVAILABLE))
+        warnings.append(say("Edits stay in this preview. The repository record is unchanged. "
+                            "Local notes are excluded from citation exports."))
         return {"mode": "local_preview_only", "source": evidence, "draft": draft, "changedFields": changed,
                 "apaStyleDraft": apa_draft(draft), "draftExports": exports, "resetChanges": {}, "warnings": warnings}
     return draft_for
@@ -579,9 +588,9 @@ def cite_record(record, repository, fmt=None):
                                                evidence["limitations"])
     citation = apa_draft(metadata) if fmt == "apa" else export_citation(metadata, fmt)
     if fmt == "apa":
-        warnings.append("APA-style draft. Verify the reported names, publisher and formatting.")
+        warnings.append(say("APA-style draft. Verify the reported names, publisher and formatting."))
     if citation is None:
-        warnings.append(UNAVAILABLE)
+        warnings.append(say(UNAVAILABLE))
     return {"format": fmt, "citation": citation, "metadata": metadata, "access": access, "warnings": warnings,
             "limitations": limitations}
 
@@ -615,8 +624,10 @@ def compare_records(first, second, repository):
                     if text_of(left).lower() == text_of(right).lower()
                     else "distinct_returned_identifiers_version_family_unconfirmed")
     return {"first": a, "second": b, "relationship": relationship, "comparison": comparison,
-            "limitations": ["Only reported metadata is compared. Equal values are not proof of equivalent datasets, identical files or a shared version family.",
-                            "Missing values are unknown. Verify original records and version identifiers."]}
+            "limitations": [
+                say("Only reported metadata is compared. Equal values are not proof of equivalent datasets, "
+                    "identical files or a shared version family."),
+                say("Missing values are unknown. Verify original records and version identifiers.")]}
 
 
 # --- Repository Finders -------------------------------------------------------
@@ -703,7 +714,7 @@ def search_page(response, page, limit):
     if omitted and not records:
         raise FinderError("schema")
     if omitted:
-        warnings.append("Unverified results omitted from this page (" + str(omitted) + ").")
+        warnings.append(say("Unverified results omitted from this page ({count}).", count=omitted))
     total = response.get("total")
     reported = num(total) if is_safe_integer(total) and as_float(total) >= 0 else None
     more = None if reported is None else page * limit < reported
@@ -786,7 +797,7 @@ def repository_tools(key, name, id_help, search_by="by public keywords"):
     ident = {"type": "string", "minLength": 1, "maxLength": 320, "description": id_help}
     fmt = {"type": "string", "enum": ["json", "apa", "bibtex", "ris"], "default": "json"}
     refresh = REFRESH_OPTION
-    return [
+    tools = [
         make_tool(key + "_search", "Search " + name,
                   "Find published " + name + " records " + search_by + ". Returns citation metadata and links. Keep the same limit for successive pages.", {
                       "query": {"type": "string", "description": "Public keywords only. Never send private text, secrets or URLs.", "minLength": 1, "maxLength": 160},
@@ -805,9 +816,17 @@ def repository_tools(key, name, id_help, search_by="by public keywords"):
                   "Preview reversible edits to a citation or notes with APA-style, BibTeX and RIS drafts. The source DOI, access, license and original fields stay intact.",
                   {"id": ident, "changes": DRAFT_CHANGES, "refresh": refresh}, ["id", "changes"]),
     ]
+    for tool in tools:
+        tool["inputSchema"]["properties"]["language"] = LANGUAGE_OPTION
+    return tools
 
 
-def error_handler(id_help, name):
+def id_help(provider):
+    return say(provider["idHelp"], **provider.get("idHelpValues", {}))
+
+
+def error_handler(id_help, name, **values):
+    """Explain an error code. The values fill in the help text, such as the name of a university."""
     messages = {
         "network": "Could not connect to the repository. Check service availability and try later.",
         "redirect": "The repository redirected the lookup, often a sign of maintenance. No redirect was followed. Check the repository website and try later.",
@@ -816,19 +835,21 @@ def error_handler(id_help, name):
         "busy": "Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.",
         "privateQuery": "Use public keywords without credentials, email addresses or URLs. Use the record tool for identifiers.",
         "draft": "Use public text in editable draft fields only. Remove credentials, signed links and email addresses. Keep the original DOI, access and license.",
-        "invalid": "Use public keywords, a limit of 1–10 and page 1–25 for search; id for lookup; id and optional json, apa, bibtex or ris format for citation; first and second for comparison; id and allowed changes for a local draft preview. " + id_help,
-        "unavailable": "A public record could not be confirmed. Check its identifier and publication status in " + name + ".",
+        "invalid": "Use public keywords, a limit of 1–10 and page 1–25 for search; id for lookup; id and optional json, apa, bibtex or ris format for citation; first and second for comparison; id and allowed changes for a local draft preview.",
+        "unavailable": "A public record could not be confirmed. Check its identifier and publication status in {name}.",
         "schema": "The repository response could not be verified. Check the original record before citing.",
         "too large": "Record metadata exceeds the safe size limit. Open the record on the repository.",
     }
 
     def message(error):
         code = "invalid" if isinstance(error, PublicError) else error.code if isinstance(error, FinderError) else None
+        if code == "invalid":
+            return say(messages[code]) + " " + say(id_help, **values)
         if code in messages:
-            return messages[code]
+            return say(messages[code], name=name)
         if code and re.fullmatch("http[45][0-9]{2}", code):
-            return "Repository returned HTTP " + code[4:] + ". Check the lookup before trying later."
-        return "Unexpected metadata. No record was confirmed."
+            return say("Repository returned HTTP {status}. Check the lookup before trying later.", status=code[4:])
+        return say("Unexpected metadata. No record was confirmed.")
     return message
 
 
@@ -879,8 +900,8 @@ def repository_options(provider):
         raise FinderError("invalid")
 
     return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name, "version": VERSION},
-            "tools": repository_tools(key, name, provider["idHelp"], provider.get("searchBy", "by public keywords")),
-            "invoke": invoke, "errorMessage": error_handler(provider["idHelp"], name)}
+            "tools": repository_tools(key, name, id_help(provider), provider.get("searchBy", "by public keywords")),
+            "invoke": invoke, "errorMessage": error_handler(provider["idHelp"], name, **provider.get("idHelpValues", {}))}
 
 
 # --- DataCite-indexed repositories -------------------------------------------
@@ -1095,8 +1116,13 @@ def dispatcher(options):
             tool = by_name.get(name) if isinstance(name, str) else None
             if not tool:
                 return _error(rid, -32602, "Unknown tool. Check tools/list.")
+            arguments = params.get("arguments", _MISSING)
+            asked = get(arguments, "language")
+            choose(asked)
             try:
-                data = await invoke(tool, params.get("arguments", _MISSING))
+                data = await invoke(tool, arguments)
+                if asked is not None:
+                    data = dict(data, **spoken())
                 return reply({"content": [{"type": "text", "text": to_json(data)}], "structuredContent": data})
             except Exception as e:
                 return reply({"isError": True, "content": [{"type": "text", "text": error_message(e)}]})
@@ -1162,7 +1188,8 @@ async def answer(dispatch, text, stdout):
 async def serve_async(options, stdin, stdout, max_active=MAX_ACTIVE):
     """Agents often send several lookups at once. Answer each as soon as it is ready;
     JSON-RPC clients match replies by id. Work that needs no network finishes in order."""
-    dispatch, reader, active = dispatcher(options), Frames(), set()
+    dispatch = options["dispatch"] if "dispatch" in options else dispatcher(options)
+    reader, active = Frames(), set()
     read = stdin.read1 if hasattr(stdin, "read1") else stdin.read
     while True:
         chunk = await asyncio.to_thread(read, 65536)

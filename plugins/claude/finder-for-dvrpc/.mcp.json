@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-dvrpc": {
       "type": "http",
-      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-dvrpc/mcp/claude-code"
+      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/dvrpc/mcp"
     }
   }
 }

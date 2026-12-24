@@ -74,4 +74,5 @@ def trials(lead, sponsor, example, **provider):
         return found
 
     return dict(provider, origin=ORIGIN, normalize=normalize, search=search, record=record,
-                idHelp="Use an NCT number such as " + example + " or its ClinicalTrials.gov link.")
+                idHelp="Use an NCT number such as {example} or its ClinicalTrials.gov link.",
+                idHelpValues={"example": example})

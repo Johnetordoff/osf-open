@@ -97,6 +97,29 @@ class Dataverse(unittest.TestCase):
             self.assertEqual(rt.clean(title), shown)
         self.assertEqual(rt.clean("Mail a&#64;b.example"), "", "an encoded address stays private")
 
+    def test_messages_follow_the_language_and_records_do_not(self):
+        for sentence in [*rt.FAILURE.values(), "Published dataset metadata", "OpenAlex, partial index"]:
+            self.assertEqual(len(rt.TEXT[sentence]), 5)
+        saved = rt.READ.read
+        self.addCleanup(setattr, rt.READ, "read", saved)
+        rt.READ.read = lambda *_: ok({"items": [ITEM, dict(ITEM, published_at=None)]})
+        source = next(r["id"] for r in rt.ROWS if r.get("route") == "Dataverse")
+
+        def ask(**args):
+            return rt.dispatch({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                "params": {"name": "university_search", "arguments": dict(args, source=source)}})["result"]
+        plain = ask(query="river")["structuredContent"]
+        self.assertNotIn("language", plain)
+        for language in rt.LANGUAGES[1:]:
+            with self.subTest(language=language):
+                found = ask(query="river", language=language)["structuredContent"]
+                self.assertEqual((found["language"], found["direction"]), (language, "rtl" if language == "ar" else "ltr"))
+                self.assertEqual((found["records"], found["omittedCount"]), (plain["records"], 1))
+                self.assertFalse({found["coverage"], *found["warnings"]} & {plain["coverage"], *plain["warnings"]})
+                refused = ask(query="token=private", language=language)
+                self.assertEqual(refused["content"][0]["text"], rt.say(rt.FAILURE["invalid"], language))
+        self.assertTrue(ask(query="river", language="de")["isError"])
+
     def test_only_uva_and_invalid_inputs_never_reach_a_provider(self):
         for key in ["pku", "harvard", "UVA", ORIGIN, "__proto__", ["uva"]]:
             with self.fails("invalid"):
