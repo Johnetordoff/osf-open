@@ -95,5 +95,36 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "101",
+    "school": "UC Berkeley",
+    "repository": "eScholarship, UC Berkeley",
+    "finder": null,
+    "purpose": "Four records by their IDs: do they carry the keywords of the new test searches, and does Berkeley's part hold them?",
+    "commit": "d5d27f08dda83610c21d97f8190159a92cadd7ae",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T04:18:08Z",
+    "finished_utc": "2026-12-24T04:18:09Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T04:18:08Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Ba%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt29x334z7%22%29%7Bid+title+status+keywords+units%7Bid%7D%7D+b%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt56k1d7r2%22%29%7Bid+title+status+keywords+units%7Bid%7D%7D+c%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt5jd0x77q%22%29%7Bid+title+status+keywords+units%7Bid%7D%7D+d%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt5kv9j162%22%29%7Bid+title+status+keywords+units%7Bid%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 352
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

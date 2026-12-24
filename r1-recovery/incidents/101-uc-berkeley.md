@@ -28,6 +28,7 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 - **23 December 2026, 22:11:12 UTC, one request.** We asked Dryad for its robots.txt. It leaves the address of the search open and asks for 5 seconds between requests. HTTP 200.
 - **23 December 2026, 22:15:09 UTC, no pass with an earlier tool for Dryad data with a UC Berkeley author.** 1 request, last answer HTTP 403. Not shown: known record found by search, same record by lookup, second page, title on the public page.
 - **24 December 2026, 03:18:01 UTC, one request.** To choose test searches, we put ten searches for four campuses into one request to eScholarship. That was too much for one request, and we will not send such a one again. No answer.
+- **24 December 2026, 04:18:08 UTC, one request.** We asked eScholarship for four records by their IDs. All four have the keywords that the new test searches use, and the two for this campus are in Berkeley's part of eScholarship. HTTP 200.
 
 Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there. On 23 December 2026 the same site answered a search and a lookup for [UC San Francisco](108-uc-san-francisco.md), and refused its item page with HTTP 403.
 
