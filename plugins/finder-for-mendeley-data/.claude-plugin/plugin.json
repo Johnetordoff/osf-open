@@ -1,5 +1,6 @@
 {
   "name": "finder-for-mendeley-data",
+  "displayName": "Finder for Mendeley Data",
   "version": "1.1.1",
   "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
   "author": {
@@ -20,6 +21,10 @@
     "DataCite metadata"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-mendeley-data",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.datacite.org"
