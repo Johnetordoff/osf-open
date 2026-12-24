@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-zurich-zora",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Zurich ZORA"
+      }
+    }
+  }
+}

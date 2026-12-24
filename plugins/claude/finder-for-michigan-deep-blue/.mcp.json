@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "finder-for-michigan-deep-blue": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime.py"
+      ]
+    }
+  }
+}

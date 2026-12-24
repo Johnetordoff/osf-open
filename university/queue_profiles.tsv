@@ -1,0 +1,7 @@
+id	slug	name	institution	country	term
+cern.cds	cern-institutional-repository	CERN Repository	CERN	CH	detector
+S4306400757	cornell-ecommons	eCommons	Cornell University	US	agriculture
+S4306400487	epfl-infoscience	Infoscience	EPFL	CH	photonics
+S4306400393	michigan-deep-blue	Deep Blue	University of Michigan	US	lakes
+monash.repo	monash-bridges	Bridges	Monash University	AU	water
+bl.ucld	ucl-research-data-repository	UCL Research Data Repository	University College London	GB	climate

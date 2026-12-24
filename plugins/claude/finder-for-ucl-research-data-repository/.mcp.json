@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "finder-for-ucl-research-data-repository": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime.py"
+      ]
+    }
+  }
+}
