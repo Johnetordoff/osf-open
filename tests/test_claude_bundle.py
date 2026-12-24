@@ -251,6 +251,14 @@ class Requests(TestCase):
                 self.assertEqual(urlsplit(self.sent[0]).path, path)
                 self.assertIn("W42", self.sent[1])
 
+    def test_a_broken_answer_does_not_lose_the_others(self):
+        self.reply = lambda url: Reply({"unexpected": []}) if "openalex" in url else None
+        broken, other = self.ask({"action": "record", "source": "biorxiv", "id": "10.1101/2020.02.07.937862"},
+                                 {"action": "search", "source": "osti", "query": "coral"})
+        self.assertIn("No record was confirmed", broken["error"])
+        self.assertIn("error", other)
+        self.assertEqual({urlsplit(url).netloc for url in self.sent}, {"api.openalex.org", "www.osti.gov"})
+
     def test_a_limited_site_gets_no_further_request(self):
         self.reply = lambda url: Reply({}, 429, **{"retry-after": "30"}) if "figshare" in url else None
         first, second, other = self.ask(*({"action": "search", "source": s, "query": "coral"} for s in ("figshare", "figshare", "osti")))

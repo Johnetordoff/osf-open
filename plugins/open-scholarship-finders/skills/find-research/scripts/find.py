@@ -262,6 +262,8 @@ async def answer(requests):
                     result["result"] = await ask(source, tool, arguments)
                 except Problem as problem:
                     result["error"] = str(problem)
+                except Exception as problem:  # One broken lookup must not lose the other results.
+                    result["error"] = "This script could not finish the lookup (" + type(problem).__name__ + "). No record was confirmed."
             if host in limited and "error" in result:
                 result["retryAfter"] = limited[host]  # As the site gave it, in seconds or as a date.
     await asyncio.gather(*(work_through(*item) for item in queues.items()))
