@@ -1,11 +1,14 @@
 """Generate Claude editions of the non-R1 plugins published for ChatGPT.
 
 Hosted entries connect to the same public MCP service as the ChatGPT edition.
-Science entries bundle the reviewed local Python runtime. Edit claude_ports.json,
-then run this script and scripts/marketplace.py.
+The others bundle a reviewed local Python runtime. "profile" selects a science
+source, and "builder" names the folder that holds the repository's profile.
+Edit claude_ports.json, then run this script and scripts/marketplace.py.
 """
 import argparse
 import json
+import runpy
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,6 +16,11 @@ CATALOG = ROOT / "scripts/claude_ports.json"
 OUTPUT = ROOT / "plugins/claude"
 SCIENCE = ROOT / "addons/science-finders"
 RUNTIME = SCIENCE / "finder.py"
+UNIVERSITY = ROOT / "plugins/finder-for-university-repositories/runtime.py"
+INSTITUTIONS = runpy.run_path(str(ROOT / "institutional-finders/build.py"))
+sys.path.insert(0, str(ROOT / "university"))
+from build import profiles  # noqa: E402
+
 REPO = "https://github.com/Johnetordoff/osf-open"
 PRIVACY = REPO + "/blob/main/docs/finders/PRIVACY.md"
 # Hosted editions default to their own Claude Code route on the measurement gateway.
@@ -42,7 +50,24 @@ def encode(value):
 def server(item):
     if "url" in item:
         return {"type": "http", "url": gateway_url(item["name"])}
-    return {"command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/runtime.py", item["profile"]]}
+    args = ["${CLAUDE_PLUGIN_ROOT}/runtime.py"]
+    if "profile" in item:
+        args.append(item["profile"])
+    return {"command": "python3", "args": args}
+
+
+def repository(item):
+    """The server files of a repository Finder, then the name and host of the only service it calls."""
+    if item["builder"] == "institutional-finders":
+        profile = INSTITUTIONS["PROFILES"][item["name"].removeprefix("finder-for-")]
+        return ({"runtime.py": INSTITUTIONS["runtime"](profile).encode()},
+                profile["name"], profile["origin"].removeprefix("https://"))
+    row, = (r for table in ("profiles.tsv", "queue_profiles.tsv") for r in profiles(table) if r["slug"] == item["name"])
+    # The university runtime reads its name, version and title from plugin.json.
+    identity = dict(name=item["name"], version=item["version"],
+                    extensions={"com.openai": {"interface": {"displayName": item["title"]}}})
+    return ({"plugin.json": encode(identity), "runtime.py": UNIVERSITY.read_bytes(), "data/sources.json": encode([row])},
+            row["route"], f"api.{row['route'].lower()}.org")
 
 
 def skill(item):
@@ -59,16 +84,18 @@ def skill(item):
             "Do not switch to another route to get around a limit.\n").encode()
 
 
-def readme(item, notice):
+def readme(item, notice, service="the source API"):
     hosted = "url" in item
     needs = ("It connects through the project's counting gateway to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
              "It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed.")
     flow = ("Your search terms and record IDs pass through the gateway to the hosted service and the source it queries. The gateway keeps anonymous daily call counts, not your search terms." if hosted else
-            "Your search terms and record IDs go straight to the source API.")
+            f"Your search terms and record IDs go straight to {service}.")
+    independent = ("\n\nThis plugin is independent. The institution behind the repository does not run or endorse it."
+                   if "builder" in item else "")
     return (f"# {item['title']} for Claude\n\n{item['description']}\n\n## Install\n\n```sh\n"
             "claude plugin marketplace add Johnetordoff/osf-open\n"
             f"claude plugin install {item['name']}@osf-open-plugins\n```\n\n{needs} Start a new session after installing.\n\n"
-            f"## Try it\n\n> {item['prompt']}\n\n{item['note']}\n\n## Privacy\n\n{flow} Do not send private or unpublished material. "
+            f"## Try it\n\n> {item['prompt']}\n\n{item['note']}{independent}\n\n## Privacy\n\n{flow} Do not send private or unpublished material. "
             f"[Privacy notice]({PRIVACY}) · [Support]({REPO}/issues) · [MIT license](LICENSE)\n\n---\n\n{notice}\n").encode()
 
 
@@ -78,11 +105,11 @@ def package(item, notice):
         source = item["title"].removeprefix("Finder for ")
         item["when"] = f"Use when the user asks about {source} public records. {item['description']}"
         item["prompt"] = f"Use {item['title']} to search for “{item['example']}”. Check the first result and cite it."
+    manifest = dict(
+        name=item["name"], version=item["version"], description=item["description"],
+        author={"name": "John Tordoff"}, license="MIT", repository=REPO,
+        homepage=f"{REPO}/tree/main/plugins/claude/{item['name']}", privacyPolicyUrl=PRIVACY)
     files = {
-        ".claude-plugin/plugin.json": encode(dict(
-            name=item["name"], version=item["version"], description=item["description"],
-            author={"name": "John Tordoff"}, license="MIT", repository=REPO,
-            homepage=f"{REPO}/tree/main/plugins/claude/{item['name']}", privacyPolicyUrl=PRIVACY)),
         ".mcp.json": encode({"mcpServers": {item["name"]: server(item)}}),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "README.md": readme(item, notice),
@@ -90,6 +117,11 @@ def package(item, notice):
     }
     if "profile" in item:
         files["runtime.py"] = RUNTIME.read_bytes()
+    if "builder" in item:
+        server_files, service, host = repository(item)
+        manifest["network"] = {"hosts": [host]}
+        files.update(server_files, **{"README.md": readme(item, notice, f"{service} (`{host}`)")})
+    files[".claude-plugin/plugin.json"] = encode(manifest)
     return files
 
 

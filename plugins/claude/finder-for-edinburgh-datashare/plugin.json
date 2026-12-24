@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-edinburgh-datashare",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Edinburgh DataShare"
+      }
+    }
+  }
+}

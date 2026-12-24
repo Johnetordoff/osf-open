@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-oxford-ora",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for Oxford University Research Archive"
+      }
+    }
+  }
+}

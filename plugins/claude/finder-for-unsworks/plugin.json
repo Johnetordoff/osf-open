@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-unsworks",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for UNSWorks"
+      }
+    }
+  }
+}

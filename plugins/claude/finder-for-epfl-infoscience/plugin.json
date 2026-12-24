@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-epfl-infoscience",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for EPFL Infoscience"
+      }
+    }
+  }
+}
