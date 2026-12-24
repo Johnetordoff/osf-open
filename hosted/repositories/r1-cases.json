@@ -1,0 +1,262 @@
+[
+ {
+  "key": "r1-cmu",
+  "name": "KiltHub Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/cmu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "robotics",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2110585328",
+   "locale": "en"
+  },
+  "id": "W2110585328",
+  "title": "Matching robot appearance and behavior to tasks to improve human-robot cooperation",
+  "source": "https://doi.org/10.1184/r1/6470249.v1",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-drexel",
+  "name": "Drexel Research Discovery Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/drexel/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "health",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W4400180752",
+   "locale": "en"
+  },
+  "id": "W4400180752",
+  "title": "Social problem-solving as a moderator of explanatory style and health",
+  "source": "https://doi.org/10.17918/00009571",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-ecu",
+  "name": "The ScholarShip Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ecu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "coastal",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2990304734",
+   "locale": "en"
+  },
+  "id": "W2990304734",
+  "title": "A Waterfront View of Coastal Hazards: Contextualizing Relationships among Geographic Exposure, Shoreline Type, and Hazard Concerns among Coastal Residents",
+  "source": "https://openalex.org/W2990304734",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-lehigh",
+  "name": "Lehigh Preserve Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/lehigh/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "bridges",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W7133060022",
+   "locale": "en"
+  },
+  "id": "W7133060022",
+  "title": "Canoe Creek bridge :",
+  "source": "https://openalex.org/W7133060022",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-montana",
+  "name": "Montana State ScholarWorks Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/montana/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "snow",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2161572469",
+   "locale": "en"
+  },
+  "id": "W2161572469",
+  "title": "Ultrasonic emissions in snow",
+  "source": "https://openalex.org/W2161572469",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-ncsu",
+  "name": "NC State Repository Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ncsu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "forest",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2132250686",
+   "locale": "en"
+  },
+  "id": "W2132250686",
+  "title": "A subcontinental view of forest plant invasions",
+  "source": "https://openalex.org/W2132250686",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-neu",
+  "name": "Digital Repository Service Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/neu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "networks",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2055620707",
+   "locale": "en"
+  },
+  "id": "W2055620707",
+  "title": "Immunization of complex networks",
+  "source": "https://hdl.handle.net/2047/d20002156",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-tamu",
+  "name": "OAKTrust Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/tamu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "water",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2081288537",
+   "locale": "en"
+  },
+  "id": "W2081288537",
+  "title": "Stratospheric water vapor feedback",
+  "source": "https://hdl.handle.net/1969.1/184205",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-ttu",
+  "name": "ThinkTech Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/ttu/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "cotton",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W2036853593",
+   "locale": "en"
+  },
+  "id": "W2036853593",
+  "title": "Sampling nucleotide diversity in cotton",
+  "source": "https://openalex.org/W2036853593",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-maine",
+  "name": "DigitalCommons@UMaine Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/maine/mcp",
+  "provider": "openalex",
+  "search": "search",
+  "args": {
+   "query": "lobster",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "W7209887664",
+   "locale": "en"
+  },
+  "id": "W7209887664",
+  "title": "The Lobster Bulletin, Summer 2011",
+  "source": "https://openalex.org/W7209887664",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-jhu",
+  "name": "Johns Hopkins Research Data Repository Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/jhu/mcp",
+  "provider": "datacite",
+  "search": "search",
+  "args": {
+   "query": "robot",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "10.7281/t1/ep0w7y",
+   "locale": "en"
+  },
+  "id": "10.7281/t1/ep0w7y",
+  "title": "Dataset: Audio-visual representations of object drops",
+  "source": "https://doi.org/10.7281/t1/ep0w7y",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-princeton",
+  "name": "Princeton Data Commons Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/princeton/mcp",
+  "provider": "datacite",
+  "search": "search",
+  "args": {
+   "query": "plasma",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "10.34770/p8qc-vr18",
+   "locale": "en"
+  },
+  "id": "10.34770/p8qc-vr18",
+  "title": "Dataset for \"Enhancement of total momentum flux due to partial ionization in laboratory spheromak merging\"",
+  "source": "https://doi.org/10.34770/p8qc-vr18",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ },
+ {
+  "key": "r1-uva",
+  "name": "LibraData Finder",
+  "url": "https://r1-repository-mcp-finders.johnetordoff.chatgpt.site/uva/mcp",
+  "provider": "datacite",
+  "search": "search",
+  "args": {
+   "query": "climate",
+   "locale": "en"
+  },
+  "lookup": "lookup",
+  "lookup_args": {
+   "id": "10.18130/v3/va6cm8",
+   "locale": "en"
+  },
+  "id": "10.18130/v3/va6cm8",
+  "title": "Walaszek Dissertation R Scripts",
+  "source": "https://doi.org/10.18130/v3/va6cm8",
+  "evidence": "university/OPENAI-HANDOFF.md"
+ }
+]

@@ -5,6 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import test from 'node:test';
 import regional from './regional/server.mjs';
 import repositories from './repositories/index.mjs';
+import {finders as r1} from './repositories/r1.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 function database() {
@@ -112,4 +113,63 @@ test('whole regional catalogs are reused but searches are not saved', async t =>
   assert.equal(calls.length, 1);
   await call(regional, DB, 'dandi', 'search', {query: 'Neuropixels'});
   assert.deepEqual(db.prepare('SELECT key FROM source_page').all().map(r => r.key), ['https://opendataphilly.org/datasets.json']);
+});
+
+const r1Row = cfg => cfg.alex
+  ? {id: 'https://openalex.org/W10', display_name: 'River <i>study</i>', authorships: [{author: {display_name: 'A Lee'}}], publication_date: '2020-01-02',
+    locations: [{source: {id: 'https://openalex.org/' + cfg.alex, type: 'repository'}, landing_page_url: 'http://hdl.handle.net/2047/123'}]}
+  : {id: '10.1234/abc', relationships: {client: {data: {id: cfg.client}}},
+    attributes: {state: 'findable', titles: [{title: 'River study'}], creators: [{name: 'A Lee'}], publicationYear: 2020, url: new URL('/x', cfg.home).href}};
+const r1Reply = (cfg, row) => url => {
+  assert.equal(url.host, cfg.alex ? 'api.openalex.org' : 'api.datacite.org');
+  if (url.pathname.split('/').length > 2) return Response.json(cfg.alex ? row : {data: row});
+  if (cfg.alex) assert.equal(url.searchParams.get('filter'), 'locations.source.id:' + cfg.alex);
+  else assert.equal(url.searchParams.get('client-id'), cfg.client);
+  return Response.json(cfg.alex ? {results: [row]} : {data: [row]});
+};
+
+test('the 13 R1 routes match the packaged sources', () => {
+  const rows = read('../university/r1_profiles.tsv').trim().split('\n').slice(1).map(l => l.split('\t'));
+  assert.deepEqual(Object.values(r1).map(({cfg}) => [cfg.alex ?? cfg.client, cfg.slug, cfg.title, cfg.school].join()).sort(),
+    rows.map(([id, slug, name, school]) => [id, 'finder-for-' + slug, name, school].join()).sort());
+});
+
+test('each R1 route searches, then confirms the same record', async t => {
+  let current; const calls = source(t, url => current(url));
+  for (const [key, {cfg}] of Object.entries(r1)) {
+    const {DB} = database(); current = r1Reply(cfg, r1Row(cfg)); calls.length = 0;
+    const found = await call(repositories, DB, key, 'search', {query: 'river study'});
+    assert.equal(found.isError, false, key); assert.equal(found.structuredContent.records[0].title, 'River study');
+    // The wait between requests is tested below. Clear it here to keep this quick.
+    await DB.prepare('DELETE FROM direct_rate WHERE ts>?').bind(0).run();
+    const one = await call(repositories, DB, key, 'lookup', {id: found.structuredContent.records[0].id});
+    assert.deepEqual(one.structuredContent.records, found.structuredContent.records); assert.equal(calls.length, 2);
+  }
+});
+
+test('R1 routes refuse records from elsewhere, bad input and extra arguments', async t => {
+  const {DB} = database(); let current; const calls = source(t, url => current(url));
+  const uva = r1Row(r1.uva.cfg), cmu = r1Row(r1.cmu.cfg);
+  for (const [key, row] of [['uva', {...uva, attributes: {...uva.attributes, url: 'https://libraetd.lib.virginia.edu/x'}}],
+    ['uva', {...uva, relationships: {client: {data: {id: 'kmot.rdr'}}}}], ['uva', {...uva, attributes: {...uva.attributes, state: 'registered'}}],
+    ['cmu', {...cmu, locations: [{...cmu.locations[0], source: {id: 'https://openalex.org/S1', type: 'repository'}}]}], ['cmu', {...cmu, id: 'https://openalex.org/W11'}]]) {
+    current = r1Reply(r1[key].cfg, row); await DB.prepare('DELETE FROM direct_rate WHERE ts>?').bind(0).run();
+    assert.equal((await call(repositories, DB, key, 'lookup', {id: key === 'uva' ? uva.id : 'W10'})).structuredContent.status, 'filtered');
+  }
+  const before = calls.length;
+  for (const [key, name, args] of [['uva', 'search', {query: 'client:* OR x'}], ['uva', 'lookup', {id: '10.1234/../x'}], ['cmu', 'lookup', {id: '10.1234/abc'}],
+    ['cmu', 'search', {query: 'my password'}], ['cmu', 'search', {query: 'river', source: 'S1'}], ['cmu', 'search', {}]])
+    assert.equal((await call(repositories, DB, key, name, args)).structuredContent.status, 'input');
+  assert.equal(calls.length, before);
+});
+
+test('R1 searches asked at once wait, and a pause names its end', async t => {
+  const {DB} = database(); let current = r1Reply(r1.cmu.cfg, r1Row(r1.cmu.cfg)); const calls = source(t, url => current(url));
+  const all = await Promise.all([1, 2, 3].map(() => call(repositories, DB, 'cmu', 'search', {query: 'river'})));
+  assert.ok(all.every(r => !r.isError));
+  const at = calls.map(c => c.at).sort((a, b) => a - b);
+  for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= 1000);
+  await DB.prepare('DELETE FROM direct_rate WHERE ts>?').bind(0).run(); current = busy;
+  const r = (await call(repositories, DB, 'cmu', 'search', {query: 'river'})).structuredContent;
+  assert.equal(r.reason, 'provider_hold'); assert.ok(r.retryAfterSeconds > 7100);
 });

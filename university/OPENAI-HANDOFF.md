@@ -23,8 +23,23 @@ Packages are in [`plugins/r1-repositories`](../plugins/r1-repositories/README.md
 ## What is left
 
 1. **Icon approval: done.** John Tordoff approved the 13 icons on 24 December 2026. All 13 are in the [OpenAI catalog](../.agents/plugins/marketplace.json).
-2. **Hosting.** The packaged servers run on the user's computer, which suits Codex. ChatGPT on the web and mobile needs a hosted HTTPS MCP route. Reuse `indexed()` in `indexes.mjs` or `datacite()` in `datacite.mjs`, with the row's fixed source. Keep the two tools read-only and the `transport()` host limits.
-3. **Release checks.** Complete the [listing](../docs/finders/RELEASE-GATE.md) and [analytics](../analytics/RELEASE_GATE.md) gates, then change the campus from `pending` to `hosted`.
+2. **Hosting: code done, not deployed.** [`r1.mjs`](../hosted/repositories/r1.mjs) has a route for each of the 13. On 24 December 2026 all 13 passed the project's release checker (search, then exact lookup) with the site running locally. Nothing is on the live site yet. Steps are below.
+3. **Release checks.** Complete the [listing](../docs/finders/RELEASE-GATE.md) and [analytics](../analytics/RELEASE_GATE.md) gates. Only then change the campus from `pending`.
+
+## Deploy the 13 routes
+
+The live site https://r1-repository-mcp-finders.johnetordoff.chatgpt.site is newer than `hosted/` here, so do not copy the whole folder over it. In the site's current source:
+
+1. Add `hosted/limits.mjs` and `hosted/repositories/r1.mjs`. The tables `direct_rate`, `provider_hold` and `finder_quality` must exist, as in [`schema.sql`](../hosted/schema.sql). No key is needed.
+2. Add the routes to the site's own list: `import {finders as r1} from './r1.mjs'`, then `{...finders, ...r1}`. On the home page, link to `cfg.home` for these.
+3. Deploy. None of the 13 names was in use on 24 December 2026: `cmu`, `drexel`, `ecu`, `lehigh`, `montana`, `ncsu`, `neu`, `tamu`, `ttu`, `maine`, `jhu`, `princeton`, `uva`.
+4. Append [`r1-cases.json`](../hosted/repositories/r1-cases.json) to `analytics/finder_cases/repositories.json`. Run the **Finder live** workflow for `repositories`. Every one must pass before its status changes.
+
+The non-English notices were drafted with AI. A native speaker should review them.
+
+## Before you call a campus finished
+
+These 13 read a public index, not the repository itself. [R1 recovery](../r1-recovery/README.md) tracks tools that ask the repository directly, and does not count these as passes. List them as index Finders and leave that tracker as it is. Its holds, such as Johns Hopkins, still apply to the repositories' own sites. These routes never contact those sites. Maine's covers a repository that closed in June 2026.
 
 ## Source traps
 
