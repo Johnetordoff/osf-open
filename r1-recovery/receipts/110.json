@@ -1,0 +1,73 @@
+[
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": "ucsc_escholarship",
+    "fingerprint": "d690fb89fffdd8f6",
+    "commit": "4fe164892c16b4b34309fe0fb66826f4c631efff",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:27:23Z",
+    "finished_utc": "2026-12-24T00:27:31Z",
+    "stopped": "the known record is not among the first 1 results",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:27:23Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsc%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Avector-borne+disease%22%2C%22keyword%3Athermal+response%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 8439
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 1,
+    "found_instead": [
+      {
+        "id": "8n19z338",
+        "title": "Geographic variation in the response of Culex pipiens life history traits to temperature",
+        "url": "https://escholarship.org/uc/item/8n19z338"
+      }
+    ]
+  },
+  {
+    "campus": "110",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "finder": null,
+    "purpose": "Ask for the keywords of the known records, because the known record was missing from the search.",
+    "commit": "4fe164892c16b4b34309fe0fb66826f4c631efff",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:32:34Z",
+    "finished_utc": "2026-12-24T00:32:34Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:32:34Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Ba%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt4gj774jj%22%29%7Bid+title+status+keywords+subjects%7D+b%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt8n19z338%22%29%7Bid+title+status+keywords+subjects%7D+c%3Aitem%28id%3A%22ark%3A%2F13030%2Fqt0n95f6v3%22%29%7Bid+title+status+keywords+subjects%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 329
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]
