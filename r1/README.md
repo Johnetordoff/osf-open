@@ -16,6 +16,8 @@ The build writes `plugins/finder-for-<school>/` for each campus plus `.claude-pl
 
 Search text is sent as plain words and "exact phrases". DataCite reads a query as search syntax, so a pasted title such as `COVID-19: impact (2020)?` would otherwise name a field and a pattern. Titles leave out styling tags without a space in their place, so `Ca<sup>2+</sup>-dependent` reads `Ca2+-dependent`. A search asks DataCite only for the fields it shows, and leaves out abstracts and references.
 
+Messages and warnings come in Arabic, Chinese, English, French, Russian and Spanish through the `language` argument of every tool. The sentences are in [finder_text.py](../scripts/finders/finder_text.py). They were drafted with AI and have not been reviewed by native speakers.
+
 The offline tests stub the network and cover, for all 187 campuses: the search request carries that campus's ROR ID, its known record is accepted, a different campus's record is omitted from search and refused on lookup, and creator or contributor affiliations both count. They also check unpublished records, non-ROR identifiers, mismatched DOIs, an all-omitted page versus a genuinely empty one, zero requests for private or malformed input, and that three generated packages start and list their tools over stdio. All 187 packages pass `claude plugin validate`.
 
 ## Not yet verified

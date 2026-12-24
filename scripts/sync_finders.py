@@ -5,11 +5,12 @@ from repository_finders import EVIDENCE_FINDERS, ROOT
 
 SOURCE = ROOT / "scripts" / "finders"
 SKILLS = ROOT / "plugins/claude-skills"
-LOOKUP = ("finder_core.py", "lookup.py")
+CORE = ("finder_core.py", "finder_text.py")
+LOOKUP = (*CORE, "lookup.py")
 SOURCE_MODULES = {
     "chop-dataverse": LOOKUP, "monell": LOOKUP, "msk-cbioportal": LOOKUP, "wistar": LOOKUP,
     "gsk": (*LOOKUP, "clinicaltrials.py"), "regeneron": (*LOOKUP, "clinicaltrials.py"),
-    "internet-archive": ("finder_core.py",),
+    "internet-archive": CORE,
 }
 # A skill script that several Claude packages ship: the file to edit, then the skills with a copy.
 COURTS = "skills/court-source-directory/scripts"
@@ -28,7 +29,7 @@ SKILL_SCRIPTS = (
 def modules(provider):
     if provider == "zenodo":  # A self-contained standard-library runtime.py.
         return
-    yield "finder_core.py"
+    yield from CORE
 
 
 def copies():
