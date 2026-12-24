@@ -81,6 +81,34 @@
     "finder-for-uva-libradata": {
       "icon.png": "7852e67e963fce0e858cf43d96ab8ee3b43089fe6625d5178c6bf703b8a21402",
       "icon-dark.png": "7852e67e963fce0e858cf43d96ab8ee3b43089fe6625d5178c6bf703b8a21402"
+    },
+    "finder-for-ut-dallas-theses": {
+      "icon.png": "0d1b1de865c3117d839e83c010a0bcea14e959d6c93d70ae2e3e613b661004e7",
+      "icon-dark.png": "0d1b1de865c3117d839e83c010a0bcea14e959d6c93d70ae2e3e613b661004e7"
+    },
+    "finder-for-tulane-theses": {
+      "icon.png": "f033de40a3c45190d07580b791136e3c1f4405fcc3748d096f8f08355d019d85",
+      "icon-dark.png": "f033de40a3c45190d07580b791136e3c1f4405fcc3748d096f8f08355d019d85"
+    },
+    "finder-for-uc-berkeley-escholarship": {
+      "icon.png": "bb7868ae284ff4717bf89acfc5311a9ba3239db56d763477b4edbb52d03fe8f3",
+      "icon-dark.png": "bb7868ae284ff4717bf89acfc5311a9ba3239db56d763477b4edbb52d03fe8f3"
+    },
+    "finder-for-ucsf-escholarship": {
+      "icon.png": "cf6ec18f3fb4c3f2f3e235865c584204aedfeed066ceee9240edb72d64516764",
+      "icon-dark.png": "cf6ec18f3fb4c3f2f3e235865c584204aedfeed066ceee9240edb72d64516764"
+    },
+    "finder-for-uc-santa-barbara-escholarship": {
+      "icon.png": "7d1f0ffebcb7b5f39a898209216d18e37e890e90194a2490338921730ac40488",
+      "icon-dark.png": "7d1f0ffebcb7b5f39a898209216d18e37e890e90194a2490338921730ac40488"
+    },
+    "finder-for-uc-santa-cruz-escholarship": {
+      "icon.png": "901c345c02b8f3e33e2e2fa1295d1cebbd851fd3ed439bff25a4fb3631c2b77b",
+      "icon-dark.png": "901c345c02b8f3e33e2e2fa1295d1cebbd851fd3ed439bff25a4fb3631c2b77b"
+    },
+    "finder-for-umbc-scholarworks": {
+      "icon.png": "f8e59cd6afafda8cbe7d09ee9955a01200ecb71544d31989981fcce27cd920a1",
+      "icon-dark.png": "f8e59cd6afafda8cbe7d09ee9955a01200ecb71544d31989981fcce27cd920a1"
     }
   }
 }
