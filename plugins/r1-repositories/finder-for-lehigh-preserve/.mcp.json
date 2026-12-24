@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "finder-for-lehigh-preserve": {
-      "command": "node",
+      "command": "python3",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/scripts/server.mjs"
+        "${CLAUDE_PLUGIN_ROOT}/runtime.py"
       ]
     }
   }

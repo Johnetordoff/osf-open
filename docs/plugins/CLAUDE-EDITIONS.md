@@ -1,11 +1,23 @@
 # Claude editions
 
-Claude versions of the plugins published for ChatGPT, apart from the R1 university Finders. Add the marketplace once, then install only the plugins you need. Each one adds tools to every session.
+Claude versions of John Tordoff's ChatGPT plugins, apart from the R1 university Finders. Add the marketplace once, then install only the plugins you need. Each one adds tools to every session.
 
 ```sh
 claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-arxiv@osf-open-plugins
 ```
+
+## One plugin for most of them
+
+Open Scholarship Finders holds the work of 322 of the single plugins, the R1 university Finders included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below, apart from the hosted ones that its README lists as not included.
+
+```sh
+claude plugin install open-scholarship-finders@osf-open-plugins
+```
+
+| Plugin | What it does |
+| --- | --- |
+| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only. |
 
 ## Preprints, articles and registrations
 
@@ -68,7 +80,7 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`finder-for-oakland-university-repository`](../../plugins/claude/finder-for-oakland-university-repository/README.md) | Search public Oakland University repository records and check an exact record. Metadata with source links. |
 | [`finder-for-unk-art-papers`](../../plugins/claude/finder-for-unk-art-papers/README.md) | Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links. |
 
-## Science agencies and institutes (run on your computer, need Node.js 22)
+## Science agencies and institutes (run on your computer, need Python 3.12)
 
 | Plugin | What it does |
 | --- | --- |
@@ -84,6 +96,43 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`finder-for-blm`](../../plugins/claude/finder-for-blm/README.md) | Search Bureau of Land Management map service metadata and check an exact record. Public metadata with source links. |
 | [`finder-for-bls`](../../plugins/claude/finder-for-bls/README.md) | Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links. |
 
+## University and institute repositories (run on your computer, need Python 3.12)
+
+Each one is fixed to a single repository. OpenAlex limits how many anonymous requests you can make each day.
+
+UCLA Library switched off its Dataverse for the winter closure, so `finder-for-ucla-dataverse` could not be checked live on 24 December 2026. It reports that the repository is unavailable until the site is back.
+
+| Plugin | What it does |
+| --- | --- |
+| [`finder-for-oxford-ora`](../../plugins/claude/finder-for-oxford-ora/README.md) | Search public research records in the Oxford University Research Archive (ORA) through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cambridge-apollo`](../../plugins/claude/finder-for-cambridge-apollo/README.md) | Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-ucl-research-data-repository`](../../plugins/claude/finder-for-ucl-research-data-repository/README.md) | Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-edinburgh-datashare`](../../plugins/claude/finder-for-edinburgh-datashare/README.md) | Search public datasets in Edinburgh DataShare, the University of Edinburgh data repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-zurich-zora`](../../plugins/claude/finder-for-zurich-zora/README.md) | Search public research records in the Zurich Open Repository and Archive (ZORA) of the University of Zurich through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-eth-zurich-research-collection`](../../plugins/claude/finder-for-eth-zurich-research-collection/README.md) | Search public research records in the ETH Zurich Research Collection through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-epfl-infoscience`](../../plugins/claude/finder-for-epfl-infoscience/README.md) | Search public research records in Infoscience, the EPFL repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cern-institutional-repository`](../../plugins/claude/finder-for-cern-institutional-repository/README.md) | Search public research records in the CERN Repository through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-toronto-tspace`](../../plugins/claude/finder-for-toronto-tspace/README.md) | Search public research records in TSpace, the University of Toronto repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-ubc-circle`](../../plugins/claude/finder-for-ubc-circle/README.md) | Search public research records in cIRcle, the University of British Columbia repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cornell-ecommons`](../../plugins/claude/finder-for-cornell-ecommons/README.md) | Search public research records in eCommons, the Cornell University repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-michigan-deep-blue`](../../plugins/claude/finder-for-michigan-deep-blue/README.md) | Search public research records in Deep Blue, the University of Michigan repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-yale-dataverse`](../../plugins/claude/finder-for-yale-dataverse/README.md) | Search published datasets in Yale Dataverse and check an exact record. Public metadata with source links. |
+| [`finder-for-ucla-dataverse`](../../plugins/claude/finder-for-ucla-dataverse/README.md) | Search published datasets in UCLA Dataverse and check an exact record. Public metadata with source links. |
+| [`finder-for-northwestern-prism`](../../plugins/claude/finder-for-northwestern-prism/README.md) | Search published records in Prism, the Northwestern University repository for health sciences, and check an exact record. Public metadata with source links. |
+| [`finder-for-tec-de-monterrey`](../../plugins/claude/finder-for-tec-de-monterrey/README.md) | Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-unam-tesis-digitales`](../../plugins/claude/finder-for-unam-tesis-digitales/README.md) | Search public theses in Tesis Digitales, the thesis collection of Universidad Nacional Autónoma de México, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-uba-repositorio-digital`](../../plugins/claude/finder-for-uba-repositorio-digital/README.md) | Search public research records in the Repositorio Digital Institucional of Universidad de Buenos Aires through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-kyoto-kurenai`](../../plugins/claude/finder-for-kyoto-kurenai/README.md) | Search public research records in KURENAI, the Kyoto University repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-utokyo-repository`](../../plugins/claude/finder-for-utokyo-repository/README.md) | Search public research records in the University of Tokyo repository through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-nus-scholarbank`](../../plugins/claude/finder-for-nus-scholarbank/README.md) | Search public research records in ScholarBank@NUS, the National University of Singapore repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-melbourne-minerva-access`](../../plugins/claude/finder-for-melbourne-minerva-access/README.md) | Search public research records in Minerva Access, the University of Melbourne repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-monash-bridges`](../../plugins/claude/finder-for-monash-bridges/README.md) | Search public datasets, theses and other outputs in Bridges, the Monash University repository, through DataCite and check an exact record. Metadata with source links. |
+| [`finder-for-unsworks`](../../plugins/claude/finder-for-unsworks/README.md) | Search public research records in UNSWorks, the UNSW Sydney repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-auckland-researchspace`](../../plugins/claude/finder-for-auckland-researchspace/README.md) | Search public research records in ResearchSpace, the University of Auckland repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-nairobi-research-archive`](../../plugins/claude/finder-for-nairobi-research-archive/README.md) | Search public research records in the University of Nairobi Research Archive through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-pretoria-upspace`](../../plugins/claude/finder-for-pretoria-upspace/README.md) | Search public research records in UPSpace, the University of Pretoria repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+| [`finder-for-cape-town-zivahub`](../../plugins/claude/finder-for-cape-town-zivahub/README.md) | Search public datasets and other outputs in ZivaHub, the University of Cape Town data repository, through the OpenAlex index and check an exact record. Metadata with source links. |
+
 ## Translation and US research services
 
 | Plugin | What it does |
@@ -92,19 +141,115 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 | [`american-research`](../../plugins/claude/american-research/README.md) | Find U.S. research repositories, papers and datasets in six languages. |
 | [`us-government-funded-research`](../../plugins/claude/us-government-funded-research/README.md) | Trace U.S. public research funding, awards and repository sponsors in six languages. |
 
+## Institutions and archives (run on your computer, need Python 3.12)
+
+| Plugin | What it does |
+| --- | --- |
+| [`finder-for-chop-dataverse`](../../plugins/finder-for-chop-dataverse/README.md) | Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links. |
+| [`finder-for-gsk`](../../plugins/finder-for-gsk/README.md) | Search trial registrations with GSK as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links. |
+| [`finder-for-internet-archive`](../../plugins/finder-for-internet-archive/README.md) | Search the Internet Archive for research items, read an item's metadata and file list, and check a backup against your own checksums. Public metadata with source links. |
+| [`finder-for-monell`](../../plugins/finder-for-monell/README.md) | Search PubMed articles by Monell Chemical Senses Center authors on taste and smell, and check an exact PubMed ID. Metadata with source links. |
+| [`finder-for-msk-cbioportal`](../../plugins/finder-for-msk-cbioportal/README.md) | Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links. |
+| [`finder-for-regeneron`](../../plugins/finder-for-regeneron/README.md) | Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links. |
+| [`finder-for-wistar`](../../plugins/finder-for-wistar/README.md) | Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links. |
+
+## Institution guides
+
+These have no server. Claude follows the guide with its own web search and opens each record at the source.
+
+| Plugin | What it does |
+| --- | --- |
+| [`finder-for-biogen`](../../plugins/claude-skills/finder-for-biogen/README.md) | Find clinical trials with Biogen as the lead sponsor and check an exact NCT number. Works through Claude's own web search. |
+| [`finder-for-boston-childrens-geo`](../../plugins/claude-skills/finder-for-boston-childrens-geo/README.md) | Find GEO datasets submitted by Boston Children's Hospital and check an exact accession. Works through Claude's own web search. |
+| [`finder-for-broad-depmap`](../../plugins/claude-skills/finder-for-broad-depmap/README.md) | Find Broad Institute DepMap releases and datasets and check an exact version. Works through Claude's own web search. |
+| [`finder-for-broad-single-cell`](../../plugins/claude-skills/finder-for-broad-single-cell/README.md) | Find studies in the Broad Institute Single Cell Portal and check an exact SCP accession. Works through Claude's own web search. |
+| [`finder-for-cshl`](../../plugins/claude-skills/finder-for-cshl/README.md) | Find items in the Cold Spring Harbor Laboratory repository and check an exact record. Works through Claude's own web search. |
+| [`finder-for-dana-farber-geo`](../../plugins/claude-skills/finder-for-dana-farber-geo/README.md) | Find GEO datasets submitted by Dana-Farber Cancer Institute and check an exact accession. Works through Claude's own web search. |
+| [`finder-for-nygc`](../../plugins/claude-skills/finder-for-nygc/README.md) | Find New York Genome Center publications and GEO datasets and check an exact record. Works through Claude's own web search. |
+| [`finder-for-rockefeller`](../../plugins/claude-skills/finder-for-rockefeller/README.md) | Find theses, articles and data in Rockefeller University's Digital Commons and check an exact record. Works through Claude's own web search. |
+| [`finder-for-whitehead-geo`](../../plugins/claude-skills/finder-for-whitehead-geo/README.md) | Find GEO datasets submitted by the Whitehead Institute and check an exact accession. Works through Claude's own web search. |
+
+## Checks on papers and evidence
+
+Small Python scripts that Claude runs, with public identifiers only. They need Python 3.10 or newer.
+
+| Plugin | What it does |
+| --- | --- |
+| [`finder-for-retractions`](../../plugins/claude-skills/finder-for-retractions/README.md) | Check a list of DOIs for retractions, corrections, withdrawals and expressions of concern in Crossref. See each notice, the paper it affects and anything left unchecked. |
+| [`finder-for-replications`](../../plugins/claude-skills/finder-for-replications/README.md) | Find possible replications of a study and check whether one cites the original DOI. A citation alone does not show an independent replication. |
+| [`finder-for-negative-results`](../../plugins/claude-skills/finder-for-negative-results/README.md) | Find papers whose titles report null results, and check a candidate by its DOI. A title match is a lead, so read the full study before you use it. |
+| [`finder-for-study-families`](../../plugins/claude-skills/finder-for-study-families/README.md) | Trace links between preprints, articles and registrations, and flag shared trial numbers or repeated DOIs before you pool results. |
+| [`finder-for-missing-data-code`](../../plugins/claude-skills/finder-for-missing-data-code/README.md) | Turn a data availability statement into a checklist of datasets, code and supplements, then check their DOI and GitHub records. Does not open files or test whether results reproduce. |
+| [`finder-for-reuse-rights`](../../plugins/claude-skills/finder-for-reuse-rights/README.md) | Check the license evidence for papers, datasets and software, and draft conditional credit lines. Flags figures and versions that need their own check. Not legal clearance. |
+| [`finder-for-research-conflicts`](../../plugins/claude-skills/finder-for-research-conflicts/README.md) | Compare the funders and affiliations on a published paper with organizations named in public disclosures. Flags shared names. Makes no misconduct findings. |
+| [`finder-for-research-funding`](../../plugins/claude-skills/finder-for-research-funding/README.md) | Search open Grants.gov opportunities by topic, sorted by closing date, with missing deadlines flagged. Confirm eligibility and terms with the agency. |
+| [`finder-for-research-continuity`](../../plugins/claude-skills/finder-for-research-continuity/README.md) | Rank research data, code and documents that need a backup or a new owner before access ends. Works offline, with an optional check of a public GitHub repository. |
+| [`methodical-paper-review`](../../plugins/claude-skills/methodical-paper-review/README.md) | Critically review a published journal paper: methods, bias, statistics, uncertainty and claims, with a check for retraction notices. Gives findings in words, never a score. |
+
+## U.S. court sources
+
+Offline directories of official court sites. They need Python 3.10 or newer.
+
+| Plugin | What it does |
+| --- | --- |
+| [`court-atlas`](../../plugins/claude-skills/court-atlas/README.md) | Find the official source for opinions of U.S. federal, state, territorial and specialized courts, with access notes. An offline directory of 277 entries, not a case search. |
+| [`finder-for-us-federal-courts`](../../plugins/claude-skills/finder-for-us-federal-courts/README.md) | Find where U.S. federal courts publish opinions, by court name, code or state. An offline directory of 202 entries, not a case search. |
+| [`finder-for-us-state-courts`](../../plugins/claude-skills/finder-for-us-state-courts/README.md) | Find the official court sites of the 50 states, D.C. and five territories, with access notes. An offline directory of 56 entries, not a case search. |
+| [`finder-for-us-specialty-courts`](../../plugins/claude-skills/finder-for-us-specialty-courts/README.md) | Find official sources for specialized, military, administrative and tribal courts in the U.S. An offline directory of 19 entries, not a case search. |
+| [`finder-for-us-court-federal-scotus`](../../plugins/claude-skills/finder-for-us-court-federal-scotus/README.md) | Find the official source for U.S. Supreme Court opinions, with access notes. An offline directory entry, not a case search. |
+| [`finder-for-us-court-govinfo-ca2`](../../plugins/claude-skills/finder-for-us-court-govinfo-ca2/README.md) | Find the official source for opinions of the U.S. Court of Appeals for the Second Circuit, with access notes. An offline directory entry, not a case search. |
+
+## Translation into Spanish, Bengali and Swahili
+
+| Plugin | What it does |
+| --- | --- |
+| [`scientific-paper-translator-es`](../../plugins/claude-skills/scientific-paper-translator-es/README.md) | Find scientific papers and translate permitted text, abstracts and summaries into Spanish, keeping citations, numbers and terms intact. |
+| [`scientific-paper-translator-bn`](../../plugins/claude-skills/scientific-paper-translator-bn/README.md) | Find scientific papers and translate permitted text, abstracts and summaries into Bengali, keeping citations, numbers and terms intact. |
+| [`scientific-paper-translator-sw`](../../plugins/claude-skills/scientific-paper-translator-sw/README.md) | Find scientific papers and translate permitted text, abstracts and summaries into Swahili, keeping citations, numbers and terms intact. |
+
+## Historical records of slavery
+
+| Plugin | What it does |
+| --- | --- |
+| [`slaveholder-records`](../../plugins/claude-skills/slaveholder-records/README.md) | Trace a slaveholder, an enslaved person or a family across Maryland and Southern slavery records, with roles, dates and source links. Works through Claude's own web search. |
+| [`slaveholder-records-maryland`](../../plugins/claude-skills/slaveholder-records-maryland/README.md) | Search Maryland slave schedules, manumissions and freedom certificates, and read each person's role with care. Works through Claude's own web search. |
+| [`slaveholder-records-south`](../../plugins/claude-skills/slaveholder-records-south/README.md) | Search Southern deeds, court petitions and newspaper notices on slavery, and read each person's role with care. Works through Claude's own web search. |
+
+## Drafts and deposits
+
+These work on local copies. They never change OSF or Archive.org.
+
+| Plugin | What it does |
+| --- | --- |
+| [`osf-open-editor`](../../plugins/claude-skills/osf-open-editor/README.md) | Preview, apply and undo edits to a local copy of OSF project, registration or preprint metadata before you make them on OSF. Never changes OSF itself. |
+| [`editor-publisher-for-internet-archive`](../../plugins/claude-skills/editor-publisher-for-internet-archive/README.md) | Prepare research files and metadata for an Internet Archive deposit, with a file inventory and SHA-256 checksums. You do the upload yourself. |
+
 ## Shared limits
 
-Hosted plugins use the same services as the ChatGPT editions, so both draw on the same request limits. The regional and US university groups each share one site and can pause for a while after heavy use.
+Hosted plugins use the same services as the ChatGPT editions, so both draw on the same request limits. The regional and US university groups each share one site and can pause for a while after heavy use. The plugins from “Institutions and archives” on use no hosted service. They go straight to each source or work offline.
 
 ## Not available here
 
-The Finders that need a ChatGPT sign-in (CHOP, Cold Spring Harbor, GSK, Monell, MSK cBioPortal, New York Genome Center, Regeneron, Rockefeller and Wistar) are not included. Neither are the six that exist only as ChatGPT skills (Biogen, Boston Children's, Broad DepMap, Broad Single Cell, Dana-Farber and Whitehead), whose files are not in this repository. Boston College Dataverse is on hold.
+The five [Publishers](../../publishers/README.md) for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare stay in private beta until they pass their release gate and native tests. Boston College Dataverse is on hold. So is UC Berkeley research data. Its datasets are in Dryad, which refused the first live check on 23 December 2026.
+
+Some ChatGPT editions use services that need a ChatGPT sign-in. The Claude editions replace those services as follows:
+
+- CHOP, GSK, Monell, MSK cBioPortal, Regeneron, Wistar and the Internet Archive have a local lookup of their own.
+- The New York Genome Center, Cold Spring Harbor Laboratory, Rockefeller and the three slavery record plugins are guides for Claude's web search.
+- Methodical Paper Review reports findings in words, because scoring runs only in the ChatGPT edition.
+- OSF Open Editor covers both ChatGPT editors and works on a local practice copy.
 
 ## Maintain
 
-Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and `python3 scripts/marketplace.py`. Also run both after changing `addons/science-finders`.
+Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and `python3 scripts/marketplace.py`. Also run both after changing `addons/science-finders`, `institutional-finders` or the university runtime.
 
-These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). They do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. They are not Anthropic directory listings.
+An entry with a `builder` gets its source from that folder: `profiles.tsv` or `queue_profiles.tsv` in `university`, or `profiles.json` in `institutional-finders`. For a new repository, add its row there first. A DataCite account ID as the source also needs its landing-page host in `REPOSITORIES` in the [university runtime](../../plugins/finder-for-university-repositories/runtime.py), followed by `python3 scripts/r1_repositories.py`.
+
+The plugins from “Institutions and archives” on are edited in place, in `plugins/finder-for-*` and `plugins/claude-skills`. Shared code lives in `scripts/finders` and in the first skill that `scripts/sync_finders.py` lists. After a change, run `python3 -B scripts/sync_finders.py` and `python3 scripts/marketplace.py`.
+
+Open Scholarship Finders is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. Anthropic's directory shows an update only after the version is raised.
+
+These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
 ---
 

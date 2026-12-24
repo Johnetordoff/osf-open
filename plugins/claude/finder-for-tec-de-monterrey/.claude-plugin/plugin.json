@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-tec-de-monterrey",
+  "version": "0.1.0",
+  "description": "Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-tec-de-monterrey",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.openalex.org"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "finder-for-research-funding",
+  "version": "0.1.4",
+  "description": "Search open Grants.gov opportunities by topic, sorted by closing date, with missing deadlines flagged. Confirm eligibility and terms with the agency.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-research-funding",
+  "keywords": [
+    "grants",
+    "research funding",
+    "Grants.gov",
+    "deadlines"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "api.grants.gov"
+    ]
+  }
+}

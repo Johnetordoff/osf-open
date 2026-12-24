@@ -30,7 +30,7 @@ def sample(record, author="Sample Author"):
 
 
 def respond(data=None, status=200, headers=None, chunks=None):
-    return zenodo.Response(status, headers or {}, chunks if chunks is not None else [json.dumps(data).encode()])
+    return zenodo.finder_core.Response(status, headers or {}, chunks if chunks is not None else [json.dumps(data).encode()])
 
 
 class ZenodoRuntime(unittest.TestCase):
@@ -140,7 +140,7 @@ class ZenodoRuntime(unittest.TestCase):
     def test_a_chunked_response_is_bounded_without_content_length(self):
         closed = []
         chunk = b" " * (1024 * 1024)
-        self.mock(lambda u: zenodo.Response(200, {}, iter([chunk] * 10), lambda: closed.append(True)))
+        self.mock(lambda u: zenodo.finder_core.Response(200, {}, iter([chunk] * 10), lambda: closed.append(True)))
         with self.assertRaisesRegex(zenodo.PublicError, "too large"):
             self.inspect("259")
         self.assertTrue(closed)

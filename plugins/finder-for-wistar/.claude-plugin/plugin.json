@@ -1,0 +1,24 @@
+{
+  "name": "finder-for-wistar",
+  "version": "0.1.1",
+  "description": "Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-wistar",
+  "keywords": [
+    "Wistar Institute",
+    "GEO",
+    "gene expression",
+    "cancer",
+    "datasets"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "eutils.ncbi.nlm.nih.gov"
+    ]
+  }
+}

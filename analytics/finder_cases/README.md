@@ -2,7 +2,7 @@
 
 Open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** on **main**, then keep `public` or enter a group or key. The run summary lists failures, deferrals and access requirements. There is no schedule. Pushes and pull requests run offline tests only.
 
-From the repository root, use Python 3.12 or later. Local packages also need Node 24. No install is required.
+From the repository root, use Python 3.12 or later. Local packages need nothing else. No install is required.
 
 ```sh
 python3 -I -B analytics/finder_smoke.py
@@ -20,6 +20,7 @@ The default `public` selection covers all public MCP routes. `all` adds local pa
 | `europe` | Each European gateway with a source-specific example |
 | `repositories` | Direct repository and collection searches for R1 institutions |
 | `campus` | 187 DataCite affiliation routes and `r1-all`. A campus match checks ROR and campus key. The combined search must cover all 187. Affiliation alone does not verify repository deposit. |
+| `standalone` | The 187 R1 packages from [r1/](../../r1/README.md), each built from the checked-out commit and run over stdio. A match checks the university's ROR ID. Run it by name: `all` leaves it out, because it sends up to 374 requests to the DataCite service that `campus` also uses. One package is `standalone-001`. |
 | `local` | Local MCP over stdio, including the university directory scoped to each profile and temporary institutional builds |
 | `connected` | Restricted MCP routes. The public workflow has no private access. |
 | `manual` | Skill-only Finders. In the installed skill, request the listed ID and check the title and original source. |
@@ -38,7 +39,7 @@ The runner initializes MCP, verifies that both tools advertise read-only behavio
 | `deferred` | Provider limit, active hold or insufficient remaining budget for another pair. Check the deadline where supplied. |
 | `blocked` | Sign-in, manual skill review or a missing deployment prevents automatic verification. |
 
-Only a complete pass returns zero. Failed or incomplete checks return 1. Invalid command options return 2. The console includes one line per case. JSON and Markdown contain status codes, never provider response bodies or credentials. All checks use public metadata. No deposits, file downloads, consent changes or releases are performed. Requests declare QA where supported. Some services classify anonymous checks as unverified.
+Only a complete pass returns zero. Failed or incomplete checks return 1. Invalid command options return 2. The console includes one line per case with its duration in milliseconds, so a source that answers slowly can be told from one that refuses. JSON and Markdown contain status codes, never provider response bodies or credentials. All checks use public metadata. No deposits, file downloads, consent changes or releases are performed. Requests declare QA where supported. Some services classify anonymous checks as unverified.
 
 ## Quotas and access
 

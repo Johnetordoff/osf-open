@@ -1,0 +1,12 @@
+[
+  {
+    "id": "monash.repo",
+    "slug": "finder-for-monash-bridges",
+    "name": "Bridges",
+    "institution": "Monash University",
+    "country": "AU",
+    "term": "water",
+    "scope": "University likely",
+    "route": "DataCite"
+  }
+]

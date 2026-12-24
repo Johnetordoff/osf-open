@@ -29,7 +29,7 @@ check_route deepseek "$release/study-ledger-deepseek.zip::study-ledger-deepseek/
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/analytics" "$tmp/study-ledger/chatgpt"
-cp analytics/{build,checks,collector,framework}.mjs "$tmp/analytics/"
+cp analytics/{build,checks,collector,framework,finder-routes}.mjs "$tmp/analytics/"
 cp study-ledger/chatgpt/{worker,osf,provider-gate}.mjs "$tmp/study-ledger/chatgpt/"
 mkdir -p "$tmp/study-ledger/review"
 cp study-ledger/review/engine.mjs "$tmp/study-ledger/review/"
@@ -51,7 +51,7 @@ node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
 
 # Include locally generated institutional profiles and every science adapter.
 python3 -B -m unittest discover -s institutional-finders -p test_candidates.py
-node --test addons/science-finders/*.test.mjs
+(cd addons/science-finders && python3 -B -m unittest discover)
 python3 -B scripts/check_finder_collection.py --minimum 50
 
 # Validate the direct, read-only repository plugins without sending requests.
@@ -61,17 +61,15 @@ python3 -B scripts/check_finders.py
 # Cover documented research, citation, comparison, rate-limit and recovery workflows.
 python3 -B scripts/check_finder_workflows.py
 
-node --test scripts/finder_evidence.test.mjs scripts/finder_runtime.test.mjs
-
 # Exercise the hosted sites' request limits against fixtures.
 node --test hosted/hosted.test.mjs
 
 # Validate the local university directory and isolated per-repository candidates.
-node --test university/*.test.mjs
+python3 -B -m unittest discover -s university -p "test_*.py"
 python3 -B university/check.py
 
 # One affiliation Finder per R1 campus: all 187 offline, no provider calls.
-node --test r1/finders.test.mjs
+python3 -B -m unittest discover -s r1
 
 # European localization candidates: no provider calls in CI.
 python3 -B european-finders/test_runtime.py

@@ -1,0 +1,19 @@
+# How to interpret the checks
+
+These notes adapt practical guidance. They do not imply universal journal requirements or formal standards compliance. Summarize the relevant published principle without imitating its authors. Mention the edition and distinguish guidance published after the article from requirements in force at the time.
+
+- **Quantity and model.** Antonio Possolo, [NIST TN 1900](https://doi.org/10.6028/NIST.TN.1900), Orientation and §§2, 4–5, 8. A measurand is the quantity intended to be measured. Include material defining conditions. A documented empirical or top-down evaluation can be as relevant as a component model. Check assumptions that affect interpretation, including input dependence. Do not require a particular algebraic form.
+- **Precision and systematic effects.** Barry N. Taylor and Chris E. Kuyatt, [NIST TN 1297, Appendix D.1](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology) and [§5](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty). Distinguish repeatability, reproducibility under changed conditions, accuracy and bias. A zero correction may have nonzero uncertainty. Type A and B describe evaluation methods, not synonyms for random and systematic effects.
+- **Uncertainty.** Taylor and Kuyatt, [§7](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty), and Possolo, TN 1900 §8. Accept an adequately explained standard uncertainty, expanded uncertainty, distribution or interval. Look for a coverage factor when used and justification for a probability claim. Never infer 95% from a plus/minus sign or a factor of two alone. A standard deviation, standard error, confidence interval and measurement uncertainty can carry different meanings. A documented cited evaluation counts. Keep any criticism to what the claim needs.
+- **Traceability.** Antonio Possolo, Sally S. Bruce and Robert L. Watters, Jr., [NIST TN 2156](https://doi.org/10.6028/NIST.TN.2156), §§5.1.1–5.1.9. Traceability pertains to a result and a reference. Instrument branding alone does not document it. Recognize an appropriate realization or documented links through cited records. Traceability by itself does not settle fitness for use.
+- **Agreement.** J. Martin Bland and Douglas G. Altman, [The Lancet, 1986, pp. 307–310](https://pubmed.ncbi.nlm.nih.gov/2868172/). Correlation alone cannot demonstrate interchangeability. Evidence about differences matters. No particular figure is mandatory. Exclude this area for association-only results or comparisons of estimates that make no interchangeability claim.
+
+## Reporting examples
+
+A useful finding is “Table 2 labels the interval as expanded uncertainty but gives no coverage factor in the table, methods or cited appendix. Its scale cannot be recovered from the article.” A finding about missing access instead reads “The article points to a calibration appendix that was unavailable. The chain remains unassessed.” Never convert either statement into a study proposal.
+
+Explain apparent contradictions, precision differences or rounding before treating them as errors. Do not rank papers from different scientific contexts against each other.
+
+## Interpreting paired values
+
+Respect the paper's own multiplier. For the individual 95% formula, the common multiplier is 1.96 × √2. The table check allows each displayed number to vary by half a unit of its last place, bounded below by zero. It checks whether the transformed SEM range overlaps the printed MDC range. A second, conservative check allows multipliers between 1.96 × 1.41 and 1.96 × √2. Differences explained only by that wider range are reported separately. The intervals describe decimal rounding, not statistical uncertainty. A discrepancy may arise from transcription, an unstated calculation, inconsistent precision or table labeling. It provides no basis for alleging misconduct.

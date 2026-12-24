@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-smithsonian@osf-open-plugins
 ```
 
-It runs on your computer and needs Node.js 22 or newer. No account or API key is needed. Start a new session after installing.
+It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 

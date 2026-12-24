@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = ROOT / "marketing/finder-logos"
 sys.path[:0] = [str(BRAND), str(ROOT / "scripts")]
+import claude_bundle  # noqa: E402
 import claude_ports  # noqa: E402
 from motifs import IVORY, MOTIFS, OWL  # noqa: E402
 from repository_finders import catalog_entries  # noqa: E402
@@ -64,8 +65,8 @@ def draw(row):
 
 def icons():
     """Yield each plugin's name, folder and SVG. The SVG is None where approved artwork is reused."""
-    folders = {e["name"]: ROOT / e["source"] for e in [*catalog_entries(claude=True), *claude_ports.catalog_entries()]
-               if isinstance(e["source"], str)}
+    entries = [*claude_bundle.catalog_entries(), *catalog_entries(claude=True), *claude_ports.catalog_entries()]
+    folders = {e["name"]: ROOT / e["source"] for e in entries if isinstance(e["source"], str)}
     with (BRAND / "icons.tsv").open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source, delimiter="\t"):
             name = row["plugin"]

@@ -261,6 +261,75 @@ finder-for-epa	leaf	#0B5CA8	#5E9732	EPA
 finder-for-noaa	wave	#0B3A85	#18A3AC	NOAA
 finder-for-blm	mountain	#5E3A1F	#D9A21B	BLM
 finder-for-bls	chart	#9E1B24	#0B2A5B	BLS
+finder-for-oxford-ora	document	#0B2A5B	#B8975A	OXFORD ORA
+finder-for-cambridge-apollo	sun	#1D6A5A	#D9A21B	CAMBRIDGE APOLLO
+finder-for-ucl-research-data-repository	database	#5A3A82	#18A3AC	UCL RESEARCH DATA
+finder-for-edinburgh-datashare	table	#0B2F5C	#B3202C	EDINBURGH DATA
+finder-for-zurich-zora	wave	#0B3A85	#5AA0DC	ZURICH ZORA
+finder-for-eth-zurich-research-collection	cube	#1F4E79	#8A8D8F	ETH ZURICH
+finder-for-epfl-infoscience	network	#B3202C	#1F1F1F	INFOSCIENCE
+finder-for-cern-institutional-repository	spark	#0B5C7A	#D9601A	CERN REPOSITORY
+finder-for-toronto-tspace	skyline	#0B2A5B	#C0392B	TORONTO TSPACE
+finder-for-ubc-circle	pine	#0B3A66	#3F7A2B	UBC cIRcle
+finder-for-cornell-ecommons	folders	#A61C1C	#6D7278	CORNELL ECOMMONS
+finder-for-michigan-deep-blue	lighthouse	#0B2A4D	#E8B600	MICHIGAN DEEP BLUE
+finder-for-yale-dataverse	grid	#0B356B	#6A95C9	YALE DATAVERSE
+finder-for-ucla-dataverse	database	#2774AE	#E3AE1C	UCLA DATAVERSE
+finder-for-northwestern-prism	diamond	#4E2A84	#9A86BE	NORTHWESTERN PRISM
+finder-for-tec-de-monterrey	mountain	#0B3A9A	#D9601A	TEC DE MONTERREY
+finder-for-unam-tesis-digitales	feather	#0B2A5B	#D9A21B	UNAM TESIS
+finder-for-uba-repositorio-digital	layers	#0B5C9E	#D9A21B	BUENOS AIRES
+finder-for-kyoto-kurenai	flower	#A11D2C	#E0567A	KYOTO KURENAI
+finder-for-utokyo-repository	book	#0B5C9E	#D9A21B	UTOKYO
+finder-for-nus-scholarbank	ship	#0B3A7E	#E57B16	NUS SCHOLARBANK
+finder-for-melbourne-minerva-access	key	#0B2A66	#6D7278	MINERVA ACCESS
+finder-for-monash-bridges	bridge	#0B4C80	#6D7278	MONASH BRIDGES
+finder-for-unsworks	bolt	#1F1F1F	#E3AE1C	UNSWORKS
+finder-for-auckland-researchspace	shell	#0B4C80	#5AA0DC	AUCKLAND
+finder-for-nairobi-research-archive	wheat	#0A6245	#B3202C	NAIROBI
+finder-for-pretoria-upspace	flower	#5A3A82	#C77DA0	PRETORIA UPSPACE
+finder-for-cape-town-zivahub	mountain	#0B4C80	#5AA0DC	CAPE TOWN ZIVAHUB
 scientific-paper-translator	translate	#244F45	#D9A21B	TRANSLATE
 american-research	flask	#0B2A5B	#C01A1A	AMERICAN RESEARCH
 us-government-funded-research	capitol	#0B2A5B	#C01A1A	US FUNDED
+finder-for-chop-dataverse	sun	#0B5CA8	#E57B16	CHOP
+finder-for-gsk	flask	#B4500F	#6D7278	GSK
+finder-for-internet-archive	box	#1F1F1F	#D9A21B	INTERNET ARCHIVE
+finder-for-monell	flower	#5A3A82	#D9A21B	MONELL
+finder-for-msk-cbioportal	chart	#0B3A7E	#E0567A	cBioPortal
+finder-for-regeneron	hive	#0B4C80	#18A3AC	REGENERON
+finder-for-wistar	helix	#8A1538	#18A3AC	WISTAR
+finder-for-biogen	neuron	#0B5CA8	#5E9732	BIOGEN
+finder-for-boston-childrens-geo	star	#0B5C9E	#E0567A	BCH GEO
+finder-for-broad-depmap	network	#5A3A82	#E57B16	DEPMAP
+finder-for-broad-single-cell	contour	#0B6A5C	#E0567A	SINGLE CELL
+finder-for-cshl	ship	#0B4C80	#D9601A	COLD SPRING HARBOR
+finder-for-dana-farber-geo	helix	#B4500F	#0B5A6B	DANA-FARBER
+finder-for-nygc	skyline	#0B3A66	#18A3AC	NY GENOME CENTER
+finder-for-rockefeller	lamp	#0B2A5B	#D9A21B	ROCKEFELLER
+finder-for-whitehead-geo	cube	#3A3F8F	#18A3AC	WHITEHEAD
+finder-for-retractions	bell	#B3202C	#D9A21B	RETRACTIONS
+finder-for-missing-data-code	folders	#0B4C80	#E57B16	DATA & CODE
+finder-for-negative-results	chart	#5B6770	#B3202C	NULL RESULTS
+finder-for-replications	layers	#3A3F8F	#18A3AC	REPLICATIONS
+finder-for-research-conflicts	network	#8A1538	#6D7278	CONFLICTS
+finder-for-research-continuity	anchor	#0B5C7A	#D9A21B	CONTINUITY
+finder-for-research-funding	key	#2E6E60	#D9A21B	FUNDING
+finder-for-reuse-rights	document	#5A3A82	#D9A21B	REUSE RIGHTS
+finder-for-study-families	oak	#3F7A2B	#8A5A2B	STUDY FAMILIES
+court-atlas	compass	#1F2F5C	#C0392B	COURT ATLAS
+finder-for-us-federal-courts	columns	#1F2F5C	#D9A21B	FEDERAL COURTS
+finder-for-us-state-courts	pin	#1F2F5C	#D9A21B	STATE COURTS
+finder-for-us-specialty-courts	star	#1F2F5C	#C0392B	SPECIALIZED COURTS
+finder-for-us-court-federal-scotus	columns	#6E1A2F	#B8975A	SUPREME COURT
+finder-for-us-court-govinfo-ca2	skyline	#1F2F5C	#B8975A	SECOND CIRCUIT
+scientific-paper-translator-es	translate	#B3202C	#D9A21B	SPANISH
+scientific-paper-translator-bn	translate	#0A6245	#C0392B	BENGALI
+scientific-paper-translator-sw	translate	#0B5C7A	#3F7A2B	SWAHILI
+slaveholder-records	book	#5E3A1F	#B8975A	SLAVEHOLDER RECORDS
+slaveholder-records-south	feather	#5E3A1F	#B8975A	SOUTHERN RECORDS
+slaveholder-records-maryland	document	#5E3A1F	#B8975A	MARYLAND RECORDS
+methodical-paper-review	document	#244F45	#C0392B	PAPER REVIEW
+osf-open-editor	gear	#1F4E79	#5AA0DC	OSF EDITOR
+editor-publisher-for-internet-archive	box	#244F45	#E57B16	ARCHIVE EDITOR
+open-scholarship-finders	network	#175C43	#D9A21B	OPEN SCHOLARSHIP
