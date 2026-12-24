@@ -25,7 +25,7 @@ Built: `princeton_data_commons_direct_search` and `princeton_data_commons_direct
 
 Not run. We ask the library first, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Drag reduction measurements in an azimuthally oscillating turbulent pipe flow](https://datacommons.princeton.edu/discovery/catalog/doi-10-34770-3qmb-ne46), with the search "turbulent pipe flow"
 - [Laboratory study of the failed torus mechanism in arched, line-tied, magnetic flux ropes](https://datacommons.princeton.edu/discovery/catalog/doi-10-34770-k547-cq20), with the search "magnetic flux ropes torus"

@@ -27,7 +27,7 @@ Built: `baylor_beardocs_search` and `baylor_beardocs_record`. The code is in [`f
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [The Boudouard reaction for thermal energy storage and transport.](https://baylor-ir.tdl.org/items/cf9a761b-598a-449c-8e0d-a40d8733e40b), with the search "Boudouard reaction thermal energy storage"
 - [American Buddhism : a sociological perspective.](https://baylor-ir.tdl.org/items/7c22a7d2-631e-41d8-b42c-5d7e6e417104), with the search "American Buddhism sociological perspective"

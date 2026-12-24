@@ -32,7 +32,7 @@ Built: `rutgers_rucore_search` and `rutgers_rucore_record`. The code is in [`fin
 
 Every request, with its time, address and HTTP status: [receipts/071.json](../receipts/071.json). The text of the answers is not kept there. These requests did not use the tool. They did not read a second page or a public page. The check of the tool has not run.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Evolving modern storage stack: I/O abstraction, caching, and prefetching](https://rucore.libraries.rutgers.edu/rutgers-lib/74700/), with the search "storage caching"
 - [Controlling long-horizon behavior in reinforcement learning](https://rucore.libraries.rutgers.edu/rutgers-lib/74366/), with the search "controlling long-horizon behavior"

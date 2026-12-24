@@ -25,7 +25,7 @@ Built: `weill_cornell_ecommons_search` and `weill_cornell_ecommons_record`. The 
 
 Not run. The project's challenge hold is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Digital Reminiscence for Predeath Grief Among Family Caregivers of Patients With Dementia: A Pilot Randomized Clinical Trial](https://ecommons.cornell.edu/items/53f6b380-5b84-4d4d-bcd6-96c78bdc18f0), with the search "predeath grief family caregivers dementia"
 - [6 years of data from WCM beneficiaries as a predictor of cost and hospitalization](https://ecommons.cornell.edu/items/bb5760f7-cae0-43b1-b9b3-720fab269b7f), with the search "WCM beneficiaries predictor cost hospitalization"

@@ -30,7 +30,7 @@ Built: `johns_hopkins_research_data_direct_search` and `johns_hopkins_research_d
 
 Every request, with its time, address and HTTP status: [receipts/039.json](../receipts/039.json). The text of the answers is not kept there.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Data associated with the publication: Coordinated mosquito biting dynamics at the human skin interface](https://archive.data.jhu.edu/dataset.xhtml?persistentId=doi%3A10.7281%2FT1RMWUYT), with the search "mosquito human"
 - [Dataset: Audio-visual representations of object drops](https://archive.data.jhu.edu/dataset.xhtml?persistentId=doi%3A10.7281%2FT1%2FEP0W7Y), with the search "object drops"

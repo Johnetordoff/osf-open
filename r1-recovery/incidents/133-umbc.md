@@ -1,6 +1,6 @@
 # 133 · University of Maryland, Baltimore County
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: `mdsoar.org` answered our client with HTTP 400, so a person has to open it.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: `mdsoar.org` answered our client with HTTP 400, so a person has to open it.
 
 ## What failed
 
@@ -19,20 +19,20 @@ The tool searches the UMBC part of MD-SOAR. It asks `api.mdsoar.org` and links t
 
 Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check.
+**Next step:** Run the live check once more, because the tool has changed since. A person then opens the public page once and compares the title. The project owner decides whether that completes the check.
 
 ## Live check
 
 - **23 December 2026, 20:02:20 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 400. Not shown: title on the public page. Since then the tool has changed, also in how a lookup checks that a record belongs to UMBC. The search and the lookup send the same requests.
 - **23 December 2026, 22:11:42 UTC, one request.** We asked the service's interface for its robots.txt. It leaves the address of the search open and asks for no delay. HTTP 200.
 - **23 December 2026, 23:02:10 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
-- **24 December 2026, 01:51:11 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, 01:51:11 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
 
 Every request, with its time, address and HTTP status: [receipts/133.json](../receipts/133.json). The text of the answers is not kept there.
 
 To finish it, a person opens [the public page](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45) and compares its title with "Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors".
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45), with the search "laser fault injection"
 - [Optical Flare in the gamma-ray active FSRQ PKS 2032+117](https://mdsoar.org/items/a7eb237b-d883-418e-bdd1-f3f3a7833a40), with the search "optical flare gamma-ray active FSRQ"

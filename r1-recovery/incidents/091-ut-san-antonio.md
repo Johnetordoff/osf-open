@@ -24,7 +24,7 @@ Built: `utsa_runner_research_press_search` and `utsa_runner_research_press_recor
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [The Indiscernibility of Dreams and Reality](https://rrpress.utsa.edu/items/dd4233d1-72c8-41ae-bdb0-f8d80cb40426), with the search "indiscernibility dreams reality"
 - [Leveraging a Delay Tolerant Network Approach for Critical Network Architectures](https://rrpress.utsa.edu/items/4e04625d-c33b-4285-935b-8d23573bd4ec), with the search "delay tolerant network critical architectures"

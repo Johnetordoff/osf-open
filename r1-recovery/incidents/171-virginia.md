@@ -1,6 +1,6 @@
 # 171 · University of Virginia
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched LibraData, the university's own collection, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched the whole University of Virginia Dataverse, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
@@ -24,20 +24,20 @@ The tool searches LibraData, the university's own collection in its Dataverse, a
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
+**Next step:** Run the live check once more with the present tool. If the search answers with a check for robots too, stop. A person then opens the public page once and compares the title. The project owner decides whether that completes the check. A person should also open https://dataverse.lib.virginia.edu/robots.txt, which a program cannot read, and note what it says.
 
 ## Live check
 
 - **23 December 2026, 20:01:59 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 202. Not shown: title on the public page. Now it searches only LibraData and leaves out the College at Wise.
 - **23 December 2026, 21:59:10 UTC, one request.** We asked the site for its robots.txt. It answered with a check for robots. HTTP 202.
 - **23 December 2026, 23:01:22 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
-- **24 December 2026, 02:51:38 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, 02:51:38 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
 
 Every request, with its time, address and HTTP status: [receipts/171.json](../receipts/171.json). The text of the answers is not kept there.
 
 To finish it, a person opens [the public page](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) and compares its title with "The University of Virginia Rotunda 3D Data".
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [The University of Virginia Rotunda 3D Data](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH), with the search "Rotunda 3D data"
 - [Antimicrobial target discovery with metabolic network models](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FXF0AVD), with the search "metabolic network models"

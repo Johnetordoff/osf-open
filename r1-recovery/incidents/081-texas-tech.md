@@ -24,7 +24,7 @@ Built: `ttu_thinktech_direct_search` and `ttu_thinktech_direct_record`. The code
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Cotton maturity and the irrigation timing paradigm](https://ttu-ir.tdl.org/items/6d085aaf-9168-43b1-bfba-241597b6484d), with the search "cotton maturity irrigation timing"
 - [Regulation of glycerolipid metabolism in germinating cotton (Gossypium hirsutum L.) seeds in response to cold stress](https://ttu-ir.tdl.org/items/9244b7a2-a201-4098-95bf-cbff7a36ca06), with the search "glycerolipid metabolism germinating cotton"

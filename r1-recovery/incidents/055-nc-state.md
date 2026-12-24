@@ -24,7 +24,7 @@ Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The 
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Genetic Analysis of Southern Leaf Blight, Gray Leaf Spot, and Northern Leaf Blight Resistance Using Near-Isogenic Lines and Mapping Populations in Maize](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714), with the search "southern leaf blight near-isogenic lines maize"
 - [Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS.](https://repository.lib.ncsu.edu/items/79d8314a-8817-4332-9da8-5ffbf02237a7), with the search "QLCS mesovortices dual-doppler"
@@ -44,7 +44,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This site belongs to the university, but it also holds the proceedings of the Winter Simulation Conference, whose authors can be from anywhere. The tool says so with every search. A lookup succeeds only if the item is public and has the ID that was asked for.
 
-**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ncsu-repository/README.md). It is not counted as a pass. The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://www.lib.ncsu.edu/data-management/dryad) as its source. Dryad refused the first search of our tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, that tool can search this university's data too, with settings of its own.
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ncsu-repository/README.md). It is not counted as a pass. The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://www.lib.ncsu.edu/data-management/dryad) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, the code of that tool, which is still here, can search this university's data too, with settings of its own.
 
 ## Limits and permission
 

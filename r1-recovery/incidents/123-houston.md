@@ -24,7 +24,7 @@ Built: `houston_uhir_search` and `houston_uhir_record`. The code is in [`finders
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Aquifer Compaction at Different Depths: Observations from a Vertical GPS Array at the University of Houston Coastal Center, Texas](https://uh-ir.tdl.org/items/09c4141f-a26c-4076-81c5-51657b803fd9), with the search "aquifer compaction GPS array"
 - [A history of Southern Baptists in Houston (1836-1900)](https://uh-ir.tdl.org/items/33acd6bb-8e46-4baa-b804-003fb063cf37), with the search "Southern Baptists Houston history"

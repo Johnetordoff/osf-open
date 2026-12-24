@@ -24,7 +24,7 @@ Built: `utsouthwestern_repository_search` and `utsouthwestern_repository_record`
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Transcriptional Regulation of Neural Crest-Derived Pharyngeal Arch Artery Development](https://utswmed-ir.tdl.org/items/460e28c0-7c4c-4d96-9512-ef0ec7c40018), with the search "neural crest pharyngeal arch artery"
 - [ERK1/2 Activation in Macrophages Is Necessary for Efficient Leishmania amazonensis Internalization and Pathogenesis](https://utswmed-ir.tdl.org/items/e54e079b-c596-4535-85d6-e769417c715e), with the search "Leishmania amazonensis macrophages internalization"

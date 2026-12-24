@@ -32,7 +32,7 @@ Built: `boston_college_law_lira_search` and `boston_college_law_lira_record`. Th
 
 Every request, with its time, address and HTTP status: [receipts/007.json](../receipts/007.json). The text of the answers is not kept there. The site's rules close the tool's address, so the check of the tool has not run.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [A Whole-of-Government Approach to Increasing Worker Power](https://dashboard.lira.bc.edu/records/ygdzk-gw008), with the search "whole-of-government approach worker power"
 - [Overtaking Mutual Funds: The Hidden Rise and Risk of Collective Investment Trusts](https://dashboard.lira.bc.edu/records/7x5r6-w4996), with the search "mutual funds"

@@ -1,21 +1,22 @@
 # 108 · UC San Francisco
 
-**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched eScholarship, UC San Francisco, found a known record, read the same record by its ID and moved on by one page. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: `escholarship.org` answered our client with HTTP 403 there, so a person has to open it. Search matches an item's own keywords, not its title or text, so it misses items that have none.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched eScholarship, UC San Francisco, found a known record and read the same record by its ID. Its check of page 2 proved nothing, because it sent the same request twice. Since then the code that all tools share has changed: the project's part of it and three details in ours. The present version has not run live yet. The title on the public page is not confirmed: `escholarship.org` answered our client with HTTP 403 there, so a person has to open it. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
 - **No request for this campus was on record before 23 December 2026.** On 21 December the tracker listed it as a candidate for the existing eScholarship tool, at no more than two requests a minute ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), and asked to "enforce exact campus membership on lookup" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897646371)).
-- **23 December, 21:24:46 UTC: the public page refused our program.** Search, lookup and page 2 had just worked on eScholarship's interface for programs. The item page answered HTTP 403 from CloudFront, the service in front of the site.
+- **23 December, 21:24:46 UTC: the public page refused our program.** Search and lookup had just worked on eScholarship's interface for programs. The item page answered HTTP 403 from CloudFront, the service in front of the site.
+- **24 December, about 03:00 UTC: our check of page 2 had proved nothing.** Every answer of eScholarship starts with the first record, and the tool cuts out the page. So for page 2 of five the check had sent the same request as for page 1 of ten, and comparing the two could not fail. The present check asks for page 2 of ten, which has to bring records that page 1 did not have.
 
 ## Root cause
 
 The tool for this campus was never run before 23 December 2026. The tracker gives conditions, not a reason: one limit of two requests a minute for all UC campuses together, a check for active holds, and proof that a record belongs to the campus. We found no hold on eScholarship on record. The site's public source code shows how to get that proof. No refusal of the search is on record.
 
-Confidence: medium. Confirmed on 23 December 2026: search, lookup and page 2 worked.
+Confidence: medium. Confirmed on 23 December 2026: search and lookup worked.
 
 ## Correction
 
-The tool searches the campus's own part of eScholarship by keyword, because eScholarship offers programs no title or full-text search. It keeps to the shared limit on each computer, for these three campuses together. The project's five hosted UC tools (Davis, Irvine, Merced, Riverside and San Diego) keep a count of their own, so together they can ask more often than twice a minute.
+The tool searches the campus's own part of eScholarship by keyword, because eScholarship offers programs no title or full-text search. It keeps to the shared limit on each computer, for our four UC campuses together: Berkeley, San Francisco, Santa Barbara and Santa Cruz. The project's five hosted UC tools (Davis, Irvine, Merced, Riverside and San Diego) share a limit of their own ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)), so all nine together can ask more often than twice a minute.
 
 Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
@@ -23,17 +24,17 @@ Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in
 
 ## Live check
 
-- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: title on the public page. Since then the code that all tools share has changed.
-- **24 December 2026, 00:31:30 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
+- **23 December 2026, 21:24:46 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 403. Not shown: second page, title on the public page. The check of page 2 sent the same request twice, which proves nothing. Since then the code that all tools share has changed.
+- **24 December 2026, 00:31:30 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 sent the same request twice, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 
 Every request, with its time, address and HTTP status: [receipts/108.json](../receipts/108.json). The text of the answers is not kept there.
 
 To finish it, a person opens [the public page](https://escholarship.org/uc/item/9g6346d8) and compares its title with "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School".
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School](https://escholarship.org/uc/item/9g6346d8), with the search "social determinants of health, nursing students"
-- [The children's brain tumor network (CBTN) - Accelerating research in pediatric central nervous system tumors through collaboration and open science](https://escholarship.org/uc/item/5jd0x77q), with the search "pediatric brain tumors"
+- [The children's brain tumor network (CBTN) - Accelerating research in pediatric central nervous system tumors through collaboration and open science](https://escholarship.org/uc/item/5jd0x77q), with the search "brain neoplasms"
 
 ## Repository and search
 
@@ -50,7 +51,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
-**Other sources.** The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://libraryhelp.ucsf.edu/hc/en-us/articles/9656580509463-What-is-the-Dryad-Data-Repository) as its source. Dryad refused the first search of our tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, that tool can search this university's data too, with settings of its own.
+**Other sources.** The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://libraryhelp.ucsf.edu/hc/en-us/articles/9656580509463-What-is-the-Dryad-Data-Repository) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, the code of that tool, which is still here, can search this university's data too, with settings of its own.
 
 ## Limits and permission
 
@@ -63,7 +64,7 @@ Most pages outside GitHub were read through search results only, because our tes
 - Notice of September 15, 2026: "ongoing, unscheduled, intermittent outages" affecting the website, the API and OAI-PMH, caused by "bot swarms". The site may be taken down on purpose to contain costs, and visitors may be asked to verify they are human. No permanent fix. ([official](https://help.escholarship.org/support/solutions/articles/9000276571))
 - Open metadata policy encourages use of titles, authors and dates through OAI-PMH or the API; abstracts are excluded, so do not republish them. ([official](https://help.escholarship.org/support/solutions/articles/9000210775))
 - The site's public code answers a request for robots.txt with two rules for all programs: stay out of `/search`, and leave 4 seconds between requests. This rules out the website's own title search for a tool. It leaves `/graphql`, which the tool uses, and `/uc/item` open. Our tool keeps to two requests a minute, at least four seconds apart. We asked for the live file on 23 December 2026 at 22:24 UTC, and the site refused with HTTP 403 ([receipt](../receipts/109.json)). ([official](https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/server.rb#L387))
-- An outside project's test used an eScholarship page until 13 October 2026. Then it moved to another site, because eScholarship "is now behind an AWS WAF CAPTCHA", a check for robots. On 23 December 2026 the interface for programs, `/graphql`, answered all our requests without such a check. An item page and robots.txt answered HTTP 403 (receipts [108](../receipts/108.json) and [109](../receipts/109.json)). ([outside source](https://github.com/sul-dlss-labs/doi-pdf/blob/328b933fd168287d4bbdfc953a1b11bcb9da9897/tests/test_browser.py#L130))
+- An outside project's test used an eScholarship page until 13 October 2026. Then it moved to another site, because eScholarship "is now behind an AWS WAF CAPTCHA", a check for robots. On 23 and 24 December 2026 the interface for programs, `/graphql`, showed our requests no such check. An item page and robots.txt answered HTTP 403 (receipts [108](../receipts/108.json) and [109](../receipts/109.json)). ([outside source](https://github.com/sul-dlss-labs/doi-pdf/blob/328b933fd168287d4bbdfc953a1b11bcb9da9897/tests/test_browser.py#L130))
 - The project's tracker says OAI-PMH is restricted during upgrades. No official text saying so was found in repeated searches, so treat OAI-PMH as off limits until the provider confirms it. ([where we looked](https://help.escholarship.org/support/solutions/articles/9000133474))
 
 ## Still open

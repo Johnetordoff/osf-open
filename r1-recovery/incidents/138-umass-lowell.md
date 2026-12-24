@@ -29,7 +29,7 @@ Built: `umass_lowell_scholarship_search` and `umass_lowell_scholarship_record`. 
 
 Every request, with its time, address and HTTP status: [receipts/138.json](../receipts/138.json). The text of the answers is not kept there. The check of the tool has not run.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [An Educational Intervention to Improve Knowledge and Communication Skills for Nurses](https://uml.dspacedirect.org/items/45d05d35-db84-4ac1-a780-7e37129b9a1f), with the search "educational intervention nurses"
 - [Teaching and Learning with Qualitative Research Software: Challenges for Doctoral Students and Dissertation Advisors](https://uml.dspacedirect.org/items/ab28947d-47e8-4178-ac8d-ba8cb2fd2978), with the search "qualitative research software doctoral students"

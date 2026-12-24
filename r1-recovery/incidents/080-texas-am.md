@@ -25,7 +25,7 @@ Built: `tamu_oaktrust_direct_search` and `tamu_oaktrust_direct_record`. The code
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [River Flow Alterations and Environmental Flow Standards in Texas](https://oaktrust.library.tamu.edu/items/f0487703-cc6c-4e66-a7cf-b15f9d400742), with the search "river flow alterations environmental flow standards"
 - [Water Availability Modeling to Support Water Management in the Lower Rio Grande Valley of Texas](https://oaktrust.library.tamu.edu/items/d26f6c1d-29aa-46cc-91c4-6e766af731a5), with the search "water availability modeling Lower Rio Grande Valley"

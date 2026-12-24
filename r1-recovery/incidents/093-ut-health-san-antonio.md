@@ -27,7 +27,7 @@ Built: `uthscsa_dataverse_search` and `uthscsa_dataverse_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/093.json](../receipts/093.json). The text of the answers is not kept there. The check of the tool has not run.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Personal Exposure Inventory 1](https://dataverse.tdl.org/dataset.xhtml?persistentId=doi%3A10.18738%2FT8%2FNGVMUS), with the search "personal exposure inventory"
 - [Community Firearm Violence and Dental Care Use in Middle Adulthood: Testa et al.](https://dataverse.tdl.org/dataset.xhtml?persistentId=doi%3A10.18738%2FT8%2FTYAUS3), with the search "firearm dental"

@@ -25,7 +25,7 @@ Built: `ecu_scholarship_direct_search` and `ecu_scholarship_direct_record`. The 
 
 Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
 
-Known public records. The live check looks for the first one. It uses the second search only when the first one finds a single record:
+Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [From Warriors to Mercenaries: Tuscarora Serving as Tributaries in North Carolina 1715-1761](https://thescholarship.ecu.edu/items/abdef0d0-f3ff-42d8-a30f-eac1632ba4f4), with the search "Tuscarora warriors mercenaries"
 - [Postpartum Depression and Children’s Social-Emotional Development from Early Childhood Through Young Adulthood](https://thescholarship.ecu.edu/items/933d427a-bb1a-4867-9993-ac40d0fa52dc), with the search "postpartum depression social emotional development"
