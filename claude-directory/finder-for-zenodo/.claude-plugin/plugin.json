@@ -1,0 +1,31 @@
+{
+  "name": "finder-for-zenodo",
+  "displayName": "Finder for Zenodo",
+  "version": "1.1.2",
+  "description": "Find public Zenodo research, inspect exact versions and reported file metadata, compare releases, and prepare citations.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "keywords": [
+    "zenodo",
+    "public research",
+    "DOI",
+    "datasets",
+    "software",
+    "citation",
+    "open science",
+    "research software",
+    "data citation",
+    "reproducibility",
+    "version DOI",
+    "concept DOI",
+    "BibTeX"
+  ],
+  "privacyPolicyUrl": "https://zenodo-finder.johnetordoff.chatgpt.site/privacy",
+  "termsOfServiceUrl": "https://zenodo-finder.johnetordoff.chatgpt.site/terms",
+  "supportUrl": "https://zenodo-finder.johnetordoff.chatgpt.site/support",
+  "documentationUrl": "https://zenodo-finder.johnetordoff.chatgpt.site/",
+  "icon": "./.claude-plugin/icon.png"
+}
