@@ -1,6 +1,6 @@
 # 171 · University of Virginia
 
-**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched the whole University of Virginia Dataverse, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
+**Search and lookup worked in an earlier version.** On 24 December 2026, an earlier version of the tool searched LibraData, the university's own collection, found a known record, read the same record by its ID and moved on by one page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same. The present version has not run live yet. The title on the public page is not confirmed: the site answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
