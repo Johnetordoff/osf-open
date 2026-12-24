@@ -2,7 +2,7 @@
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
   "version": "0.2.0",
-  "description": "Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.",
+  "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
   "keywords": [
     "research data",
     "datasets",
@@ -13,6 +13,9 @@
     "retractions",
     "reuse rights",
     "replication",
+    "research funding",
+    "open data",
+    "translation",
     "open science",
     "Zenodo",
     "arXiv",

@@ -1,6 +1,6 @@
 # Open Scholarship Finders
 
-Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.
+Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
 One plugin holds the work of 341 single Finder plugins. If you install it, you do not need those as well.
 

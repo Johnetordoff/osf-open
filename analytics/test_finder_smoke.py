@@ -68,6 +68,20 @@ class FinderChecks(unittest.TestCase):
         for slug in json.loads((root / "european-finders/profiles.json").read_text()):
             self.assertIn("eu-" + slug, cases)
 
+    def test_scripts_of_the_bundle_answer_the_runner(self):
+        """Sources that exist only as scripts in Open Scholarship Finders. Asks for the tools and contacts no site."""
+        listed = json.loads((HERE.parent / "scripts/claude_bundle.json").read_text(encoding="utf-8"))["sources"]
+        scripts = {"open_data", "specimens", "gnomad", "genie", "us_research"}
+        bridged = {key: c for key, c in cases.items() if c.get("stdio", [""])[0] == "analytics/bundle_source.py"}
+        self.assertEqual({"local-" + s["key"] for s in listed if s.get("finder") in scripts}, set(bridged))
+        for key, case in bridged.items():
+            with self.subTest(key), fs["local"](case["stdio"]) as send:
+                hello = fs["rpc"](send, 1, "initialize", protocolVersion=fs["PROTOCOL"], capabilities={}, clientInfo={})
+                self.assertEqual(hello["protocolVersion"], fs["PROTOCOL"])
+                fs["rpc"](send, None, "notifications/initialized")
+                tools = {t["name"]: t["annotations"] for t in fs["rpc"](send, 3, "tools/list")["tools"]}
+                self.assertTrue(tools[case["search"]]["readOnlyHint"] and tools[case["lookup"]]["readOnlyHint"])
+
     def test_catalog_and_selectors(self):
         public = fs["select"](cases, ["public", "zenodo"])
         self.assertEqual(len(public), len({c["url"] for c in public}))

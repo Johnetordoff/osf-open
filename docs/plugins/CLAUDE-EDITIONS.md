@@ -17,7 +17,7 @@ claude plugin install open-scholarship-finders@osf-open-plugins
 
 | Plugin | What it does |
 | --- | --- |
-| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only. |
+| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only. |
 
 ## Preprints, articles and registrations
 
