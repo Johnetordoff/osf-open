@@ -1188,7 +1188,8 @@ async def answer(dispatch, text, stdout):
 async def serve_async(options, stdin, stdout, max_active=MAX_ACTIVE):
     """Agents often send several lookups at once. Answer each as soon as it is ready;
     JSON-RPC clients match replies by id. Work that needs no network finishes in order."""
-    dispatch, reader, active = dispatcher(options), Frames(), set()
+    dispatch = options["dispatch"] if "dispatch" in options else dispatcher(options)
+    reader, active = Frames(), set()
     read = stdin.read1 if hasattr(stdin, "read1") else stdin.read
     while True:
         chunk = await asyncio.to_thread(read, 65536)
