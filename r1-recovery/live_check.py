@@ -247,10 +247,12 @@ def check(campus, network):
     host = urllib.parse.urlsplit(options["client"].origin).hostname
     page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
     pages = [] if campus.get("landing_needs_a_person") else [page]
-    network.room(host, host, host, *pages)  # Two searches, a lookup and the public page, which can be on another host.
+    whole = getattr(finders.KINDS[campus["kind"]], "whole", False)
+    # Two searches, a lookup and the public page, which can be on another host. For more than ten hits, there is often a third search.
+    network.room(*[host] * (4 if whole else 3), *pages)
     rest = finders.rests(host)
     if rest:
-        raise Resting(host + " is resting for a Finder on this computer", rest / 1000)
+        raise Resting(host + " is resting for a Finder on this computer", min(rest / 1000, network.now() + 1e9))
     try:
         finders.take_turn(host)  # Counts nothing here.
     except finders.FinderError:
@@ -305,7 +307,7 @@ def check(campus, network):
 
         # Page 2 of five is the end of the first ten, so its records are known. Where every answer starts with the first
         # hit, it would be the same request again and prove nothing. There, page 2 of ten has to bring new records.
-        whole, query = getattr(finders.KINDS[campus["kind"]], "whole", False), sample["query"]
+        query = sample["query"]
 
         def enough():
             return total > 10 if whole else len(rows) > 1
@@ -320,7 +322,8 @@ def check(campus, network):
             if size == 1:
                 checks["pagination_pass"] = new == ids[1:2]
             elif size == 5:  # Both pages leave out the same unusable rows, and the first five hold at most five usable ones.
-                checks["pagination_pass"] = new == ids[len(ids) - len(new):] and read - 5 <= more <= min(5, total - 5)
+                checks["pagination_pass"] = (new == ids[len(ids) - len(new):] and read - 5 <= more <= min(5, total - 5)
+                                             and more - len(new) <= read - len(ids))  # Page 2 cannot leave out more of them.
             else:
                 checks["pagination_pass"] = not set(new) & set(ids) and (read, more) == (10, min(10, total - 10))
         else:

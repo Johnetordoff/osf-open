@@ -721,7 +721,7 @@ class Limits(unittest.TestCase):
             with mock.patch.object(core, "now_ms", lambda: now + wait), mock.patch.object(core, "sleep", sleep):
                 self.assertIn(answer, servers[server].search())
         self.assertEqual([len(s.requests) for s in servers], [1, 1, 0, 1, 0])
-        self.assertEqual(waits, [3.1])  # The second request leaves a little more than four seconds after the first.
+        self.assertEqual(waits, [3.5])  # The second request leaves four and a half seconds after the first.
         with mock.patch.object(finders, "TURNS", os.path.join(folder.name, "clock.sqlite")):
             with mock.patch.object(core, "now_ms", lambda: now + 3600000):
                 self.assertEqual(finders.take_turn("example.edu", 4000), 0)
@@ -1022,6 +1022,21 @@ class Acceptance(unittest.TestCase):
         run = self.run_check(page(rows[:10], 10), one, page(rows[:9], 9), **campus)
         self.assertEqual([run["checks"]["pagination_pass"], "too few" in run["pagination_note"]], [False, True])
 
+    def test_a_run_starts_only_if_its_second_search_fits(self):
+        campus = dict(SITES["escholarship"], interval=61000, landing_needs_a_person="a human check")
+        live_check.save("001", [{"requests": [
+            {"utc": live_check.utc(self.clock - n), "host": "escholarship.org"} for n in (600, 1200)]}])
+        with self.assertRaisesRegex(live_check.Later, "5 requests an hour to escholarship.org"):
+            self.run_check(**campus)
+        self.assertEqual(self.requests, [])
+
+    def test_a_source_without_a_total(self):
+        rows = [article(), article(2222222, site="https://other.example.edu"), *(article(3333330 + n) for n in range(6))]
+        run = self.run_check(rows, article(), rows[5:], landing_needs_a_person="a human check", **dict(SITES["figshare"], samples=[
+            {"query": "tidal", "id": "7654321", "title": "Tidal marsh survey"}]))
+        self.assertTrue(run["checks"]["pagination_pass"], run)
+        self.assertEqual([(p["total"], p["omitted"], len(p["ids"])) for p in run["pages"]], [(None, 1, 7), (None, 0, 3)])
+
     def test_one_hit_is_followed_by_a_broader_search_for_page_2(self):
         search, lookup, second, page = self.good()
         both = [self.campus["samples"][0], {"query": "survey", "id": "10.1234/DEF", "title": "Another survey"}]
@@ -1147,6 +1162,10 @@ class Acceptance(unittest.TestCase):
         self.assertEqual([code, len(self.requests), len(live_check.runs("000")), 0 < end - self.clock < 10], [1, 4, 1, True], text)
         self.assertIn("000  not run: data.example.edu is resting for a Finder on this computer until " + live_check.utc(end), text)
         self.assertIn("PASS", self.main()[1])  # The last real result stays.
+
+    def test_a_rest_without_a_sane_end_is_still_named(self):
+        finders.take_turn("data.example.edu", rest_until=core.now_ms() + 10 ** 15)  # A Finder was told to wait that long.
+        self.assertIn("000  not run: data.example.edu is resting for a Finder on this computer until", self.main("000")[1])
 
     def test_used_turns_are_waited_out(self):
         for _ in range(2):
@@ -1279,7 +1298,8 @@ class Acceptance(unittest.TestCase):
         run = self.run_check(hits(*rows), lookup, hits(*rows[5:]), page)
         self.assertTrue(run["qualified"], run)
         self.assertIn("&per_page=5&start=5", self.requests[2][1])
-        for wrong in (rows[:5], rows[9:], rows[6:], rows[5:8] + rows[9:], []):  # The page number is ignored, or rows are missing.
+        for wrong in (rows[:5], rows[9:], rows[6:], rows[5:8] + rows[9:], [],
+                      [hit(type="file")] * 4 + rows[9:]):  # The page number is ignored, or rows are missing or unusable.
             self.clock += 7200
             run = self.run_check(hits(*rows), lookup, hits(*wrong), page)
             self.assertFalse(run["checks"]["pagination_pass"], wrong)
