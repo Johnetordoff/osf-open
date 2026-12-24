@@ -1,0 +1,62 @@
+{
+  "name": "open-scholarship-finders",
+  "displayName": "Open Scholarship Finders",
+  "version": "0.1.0",
+  "description": "Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/open-scholarship-finders",
+  "keywords": [
+    "research data",
+    "datasets",
+    "preprints",
+    "university repositories",
+    "citation",
+    "DOI",
+    "retractions",
+    "reuse rights",
+    "replication",
+    "open science",
+    "Zenodo",
+    "arXiv",
+    "OSF"
+  ],
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/open-scholarship-finders",
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "api.bls.gov",
+      "api.crossref.org",
+      "api.datacite.org",
+      "api.figshare.com",
+      "api.github.com",
+      "api.grants.gov",
+      "api.openaire.eu",
+      "api.openalex.org",
+      "api.osf.io",
+      "api.tidesandcurrents.noaa.gov",
+      "archive.org",
+      "clinicaltrials.gov",
+      "cmr.earthdata.nasa.gov",
+      "data.epa.gov",
+      "datadryad.org",
+      "dataverse.harvard.edu",
+      "dataverse.ucla.edu",
+      "dataverse.yale.edu",
+      "eutils.ncbi.nlm.nih.gov",
+      "gis.blm.gov",
+      "prism.northwestern.edu",
+      "www.cbioportal.org",
+      "www.ebi.ac.uk",
+      "www.osti.gov",
+      "www.sciencebase.gov",
+      "zenodo.org"
+    ]
+  }
+}

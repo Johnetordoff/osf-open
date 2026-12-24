@@ -1,0 +1,1647 @@
+{
+ "sources": [
+  {
+   "key": "zenodo",
+   "name": "Zenodo",
+   "holds": "Datasets, software, papers and posters from every field",
+   "id": "record number or 10.5281/zenodo DOI",
+   "finder": "zenodo",
+   "host": "zenodo.org"
+  },
+  {
+   "key": "figshare",
+   "name": "Figshare",
+   "holds": "Datasets, figures, code and papers from every field",
+   "id": "article number or Figshare DOI",
+   "finder": "figshare",
+   "host": "api.figshare.com"
+  },
+  {
+   "key": "dryad",
+   "name": "Dryad",
+   "holds": "Curated datasets, strongest in ecology and biology",
+   "id": "Dryad DOI",
+   "finder": "dryad",
+   "host": "datadryad.org"
+  },
+  {
+   "key": "harvard-dataverse",
+   "name": "Harvard Dataverse",
+   "holds": "Datasets, strongest in social science, from many institutions",
+   "id": "dataset DOI",
+   "finder": "harvard_dataverse",
+   "host": "dataverse.harvard.edu"
+  },
+  {
+   "key": "mendeley-data",
+   "name": "Mendeley Data",
+   "holds": "Datasets behind journal articles",
+   "id": "10.17632 DOI",
+   "finder": "mendeley_data",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "pangaea",
+   "name": "PANGAEA",
+   "holds": "Earth and environmental datasets, searched by a phrase from the title",
+   "id": "10.1594/PANGAEA DOI",
+   "finder": "pangaea",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "internet-archive",
+   "name": "Internet Archive",
+   "holds": "Texts, data, software, audio and video on archive.org",
+   "id": "item identifier",
+   "finder": "internet_archive",
+   "host": "archive.org"
+  },
+  {
+   "key": "arxiv",
+   "name": "arXiv",
+   "holds": "Preprints in physics, mathematics, computer science and nearby fields",
+   "id": "arXiv ID or 10.48550 DOI",
+   "finder": "arxiv",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "biorxiv",
+   "name": "bioRxiv",
+   "holds": "Biology preprints",
+   "repository": "S4306402567"
+  },
+  {
+   "key": "medrxiv",
+   "name": "medRxiv",
+   "holds": "Health science preprints",
+   "repository": "S3005729997"
+  },
+  {
+   "key": "pubmed-central",
+   "name": "PubMed Central",
+   "holds": "Free full-text biomedical articles",
+   "repository": "S2764455111"
+  },
+  {
+   "key": "dandi",
+   "name": "DANDI Archive",
+   "holds": "Neuroscience datasets",
+   "repository": "S7407051056"
+  },
+  {
+   "key": "physionet",
+   "name": "PhysioNet",
+   "holds": "Physiological signals and clinical datasets",
+   "repository": "S7407052086"
+  },
+  {
+   "key": "earthdata",
+   "name": "NASA Earthdata",
+   "holds": "Earth observation collections",
+   "id": "CMR concept ID, such as C1234-PROVIDER",
+   "finder": "agencies",
+   "host": "cmr.earthdata.nasa.gov"
+  },
+  {
+   "key": "sciencebase",
+   "name": "USGS ScienceBase",
+   "holds": "Geology, water, wildlife and mapping items",
+   "id": "24-character item ID",
+   "finder": "agencies",
+   "host": "www.sciencebase.gov"
+  },
+  {
+   "key": "osti",
+   "name": "DOE OSTI",
+   "holds": "Energy and physical science reports, articles and datasets",
+   "id": "OSTI number",
+   "finder": "agencies",
+   "host": "www.osti.gov"
+  },
+  {
+   "key": "smithsonian",
+   "name": "Smithsonian Research Data",
+   "holds": "Datasets from Smithsonian researchers",
+   "id": "10.25573 DOI",
+   "finder": "agencies",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "usda",
+   "name": "USDA Ag Data Commons",
+   "holds": "Agriculture and food datasets",
+   "id": "10.15482 DOI",
+   "finder": "agencies",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "epa",
+   "name": "EPA Toxics Release Inventory",
+   "holds": "Industrial facilities, searched by facility name",
+   "id": "15-character TRI facility ID",
+   "finder": "agencies",
+   "host": "data.epa.gov"
+  },
+  {
+   "key": "noaa",
+   "name": "NOAA CO-OPS",
+   "holds": "Water level stations, searched by name, ID or state",
+   "id": "7-digit station ID",
+   "finder": "agencies",
+   "host": "api.tidesandcurrents.noaa.gov"
+  },
+  {
+   "key": "blm",
+   "name": "BLM National GIS",
+   "holds": "Public land map services, searched by folder name",
+   "id": "folder or service path",
+   "finder": "agencies",
+   "host": "gis.blm.gov"
+  },
+  {
+   "key": "bls",
+   "name": "Bureau of Labor Statistics",
+   "holds": "Labor surveys, searched by survey name, and exact data series",
+   "id": "survey:XX or a series ID",
+   "finder": "agencies",
+   "host": "api.bls.gov"
+  },
+  {
+   "key": "yale-dataverse",
+   "name": "Yale Dataverse",
+   "holds": "Datasets from Yale University",
+   "id": "10.60600 DOI",
+   "finder": "yale_dataverse",
+   "host": "dataverse.yale.edu"
+  },
+  {
+   "key": "ucla-dataverse",
+   "name": "UCLA Dataverse",
+   "holds": "Datasets from UCLA",
+   "id": "10.25346 DOI",
+   "finder": "ucla_dataverse",
+   "host": "dataverse.ucla.edu"
+  },
+  {
+   "key": "northwestern-prism",
+   "name": "Prism",
+   "holds": "Works from Northwestern University's Feinberg School of Medicine",
+   "id": "record ID",
+   "finder": "northwestern_prism",
+   "host": "prism.northwestern.edu"
+  },
+  {
+   "key": "chop-dataverse",
+   "name": "CHOP Dataverse",
+   "holds": "Datasets from the Children's Hospital of Philadelphia",
+   "id": "dataset DOI",
+   "finder": "chop_dataverse",
+   "host": "dataverse.harvard.edu"
+  },
+  {
+   "key": "gsk",
+   "name": "GSK Study Register",
+   "holds": "Clinical trials that GSK leads",
+   "id": "NCT number",
+   "finder": "gsk",
+   "host": "clinicaltrials.gov"
+  },
+  {
+   "key": "regeneron",
+   "name": "Regeneron Clinical Research",
+   "holds": "Clinical trials that Regeneron leads",
+   "id": "NCT number",
+   "finder": "regeneron",
+   "host": "clinicaltrials.gov"
+  },
+  {
+   "key": "monell",
+   "name": "Monell Chemical Senses Center",
+   "holds": "PubMed articles on taste and smell by Monell authors",
+   "id": "PubMed ID",
+   "finder": "monell",
+   "host": "www.ebi.ac.uk"
+  },
+  {
+   "key": "msk-cbioportal",
+   "name": "Memorial Sloan Kettering cBioPortal",
+   "holds": "Cancer genomics studies",
+   "id": "study ID",
+   "finder": "msk_cbioportal",
+   "host": "www.cbioportal.org"
+  },
+  {
+   "key": "wistar",
+   "name": "The Wistar Institute",
+   "holds": "GEO datasets from the institute",
+   "id": "GSE accession",
+   "finder": "wistar",
+   "host": "eutils.ncbi.nlm.nih.gov"
+  },
+  {
+   "key": "crick",
+   "name": "Francis Crick Institute",
+   "holds": "Datasets from the institute",
+   "id": "10.25418 DOI",
+   "finder": "agencies",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "janelia",
+   "name": "Janelia Research Campus",
+   "holds": "Neuroscience and imaging datasets",
+   "id": "10.25378 DOI",
+   "finder": "agencies",
+   "host": "api.datacite.org"
+  },
+  {
+   "key": "cshl",
+   "name": "Cold Spring Harbor Laboratory",
+   "holds": "Articles, data and theses in the laboratory's repository",
+   "repository": "S4306402288"
+  },
+  {
+   "key": "rockefeller",
+   "name": "Rockefeller University Digital Commons",
+   "holds": "Theses, articles and data",
+   "repository": "S4377196535"
+  }
+ ],
+ "aliases": {
+  "finder-for-acu-honors": "S4377196697",
+  "finder-for-amsterdam": "opendoar____::bc6dc48b743dc5d013b1abaebd2faed2",
+  "finder-for-auckland-researchspace": "S7407055463",
+  "finder-for-barcelona": "opendoar____::1ce927f875864094e3906a4a0b5ece68",
+  "finder-for-caltechdata": "S7407050845",
+  "finder-for-cambridge-apollo": "S7407050737",
+  "finder-for-cape-town-zivahub": "S4306402101",
+  "finder-for-carnegie-mellon-kilthub": "S7407050927",
+  "finder-for-cern-institutional-repository": "cern.cds",
+  "finder-for-columbia-academic-commons": "S4306402601",
+  "finder-for-cornell-ecommons": "S4306400757",
+  "finder-for-des-moines-pa": "S7407097582",
+  "finder-for-drexel-research-discovery": "S7407064447",
+  "finder-for-ecu-scholarship": "S4306402312",
+  "finder-for-edinburgh-datashare": "S7407050748",
+  "finder-for-epfl-infoscience": "S4306400487",
+  "finder-for-eth-zurich-research-collection": "S7407051236",
+  "finder-for-freiburg": "S4306401057",
+  "finder-for-harvard-dash": "S4306401540",
+  "finder-for-heidelberg": "opendoar____::f770b62bc8f42a0b66751fe636fc6eb0",
+  "finder-for-helsinki": "opendoar____::06a81a4fb98d149f2d31c68828fa6eb2",
+  "finder-for-johns-hopkins-research-data": "gdcc.jhu",
+  "finder-for-kyoto-kurenai": "S4306401454",
+  "finder-for-lehigh-preserve": "S7407055445",
+  "finder-for-leiden": "S4306400850",
+  "finder-for-leuven": "opendoar____::fe709c654eac84d5239d1a12a4f71877",
+  "finder-for-lund": "opendoar____::d042be1b4b72c110d21287b3dad13867",
+  "finder-for-melbourne-minerva-access": "S4377196259",
+  "finder-for-michigan-deep-blue": "S4306400393",
+  "finder-for-milan": "opendoar____::17326d10d511828f6b34fa6d751739e2",
+  "finder-for-mit-dspace": "S4306400425",
+  "finder-for-monash-bridges": "monash.repo",
+  "finder-for-montana-state-scholarworks": "S4306402563",
+  "finder-for-mtsu-jewlscholar": "opendoar____::09853c7fb1d3f8ee67a61b6bf4a7f8e6",
+  "finder-for-nairobi-research-archive": "S4306402107",
+  "finder-for-ncsu-repository": "S4306402468",
+  "finder-for-northeastern-drs": "S4306400714",
+  "finder-for-nus-scholarbank": "S7407052290",
+  "finder-for-nyu-ultraviolet": "S7407052293",
+  "finder-for-oakland-university-repository": "opendoar____::e9de722f5fee30a9bb44216eaa70ae09",
+  "finder-for-oxford-ora": "S4306402636",
+  "finder-for-penn-scholarlycommons": "S4306402083",
+  "finder-for-penn-state-scholarsphere": "S4306401507",
+  "finder-for-pretoria-upspace": "S4306401870",
+  "finder-for-princeton-data-commons": "pu.dataspace",
+  "finder-for-stanford-digital-repository": "S7407052831",
+  "finder-for-tamu-oaktrust": "S4306400291",
+  "finder-for-tec-de-monterrey": "S4306401729",
+  "finder-for-temple-scholarshare": "S4306402624",
+  "finder-for-toronto-tspace": "S4306400261",
+  "finder-for-trinity": "S4306400387",
+  "finder-for-ttu-thinktech": "S4306402519",
+  "finder-for-uba-repositorio-digital": "S4306402562",
+  "finder-for-ubc-circle": "S4377196297",
+  "finder-for-ucl-research-data-repository": "bl.ucld",
+  "finder-for-umaine-digitalcommons": "S4306402196",
+  "finder-for-unam-tesis-digitales": "S7407161467",
+  "finder-for-unk-art-papers": "S7407097581",
+  "finder-for-unsworks": "S4377196481",
+  "finder-for-utokyo-repository": "S4306402154",
+  "finder-for-uva-libradata": "uva.libra",
+  "finder-for-zurich-zora": "S4306401281"
+ },
+ "universities": [
+  [
+   "american-university",
+   "American University",
+   [
+    "052w4zt36"
+   ]
+  ],
+  [
+   "arizona-state-university",
+   "Arizona State University Campus Immersion",
+   [
+    "03efmqc40"
+   ]
+  ],
+  [
+   "auburn-university",
+   "Auburn University",
+   [
+    "02v80fc35"
+   ]
+  ],
+  [
+   "baylor-college-of-medicine",
+   "Baylor College of Medicine",
+   [
+    "02pttbw34"
+   ]
+  ],
+  [
+   "baylor-university",
+   "Baylor University",
+   [
+    "005781934"
+   ]
+  ],
+  [
+   "binghamton-university",
+   "Binghamton University",
+   [
+    "008rmbt77"
+   ]
+  ],
+  [
+   "boston-college",
+   "Boston College",
+   [
+    "02n2fzt79"
+   ]
+  ],
+  [
+   "boston-university",
+   "Boston University",
+   [
+    "05qwgg493"
+   ]
+  ],
+  [
+   "brandeis-university",
+   "Brandeis University",
+   [
+    "05abbep66"
+   ]
+  ],
+  [
+   "brigham-young-university",
+   "Brigham Young University",
+   [
+    "047rhhm47"
+   ]
+  ],
+  [
+   "brown-university",
+   "Brown University",
+   [
+    "05gq02987"
+   ]
+  ],
+  [
+   "california-institute-of-technology",
+   "California Institute of Technology",
+   [
+    "05dxps055"
+   ]
+  ],
+  [
+   "carnegie-mellon-university",
+   "Carnegie Mellon University",
+   [
+    "05x2bcf33"
+   ]
+  ],
+  [
+   "case-western-reserve-university",
+   "Case Western Reserve University",
+   [
+    "051fd9666"
+   ]
+  ],
+  [
+   "clemson-university",
+   "Clemson University",
+   [
+    "037s24f05"
+   ]
+  ],
+  [
+   "colorado-school-of-mines",
+   "Colorado School of Mines",
+   [
+    "04raf6v53"
+   ]
+  ],
+  [
+   "colorado-state-university-fort-collins",
+   "Colorado State University-Fort Collins",
+   [
+    "03k1gpj17"
+   ]
+  ],
+  [
+   "columbia-university",
+   "Columbia University in the City of New York",
+   [
+    "00hj8s172"
+   ]
+  ],
+  [
+   "cornell-university",
+   "Cornell University",
+   [
+    "05bnh6r87"
+   ]
+  ],
+  [
+   "cuny-graduate-school-and-university-center",
+   "CUNY Graduate School and University Center",
+   [
+    "00awd9g61"
+   ]
+  ],
+  [
+   "dartmouth-college",
+   "Dartmouth College",
+   [
+    "049s0rh22"
+   ]
+  ],
+  [
+   "drexel-university",
+   "Drexel University",
+   [
+    "04bdffz58"
+   ]
+  ],
+  [
+   "duke-university",
+   "Duke University",
+   [
+    "00py81415"
+   ]
+  ],
+  [
+   "east-carolina-university",
+   "East Carolina University",
+   [
+    "01vx35703"
+   ]
+  ],
+  [
+   "emory-university",
+   "Emory University",
+   [
+    "03czfpz43"
+   ]
+  ],
+  [
+   "florida-atlantic-university",
+   "Florida Atlantic University",
+   [
+    "05p8w6387"
+   ]
+  ],
+  [
+   "florida-international-university",
+   "Florida International University",
+   [
+    "02gz6gg07"
+   ]
+  ],
+  [
+   "florida-state-university",
+   "Florida State University",
+   [
+    "05g3dte14"
+   ]
+  ],
+  [
+   "george-mason-university",
+   "George Mason University",
+   [
+    "02jqj7156"
+   ]
+  ],
+  [
+   "george-washington-university",
+   "George Washington University",
+   [
+    "00y4zzh67"
+   ]
+  ],
+  [
+   "georgetown-university",
+   "Georgetown University",
+   [
+    "05vzafd60"
+   ]
+  ],
+  [
+   "georgia-institute-of-technology",
+   "Georgia Institute of Technology-Main Campus",
+   [
+    "01zkghx44"
+   ]
+  ],
+  [
+   "georgia-state-university",
+   "Georgia State University",
+   [
+    "03qt6ba18"
+   ]
+  ],
+  [
+   "harvard-university",
+   "Harvard University",
+   [
+    "03vek6s52"
+   ]
+  ],
+  [
+   "howard-university",
+   "Howard University",
+   [
+    "05gt1vc06"
+   ]
+  ],
+  [
+   "indiana-university-bloomington",
+   "Indiana University-Bloomington",
+   [
+    "02k40bc56"
+   ]
+  ],
+  [
+   "iu-indianapolis",
+   "Indiana University-Purdue University-Indianapolis",
+   [
+    "05gxnyn08",
+    "03eftgw80"
+   ]
+  ],
+  [
+   "iowa-state-university",
+   "Iowa State University",
+   [
+    "04rswrd78"
+   ]
+  ],
+  [
+   "johns-hopkins-university",
+   "Johns Hopkins University",
+   [
+    "00za53h95"
+   ]
+  ],
+  [
+   "kansas-state-university",
+   "Kansas State University",
+   [
+    "05p1j8758"
+   ]
+  ],
+  [
+   "kent-state-university-at-kent",
+   "Kent State University at Kent",
+   [
+    "049pfb863"
+   ]
+  ],
+  [
+   "lehigh-university",
+   "Lehigh University",
+   [
+    "012afjb06"
+   ]
+  ],
+  [
+   "lsu",
+   "Louisiana State University and Agricultural & Mechanical College",
+   [
+    "05ect4e57"
+   ]
+  ],
+  [
+   "loyola-university-chicago",
+   "Loyola University Chicago",
+   [
+    "04b6x2g63"
+   ]
+  ],
+  [
+   "massachusetts-institute-of-technology",
+   "Massachusetts Institute of Technology",
+   [
+    "042nb2s44"
+   ]
+  ],
+  [
+   "medical-university-of-south-carolina",
+   "Medical University of South Carolina",
+   [
+    "012jban78"
+   ]
+  ],
+  [
+   "michigan-state-university",
+   "Michigan State University",
+   [
+    "05hs6h993"
+   ]
+  ],
+  [
+   "michigan-technological-university",
+   "Michigan Technological University",
+   [
+    "0036rpn28"
+   ]
+  ],
+  [
+   "mississippi-state-university",
+   "Mississippi State University",
+   [
+    "0432jq872"
+   ]
+  ],
+  [
+   "missouri-university-of-science-and-technology",
+   "Missouri University of Science and Technology",
+   [
+    "00scwqd12"
+   ]
+  ],
+  [
+   "montana-state-university",
+   "Montana State University",
+   [
+    "02w0trx84"
+   ]
+  ],
+  [
+   "new-jersey-institute-of-technology",
+   "New Jersey Institute of Technology",
+   [
+    "05e74xb87"
+   ]
+  ],
+  [
+   "new-mexico-state-university",
+   "New Mexico State University-Main Campus",
+   [
+    "00hpz7z43"
+   ]
+  ],
+  [
+   "new-york-university",
+   "New York University",
+   [
+    "0190ak572"
+   ]
+  ],
+  [
+   "north-carolina-state-university-at-raleigh",
+   "North Carolina State University at Raleigh",
+   [
+    "04tj63d06"
+   ]
+  ],
+  [
+   "north-dakota-state-university",
+   "North Dakota State University-Main Campus",
+   [
+    "05h1bnb22"
+   ]
+  ],
+  [
+   "northeastern-university",
+   "Northeastern University",
+   [
+    "04t5xt781"
+   ]
+  ],
+  [
+   "northern-arizona-university",
+   "Northern Arizona University",
+   [
+    "0272j5188"
+   ]
+  ],
+  [
+   "northwestern-university",
+   "Northwestern University",
+   [
+    "000e0be47"
+   ]
+  ],
+  [
+   "nova-southeastern-university",
+   "Nova Southeastern University",
+   [
+    "042bbge36"
+   ]
+  ],
+  [
+   "ohio-state-university",
+   "Ohio State University-Main Campus",
+   [
+    "00rs6vg23"
+   ]
+  ],
+  [
+   "ohio-university",
+   "Ohio University-Main Campus",
+   [
+    "01jr3y717"
+   ]
+  ],
+  [
+   "oklahoma-state-university",
+   "Oklahoma State University-Main Campus",
+   [
+    "01g9vbr38"
+   ]
+  ],
+  [
+   "old-dominion-university",
+   "Old Dominion University",
+   [
+    "04zjtrb98"
+   ]
+  ],
+  [
+   "oregon-state-university",
+   "Oregon State University",
+   [
+    "00ysfqy60"
+   ]
+  ],
+  [
+   "pennsylvania-state-university",
+   "Pennsylvania State University-Main Campus",
+   [
+    "04p491231"
+   ]
+  ],
+  [
+   "princeton-university",
+   "Princeton University",
+   [
+    "00hx57361"
+   ]
+  ],
+  [
+   "purdue-university",
+   "Purdue University-Main Campus",
+   [
+    "02dqehb95"
+   ]
+  ],
+  [
+   "rensselaer-polytechnic-institute",
+   "Rensselaer Polytechnic Institute",
+   [
+    "01rtyzb94"
+   ]
+  ],
+  [
+   "rice-university",
+   "Rice University",
+   [
+    "008zs3103"
+   ]
+  ],
+  [
+   "rutgers-university-new-brunswick",
+   "Rutgers University-New Brunswick",
+   [
+    "05vt9qd57"
+   ]
+  ],
+  [
+   "saint-louis-university",
+   "Saint Louis University",
+   [
+    "01p7jjy08"
+   ]
+  ],
+  [
+   "san-diego-state-university",
+   "San Diego State University",
+   [
+    "0264fdx42"
+   ]
+  ],
+  [
+   "southern-illinois-university-carbondale",
+   "Southern Illinois University-Carbondale",
+   [
+    "049kefs16"
+   ]
+  ],
+  [
+   "southern-methodist-university",
+   "Southern Methodist University",
+   [
+    "042tdr378"
+   ]
+  ],
+  [
+   "stanford-university",
+   "Stanford University",
+   [
+    "00f54p054"
+   ]
+  ],
+  [
+   "stony-brook-university",
+   "Stony Brook University",
+   [
+    "05qghxh33"
+   ]
+  ],
+  [
+   "syracuse-university",
+   "Syracuse University",
+   [
+    "025r5qe02"
+   ]
+  ],
+  [
+   "temple-university",
+   "Temple University",
+   [
+    "00kx1jb78"
+   ]
+  ],
+  [
+   "texas-a-and-m-university-college-station",
+   "Texas A&M University-College Station",
+   [
+    "01f5ytq51"
+   ]
+  ],
+  [
+   "texas-tech-university",
+   "Texas Tech University",
+   [
+    "0405mnx93"
+   ]
+  ],
+  [
+   "catholic-university-of-america",
+   "The Catholic University of America",
+   [
+    "047yk3s18"
+   ]
+  ],
+  [
+   "university-of-alabama",
+   "The University of Alabama",
+   [
+    "03xrrjk67"
+   ]
+  ],
+  [
+   "university-of-montana",
+   "The University of Montana",
+   [
+    "0078xmk34"
+   ]
+  ],
+  [
+   "university-of-tennessee-health-science-center",
+   "The University of Tennessee Health Science Center",
+   [
+    "0011qv509"
+   ]
+  ],
+  [
+   "university-of-tennessee-knoxville",
+   "The University of Tennessee-Knoxville",
+   [
+    "020f3ap87"
+   ]
+  ],
+  [
+   "university-of-texas-at-arlington",
+   "The University of Texas at Arlington",
+   [
+    "019kgqr73"
+   ]
+  ],
+  [
+   "university-of-texas-at-austin",
+   "The University of Texas at Austin",
+   [
+    "00hj54h04"
+   ]
+  ],
+  [
+   "university-of-texas-at-dallas",
+   "The University of Texas at Dallas",
+   [
+    "049emcs32"
+   ]
+  ],
+  [
+   "university-of-texas-at-el-paso",
+   "The University of Texas at El Paso",
+   [
+    "04d5vba33"
+   ]
+  ],
+  [
+   "university-of-texas-at-san-antonio",
+   "The University of Texas at San Antonio",
+   [
+    "01kd65564"
+   ]
+  ],
+  [
+   "uthealth-houston",
+   "The University of Texas Health Science Center at Houston",
+   [
+    "03gds6c39"
+   ]
+  ],
+  [
+   "ut-health-san-antonio",
+   "The University of Texas Health Science Center at San Antonio",
+   [
+    "02f6dcw23"
+   ]
+  ],
+  [
+   "tufts-university",
+   "Tufts University",
+   [
+    "05wvpxv85"
+   ]
+  ],
+  [
+   "tulane-university-of-louisiana",
+   "Tulane University of Louisiana",
+   [
+    "04vmvtb21"
+   ]
+  ],
+  [
+   "university-at-albany",
+   "University at Albany",
+   [
+    "012zs8222"
+   ]
+  ],
+  [
+   "university-at-buffalo",
+   "University at Buffalo",
+   [
+    "01y64my43"
+   ]
+  ],
+  [
+   "university-of-alabama-at-birmingham",
+   "University of Alabama at Birmingham",
+   [
+    "008s83205"
+   ]
+  ],
+  [
+   "university-of-arizona",
+   "University of Arizona",
+   [
+    "03m2x1q45"
+   ]
+  ],
+  [
+   "university-of-arkansas",
+   "University of Arkansas",
+   [
+    "05jbt9m15"
+   ]
+  ],
+  [
+   "university-of-california-berkeley",
+   "University of California-Berkeley",
+   [
+    "01an7q238"
+   ]
+  ],
+  [
+   "university-of-california-davis",
+   "University of California-Davis",
+   [
+    "05rrcem69"
+   ]
+  ],
+  [
+   "university-of-california-irvine",
+   "University of California-Irvine",
+   [
+    "04gyf1771"
+   ]
+  ],
+  [
+   "university-of-california-los-angeles",
+   "University of California-Los Angeles",
+   [
+    "046rm7j60"
+   ]
+  ],
+  [
+   "university-of-california-merced",
+   "University of California-Merced",
+   [
+    "00d9ah105"
+   ]
+  ],
+  [
+   "university-of-california-riverside",
+   "University of California-Riverside",
+   [
+    "03nawhv43"
+   ]
+  ],
+  [
+   "university-of-california-san-diego",
+   "University of California-San Diego",
+   [
+    "0168r3w48"
+   ]
+  ],
+  [
+   "university-of-california-san-francisco",
+   "University of California-San Francisco",
+   [
+    "043mz5j54"
+   ]
+  ],
+  [
+   "university-of-california-santa-barbara",
+   "University of California-Santa Barbara",
+   [
+    "02t274463"
+   ]
+  ],
+  [
+   "university-of-california-santa-cruz",
+   "University of California-Santa Cruz",
+   [
+    "03s65by71"
+   ]
+  ],
+  [
+   "university-of-central-florida",
+   "University of Central Florida",
+   [
+    "036nfer12"
+   ]
+  ],
+  [
+   "university-of-chicago",
+   "University of Chicago",
+   [
+    "024mw5h28"
+   ]
+  ],
+  [
+   "university-of-cincinnati",
+   "University of Cincinnati-Main Campus",
+   [
+    "01e3m7079"
+   ]
+  ],
+  [
+   "university-of-colorado-boulder",
+   "University of Colorado Boulder",
+   [
+    "02ttsq026"
+   ]
+  ],
+  [
+   "cu-denver-anschutz",
+   "University of Colorado Denver/Anschutz Medical Campus",
+   [
+    "02hh7en24",
+    "03wmf1y16"
+   ]
+  ],
+  [
+   "university-of-connecticut",
+   "University of Connecticut",
+   [
+    "02der9h97"
+   ]
+  ],
+  [
+   "university-of-dayton",
+   "University of Dayton",
+   [
+    "021v3qy27"
+   ]
+  ],
+  [
+   "university-of-delaware",
+   "University of Delaware",
+   [
+    "01sbq1a82"
+   ]
+  ],
+  [
+   "university-of-denver",
+   "University of Denver",
+   [
+    "04w7skc03"
+   ]
+  ],
+  [
+   "university-of-florida",
+   "University of Florida",
+   [
+    "02y3ad647"
+   ]
+  ],
+  [
+   "university-of-georgia",
+   "University of Georgia",
+   [
+    "00te3t702"
+   ]
+  ],
+  [
+   "university-of-hawaii-at-manoa",
+   "University of Hawaii at Manoa",
+   [
+    "01wspgy28"
+   ]
+  ],
+  [
+   "university-of-houston",
+   "University of Houston",
+   [
+    "048sx0r50"
+   ]
+  ],
+  [
+   "university-of-idaho",
+   "University of Idaho",
+   [
+    "03hbp5t65"
+   ]
+  ],
+  [
+   "university-of-illinois-chicago",
+   "University of Illinois Chicago",
+   [
+    "02mpq6x41"
+   ]
+  ],
+  [
+   "university-of-illinois-urbana-champaign",
+   "University of Illinois Urbana-Champaign",
+   [
+    "047426m28"
+   ]
+  ],
+  [
+   "university-of-iowa",
+   "University of Iowa",
+   [
+    "036jqmy94"
+   ]
+  ],
+  [
+   "university-of-kansas",
+   "University of Kansas",
+   [
+    "001tmjg57"
+   ]
+  ],
+  [
+   "university-of-kentucky",
+   "University of Kentucky",
+   [
+    "02k3smh20"
+   ]
+  ],
+  [
+   "university-of-louisiana-at-lafayette",
+   "University of Louisiana at Lafayette",
+   [
+    "01x8rc503"
+   ]
+  ],
+  [
+   "university-of-louisville",
+   "University of Louisville",
+   [
+    "01ckdn478"
+   ]
+  ],
+  [
+   "university-of-maine",
+   "University of Maine",
+   [
+    "01adr0w49"
+   ]
+  ],
+  [
+   "university-of-maryland-baltimore-county",
+   "University of Maryland-Baltimore County",
+   [
+    "02qskvh78"
+   ]
+  ],
+  [
+   "university-of-maryland-college-park",
+   "University of Maryland-College Park",
+   [
+    "047s2c258"
+   ]
+  ],
+  [
+   "university-of-maryland-baltimore",
+   "University of Maryland, Baltimore",
+   [
+    "04rq5mt64"
+   ]
+  ],
+  [
+   "university-of-massachusetts-amherst",
+   "University of Massachusetts-Amherst",
+   [
+    "0072zz521"
+   ]
+  ],
+  [
+   "university-of-massachusetts-boston",
+   "University of Massachusetts-Boston",
+   [
+    "04ydmy275"
+   ]
+  ],
+  [
+   "university-of-massachusetts-lowell",
+   "University of Massachusetts-Lowell",
+   [
+    "03hamhx47"
+   ]
+  ],
+  [
+   "university-of-memphis",
+   "University of Memphis",
+   [
+    "01cq23130"
+   ]
+  ],
+  [
+   "university-of-miami",
+   "University of Miami",
+   [
+    "02dgjyy92"
+   ]
+  ],
+  [
+   "university-of-michigan-ann-arbor",
+   "University of Michigan-Ann Arbor",
+   [
+    "00jmfr291"
+   ]
+  ],
+  [
+   "university-of-minnesota-twin-cities",
+   "University of Minnesota-Twin Cities",
+   [
+    "017zqws13"
+   ]
+  ],
+  [
+   "university-of-mississippi",
+   "University of Mississippi",
+   [
+    "02teq1165"
+   ]
+  ],
+  [
+   "university-of-missouri-columbia",
+   "University of Missouri-Columbia",
+   [
+    "02ymw8z06"
+   ]
+  ],
+  [
+   "university-of-missouri-kansas-city",
+   "University of Missouri-Kansas City",
+   [
+    "01w0d5g70"
+   ]
+  ],
+  [
+   "university-of-nebraska-medical-center",
+   "University of Nebraska Medical Center",
+   [
+    "00thqtb16"
+   ]
+  ],
+  [
+   "university-of-nebraska-lincoln",
+   "University of Nebraska-Lincoln",
+   [
+    "043mer456"
+   ]
+  ],
+  [
+   "university-of-nevada-las-vegas",
+   "University of Nevada-Las Vegas",
+   [
+    "0406gha72"
+   ]
+  ],
+  [
+   "university-of-nevada-reno",
+   "University of Nevada-Reno",
+   [
+    "01keh0577"
+   ]
+  ],
+  [
+   "university-of-new-hampshire",
+   "University of New Hampshire-Main Campus",
+   [
+    "01rmh9n78"
+   ]
+  ],
+  [
+   "university-of-new-mexico",
+   "University of New Mexico-Main Campus",
+   [
+    "05fs6jp91"
+   ]
+  ],
+  [
+   "university-of-north-carolina-at-chapel-hill",
+   "University of North Carolina at Chapel Hill",
+   [
+    "0130frc33"
+   ]
+  ],
+  [
+   "university-of-north-carolina-at-charlotte",
+   "University of North Carolina at Charlotte",
+   [
+    "04dawnj30"
+   ]
+  ],
+  [
+   "university-of-north-dakota",
+   "University of North Dakota",
+   [
+    "04a5szx83"
+   ]
+  ],
+  [
+   "university-of-north-texas",
+   "University of North Texas",
+   [
+    "00v97ad02"
+   ]
+  ],
+  [
+   "university-of-notre-dame",
+   "University of Notre Dame",
+   [
+    "00mkhxb43"
+   ]
+  ],
+  [
+   "university-of-oklahoma",
+   "University of Oklahoma-Norman Campus",
+   [
+    "02aqsxs83"
+   ]
+  ],
+  [
+   "university-of-oregon",
+   "University of Oregon",
+   [
+    "0293rh119"
+   ]
+  ],
+  [
+   "university-of-pennsylvania",
+   "University of Pennsylvania",
+   [
+    "00b30xv10"
+   ]
+  ],
+  [
+   "university-of-pittsburgh",
+   "University of Pittsburgh-Pittsburgh Campus",
+   [
+    "01an3r305"
+   ]
+  ],
+  [
+   "university-of-rhode-island",
+   "University of Rhode Island",
+   [
+    "013ckk937"
+   ]
+  ],
+  [
+   "university-of-rochester",
+   "University of Rochester",
+   [
+    "022kthw22"
+   ]
+  ],
+  [
+   "university-of-south-carolina-columbia",
+   "University of South Carolina-Columbia",
+   [
+    "02b6qw903"
+   ]
+  ],
+  [
+   "university-of-south-florida",
+   "University of South Florida",
+   [
+    "032db5x82"
+   ]
+  ],
+  [
+   "university-of-southern-california",
+   "University of Southern California",
+   [
+    "03taz7m60"
+   ]
+  ],
+  [
+   "university-of-southern-mississippi",
+   "University of Southern Mississippi",
+   [
+    "0270vfa57"
+   ]
+  ],
+  [
+   "ut-southwestern",
+   "University of Texas Southwestern Medical Center",
+   [
+    "05byvp690"
+   ]
+  ],
+  [
+   "university-of-toledo",
+   "University of Toledo",
+   [
+    "01pbdzh19"
+   ]
+  ],
+  [
+   "university-of-utah",
+   "University of Utah",
+   [
+    "03r0ha626"
+   ]
+  ],
+  [
+   "university-of-vermont",
+   "University of Vermont",
+   [
+    "0155zta11"
+   ]
+  ],
+  [
+   "university-of-virginia",
+   "University of Virginia-Main Campus",
+   [
+    "0153tk833"
+   ]
+  ],
+  [
+   "university-of-washington",
+   "University of Washington-Seattle Campus",
+   [
+    "00cvxb145"
+   ]
+  ],
+  [
+   "university-of-wisconsin-madison",
+   "University of Wisconsin-Madison",
+   [
+    "01y2jtd41"
+   ]
+  ],
+  [
+   "university-of-wisconsin-milwaukee",
+   "University of Wisconsin-Milwaukee",
+   [
+    "031q21x57"
+   ]
+  ],
+  [
+   "university-of-wyoming",
+   "University of Wyoming",
+   [
+    "01485tq96"
+   ]
+  ],
+  [
+   "utah-state-university",
+   "Utah State University",
+   [
+    "00h6set76"
+   ]
+  ],
+  [
+   "vanderbilt-university",
+   "Vanderbilt University",
+   [
+    "02vm5rt34"
+   ]
+  ],
+  [
+   "virginia-commonwealth-university",
+   "Virginia Commonwealth University",
+   [
+    "02nkdxk79"
+   ]
+  ],
+  [
+   "virginia-tech",
+   "Virginia Polytechnic Institute and State University",
+   [
+    "02smfhw86"
+   ]
+  ],
+  [
+   "washington-state-university",
+   "Washington State University",
+   [
+    "05dk0ce17"
+   ]
+  ],
+  [
+   "washington-university-in-st-louis",
+   "Washington University in St Louis",
+   [
+    "01yc7t268"
+   ]
+  ],
+  [
+   "wayne-state-university",
+   "Wayne State University",
+   [
+    "01070mq45"
+   ]
+  ],
+  [
+   "weill-medical-college-of-cornell-university",
+   "Weill Medical College of Cornell University",
+   [
+    "02r109517"
+   ]
+  ],
+  [
+   "west-virginia-university",
+   "West Virginia University",
+   [
+    "011vxgd24"
+   ]
+  ],
+  [
+   "william-and-mary",
+   "William & Mary",
+   [
+    "03hsf0573"
+   ]
+  ],
+  [
+   "worcester-polytechnic-institute",
+   "Worcester Polytechnic Institute",
+   [
+    "05ejpqr48"
+   ]
+  ],
+  [
+   "yale-university",
+   "Yale University",
+   [
+    "03v76x132"
+   ]
+  ]
+ ]
+}

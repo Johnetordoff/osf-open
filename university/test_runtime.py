@@ -257,11 +257,28 @@ class Indexes(unittest.TestCase):
             return {"results": [PRODUCT]}
         [r] = rt.indexed(AIRE, dict(INDEX_ARGS), read, {})
         self.assertEqual(r["id"], PRODUCT["id"])
-        self.assertEqual(rt.indexed(AIRE, {"id": r["id"]}, returns(PRODUCT), {}), [r])
         with self.fails("schema"):
-            rt.indexed(AIRE, {"id": "other::wrong"}, returns(PRODUCT), {})
+            rt.indexed(AIRE, {"id": r["id"]}, returns({"results": [dict(PRODUCT, instances=[])]}), {})
+
+    def test_openaire_finds_one_record_with_a_filter(self):
+        rid = PRODUCT["id"]
+
+        def read(link):
+            u = urllib.parse.urlsplit(link)
+            params = dict(urllib.parse.parse_qsl(u.query))
+            self.assertEqual(u.path, "/graph/v4/research-products")
+            self.assertEqual((params["filter"], params["page_size"]), ("id:" + rid, "1"))
+            return {"results": [PRODUCT]}
+        [r] = rt.indexed(AIRE, {"id": rid}, read, {})
+        self.assertEqual(rt.indexed(AIRE, dict(INDEX_ARGS), returns({"results": [PRODUCT]}), {}), [r])
+        self.assertEqual(r["url"], "https://api.openaire.eu/graph/v4/research-products?filter=id:" + rid)
+        with self.fails("unavailable"):
+            rt.indexed(AIRE, {"id": rid}, returns({"results": []}), {})
         with self.fails("schema"):
-            rt.indexed(AIRE, {"id": r["id"]}, returns(dict(PRODUCT, instances=[])), {})
+            rt.indexed(AIRE, {"id": "other::wrong"}, returns({"results": [PRODUCT]}), {})
+        for answer in [PRODUCT, {"results": [PRODUCT, PRODUCT]}, None]:
+            with self.subTest(answer=answer), self.fails("schema"):
+                rt.indexed(AIRE, {"id": rid}, returns(answer), {})
         with self.fails("invalid"):
             rt.indexed(AIRE, {"id": "https://evil.invalid/"}, denied, {})
 

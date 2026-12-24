@@ -12,6 +12,12 @@
       "source": "./plugins/osf-open"
     },
     {
+      "name": "open-scholarship-finders",
+      "source": "./plugins/open-scholarship-finders",
+      "description": "Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.",
+      "version": "0.1.0"
+    },
+    {
       "name": "study-ledger",
       "version": "0.3.2",
       "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",

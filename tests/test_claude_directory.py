@@ -6,7 +6,8 @@ from unittest import TestCase
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Johnetordoff/osf-open"
 # Add a folder here when its submission is being prepared.
-PREPARED = (*("plugins/finder-for-" + name for name in ("zenodo", "figshare", "dryad", "mendeley-data", "pangaea")),
+PREPARED = ("plugins/open-scholarship-finders",
+            *("plugins/finder-for-" + name for name in ("zenodo", "figshare", "dryad", "mendeley-data", "pangaea")),
             *("plugins/claude-skills/finder-for-" + name for name in (
                 "retractions", "reuse-rights", "replications", "study-families", "missing-data-code")))
 
