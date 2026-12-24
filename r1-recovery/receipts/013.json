@@ -1,0 +1,423 @@
+[
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Read what Figshare's interface asks of programs before the first check.",
+    "commit": "40dd00b4b0916c11d2374c477837835f5baa9aeb",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:11:39Z",
+    "finished_utc": "2026-12-23T22:11:40Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:11:39Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/robots.txt",
+        "status": 404,
+        "type": "text/plain",
+        "ms": 655,
+        "headers": {
+          "server": "nginx"
+        }
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": "carnegie_mellon_kilthub_direct",
+    "fingerprint": "ae7051f5fc7296de",
+    "commit": "7a36c2e52f2322f4356b7b4a95d1d50e74b97eaa",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:26:05Z",
+    "finished_utc": "2026-12-23T22:26:05Z",
+    "stopped": "the known record is not among the first 10 results",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:26:05Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\"aviation AND trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 745
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": null,
+    "found_instead": [
+      {
+        "id": "24871599",
+        "title": "Who's prone to drone? A global time-series analysis of armed uninhabited aerial vehicle proliferation",
+        "url": "https://kilthub.cmu.edu/articles/preprint/Who_s_prone_to_drone_A_global_time-series_analysis_of_armed_uninhabited_aerial_vehicle_proliferation/24871599"
+      },
+      {
+        "id": "23732139",
+        "title": "Fostering Collective Intelligence in Human\u2013AI Collaboration: Laying the Groundwork for COHUMAIN",
+        "url": "https://kilthub.cmu.edu/articles/preprint/Fostering_Collective_Intelligence_in_Human_AI_Collaboration_Laying_the_Groundwork_for_COHUMAIN/23732139"
+      },
+      {
+        "id": "25298860",
+        "title": "Investigation of metal amorphous nanocomposite soft magnetic alloys in the (FexNiyCo 100-x-y ) 80 B 14 Nb 4 Si 2 system",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Investigation_of_metal_amorphous_nanocomposite_soft_magnetic_alloys_in_the_FexNiyCo_sub_100-x-y_sub_sub_80_sub_B_sub_14_sub_Nb_sub_4_sub_Si_sub_2_sub_system/25298860"
+      },
+      {
+        "id": "25769652",
+        "title": "Seeing is smelling: Pictures improve product evaluations by evoking olfactory imagery",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Seeing_is_smelling_Pictures_improve_product_evaluations_by_evoking_olfactory_imagery/25769652"
+      },
+      {
+        "id": "25829203",
+        "title": "Efficient Allocation of Load-Balancing and Differentiation Tasks in Tandem Queue Service",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Efficient_Allocation_of_Load-Balancing_and_Differentiation_Tasks_in_Tandem_Queue_Service/25829203"
+      },
+      {
+        "id": "24871569",
+        "title": "Fossil fuel divestment and public climate change policy preferences: an experimental test in three countries",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Fossil_fuel_divestment_and_public_climate_change_policy_preferences_an_experimental_test_in_three_countries/24871569"
+      },
+      {
+        "id": "25188512",
+        "title": "Markets with Within-Type Adverse Selection\u2020",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Markets_with_Within-Type_Adverse_Selection_/25188512"
+      },
+      {
+        "id": "24058863",
+        "title": "An empirical analysis of sentencing of \"Access to Information\" computer crimes",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/An_empirical_analysis_of_sentencing_of_Access_to_Information_computer_crimes/24058863"
+      },
+      {
+        "id": "25707648",
+        "title": "Us and Them: Foreign Threat and Domestic Polarization",
+        "url": "https://kilthub.cmu.edu/articles/journal_contribution/Us_and_Them_Foreign_Threat_and_Domestic_Polarization/25707648"
+      },
+      {
+        "id": "23732097",
+        "title": "Using AI to enhance collective intelligence in virtual teams: augmenting cognition with technology to help teams adapt to complexity",
+        "url": "https://kilthub.cmu.edu/articles/preprint/Using_AI_to_enhance_collective_intelligence_in_virtual_teams_augmenting_cognition_with_technology_to_help_teams_adapt_to_complexity/23732097"
+      }
+    ]
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Find out why the search did not list the known record: ask for its title words with the documented title search.",
+    "commit": "404b713c09cd2e7e80d9d0ba31e2689d735b017e",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:28:13Z",
+    "finished_utc": "2026-12-23T22:28:14Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:28:13Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":title: aviation AND :title: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 698
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Find out whether the documented search of all main fields lists the known record too.",
+    "commit": "05abc5a3bfc3936e4cf05a11a3f84015654eb095",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:34:09Z",
+    "finished_utc": "2026-12-23T22:34:09Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:34:09Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 681
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": "carnegie_mellon_kilthub_direct",
+    "fingerprint": "adeda67980e977ea",
+    "commit": "a9570e4d5a2d4e0c80d71970b7cd8aa5ccbf1869",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:06:56Z",
+    "finished_utc": "2026-12-24T00:07:02Z",
+    "stopped": "landing page not opened: Public notes report a check for robots on the record pages, and Figshare invites programs to its API only.",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:06:56Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 607
+      },
+      {
+        "utc": "2026-12-24T00:06:59Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/v2/articles/14866251",
+        "status": 200,
+        "type": "application/json",
+        "ms": 684
+      },
+      {
+        "utc": "2026-12-24T00:07:02Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":2,\"page_size\":1}",
+        "type": "application/json",
+        "ms": 495
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": null,
+    "sample": {
+      "id": "14866251",
+      "title": "TrajAir: A General Aviation Trajectory Dataset",
+      "url": "https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251",
+      "doi": "10.1184/R1/14866251.v1"
+    }
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Read what KiltHub's website asks of programs, before one try to read a public page.",
+    "commit": "e3c7bd5bd02412de75c083d2a1afca0029a89c55",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:41:31Z",
+    "finished_utc": "2026-12-24T01:41:31Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:41:31Z",
+        "host": "kilthub.cmu.edu",
+        "method": "GET",
+        "url": "https://kilthub.cmu.edu/robots.txt",
+        "status": 202,
+        "type": "text/html",
+        "ms": 584,
+        "headers": {
+          "server": "awselb/2.0",
+          "x-amzn-waf-action": "challenge"
+        },
+        "rest_until": "2026-12-24T02:41:32Z"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": "carnegie_mellon_kilthub_direct",
+    "fingerprint": "f98212186e61a430",
+    "commit": "87396f674077963a9773ecd919c64d76b7e9ed63",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:49:41Z",
+    "finished_utc": "2026-12-24T01:49:47Z",
+    "stopped": "landing page not opened: KiltHub's website answered our program with a check for robots on 24 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:49:41Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 795
+      },
+      {
+        "utc": "2026-12-24T01:49:44Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/v2/articles/14866251",
+        "status": 200,
+        "type": "application/json",
+        "ms": 621
+      },
+      {
+        "utc": "2026-12-24T01:49:47Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":2,\"page_size\":1}",
+        "type": "application/json",
+        "ms": 510
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": null,
+    "sample": {
+      "id": "14866251",
+      "title": "TrajAir: A General Aviation Trajectory Dataset",
+      "url": "https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251",
+      "doi": "10.1184/R1/14866251.v1"
+    }
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": "carnegie_mellon_kilthub_direct",
+    "fingerprint": "b1ffba64b9cd86b6",
+    "commit": "b24c5d5eece1825d581fe93bf473df170b81d40c",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T03:50:19Z",
+    "finished_utc": "2026-12-24T03:50:26Z",
+    "stopped": "landing page not opened: KiltHub's website answered our program with a check for robots on 24 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T03:50:20Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":1,\"page_size\":10}",
+        "type": "application/json",
+        "ms": 522
+      },
+      {
+        "utc": "2026-12-24T03:50:23Z",
+        "host": "api.figshare.com",
+        "method": "GET",
+        "url": "https://api.figshare.com/v2/articles/14866251",
+        "status": 200,
+        "type": "application/json",
+        "ms": 560
+      },
+      {
+        "utc": "2026-12-24T03:50:26Z",
+        "host": "api.figshare.com",
+        "method": "POST",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "status": 200,
+        "body": "{\"search_for\":\":search_term: aviation AND :search_term: trajectory\",\"institution\":231,\"page\":2,\"page_size\":1}",
+        "type": "application/json",
+        "ms": 501
+      }
+    ],
+    "pages": [
+      {
+        "query": "aviation trajectory",
+        "limit": 10,
+        "page": 1,
+        "total": null,
+        "omitted": 0,
+        "ids": [
+          "29120231",
+          "25639599",
+          "14866251"
+        ]
+      },
+      {
+        "query": "aviation trajectory",
+        "limit": 1,
+        "page": 2,
+        "total": null,
+        "omitted": 0,
+        "ids": [
+          "25639599"
+        ]
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": null,
+    "sample": {
+      "id": "14866251",
+      "title": "TrajAir: A General Aviation Trajectory Dataset",
+      "url": "https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251",
+      "doi": "10.1184/R1/14866251.v1"
+    }
+  }
+]

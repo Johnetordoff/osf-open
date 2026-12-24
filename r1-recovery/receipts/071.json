@@ -1,0 +1,188 @@
+[
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore",
+    "finder": null,
+    "purpose": "Read the official page that documents the search methods.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:06Z",
+    "finished_utc": "2026-12-23T19:59:07Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:06Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/api/?api=search",
+        "status": 200,
+        "type": "text/html",
+        "ms": 436
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore",
+    "finder": null,
+    "purpose": "Ask the theses portal for its search fields and collections.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:23Z",
+    "finished_utc": "2026-12-23T19:59:23Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:23Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/api/search/form/?key=ETD-RU&output=json",
+        "status": 200,
+        "type": "application/json",
+        "ms": 268
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore",
+    "finder": null,
+    "purpose": "See what a search answer looks like.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:29Z",
+    "finished_utc": "2026-12-23T19:59:30Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:29Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/api/search/query/?key=ETD-RU&q1=evolving+modern+storage+stack&q1field=object&numresults=10&start=1&output=json",
+        "status": 200,
+        "type": "application/json",
+        "ms": 759
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore",
+    "finder": null,
+    "purpose": "See how a lookup names the campus: one New Brunswick thesis and one Newark thesis.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T19:59:49Z",
+    "finished_utc": "2026-12-23T19:59:49Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T19:59:49Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/api/search/record/?key=ETD-RU&id[]=rutgers-lib:74700&id[]=rutgers-lib:72893&output=json",
+        "status": 200,
+        "type": "application/json",
+        "ms": 451
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore theses",
+    "finder": null,
+    "purpose": "See whether one search can be limited to the two New Brunswick graduate schools.",
+    "commit": "f3122c6e3b71dece68252b72cc40991964f03925 with local changes",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T20:21:39Z",
+    "finished_utc": "2026-12-23T20:21:40Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T20:21:39Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/api/search/query/?key=ETD-RU&q1=storage+caching&q1field=object&q1bool=AND&q2=%22School+of+Graduate+Studies%22+or+%22Graduate+School+-+New+Brunswick%22&q2field=schooldept&orderby=relevance&numresults=5&start=1&output=json",
+        "status": 200,
+        "type": "application/json",
+        "ms": 317
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "071",
+    "school": "Rutgers University-New Brunswick",
+    "repository": "RUcore theses",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check of the tool.",
+    "commit": "fed5902f5e4ea5651266620cd52f11a0a0366c04",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-23T22:00:54Z",
+    "finished_utc": "2026-12-23T22:00:54Z",
+    "requests": [
+      {
+        "utc": "2026-12-23T22:00:54Z",
+        "host": "rucore.libraries.rutgers.edu",
+        "method": "GET",
+        "url": "https://rucore.libraries.rutgers.edu/robots.txt",
+        "status": 200,
+        "type": "text/plain",
+        "ms": 210
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]
