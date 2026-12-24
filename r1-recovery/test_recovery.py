@@ -6,6 +6,7 @@ import io
 import itertools
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -728,8 +729,57 @@ class Limits(unittest.TestCase):
                 self.assertEqual(finders.take_turn("example.edu", 4000), 4000)
         s = Source("escholarship", turns="/dev/null/turns.sqlite")  # Without a count, nothing is sent.
         self.assertIn("temporarily limited", s.search())
-        s = Source("dspace", dspace(), turns="/dev/null/turns.sqlite")  # Other hosts do not count together.
+        s = Source("dspace", dspace(), (403, {}, ""), turns="/dev/null/turns.sqlite")  # Other hosts do not count together.
         self.assertEqual(s.search()["count"], 0)
+        self.assertIn("not available right now", s.search())
+        self.assertIn("temporarily limited", s.search())  # And this server still remembers the refusal.
+
+    def test_a_refusal_during_a_wait_counts(self):
+        empty = {"data": {"unit": {"items": {"total": 0, "nodes": []}}}}
+        for site, own, reply in (("escholarship", {}, empty), ("dspace", {"interval": 10000}, dspace())):
+            s, waits = Source(site, reply), []
+            s.options = finders.options(dict(SITES[site], id="campus", school="x", repository="y", **own))
+            host = urllib.parse.urlsplit(s.options["client"].origin).hostname
+
+            async def sleep(seconds):  # Another server is refused while this one waits for its turn.
+                waits.append(seconds)
+                finders.take_turn(host, rest_until=core.now_ms() + finders.HOUR)
+            with mock.patch.object(core, "sleep", sleep):
+                self.assertEqual(s.search()["count"], 0)
+                self.assertIn("temporarily limited", s.search())
+            self.assertEqual([len(s.requests), len(waits)], [1, 1], site)
+
+    def test_two_used_turns_are_not_a_rest(self):
+        now = core.now_ms()
+        with (mock.patch.object(finders, "TURNS", os.path.join(folder.name, "two.sqlite")),
+              mock.patch.object(core, "now_ms", lambda: now)):
+            self.assertFalse(finders.rests("example.edu"))  # No file yet.
+            self.assertEqual([finders.take_turn("example.edu", 4000) for _ in range(2)], [0, 4000])
+            with self.assertRaises(finders.FinderError):
+                finders.take_turn("example.edu", 4000)
+            self.assertFalse(finders.rests("example.edu"))
+            finders.take_turn("example.edu", 4000, now + finders.HOUR)
+            self.assertEqual([finders.rests(host) for host in ("example.edu", "other.example.edu")], [now + finders.HOUR, 0])
+            now += finders.HOUR
+            self.assertFalse(finders.rests("example.edu"))
+
+    def test_a_turn_is_timed_once_the_file_is_free(self):
+        turns, now, reads = os.path.join(folder.name, "locked.sqlite"), core.now_ms(), []
+
+        def clock():
+            with contextlib.closing(sqlite3.connect(turns, timeout=0)) as db:
+                try:
+                    db.execute("BEGIN IMMEDIATE")
+                    reads.append("free")
+                except sqlite3.OperationalError:
+                    reads.append("ours")
+            return now + 3000 * (reads[-1] == "ours")  # It took three seconds to get the file.
+        with mock.patch.object(finders, "TURNS", turns):
+            with mock.patch.object(core, "now_ms", lambda: now):
+                finders.take_turn("example.edu", 4000)
+            with mock.patch.object(core, "now_ms", clock):
+                self.assertEqual(finders.take_turn("example.edu", 4000), 1000)  # Four seconds after the first turn.
+        self.assertEqual(reads, ["free", "ours"])
 
     def test_a_refusal_outlasts_the_server(self):
         turns = os.path.join(folder.name, "again.sqlite")
@@ -793,6 +843,8 @@ class Limits(unittest.TestCase):
                        Source("figshare").record("x")):
             self.assertIn("for search, or one exact id for lookup. An item number, item URL or DOI", answer)
             self.assertNotIn("citation", answer)
+        wrong = Source("figshare").search("tidal", language="de")
+        self.assertTrue(wrong.startswith("Choose language from en, "), wrong)
 
     def test_the_shared_messages_come_in_the_language_asked_for(self):
         wrong = Source("figshare").call("record", id="x", language="fr")
@@ -868,6 +920,9 @@ class Acceptance(unittest.TestCase):
         self.assertIn("&per_page=10&start=0", self.requests[0][1])
         self.assertIn("&per_page=1&start=1", self.requests[2][1])
         self.assertEqual({h["User-Agent"] for _, _, h in self.requests}, {run["user_agent"]})  # The Finder's own name.
+        self.assertEqual(run["pages"], [  # What each page held, for a later look by someone else.
+            {"query": "tidal marsh", "limit": 10, "page": 1, "total": 2, "omitted": 0, "ids": ["10.1234/ABC", "10.1234/DEF"]},
+            {"query": "tidal marsh", "limit": 1, "page": 2, "total": 2, "omitted": 0, "ids": ["10.1234/DEF"]}])
         # Every request is on file before it leaves, so a run that is cut off still counts.
         self.assertEqual([(len(r["requests"]), r["qualified"], r["stopped"]) for r in self.saved],
                          [(n, False, "cut off before the end") for n in (1, 2, 3, 4)])
@@ -894,6 +949,7 @@ class Acceptance(unittest.TestCase):
         for name, replies, missing in (
                 ("other record", (hits(hit("10.1234/DEF")),), "known_record_found"),
                 ("other title", (hits(hit(name="Renamed \ud835")),), "known_record_found"),  # Half a character.
+                ("longer title", (hits(hit(name="Tidal marsh survey, part 2")),), "known_record_found"),
                 ("lookup differs", (search, version("10.1234/XYZ")), "search_and_lookup_match"),
                 ("lookup renamed", (search, version(title="Tidal marsh"), second, page), "search_and_lookup_match"),
                 ("page 2 is a stranger", (search, lookup, hits(hit("10.1234/XYZ"), total=2), page), "pagination_pass"),
@@ -945,6 +1001,27 @@ class Acceptance(unittest.TestCase):
         self.assertEqual([len(run["requests"]), run["qualified"]], [3, False])
         self.assertIn("a human check", run["stopped"])
 
+    def test_page_2_is_never_the_first_request_again(self):
+        def page(rows, total=13):
+            return {"data": {"unit": {"items": {"total": total, "nodes": rows}}}}
+        rows, one = [paper("ab12cd%d" % n) for n in range(30, 43)], {"data": {"item": paper("ab12cd30")}}
+        campus = dict(SITES["escholarship"], interval=61000, landing_needs_a_person="a human check", samples=[
+            {"query": query, "id": "ab12cd30", "title": "Tidal marsh survey"} for query in ("tidal", "marsh")])
+        run = self.run_check(page(rows[:10]), one, page(rows), **campus)
+        self.assertEqual([c for c in live_check.CHECKS if not run["checks"][c]], ["public_landing_title_match"], run)
+        self.assertEqual([p["ids"] for p in run["pages"]], [["ab12cd%d" % n for n in part] for part in (range(30, 40), range(40, 43))])
+        self.assertEqual(len({r["url"] for r in run["requests"]}), 3)
+        for before, after in ((rows[:10], rows[:10]), (rows[:10], rows[:12]), (rows[:10], rows[:10] + rows[:3]), (rows[:9], rows)):
+            self.clock += 7200  # No second page, a short one, the first one again, or a gap between the two.
+            run = self.run_check(page(before), one, page(after), **campus)
+            self.assertFalse(run["checks"]["pagination_pass"], run["pages"])
+        self.clock += 7200  # Ten hits have no second page of ten, so the next search has to bring more.
+        run = self.run_check(page(rows[:10], 10), one, page(rows[:10]), page(rows), **campus)
+        self.assertEqual([run["checks"]["pagination_pass"], run["paging_query"], len(run["requests"])], [True, "marsh", 4])
+        self.clock += 7200
+        run = self.run_check(page(rows[:10], 10), one, page(rows[:9], 9), **campus)
+        self.assertEqual([run["checks"]["pagination_pass"], "too few" in run["pagination_note"]], [False, True])
+
     def test_one_hit_is_followed_by_a_broader_search_for_page_2(self):
         search, lookup, second, page = self.good()
         both = [self.campus["samples"][0], {"query": "survey", "id": "10.1234/DEF", "title": "Another survey"}]
@@ -954,7 +1031,7 @@ class Acceptance(unittest.TestCase):
         self.assertIn("q=survey&", self.requests[3][1])
         self.clock += 7200
         run = self.run_check(hits(hit()), lookup, hits(hit()), page, samples=both)
-        self.assertEqual([run["checks"]["pagination_pass"], run["qualified"], "one record" in run["pagination_note"]],
+        self.assertEqual([run["checks"]["pagination_pass"], run["qualified"], "too few" in run["pagination_note"]],
                          [False, False, True])
         # Two requests of the last hour are already used, so the broader search does not fit any more.
         run["requests"][:] = run["requests"][:1]
@@ -1065,10 +1142,21 @@ class Acceptance(unittest.TestCase):
     def test_a_host_that_rests_for_a_finder_is_not_asked(self):
         self.run_check(*self.good())
         finders.take_turn("data.example.edu", rest_until=core.now_ms() + finders.HOUR)
-        code, text = self.main("--wait", "000")
-        self.assertEqual([code, len(self.requests), len(live_check.runs("000"))], [1, 4, 1], text)
-        self.assertIn("000  not run: data.example.edu is resting for a Finder on this computer", text)
+        end = self.clock + 3600
+        code, text = self.main("--wait", "000")  # Its own limits have room again a few seconds before the rest ends.
+        self.assertEqual([code, len(self.requests), len(live_check.runs("000")), 0 < end - self.clock < 10], [1, 4, 1, True], text)
+        self.assertIn("000  not run: data.example.edu is resting for a Finder on this computer until " + live_check.utc(end), text)
         self.assertIn("PASS", self.main()[1])  # The last real result stays.
+
+    def test_used_turns_are_waited_out(self):
+        for _ in range(2):
+            finders.take_turn("data.example.edu", 4000)
+        self.replies = [*self.good()]
+        code, text = self.main("000")
+        self.assertEqual([code, self.requests], [1, []], text)
+        self.assertIn("000  not run: Finders on this computer use both turns of data.example.edu until", text)
+        code, text = self.main("--wait", "000")
+        self.assertEqual([code, text.count("waiting"), len(self.requests)], [0, 1, 4], text)
 
     def test_a_run_that_sends_nothing_is_not_saved(self):
         self.run_check(*self.good())
@@ -1123,7 +1211,7 @@ class Acceptance(unittest.TestCase):
         with mock.patch.dict(self.campus, collection="campus"):  # Nobody should check it again while the hold stands.
             self.assertRegex(self.main()[1], r"PASS \S+ with an earlier version\. On hold: owner's hold\n")
         for change in (mock.patch.dict(campus, collection="campus"), mock.patch.object(core, "USER_AGENT", "another name"),
-                       mock.patch.dict(finders.KINDS, dataverse=finders.DSpace),
+                       mock.patch.dict(finders.KINDS, dataverse=finders.DSpace), mock.patch.object(live_check, "RULES", 0),
                        mock.patch.object(live_check, "source", lambda part: code(part).replace("def words(", "def terms(")),
                        mock.patch.object(live_check, "source", lambda part: code(part).replace("def serve(", "def run("))):
             self.campus = campus
@@ -1191,10 +1279,23 @@ class Acceptance(unittest.TestCase):
         run = self.run_check(hits(*rows), lookup, hits(*rows[5:]), page)
         self.assertTrue(run["qualified"], run)
         self.assertIn("&per_page=5&start=5", self.requests[2][1])
-        for wrong in (rows[:5], rows[9:], []):  # The page number is ignored, or page 2 lacks some or all of its records.
+        for wrong in (rows[:5], rows[9:], rows[6:], rows[5:8] + rows[9:], []):  # The page number is ignored, or rows are missing.
             self.clock += 7200
             run = self.run_check(hits(*rows), lookup, hits(*wrong), page)
             self.assertFalse(run["checks"]["pagination_pass"], wrong)
+        rows = [hit(), *(hit("10.1234/%d" % n) for n in range(6))]
+        for skip, right in ((5, True), (4, False), (6, False)):  # Seven hits. Page 2 starts with the sixth, not one too early or late.
+            self.clock += 7200
+            self.assertEqual(self.run_check(hits(*rows), lookup, hits(*rows[skip:]), page)["qualified"], right, skip)
+
+    def test_a_campus_that_shares_its_search_can_have_short_pages(self):
+        rows = [thesis(n, "c9" if n in (3, 8) else "c1") for n in range(1, 14)]  # Two are from another campus.
+        samples = [{"query": "tidal", "id": "rutgers-lib:1", "title": "Tidal marsh survey"}]
+        for total in (7, 9, 10, 13):
+            run = self.run_check(theses(*rows[:min(10, total)], total=total), theses(rows[0]), theses(*rows[5:total], total=total),
+                                 landing_needs_a_person="a human check", **dict(SITES["rucore"], samples=samples))
+            self.assertTrue(run["checks"]["pagination_pass"], run["pages"])
+            self.clock += 7200
 
     def test_text_from_a_site_cannot_steer_the_terminal(self):
         *replies, page = self.good()
@@ -1214,10 +1315,10 @@ class Campuses(unittest.TestCase):
 
     def test_roster(self):
         self.assertEqual(len(self.campuses), 29)
-        self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 101 123 167 183".split()),  # Only the owner lifts a hold.
+        self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
-        for field, keys in (("landing_needs_a_person", "013 022 067 089 095 108 109 110 133 171"),  # Pages that the check must not open.
-                            ("note", "007 022 055 080 081 089 095 108 109 110 138"),
+        for field, keys in (("landing_needs_a_person", "013 022 067 089 095 101 108 109 110 133 171"),  # Pages that the check must not open.
+                            ("note", "007 022 055 080 081 089 095 101 108 109 110 138"),
                             ("terms", "093 171"),  # Both ask an app to show their terms.
                             ("interval", "007 022 089 095 101 108 109 110"),  # These sites get longer pauses.
                             ("community", "133 183"), ("collection", "093 171"), ("without", "051 171"),  # These keep other records out.
@@ -1228,6 +1329,7 @@ class Campuses(unittest.TestCase):
             self.assertEqual(len(set(values)), 29, field)
         for c in self.campuses:
             self.assertTrue(c.get("kind") in finders.KINDS or c.get("blocked"), c["key"])
+            self.assertTrue(c.get("kind") != "dryad" or c.get("hold"), c["key"])  # Dryad refused this check. Ask it first.
             self.assertTrue(os.path.exists(os.path.join(HERE, c["incident"])), c["incident"])
 
     def test_every_server_lists_two_read_only_tools_offline(self):

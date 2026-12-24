@@ -419,24 +419,25 @@
   },
   {
     "key": "101",
-    "id": "uc_berkeley_research_data",
+    "id": "ucb_escholarship",
     "school": "UC Berkeley",
-    "repository": "Dryad data with a UC Berkeley author",
+    "repository": "eScholarship, UC Berkeley",
     "incident": "incidents/101-uc-berkeley.md",
-    "kind": "dryad",
-    "ror": "https://ror.org/01an7q238",
-    "interval": 5000,
-    "hold": "Dryad refused the first search of this check with HTTP 403 on 23 December 2026. It blocks some internet addresses, and our test machine shares its address with others. Ask Dryad first.",
+    "kind": "escholarship",
+    "unit": "ucb",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "landing_needs_a_person": "eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
     "samples": [
       {
-        "query": "snow water equivalent Sierra",
-        "id": "10.5061/dryad.51c59zws0",
-        "title": "Forest manual snow water equivalent measurements at the Central Sierra Snow Laboratory"
+        "query": "crowdsourcing, smoke",
+        "id": "29x334z7",
+        "title": "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California"
       },
       {
-        "query": "wildfires oil gas wells",
-        "id": "10.6078/D1K12N",
-        "title": "Wildfires increasingly threaten oil and gas wells in the western United States with disproportionate impacts on marginalized populations"
+        "query": "environmental exposure",
+        "id": "56k1d7r2",
+        "title": "A scoping review of wildfire smoke risk communications: issues, gaps, and recommendations"
       }
     ]
   },
@@ -458,7 +459,7 @@
         "title": "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School"
       },
       {
-        "query": "pediatric brain tumors",
+        "query": "brain neoplasms",
         "id": "5jd0x77q",
         "title": "The children's brain tumor network (CBTN) - Accelerating research in pediatric central nervous system tumors through collaboration and open science"
       }
@@ -482,9 +483,9 @@
         "title": "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions"
       },
       {
-        "query": "savanna",
-        "id": "9g13s66w",
-        "title": "Fine-Scale Analyses for Improving Conservation and Sustainability Efforts in Agricultural Landscapes of Neotropical Savannas"
+        "query": "fisheries",
+        "id": "5kv9j162",
+        "title": "Catalyzing sustainable fisheries management through behavior change interventions"
       }
     ]
   },

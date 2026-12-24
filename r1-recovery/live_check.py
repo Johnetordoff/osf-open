@@ -38,6 +38,7 @@ RECEIPTS = os.path.join(HERE, "receipts")
 PER_HOUR, PER_HOST, GAP, REST = 20, 5, 2.2, 3601
 CHECKS = ("handshake", "read_only", "known_record_found", "search_and_lookup_match", "pagination_pass",
           "public_landing_title_match")
+RULES = 2  # Raise this whenever a check gets stricter. Every earlier result then counts as one of an earlier version.
 
 
 class Stop(Exception):
@@ -93,14 +94,15 @@ source = functools.lru_cache(None)(inspect.getsource)
 
 
 def fingerprint(campus):
-    """What a pass speaks for: the client name, this campus's settings, its adapter and the code that all Finders share.
-    Not the translated messages in finder_text.py, which change no request and no record."""
+    """What a pass speaks for: the rules of the check, the client name, this campus's settings, its adapter and the code
+    that all Finders share. Not the translated messages in finder_text.py, which change no request and no record."""
     settings = {k: v for k, v in campus.items() if k not in (
         "hold", "incident", "note", "samples", "terms", "landing_needs_a_person")}
     adapter, shared = finders.KINDS.get(campus.get("kind")), source(finders) + source(core)
     for other in finders.KINDS.values():  # A change to another repository's adapter changes nothing here.
         shared = shared.replace(source(other), "")
-    text = "\n".join([core.USER_AGENT, json.dumps(settings, sort_keys=True), source(adapter) if adapter else "", shared])
+    text = "\n".join([str(RULES), core.USER_AGENT, json.dumps(settings, sort_keys=True), source(adapter) if adapter else "",
+                      shared])
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
@@ -246,15 +248,18 @@ def check(campus, network):
     page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
     pages = [] if campus.get("landing_needs_a_person") else [page]
     network.room(host, host, host, *pages)  # Two searches, a lookup and the public page, which can be on another host.
+    rest = finders.rests(host)
+    if rest:
+        raise Resting(host + " is resting for a Finder on this computer", rest / 1000)
     try:
         finders.take_turn(host)  # Counts nothing here.
     except finders.FinderError:
-        raise Resting(host + " is resting for a Finder on this computer", network.now() + REST) from None
+        raise Later("Finders on this computer use both turns of " + host, network.now() + 62) from None
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"],
            "finder": campus["id"], "fingerprint": fingerprint(campus), "commit": commit(),
            "user_agent": core.USER_AGENT, "started_utc": utc(network.now()),
            "finished_utc": utc(network.now()), "stopped": "cut off before the end", "requests": network.run,
-           "checks": dict.fromkeys(CHECKS, False), "qualified": False}
+           "pages": [], "checks": dict.fromkeys(CHECKS, False), "qualified": False}
     checks, sample, before = run["checks"], campus["samples"][0], runs(campus["key"])
     network.save = lambda: save(campus["key"], before + [run])
 
@@ -264,10 +269,18 @@ def check(campus, network):
         if reply.get("isError"):
             if options["client"].pause_until > core.now_ms() and network.run:  # The Finder took this for a refusal.
                 network.rest()
-            last = network.run[-1] if network.run else {}  # A request without an answer has an error and no status.
-            cause = "HTTP %s. " % last["status"] if last.get("status") else last.get("error", "").rstrip(":") + ". "
-            raise network.stopped or Stop(tool[1:] + ": " + (cause if last else "") + reply["content"][0]["text"])
+            sent = network.run[-1] if network.run else {}  # A request without an answer has an error and no status.
+            cause = "HTTP %s. " % sent["status"] if sent.get("status") else sent.get("error", "").rstrip(":") + ". "
+            raise network.stopped or Stop(tool[1:] + ": " + (cause if sent else "") + reply["content"][0]["text"])
         return reply["structuredContent"]
+
+    def search(query, limit, page=1):
+        """The records of one page, how many rows it had and how many hits there are. The IDs go on file."""
+        found = call("_search", query=query, limit=limit, page=page)
+        rows, omitted, total = found["records"], found["omittedCount"], found["reportedTotal"]
+        run["pages"].append({"query": query, "limit": limit, "page": page, "total": total, "omitted": omitted,
+                             "ids": [r["id"] for r in rows]})
+        return rows, len(rows) + omitted, len(rows) + omitted if total is None else total
 
     core.fetch, original = finders.watched(network, options["client"]), core.fetch
     try:
@@ -276,13 +289,11 @@ def check(campus, network):
         checks["handshake"] = hello["serverInfo"]["name"] == campus["id"].replace("_", "-") + "-finder"
         checks["read_only"] = [t["annotations"]["readOnlyHint"] for t in listed["tools"]] == [True, True]
 
-        found = call("_search", query=sample["query"], limit=10)  # Some repositories list the newest first.
-        run["reported_total"] = found["reportedTotal"]
-        rows = found["records"]
-        ids = [r["id"] for r in rows]
+        rows, read, total = search(sample["query"], 10)  # Some repositories list the newest first.
+        run["reported_total"] = run["pages"][0]["total"]
         known = sample["id"].lower()  # DOIs and handles ignore case.
         row = next((r for r in rows if known in [str(r.get(k)).lower() for k in ("id", "handle", "doi")]
-                    and plain(r["title"]).startswith(plain(sample["title"]))), None)
+                    and plain(r["title"]) == plain(sample["title"])), None)
         if not row:
             run["found_instead"] = [{k: r.get(k) for k in ("id", "title", "url")} for r in rows]
             raise Stop("the known record is not among the first %d results" % len(rows))
@@ -290,21 +301,30 @@ def check(campus, network):
 
         record = call("_record", id=row["id"])["record"]
         run["sample"] = {k: record.get(k) for k in ("id", "title", "url", "doi", "handle") if record.get(k)}
-        checks["search_and_lookup_match"] = (record["id"] == row["id"] and plain(record["title"]) == plain(sample["title"]))
+        checks["search_and_lookup_match"] = record["id"] == row["id"] and plain(record["title"]) == plain(row["title"])
 
-        query = sample["query"]
-        if len(ids) < 2 and campus["samples"][1:]:  # One hit has no second page, so page through a broader search.
+        # Page 2 of five is the end of the first ten, so its records are known. Where every answer starts with the first
+        # hit, it would be the same request again and prove nothing. There, page 2 of ten has to bring new records.
+        whole, query = getattr(finders.KINDS[campus["kind"]], "whole", False), sample["query"]
+
+        def enough():
+            return total > 10 if whole else len(rows) > 1
+        if not enough() and campus["samples"][1:]:  # Page through a broader search.
             network.room(host, host, *pages)
             query = run["paging_query"] = campus["samples"][1]["query"]
-            ids = [r["id"] for r in call("_search", query=query, limit=10)["records"]]
-        if len(ids) > 1:
-            # Page 2 of five is the end of the first ten, also where both leave out the same unusable rows. The first
-            # five rows hold at most five of the usable ones, so page 2 has to hold at least the rest.
-            size = 5 if len(ids) > 5 else 1
-            second = [r["id"] for r in call("_search", query=query, limit=size, page=2)["records"]]
-            checks["pagination_pass"] = second == (ids[-max(len(second), len(ids) - 5):] if size > 1 else ids[1:2])
+            rows, read, total = search(query, 10)
+        if enough():
+            size = 10 if whole else 5 if len(rows) > 5 else 1
+            second, more, _ = search(query, size, 2)
+            ids, new = ([r["id"] for r in part] for part in (rows, second))
+            if size == 1:
+                checks["pagination_pass"] = new == ids[1:2]
+            elif size == 5:  # Both pages leave out the same unusable rows, and the first five hold at most five usable ones.
+                checks["pagination_pass"] = new == ids[len(ids) - len(new):] and read - 5 <= more <= min(5, total - 5)
+            else:
+                checks["pagination_pass"] = not set(new) & set(ids) and (read, more) == (10, min(10, total - 10))
         else:
-            run["pagination_note"] = "The search found one record, so there was no second page to read."
+            run["pagination_note"] = "The search found too few records for a second page."
 
         if campus.get("landing_needs_a_person"):
             raise Stop("landing page not opened: " + campus["landing_needs_a_person"])

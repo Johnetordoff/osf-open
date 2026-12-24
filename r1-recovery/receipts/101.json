@@ -65,5 +65,35 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "101",
+    "school": "UC Berkeley",
+    "repository": "eScholarship, UC Berkeley",
+    "finder": null,
+    "purpose": "to choose test searches with more than ten hits for the four University of California tools",
+    "commit": "64197b857833966b99896b98b641b64f250d7a7a with local changes",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T03:18:01Z",
+    "finished_utc": "2026-12-24T03:18:31Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T03:18:01Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bucb%3Aunit%28id%3A%22ucb%22%29%7Ball%3Aitems%28first%3A1%29%7Btotal%7D+some%3Aitems%28first%3A1%2Ctags%3A%5B%22keyword%3A%22%5D%29%7Btotal%7D+a%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Asalt+marsh%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D+b%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Amethylmercury%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D%7D+ucsf%3Aunit%28id%3A%22ucsf%22%29%7Ba%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Apediatric+brain+tumor%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D+b%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aneurofilament%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D%7D+ucsb%3Aunit%28id%3A%22ucsb%22%29%7Ba%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Asavanna%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D+b%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Akelp+forest%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D%7D+ucsc%3Aunit%28id%3A%22ucsc%22%29%7Ba%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aelephant+seal%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D+b%3Aitems%28first%3A10%2Ctags%3A%5B%22keyword%3Aabalone%22%5D%29%7Btotal+nodes%7Bid+title%7D%7D%7D%7D",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

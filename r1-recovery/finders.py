@@ -4,10 +4,9 @@
     python3 r1-recovery/finders.py 101      # one campus as a read-only MCP stdio server
     python3 r1-recovery/finders.py          # list the campuses
 
-Every adapter asks the repository that holds the records, never an index of it. Berkeley's
-(101) is Dryad, which serves many universities, so that tool finds data with a Berkeley author.
-Each campus has two tools, <id>_search and <id>_record. A lookup that cannot prove that the
-record is public and belongs to the campus fails; it never falls back to a wider search.
+Every adapter asks the repository that holds the records, never an index of it. Each campus has
+two tools, <id>_search and <id>_record. A lookup that cannot prove that the record is public
+and belongs to the campus fails; it never falls back to a wider search.
 """
 import asyncio
 import contextlib
@@ -29,7 +28,7 @@ from finder_core import (  # noqa: E402
 # One client name for these Finders and for their live check, so a pass holds for what users run.
 # The shared core's name carries the project's address. To use that name, delete this line and check again.
 core.USER_AGENT = "research-metadata-check/1.0"
-HOUR = 3600000
+HOUR, MINUTE = 3600000, 61000  # In milliseconds. The minute has a second to spare.
 REFUSALS = (202, 403, 405, 406, 429, 503)  # Web firewalls answer 202 or 405 to a program they want to test.
 DOI = r"10\.[0-9]{4,9}/[A-Za-z0-9][A-Za-z0-9._/-]{0,180}"
 UUID = r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
@@ -118,21 +117,33 @@ def take_turn(host, shared=0, rest_until=None):
     with each session, so one local file tells them all. Some hosts count their campuses together and
     allow two requests a minute: for these the file also keeps the turns, at least "shared" milliseconds
     apart. A rest takes both turns until it ends. Returns the milliseconds to wait before sending."""
-    now, minute = core.now_ms(), 61000
-    start = now
+    start = now = core.now_ms()
     try:
         os.makedirs(os.path.dirname(TURNS), exist_ok=True)
-        with contextlib.closing(sqlite3.connect(TURNS, timeout=5, isolation_level="IMMEDIATE")) as db, db:
+        with contextlib.closing(sqlite3.connect(TURNS, timeout=5)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS turns(host TEXT, taken INTEGER)")
-            db.execute("DELETE FROM turns WHERE taken <= ?", (now - minute,))
+            db.execute("BEGIN IMMEDIATE")
+            start = now = core.now_ms()  # Again, because another server may have held the file for a while.
+            db.execute("DELETE FROM turns WHERE taken <= ?", (now - MINUTE,))
             used = [taken for taken, in db.execute("SELECT taken FROM turns WHERE host = ?", (host,))]
             need(rest_until or len(used) < 2, "busy")
             start = max([now] + [min(taken, now) + shared for taken in used])  # The clock may have been set back.
-            times = [rest_until - minute] * 2 if rest_until else [start] if shared else []
+            times = [rest_until - MINUTE] * 2 if rest_until else [start] if shared else []
             db.executemany("INSERT INTO turns VALUES(?, ?)", [(host, t) for t in times])
     except (OSError, sqlite3.Error):
         need(not shared, "busy")  # Without a count, send nothing. Other hosts still rest in this server's memory.
     return start - now
+
+
+def rests(host):
+    """When the rest ends that any server on this computer has recorded, or 0. A rest is one time written twice."""
+    try:
+        with contextlib.closing(sqlite3.connect(TURNS, timeout=5)) as db:
+            twice = db.execute("SELECT taken FROM turns WHERE host = ? GROUP BY taken HAVING count(*) > 1", (host,)).fetchall()
+    except sqlite3.Error:
+        return 0
+    end = max([taken + MINUTE for taken, in twice], default=0)
+    return end if end > core.now_ms() else 0
 
 
 # --- DSpace 7 and later -------------------------------------------------------
@@ -407,6 +418,7 @@ class EScholarship:
     search_by = ("by the item's own keywords, newest first. Separate several keywords with commas; an item must have "
                  "them all. Titles and full text are not searched")
     origin = "https://escholarship.org"
+    whole = True  # Every answer starts with the first hit, so page 2 of five is the same request as page 1 of ten.
     fields = "id status title published authors(first:%d){total nodes{name}}"
 
     def __init__(self, campus):
@@ -715,6 +727,11 @@ def options(campus):
     host, shared = urllib.parse.urlsplit(origin).hostname, getattr(source, "shared", 0)
     client = core.Client(origin, getattr(source, "client_key", key), 0 if shared else campus.get("interval", 2200))
     client.xml = getattr(source, "xml", False)
+
+    def check_limit():  # The shared client asks this again after every wait, right before a request leaves.
+        core.Client.check_limit(client)
+        need(not rests(host), "busy")
+    client.check_limit = check_limit
     cache = core.RecordCache()
     tools = core.repository_tools(key, name, source.help, getattr(source, "search_by", "by public keywords"))[:2]
     for tool in tools:  # Some providers ask every app to show their terms and its independence.
@@ -770,7 +787,9 @@ def options(campus):
         if code == "hold":
             return "This repository is on hold, so nothing was sent. " + campus["hold"]
         if code == "invalid":  # The shared text also describes the citation tools.
-            return core.say("Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup.") + " " + source.help
+            wrong = str(error) + " " if isinstance(error, core.PublicError) else ""  # Such as an unknown language.
+            return wrong + core.say(
+                "Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup.") + " " + source.help
         return explain(error)
 
     return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name, "version": "0.1.0"},
