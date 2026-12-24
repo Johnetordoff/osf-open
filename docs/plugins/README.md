@@ -62,7 +62,7 @@ A source listing or available package is **not** proof of public ChatGPT directo
 
 The local Finders that run on Python explain errors and warnings in Arabic, Chinese, English, French, Russian and Spanish. Ask your assistant for the language you want, or set it for good with the environment variable `OPEN_SCHOLARSHIP_LANGUAGE` (`ar`, `zh`, `en`, `fr`, `ru` or `es`). A request that names another language still wins. Titles, names, identifiers and links always stay as the repository published them, and the search words can be in any language.
 
-This covers the shared repository Finders, the university repository Finders and the 187 R1 packages. Finder for Zenodo, Finder for the Internet Archive and the science data Finders still answer in English. The translations were drafted with AI and have not been reviewed by native speakers. [Tell us about a mistake](https://github.com/Johnetordoff/osf-open/issues).
+This covers the shared repository Finders, including Zenodo and the Internet Archive, the university repository Finders and the 187 R1 packages. The science data Finders still answer in English. The translations were drafted with AI and have not been reviewed by native speakers. [Tell us about a mistake](https://github.com/Johnetordoff/osf-open/issues).
 
 ## From a search result to a citation
 

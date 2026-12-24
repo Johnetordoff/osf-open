@@ -17,11 +17,15 @@ import urllib.parse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 import finder_core  # noqa: E402
 from finder_core import (  # noqa: E402
-    DRAFT_CHANGES, I, INSTRUCTIONS, MAX_ACTIVE, _MISSING, REFRESH_OPTION, _SPACES, VERSIONS, WS, as_float,
-    bounded_json, compare_creators, ending, _error, fail, first, form_encode, from_u16, get, is_finite,
-    is_number, is_safe_integer, js_number, keys, length, make_tool, now_ms, num, prepare_draft, private_query,
-    PublicError, read_pair, RecordCache, research_brief, serve_async, tex, text_of, to_json, to_u16,
-    TooLarge, trim, truthy, validate)
+    DRAFT_CHANGES, I, INSTRUCTIONS, LANGUAGE_OPTION, MAX_ACTIVE, _MISSING, REFRESH_OPTION, _SPACES, VERSIONS,
+    WS, as_float, bounded_json, compare_creators, ending, _error, fail, first, form_encode, from_u16, get,
+    is_finite, is_number, is_safe_integer, js_number, keys, length, make_tool, now_ms, num, prepare_draft,
+    private_query, PublicError, read_pair, RecordCache, research_brief, serve_async, tex, text_of, to_json,
+    to_u16, TooLarge, trim, truthy, validate)
+from finder_text import TEXT, choose as speak, say, spoken  # noqa: E402
+from zenodo_text import TEXT as ZENODO_TEXT  # noqa: E402
+
+TEXT.update(ZENODO_TEXT)
 
 VERSION = "1.1.1"
 SERVER_INFO = {"name": "finder-for-zenodo", "version": VERSION, "title": "Finder for Zenodo"}
@@ -279,9 +283,9 @@ def format_citation(c, fmt):
                          ending(publisher), link])
     # Avoid producing a silently incomplete export for exceptionally large author lists.
     if not v["title"] or not names or len(names) != min(c["creatorCount"], 100):
-        raise CitationUnavailable("The title or creator list is incomplete. Verify the source at " + v["url"])
+        raise CitationUnavailable("The title or creator list is incomplete. Verify the source at {url}")
     if c["creatorCount"] > 100:
-        raise CitationUnavailable("Over 100 creators. Download the full citation from " + v["url"])
+        raise CitationUnavailable("Over 100 creators. Download the full citation from {url}")
     if fmt == "bibtex":
         fields = [("title", "{" + tex(title) + "}"),
                   ("author", " and ".join("{" + tex(r["name"]) + "}" if r["org"] or "," not in r["name"] else tex(r["name"])
@@ -325,6 +329,8 @@ TOOLS = [
     make_tool("compare_zenodo_records", "Compare two Zenodo releases", "Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.", {"first": REF, "second": REF, "refresh": REFRESH_OPTION}, ["first", "second"]),
     make_tool("edit_draft_zenodo", "Edit a local Zenodo research draft", "Preview citation or note edits without writing to the repository. Return APA-style, BibTeX and RIS drafts when attribution is complete. Preserve the source record and DOI.", {"record": REF, "changes": DRAFT_CHANGES, "refresh": REFRESH_OPTION}, ["record", "changes"]),
 ]
+for _tool in TOOLS:
+    _tool["inputSchema"]["properties"]["language"] = LANGUAGE_OPTION
 TOOLS_BY_NAME = {t["name"]: t for t in TOOLS}
 
 _RECORD = re.compile(r"(?:(?:https?://(?:www\.)?zenodo\.org/(?:api/)?records?/)|(?:(?:https?://(?:dx\.)?doi\.org/|doi:["
@@ -364,7 +370,8 @@ def throttle(headers):
 def check_limit():
     now = now_ms()
     if resume_at > now:
-        fail("Zenodo rate limit reached. Wait at least " + str(math.ceil((resume_at - now) / 1000)) + " seconds before trying again.")
+        fail(say("Zenodo rate limit reached. Wait at least {seconds} seconds before trying again.",
+                 seconds=math.ceil((resume_at - now) / 1000)))
 
 
 def _redirect_target(location, base):
@@ -427,7 +434,7 @@ async def from_zenodo(path):
         if r.status in (401, 403):
             fail("Zenodo denied access to the request. No private data was retrieved.")
         if not 200 <= r.status <= 299:
-            fail("Zenodo returned HTTP " + str(r.status) + ". Try again later.")
+            fail(say("Zenodo returned HTTP {status}. Try again later.", status=r.status))
         data = await asyncio.to_thread(bounded_json, r, MAX_BODY)
         if not isinstance(data, (dict, list)):
             fail("Unexpected Zenodo response. Please try again.")
@@ -453,29 +460,31 @@ async def get_record(rid):
 def checks(v, rid):
     findings = []
     if rid != v["id"]:
-        findings.append("The concept identifier resolved to record " + v["id"] + ". Use the release DOI or this record link for reproducibility.")
+        findings.append(say("The concept identifier resolved to record {id}. "
+                            "Use the release DOI or this record link for reproducibility.", id=v["id"]))
     if v["isLatest"] is False:
-        findings.append("A newer version exists. This result describes the requested release.")
+        findings.append(say("A newer version exists. This result describes the requested release."))
     if not v["doi"]:
-        findings.append("No release DOI available. Use the exact record URL.")
+        findings.append(say("No release DOI available. Use the exact record URL."))
     elif v["conceptDoi"]:
-        findings.append("Cite " + v["doi"] + " for this release. The family DOI " + v["conceptDoi"] + " can resolve to a different release later.")
+        findings.append(say("Cite {doi} for this release. The family DOI {concept} can resolve to a different release later.",
+                            doi=v["doi"], concept=v["conceptDoi"]))
     if not v["creators"]:
-        findings.append("Creator metadata is missing.")
+        findings.append(say("Creator metadata is missing."))
     elif v["creatorCount"] is not None and v["creatorCount"] > len(v["creators"]):
-        findings.append("Only part of the creator list is displayed. Check all names against the source before citing.")
+        findings.append(say("Only part of the creator list is displayed. Check all names against the source before citing."))
     if not v["title"]:
-        findings.append("Title missing.")
+        findings.append(say("Title missing."))
     if not v["date"]:
-        findings.append("Publication date missing.")
+        findings.append(say("Publication date missing."))
     if not v["license"]:
-        findings.append("No license identified. Verify reuse terms with the source.")
+        findings.append(say("No license identified. Verify reuse terms with the source."))
     if v["access"] != "open":
-        findings.append("File access is " + v["access"] + ". Only public metadata was used.")
+        findings.append(say("File access is {access}. Only public metadata was used.", access=v["access"]))
     if v["filesTruncated"]:
-        findings.append("The file list is partial. Check the record for the complete manifest.")
+        findings.append(say("The file list is partial. Check the record for the complete manifest."))
     if any(not f["checksum"] for f in v["files"]):
-        findings.append("Some files lack reported checksums.")
+        findings.append(say("Some files lack reported checksums."))
     return findings
 
 
@@ -487,7 +496,7 @@ def diff_files(a, b):
     out = {"added": [], "removed": [], "changed": [], "matching": [], "unknown": [], "note": ""}
     if any(v["access"] != "open" or v["filesTruncated"] or len(v["files"]) != v["fileCount"]
            or len({f["name"] for f in v["files"]}) != len(v["files"]) for v in (a, b)):
-        out["note"] = "One or both file lists are incomplete or unavailable. No file differences inferred."
+        out["note"] = say("One or both file lists are incomplete or unavailable. No file differences inferred.")
         return out
     prior, after = {f["name"]: f for f in a["files"]}, {f["name"]: f for f in b["files"]}
 
@@ -506,7 +515,8 @@ def diff_files(a, b):
         else:
             out["matching" if left.group(2) == right.group(2) else "changed"].append(name)
     out["added"] += [name for name in after if name not in prior]
-    out["note"] = "Compared by filename, reported byte size and checksum, without downloading files. A rename appears as removal and addition."
+    out["note"] = say("Compared by filename, reported byte size and checksum, without downloading files. "
+                      "A rename appears as removal and addition.")
     return out
 
 
@@ -524,10 +534,10 @@ def compare(a, b):
     if creators["status"] == "different_reported_value":
         changes.append(creators)
     if creators["status"] == "unknown":
-        warnings.append("Creator information is incomplete. Verify the author lists at the source.")
+        warnings.append(say("Creator information is incomplete. Verify the author lists at the source."))
     if conflict:
-        warnings.append("The concept identifiers and DOIs disagree. Verify each release at the source.")
-    return {"first": brief(a), "second": brief(b), "relationship": relationship, "changes": changes,
+        warnings.append(say("The concept identifiers and DOIs disagree. Verify each release at the source."))
+    return {"first": brief(a), "second": brief(b), "relationship": say(relationship), "changes": changes,
             "warnings": warnings, "files": diff_files(a, b)}
 
 
@@ -621,13 +631,14 @@ async def invoke(tool, args):
         return dict(draft(v, "Zenodo"), conceptDoi=v["conceptDoi"], checks=checks(v, rid), lookup=hit["lookup"])
     exported = hit["value"]["exports"][args["format"]]
     if "error" in exported:
-        fail(exported["error"])
+        fail(say(exported["error"], url=v["url"]))
     return {"citation": exported["citation"], "format": args["format"], "record": brief(v), "checks": checks(v, rid),
             "lookup": hit["lookup"]}
 
 
 def error_message(error):
-    return str(error) if isinstance(error, PublicError) else "Zenodo returned unexpected metadata. Check the source record directly."
+    return say(str(error) if isinstance(error, PublicError) else
+               "Zenodo returned unexpected metadata. Check the source record directly.")
 
 
 # --- JSON-RPC over stdio ------------------------------------------------------
@@ -673,8 +684,13 @@ async def dispatch(message):
         tool = TOOLS_BY_NAME.get(name) if isinstance(name, str) else None
         if not tool:
             return _error(rid, -32602, "Unknown tool.")
+        arguments = params.get("arguments", _MISSING)
+        asked = get(arguments, "language")
+        speak(asked)
         try:
-            data = await invoke(tool, params.get("arguments", _MISSING))
+            data = await invoke(tool, arguments)
+            if asked is not None:
+                data = dict(data, **spoken())
             return reply({"content": [{"type": "text", "text": to_json(data)}], "structuredContent": data})
         except Exception as e:
             return reply({"isError": True, "content": [{"type": "text", "text": error_message(e)}]})

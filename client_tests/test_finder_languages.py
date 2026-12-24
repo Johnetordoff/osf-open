@@ -1,6 +1,7 @@
 """The Finders' own words in the six official UN languages. No network: replies are fixtures."""
 import ast
 import asyncio
+import importlib.util
 import json
 import os
 import re
@@ -16,6 +17,17 @@ sys.path.insert(0, str(CORE))
 import finder_core as core  # noqa: E402
 import finder_text as text  # noqa: E402
 
+
+
+def plugin(name):
+    """One plugin's runtime. It adds its own sentences to the shared ones."""
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_") + "_languages", ROOT / "plugins" / name / "runtime.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+zenodo, archive = plugin("finder-for-zenodo"), plugin("finder-for-internet-archive")
 OTHERS = text.LANGUAGES[1:]
 SCRIPT = {"ar": "ARABIC", "zh": "CJK", "ru": "CYRILLIC"}
 TITLE = "Études sur l’eau: مياه 水"
@@ -88,6 +100,56 @@ class Languages(unittest.TestCase):
             english = [explain(core.FinderError(code)) for code in codes]
             text.choose(language)
             self.assertFalse(set(english) & {explain(core.FinderError(code)) for code in codes}, language)
+
+    def test_the_two_finders_with_words_of_their_own(self):
+        self.assertGreater(len(zenodo.ZENODO_TEXT), 35)
+        folder = ROOT / "plugins/finder-for-zenodo/runtime.py"
+        said = set(constants(folder, ("error",))) | set(constants(ROOT / "plugins/finder-for-internet-archive/runtime.py", ()))
+        for node in ast.walk(ast.parse(folder.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call) and getattr(node.func, "id", None) in ("fail", "CitationUnavailable", "say"):
+                said |= {n.value for a in node.args for n in ast.walk(a)
+                         if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.endswith((".", "{url}"))}
+        self.assertEqual((said | set(archive.MESSAGES.values())) - text.TEXT.keys() - {"Unknown tool.", "Choose apa, bibtex, or ris."},
+                         set())
+        for module in (zenodo, archive):
+            for tool in module.TOOLS:
+                self.assertEqual(tool["inputSchema"]["properties"]["language"], core.LANGUAGE_OPTION)
+
+    def test_zenodo_and_internet_archive_answer_in_the_language(self):
+        record = {"id": 251, "conceptrecid": "250", "conceptdoi": "10.5281/zenodo.250", "doi": "10.5281/zenodo.251",
+                  "metadata": {"title": TITLE, "creators": [], "access_right": "restricted", "relations": {}}, "files": []}
+        self.addCleanup(setattr, zenodo, "fetch", zenodo.fetch)
+        self.addCleanup(zenodo.CACHE.entries.clear)
+        zenodo.fetch = lambda _url, _deadline: core.Response(200, {}, [json.dumps(record).encode()])
+        ask = core.dispatcher(archive.OPTIONS)
+
+        def call(dispatch, name, **args):
+            return asyncio.run(dispatch({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                         "params": {"name": name, "arguments": args}}))["result"]
+
+        def words(language):
+            chosen = {"language": language} if language else {}
+            found = call(zenodo.dispatch, "inspect_zenodo_record", record="250", **chosen)["structuredContent"]
+            pair = call(zenodo.dispatch, "compare_zenodo_records", first="251", second="250", **chosen)["structuredContent"]
+            errors = [call(zenodo.dispatch, name, **args, **chosen) for name, args in (
+                ("inspect_zenodo_record", {"record": "?"}), ("inspect_zenodo_record", {}),
+                ("search_zenodo", {"query": "climate", "limit": 999}), ("search_zenodo", {"query": "climate"}),
+                ("cite_zenodo_record", {"record": "251", "format": "bibtex"}))]
+            errors.append(call(ask, "archive_inspect", identifier="?", **chosen))
+            self.assertTrue(all(e["isError"] for e in errors))
+            return (found["record"], found.get("language"),
+                    found["checks"] + pair["warnings"] + [pair["relationship"], pair["files"]["note"]]
+                    + [e["content"][0]["text"] for e in errors])
+        record_view, named, english = words(None)
+        self.assertIsNone(named)
+        self.assertIn("251. Use the release DOI", english[0])
+        self.assertTrue(english[-2].endswith("https://zenodo.org/records/251"))
+        for language in OTHERS:  # The record comes from the cache now, in another language than it was read.
+            with self.subTest(language=language):
+                same, named, translated = words(language)
+                self.assertEqual((same, named, len(translated)), (record_view, language, len(english)))
+                self.assertFalse(set(english) & set(translated))
+                self.assertIn("https://zenodo.org/records/251", translated[-2])
 
     def test_messages_follow_the_language_and_records_do_not(self):
         plain = self.ask("search", query="water")["structuredContent"]
