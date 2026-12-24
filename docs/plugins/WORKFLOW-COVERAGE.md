@@ -16,7 +16,7 @@ Run `python3 -B scripts/check_finders.py` for catalog/package inventory and `pyt
 
 ### Maintaining the six local Finders
 
-All six Finders run on the Python standard library. Five share [scripts/finders/finder_core.py](../../scripts/finders/finder_core.py): the stdio transport, input checks, response reader, evidence helpers, repository tools, request pacing and, for PANGAEA and Mendeley Data, the DataCite adapter. Each plugin's `runtime.py` owns its provider settings and any specialized logic. Zenodo keeps its own self-contained `runtime.py` for its version handling, redirects and citation exports.
+All six Finders run on the Python standard library. They share [scripts/finders/finder_core.py](../../scripts/finders/finder_core.py): the stdio transport, input checks, response reader, evidence helpers, repository tools, request pacing and, for PANGAEA and Mendeley Data, the DataCite adapter. Each plugin's `runtime.py` owns its provider settings and any specialized logic. Zenodo keeps its own version handling, redirects, citation exports and request dispatcher.
 
 Run `python3 -B scripts/sync_finders.py` after a shared change and commit the updated copies with their source. Each marketplace installation receives just its own folder. It needs no build step, sibling plugins or extra dependencies. The offline checks reject stale copies and start each Finder from an isolated temporary directory.
 

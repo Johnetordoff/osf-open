@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-heidelberg@osf-open-plugins
 ```
 
-It connects through the project's counting gateway to the same hosted service as the ChatGPT edition. No account or API key is needed. Start a new session after installing.
+It connects to the same hosted service as the ChatGPT edition. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
@@ -19,7 +19,7 @@ Set locale to one of de, en and use the same value for the record check. It sets
 
 ## Privacy
 
-Your search terms and record IDs pass through the gateway to the hosted service and the source it queries. The gateway keeps anonymous daily call counts, not your search terms. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search terms and record IDs go to the hosted service and the source it queries. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

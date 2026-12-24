@@ -264,29 +264,29 @@ def validate(tool, args, trim_ids=False):
     """Check top-level fields against the same definitions served by tools/list.
     Nested draft fields and repository-specific identifiers are checked before any lookup."""
     if not isinstance(args, dict):
-        fail("Supply a JSON object of tool arguments.")
+        fail(say("Supply a JSON object of tool arguments."))
     properties, required = tool["inputSchema"]["properties"], tool["inputSchema"]["required"]
     for key in required:
         if key not in args:
-            fail("Missing " + key + ".")
+            fail(say("Missing {name}.", name=key))
     for key in keys(args):
         value = args[key]
         if key not in properties:
-            fail("Unrecognized argument. Use only the listed tool inputs.")
+            fail(say("Unrecognized argument. Use only the listed tool inputs."))
         rule = properties[key]
         if "enum" in rule and not any(type(value) is str and value == x for x in rule["enum"]):
-            fail("Choose " + key + " from " + ", ".join(rule["enum"]) + ".")
+            fail(say("Choose {name} from {values}.", name=key, values=", ".join(rule["enum"])))
         if rule.get("type") == "integer" and (not is_integer(value) or as_float(value) < rule["minimum"]
                                               or as_float(value) > rule["maximum"]):
-            fail(key + " must be an integer between " + str(rule["minimum"]) + " and " + str(rule["maximum"]) + ".")
+            fail(say("{name} must be an integer between {low} and {high}.", name=key, low=rule["minimum"], high=rule["maximum"]))
         if rule.get("type") == "boolean" and not isinstance(value, bool):
-            fail(key + " must be true or false.")
+            fail(say("{name} must be true or false.", name=key))
         if rule.get("type") == "string":
             text = trim(value) if isinstance(value, str) else ""
             # Keep accepting copied DOIs with surrounding whitespace in the DOI/ID adapters.
             checked = text if trim_ids and key in ("id", "first", "second") else value
             if not text or ("maxLength" in rule and length(value) > rule["maxLength"]) or _CONTROLS.search(checked):
-                fail("Provide a valid " + key + " on one line.")
+                fail(say("Provide a valid {name} on one line.", name=key))
 
 
 # --- Shared evidence helpers --------------------------------------------------
@@ -1188,7 +1188,8 @@ async def answer(dispatch, text, stdout):
 async def serve_async(options, stdin, stdout, max_active=MAX_ACTIVE):
     """Agents often send several lookups at once. Answer each as soon as it is ready;
     JSON-RPC clients match replies by id. Work that needs no network finishes in order."""
-    dispatch, reader, active = dispatcher(options), Frames(), set()
+    dispatch = options["dispatch"] if "dispatch" in options else dispatcher(options)
+    reader, active = Frames(), set()
     read = stdin.read1 if hasattr(stdin, "read1") else stdin.read
     while True:
         chunk = await asyncio.to_thread(read, 65536)

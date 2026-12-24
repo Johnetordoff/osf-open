@@ -16,6 +16,29 @@ DEFAULT = _kept if _kept in LANGUAGES else "en"
 _chosen = ContextVar("language", default="en")  # Each request is its own task, so answers never mix languages.
 
 TEXT = {
+    # Inputs
+    "Supply a JSON object of tool arguments.": (
+        "قدّم كائن JSON يضم وسائط الأداة.", "请以 JSON 对象提供工具参数。", "Fournissez un objet JSON avec les arguments de l’outil.",
+        "Передайте аргументы инструмента в виде объекта JSON.", "Proporciona un objeto JSON con los argumentos de la herramienta."),
+    "Missing {name}.": ("ينقص {name}.", "缺少 {name}。", "{name} manque.", "Не указано: {name}.", "Falta {name}."),
+    "Unrecognized argument. Use only the listed tool inputs.": (
+        "وسيط غير معروف. استخدم مدخلات الأداة المذكورة فقط.", "无法识别的参数。请仅使用列出的工具输入。",
+        "Argument inconnu. Utilisez uniquement les entrées indiquées pour l’outil.",
+        "Неизвестный аргумент. Используйте только перечисленные входные данные инструмента.",
+        "Argumento no reconocido. Usa solo las entradas indicadas de la herramienta."),
+    "Choose {name} from {values}.": (
+        "اختر {name} من بين: {values}.", "{name} 的可选值：{values}。", "Choisissez {name} parmi : {values}.",
+        "Выберите {name} из списка: {values}.", "Elige {name} entre: {values}."),
+    "{name} must be an integer between {low} and {high}.": (
+        "يجب أن يكون {name} عددًا صحيحًا من {low} إلى {high}.", "{name} 必须是 {low} 到 {high} 之间的整数。",
+        "{name} doit être un entier compris entre {low} et {high}.", "{name} должно быть целым числом от {low} до {high}.",
+        "{name} debe ser un entero entre {low} y {high}."),
+    "{name} must be true or false.": (
+        "يجب أن تكون قيمة {name} إما true أو false.", "{name} 必须是 true 或 false。", "{name} doit valoir true ou false.",
+        "{name} должно иметь значение true или false.", "{name} debe ser true o false."),
+    "Provide a valid {name} on one line.": (
+        "أدخل قيمة صالحة لـ {name} في سطر واحد.", "请在一行内提供有效的 {name}。", "Indiquez une valeur valide pour {name}, sur une seule ligne.",
+        "Укажите допустимое значение {name} в одной строке.", "Indica un valor válido de {name} en una sola línea."),
     # Errors
     "Could not connect to the repository. Check service availability and try later.": (
         "تعذّر الاتصال بالمستودع. تحقّق من توفّر الخدمة وحاول لاحقًا.",

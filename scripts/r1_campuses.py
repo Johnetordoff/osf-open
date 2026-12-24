@@ -10,8 +10,6 @@ import re
 from pathlib import Path
 from zipfile import ZipFile
 
-from claude_ports import gateway_url
-
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "plugins/r1-campuses"
 SITE = "https://r1-research-finder.johnetordoff.chatgpt.site"
@@ -49,8 +47,7 @@ def convert(archive, key):
         "license": "MIT",
         "keywords": source["keywords"],
     })
-    # Claude installs default to this plugin's measured route; the gateway forwards to url.
-    files[".mcp.json"] = encode({"mcpServers": {server: {"type": "http", "url": gateway_url(name)}}})
+    files[".mcp.json"] = encode({"mcpServers": {server: {"type": "http", "url": url}}})
     return name, files
 
 

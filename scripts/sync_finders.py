@@ -26,15 +26,9 @@ SKILL_SCRIPTS = (
 )
 
 
-def modules(provider):
-    if provider == "zenodo":  # A self-contained standard-library runtime.py.
-        return
-    yield from CORE
-
-
 def copies():
     """Yield every shared file with one place that ships an identical copy."""
-    shipped = {**{p: tuple(modules(p)) for p in EVIDENCE_FINDERS}, **SOURCE_MODULES}
+    shipped = {**{p: CORE for p in EVIDENCE_FINDERS}, **SOURCE_MODULES}
     for provider, names in shipped.items():
         for name in names:
             yield SOURCE / name, ROOT / "plugins" / ("finder-for-" + provider) / "scripts" / name
