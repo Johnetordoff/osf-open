@@ -1,6 +1,6 @@
 # 089 · UT Dallas
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. We have not opened one, so a person has to. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
+**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. Our program did not open one. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool for the old address is gone. The new one searches the collection "UT Da
 
 Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
+**Next step:** The title is confirmed. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -33,6 +33,7 @@ Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The 
 - **24 December 2026, 00:11:36 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 01:50:38 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
 - **24 December 2026, 03:51:16 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Advancements in domain adaptation for speaker recognition and effective speaker de-identification".
 
 Every request, with its time, address and HTTP status: [receipts/089.json](../receipts/089.json). The text of the answers is not kept there.
 

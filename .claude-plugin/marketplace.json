@@ -1338,44 +1338,44 @@
     {
       "name": "finder-for-tulane-theses",
       "source": "./plugins/r1-direct/finder-for-tulane-theses",
-      "description": "Search Tulane Theses and Dissertations Archive (Tulane University) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search Tulane Theses and Dissertations Archive (Tulane University) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-uc-berkeley-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-berkeley-escholarship",
-      "description": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-uc-santa-barbara-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-santa-barbara-escholarship",
-      "description": "Search eScholarship, UC Santa Barbara (UC Santa Barbara) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search eScholarship, UC Santa Barbara (UC Santa Barbara) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-uc-santa-cruz-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-santa-cruz-escholarship",
-      "description": "Search eScholarship, UC Santa Cruz (UC Santa Cruz) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search eScholarship, UC Santa Cruz (UC Santa Cruz) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-ucsf-escholarship",
       "source": "./plugins/r1-direct/finder-for-ucsf-escholarship",
-      "description": "Search eScholarship, UC San Francisco (UC San Francisco) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search eScholarship, UC San Francisco (UC San Francisco) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-umbc-scholarworks",
       "source": "./plugins/r1-direct/finder-for-umbc-scholarworks",
-      "description": "Search ScholarWorks@UMBC (University of Maryland, Baltimore County) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search ScholarWorks@UMBC (University of Maryland, Baltimore County) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-ut-dallas-theses",
       "source": "./plugins/r1-direct/finder-for-ut-dallas-theses",
-      "description": "Search UT Dallas Theses and Dissertations (UT Dallas) and check one exact public record. Asks the source directly. Title check pending.",
-      "version": "0.1.0"
+      "description": "Search UT Dallas Theses and Dissertations (UT Dallas) and check one exact public record. Asks the source directly.",
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-chop-dataverse",

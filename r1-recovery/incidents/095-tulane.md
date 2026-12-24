@@ -1,6 +1,6 @@
 # 095 · Tulane University
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. We have not opened the record page, so a person has to. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
+**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. Our program did not open the record page. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 
@@ -18,7 +18,7 @@ The tool searches the Theses and Dissertations Archive through the library catal
 
 Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
+**Next step:** The title is confirmed. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
 
 ## Live check
 
@@ -30,6 +30,7 @@ Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code
 - **24 December 2026, 00:15:33 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 01:51:02 UTC, no pass with an earlier version.** 3 requests, last answer HTTP 200. Not shown: title on the public page. Since then the check of page 2 has become stricter, and three details of the code that all tools share have changed. The requests of the tool are the same.
 - **24 December 2026, 03:51:41 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Symbolic powers of ideals: From interpolation to rational extensions".
 
 Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there.
 
