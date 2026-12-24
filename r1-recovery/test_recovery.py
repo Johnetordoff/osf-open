@@ -721,7 +721,7 @@ class Limits(unittest.TestCase):
             with mock.patch.object(core, "now_ms", lambda: now + wait), mock.patch.object(core, "sleep", sleep):
                 self.assertIn(answer, servers[server].search())
         self.assertEqual([len(s.requests) for s in servers], [1, 1, 0, 1, 0])
-        self.assertEqual(waits, [3])  # The second request leaves four seconds after the first.
+        self.assertEqual(waits, [3.1])  # The second request leaves a little more than four seconds after the first.
         with mock.patch.object(finders, "TURNS", os.path.join(folder.name, "clock.sqlite")):
             with mock.patch.object(core, "now_ms", lambda: now + 3600000):
                 self.assertEqual(finders.take_turn("example.edu", 4000), 0)

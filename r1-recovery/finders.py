@@ -413,7 +413,7 @@ class Figshare:
 class EScholarship:
     # One limit of two requests a minute for all campuses. The site's code asks every program to leave 4 seconds in between:
     # https://github.com/eScholarship/jschol/blob/9f91d502c840ca0b31ad81f2635d8f0c2978b669/app/server.rb#L387
-    shared = 4000
+    shared = 4100  # A little more, because a request leaves some milliseconds after its turn is taken.
     help = "An eScholarship item URL, ARK or qt number from this campus."
     search_by = ("by the item's own keywords, newest first. Separate several keywords with commas; an item must have "
                  "them all. Titles and full text are not searched")
