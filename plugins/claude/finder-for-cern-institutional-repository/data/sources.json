@@ -1,0 +1,12 @@
+[
+  {
+    "id": "cern.cds",
+    "slug": "finder-for-cern-institutional-repository",
+    "name": "CERN Repository",
+    "institution": "CERN",
+    "country": "CH",
+    "term": "detector",
+    "scope": "University likely",
+    "route": "DataCite"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "finder-for-cern-institutional-repository",
+  "version": "0.1.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Finder for CERN Repository"
+      }
+    }
+  }
+}

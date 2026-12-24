@@ -1,0 +1,17 @@
+{
+  "name": "finder-for-yale-dataverse",
+  "version": "0.1.0",
+  "description": "Search published datasets in Yale Dataverse and check an exact record. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-yale-dataverse",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "dataverse.yale.edu"
+    ]
+  }
+}
