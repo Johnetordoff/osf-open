@@ -48,6 +48,8 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
+**Other sources.** The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://library.ucsc.edu/news/the-new-dryad-is-here) as its source. Dryad refused the first search of our tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, that tool can search this university's data too, with settings of its own.
+
 ## Limits and permission
 
 Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.

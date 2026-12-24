@@ -44,7 +44,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This is the university's own repository, and the tool takes every public item in it. It also holds the papers of the International Conference on Environmental Systems, whose authors can be from anywhere ([official](https://ttu-ir.tdl.org/collections/ef7ac1dd-cfc8-4fb0-9bd9-81e30264df7f)). The tool says so with every search. A lookup succeeds only if the item is public and has the ID that was asked for.
 
-**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ttu-thinktech/README.md). It is not counted as a pass.
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ttu-thinktech/README.md). It is not counted as a pass. Research data is in another place, [the Texas Tech collection](https://dataverse.tdl.org/dataverse/ttu) in the Texas Data Repository. The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://guides.library.ttu.edu/c.php?g=765071) as its source. That service refused our request for its robots.txt on 23 December with HTTP 403 ([receipt](../receipts/093.json)), so it is no way around the hold. If the Texas Digital Library agrees, the tool for UT Health San Antonio (093) can search this collection too, with settings of its own.
 
 ## Limits and permission
 

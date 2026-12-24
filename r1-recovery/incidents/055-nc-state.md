@@ -44,7 +44,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** This site belongs to the university, but it also holds the proceedings of the Winter Simulation Conference, whose authors can be from anywhere. The tool says so with every search. A lookup succeeds only if the item is public and has the ID that was asked for.
 
-**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ncsu-repository/README.md). It is not counted as a pass.
+**Other sources.** The project also has a [Finder that reads OpenAlex, an outside index of this repository](../../plugins/r1-repositories/finder-for-ncsu-repository/README.md). It is not counted as a pass. The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://www.lib.ncsu.edu/data-management/dryad) as its source. Dryad refused the first search of our tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, that tool can search this university's data too, with settings of its own.
 
 ## Limits and permission
 
