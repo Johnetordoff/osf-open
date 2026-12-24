@@ -65,7 +65,8 @@ def r1_entries():
     """R1 Finders packaged for Claude. The hosted ChatGPT editions have their own site."""
     repositories = sorted((ROOT / "plugins/r1-repositories").glob("*/.claude-plugin/plugin.json"))
     campuses = sorted((ROOT / "plugins/r1-campuses").glob("*/.claude-plugin/plugin.json"))
-    yield from packaged((ROOT / "plugins/r1-universities/.claude-plugin/plugin.json", *repositories, *campuses))
+    direct = sorted((ROOT / "plugins/r1-direct").glob("*/.claude-plugin/plugin.json"))
+    yield from packaged((ROOT / "plugins/r1-universities/.claude-plugin/plugin.json", *repositories, *campuses, *direct))
 
 
 def source_entries():

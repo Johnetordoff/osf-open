@@ -1,0 +1,15 @@
+[
+  {
+    "key": "089",
+    "id": "utdallas_theses_direct",
+    "school": "UT Dallas",
+    "repository": "UT Dallas Theses and Dissertations",
+    "kind": "alma",
+    "origin": "https://utdallas.alma.exlibrisgroup.com",
+    "library": "01UT_DALLAS",
+    "within": "alma.iepa_pid==61266513520001421",
+    "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
+    "interval": 10000,
+    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Theses from before December 2020 may be missing. Some later ones, such as an honors thesis of 2025, are not in it either. Nor are the other collections of the Digital Repository."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "110",
+    "id": "ucsc_escholarship",
+    "school": "UC Santa Cruz",
+    "repository": "eScholarship, UC Santa Cruz",
+    "kind": "escholarship",
+    "unit": "ucsc",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address."
+  }
+]

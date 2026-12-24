@@ -2,7 +2,7 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-This plugin holds the work of all 343 single plugins. If you install it, you do not need those as well.
+This plugin holds the work of all 343 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
 
 ## Install
 

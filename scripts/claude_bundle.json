@@ -573,5 +573,18 @@
       "us-government-funded-research"
     ]
   },
-  "leftOut": []
+  "leftOut": [
+  {
+   "plugins": [
+    "finder-for-ut-dallas-theses",
+    "finder-for-tulane-theses",
+    "finder-for-uc-berkeley-escholarship",
+    "finder-for-ucsf-escholarship",
+    "finder-for-uc-santa-barbara-escholarship",
+    "finder-for-uc-santa-cruz-escholarship",
+    "finder-for-umbc-scholarworks"
+   ],
+   "why": "Direct R1 Finders whose title check is still pending."
+  }
+ ]
 }

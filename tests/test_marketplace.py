@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import claude_icons, marketplace, openai_marketplace, r1_repositories, repository_finders
+from scripts import claude_icons, marketplace, openai_marketplace, r1_direct, r1_repositories, repository_finders
 
 
 class MarketplaceTests(TestCase):
@@ -76,6 +76,30 @@ class MarketplaceTests(TestCase):
                 prefix = slug.replace("-", "_")
                 self.assertEqual([t["name"] for t in json.loads(done.stdout)["result"]["tools"]],
                                  [prefix + "_search", prefix + "_record"])
+
+    def test_direct_r1_finders_match_their_source_and_start(self):
+        self.assertEqual(r1_direct.stale(), [])
+        listed = {e["name"]: e for e in repository_finders.r1_entries() if "/r1-direct/" in e["source"]}
+        self.assertEqual(sorted(listed), sorted(r1_direct.names()))
+        catalog = json.loads(openai_marketplace.generate()[openai_marketplace.CATALOG])
+        for_codex = {p["name"] for p in catalog["plugins"]} & listed.keys()
+        self.assertEqual(for_codex, {name for name in listed if r1_direct.branded(name)})
+        calls = "".join(json.dumps({"jsonrpc": "2.0", "id": n, **call}) + "\n" for n, call in enumerate((
+            {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {},
+                                                "clientInfo": {"name": "test", "version": "1"}}},
+            {"method": "tools/list"}), 1))
+        campuses = r1_direct.campuses()
+        for key, name, _ in r1_direct.PLUGINS:
+            with self.subTest(plugin=name):
+                self.assertIn("Title check pending", listed[name]["description"])
+                folder = r1_direct.OUTPUT / name
+                self.assertEqual([c["key"] for c in json.loads((folder / "campuses.json").read_text())], [key])
+                done = subprocess.run([sys.executable, "-B", folder / "finders.py", key], input=calls, text=True,
+                                      capture_output=True, timeout=20, cwd=self.root)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                replies = {r["id"]: r["result"] for r in map(json.loads, done.stdout.splitlines())}
+                tool = campuses[key]["id"]
+                self.assertEqual([t["name"] for t in replies[2]["tools"]], [tool + "_search", tool + "_record"])
 
     def test_every_claude_plugin_in_this_checkout_has_a_current_icon(self):
         self.assertEqual(claude_icons.stale(), [])

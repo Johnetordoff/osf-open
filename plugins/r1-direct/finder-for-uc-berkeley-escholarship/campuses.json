@@ -1,0 +1,12 @@
+[
+  {
+    "key": "101",
+    "id": "ucb_escholarship",
+    "school": "UC Berkeley",
+    "repository": "eScholarship, UC Berkeley",
+    "kind": "escholarship",
+    "unit": "ucb",
+    "interval": 61000,
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address. This tool does not search Berkeley's research data on Dryad."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "finder-for-tulane-theses": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/finders.py",
+        "095"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
