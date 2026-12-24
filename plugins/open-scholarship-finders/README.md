@@ -2,7 +2,7 @@
 
 Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only.
 
-One plugin holds the work of 322 single Finder plugins. If you install it, you do not need those as well.
+One plugin holds the work of 339 single Finder plugins. If you install it, you do not need those as well.
 
 ## Install
 
@@ -27,13 +27,15 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 > May I reuse a figure from this paper? Show me the license evidence.
 
+> Which open datasets do New York City and Boston have on air quality?
+
 > Compare the outcomes in this OSF registration with the ones the paper reports.
 
 ## What it can do
 
 | Skill | Use it to |
 | --- | --- |
-| `find-research` | Search 35 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
+| `find-research` | Search 52 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
 | `review-osf-study` | Search the Open Science Framework (OSF) and compare a registered plan with the paper |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
@@ -62,7 +64,7 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.figshare.com` | Figshare |
 | `datadryad.org` | Dryad |
 | `api.datacite.org` | arXiv, Mendeley Data, PANGAEA, U.S. universities, Smithsonian, USDA, the Francis Crick Institute, Janelia, and dataset checks |
-| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet and thousands of university repositories |
+| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet, U.S. research and thousands of university repositories |
 | `api.openaire.eu` | Thousands more repositories, most of them in Europe |
 | `api.osf.io` | OSF projects, registrations and preprints |
 | `api.crossref.org` | Retractions, licenses, replications, null results, related studies and funders |
@@ -82,8 +84,15 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.bls.gov` | Bureau of Labor Statistics |
 | `clinicaltrials.gov` | GSK and Regeneron trials |
 | `eutils.ncbi.nlm.nih.gov` | Wistar datasets in GEO |
-| `www.ebi.ac.uk` | Articles by Monell authors |
+| `www.ebi.ac.uk` | Articles by Monell authors and about Project GENIE |
 | `www.cbioportal.org` | Memorial Sloan Kettering studies |
+| `api.us.socrata.com` | Open data of New York City, New York State, New Jersey, Connecticut, Delaware and Cambridge, Massachusetts |
+| `data.boston.gov` | Analyze Boston |
+| `gis.data.mass.gov` | MassGIS |
+| `opendataphilly.org` | OpenDataPhilly |
+| `arcgis.dvrpc.org` | Traffic counts in the Philadelphia region |
+| `api.gbif.org` | Specimens at Harvard, the New York Botanical Garden and the Academy of Natural Sciences |
+| `gnomad.broadinstitute.org` | gnomAD genes |
 
 `find-institute-data` and `translate-paper` have no script. Claude uses its own web search there.
 
@@ -108,7 +117,7 @@ If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/
 
 ## Not included
 
-These run only through a hosted service or a separate app, so they are still single plugins in [the same marketplace](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/CLAUDE-EDITIONS.md): 10 for city, state and regional open data, 4 for museum and herbarium specimens, gnomAD, Project GENIE, American Research, U.S. Government Funded Research, the hosted Scientific Paper Translator and the two Study Ledger plugins.
+These run only through a hosted service or a separate app, so they are still single plugins in [the same marketplace](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/CLAUDE-EDITIONS.md): U.S. Government Funded Research, the hosted Scientific Paper Translator and the two Study Ledger plugins.
 
 ## Where the repository list comes from
 

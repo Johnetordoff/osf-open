@@ -25,7 +25,9 @@ REPO = "https://github.com/Johnetordoff/osf-open"
 # Anthropic's directory holds a plugin for review when a text file passes 256 KiB.
 MAXIMUM = 240_000
 WRITTEN = (".claude-plugin/icon.png", "README.md", RESEARCH + "SKILL.md", RESEARCH + "scripts/find.py",
-           RESEARCH + "scripts/finders/arxiv.py",
+           RESEARCH + "scripts/bundle_text.py",
+           *(f"{RESEARCH}scripts/finders/{name}.py" for name in (
+               "arxiv", "genie", "gnomad", "open_data", "specimens", "us_research")),
            "skills/find-institute-data/SKILL.md", OSF + "SKILL.md", "skills/translate-paper/SKILL.md")
 MODULES = ("finder_core.py", "finder_text.py", "affiliation.py", "clinicaltrials.py", "lookup.py")
 FINDERS = {name.replace("-", "_"): ROOT / f"plugins/finder-for-{name}/runtime.py" for name in (
@@ -155,7 +157,7 @@ def manifest(config):
 
 def sources(config):
     """What find.py reads: named sources, the universities, and the single plugins' names for a repository."""
-    named = [{k: v for k, v in s.items() if k != "wider"} for s in config["sources"]]
+    named = [{k: v for k, v in s.items() if k not in ("wider", "plugin")} for s in config["sources"]]
     universities = [[r["slug"].removeprefix("finder-for-"), r["name"], r["rors"]] for r in CAMPUSES()]
     aliases = {**{name: row["id"] for name, row in singles().items()}, **config["repositories"]}
     return {"sources": named, "aliases": dict(sorted(aliases.items())), "universities": universities}
