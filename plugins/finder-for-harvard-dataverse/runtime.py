@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 from finder_core import (  # noqa: E402
     I, WS, FinderError, clean, either, form_encode, get, is_integer, is_safe_integer, length,
-    num, repository_options, serve as serve_options, text_of, trim, truthy)
+    num, query_words, repository_options, serve as serve_options, text_of, trim, truthy)
 
 
 def normalize(rid):
@@ -43,7 +43,7 @@ def hit(item):
 
 
 async def search(request_json, query, limit, page):
-    params = form_encode([("q", query), ("type", "dataset"), ("fq", "publicationStatus:Published"),
+    params = form_encode([("q", query_words(query, slashes=False)), ("type", "dataset"), ("fq", "publicationStatus:Published"),
                           ("per_page", text_of(limit)), ("start", text_of((page - 1) * limit)),
                           ("show_relevance", "false"), ("show_facets", "false")])
     body = await request_json("https://dataverse.harvard.edu/api/search?" + params)

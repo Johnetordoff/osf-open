@@ -8,8 +8,10 @@ count UTF-16 units and whitespace, numbers, JSON text and URL encoding follow Ja
 """
 import decimal
 import email.utils
+import html
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -39,6 +41,81 @@ class Fail(Exception):
 def check(value, code="schema"):
     if not value:
         raise Fail(code)
+
+
+# --- What the Finder says, in the six official UN languages -----------------------
+# Each English sentence is the key. Titles, names, identifiers and links of a record are never translated.
+# The translations were drafted with AI and have not been reviewed by native speakers.
+LANGUAGES = ("en", "ar", "zh", "fr", "ru", "es")
+_kept = os.environ.get("OPEN_SCHOLARSHIP_LANGUAGE", "")[:2].lower()  # A person's lasting choice, such as "fr".
+DEFAULT_LANGUAGE = _kept if _kept in LANGUAGES else "en"
+TEXT = {
+    "Check the tool schema and source ID. Supply public keywords or the exact returned record ID.": (
+        "راجع مواصفات الأداة ومعرّف المصدر. أدخل كلمات مفتاحية عامة أو معرّف السجلّ كما ورد تمامًا.",
+        "请检查工具的参数说明和来源 ID。请提供公开关键词，或返回结果中的准确记录 ID。",
+        "Vérifiez le schéma de l’outil et l’identifiant de la source. Indiquez des mots-clés publics ou l’identifiant exact renvoyé.",
+        "Проверьте схему инструмента и идентификатор источника. Укажите общедоступные ключевые слова или точный полученный "
+        "идентификатор записи.",
+        "Revisa el esquema de la herramienta y el ID de la fuente. Indica palabras clave públicas o el ID exacto del registro devuelto."),
+    "This is a directory entry only. No record lookup was sent. Use the repository\u2019s own public catalog.": (
+        "هذا مُدخل في الدليل فقط. لم يُرسَل أي طلب للسجلات. استخدم الفهرس العام للمستودع نفسه.",
+        "这只是目录条目，未发送记录查询。请使用该存储库自己的公开目录。",
+        "Il s’agit seulement d’une entrée du répertoire. Aucune requête n’a été envoyée. Utilisez le catalogue public de l’entrepôt.",
+        "Это только запись каталога. Запрос не отправлялся. Воспользуйтесь общедоступным каталогом самого репозитория.",
+        "Es solo una entrada del directorio. No se envió ninguna consulta. Usa el catálogo público del propio repositorio."),
+    "The source, returned identity or metadata could not be verified. Do not cite it as a match.": (
+        "تعذّر التحقّق من المصدر أو المعرّف المُرجَع أو البيانات الوصفية. لا تستشهد به على أنه مطابق.",
+        "无法核实来源、返回的标识或元数据。请勿将其作为匹配结果引用。",
+        "La source, l’identifiant renvoyé ou les métadonnées n’ont pas pu être vérifiés. Ne citez pas ce résultat comme une correspondance.",
+        "Не удалось проверить источник, полученный идентификатор или метаданные. Не цитируйте это как совпадение.",
+        "No se pudieron verificar la fuente, el identificador devuelto o los metadatos. No lo cites como coincidencia."),
+    "Public metadata is unavailable. Check the source and record ID.": (
+        "البيانات الوصفية العامة غير متاحة. تحقّق من المصدر ومعرّف السجلّ.", "公开元数据不可用。请检查来源和记录 ID。",
+        "Les métadonnées publiques ne sont pas disponibles. Vérifiez la source et l’identifiant de la notice.",
+        "Общедоступные метаданные недоступны. Проверьте источник и идентификатор записи.",
+        "Los metadatos públicos no están disponibles. Comprueba la fuente y el ID del registro."),
+    "The provider is rate limited. Stop lookups and wait for its cooldown before trying later.": (
+        "يحدّ المزوّد من عدد الطلبات. أوقف عمليات البحث وانتظر انتهاء فترة التهدئة قبل المحاولة لاحقًا.",
+        "提供方限制了请求频率。请停止查询，等冷却时间结束后再试。",
+        "Le fournisseur limite le nombre de requêtes. Arrêtez les recherches et attendez la fin du délai avant de réessayer.",
+        "Поставщик ограничил число запросов. Прекратите поиск и дождитесь окончания паузы, прежде чем повторить попытку.",
+        "El proveedor limita el número de solicitudes. Detén las consultas y espera a que termine la pausa antes de volver a intentarlo."),
+    "Metadata exceeds the safe size limit. No result was accepted.": (
+        "تتجاوز البيانات الوصفية الحدّ الآمن للحجم. لم تُقبَل أي نتيجة.", "元数据超出安全大小限制。未接受任何结果。",
+        "Les métadonnées dépassent la taille maximale autorisée. Aucun résultat n’a été accepté.",
+        "Метаданные превышают безопасный размер. Ни один результат не принят.",
+        "Los metadatos superan el tamaño máximo seguro. No se aceptó ningún resultado."),
+    "The metadata service redirected the request. No redirect was followed.": (
+        "أعادت خدمة البيانات الوصفية توجيه الطلب. لم تُتبَع إعادة التوجيه.", "元数据服务重定向了请求。未跟随重定向。",
+        "Le service de métadonnées a redirigé la requête. La redirection n’a pas été suivie.",
+        "Служба метаданных перенаправила запрос. Переход по перенаправлению не выполнялся.",
+        "El servicio de metadatos redirigió la solicitud. No se siguió la redirección."),
+    "The public metadata service is unavailable. No result was confirmed.": (
+        "خدمة البيانات الوصفية العامة غير متاحة. لم تُؤكَّد أي نتيجة.", "公开元数据服务不可用。未确认任何结果。",
+        "Le service public de métadonnées n’est pas disponible. Aucun résultat n’a été confirmé.",
+        "Общедоступная служба метаданных недоступна. Ни один результат не подтверждён.",
+        "El servicio público de metadatos no está disponible. No se confirmó ningún resultado."),
+    "Some matches were omitted because the source, identity or public metadata could not be verified.": (
+        "حُذفت بعض النتائج لتعذّر التحقّق من مصدرها أو هويتها أو بياناتها الوصفية العامة.",
+        "部分匹配结果已略去，因为无法核实其来源、标识或公开元数据。",
+        "Certains résultats ont été omis, car leur source, leur identité ou leurs métadonnées publiques n’ont pas pu être vérifiées.",
+        "Некоторые совпадения не показаны, потому что не удалось проверить их источник, идентификатор или общедоступные метаданные.",
+        "Se omitieron algunas coincidencias porque no se pudieron verificar su fuente, su identidad o sus metadatos públicos."),
+    "Published dataset metadata": ("بيانات وصفية لمجموعات بيانات منشورة", "已发布数据集的元数据", "Métadonnées de jeux de données publiés",
+                                   "Метаданные опубликованных наборов данных", "Metadatos de conjuntos de datos publicados"),
+    "DataCite DOI metadata for this repository": (
+        "بيانات DOI الوصفية من DataCite لهذا المستودع", "DataCite 中该存储库的 DOI 元数据", "Métadonnées DOI de DataCite pour cet entrepôt",
+        "Метаданные DOI из DataCite для этого репозитория", "Metadatos DOI de DataCite para este repositorio"),
+    "OpenAIRE Graph (CC BY), partial index": (
+        "OpenAIRE Graph (CC BY)، فهرس جزئي", "OpenAIRE Graph（CC BY），部分索引", "OpenAIRE Graph (CC BY), index partiel",
+        "OpenAIRE Graph (CC BY), неполный индекс", "OpenAIRE Graph (CC BY), índice parcial"),
+    "OpenAlex, partial index": ("OpenAlex، فهرس جزئي", "OpenAlex，部分索引", "OpenAlex, index partiel", "OpenAlex, неполный индекс",
+                                "OpenAlex, índice parcial"),
+}
+
+
+def say(text, language):
+    return TEXT[text][LANGUAGES.index(language) - 1] if language != "en" and text in TEXT else text
 
 
 # --- JavaScript-compatible values ----------------------------------------------
@@ -419,10 +496,26 @@ def _blank_controls(s):
     return "".join(" " if unicodedata.category(c) in ("Cc", "Cf") else c for c in s)
 
 
+# Tags that style part of a word or formula. A space in their place would change "Ca<sup>2+</sup>-dependent".
+_INLINE = re.compile(r"</?(?:[a-z]{1,12}:)?(?:a|abbr|b|big|bold|cite|code|em|font|i|italic|mark|monospace|q|s|sc|scp|"
+                     r"small|span|strike|strong|sub|sup|tt|u|underline|var)(?:[" + WS + r"/][^<>]{0,1024})?>", I)
+_ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,30});", I)
+
+
+def styled(s):
+    """Text without styling tags. Block tags are left for the caller, who puts a space in their place."""
+    return _INLINE.sub("", s)
+
+
+def unescaped(s):
+    """Read character references last, so that an escaped "<" stays text."""
+    return _ENTITY.sub(lambda m: html.unescape(m.group()), re.sub("&amp;", "&", s, flags=I))
+
+
 def clean(v, maximum=250):
     if not isinstance(v, str) or length(v) > 8192:
         return ""
-    text = from_u16(re.sub(r"<[^>]{1,500}>", " ", to_u16(v)))
+    text = unescaped(from_u16(re.sub(r"<[^>]{1,500}>", " ", to_u16(styled(v)))))
     text = trim(_SPACES.sub(" ", _blank_controls(text)))
     return "" if private_text(text) else u16_slice(text, maximum)
 
@@ -548,7 +641,7 @@ _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9:.+-]+Z?)?")
 def dv_text(value, size):
     if not isinstance(value, str) or length(value) > 4096:
         raise Fail("schema")
-    text = re.sub(r"<[^>]+>", " ", value)
+    text = unescaped(re.sub(r"<[^>]+>", " ", styled(value)))
     text = "".join(" " if c in "<>" or unicodedata.category(c) in ("Cc", "Cf") else c for c in text)
     text = trim(_SPACES.sub(" ", text))
     if not text or private_text(text):
@@ -633,6 +726,10 @@ def dv_result(item):
     return record
 
 
+# Dataverse reads the query as search syntax: in a pasted title, "impact:" would name a field.
+_SYNTAX = re.compile(r"[+!(){}\[\]^~*?:\\/<>=]|&&|\|\||(?<!\S)-+|(?<!\S)(?:AND|OR|NOT)(?!\S)")
+
+
 def dataverse(source, args, read, page):
     if source != "uva" or not isinstance(args, dict):
         raise Fail("invalid")
@@ -648,7 +745,10 @@ def dataverse(source, args, read, page):
                 or not has_word(query) or has_controls(query) or private_text(query)
                 or re.match(r"(?:doi:|10\.[0-9]{4,})", trim(query), I)):
             raise Fail("invalid")
-        request = "/api/search?" + form_encode([("q", trim(query)), ("type", "dataset"),
+        words = _SYNTAX.sub(" ", query if query.count('"') % 2 == 0 else query.replace('"', " "))
+        words = " ".join(w for w in words.split() if has_word(w))
+        check(words, "invalid")
+        request = "/api/search?" + form_encode([("q", words), ("type", "dataset"),
                                                  ("fq", "publicationStatus:Published"), ("per_page", number_text(limit))])
     response = read(DV_ORIGIN + request)
     if get(response, "status") == "ERROR":
@@ -830,7 +930,13 @@ COMPACT = not DIRECTORY and "--antigravity-tool-aliases" in sys.argv[1:]
 PREFIX = "university" if DIRECTORY else "repo" if COMPACT else META["name"][11:].replace("-", "_")
 
 
+LANGUAGE = {"type": "string", "enum": list(LANGUAGES), "default": "en",
+            "description": "Language of messages: English, Arabic, Chinese, French, Russian or Spanish. "
+                           "Titles, names and identifiers stay as published. Independent of the search words."}
+
+
 def tool(name, title, description, properties, required, remote=True):
+    properties = dict(properties, language=LANGUAGE)
     return {"name": name, "title": title, "description": description,
             "inputSchema": {"type": "object", "additionalProperties": False, "properties": properties, "required": required},
             "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": remote}}
@@ -866,6 +972,8 @@ def valid(value, spec):
         return is_safe_integer(value) and spec["minimum"] <= value <= spec["maximum"]
     if not isinstance(value, str) or has_controls(value):
         return False
+    if "enum" in spec:
+        return value in spec["enum"]
     size = len(value) if spec is DIRECTORY_QUERY else length(value)
     if size < spec.get("minLength", 1) or size > spec.get("maxLength", 2):
         return False
@@ -954,6 +1062,7 @@ def call(t, args):
         raise Fail("invalid")
     if r.get("route") == "Directory only":
         raise Fail("directory")
+    language = args.get("language", DEFAULT_LANGUAGE)
     options = {"id": args["id"]} if "id" in args else {"query": trim(args["query"]), "limit": args.get("limit", 3)}
 
     def load(url):
@@ -965,10 +1074,11 @@ def call(t, args):
     coverage = ("Published dataset metadata" if route == "Dataverse" else
                 "DataCite DOI metadata for this repository" if route == "DataCite" else
                 "OpenAIRE Graph (CC BY), partial index" if route == "OpenAIRE" else "OpenAlex, partial index")
-    result = {"repository": r.get("name"), "source": r.get("id"), "provider": route, "coverage": coverage}
+    result = {"repository": r.get("name"), "source": r.get("id"), "provider": route, "coverage": say(coverage, language)}
     if "id" in options:
         result["record"] = records[0]
     else:
+        page["warnings"] = [say(warning, language) for warning in page["warnings"]]
         result.update(count=len(records), records=records, **page)
     return result
 
@@ -1011,12 +1121,16 @@ def dispatch(message):
         t = next((item for item in TOOLS if isinstance(name, str) and item["name"] == name), None)
         if not t:
             return err(-32602, "Unknown tool. Use tools/list.")
+        asked = get(params.get("arguments"), "language")
+        language = asked if isinstance(asked, str) and asked in LANGUAGES else DEFAULT_LANGUAGE
         try:
             output = call(t, params.get("arguments"))
+            if asked is not None:
+                output = dict(output, language=language, direction="rtl" if language == "ar" else "ltr")
             result = {"structuredContent": output, "content": [{"type": "text", "text": to_json(output)}]}
         except Exception as error:
             code = error.code if isinstance(error, Fail) else None
-            result = {"isError": True, "content": [{"type": "text", "text": FAILURE.get(code, FAILURE["schema"])}]}
+            result = {"isError": True, "content": [{"type": "text", "text": say(FAILURE.get(code, FAILURE["schema"]), language)}]}
     else:
         return err(-32601, "Unknown method.")
     return {"jsonrpc": "2.0", "id": mid, "result": result}
