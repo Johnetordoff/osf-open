@@ -1,5 +1,6 @@
 {
   "name": "finder-for-figshare",
+  "displayName": "Finder for Figshare",
   "version": "1.1.1",
   "description": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata.",
   "author": {
@@ -22,6 +23,10 @@
     "open datasets"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-figshare",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.figshare.com"

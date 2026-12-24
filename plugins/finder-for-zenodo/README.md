@@ -1,12 +1,10 @@
-<img src="assets/icon.png" width="72" alt="">
-
 # Finder for Zenodo
 
 *Compare and cite releases.*
 
 Discover public research outputs, inspect a specific deposit, distinguish version DOIs from concept DOIs, and compare two published releases. Export an APA-style, BibTeX or RIS reference from the available metadata.
 
-[Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+[Research plugin field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md) · [Installation and troubleshooting](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
 
 **Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
 
@@ -117,9 +115,9 @@ Other local MCP hosts may launch `python3` with the absolute path to [runtime.py
 
 ## About this tool
 
-Maintained independently by John Tordoff; not an official Zenodo or CERN product. It reads public Zenodo metadata without a repository account. No uploads, changes to deposits, private drafts or file downloads. Your AI client and provider may log activity. The [MIT software license](LICENSE) does not license source records.
+Maintained independently by John Tordoff; not an official Zenodo or CERN product. It reads public Zenodo metadata without a repository account. It sends public queries to zenodo.org and does not store searches in the local tool. No uploads, changes to deposits, private drafts or file downloads. Your AI client and provider may log activity. The [MIT software license](LICENSE) does not license source records.
 
-[All open-science plugins](../../docs/plugins/README.md)
+[All open-science plugins](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md)
 
 ---
 

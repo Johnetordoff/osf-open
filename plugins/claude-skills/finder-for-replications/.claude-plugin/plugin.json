@@ -1,5 +1,6 @@
 {
   "name": "finder-for-replications",
+  "displayName": "Finder for Replications",
   "version": "0.1.5",
   "description": "Find possible replications of a study and check whether one cites the original DOI. A citation alone does not show an independent replication.",
   "author": {
@@ -14,6 +15,10 @@
     "literature review"
   ],
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-replications",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.crossref.org"
