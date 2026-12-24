@@ -24,7 +24,7 @@ The tool searches LibraData, the university's own collection in its Dataverse, a
 
 Built: `uva_libradata_direct_search` and `uva_libradata_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens https://dataverse.lib.virginia.edu/robots.txt and notes what it says about `/api`, the address that the tool uses. If it closes `/api`, put the tool on hold until the library agrees. If not, run the live check once more with the present tool, and stop if the search answers with a check for robots too. A person then opens the public page once and compares the title. The project owner decides whether that completes the check.
+**Next step:** A person opens https://dataverse.lib.virginia.edu/robots.txt and notes what it says about `/api`, the address that the tool uses. If it closes `/api`, put the tool on hold and ask UVA Library, libra@virginia.edu. If not, run the live check once more with the present tool, and stop if the search answers with a check for robots too. A person then opens the public page once and compares the title. The project owner decides whether that completes the check.
 
 ## Live check
 
@@ -67,6 +67,7 @@ Most pages outside GitHub were read through search results only, because our tes
 - API terms: do not 'Use an unreasonable amount of bandwidth'. UVA 'reserves the right to decide what is unreasonable and may, at any time, restrict your access'. No number is given. ([official](https://library.virginia.edu/libra/datasets/libra-data-api-terms-of-use))
 - Community norms: makers of third-party apps must have their users agree to the API terms and to [Libra's general terms](https://library.virginia.edu/libra/terms-of-use), show both visibly, and state that they are not affiliated with UVA. The page says that it is not a binding contract. ([official](https://library.virginia.edu/libra/datasets/libra-data-community-norms))
 - We asked for this host's robots.txt on 23 December 2026. The site answered with a check for robots (HTTP 202), so we have not read it. Dataverse's sample file, which UVA Library also keeps in its public guides repository, lets crawlers read dataset pages, closes nearly everything else, including the search and record API, and asks for a 20-second delay. Whether UVA uses that sample is unknown. We used the API all the same, because the library offers it to other people's apps, under the terms above. ([usual for this software, not confirmed here](https://github.com/IQSS/dataverse/blob/897aec68f684852a720cd0fe98ae8c999f3d7cb9/doc/sphinx-guides/source/_static/util/robots.txt))
+- Questions about LibraData go to libra@virginia.edu. ([official](https://library.virginia.edu/libra))
 
 ## Still open
 

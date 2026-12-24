@@ -114,7 +114,7 @@ Each of these tools found a known record on the live site and read it by its ID.
 
 Two more pages to open, which our program could not read:
 
-- **Virginia (171):** https://dataverse.lib.virginia.edu/robots.txt, the site's rules for programs. Note what it says about `/api`, the address that the tool uses. If it closes that address, the tool has to stop until the library agrees.
+- **Virginia (171):** https://dataverse.lib.virginia.edu/robots.txt, the site's rules for programs. Note what it says about `/api`, the address that the tool uses. If it closes that address, the tool has to stop until the library agrees (libra@virginia.edu).
 - **UMass Lowell (138):** https://uml.dspacedirect.org. Note whether the site still runs. Our three tries got no connection.
 
 ## Tests
