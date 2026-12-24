@@ -67,5 +67,61 @@
       "title": "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School",
       "url": "https://escholarship.org/uc/item/9g6346d8"
     }
+  },
+  {
+    "campus": "108",
+    "school": "UC San Francisco",
+    "repository": "eScholarship, UC San Francisco",
+    "finder": "ucsf_escholarship",
+    "fingerprint": "dc32dafe9514b419",
+    "commit": "4fe164892c16b4b34309fe0fb66826f4c631efff",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T00:29:18Z",
+    "finished_utc": "2026-12-24T00:31:30Z",
+    "stopped": "landing page not opened: eScholarship refused such a page to the check with HTTP 403 on 23 December 2026.",
+    "requests": [
+      {
+        "utc": "2026-12-24T00:29:18Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsf%22%29%7Bitems%28first%3A10%2Ctags%3A%5B%22keyword%3Asocial+determinants+of+health%22%2C%22keyword%3Anursing+students%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 10883
+      },
+      {
+        "utc": "2026-12-24T00:30:20Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bitem%28id%3A%22ark%3A%2F13030%2Fqt9g6346d8%22%29%7Bid+status+title+published+authors%28first%3A30%29%7Btotal+nodes%7Bname%7D%7D+units%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+parents%7Bid+%7D%7D%7D%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 241
+      },
+      {
+        "utc": "2026-12-24T00:31:22Z",
+        "host": "escholarship.org",
+        "method": "GET",
+        "url": "https://escholarship.org/graphql?query=%7Bunit%28id%3A%22ucsf%22%29%7Bitems%28first%3A2%2Ctags%3A%5B%22keyword%3Asocial+determinants+of+health%22%2C%22keyword%3Anursing+students%22%5D%29%7Btotal+nodes%7Bid+status+title+published+authors%28first%3A5%29%7Btotal+nodes%7Bname%7D%7D%7D%7D%7D%7D",
+        "status": 200,
+        "type": "application/json",
+        "ms": 8632
+      }
+    ],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": true,
+      "search_and_lookup_match": true,
+      "pagination_pass": true,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "reported_total": 2,
+    "sample": {
+      "id": "9g6346d8",
+      "title": "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School",
+      "url": "https://escholarship.org/uc/item/9g6346d8"
+    }
   }
 ]
