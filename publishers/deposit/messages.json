@@ -1,0 +1,965 @@
+{
+"note": "Software translations. Not yet reviewed by native speakers. Never translate titles, names, identifiers, licenses or file names.",
+"languages": [
+"en",
+"es",
+"fr",
+"ar",
+"ru",
+"zh-hans"
+],
+"text": {
+"heading": [
+"Deposit sheet",
+"Hoja de depósito",
+"Fiche de dépôt",
+"بطاقة الإيداع",
+"Лист для размещения",
+"存缴信息表"
+],
+"nothing_sent": [
+"Nothing has been sent. This page stays on your device.",
+"No se ha enviado nada. Esta página permanece en tu dispositivo.",
+"Rien n’a été envoyé. Cette page reste sur votre appareil.",
+"لم يُرسل أي شيء. تبقى هذه الصفحة على جهازك.",
+"Ничего не отправлено. Эта страница остаётся на вашем устройстве.",
+"尚未发送任何内容。此页面仅保存在您的设备上。"
+],
+"class_api": [
+"Deposit through an authenticated API is documented for this platform.",
+"Esta plataforma documenta el depósito mediante una API con autenticación.",
+"Cette plateforme documente le dépôt par une API authentifiée.",
+"توثّق هذه المنصة الإيداع عبر واجهة برمجية تتطلب المصادقة.",
+"Для этой платформы описано размещение через API с авторизацией.",
+"该平台提供了通过需身份验证的 API 存缴的文档。"
+],
+"class_mediated": [
+"The institution receives, reviews or uploads the work.",
+"La institución recibe, revisa o sube el trabajo.",
+"L’établissement reçoit, vérifie ou met en ligne le travail.",
+"تتسلّم المؤسسة العمل أو تراجعه أو ترفعه.",
+"Учреждение принимает, проверяет или загружает работу.",
+"由机构接收、审核或上传作品。"
+],
+"class_manual": [
+"Authors deposit on the repository’s own website.",
+"Los autores depositan en el sitio web del repositorio.",
+"Les auteurs déposent sur le site du dépôt.",
+"يودع المؤلفون أعمالهم في موقع المستودع نفسه.",
+"Авторы размещают работы на сайте репозитория.",
+"作者在存储库网站上自行存缴。"
+],
+"class_unverified": [
+"No deposit route has been confirmed. Ask the institution first.",
+"No se ha confirmado ninguna vía de depósito. Consulta primero a la institución.",
+"Aucune voie de dépôt n’a été confirmée. Renseignez-vous d’abord auprès de l’établissement.",
+"لم يُؤكَّد أي مسار للإيداع. اسأل المؤسسة أولاً.",
+"Способ размещения не подтверждён. Сначала обратитесь в учреждение.",
+"尚未确认存缴途径。请先咨询该机构。"
+],
+"steps": [
+"What to do",
+"Qué hacer",
+"Que faire",
+"الخطوات",
+"Что делать",
+"操作步骤"
+],
+"step_open": [
+"Open the repository’s own page and check who may deposit, the terms and any fees.",
+"Abre la página del repositorio y comprueba quién puede depositar, las condiciones y las tarifas.",
+"Ouvrez la page du dépôt et vérifiez qui peut déposer, les conditions et les frais éventuels.",
+"افتح صفحة المستودع وتحقق من المسموح لهم بالإيداع والشروط وأي رسوم.",
+"Откройте страницу репозитория и проверьте, кто может размещать работы, условия и возможную плату.",
+"打开存储库页面，核对存缴资格、条款和费用。"
+],
+"step_copy": [
+"Copy the details below into the repository’s form, or send them the way it asks.",
+"Copia los datos siguientes en el formulario del repositorio o envíalos como indique.",
+"Copiez les informations ci-dessous dans le formulaire du dépôt ou transmettez-les comme il le demande.",
+"انسخ التفاصيل أدناه في نموذج المستودع أو أرسلها بالطريقة التي يطلبها.",
+"Скопируйте сведения ниже в форму репозитория или отправьте их указанным им способом.",
+"将以下信息填入存储库表单，或按其要求的方式提交。"
+],
+"step_files": [
+"Upload only the listed files. Compare their checksums if the repository shows them.",
+"Sube solo los archivos indicados. Compara las sumas de verificación si el repositorio las muestra.",
+"Déposez uniquement les fichiers indiqués. Comparez les sommes de contrôle si le dépôt les affiche.",
+"ارفع الملفات المذكورة فقط، وقارن المجاميع الاختبارية إذا عرضها المستودع.",
+"Загрузите только перечисленные файлы. Сравните контрольные суммы, если репозиторий их показывает.",
+"仅上传所列文件。如存储库显示校验和，请进行比对。"
+],
+"step_keep": [
+"Keep this folder with your own copy of the files.",
+"Guarda esta carpeta junto con tu copia de los archivos.",
+"Conservez ce dossier avec votre propre copie des fichiers.",
+"احتفظ بهذا المجلد مع نسختك من الملفات.",
+"Храните эту папку вместе со своей копией файлов.",
+"请将此文件夹与您自己的文件副本一并保存。"
+],
+"guide": [
+"Deposit guidance",
+"Guía de depósito",
+"Guide de dépôt",
+"إرشادات الإيداع",
+"Инструкция по размещению",
+"存缴指南"
+],
+"checked": [
+"Checked",
+"Comprobado",
+"Vérifié le",
+"تاريخ التحقق",
+"Проверено",
+"核查日期"
+],
+"details": [
+"Details to enter",
+"Datos que introducir",
+"Informations à saisir",
+"التفاصيل المطلوب إدخالها",
+"Сведения для ввода",
+"填写信息"
+],
+"files": [
+"Files",
+"Archivos",
+"Fichiers",
+"الملفات",
+"Файлы",
+"文件"
+],
+"still_open": [
+"Still to complete",
+"Pendiente",
+"À compléter",
+"ما يلزم إكماله",
+"Осталось заполнить",
+"待完成"
+],
+"not_reviewed": [
+"The page text was translated by software and has not been checked by a native speaker.",
+"El texto de la página se tradujo con software y no lo ha revisado un hablante nativo.",
+"Le texte de la page a été traduit par un logiciel et n’a pas été relu par un locuteur natif.",
+"تُرجم نص الصفحة آليًا ولم يراجعه متحدث أصلي.",
+"Текст страницы переведён программой и не проверен носителем языка.",
+"页面文字由软件翻译，未经母语人士审校。"
+],
+"f_title": [
+"Title",
+"Título",
+"Titre",
+"العنوان",
+"Название",
+"标题"
+],
+"f_creators": [
+"Authors",
+"Autores",
+"Auteurs",
+"المؤلفون",
+"Авторы",
+"作者"
+],
+"f_description": [
+"Description",
+"Descripción",
+"Description",
+"الوصف",
+"Описание",
+"描述"
+],
+"f_kind": [
+"Type of work",
+"Tipo de trabajo",
+"Type de travail",
+"نوع العمل",
+"Тип работы",
+"作品类型"
+],
+"f_keywords": [
+"Keywords",
+"Palabras clave",
+"Mots-clés",
+"الكلمات المفتاحية",
+"Ключевые слова",
+"关键词"
+],
+"f_subjects": [
+"Subjects",
+"Materias",
+"Sujets",
+"الموضوعات",
+"Предметные области",
+"学科"
+],
+"f_license": [
+"License",
+"Licencia",
+"Licence",
+"الترخيص",
+"Лицензия",
+"许可协议"
+],
+"f_visibility": [
+"Access",
+"Acceso",
+"Accès",
+"إتاحة الوصول",
+"Доступ",
+"访问权限"
+],
+"f_embargo_until": [
+"Embargo ends",
+"Fin del embargo",
+"Fin de l’embargo",
+"نهاية الحظر",
+"Окончание эмбарго",
+"限制期截止"
+],
+"f_publication_date": [
+"Publication date",
+"Fecha de publicación",
+"Date de publication",
+"تاريخ النشر",
+"Дата публикации",
+"出版日期"
+],
+"f_contact": [
+"Contact",
+"Contacto",
+"Contact",
+"جهة الاتصال",
+"Контакт",
+"联系人"
+],
+"f_related": [
+"Related DOIs",
+"DOI relacionados",
+"DOI associés",
+"معرّفات DOI ذات صلة",
+"Связанные DOI",
+"相关 DOI"
+],
+"f_size": [
+"Size in bytes",
+"Tamaño en bytes",
+"Taille en octets",
+"الحجم بالبايت",
+"Размер в байтах",
+"大小（字节）"
+],
+"missing": [
+"Missing: {field}",
+"Falta: {field}",
+"Manquant : {field}",
+"ناقص: {field}",
+"Не заполнено: {field}",
+"缺少：{field}"
+],
+"invalid": [
+"Check this value: {field}",
+"Comprueba este valor: {field}",
+"Vérifiez cette valeur : {field}",
+"تحقق من هذه القيمة: {field}",
+"Проверьте значение: {field}",
+"请检查此值：{field}"
+],
+"license_unknown": [
+"Use a listed license identifier, for example CC-BY-4.0.",
+"Usa un identificador de licencia de la lista, por ejemplo CC-BY-4.0.",
+"Utilisez un identifiant de licence de la liste, par exemple CC-BY-4.0.",
+"استخدم معرّف ترخيص من القائمة، مثل CC-BY-4.0.",
+"Укажите идентификатор лицензии из списка, например CC-BY-4.0.",
+"请使用列表中的许可标识，例如 CC-BY-4.0。"
+],
+"embargo_date": [
+"The embargo must end on a future date.",
+"El embargo debe terminar en una fecha futura.",
+"L’embargo doit se terminer à une date future.",
+"يجب أن ينتهي الحظر في تاريخ لاحق.",
+"Эмбарго должно заканчиваться в будущем.",
+"限制期截止日期必须在将来。"
+],
+"embargo_unused": [
+"An embargo date needs embargoed access.",
+"Una fecha de embargo requiere acceso con embargo.",
+"Une date d’embargo exige un accès sous embargo.",
+"يتطلب تاريخ الحظر اختيار الوصول المحظور مؤقتًا.",
+"Для даты эмбарго выберите доступ с эмбарго.",
+"设置限制期日期需选择限制期访问。"
+],
+"orcid": [
+"This ORCID iD is not valid: {field}",
+"Este ORCID iD no es válido: {field}",
+"Cet identifiant ORCID n’est pas valide : {field}",
+"معرّف ORCID هذا غير صالح: {field}",
+"Неверный идентификатор ORCID: {field}",
+"此 ORCID iD 无效：{field}"
+],
+"related_doi": [
+"List related works as bare DOIs, starting with 10.",
+"Indica los trabajos relacionados como DOI, empezando por 10.",
+"Indiquez les travaux associés sous forme de DOI commençant par 10.",
+"أدرج الأعمال ذات الصلة كمعرّفات DOI تبدأ بالرقم 10.",
+"Укажите связанные работы как DOI, начиная с 10.",
+"请以 10. 开头的 DOI 列出相关作品。"
+],
+"confirm_rights": [
+"Confirm that you hold the rights to deposit this work.",
+"Confirma que tienes los derechos para depositar este trabajo.",
+"Confirmez que vous avez le droit de déposer ce travail.",
+"أكّد أن لديك حق إيداع هذا العمل.",
+"Подтвердите, что у вас есть права на размещение работы.",
+"请确认您有权存缴此作品。"
+],
+"confirm_contributors": [
+"Confirm that every contributor agreed.",
+"Confirma que todas las personas participantes están de acuerdo.",
+"Confirmez que tous les contributeurs ont donné leur accord.",
+"أكّد موافقة جميع المساهمين.",
+"Подтвердите согласие всех участников.",
+"请确认所有贡献者均已同意。"
+],
+"confirm_destination": [
+"Confirm that this is the right repository and that you may deposit there.",
+"Confirma que este es el repositorio correcto y que puedes depositar en él.",
+"Confirmez qu’il s’agit du bon dépôt et que vous pouvez y déposer.",
+"أكّد أن هذا هو المستودع الصحيح وأنه يحق لك الإيداع فيه.",
+"Подтвердите, что это нужный репозиторий и вы вправе размещать в нём работы.",
+"请确认存储库无误且您有资格存缴。"
+],
+"confirm_sensitive": [
+"Confirm that the files hold no personal or confidential data.",
+"Confirma que los archivos no contienen datos personales ni confidenciales.",
+"Confirmez que les fichiers ne contiennent aucune donnée personnelle ou confidentielle.",
+"أكّد أن الملفات لا تحتوي على بيانات شخصية أو سرية.",
+"Подтвердите, что в файлах нет личных или конфиденциальных данных.",
+"请确认文件不含个人或保密数据。"
+],
+"confirm_fees": [
+"Confirm that you checked for fees.",
+"Confirma que has comprobado si hay tarifas.",
+"Confirmez que vous avez vérifié les frais éventuels.",
+"أكّد أنك تحققت من الرسوم.",
+"Подтвердите, что проверили наличие платы.",
+"请确认您已核实费用。"
+],
+"file_characters": [
+"Dataverse does not accept this file name: {field}",
+"Dataverse no acepta este nombre de archivo: {field}",
+"Dataverse n’accepte pas ce nom de fichier : {field}",
+"لا يقبل Dataverse اسم الملف هذا: {field}",
+"Dataverse не принимает такое имя файла: {field}",
+"Dataverse 不接受此文件名：{field}"
+],
+"dataverse_archive": [
+"Dataverse may unpack this archive, so its checksum would change. Upload the contents instead: {field}",
+"Dataverse puede descomprimir este archivo y cambiaría su suma de verificación. Sube su contenido: {field}",
+"Dataverse peut décompresser cette archive, ce qui changerait sa somme de contrôle. Déposez plutôt son contenu : {field}",
+"قد يفك Dataverse ضغط هذا الأرشيف فيتغير مجموعه الاختباري. ارفع محتوياته بدلاً منه: {field}",
+"Dataverse может распаковать этот архив, и контрольная сумма изменится. Загрузите его содержимое: {field}",
+"Dataverse 可能会解压此压缩包，导致校验和改变。请改为上传其中的文件：{field}"
+],
+"dataverse_subject": [
+"Use the subject terms on the Dataverse list.",
+"Usa las materias de la lista de Dataverse.",
+"Utilisez les sujets de la liste Dataverse.",
+"استخدم الموضوعات الواردة في قائمة Dataverse.",
+"Используйте предметные области из списка Dataverse.",
+"请使用 Dataverse 列表中的学科。"
+],
+"restricted_unsupported": [
+"This route cannot restrict files. Use the repository’s website.",
+"Esta vía no permite restringir archivos. Usa el sitio web del repositorio.",
+"Cette voie ne permet pas de restreindre les fichiers. Utilisez le site du dépôt.",
+"لا يتيح هذا المسار تقييد الملفات. استخدم موقع المستودع.",
+"Этот способ не позволяет ограничить доступ к файлам. Используйте сайт репозитория.",
+"此途径无法限制文件访问，请使用存储库网站。"
+],
+"dryad_license": [
+"Dryad publishes data under CC0-1.0 only.",
+"Dryad solo publica datos con CC0-1.0.",
+"Dryad publie les données uniquement sous CC0-1.0.",
+"ينشر Dryad البيانات بموجب CC0-1.0 فقط.",
+"Dryad публикует данные только по CC0-1.0.",
+"Dryad 仅以 CC0-1.0 发布数据。"
+],
+"dryad_visibility": [
+"Dryad data must be public. Use its website for a peer review hold.",
+"Los datos en Dryad deben ser públicos. Usa su sitio web para retenerlos durante la revisión por pares.",
+"Les données Dryad doivent être publiques. Utilisez son site pour les retenir pendant l’évaluation par les pairs.",
+"يجب أن تكون بيانات Dryad عامة. استخدم موقعه لتعليقها أثناء مراجعة الأقران.",
+"Данные в Dryad должны быть открытыми. Для задержки на время рецензирования используйте сайт.",
+"Dryad 数据必须公开。如需同行评审期间保留，请使用其网站。"
+],
+"dryad_kind": [
+"Dryad accepts datasets only.",
+"Dryad solo acepta conjuntos de datos.",
+"Dryad n’accepte que des jeux de données.",
+"يقبل Dryad مجموعات البيانات فقط.",
+"Dryad принимает только наборы данных.",
+"Dryad 仅接受数据集。"
+],
+"dryad_keywords": [
+"Dryad needs at least three keywords.",
+"Dryad necesita al menos tres palabras clave.",
+"Dryad demande au moins trois mots-clés.",
+"يحتاج Dryad إلى ثلاث كلمات مفتاحية على الأقل.",
+"Для Dryad нужно не менее трёх ключевых слов.",
+"Dryad 至少需要三个关键词。"
+],
+"dryad_author": [
+"Dryad needs a given name, email, affiliation and ORCID iD for {field}.",
+"Dryad necesita nombre, correo, afiliación y ORCID iD de {field}.",
+"Dryad demande le prénom, l’adresse e-mail, l’affiliation et l’ORCID de {field}.",
+"يحتاج Dryad إلى الاسم الأول والبريد والانتساب ومعرّف ORCID لـ {field}.",
+"Для Dryad нужны имя, почта, организация и ORCID: {field}.",
+"Dryad 需要 {field} 的名字、邮箱、单位和 ORCID iD。"
+],
+"token_invalid": [
+"The access token is not in a usable form. Nothing was sent.",
+"El token de acceso no tiene un formato válido. No se envió nada.",
+"Le jeton d’accès n’a pas un format valable. Rien n’a été envoyé.",
+"رمز الوصول ليس بصيغة صالحة. لم يُرسل أي شيء.",
+"Токен доступа имеет неверный формат. Ничего не отправлено.",
+"访问令牌格式无效。未发送任何内容。"
+],
+"origin_invalid": [
+"The repository address is not allowed. Nothing was sent.",
+"La dirección del repositorio no está permitida. No se envió nada.",
+"L’adresse du dépôt n’est pas autorisée. Rien n’a été envoyé.",
+"عنوان المستودع غير مسموح به. لم يُرسل أي شيء.",
+"Адрес репозитория не разрешён. Ничего не отправлено.",
+"不允许使用该存储库地址。未发送任何内容。"
+],
+"url_refused": [
+"The repository pointed to an address outside its own site, so the step stopped.",
+"El repositorio remitió a una dirección ajena a su sitio y el paso se detuvo.",
+"Le dépôt a renvoyé vers une adresse extérieure à son site ; l’étape a été arrêtée.",
+"أحال المستودع إلى عنوان خارج موقعه، فتوقفت الخطوة.",
+"Репозиторий указал адрес вне своего сайта, поэтому шаг остановлен.",
+"存储库指向了其站点以外的地址，该步骤已停止。"
+],
+"rate_limited": [
+"The repository asked for a pause. Wait at least {seconds} seconds before trying again.",
+"El repositorio pidió una pausa. Espera al menos {seconds} segundos antes de reintentar.",
+"Le dépôt demande une pause. Attendez au moins {seconds} secondes avant de réessayer.",
+"طلب المستودع التوقف مؤقتًا. انتظر {seconds} ثانية على الأقل قبل المحاولة مجددًا.",
+"Репозиторий просит паузу. Подождите не менее {seconds} с перед новой попыткой.",
+"存储库要求暂停。请至少等待 {seconds} 秒后再试。"
+],
+"not_authorized": [
+"The repository did not accept this account or its permissions ({status}).",
+"El repositorio no aceptó esta cuenta o sus permisos ({status}).",
+"Le dépôt n’a pas accepté ce compte ou ses autorisations ({status}).",
+"لم يقبل المستودع هذا الحساب أو أذوناته ({status}).",
+"Репозиторий не принял эту учётную запись или её права ({status}).",
+"存储库未接受此账户或其权限（{status}）。"
+],
+"provider_refused": [
+"The repository refused the request ({status}). That step did not happen.",
+"El repositorio rechazó la solicitud ({status}). Ese paso no se realizó.",
+"Le dépôt a refusé la requête ({status}). Cette étape n’a pas eu lieu.",
+"رفض المستودع الطلب ({status}). لم تُنفَّذ تلك الخطوة.",
+"Репозиторий отклонил запрос ({status}). Шаг не выполнен.",
+"存储库拒绝了请求（{status}）。该步骤未执行。"
+],
+"provider_failed": [
+"The repository had an error ({status}).",
+"El repositorio tuvo un error ({status}).",
+"Le dépôt a rencontré une erreur ({status}).",
+"حدث خطأ في المستودع ({status}).",
+"Ошибка на стороне репозитория ({status}).",
+"存储库发生错误（{status}）。"
+],
+"connection_failed": [
+"The connection to the repository failed.",
+"Falló la conexión con el repositorio.",
+"La connexion au dépôt a échoué.",
+"تعذّر الاتصال بالمستودع.",
+"Не удалось подключиться к репозиторию.",
+"与存储库的连接失败。"
+],
+"reply_too_large": [
+"The repository sent a reply that is too large to check.",
+"La respuesta del repositorio es demasiado grande para comprobarla.",
+"La réponse du dépôt est trop volumineuse pour être vérifiée.",
+"ردّ المستودع أكبر من أن يمكن التحقق منه.",
+"Ответ репозитория слишком велик для проверки.",
+"存储库的响应过大，无法核对。"
+],
+"unexpected_status": [
+"The repository sent an unexpected reply ({status}).",
+"El repositorio envió una respuesta inesperada ({status}).",
+"Le dépôt a envoyé une réponse inattendue ({status}).",
+"أرسل المستودع ردًا غير متوقع ({status}).",
+"Неожиданный ответ репозитория ({status}).",
+"存储库返回了意外响应（{status}）。"
+],
+"reply_invalid": [
+"The repository sent a reply that could not be read.",
+"No se pudo leer la respuesta del repositorio.",
+"La réponse du dépôt n’a pas pu être lue.",
+"تعذّرت قراءة ردّ المستودع.",
+"Не удалось прочитать ответ репозитория.",
+"无法读取存储库的响应。"
+],
+"uncertain": [
+"This write may have reached the repository. Do not repeat it. Run reconcile, then resume or status.",
+"Es posible que el cambio haya llegado al repositorio. No lo repitas. Ejecuta reconcile y después resume o status.",
+"Cette écriture a pu atteindre le dépôt. Ne la répétez pas. Lancez reconcile, puis resume ou status.",
+"ربما وصلت هذه العملية إلى المستودع. لا تكررها. شغّل reconcile ثم resume أو status.",
+"Запись могла дойти до репозитория. Не повторяйте её. Запустите reconcile, затем resume или status.",
+"此写入可能已到达存储库。请勿重复。请先运行 reconcile，再运行 resume 或 status。"
+],
+"packet_too_large": [
+"The packet file is too large.",
+"El archivo de datos es demasiado grande.",
+"Le fichier de métadonnées est trop volumineux.",
+"ملف البيانات كبير جدًا.",
+"Файл сведений слишком большой.",
+"信息文件过大。"
+],
+"packet_unreadable": [
+"The packet file is not valid JSON.",
+"El archivo de datos no es JSON válido.",
+"Le fichier de métadonnées n’est pas un JSON valide.",
+"ملف البيانات ليس بصيغة JSON صالحة.",
+"Файл сведений не является корректным JSON.",
+"信息文件不是有效的 JSON。"
+],
+"packet_format": [
+"Use a file in the osf-publisher/packet-v1 format.",
+"Usa un archivo con formato osf-publisher/packet-v1.",
+"Utilisez un fichier au format osf-publisher/packet-v1.",
+"استخدم ملفًا بصيغة osf-publisher/packet-v1.",
+"Используйте файл формата osf-publisher/packet-v1.",
+"请使用 osf-publisher/packet-v1 格式的文件。"
+],
+"packet_unknown_field": [
+"The packet has a field that is not allowed. Never add tokens or passwords.",
+"El archivo tiene un campo no permitido. Nunca añadas tokens ni contraseñas.",
+"Le fichier contient un champ non autorisé. N’ajoutez jamais de jeton ni de mot de passe.",
+"يحتوي الملف على حقل غير مسموح به. لا تضف رموزًا أو كلمات مرور أبدًا.",
+"В файле есть недопустимое поле. Никогда не добавляйте токены или пароли.",
+"文件包含不允许的字段。切勿添加令牌或密码。"
+],
+"too_many_files": [
+"Choose at most {limit} files.",
+"Elige como máximo {limit} archivos.",
+"Choisissez au plus {limit} fichiers.",
+"اختر {limit} ملف على الأكثر.",
+"Выберите не более {limit} файлов.",
+"最多选择 {limit} 个文件。"
+],
+"file_name": [
+"A file name has characters that cannot be sent safely.",
+"Un nombre de archivo tiene caracteres que no se pueden enviar con seguridad.",
+"Un nom de fichier contient des caractères qui ne peuvent pas être envoyés sans risque.",
+"يحتوي اسم ملف على رموز لا يمكن إرسالها بأمان.",
+"Имя файла содержит недопустимые символы.",
+"文件名包含无法安全发送的字符。"
+],
+"file_private": [
+"This file usually holds sign-in details, so it was refused: {name}",
+"Este archivo suele contener datos de acceso y se rechazó: {name}",
+"Ce fichier contient en général des identifiants ; il a été refusé : {name}",
+"يحتوي هذا الملف عادةً على بيانات دخول، لذلك رُفض: {name}",
+"Такой файл обычно содержит данные для входа, поэтому он отклонён: {name}",
+"此类文件通常含有登录信息，已拒绝：{name}"
+],
+"file_duplicate": [
+"Two files share this name: {name}",
+"Dos archivos tienen este nombre: {name}",
+"Deux fichiers portent ce nom : {name}",
+"يوجد ملفان بهذا الاسم: {name}",
+"Два файла имеют одно имя: {name}",
+"有两个文件同名：{name}"
+],
+"file_size": [
+"This file is empty or too large: {name}",
+"Este archivo está vacío o es demasiado grande: {name}",
+"Ce fichier est vide ou trop volumineux : {name}",
+"هذا الملف فارغ أو كبير جدًا: {name}",
+"Файл пуст или слишком велик: {name}",
+"此文件为空或过大：{name}"
+],
+"file_unreadable": [
+"This file cannot be read, or it is a link or folder: {name}",
+"No se puede leer este archivo, o es un enlace o una carpeta: {name}",
+"Ce fichier est illisible, ou c’est un lien ou un dossier : {name}",
+"تتعذّر قراءة هذا الملف، أو أنه رابط أو مجلد: {name}",
+"Файл не читается либо это ссылка или папка: {name}",
+"无法读取此文件，或其为链接或文件夹：{name}"
+],
+"file_changed": [
+"A file changed while it was being sent.",
+"Un archivo cambió mientras se enviaba.",
+"Un fichier a changé pendant l’envoi.",
+"تغيّر ملف أثناء إرساله.",
+"Файл изменился во время отправки.",
+"文件在发送过程中发生了变化。"
+],
+"draft_id_invalid": [
+"That is not a valid draft number for this repository.",
+"Ese no es un número de borrador válido para este repositorio.",
+"Ce n’est pas un numéro de brouillon valable pour ce dépôt.",
+"هذا ليس رقم مسودة صالحًا لهذا المستودع.",
+"Неверный номер черновика для этого репозитория.",
+"该草稿编号对此存储库无效。"
+],
+"license_unavailable": [
+"This repository does not offer that license to your account. Nothing was created.",
+"Este repositorio no ofrece esa licencia a tu cuenta. No se creó nada.",
+"Ce dépôt ne propose pas cette licence à votre compte. Rien n’a été créé.",
+"لا يتيح هذا المستودع ذلك الترخيص لحسابك. لم يُنشأ أي شيء.",
+"Репозиторий не предлагает эту лицензию вашей учётной записи. Ничего не создано.",
+"该存储库未向您的账户提供此许可。未创建任何内容。"
+],
+"community_missing": [
+"Add the community identifier to send this for review.",
+"Añade el identificador de la comunidad para enviarlo a revisión.",
+"Ajoutez l’identifiant de la communauté pour l’envoyer en relecture.",
+"أضف معرّف المجتمع لإرسال هذا للمراجعة.",
+"Добавьте идентификатор сообщества, чтобы отправить на проверку.",
+"请添加社区标识以提交审核。"
+],
+"receipt_locked": [
+"Another run may be using this receipt. If none is, remove {name} and try again.",
+"Otra ejecución puede estar usando este recibo. Si no es así, elimina {name} y reintenta.",
+"Une autre exécution utilise peut-être ce reçu. Sinon, supprimez {name} et réessayez.",
+"قد يكون هذا الإيصال قيد الاستخدام. إن لم يكن كذلك فاحذف {name} وحاول مجددًا.",
+"Возможно, эту квитанцию использует другой запуск. Если нет, удалите {name} и повторите.",
+"可能有其他进程正在使用此回执。若没有，请删除 {name} 后重试。"
+],
+"receipt_unwritable": [
+"The receipt cannot be saved there.",
+"No se puede guardar el recibo en esa ubicación.",
+"Le reçu ne peut pas être enregistré à cet endroit.",
+"لا يمكن حفظ الإيصال في ذلك الموقع.",
+"Не удаётся сохранить квитанцию в этом месте.",
+"无法在该位置保存回执。"
+],
+"receipt_unreadable": [
+"The receipt file cannot be read.",
+"No se puede leer el recibo.",
+"Le reçu est illisible.",
+"تتعذّر قراءة ملف الإيصال.",
+"Не удаётся прочитать квитанцию.",
+"无法读取回执文件。"
+],
+"receipt_missing": [
+"There is no receipt here. Start with a draft.",
+"No hay ningún recibo aquí. Empieza con un borrador.",
+"Aucun reçu ici. Commencez par un brouillon.",
+"لا يوجد إيصال هنا. ابدأ بمسودة.",
+"Квитанции нет. Начните с черновика.",
+"此处没有回执。请先创建草稿。"
+],
+"receipt_other": [
+"This receipt belongs to different details, files or destination.",
+"Este recibo corresponde a otros datos, archivos o destino.",
+"Ce reçu correspond à d’autres informations, fichiers ou destination.",
+"يخص هذا الإيصال تفاصيل أو ملفات أو وجهة مختلفة.",
+"Квитанция относится к другим сведениям, файлам или месту размещения.",
+"此回执对应不同的信息、文件或目标。"
+],
+"receipt_in_use": [
+"This step does not fit the receipt’s current state: {state}",
+"Este paso no corresponde al estado actual del recibo: {state}",
+"Cette étape ne correspond pas à l’état actuel du reçu : {state}",
+"لا تناسب هذه الخطوة الحالة الحالية للإيصال: {state}",
+"Шаг не соответствует текущему состоянию квитанции: {state}",
+"该步骤与回执当前状态不符：{state}"
+],
+"approval_mismatch": [
+"The approval code does not match these exact details. Nothing was sent.",
+"El código de aprobación no coincide con estos datos exactos. No se envió nada.",
+"Le code d’approbation ne correspond pas à ces informations exactes. Rien n’a été envoyé.",
+"لا يطابق رمز الموافقة هذه التفاصيل بعينها. لم يُرسل أي شيء.",
+"Код подтверждения не соответствует этим сведениям. Ничего не отправлено.",
+"批准码与这些具体信息不符。未发送任何内容。"
+],
+"draft_id_needed": [
+"Find the draft at the repository and give its number.",
+"Busca el borrador en el repositorio e indica su número.",
+"Trouvez le brouillon dans le dépôt et indiquez son numéro.",
+"ابحث عن المسودة في المستودع وأدخل رقمها.",
+"Найдите черновик в репозитории и укажите его номер.",
+"请在存储库中找到草稿并提供其编号。"
+],
+"draft_id_other": [
+"The receipt names a different draft.",
+"El recibo indica otro borrador.",
+"Le reçu désigne un autre brouillon.",
+"يشير الإيصال إلى مسودة مختلفة.",
+"В квитанции указан другой черновик.",
+"回执中记录的是另一份草稿。"
+],
+"draft_other": [
+"That record is not this private draft. Nothing was changed.",
+"Ese registro no es este borrador privado. No se cambió nada.",
+"Cette notice n’est pas ce brouillon privé. Rien n’a été modifié.",
+"ذلك السجل ليس هذه المسودة الخاصة. لم يتغير أي شيء.",
+"Эта запись не является данным черновиком. Ничего не изменено.",
+"该记录不是此私有草稿。未作任何更改。"
+],
+"draft_files_differ": [
+"The draft holds files that differ from yours. Check it at the repository.",
+"El borrador contiene archivos distintos de los tuyos. Compruébalo en el repositorio.",
+"Le brouillon contient des fichiers différents des vôtres. Vérifiez-le dans le dépôt.",
+"تحتوي المسودة على ملفات تختلف عن ملفاتك. تحقق منها في المستودع.",
+"Файлы в черновике отличаются от ваших. Проверьте его в репозитории.",
+"草稿中的文件与您的不同。请在存储库中核对。"
+],
+"action_unsupported": [
+"This repository does not support that step here.",
+"Este repositorio no admite ese paso aquí.",
+"Ce dépôt ne prend pas en charge cette étape ici.",
+"لا يدعم هذا المستودع تلك الخطوة هنا.",
+"Репозиторий не поддерживает этот шаг.",
+"此存储库不支持该步骤。"
+],
+"not_verified": [
+"The draft is not verified yet: {state}",
+"El borrador aún no está verificado: {state}",
+"Le brouillon n’est pas encore vérifié : {state}",
+"لم يُتحقق من المسودة بعد: {state}",
+"Черновик ещё не проверен: {state}",
+"草稿尚未核实：{state}"
+],
+"not_submitted": [
+"This draft has not been submitted.",
+"Este borrador no se ha enviado.",
+"Ce brouillon n’a pas été soumis.",
+"لم تُقدَّم هذه المسودة.",
+"Черновик не отправлен.",
+"此草稿尚未提交。"
+],
+"destination_unknown": [
+"That destination is not in the directory.",
+"Ese destino no está en el directorio.",
+"Cette destination ne figure pas dans l’annuaire.",
+"تلك الوجهة غير موجودة في الدليل.",
+"Этого места размещения нет в каталоге.",
+"目录中没有该目标。"
+],
+"no_adapter": [
+"This destination has no automated route. Use the deposit sheet.",
+"Este destino no tiene una vía automática. Usa la hoja de depósito.",
+"Cette destination n’a pas de voie automatisée. Utilisez la fiche de dépôt.",
+"لا يوجد مسار آلي لهذه الوجهة. استخدم بطاقة الإيداع.",
+"Для этого места нет автоматического способа. Используйте лист для размещения.",
+"该目标没有自动存缴途径。请使用存缴信息表。"
+],
+"no_sandbox": [
+"This platform offers no public test site.",
+"Esta plataforma no ofrece un sitio de pruebas público.",
+"Cette plateforme ne propose pas de site de test public.",
+"لا توفر هذه المنصة موقع اختبار عامًا.",
+"У платформы нет открытого тестового сайта.",
+"该平台没有公开的测试站点。"
+],
+"not_qualified": [
+"Live drafts at this repository are switched off until a test deposit has been reviewed. Use the deposit sheet or --sandbox.",
+"Los borradores reales en este repositorio están desactivados hasta revisar un depósito de prueba. Usa la hoja de depósito o --sandbox.",
+"Les brouillons réels dans ce dépôt sont désactivés jusqu’à la vérification d’un dépôt de test. Utilisez la fiche ou --sandbox.",
+"المسودات الفعلية في هذا المستودع معطلة إلى حين مراجعة إيداع تجريبي. استخدم بطاقة الإيداع أو --sandbox.",
+"Реальные черновики здесь отключены до проверки тестового размещения. Используйте лист или --sandbox.",
+"在测试存缴通过审核之前，此存储库的正式草稿功能处于关闭状态。请使用信息表或 --sandbox。"
+],
+"handoff_exists": [
+"Choose a new, empty folder.",
+"Elige una carpeta nueva y vacía.",
+"Choisissez un nouveau dossier vide.",
+"اختر مجلدًا جديدًا فارغًا.",
+"Выберите новую пустую папку.",
+"请选择一个新的空文件夹。"
+],
+"ledger_draft_invalid": [
+"That is not a Study Ledger submission draft.",
+"No es un borrador de envío de Study Ledger.",
+"Ce n’est pas un brouillon de soumission Study Ledger.",
+"هذه ليست مسودة تقديم من Study Ledger.",
+"Это не черновик отправки Study Ledger.",
+"这不是 Study Ledger 提交草稿。"
+],
+"terminal_needed": [
+"Submitting needs a person at a terminal to type the approval code.",
+"Para enviar, una persona debe escribir el código de aprobación en un terminal.",
+"Pour soumettre, une personne doit saisir le code d’approbation dans un terminal.",
+"يتطلب التقديم أن يكتب شخص رمز الموافقة في الطرفية.",
+"Для отправки человек должен ввести код подтверждения в терминале.",
+"提交需要由本人在终端输入批准码。"
+],
+"plan_draft": [
+"This creates one private draft at {origin} with {count} files. It will not be public. To go ahead, add --approve {code}",
+"Esto crea un borrador privado en {origin} con {count} archivos. No será público. Para continuar, añade --approve {code}",
+"Ceci crée un brouillon privé sur {origin} avec {count} fichiers. Il ne sera pas public. Pour continuer, ajoutez --approve {code}",
+"سينشئ هذا مسودة خاصة واحدة في {origin} تضم {count} من الملفات. لن تكون عامة. للمتابعة أضف --approve {code}",
+"Будет создан один закрытый черновик на {origin}, файлов: {count}. Он не будет открыт. Чтобы продолжить, добавьте --approve {code}",
+"这将在 {origin} 创建一份含 {count} 个文件的私有草稿，不会公开。如需继续，请添加 --approve {code}"
+],
+"plan_review": [
+"This sends the draft to the repository’s staff for review. You may not be able to take it back.",
+"Esto envía el borrador al personal del repositorio para su revisión. Puede que no puedas retirarlo.",
+"Ceci envoie le brouillon à l’équipe du dépôt pour relecture. Vous ne pourrez peut-être pas l’annuler.",
+"يرسل هذا المسودة إلى موظفي المستودع لمراجعتها. قد لا تتمكن من التراجع.",
+"Черновик будет отправлен сотрудникам репозитория на проверку. Отменить это может быть нельзя.",
+"这会将草稿提交给存储库工作人员审核，可能无法撤回。"
+],
+"plan_publish": [
+"This makes the work public and can register a permanent DOI. It cannot be undone.",
+"Esto hace público el trabajo y puede registrar un DOI permanente. No se puede deshacer.",
+"Ceci rend le travail public et peut enregistrer un DOI permanent. C’est irréversible.",
+"يجعل هذا العمل عامًا وقد يسجل معرّف DOI دائمًا. لا يمكن التراجع عنه.",
+"Работа станет открытой, может быть зарегистрирован постоянный DOI. Отменить это нельзя.",
+"这将公开该作品，并可能注册永久 DOI，且无法撤销。"
+],
+"type_code": [
+"Type {code} to go ahead, or press Enter to stop: ",
+"Escribe {code} para continuar o pulsa Intro para detenerte: ",
+"Saisissez {code} pour continuer ou appuyez sur Entrée pour arrêter : ",
+"اكتب {code} للمتابعة أو اضغط Enter للتوقف: ",
+"Введите {code}, чтобы продолжить, или нажмите Enter для остановки: ",
+"输入 {code} 继续，或按回车键停止："
+],
+"stopped": [
+"Stopped. Nothing was sent.",
+"Detenido. No se envió nada.",
+"Arrêté. Rien n’a été envoyé.",
+"توقفت العملية. لم يُرسل أي شيء.",
+"Остановлено. Ничего не отправлено.",
+"已停止。未发送任何内容。"
+],
+"token_prompt": [
+"Access token for {origin} (hidden): ",
+"Token de acceso para {origin} (oculto): ",
+"Jeton d’accès pour {origin} (masqué) : ",
+"رمز الوصول لـ {origin} (مخفي): ",
+"Токен доступа для {origin} (скрыт): ",
+"{origin} 的访问令牌（隐藏）："
+],
+"s_draft_verified": [
+"The private draft matches your details and files.",
+"El borrador privado coincide con tus datos y archivos.",
+"Le brouillon privé correspond à vos informations et fichiers.",
+"تطابق المسودة الخاصة تفاصيلك وملفاتك.",
+"Закрытый черновик соответствует вашим сведениям и файлам.",
+"私有草稿与您的信息和文件一致。"
+],
+"s_draft_mismatch": [
+"The draft does not match. Check it at the repository before doing anything else.",
+"El borrador no coincide. Compruébalo en el repositorio antes de continuar.",
+"Le brouillon ne correspond pas. Vérifiez-le dans le dépôt avant toute autre action.",
+"المسودة غير مطابقة. تحقق منها في المستودع قبل أي خطوة أخرى.",
+"Черновик не совпадает. Проверьте его в репозитории, прежде чем продолжить.",
+"草稿不一致。请先在存储库中核对，再进行其他操作。"
+],
+"s_in_review": [
+"Submitted and waiting for the repository’s review. It is not public yet.",
+"Enviado y pendiente de revisión por el repositorio. Aún no es público.",
+"Soumis et en attente de relecture par le dépôt. Il n’est pas encore public.",
+"قُدّم وينتظر مراجعة المستودع. ليس عامًا بعد.",
+"Отправлено и ожидает проверки репозиторием. Пока не опубликовано.",
+"已提交，等待存储库审核，尚未公开。"
+],
+"s_processing": [
+"Submitted and still being processed. It is not public yet.",
+"Enviado y aún en proceso. Aún no es público.",
+"Soumis et encore en traitement. Il n’est pas encore public.",
+"قُدّم ولا يزال قيد المعالجة. ليس عامًا بعد.",
+"Отправлено и обрабатывается. Пока не опубликовано.",
+"已提交，仍在处理中，尚未公开。"
+],
+"s_published": [
+"The repository reports this record as published.",
+"El repositorio indica que este registro está publicado.",
+"Le dépôt indique que cette notice est publiée.",
+"يفيد المستودع بأن هذا السجل منشور.",
+"Репозиторий сообщает, что запись опубликована.",
+"存储库显示此记录已发布。"
+],
+"s_unknown": [
+"The repository accepted the request, but its state is not known yet. Check again later.",
+"El repositorio aceptó la solicitud, pero su estado aún no se conoce. Compruébalo más tarde.",
+"Le dépôt a accepté la demande, mais son état n’est pas encore connu. Revérifiez plus tard.",
+"قبل المستودع الطلب، لكن حالته غير معروفة بعد. تحقق لاحقًا.",
+"Репозиторий принял запрос, но состояние пока неизвестно. Проверьте позже.",
+"存储库已接受请求，但状态未知。请稍后再查。"
+],
+"s_draft": [
+"The repository shows this as a draft again. It may have been returned to you.",
+"El repositorio vuelve a mostrarlo como borrador. Puede que te lo hayan devuelto.",
+"Le dépôt l’affiche de nouveau comme brouillon. Il vous a peut-être été renvoyé.",
+"يعرض المستودع هذا كمسودة مجددًا. ربما أُعيد إليك.",
+"Репозиторий снова показывает это как черновик. Возможно, его вернули вам.",
+"存储库再次将其显示为草稿，可能已退回给您。"
+],
+"s_other": [
+"Current state: {state}",
+"Estado actual: {state}",
+"État actuel : {state}",
+"الحالة الحالية: {state}",
+"Текущее состояние: {state}",
+"当前状态：{state}"
+],
+"not_reported": [
+"The repository did not report these, so they are not confirmed: {fields}",
+"El repositorio no informó de estos datos, así que no están confirmados: {fields}",
+"Le dépôt n’a pas indiqué ces éléments ; ils ne sont pas confirmés : {fields}",
+"لم يفد المستودع بهذه العناصر، لذا فهي غير مؤكدة: {fields}",
+"Репозиторий не сообщил эти данные, они не подтверждены: {fields}",
+"存储库未报告以下内容，因此未确认：{fields}"
+],
+"differs": [
+"These differ: {fields}",
+"Esto no coincide: {fields}",
+"Ces éléments diffèrent : {fields}",
+"هذه العناصر مختلفة: {fields}",
+"Не совпадает: {fields}",
+"以下内容不一致：{fields}"
+],
+"candidates": [
+"Drafts with this title: {ids}",
+"Borradores con este título: {ids}",
+"Brouillons portant ce titre : {ids}",
+"مسودات بهذا العنوان: {ids}",
+"Черновики с этим названием: {ids}",
+"同名草稿：{ids}"
+],
+"candidates_none": [
+"No draft with this title was found. New drafts can take a while to appear in search.",
+"No se encontró ningún borrador con este título. Los nuevos pueden tardar en aparecer.",
+"Aucun brouillon portant ce titre. Les nouveaux peuvent mettre du temps à apparaître.",
+"لم يُعثر على مسودة بهذا العنوان. قد يتأخر ظهور المسودات الجديدة في البحث.",
+"Черновик с таким названием не найден. Новые черновики появляются в поиске не сразу.",
+"未找到同名草稿。新草稿可能需要一段时间才会出现在搜索中。"
+],
+"candidates_manual": [
+"This platform has no draft search here. Look in your account on its website.",
+"Esta plataforma no permite buscar borradores aquí. Mira en tu cuenta en su sitio web.",
+"Cette plateforme ne permet pas de chercher des brouillons ici. Consultez votre compte sur son site.",
+"لا تتيح هذه المنصة البحث عن المسودات هنا. راجع حسابك في موقعها.",
+"Здесь нельзя искать черновики этой платформы. Проверьте свою учётную запись на сайте.",
+"此处无法搜索该平台的草稿。请登录其网站查看您的账户。"
+],
+"ready": [
+"The details and files are ready.",
+"Los datos y archivos están listos.",
+"Les informations et les fichiers sont prêts.",
+"التفاصيل والملفات جاهزة.",
+"Сведения и файлы готовы.",
+"信息和文件已就绪。"
+],
+"written": [
+"Saved to {path}",
+"Guardado en {path}",
+"Enregistré dans {path}",
+"حُفظ في {path}",
+"Сохранено: {path}",
+"已保存至 {path}"
+]
+}
+}
