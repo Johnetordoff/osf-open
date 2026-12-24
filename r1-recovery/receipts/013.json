@@ -241,5 +241,41 @@
       "url": "https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251",
       "doi": "10.1184/R1/14866251.v1"
     }
+  },
+  {
+    "campus": "013",
+    "school": "Carnegie Mellon University",
+    "repository": "KiltHub",
+    "finder": null,
+    "purpose": "Read what KiltHub's website asks of programs, before one try to read a public page.",
+    "commit": "e3c7bd5bd02412de75c083d2a1afca0029a89c55",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-24T01:41:31Z",
+    "finished_utc": "2026-12-24T01:41:31Z",
+    "requests": [
+      {
+        "utc": "2026-12-24T01:41:31Z",
+        "host": "kilthub.cmu.edu",
+        "method": "GET",
+        "url": "https://kilthub.cmu.edu/robots.txt",
+        "status": 202,
+        "type": "text/html",
+        "ms": 584,
+        "headers": {
+          "server": "awselb/2.0",
+          "x-amzn-waf-action": "challenge"
+        },
+        "rest_until": "2026-12-24T02:41:32Z"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
   }
 ]

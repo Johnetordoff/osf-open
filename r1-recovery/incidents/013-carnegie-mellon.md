@@ -1,12 +1,13 @@
 # 013 · Carnegie Mellon University
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched KiltHub, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: KiltHub's pages are reported to answer programs with a browser check, so a person has to open it.
+**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched KiltHub, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: KiltHub's website answered our program with a check for robots, so a person has to open it.
 
 ## What failed
 
 - **No request to this repository was on record before 23 December 2026.** On 21 December the tracker listed the university for later, with the condition "require official permitted API/current collection and exact source evidence" ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)).
 - **20 December: approved, not built.** The project's [product queue](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/institutional-finders/QUEUE.md#L21) lists KiltHub with the note "Confirm institutional Figshare scope".
 - **23 December, 22:26:05 UTC: the first live check did not find the known record.** The tool had sent its words without naming a field. Figshare answered HTTP 200 with ten unrelated papers. The tool now names the field for each word.
+- **24 December, 01:41:31 UTC: the website checks for robots.** We asked `kilthub.cmu.edu` for its robots.txt. It answered HTTP 202 with `x-amzn-waf-action: challenge` and no text. Our tool sends nothing there: it searches through Figshare's interface, which answers. But no program can compare the title on the public page ([receipt](../receipts/013.json)).
 
 ## Root cause
 
@@ -29,6 +30,7 @@ Built: `carnegie_mellon_kilthub_direct_search` and `carnegie_mellon_kilthub_dire
 - **23 December 2026, 22:28:13 UTC, one request.** We asked for the same words in the title, and named that field for each word. The known record was the only result. HTTP 200.
 - **23 December 2026, 22:34:09 UTC, one request.** We asked for them in all main fields, again named for each word. Three records came back, the known one among them. The tool now searches this way. HTTP 200.
 - **24 December 2026, 00:07:02 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, 01:41:31 UTC, one request.** We asked KiltHub's website for its own robots.txt. It answered with a check for robots, so we do not open its pages. HTTP 202.
 
 Every request, with its time, address and HTTP status: [receipts/013.json](../receipts/013.json). The text of the answers is not kept there.
 
@@ -62,8 +64,8 @@ Most pages outside GitHub were read through search results only, because our tes
 - Figshare policy: public content 'can be bulk- downloaded or mined using the Figshare API, depending on the licenses the author published the content under' and needs no login. ([official](https://info.figshare.com/user-guide/figshare-policies/))
 - Figshare's terms (last updated August 2025) bar automated means 'except those expressly authorized by Figshare in advance in writing'. They limit use to 'personal, non-commercial research purposes' and bar use 'in connection with any search functionality' for other people. That last wording was confirmed only in copies of the terms kept by other universities. The API guide and policy page invite API use, so the texts conflict. ([official](https://figshare.com/terms))
 - KiltHub's own terms allow 'personal, non-commercial educational purposes' and forbid interfering with the service. Its policy page says 'All bibliographic metadata in KiltHub is available open access'. ([official](https://guides.library.cmu.edu/kilthub/legal))
-- Web pages on figshare.com and kilthub.cmu.edu answered a plain request with HTTP 202 and an empty body in September 2026 (one developer's public notes). ([outside source](https://github.com/developing-today/hardware-doc/blob/main/research/preprint-repositories/retrieval-notes.md))
-- Figshare's interface has no robots.txt (HTTP 404 on 23 December 2026). We did not ask for KiltHub's, because the tool sends nothing there. ([official](https://api.figshare.com/robots.txt))
+- Web pages on figshare.com and kilthub.cmu.edu answered a plain request with HTTP 202 and an empty body in September 2026 (one developer's public notes). On 24 December 2026 KiltHub's website answered us in the same way, with a check for robots. ([outside source](https://github.com/developing-today/hardware-doc/blob/main/research/preprint-repositories/retrieval-notes.md))
+- Figshare's interface, which the tool uses, has no robots.txt (HTTP 404 on 23 December 2026). ([official](https://api.figshare.com/robots.txt))
 
 ## Still open
 

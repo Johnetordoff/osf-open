@@ -33,7 +33,7 @@ Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, pl
 9. **Three universities had a recorded refusal before our work.** Baylor and Boston College's `ur.bc.edu` answered HTTP 403. Lehigh answered 429, at an address that it no longer uses. On 23 December our own requests met more:
     - The record pages of UC San Francisco (108), UMBC (133) and Virginia (171) answered HTTP 403, 400 and 202 (a check for robots).
     - Maine's catalog search (132) asked for a login with HTTP 401.
-    - The Texas Data Repository (093), eScholarship (109) and Virginia (171) did not show us their robots.txt: HTTP 403, 403 and 202.
+    - The Texas Data Repository (093), eScholarship (109), Virginia (171) and, on 24 December, KiltHub's website (013) did not show us their robots.txt: HTTP 403, 403, 202 and 202.
     - Dryad (101) and Johns Hopkins (039) refused the first search with HTTP 403. At Johns Hopkins it was a check for robots.
 10. **The tracker's hold comment of 21 December also says ["resolve known source holds first"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)** for a second group: 007, 039, 067, 093, 101, 138, 171 and 183. For some of them no hold is on record. We read it this way: no request where a hold or a check for robots is known (067, 183, and Boston College's two other sites), and one careful live check for the rest.
 11. **Boston College has a second hold, and we sent one request before we connected it to our work.** Harvard Dataverse holds some Boston College data. Its record page answered 202 on 20 December, and the project put its Finder for that data on hold. We found no hold on the project's other Finders for Harvard Dataverse. On 23 December at 18:39 UTC we sent one search for Boston College's data there. It got a redirect to an outage page. We have sent nothing since, and this tool uses the Law School's own repository instead.
@@ -41,7 +41,7 @@ Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, pl
     - Rutgers closes the address that we had used, so that tool is on hold.
     - The catalogs of Drexel, UT Dallas and Tulane leave the search open and ask for 10 seconds between requests. We had waited 3 or more, and the tools now wait 10.
     - UMBC's service leaves our address open.
-    - Virginia (171), eScholarship (108, 109 and 110) and the Texas Data Repository (093) did not show it to a program. Virginia's library and eScholarship offer the tool's address to other people's programs, so we went on there. The Texas Data Repository is on hold.
+    - Virginia (171), eScholarship (108, 109 and 110) and the Texas Data Repository (093) did not show it to a program. Virginia's library and eScholarship offer the tool's address to other people's programs, so we went on there. The Texas Data Repository is on hold. KiltHub's website (013) did not show it either, but our tool sends nothing there. It uses Figshare's interface.
 
 ### Addresses and names
 
@@ -99,7 +99,7 @@ These tools work on the live site, and only the title on the public page is stil
 
 | Key | University | Title and link | Our program |
 | --- | --- | --- | --- |
-| 013 | Carnegie Mellon University | [TrajAir: A General Aviation Trajectory Dataset](https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251) | not tried |
+| 013 | Carnegie Mellon University | [TrajAir: A General Aviation Trajectory Dataset](https://kilthub.cmu.edu/articles/dataset/TrajAir_A_General_Aviation_Trajectory_Dataset/14866251) | the site checks for robots, HTTP 202 |
 | 022 | Drexel University | [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) | not tried |
 | 089 | UT Dallas | [Advancements in domain adaptation for speaker recognition and effective speaker de-identification](https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421) | not tried |
 | 095 | Tulane University | [Symbolic powers of ideals: From interpolation to rational extensions](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) | not tried |
@@ -119,7 +119,7 @@ Run on 23 and 24 December 2026 (UTC):
 | GitHub's own checks | this branch | none ran: they start for a pull request, for `main` or by hand. For a pull request, GitHub runs the same script |
 | Live checks | the commit named in each receipt | see each incident file and [receipts/](receipts) |
 
-The tools and their settings last changed in commit `dfab7a8`. Commit `b045ec7` merged the project's `main` of 24 December, 00:45 UTC. Later commits change only receipts and documents. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
+The tools last changed in commit `f660349`, and the test searches in `dfab7a8`. Commit `b045ec7` merged the project's `main` of 24 December, 00:45 UTC. Later commits change only receipts, documents and, for Carnegie Mellon (013), the note in the settings that says why a person has to open the page. By our own count, our live requests kept to 20 an hour and 5 per host. That count leaves out the project's own live runs. Three of those ran while 19 of our requests went out ([21:38](https://github.com/Johnetordoff/osf-open/actions/runs/51444214666) and [22:02 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51448569733) on 23 December, [00:06 UTC](https://github.com/Johnetordoff/osf-open/actions/runs/51469849517) on 24 December), and others fell into the same hours. So all of them together probably went over the project's limit of 20 an hour.
 
 The rest of the project is unchanged. Outside this folder, this work adds only three lines to [`scripts/check_offline.sh`](../scripts/check_offline.sh), which run these tests.
 
