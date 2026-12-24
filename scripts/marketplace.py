@@ -5,10 +5,12 @@ import json
 from zipfile import ZipFile
 
 if __package__:
+    from .claude_bundle import catalog_entries as claude_bundle_entries
     from .claude_ports import catalog_entries as claude_port_entries
     from .repository_finders import catalog_entries, marketplace_main
     from .package import ROOT, claude_plugin, encode, read
 else:
+    from claude_bundle import catalog_entries as claude_bundle_entries
     from claude_ports import catalog_entries as claude_port_entries
     from repository_finders import catalog_entries, marketplace_main
     from package import ROOT, claude_plugin, encode, read
@@ -60,6 +62,7 @@ def generate():
             "source": "./" + DIRECTORY.relative_to(ROOT).as_posix(),
         }],
     }
+    catalog["plugins"].extend(claude_bundle_entries())
     catalog["plugins"].append(study_ledger_source(repo))
     catalog["plugins"].extend(catalog_entries(claude=True))
     catalog["plugins"].extend(claude_port_entries())

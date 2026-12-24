@@ -7,6 +7,18 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-arxiv@osf-open-plugins
 ```
 
+## One plugin for most of them
+
+Open Scholarship Finders holds the work of 322 of the single plugins, the R1 university Finders included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below, apart from the hosted ones that its README lists as not included.
+
+```sh
+claude plugin install open-scholarship-finders@osf-open-plugins
+```
+
+| Plugin | What it does |
+| --- | --- |
+| [`open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities and science agencies, then check and cite a record. Also checks papers for retractions, reuse rights, replications and missing data. Public metadata, read-only. |
+
 ## Preprints, articles and registrations
 
 | Plugin | What it does |
@@ -234,6 +246,8 @@ Edit `scripts/claude_ports.json`, then run `python3 scripts/claude_ports.py` and
 An entry with a `builder` gets its source from that folder: `profiles.tsv` or `queue_profiles.tsv` in `university`, or `profiles.json` in `institutional-finders`. For a new repository, add its row there first. A DataCite account ID as the source also needs its landing-page host in `REPOSITORIES` in the [university runtime](../../plugins/finder-for-university-repositories/runtime.py), followed by `python3 scripts/r1_repositories.py`.
 
 The plugins from “Institutions and archives” on are edited in place, in `plugins/finder-for-*` and `plugins/claude-skills`. Shared code lives in `scripts/finders` and in the first skill that `scripts/sync_finders.py` lists. After a change, run `python3 -B scripts/sync_finders.py` and `python3 scripts/marketplace.py`.
+
+Open Scholarship Finders is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. Anthropic's directory shows an update only after the version is raised.
 
 These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
