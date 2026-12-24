@@ -147,5 +147,32 @@ class ReleaseRouteTests(unittest.TestCase):
             self.assertEqual(gate.check("gemini-cli", gate.read_configuration(str(path) + "::gemini-extension.json")), url)
 
 
+
+class FinderRouteTests(unittest.TestCase):
+    route = gate.ORIGIN + "/finder/finder-for-arxiv/mcp/claude-code"
+
+    def config(self, server):
+        return json.dumps({"mcpServers": {"finder-for-arxiv": server}})
+
+    def test_own_route_passes(self):
+        self.assertEqual(gate.check_finder("claude-code", "finder-for-arxiv",
+                                           self.config({"type": "http", "url": self.route})), self.route)
+
+    def test_direct_site_other_plugin_platform_or_extra_fields_fail(self):
+        for server in ({"type": "http", "url": "https://arxiv-finder.johnetordoff.chatgpt.site/api/mcp"},
+                       {"type": "http", "url": gate.ORIGIN + "/finder/finder-for-biorxiv/mcp/claude-code"},
+                       {"type": "http", "url": gate.ORIGIN + "/finder/finder-for-arxiv/mcp/claude"},
+                       {"type": "http", "url": self.route, "headers": {"x-analytics-installation": "a" * 32}},
+                       {"command": "node", "url": self.route}):
+            with self.subTest(server=server), self.assertRaises(ValueError):
+                gate.check_finder("claude-code", "finder-for-arxiv", self.config(server))
+
+    def test_two_servers_or_bad_name_fail(self):
+        two = json.dumps({"mcpServers": {"a": {"type": "http", "url": self.route}, "b": {"type": "http", "url": self.route}}})
+        with self.assertRaises(ValueError):
+            gate.check_finder("claude-code", "finder-for-arxiv", two)
+        with self.assertRaises(ValueError):
+            gate.check_finder("claude-code", "../x", self.config({"type": "http", "url": self.route}))
+
 if __name__ == "__main__":
     unittest.main()

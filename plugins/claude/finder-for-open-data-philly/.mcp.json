@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-open-data-philly": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/open-data-philly/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-open-data-philly/mcp/claude-code"
     }
   }
 }

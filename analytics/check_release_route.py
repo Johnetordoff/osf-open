@@ -2,6 +2,7 @@
 """Fail closed for new Study Ledger remote release configurations (stdlib only).
 
 Usage: python3 analytics/check_release_route.py --platform claude-code config.json
+       python3 analytics/check_release_route.py --platform claude-code --finder finder-for-arxiv plugins/claude/finder-for-arxiv/.mcp.json
        python3 analytics/check_release_route.py --platform deepseek release.zip::study-ledger/harness/cordis.patch.yml
 Pass each shipped runtime config; never pass documentation instead. This is a
 static check, not live transport or unique-installation verification.
@@ -78,6 +79,24 @@ def check(platform, configuration):
     return expected
 
 
+FINDER_NAME = re.compile(r"[a-z0-9-]{1,80}")
+
+
+def check_finder(platform, name, configuration):
+    """A hosted Finder's Claude config names exactly one HTTP server on its own route."""
+    if platform not in PLATFORMS:
+        raise ValueError("Platform not qualified for this gateway")
+    if not FINDER_NAME.fullmatch(name):
+        raise ValueError("Invalid Finder plugin name")
+    expected = f"{ORIGIN}/finder/{name}/mcp/{platform}"
+    settings = json.loads(configuration, object_pairs_hook=unique_fields)
+    servers = settings.get("mcpServers") if isinstance(settings, dict) else None
+    if (not isinstance(servers, dict) or list(settings) != ["mcpServers"] or len(servers) != 1
+            or list(servers.values())[0] != {"type": "http", "url": expected}):
+        raise ValueError(f"Expected one {platform} Finder server configuring only {expected}")
+    return expected
+
+
 def read_configuration(spec):
     artifact, separator, member = spec.partition("::")
     if separator:
@@ -89,11 +108,14 @@ def read_configuration(spec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", required=True, choices=PLATFORMS)
+    parser.add_argument("--finder", metavar="PLUGIN", help="Check a hosted Finder route for this plugin name.")
     parser.add_argument("configuration", nargs="+")
     args = parser.parse_args()
     for artifact in args.configuration:
         try:
-            expected = check(args.platform, read_configuration(artifact))
+            text = read_configuration(artifact)
+            expected = (check_finder(args.platform, args.finder, text) if args.finder
+                        else check(args.platform, text))
         except (ValueError, OSError, KeyError, BadZipFile) as error:
             parser.exit(1, f"FAIL {artifact}: {error}\n")
         print(f"PASS {artifact}: {expected}")

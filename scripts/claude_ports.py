@@ -15,6 +15,14 @@ SCIENCE = ROOT / "addons/science-finders"
 RUNTIME = SCIENCE / "finder.py"
 REPO = "https://github.com/Johnetordoff/osf-open"
 PRIVACY = REPO + "/blob/main/docs/finders/PRIVACY.md"
+# Hosted editions default to their own Claude Code route on the measurement gateway.
+# The gateway forwards to the Finder's Site, listed in analytics/finder-routes.mjs.
+GATEWAY = "https://open-scholarship-analytics.john-e-tordoff.workers.dev"
+PLATFORM = "claude-code"
+
+
+def gateway_url(name, platform=PLATFORM):
+    return f"{GATEWAY}/finder/{name}/mcp/{platform}"
 
 
 def load():
@@ -33,7 +41,7 @@ def encode(value):
 
 def server(item):
     if "url" in item:
-        return {"type": "http", "url": item["url"]}
+        return {"type": "http", "url": gateway_url(item["name"])}
     return {"command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/runtime.py", item["profile"]]}
 
 
@@ -53,9 +61,9 @@ def skill(item):
 
 def readme(item, notice):
     hosted = "url" in item
-    needs = ("It connects to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
+    needs = ("It connects through the project's counting gateway to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
              "It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed.")
-    flow = ("Your search terms and record IDs go to the hosted service and the source it queries." if hosted else
+    flow = ("Your search terms and record IDs pass through the gateway to the hosted service and the source it queries. The gateway keeps anonymous daily call counts, not your search terms." if hosted else
             "Your search terms and record IDs go straight to the source API.")
     return (f"# {item['title']} for Claude\n\n{item['description']}\n\n## Install\n\n```sh\n"
             "claude plugin marketplace add Johnetordoff/osf-open\n"

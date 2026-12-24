@@ -2,7 +2,7 @@
   "mcpServers": {
     "finder-for-analyze-boston": {
       "type": "http",
-      "url": "https://regional-research-finders.johnetordoff.chatgpt.site/analyze-boston/mcp"
+      "url": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/finder/finder-for-analyze-boston/mcp/claude-code"
     }
   }
 }
