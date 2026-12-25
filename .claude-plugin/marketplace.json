@@ -15,7 +15,7 @@
       "name": "open-scholarship-finders",
       "source": "./plugins/open-scholarship-finders",
       "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
-      "version": "0.2.1"
+      "version": "0.3.0"
     },
     {
       "name": "study-ledger",
@@ -1412,6 +1412,12 @@
       "source": "./plugins/finder-for-regeneron",
       "description": "Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
       "version": "0.1.1"
+    },
+    {
+      "name": "finder-for-uc-berkeley-research-data",
+      "source": "./plugins/finder-for-uc-berkeley-research-data",
+      "description": "Search datasets in Dryad by UC Berkeley authors and check an exact dataset DOI. Public metadata with source links.",
+      "version": "0.1.0"
     },
     {
       "name": "finder-for-wistar",

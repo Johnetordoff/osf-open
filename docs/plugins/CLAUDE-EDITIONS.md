@@ -9,7 +9,7 @@ claude plugin install finder-for-arxiv@osf-open-plugins
 
 ## One plugin for all of them
 
-Open Scholarship Finders holds the work of all 343 single plugins, the R1 university Finders and Study Ledger included. The 7 newer [direct R1 Finders](../../plugins/r1-direct/README.md) are separate. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below.
+Open Scholarship Finders holds the work of all 344 single plugins, the R1 university Finders and Study Ledger included. The 7 newer [direct R1 Finders](../../plugins/r1-direct/README.md) are separate. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below.
 
 ```sh
 claude plugin install open-scholarship-finders@osf-open-plugins
@@ -143,6 +143,8 @@ UCLA Library switched off its Dataverse for the winter closure, so `finder-for-u
 
 ## Institutions and archives (run on your computer, need Python 3.12)
 
+`finder-for-uc-berkeley-research-data` has not been checked live yet. On 25 December 2026, Dryad refused the cloud address that the check came from.
+
 | Plugin | What it does |
 | --- | --- |
 | [`finder-for-chop-dataverse`](../../plugins/finder-for-chop-dataverse/README.md) | Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links. |
@@ -151,6 +153,7 @@ UCLA Library switched off its Dataverse for the winter closure, so `finder-for-u
 | [`finder-for-monell`](../../plugins/finder-for-monell/README.md) | Search PubMed articles by Monell Chemical Senses Center authors on taste and smell, and check an exact PubMed ID. Metadata with source links. |
 | [`finder-for-msk-cbioportal`](../../plugins/finder-for-msk-cbioportal/README.md) | Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links. |
 | [`finder-for-regeneron`](../../plugins/finder-for-regeneron/README.md) | Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links. |
+| [`finder-for-uc-berkeley-research-data`](../../plugins/finder-for-uc-berkeley-research-data/README.md) | Search datasets in Dryad by UC Berkeley authors and check an exact dataset DOI. Public metadata with source links. |
 | [`finder-for-wistar`](../../plugins/finder-for-wistar/README.md) | Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links. |
 
 ## Institution guides
@@ -230,11 +233,11 @@ Hosted plugins use the same services as the ChatGPT editions, so both draw on th
 
 ## Not available here
 
-The five [Publishers](../../publishers/README.md) for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare stay in private beta until they pass their release gate and native tests. Boston College Dataverse is on hold. So is UC Berkeley research data. Its datasets are in Dryad, which refused the first live check on 23 December 2026.
+The five [Publishers](../../publishers/README.md) for OSF Preprints, OSF Registrations, Zenodo, Harvard Dataverse and Figshare stay in private beta until they pass their release gate and native tests. Boston College Dataverse is on hold.
 
 Some ChatGPT editions use services that need a ChatGPT sign-in. The Claude editions replace those services as follows:
 
-- CHOP, GSK, Monell, MSK cBioPortal, Regeneron, Wistar and the Internet Archive have a local lookup of their own.
+- CHOP, GSK, Monell, MSK cBioPortal, Regeneron, UC Berkeley research data, Wistar and the Internet Archive have a local lookup of their own.
 - The New York Genome Center, Cold Spring Harbor Laboratory, Rockefeller and the three slavery record plugins are guides for Claude's web search.
 - Methodical Paper Review reports findings in words, because scoring runs only in the ChatGPT edition.
 - OSF Open Editor covers both ChatGPT editors and works on a local practice copy.

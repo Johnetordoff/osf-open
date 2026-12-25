@@ -8,7 +8,8 @@ EVIDENCE_FINDERS = ("harvard-dataverse", "figshare", "dryad", "zenodo", "pangaea
 DIRECTORY = "university-repositories"
 FINDERS = (*EVIDENCE_FINDERS, DIRECTORY)
 # Finders for one institution or archive, each with its own local Python server.
-SOURCE_FINDERS = ("chop-dataverse", "gsk", "internet-archive", "monell", "msk-cbioportal", "regeneron", "wistar")
+SOURCE_FINDERS = ("chop-dataverse", "gsk", "internet-archive", "monell", "msk-cbioportal", "regeneron",
+                  "uc-berkeley-research-data", "wistar")
 
 
 def local_entry(name, path, category="Scientific Research"):
