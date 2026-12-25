@@ -1361,7 +1361,7 @@ class Campuses(unittest.TestCase):
 
     def test_roster(self):
         self.assertEqual(len(self.campuses), 29)
-        self.assertLessEqual(set("005 007 024 039 067 071 080 081 091 093 123 167 183".split()),  # Only the owner lifts a hold.
+        self.assertLessEqual(set("005 007 024 039 051 055 067 071 080 081 091 093 123 167 183".split()),  # Only the owner lifts a hold.
                              {c["key"] for c in self.campuses if c.get("hold")})
         for field, keys in (("landing_needs_a_person", "013 022 067 089 095 101 108 109 110 133 171"),  # Pages that the check must not open.
                             ("note", "007 022 055 080 081 089 095 101 108 109 110 138"),

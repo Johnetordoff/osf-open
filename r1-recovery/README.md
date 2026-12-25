@@ -2,13 +2,13 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 06:57 UTC, with the project owner's decisions up to 25 December:
+State on 25 December 2026, 14:45 UTC, with the project owner's decisions up to then:
 
 - **7 passed**: 089, 095, 101, 108, 109, 110, 133. A known record is found, the exact lookup gives the same record, and page 2 moves on. These sites do not show the title on the public page to a program, so the project owner opened it and accepted that as the last step. `live_check.py` still prints `no pass` for them, because it counts only what a program saw. Limits: 089 and 095 cover theses only. 101, 108, 109 and 110 search only an item's own keywords. 101 uses eScholarship instead of Dryad.
 - **2 more work on the live site**, but a person still has to compare the title: 013, 022.
 - **1 found and read a known record in an earlier version** of the tool. The present version still needs its live check: 171. For Virginia (171), a person should first read the site's rules for programs.
 - **1 is built, but its site is gone**: 138. On 25 December 2026 the address of UMass Lowell's older repository no longer existed.
-- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183.
+- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183. The project owner allowed one live check each for Montana State (051) and NC State (055) on 25 December 2026. Neither passed: Montana State's site closed the connection without an answer, and NC State's answered the search with a web page instead of data.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
 
 Each tool asks the site that holds the records, never an index of it. Some cover less than all of a university's research:
@@ -70,7 +70,7 @@ Some sites check for robots on their record pages, and some library catalogs bui
 
 The runner keeps to 20 requests an hour and 5 per host. It stops at the first refusal, throttle or challenge page, rests that host for at least an hour, and never retries. Add `--wait` to check several universities in turn as the limits allow. The limits count the requests in `receipts/` of one checkout. The project shares one limit of 20 an hour, and the runner cannot see the requests of other live tests. So look at the project's [Actions page](https://github.com/Johnetordoff/osf-open/actions) first, and start nothing while another live test is running.
 
-The runner does not read robots.txt. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first. If the site does not show the file to a program, go on only where the site itself offers the tool's address to other people's programs, as Virginia (171) and eScholarship (101, 108, 109 and 110) do. Otherwise put the university on hold too.
+The runner reads robots.txt only with `--robots`. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first. If the site does not show the file to a program, go on only where the site itself offers the tool's address to other people's programs, as Virginia (171) and eScholarship (101, 108, 109 and 110) do. Otherwise put the university on hold too.
 
 The servers and the live check send the same client name, `research-metadata-check/1.0`, so a pass holds for the tool that people run. The name is set at the top of [finders.py](finders.py). After changing it, check every university again.
 

@@ -1,33 +1,37 @@
 # 055 · NC State University
 
-**On hold.** The tool for the NC State Repository is built and passes its offline tests. It is switched off until the project owner lifts the hold of 21 December 2026.
+**On hold: a web page instead of data.** The tool for the NC State Repository is built and passes its offline tests. On 25 December 2026 the site's robots.txt left the search open, but the site answered our first search with a web page instead of data, and we stopped. The tool is switched off until the library agrees.
 
 ## What failed
 
 - **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). The same comment allows a release as soon as a change in permission and an exact proof are documented. Three of the twelve, [Michigan](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umichlaw01/qualified.json), [Minnesota](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umnlaw01/qualified.json) and [Oklahoma](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/oulaw01/qualified.json), were released later that day through collections of their law schools.
+- **25 December, 14:45:03 UTC: no data.** The project owner had allowed one live check. The first search answered HTTP 200, but with a web page (`text/html`) instead of data, so we stopped ([receipt](../receipts/055.json)).
 
 ## Root cause
 
-Not established. The project keeps no address, status code or date for this university, only the group hold. The library's terms say that automated activity which slows the site may be blocked. An earlier block is possible but not shown.
+Not established. At UMBC (133), which also runs DSpace, the same kind of search returns data. Here a web page came back, probably from a filter that checks for robots. Some filters send their check with HTTP 200, such as Anubis with its [usual settings](https://github.com/TecharoHQ/anubis/blob/v1.23.1/data/botPolicies.yaml#L210-L212). An error or maintenance page is possible too. Our receipt keeps the type of an answer and not its text, so we cannot tell which it was. The library's terms say that automated activity which slows the site may be blocked, but we found no public notice of a check for robots.
 
-Confidence: low. To confirm: One permitted search. JSON with status 200 means nothing blocks us. A 403, 405, 429 or a check page confirms a refusal.
+Confidence: low. To confirm: A person opens [the same search](https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=10) in a browser. Data with many curly brackets means that the site treats our program differently. A web page shows in its own words what stopped us. The library can say for certain.
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt. So once the owner lifts the hold, read that file first, then run one live check.
+The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt, and that file leaves the tool's addresses open. Nothing in the tool is known to be wrong. A tool must not try to pass a check for robots, so the library has to let it in.
 
 Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold. Then read https://repository.lib.ncsu.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask NC State University Libraries, repository@ncsu.edu.
+**Next step:** Ask NC State University Libraries, repository@ncsu.edu, whether a small read-only tool may use the search, and what answered it with a web page. When they agree and the project owner lifts the hold, run one live check.
 
 ## Live check
 
-Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
+- **25 December 2026, 14:44:15 UTC, one request.** We asked the site for its robots.txt. It leaves the tool's addresses open to programs in general and asks for no delay. HTTP 200.
+- **25 December 2026, 14:45:03 UTC, no pass.** 1 request, last answer HTTP 200 with a web page instead of data. Not shown: known record found by search, same record by lookup, second page, title on the public page.
+
+Every request, with its time, address and HTTP status: [receipts/055.json](../receipts/055.json). The text of the answers is not kept there.
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
+- [Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS.](https://repository.lib.ncsu.edu/items/79d8314a-8817-4332-9da8-5ffbf02237a7), with the search "QLCS"
 - [Genetic Analysis of Southern Leaf Blight, Gray Leaf Spot, and Northern Leaf Blight Resistance Using Near-Isogenic Lines and Mapping Populations in Maize](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714), with the search "southern leaf blight near-isogenic lines maize"
-- [Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS.](https://repository.lib.ncsu.edu/items/79d8314a-8817-4332-9da8-5ffbf02237a7), with the search "QLCS mesovortices dual-doppler"
 
 ## Repository and search
 
@@ -35,8 +39,8 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [NC State Repository](https://repository.lib.ncsu.edu) ([official](https://www.lib.ncsu.edu/repository)) |
 | Software | DSpace 7 or later, judging by [the form of its file addresses](https://repository.lib.ncsu.edu/server/api/core/bitstreams/d01a12ea-5e59-4d84-9370-bf6999be0190/content). The exact release is not known. |
-| Search | `GET https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=southern+leaf+blight+near+isogenic+lines+maize&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
-| Exact record | `GET https://repository.lib.ncsu.edu/server/api/core/items/69d2aee4-447c-4a95-bf78-afeaa2165714` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
+| Search | `GET https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
+| Exact record | `GET https://repository.lib.ncsu.edu/server/api/core/items/79d8314a-8817-4332-9da8-5ffbf02237a7` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://repository.lib.ncsu.edu/items/{id}` ([official](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714)) |
 | Sign-in | none by default in this software, not confirmed here |
 
@@ -48,16 +52,17 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check" and the public interfaces of DataCite and OpenAlex.
 
 - "Automated tools, such as bots, crawlers, or scrapers, are expected to conform to the robots.txt and/or sitemap published on each subdomain. Automated activity that has a negative impact on site performance may be blocked or restricted." ([official](https://www.lib.ncsu.edu/terms-of-use))
 - Annual report 2025-26: "Worked to ensure the reliability of the Libraries' mission-critical website in the face of heightened traffic and threats from Internet crawlers and bots." It speaks of the main website, not the repository. ([official](https://www.lib.ncsu.edu/sites/default/files/pdf/2026-08/Libraries-Annual-Report-2025-26.pdf))
-- We have not read the site's robots.txt, because we sent no request. It must be read first, because the library's terms make it binding. No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
+- robots.txt closes `/search`, the pages for administration and submission, and filtered lists on entity pages. It leaves `/server/api` and `/items/` open, which the tool uses, and it asks for no delay. We read it on 25 December 2026, before the first search. ([official](https://repository.lib.ncsu.edu/robots.txt))
+- No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
 
 ## Still open
 
+- What was the web page that came instead of data?
 - Was there an earlier denial? If so, on which address, with which status, and when?
-- What does the site's robots.txt allow?
 - Should the conference papers be left out? That needs the ID of their collection, which one permitted request would show.
 
 ---

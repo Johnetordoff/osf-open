@@ -1,33 +1,36 @@
 # 051 · Montana State University
 
-**On hold.** The tool for ScholarWorks is built and passes its offline tests. It is switched off until the project owner lifts the hold of 21 December 2026.
+**On hold: no answer.** The tool for ScholarWorks is built and passes its offline tests. On 25 December 2026 the site closed the connection without an answer to our first request, for its robots.txt. We sent nothing more, and the tool is switched off until the library agrees.
 
 ## What failed
 
 - **21 December 2026, 00:22 UTC: put on hold, with no recorded failure.** The project held twelve universities together: "no live attempts while denied/challenged or throttled". For this one, no request, address or status code is on record ([tracker](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). The same comment allows a release as soon as a change in permission and an exact proof are documented. Three of the twelve, [Michigan](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umichlaw01/qualified.json), [Minnesota](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/umnlaw01/qualified.json) and [Oklahoma](https://github.com/Johnetordoff/osf-open/blob/44a9813eb980c8e2c15974c8286c895735f92c3a/mcp-registry/r1/oulaw01/qualified.json), were released later that day through collections of their law schools.
+- **25 December, 14:44:10 UTC: no answer.** The project owner had allowed one live check. Our first request was for `https://scholarworks.montana.edu/robots.txt`. The connection opened, but it was closed within about a second, without a status code or any text ([receipt](../receipts/051.json)).
 
 ## Root cause
 
-Not established. The project keeps no address, status code or date for this university, only the group hold. We found no public notice of a check for robots, and the library says that the repository is open to search engines.
+Not established. Two causes fit: a filter in front of the site that drops programs it does not know, or a short fault of the site. A filter would also fit the project's hold of 21 December. The log of our own network shows no failure for this site, and NC State's site, which was added to our network list together with this one, answered five seconds later. We found no public notice of a filter or a fault, and the library says that the repository is open to search engines.
 
-Confidence: low. To confirm: One permitted search. JSON with status 200 means nothing blocks us. A 403, 405, 429 or a check page confirms a refusal.
+Confidence: low. To confirm: A person opens https://scholarworks.montana.edu/robots.txt in a browser. If it does not open there either, the site has a fault. If it does, a filter against programs is more likely. The library can say for certain.
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`. The site shows that address, but we have not seen the search answer. It leaves out the work of Montana State University Billings, a separate university on the same site. It needs one permitted live check, once the owner lifts the hold.
+The tool asks DSpace's search at `/server/api`. The site shows that address, but we have not seen the search answer. It leaves out the work of Montana State University Billings, a separate university on the same site. Nothing in the tool is known to be wrong. It needs the library's permission, then one live check.
 
 Built: `montana_state_scholarworks_direct_search` and `montana_state_scholarworks_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The owner lifts the hold. Then read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check. If either says no, stop and ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)).
+**Next step:** Ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) whether a small read-only tool may use the search, and why the site closed the connection. When it agrees and the project owner lifts the hold, read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check.
 
 ## Live check
 
-Not run. The project owner's hold of 21 December 2026 is still in force, so no request was sent.
+- **25 December 2026, 14:44:10 UTC, one request.** We asked the site for its robots.txt. It closed the connection without an answer.
+
+Every request, with its time, address and HTTP status: [receipts/051.json](../receipts/051.json). The check of the tool has not run.
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
+- [Viewfinder Case Study: Evaluating AI features in licensed library resources](https://scholarworks.montana.edu/items/8a33aa80-f149-4c45-b1f5-6a596180cbfc), with the search "Viewfinder AI library"
 - [Counterfactual Explanations of Neural Network-Generated Response Curves](https://scholarworks.montana.edu/items/7ec4e6a4-ffa5-4405-9cc7-66048b8919ad), with the search "counterfactual explanations neural network"
-- [Viewfinder Case Study: Evaluating AI features in licensed library resources](https://scholarworks.montana.edu/items/8a33aa80-f149-4c45-b1f5-6a596180cbfc), with the search "evaluating AI features library resources"
 
 ## Repository and search
 
@@ -35,8 +38,8 @@ Known public records. The live check looks for the first one. It uses the second
 | --- | --- |
 | Official repository | [ScholarWorks](https://scholarworks.montana.edu) ([official](https://scholarworks.montana.edu/home)) |
 | Software | DSpace 7 or later, judging by [the form of its file addresses](https://scholarworks.montana.edu/server/api/core/bitstreams/90ba98ec-406f-4ea0-8007-767768d67c68/content). The exact release is not known. |
-| Search | `GET https://scholarworks.montana.edu/server/api/discover/search/objects?query=counterfactual+explanations+neural+network+AND+NOT+location.comm%3A%22610c29f4-db2a-4271-823e-579af0f45922%22&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
-| Exact record | `GET https://scholarworks.montana.edu/server/api/core/items/7ec4e6a4-ffa5-4405-9cc7-66048b8919ad?embed=owningCollection/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
+| Search | `GET https://scholarworks.montana.edu/server/api/discover/search/objects?query=viewfinder+ai+library+AND+NOT+location.comm%3A%22610c29f4-db2a-4271-823e-579af0f45922%22&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
+| Exact record | `GET https://scholarworks.montana.edu/server/api/core/items/8a33aa80-f149-4c45-b1f5-6a596180cbfc?embed=owningCollection/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity/parentCommunity` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://scholarworks.montana.edu/items/{id}` ([official](https://scholarworks.montana.edu/items/8a33aa80-f149-4c45-b1f5-6a596180cbfc)) |
 | Sign-in | none by default in this software, not confirmed here |
 
@@ -48,13 +51,14 @@ The search and the lookup are the ones the tool sends for the first known record
 
 ## Limits and permission
 
-Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only what is listed under "Live check", here nothing, and the public interfaces of DataCite and OpenAlex.
+Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only the public interfaces of DataCite and OpenAlex.
 
 - "ScholarWorks is a tool that is open to the public and as such is accessible by search engines and through its own interface to as wide an audience as possible." ([official](https://www.lib.montana.edu/services/publication/swpolicies.html))
-- We have not read the site's robots.txt, because we sent no request. The text of the end user agreement, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
+- We could not read the site's robots.txt, because the site closed the connection. The text of the end user agreement, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
 
 ## Still open
 
+- Does the site's robots.txt open in a browser, and does it leave `/server` open?
 - Was there an earlier denial? If so, on which address, with which status, and when?
 - Do Montana State University-Northern or Great Falls College have a part of this site too?
 

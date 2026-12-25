@@ -1,6 +1,6 @@
 # How the 29 compare with the tracker
 
-Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, plus Rutgers, which the project had already counted.
+Checked on 23 and 24 December 2026, and for Montana State (051) and NC State (055) again on 25 December. The list of 29 matches the pending queue, plus Rutgers, which the project had already counted.
 
 ## The numbers
 
@@ -29,12 +29,13 @@ Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, pl
 
 ### Holds and refusals
 
-8. **Most holds have no recorded refusal.** The [hold of 21 December](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528), 00:22 UTC, with "December 20" in its heading, covers nine universities on this list: 005, 024, 051, 055, 080, 081, 091, 123 and 167. Only Baylor (005) has a recorded refusal. We kept all nine, and the [hold on Weill Cornell](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947) (183). The tracker lets a hold end when a change in permission and an exact proof are documented. The project owner decides that.
+8. **Most holds have no recorded refusal.** The [hold of 21 December](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528), 00:22 UTC, with "December 20" in its heading, covers nine universities on this list: 005, 024, 051, 055, 080, 081, 091, 123 and 167. Only Baylor (005) had a recorded refusal. We kept all nine, and the [hold on Weill Cornell](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7889597947) (183). The tracker lets a hold end when a change in permission and an exact proof are documented. The project owner decides that. On 25 December the owner allowed one live check each for Montana State (051) and NC State (055). Neither passed, so both are on hold again, now for a reason that is on record (item 9).
 9. **For 24 of the 29, no request to their own repository was on record before our work. Three of the other five had refused one.** Baylor (005) and Boston College's `ur.bc.edu` (007) answered HTTP 403. Lehigh (042) answered 429, at an address that it no longer uses. For Drexel (022), the project had read only a site map, which cannot be searched. The one failure at Virginia (171) was probably a passing fault. On 23 December our own requests met more refusals:
     - The record pages of UC San Francisco (108), UMBC (133) and Virginia (171) answered HTTP 403, 400 and 202 (a check for robots).
     - Maine's catalog search (132) asked for a login with HTTP 401.
     - The Texas Data Repository (093), eScholarship (109), Virginia (171) and, on 24 December, KiltHub's website (013) did not show us their robots.txt: HTTP 403, 403, 202 and 202.
     - Dryad, where we first looked for UC Berkeley (101), and Johns Hopkins (039) refused the first search with HTTP 403. At Johns Hopkins it was a check for robots.
+    - On 25 December, Montana State's site (051) closed the connection when we asked for its robots.txt. NC State's (055) leaves the search open in that file, but answered the search with a web page (HTTP 200) instead of data. Whether these were refusals or faults, we cannot tell.
 10. **The tracker's hold comment of 21 December also says ["resolve known source holds first"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)** for a second group: 007, 039, 067, 093, 101, 138, 171 and 183. For some of them no hold is on record. We read it this way: no request where a hold or a check for robots is known (067, 183, and Boston College's two other sites), and careful live checks for the rest. We did not keep to that everywhere:
     - For Johns Hopkins (039), an outside report from August had named such a check at another address of the same site. We sent one search all the same, and it met that check.
     - At Virginia (171), the public page showed our program such a check on 23 December at 20:01:59 UTC, and robots.txt did the same two hours later. We left the page alone, but we ran two more live checks on the interface for programs, which kept answering.
@@ -62,7 +63,7 @@ Checked on 23 and 24 December 2026. The list of 29 matches the pending queue, pl
 18. **The project changed the code that our tools share, so we checked them again.** On 24 December, from 01:41 UTC, [#144](https://github.com/Johnetordoff/osf-open/pull/144) and [#143](https://github.com/Johnetordoff/osf-open/pull/143) went into `main` with a new `finder_core.py`. This branch contains them. We used the moment for three small changes of our own: 4 seconds between any two requests to eScholarship, a warning when a site counts hits but none can be shown, and one message in the languages that the new code offers. After such a change every tool counts as changed, and its live check has to run again. [#142](https://github.com/Johnetordoff/osf-open/pull/142) followed at 01:52 UTC and [#140](https://github.com/Johnetordoff/osf-open/pull/140) at 03:17 UTC. They changed nothing here.
 19. **Since 24 December the project's list of institutions names a data repository for twelve of the 29** ([#146](https://github.com/Johnetordoff/osf-open/pull/146)). For Virginia (171) it is the one that our tool reads. For Baylor (005), Texas A&M (080), Texas Tech (081), Houston (123) and UT Southwestern (167) it is a collection in the Texas Data Repository. For Montana State (051), NC State (055), UC Berkeley (101), UC San Francisco (108), UC Santa Barbara (109) and UC Santa Cruz (110) it is Dryad. Both services refused our requests on 23 December, so they are no way around a hold. If they agree, the tool for 093 and our former Dryad tool can search these too, each with settings of its own.
 20. **One of our own checks had proved nothing, and we corrected it.** On 24 December, about 03:00 UTC, we saw that the check of page 2 had only asked eScholarship for the same first records again (108, 109 and 110). Comparing such answers cannot fail. The check now compares page 2 with the records that have to come next, and each receipt keeps the IDs of every page. At the same time we changed three details of the code that our tools share. A request that waits no longer goes out when another tool on the same computer has been refused in the meantime. The pause between two requests is right also when several tools ask at once. And an unknown language gets a clear message. After such a change every live check has to run again.
-21. **We sent some searches several times, although the tracker asks for no repeats.** The [hold comment of 21 December](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528) also asks for "no unchanged requests" and no "repeat provider requests". After each change to the tools or to the check we ran the live checks again, up to five times at one site. 68 of our 155 requests were exact repeats. We did this because a result should speak for the final version of a tool. For Virginia (171) we left the last repeat out. That site does not show its robots.txt to a program, and a person should read it first.
+21. **We sent some searches several times, although the tracker asks for no repeats.** The [hold comment of 21 December](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528) also asks for "no unchanged requests" and no "repeat provider requests". After each change to the tools or to the check we ran the live checks again, up to five times at one site. 68 of our 155 requests up to 24 December were exact repeats. The three of 25 December, to Montana State (051) and NC State (055), went out once each. We did this because a result should speak for the final version of a tool. For Virginia (171) we left the last repeat out. That site does not show its robots.txt to a program, and a person should read it first.
 
 ## Who can unblock what
 
@@ -71,7 +72,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Who | What we need | Universities |
 | --- | --- | --- |
 | We | Run the live check once more, because the tool has changed since. A person first opens the site's robots.txt (see below) and notes whether `/api` is open. | 171 |
-| Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But the hold speaks of sites that are "denied/challenged or throttled", so an earlier block is possible. A project note also mentions "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. So we suggest asking those two libraries first, and starting with Montana State (051) and NC State (055), if the owner knows of no block there. | 024, 051, 055, 080 |
+| Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these two sites yet, so its network list needs them too. We found no record of a refusal. But the hold speaks of sites that are "denied/challenged or throttled", so an earlier block is possible. A project note also mentions "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. So we suggest asking the two libraries first. | 024, 080 |
 | Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022), eScholarship instead of Dryad (101) or an older repository (138) | 007, 022, 138 |
 | Project owner | Accept or refuse a part of the repository: theses only | 022, 071 |
 | Project owner | Still open although the four were released on 24 December 2026: decide how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our four share one count on each computer. The hosted ones have another: the tracker speaks of a "single shared egress 2 calls/61s" ([comment](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). Neither count knows of the other. | 101, 108, 109, 110 |
@@ -86,6 +87,8 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Boston College Law Library, lawresearchhelp@bc.edu | Say whether the tool may use the search of LIRA, the Law School's repository. LIRA's robots.txt closes it to all programs. | 007 |
 | Boston College Libraries, urbc-ggroup@bc.edu | Permission and a documented search address for the campus repository, `ur.bc.edu`, which refused us with HTTP 403 | 007 |
 | Rutgers University Libraries, rucore@libraries.rutgers.edu | Say whether the tool, which people use from AI apps, may use the search service. The site's robots.txt closes it to all programs, and the whole site to many AI programs, although the library's own page offers it to programs. | 071 |
+| Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) | Say whether a small read-only tool may use the search of ScholarWorks, and why the site closed the connection when we asked for its robots.txt on 25 December 2026, 14:44:10 UTC | 051 |
+| NC State University Libraries, repository@ncsu.edu | Say whether a small read-only tool may use the search. The site's robots.txt leaves it open, but on 25 December 2026, 14:45:03 UTC, a web page came back instead of data. | 055 |
 | East Carolina University Libraries, scholarlycomm@ecu.edu | Say whether a small read-only tool may use the search. A project note mentions earlier refusals there. | 024 |
 | Texas A&M University Libraries, digital@library.tamu.edu | Say whether a tool that shows a few results at a time fits the user agreement | 080 |
 | Hopkins Data Services, dataservices@jhu.edu | Say whether the tool may use the search. The site's robots.txt leaves it open, but a check for robots stops programs there. | 039 |
@@ -109,9 +112,11 @@ John Tordoff opened the pages for 089, 095, 101, 108, 109, 110 and 133 on 24 Dec
 | 022 | Drexel University | [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) | not tried |
 | 171 | University of Virginia | [The University of Virginia Rotunda 3D Data](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) | a check for robots, HTTP 202 |
 
-One more page to open, which our program could not read:
+Three more pages to open, which our program could not read:
 
 - **Virginia (171):** https://dataverse.lib.virginia.edu/robots.txt, the site's rules for programs. Note what it says about `/api`, the address that the tool uses. If it closes that address, the tool has to stop until the library agrees (libra@virginia.edu).
+- **Montana State (051):** https://scholarworks.montana.edu/robots.txt, the site's rules for programs. Note whether it opens at all, and what it says about `/server`, the address that the tool uses. If it does not open in a browser either, the site has a fault.
+- **NC State (055):** [the search that our program sent](https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=10). Note whether it shows data, with many curly brackets, or a web page, and what that page says.
 
 ## Tests
 
@@ -139,8 +144,8 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
-| 051 | [Montana State University](incidents/051-montana-state.md) | ScholarWorks | On hold |
-| 055 | [NC State University](incidents/055-nc-state.md) | NC State Repository | On hold |
+| 051 | [Montana State University](incidents/051-montana-state.md) | ScholarWorks | On hold: the site gave no answer |
+| 055 | [NC State University](incidents/055-nc-state.md) | NC State Repository | On hold: a web page instead of data |
 | 057 | [Northeastern University](incidents/057-northeastern.md) | Digital Repository Service | Blocked: needs permission |
 | 067 | [Princeton University](incidents/067-princeton.md) | Princeton Data Commons | On hold: needs permission |
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |

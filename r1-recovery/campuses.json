@@ -165,6 +165,7 @@
     "kind": "dspace",
     "api": "https://scholarworks.montana.edu/server/api",
     "site": "https://scholarworks.montana.edu",
+    "hold": "The site closed the connection without an answer on 25 December 2026, when this project asked for its robots.txt. Ask Montana State University Library first.",
     "without": "610c29f4-db2a-4271-823e-579af0f45922",
     "samples": [
       {
@@ -188,6 +189,7 @@
     "kind": "dspace",
     "api": "https://repository.lib.ncsu.edu/server/api",
     "site": "https://repository.lib.ncsu.edu",
+    "hold": "The site answered this project's first search with a web page instead of data on 25 December 2026. Ask NC State University Libraries first.",
     "note": "This repository also holds the Winter Simulation Conference proceedings, whose authors can be from anywhere.",
     "samples": [
       {
