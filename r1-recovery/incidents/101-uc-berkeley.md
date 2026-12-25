@@ -1,6 +1,6 @@
 # 101 · UC Berkeley
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched eScholarship, UC Berkeley, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none. The project's directory lists Dryad for this university, so the project owner decides whether eScholarship may stand for it.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person, for a search by keyword only, in eScholarship instead of Dryad.** On 24 December 2026, one run searched eScholarship, UC Berkeley, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: eScholarship refused such a page for UC San Francisco with HTTP 403. John Tordoff opened it on 24 December 2026 and the title matched. Search matches an item's own keywords, not its title or text, so it misses items that have none. The project's directory lists Dryad for this university. The project owner accepted eScholarship for it.
 
 ## What failed
 
@@ -21,7 +21,7 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough, and whether eScholarship may stand for Dryad, which the project's directory lists.
+**Next step:** Decide how all UC tools of the project together keep eScholarship's limit of two requests a minute.
 
 ## Live check
 
@@ -30,6 +30,7 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 - **24 December 2026, 03:18:01 UTC, one request.** To choose test searches, we put ten searches for four campuses into one request to eScholarship. That was too much for one request, and we will not send such a one again. No answer.
 - **24 December 2026, 04:18:08 UTC, one request.** We asked eScholarship for four records by their IDs. All four have the keywords that the new test searches use, and the two for this campus are in Berkeley's part of eScholarship. HTTP 200.
 - **24 December 2026, 04:53:26 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
 
 Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
 

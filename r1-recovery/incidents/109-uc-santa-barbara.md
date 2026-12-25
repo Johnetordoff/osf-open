@@ -1,6 +1,6 @@
 # 109 · UC Santa Barbara
 
-**Search and lookup work, not yet a pass.** On 24 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. The title on the public page is not confirmed: eScholarship refused such a page for UC San Francisco with HTTP 403, so the check does not open it and a person has to. Search matches an item's own keywords, not its title or text, so it misses items that have none.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person, for a search by keyword only.** On 24 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: eScholarship refused such a page for UC San Francisco with HTTP 403. John Tordoff opened it on 24 December 2026 and the title matched. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
@@ -20,13 +20,14 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens the public page once and compares the title. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** Decide how all UC tools of the project together keep eScholarship's limit of two requests a minute.
 
 ## Live check
 
 - **23 December 2026, 22:24:49 UTC, one request.** We asked the site for its robots.txt. It refused: "Request blocked". HTTP 403.
 - **23 December 2026, 23:28:26 UTC, no pass with an earlier version.** 4 requests, last answer HTTP 200. Not shown: second page, title on the public page. The check of page 2 asked for the same first records again, which proves nothing. Since then the code that all tools share has changed: the project's part of it and three details in ours.
 - **24 December 2026, 05:55:30 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
+- **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions".
 
 Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there.
 
