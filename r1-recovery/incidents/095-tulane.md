@@ -32,7 +32,7 @@ Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code
 - **24 December 2026, 03:51:41 UTC, no pass.** 3 requests, last answer HTTP 200. Not shown: title on the public page.
 - **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Symbolic powers of ideals: From interpolation to rational extensions".
 
-Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there.
+Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there. The requests that tested the packaged tool on 24 December, before its release, are not there either ([#159](https://github.com/Johnetordoff/osf-open/pull/159)).
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 

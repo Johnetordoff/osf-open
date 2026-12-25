@@ -86,7 +86,7 @@ Settings are in [campuses.json](campuses.json). A server that is already running
 - `samples` are the two searches of the live check. The first has to find the record that is named with it. Choose one that finds at least two records. The check uses the second only when the first finds too few for a second page: one, or up to ten for the four eScholarship tools. It does not compare the record named with the second. The second search takes one request more, so with `--robots` a check can need six requests to one host. Only five fit in an hour, so it then ends as `no pass`.
 - `interval` is the pause between any two requests in milliseconds, where a site asks for one. Without it, a tool keeps to one request every 2.2 seconds, but after a break two can leave together. The four eScholarship tools (101, 108, 109, 110) differ: only the live check waits that long. On one computer they share two requests a minute, at least four seconds apart.
 
-The project's [plugin index](../plugin-index/README.md) copies the words in bold at the top of each incident file. After changing them, run `python3 scripts/build_master_plugin_index.py` from the top folder of the project. Otherwise the project's offline checks fail.
+The project's [plugin index](../plugin-index/README.md) copies the words in bold at the top of the incident files. After changing them, run `python3 scripts/build_master_plugin_index.py` from the top folder of the project. Otherwise the project's offline checks fail.
 
 ---
 

@@ -32,7 +32,7 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 - **24 December 2026, 04:53:26 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
 - **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
 
-Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
+Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there. The requests that tested the packaged tool on 24 December, before its release, are not there either ([#159](https://github.com/Johnetordoff/osf-open/pull/159)).
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
