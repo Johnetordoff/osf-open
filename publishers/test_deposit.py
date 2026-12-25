@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import fake_providers as fake
+import trial
 from deposit import cli, destinations, handoff, messages
 from deposit import packet as pk
 from deposit.adapters import ADAPTERS
@@ -135,6 +136,29 @@ class Roundtrip(Base):
         self.assertEqual(data["provider_state"], "in_review")
         record, = provider.records.values()
         self.assertEqual(record["review"]["receiver"], {"community": "c-1"})
+
+
+class TestSiteTrial(Base):
+    def test_trial_interrupts_resumes_and_never_submits(self):
+        for site, maker in (("dataverse", fake.FakeDataverse), ("zenodo", fake.FakeInvenio)):
+            with self.subTest(site):
+                provider, lines = maker(self), []
+                self.assertTrue(trial.run(site, Secret(fake.TOKEN), "sandbox", provider.opener, lines.append), lines)
+                text = "\n".join(lines)
+                self.assertIn("needs_reconciliation", text)
+                self.assertNotIn(fake.TOKEN, text)
+                self.assertEqual(len(provider.records), 1)
+                self.assertEqual(text.count("match"), 6, text)
+                self.assertFalse([w for w in provider.writes() if re.search("publish|submit|review", w[1])])
+                self.assertEqual({r[1] for r in provider.requests}, {provider.host})
+                self.assertIn(provider.host, ("demo.dataverse.org", "sandbox.zenodo.org"))
+
+    def test_trial_creates_nothing_with_a_bad_token_or_collection(self):
+        for token, collection in (("synthetic-token-0002", "sandbox"), (fake.TOKEN, "missing"), (fake.TOKEN, "../x")):
+            provider = fake.FakeDataverse(self)
+            with self.assertRaises(DepositError):
+                trial.run("dataverse", Secret(token), collection, provider.opener, lambda _: None)
+            self.assertEqual(provider.writes(), [])
 
 
 class Failures(Base):
