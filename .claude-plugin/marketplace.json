@@ -15,7 +15,7 @@
       "name": "open-scholarship-finders",
       "source": "./plugins/open-scholarship-finders",
       "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "name": "study-ledger",
@@ -1933,7 +1933,7 @@
       "name": "finder-for-bls",
       "source": "./plugins/claude/finder-for-bls",
       "description": "Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "finder-for-oxford-ora",

@@ -463,6 +463,8 @@ BLS_ID = re.compile("(?:survey:[A-Z0-9]{2,3}|[A-Z][A-Z0-9]{4,49})")
 
 
 def bls_ok(d):
+    if get(d, "status") == "REQUEST_NOT_PROCESSED" and "daily threshold" in string_of(d.get("message")).lower():
+        raise FinderError("daily")
     if get(d, "status") != "REQUEST_SUCCEEDED" or not plain(d.get("Results")):
         raise FinderError("schema")
     return d["Results"]
@@ -617,6 +619,7 @@ DEFAULT_LANGUAGE = _kept if _kept in LANGUAGES else "en"
 ERROR_TEXT = {
     "invalid": "Use public keywords or a valid repository ID. No URLs, credentials or extra arguments.",
     "busy": "Provider requests are paused. Wait for the cooldown before trying again.",
+    "daily": "The source's daily request limit for this network is used up. Try again tomorrow.",
     "queued": "Several local lookups are pending. Wait for them to finish.",
     "clock": "The local clock changed during request pacing. Try again later.",
     "unavailable": "The public record could not be verified.",
@@ -643,6 +646,12 @@ TEXT = {
         "Les requêtes vers la source sont suspendues. Attendez la fin de la pause avant de réessayer.",
         "Запросы к источнику приостановлены. Дождитесь окончания паузы, прежде чем повторить попытку.",
         "Las solicitudes a la fuente están en pausa. Espera a que termine la pausa antes de volver a intentarlo."),
+    ERROR_TEXT["daily"]: (
+        "استُنفد الحدّ اليومي للطلبات الذي يسمح به المصدر لهذه الشبكة. حاول مجددًا غدًا.",
+        "数据来源允许此网络每天发送的请求数已用完。请明天再试。",
+        "La limite quotidienne de requêtes que la source accorde à ce réseau est atteinte. Réessayez demain.",
+        "Дневной лимит запросов, который источник выделяет этой сети, исчерпан. Повторите попытку завтра.",
+        "Se agotó el límite diario de solicitudes que la fuente permite a esta red. Vuelve a intentarlo mañana."),
     ERROR_TEXT["queued"]: (
         "هناك عدة عمليات بحث محلية قيد الانتظار. انتظر حتى تنتهي.",
         "有多个本地查询正在等待。请等它们完成。",

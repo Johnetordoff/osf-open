@@ -429,6 +429,21 @@ class RepositoryProfiles(unittest.TestCase):
         r = next_kit("bls", [data]).call("bls_record", {"id": rid})
         self.assertEqual(r["structuredContent"]["record"]["observations"][0]["value"], "3.7")
 
+    def test_bls_says_when_its_daily_limit_is_used_up(self):
+        spent = {"status": "REQUEST_NOT_PROCESSED", "responseTime": 0, "Results": {}, "message": [
+            "Request could not be serviced, as the daily threshold for total number of requests allocated to the user "
+            "with registration key  has been reached."]}
+        kit = next_kit("bls", [spent, spent, dict(spent, message=["Another reason"]), dict(spent, message=None)])
+        said = []
+        for name, args in (("bls_search", {"query": "Time Use"}), ("bls_record", {"id": "survey:TU", "language": "fr"}),
+                           ("bls_search", {"query": "Time Use"}), ("bls_search", {"query": "Time Use"})):
+            answer = kit.call(name, args)
+            self.assertTrue(answer["isError"])
+            said.append(answer["content"][0]["text"])
+            kit.advance()
+        daily, schema = finder.ERROR_TEXT["daily"], finder.ERROR_TEXT["schema"]
+        self.assertEqual(said, [daily, finder.say(daily, "fr"), schema, schema])
+
     def test_epa_query_prevents_path_separator_injection(self):
         kit = next_kit("epa", [])
         self.assertTrue(kit.call("epa_search", {"query": "name/equals/other"})["isError"])
