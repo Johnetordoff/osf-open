@@ -1,0 +1,146 @@
+[
+  {
+    "id": "zotero",
+    "product": "Zotero",
+    "preferred": true,
+    "formats": [
+      "ris",
+      "bib"
+    ],
+    "acceptance": "Citation round-trip preserves DOI, authors and Unicode",
+    "status": "planned"
+  },
+  {
+    "id": "zotero-migration",
+    "product": "EndNote",
+    "preferred": false,
+    "formats": [
+      "ris",
+      "bib"
+    ],
+    "acceptance": "Citation round-trip preserves DOI, authors and Unicode",
+    "status": "planned"
+  },
+  {
+    "id": "logseq",
+    "product": "Logseq",
+    "preferred": true,
+    "formats": [
+      "md",
+      "json"
+    ],
+    "acceptance": "Preserve links and report unsupported block references",
+    "status": "planned"
+  },
+  {
+    "id": "logseq-migration",
+    "product": "Roam Research",
+    "preferred": false,
+    "formats": [
+      "md",
+      "json"
+    ],
+    "acceptance": "Preserve links and report unsupported block references",
+    "status": "planned"
+  },
+  {
+    "id": "libreoffice",
+    "product": "LibreOffice",
+    "preferred": true,
+    "formats": [
+      "odt",
+      "ods",
+      "odp",
+      "docx",
+      "xlsx",
+      "pptx"
+    ],
+    "acceptance": "Compare document content and flag layout losses",
+    "status": "planned"
+  },
+  {
+    "id": "libreoffice-migration",
+    "product": "Microsoft Office",
+    "preferred": false,
+    "formats": [
+      "odt",
+      "ods",
+      "odp",
+      "docx",
+      "xlsx",
+      "pptx"
+    ],
+    "acceptance": "Compare document content and flag layout losses",
+    "status": "planned"
+  },
+  {
+    "id": "stirling-pdf",
+    "product": "Stirling PDF",
+    "preferred": true,
+    "formats": [
+      "pdf"
+    ],
+    "acceptance": "Preserve originals; verify page counts and flag signatures",
+    "status": "planned"
+  },
+  {
+    "id": "stirling-pdf-migration",
+    "product": "Adobe Acrobat Pro",
+    "preferred": false,
+    "formats": [
+      "pdf"
+    ],
+    "acceptance": "Preserve originals; verify page counts and flag signatures",
+    "status": "planned"
+  },
+  {
+    "id": "excalidraw",
+    "product": "Excalidraw",
+    "preferred": true,
+    "formats": [
+      "excalidraw",
+      "svg",
+      "pdf"
+    ],
+    "acceptance": "Preserve editable elements where supported; flag flattened exports",
+    "status": "planned"
+  },
+  {
+    "id": "excalidraw-migration",
+    "product": "Miro",
+    "preferred": false,
+    "formats": [
+      "excalidraw",
+      "svg",
+      "pdf"
+    ],
+    "acceptance": "Preserve editable elements where supported; flag flattened exports",
+    "status": "planned"
+  },
+  {
+    "id": "typst",
+    "product": "Typst",
+    "preferred": true,
+    "formats": [
+      "typ",
+      "tex",
+      "bib",
+      "pdf"
+    ],
+    "acceptance": "Compile synthetic manuscripts and report unsupported LaTeX",
+    "status": "planned"
+  },
+  {
+    "id": "typst-migration",
+    "product": "Overleaf Pro",
+    "preferred": false,
+    "formats": [
+      "typ",
+      "tex",
+      "bib",
+      "pdf"
+    ],
+    "acceptance": "Compile synthetic manuscripts and report unsupported LaTeX",
+    "status": "planned"
+  }
+]
