@@ -17,7 +17,7 @@ The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enume
 | ID | Version | Scope | Source | Local gateway | Gemini CLI | Antigravity | Live use case |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `osf-open/osf-open` | 0.3.0 | other | `plugins/osf-open` | portable-stdio-candidate | not-generated / unverified | not-generated / unverified | unverified |
-| `osf-open/open-scholarship-finders` | 0.3.1 | finder | `plugins/open-scholarship-finders` | skill-only-or-unindexed | not-generated / unverified | not-generated / unverified | unverified |
+| `osf-open/open-scholarship-finders` | 0.3.2 | finder | `plugins/open-scholarship-finders` | skill-only-or-unindexed | not-generated / unverified | not-generated / unverified | unverified |
 | `osf-open/study-ledger` | 0.3.2 | study-ledger | `pinned archive` | unavailable | released-candidate / connected | released-candidate / strict-install-pass | unverified |
 | `osf-open/study-ledger-review` | 0.3.2 | study-ledger | `plugins/study-ledger-review-claude-code` | remote-or-mixed | not-generated / unverified | not-generated / unverified | unverified |
 | `osf-open/finder-for-harvard-dataverse` | 1.1.1 | finder | `plugins/finder-for-harvard-dataverse` | portable-stdio-candidate | staged / pass | staged / partial-native-install-pass | installed-runtime-search-and-exact-lookup-pass |
