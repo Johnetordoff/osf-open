@@ -72,15 +72,14 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | --- | --- | --- |
 | We | Run the live check once more, because the tool has changed since. A person first opens the site's robots.txt (see below) and notes whether `/api` is open. | 171 |
 | Project owner | Lift the hold, so that one live check can run: up to 5 requests to each site, robots.txt first. Our test environment cannot reach these four sites yet, so its network list needs them too. We found no record of a refusal. But the hold speaks of sites that are "denied/challenged or throttled", so an earlier block is possible. A project note also mentions "earlier provider denials" at East Carolina (024), and at Texas A&M (080) the library's own script expects a check for robots on this search. So we suggest asking those two libraries first, and starting with Montana State (051) and NC State (055), if the owner knows of no block there. | 024, 051, 055, 080 |
-| Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022), eScholarship instead of Dryad (101) or an older repository (138) | 007, 022, 101, 138 |
-| Project owner | Accept or refuse a part of the repository: theses only | 022, 071, 089, 095 |
-| Project owner | Say whether a search by an item's own keywords is enough, because eScholarship offers programs no title or full-text search. It misses items that have no keywords. At UC Santa Cruz 87% have some. | 101, 108, 109, 110 |
-| Project owner | Decide before a release how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our four share one count on each computer. The hosted ones have another: the tracker speaks of a "single shared egress 2 calls/61s" ([comment](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). Neither count knows of the other. | 101, 108, 109, 110 |
+| Project owner | Accept or refuse another source than the listed repository: the Law School's repository (007), the library catalog (022), eScholarship instead of Dryad (101) or an older repository (138) | 007, 022, 138 |
+| Project owner | Accept or refuse a part of the repository: theses only | 022, 071 |
+| Project owner | Still open although the four were released on 24 December 2026: decide how all UC tools of the project together keep eScholarship's limit of two requests a minute. Our four share one count on each computer. The hosted ones have another: the tracker speaks of a "single shared egress 2 calls/61s" ([comment](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)). Neither count knows of the other. | 101, 108, 109, 110 |
 | Project owner | Say whether records of the Galveston campus and of partner organizations count for Texas A&M. Most Galveston records are left out for now. | 080 |
 | Project owner | Say whether the university's data archive, or the journal Maine Policy Review, which the tracker names, could stand for Maine if the library keeps the login | 132 |
 | Project owner | Change the address of UT Dallas in the live directory (item 13) | 089 |
 | Project owner | Say whether the tools may name the project when they send a request. Now they use the neutral name `research-metadata-check/1.0`. | all |
-| Project owner | Say whether a person's look at the public page completes the check, where a program cannot read that page. The titles of 089, 095, 101, 108, 109, 110 and 133 are confirmed. For the others, open each page once, or name someone who does. | 013, 022, 067, 089, 095, 101, 108, 109, 110, 133, 171 |
+| Project owner | Open each public page once and compare the title, or name someone who does. The owner accepted such a check for 089, 095, 101, 108, 109, 110 and 133 on 25 December 2026 (UTC). | 013, 022, 067, 171 |
 | Project owner, or Figshare support and Carnegie Mellon University Libraries, kilthub@andrew.cmu.edu | Say whether Figshare's terms allow a free search tool for other people | 013 |
 | Texas Digital Library (TDL), support@tdl.org, and, except for 093, the university's own library (contact in each incident file) | Say whether a small read-only tool may use the search. Two of its sites have refused us: Baylor's (005) on 20 December and the Texas Data Repository (093) on 23 December. Its office is closed until 1 January, and the help desk is back on 4 January 2027. When both agree, the project owner lifts the hold. A yes for the Texas Data Repository also opens the data of 080 (item 19). | 005, 081, 091, 093, 123, 167 |
 | Dryad, help@datadryad.org ([contact form](https://datadryad.org/contact)) | Only if the project owner wants research data too: say why Dryad refused our search, and whether a tool may use it. A yes opens the data of six universities (item 19). | 051, 055, 101, 108, 109, 110 |
@@ -96,13 +95,13 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Northeastern University Library, Library-Repository-Team@northeastern.edu | Permission, and which public collection to search | 057 |
 | University of Maine library, um.library.spc@maine.edu | Open the catalog's search for programs, or give us a login that can only read | 132 |
 | UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository still runs. Our three tries got no connection. A person can also open https://uml.dspacedirect.org in a browser to see. | 138 |
-| Drexel University Libraries, libsystems@drexel.edu; UT Dallas Libraries, libspco@utdallas.edu; Tulane University Libraries, digital@tulane.edu | Say whether they welcome the tool, before a release. Their search is open, but its supplier describes it as a service for library systems. | 022, 089, 095 |
+| Drexel University Libraries, libsystems@drexel.edu; UT Dallas Libraries, libspco@utdallas.edu; Tulane University Libraries, digital@tulane.edu | Say whether they welcome the tool. Those for 089 and 095 were released on 24 December 2026 without asking. Their search is open, but its supplier describes it as a service for library systems. | 022, 089, 095 |
 
 ## Pages for a person to open
 
 Each of these tools found a known record on the live site and read it by its ID. The title on the public page is still open. For Virginia (171), the live check also has to run once more. Open each title below. The page should show the same title. Then write the date and the title that the person saw into the incident file, also when the page does not open or shows something else. The links for Drexel (022) and Tulane (095) follow the usual pattern of this kind of catalog. We put them together ourselves, and nobody has opened Drexel's yet.
 
-John Tordoff opened the pages for 089, 095, 101, 108, 109, 110 and 133 on 24 December 2026. All seven showed the expected title, so they are no longer listed here.
+John Tordoff opened the pages for 089, 095, 101, 108, 109, 110 and 133 on 24 December 2026. All seven showed the expected title. He then accepted them as passed, with the limits in the table of all 29.
 
 | Key | University | Title and link | Our program |
 | --- | --- | --- | --- |
@@ -148,17 +147,17 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 071 | [Rutgers University-New Brunswick](incidents/071-rutgers.md) | RUcore theses | On hold: closed to programs |
 | 080 | [Texas A&M University](incidents/080-texas-am.md) | OAKTrust | On hold |
 | 081 | [Texas Tech University](incidents/081-texas-tech.md) | ThinkTech | On hold |
-| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Search and lookup work; title confirmed by a person |
+| 089 | [UT Dallas](incidents/089-ut-dallas.md) | UT Dallas Theses and Dissertations | Passed, title checked by a person, theses only |
 | 091 | [UT San Antonio](incidents/091-ut-san-antonio.md) | Runner Research Press | On hold |
 | 093 | [UT Health San Antonio](incidents/093-ut-health-san-antonio.md) | UT Health San Antonio Dataverse, Texas Data Repository | On hold: refused |
-| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Search and lookup work; title confirmed by a person |
-| 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | eScholarship, UC Berkeley | Search and lookup work; title confirmed by a person |
-| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Search and lookup work; title confirmed by a person |
-| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Search and lookup work; title confirmed by a person |
-| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Search and lookup work; title confirmed by a person |
+| 095 | [Tulane University](incidents/095-tulane.md) | Tulane Theses and Dissertations Archive | Passed, title checked by a person, theses only |
+| 101 | [UC Berkeley](incidents/101-uc-berkeley.md) | eScholarship, UC Berkeley | Passed, title checked by a person, keyword search only |
+| 108 | [UC San Francisco](incidents/108-uc-san-francisco.md) | eScholarship, UC San Francisco | Passed, title checked by a person, keyword search only |
+| 109 | [UC Santa Barbara](incidents/109-uc-santa-barbara.md) | eScholarship, UC Santa Barbara | Passed, title checked by a person, keyword search only |
+| 110 | [UC Santa Cruz](incidents/110-uc-santa-cruz.md) | eScholarship, UC Santa Cruz | Passed, title checked by a person, keyword search only |
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
-| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Search and lookup work; title confirmed by a person |
+| 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Passed, title checked by a person |
 | 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
 | 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |

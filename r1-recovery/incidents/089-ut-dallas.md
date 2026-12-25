@@ -1,6 +1,6 @@
 # 089 · UT Dallas
 
-**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. Our program did not open one. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person, for theses only.** On 24 December 2026, one run searched the collection "UT Dallas Theses and Dissertations", found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. Our program did not open one. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not the faculty papers and archives in the Digital Repository.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool for the old address is gone. The new one searches the collection "UT Da
 
 Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The title is confirmed. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool, before a release.
+**Next step:** Ask UT Dallas Libraries, libspco@utdallas.edu, whether they welcome the tool. It was released on 24 December 2026 without asking.
 
 ## Live check
 

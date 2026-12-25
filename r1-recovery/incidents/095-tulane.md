@@ -1,6 +1,6 @@
 # 095 · Tulane University
 
-**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. Our program did not open the record page. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person, for theses only.** On 24 December 2026, one run searched the Theses and Dissertations Archive, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: this kind of library catalog builds its record pages in the browser, so a program is not expected to find a title there. The library's viewer page, which we opened, held none. Our program did not open the record page. John Tordoff opened it on 24 December 2026 and the title matched. The tool covers graduate theses and dissertations, not Tulane's other digital collections.
 
 ## What failed
 
@@ -18,7 +18,7 @@ The tool searches the Theses and Dissertations Archive through the library catal
 
 Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The title is confirmed. The project owner decides whether that completes the check. The owner also says whether theses alone count. Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool, before a release.
+**Next step:** Ask Tulane's digital collections team, digital@tulane.edu, whether they welcome the tool. It was released on 24 December 2026 without asking.
 
 ## Live check
 

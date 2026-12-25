@@ -2,10 +2,10 @@
 
 Search tools (Finders) for the research repositories of 29 universities. All 29 are on the project's list of 187 top research universities (R1), and on 21 December 2026 the project's tracker, [issue #104](https://github.com/Johnetordoff/osf-open/issues/104), still counted them as open, which means not finished.
 
-State on 24 December 2026, 06:57 UTC, with the titles that a person checked later that day:
+State on 24 December 2026, 06:57 UTC, with the project owner's decisions up to 25 December:
 
-- **None passed** the full live check. The project owner has not yet said whether a title checked by a person completes it.
-- **9 work on the live site**: a known record is found, the exact lookup gives the same record, and page 2 moves on. These sites do not show the title on the public page to a program, or are not expected to. A person confirmed it on 24 December 2026 for 089, 095, 101, 108, 109, 110 and 133, and still has to for 013 and 022.
+- **7 passed**: 089, 095, 101, 108, 109, 110, 133. A known record is found, the exact lookup gives the same record, and page 2 moves on. These sites do not show the title on the public page to a program, so the project owner opened it and accepted that as the last step. `live_check.py` still prints `no pass` for them, because it counts only what a program saw. Limits: 089 and 095 cover theses only. 101, 108, 109 and 110 search only an item's own keywords. 101 uses eScholarship instead of Dryad.
+- **2 more work on the live site**, but a person still has to compare the title: 013, 022.
 - **1 found and read a known record in an earlier version** of the tool. The present version still needs its live check: 171. For Virginia (171), a person should first read the site's rules for programs.
 - **1 is built, but not confirmed live**: 138.
 - **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183.
@@ -63,7 +63,7 @@ A live check passes only when one run finds a known record by search, reads the 
 | `waiting` | With `--wait`: the limits leave no room yet |
 | `with an earlier version` | The tool, its settings or the rules of the check have changed since, so check it again |
 
-Some sites check for robots on their record pages, and some library catalogs build those pages in the browser. A program cannot read the title there, so such a run ends as `no pass` with only the title missing. A person then opens the page in a browser and compares the title. The project owner decides whether that completes the check. Write the date and the title that the person saw into the incident file.
+Some sites check for robots on their record pages, and some library catalogs build those pages in the browser. A program cannot read the title there, so such a run ends as `no pass` with only the title missing. A person then opens the page in a browser and compares the title. The project owner decides whether that completes the check, as he did for seven on 25 December 2026. Write the date and the title that the person saw into the incident file.
 
 The runner keeps to 20 requests an hour and 5 per host. It stops at the first refusal, throttle or challenge page, rests that host for at least an hour, and never retries. Add `--wait` to check several universities in turn as the limits allow. The limits count the requests in `receipts/` of one checkout. The project shares one limit of 20 an hour, and the runner cannot see the requests of other live tests. So look at the project's [Actions page](https://github.com/Johnetordoff/osf-open/actions) first, and start nothing while another live test is running.
 

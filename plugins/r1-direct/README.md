@@ -17,7 +17,7 @@ These ask the university's own repository or library catalog, never an index of 
 | UC Santa Cruz | eScholarship, UC Santa Cruz | [`finder-for-uc-santa-cruz-escholarship`](finder-for-uc-santa-cruz-escholarship/README.md) |
 | University of Maryland, Baltimore County | ScholarWorks@UMBC | [`finder-for-umbc-scholarworks`](finder-for-umbc-scholarworks/README.md) |
 
-**Checked on 24 December 2026.** Search, exact lookup and page 2 worked for all seven. A program could not read the public pages, so John Tordoff opened one for each and confirmed its title. [R1 recovery](../../r1-recovery/README.md) does not count them as passes until he decides that this completes the check.
+**Checked on 24 December 2026.** Search, exact lookup and page 2 worked for all seven. A program could not read the public pages, so John Tordoff opened one for each and confirmed its title. He accepted that check, so [R1 recovery](../../r1-recovery/README.md) counts all seven as passed, with their limits.
 
 The packages also hold a `plugin.json` and `mcp.json` for Codex. John Tordoff approved their icons on 24 December 2026, so they are in the [OpenAI catalog](../../.agents/plugins/marketplace.json).
 

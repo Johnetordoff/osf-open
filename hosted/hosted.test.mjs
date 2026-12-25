@@ -35,6 +35,14 @@ const oai = url => {
   return new Response(`<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><${op}><record><header><identifier>oai:${host}:${series}-${id}</identifier><setSpec>publication:${series}</setSpec></header><metadata><oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Water &amp; research</dc:title><dc:identifier>https://${host}/${series}/1</dc:identifier></oai_dc:dc></metadata></record></${op}></OAI-PMH>`);
 };
 const dandi = () => Response.json({results: [{identifier: '000017', embargo_status: 'OPEN', most_recent_published_version: {version: '0.240329.1926', name: 'Distributed coding'}}]});
+// The limiter spaces the slots exactly. Each request leaves a moment after its slot, so two sends may sit slightly closer.
+function spaced(db, calls, gap, count) {
+  const steps = list => list.sort((a, b) => a - b).slice(1).map((at, i) => at - list[i]);
+  const slots = steps(db.prepare('SELECT ts FROM direct_rate').all().map(row => row.ts)), sent = steps(calls.map(c => c.at));
+  assert.equal(slots.length, count - 1); assert.equal(sent.length, count - 1);
+  assert.ok(slots.every(ms => ms >= gap), `slots ${slots} ms apart, not ${gap}`);
+  assert.ok(sent.every(ms => ms >= gap - 100), `requests ${sent} ms apart, not about ${gap}`);
+}
 const busy = () => new Response('', {status: 429, headers: {'Retry-After': '7200'}});
 
 test('many searches of one collection share a single download', async t => {
@@ -50,28 +58,25 @@ test('many searches of one collection share a single download', async t => {
 });
 
 test('an exact lookup still checks the source', async t => {
-  const {DB} = database(), calls = source(t, oai);
+  const {db, DB} = database(), calls = source(t, oai);
   const found = await call(repositories, DB, 'mst', 'search', {query: 'water'});
   const r = await call(repositories, DB, 'mst', 'lookup', {id: found.structuredContent.records[0].id});
   assert.deepEqual(r.structuredContent.records, found.structuredContent.records);
-  assert.equal(calls.length, 2);
-  assert.ok(calls[1].at - calls[0].at >= 2200);
+  spaced(db, calls, 2200, 2);
 });
 
 test('different repositories asked at once wait their turn', async t => {
-  const {DB} = database(), calls = source(t, oai);
+  const {db, DB} = database(), calls = source(t, oai);
   const all = await Promise.all(['mst', 'und', 'uri'].map(key => call(repositories, DB, key, 'search', {query: 'water'})));
   assert.ok(all.every(r => !r.isError), JSON.stringify(all));
-  const at = calls.map(c => c.at).sort((a, b) => a - b);
-  for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= 2200);
+  spaced(db, calls, 2200, 3);
 });
 
 test('regional searches asked at once wait their turn', async t => {
-  const {DB} = database(), calls = source(t, dandi);
+  const {db, DB} = database(), calls = source(t, dandi);
   const all = await Promise.all([1, 2, 3, 4].map(() => call(regional, DB, 'dandi', 'search', {query: 'Neuropixels'})));
   assert.deepEqual(all.map(r => r.structuredContent.outcome), Array(4).fill('success'));
-  const at = calls.map(c => c.at).sort((a, b) => a - b);
-  for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= 800);
+  spaced(db, calls, 800, 4);
 });
 
 test('a requested pause is kept, explained and uses no budget', async t => {
@@ -164,11 +169,10 @@ test('R1 routes refuse records from elsewhere, bad input and extra arguments', a
 });
 
 test('R1 searches asked at once wait, and a pause names its end', async t => {
-  const {DB} = database(); let current = r1Reply(r1.cmu.cfg, r1Row(r1.cmu.cfg)); const calls = source(t, url => current(url));
+  const {db, DB} = database(); let current = r1Reply(r1.cmu.cfg, r1Row(r1.cmu.cfg)); const calls = source(t, url => current(url));
   const all = await Promise.all([1, 2, 3].map(() => call(repositories, DB, 'cmu', 'search', {query: 'river'})));
   assert.ok(all.every(r => !r.isError));
-  const at = calls.map(c => c.at).sort((a, b) => a - b);
-  for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= 1000);
+  spaced(db, calls, 1100, 3);
   await DB.prepare('DELETE FROM direct_rate WHERE ts>?').bind(0).run(); current = busy;
   const r = (await call(repositories, DB, 'cmu', 'search', {query: 'river'})).structuredContent;
   assert.equal(r.reason, 'provider_hold'); assert.ok(r.retryAfterSeconds > 7100);
