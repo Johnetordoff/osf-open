@@ -31,8 +31,6 @@ Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/6kq360ss) and compares its title with "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions](https://escholarship.org/uc/item/6kq360ss), with the search "dark triad"
@@ -73,7 +71,6 @@ Most pages outside GitHub were read through search results only, because our tes
 
 - eScholarship offers programs no title or full-text search. The project owner accepted a search by keyword, but it misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too. Should a later version ask for both?
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
-- Should the library's own thesis repository represent the campus instead?
 
 ---
 

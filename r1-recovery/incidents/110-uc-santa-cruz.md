@@ -35,8 +35,6 @@ Built: `ucsc_escholarship_search` and `ucsc_escholarship_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/110.json](../receipts/110.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/4gj774jj) and compares its title with "The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [The Influence Of Climate Change And Evolution On Mosquito Life History Traits And Pathogen Transmission](https://escholarship.org/uc/item/4gj774jj), with the search "mosquito evolution"

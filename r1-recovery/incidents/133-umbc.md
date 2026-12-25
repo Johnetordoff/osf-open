@@ -32,8 +32,6 @@ Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/133.json](../receipts/133.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45) and compares its title with "Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Detecting Laser Fault Injection Attacks via Time-to-Digital Converter Sensors](https://mdsoar.org/items/7cf04977-3414-476a-a89a-8e7e44135a45), with the search "laser fault injection"

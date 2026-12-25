@@ -31,8 +31,6 @@ Built: `ucsf_escholarship_search` and `ucsf_escholarship_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/108.json](../receipts/108.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/9g6346d8) and compares its title with "Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Assessment of the Prevalence and Impact of Social Determinants of Health in Successful Newly Licensed Registered Nurses While in School](https://escholarship.org/uc/item/9g6346d8), with the search "social determinants of health, nursing students"

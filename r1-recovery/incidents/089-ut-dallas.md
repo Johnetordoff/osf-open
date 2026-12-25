@@ -37,8 +37,6 @@ Built: `utdallas_theses_direct_search` and `utdallas_theses_direct_record`. The 
 
 Every request, with its time, address and HTTP status: [receipts/089.json](../receipts/089.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421) and compares its title with "Advancements in domain adaptation for speaker recognition and effective speaker de-identification".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Advancements in domain adaptation for speaker recognition and effective speaker de-identification](https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma9927940413901421), with the search "speaker recognition"

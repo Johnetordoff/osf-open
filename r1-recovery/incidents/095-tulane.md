@@ -34,8 +34,6 @@ Built: `tulane_theses_direct_search` and `tulane_theses_direct_record`. The code
 
 Every request, with its time, address and HTTP status: [receipts/095.json](../receipts/095.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326) and compares its title with "Symbolic powers of ideals: From interpolation to rational extensions".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Symbolic powers of ideals: From interpolation to rational extensions](https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma9945843276606326), with the search "symbolic powers ideals"

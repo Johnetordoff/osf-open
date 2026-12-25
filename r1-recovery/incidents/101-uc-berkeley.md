@@ -34,8 +34,6 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 
 Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/29x334z7) and compares its title with "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California](https://escholarship.org/uc/item/29x334z7), with the search "crowdsourcing, smoke"
