@@ -143,8 +143,6 @@ UCLA Library switched off its Dataverse for the winter closure, so `finder-for-u
 
 ## Institutions and archives (run on your computer, need Python 3.12)
 
-`finder-for-uc-berkeley-research-data` has not been checked live yet. On 25 December 2026, Dryad refused the cloud address that the check came from.
-
 | Plugin | What it does |
 | --- | --- |
 | [`finder-for-chop-dataverse`](../../plugins/finder-for-chop-dataverse/README.md) | Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links. |
