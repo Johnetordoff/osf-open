@@ -53,7 +53,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
-**Other sources.** The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://libraryhelp.ucsf.edu/hc/en-us/articles/9656580509463-What-is-the-Dryad-Data-Repository) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, the code of that tool, which is still here, can search this university's data too, with settings of its own.
+**Other sources.** The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://libraryhelp.ucsf.edu/hc/en-us/articles/9656580509463-What-is-the-Dryad-Data-Repository) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. The likely cause was the address of our test environment: on 25 December the project's [Finder for UC Berkeley Research Data](../../plugins/finder-for-uc-berkeley-research-data/README.md), which searches Dryad, passed its live check on GitHub ([run](https://github.com/Johnetordoff/osf-open/actions/runs/51696985149)). A Finder like it could cover this university's data too.
 
 ## Limits and permission
 
@@ -71,7 +71,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
+- eScholarship offers programs no title or full-text search. The project owner accepted a search by keyword, but it misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too. Should a later version ask for both?
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 - Would eScholarship let a program read its item pages? It refused the check there, although its interface for programs had just answered.
 
