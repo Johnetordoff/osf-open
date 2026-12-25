@@ -251,6 +251,7 @@ class Rules:
         patterns = re.findall(r"(?im)^[ \t]*disallow[ \t]*:[ \t]*([^\s#]*[*$][^\s#]*)", text)
         self.patterns = [re.compile(".*".join(map(re.escape, p.removesuffix("$").split("*"))) + ("$" if p.endswith("$") else ""))
                          for p in patterns]
+        self.delay = self.rules.crawl_delay(core.USER_AGENT) or 0
 
     def closes(self, url):
         path = url[len(urllib.parse.urljoin(url, "/")) - 1:]
@@ -258,9 +259,20 @@ class Rules:
 
 
 def read_rules(campus, network):
-    """Ask the site for its robots.txt, one request. Later requests of this runner keep to it. Returns why the check
+    """Ask the site for its robots.txt, once in a run of this program. Later requests keep to it. Returns why the check
     cannot go on, or nothing. A site without the file (HTTP 404) has no rules."""
     origin = "https://" + urllib.parse.urlsplit(finders.options(campus)["client"].origin).netloc
+    host = urllib.parse.urlsplit(origin).hostname
+
+    def too_fast():
+        """A longer pause than the tool keeps. The tool has to keep it too, so it belongs in the settings."""
+        delay = network.rules[host].delay
+        if delay > max(GAP, campus.get("interval", 0) / 1000):
+            return 'robots.txt asks for %d seconds between two requests. Set "interval" to %d in campuses.json first' % (
+                delay, 1000 * delay)
+
+    if host in network.rules:  # Known since an earlier campus on this host, or since before a wait.
+        return too_fast()
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"], "finder": None,
            "purpose": "Read what the site asks of programs.", "commit": commit(), "user_agent": core.USER_AGENT,
            "started_utc": utc(network.now()), "finished_utc": utc(network.now()), "requests": [],
@@ -277,9 +289,12 @@ def read_rules(campus, network):
                 raise Stop("too long")
         text = data.decode("utf-8", "replace")
         response.close()
-        if response.status == 200 and "html" not in network.run[-1]["type"]:
-            network.rules[urllib.parse.urlsplit(origin).hostname] = Rules(text)
-        elif response.status != 404:
+        if response.status == 404:
+            network.rules[host] = Rules("")
+        elif response.status == 200 and "html" not in network.run[-1]["type"]:
+            network.rules[host] = Rules(text)
+        else:
+            network.rest()  # It may be a check for robots.
             problem = "HTTP %s, %s" % (response.status, network.run[-1]["type"])
     except Later:
         raise
@@ -290,7 +305,7 @@ def read_rules(campus, network):
     run["finished_utc"] = utc(network.now())
     network.save()
     network.past, network.run = network.past + network.run, []
-    return run.get("stopped")
+    return run.get("stopped") or too_fast()
 
 
 def check(campus, network):

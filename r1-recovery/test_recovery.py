@@ -1301,6 +1301,27 @@ class Acceptance(unittest.TestCase):
                 code, out = self.main("--robots", "000")
                 self.assertEqual((code, len(self.requests)), (1, 1), out)  # Nothing but robots.txt was asked for.
                 self.assertIn(why, out)
+                self.assertEqual("rest_until" in live_check.runs("000")[0]["requests"][0], "could not be read" in why)
+
+    def test_robots_txt_is_asked_for_once_in_a_run(self):
+        for status in (200, 404):  # The second campus is on the same host, so it has to wait for an hour.
+            with self.subTest(status):
+                self.setUp()
+                self.replies = [(status, {"content-type": "text/plain"}, ""), *self.good(), *self.good()]
+                code, out = self.main("--robots", "--wait", "000", "001")
+                self.assertEqual([code, out.count("PASS"), out.count("waiting: no room")], [0, 2, 1], out)
+                self.assertEqual([url.endswith("/robots.txt") for _, url, _ in self.requests], [True] + [False] * 8)
+
+    def test_a_longer_pause_in_robots_txt_is_kept(self):
+        asks = 200, {"content-type": "text/plain"}, "User-agent: *\nCrawl-delay: 10\n"
+        self.replies = [asks]
+        code, out = self.main("--robots", "000", "001")
+        self.assertEqual([code, len(self.requests), out.count("asks for 10 seconds")], [1, 1, 2], out)
+        self.setUp()
+        self.campus, self.replies = dict(self.campus, interval=10000), [asks, *self.good()]
+        self.assertEqual(self.main("--robots", "000")[0], 0)
+        times = [t for t, _, _ in self.requests]
+        self.assertTrue(all(b - a >= 10 for a, b in zip(times, times[1:])), times)
 
     def test_a_run_that_is_cut_off_rests_the_host(self):
         self.run_check(*self.good())  # What was on file when the first request left:
