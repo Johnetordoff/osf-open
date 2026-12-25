@@ -1,6 +1,6 @@
 {
   "name": "finder-for-bls",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"
