@@ -353,15 +353,17 @@ def read_rules(campus, network):
     try:
         response = network(origin + "/robots.txt", 0, headers={"Accept": "text/plain", "User-Agent": core.USER_AGENT})
         data, deadline = b"", time.monotonic() + 30
-        for chunk in response.chunks:
+        for chunk in response.chunks if response.status == 200 else ():
             data += chunk
             if len(data) > 512000 or time.monotonic() > deadline:
                 problem = "it takes more than 500 KiB or 30 seconds"
                 break
         response.close()
-        rules = Rules(data.decode("utf-8", "replace") if response.status == 200 else "")
+        rules = Rules(data.decode("utf-8", "replace"))
         if response.status not in (200, 404) or not rules.known:
             problem = "HTTP %s, %s" % (response.status, network.run[-1]["type"] or "no type")
+        elif response.status == 200 and len(data) < core.js_number(response.headers.get("content-length")):
+            problem = problem or "the answer broke off"  # Python reports no error here.
     except Later:
         raise
     except Exception as error:

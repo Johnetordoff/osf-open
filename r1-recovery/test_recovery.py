@@ -1285,7 +1285,7 @@ class Acceptance(unittest.TestCase):
 
     def test_robots_txt_is_read_first_and_kept(self):
         def robots(text, status=200, kind="text/plain"):
-            return status, {"content-type": kind}, text
+            return status, {"content-type": kind, "content-length": str(len(text))}, text
         for text in ("User-agent: *\nDisallow: /search\n", "", "User-agent: other\nDisallow: /\n"):
             with self.subTest(text):
                 self.setUp()
@@ -1295,7 +1295,7 @@ class Acceptance(unittest.TestCase):
                 self.assertTrue(self.requests[0][1].endswith("/robots.txt"))
                 self.assertEqual([r["finder"] for r in live_check.runs("000")], [None, "campus"])
         self.setUp()
-        self.replies = [robots("gone", 404), *self.good()]  # No file, no rules.
+        self.replies = [(*robots("gone" * 200000, 404), ConnectionResetError("closed")), *self.good()]  # No file, no rules.
         self.assertEqual(self.main("--robots", "000")[0], 0)
         for reply, why in ((robots("User-agent: *\nDisallow: /api\n"), "robots.txt closes"),
                            (robots("User-agent: *\nDisallow: /*/search\n"), "robots.txt closes"),
@@ -1319,8 +1319,10 @@ class Acceptance(unittest.TestCase):
                 self.assertEqual([code, out.count("PASS"), out.count("waiting: no room")], [0, 2, 1], out)
                 self.assertEqual([url.endswith("/robots.txt") for _, url, _ in self.requests], [True] + [False] * 8)
         page = "<p>Are you a robot?</p>"
+        cut = {"content-length": "94"}  # The last four answers break off. Python reports no error if the length was announced.
         for reply in (ConnectionResetError("closed"), (500, {}, ""), (200, {}, page), (200, {}, page * 25000), (200, {}, "#" * 512001),
-                      (200, {}, page, ConnectionResetError("closed"))):  # The last one breaks off.
+                      (200, {}, page, ConnectionResetError("closed")), (200, {}, "", ConnectionResetError("closed")),
+                      (200, cut, "User-agent: *\nDisallow:"), (200, cut, "")):
             with self.subTest(str(reply)[:40]):
                 self.setUp()
                 self.replies = [reply] * 2
