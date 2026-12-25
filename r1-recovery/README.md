@@ -50,7 +50,10 @@ When a repository refuses, throttles or shows a check for robots, the tools on y
 python3 r1-recovery/test_recovery.py    # offline, made-up records
 python3 r1-recovery/live_check.py       # show the last live result of each university
 python3 r1-recovery/live_check.py 133   # check one live, usually 3 or 4 requests
+python3 r1-recovery/live_check.py --robots 133   # read robots.txt first and keep to it
 ```
+
+UMass Lowell (138) can also be checked on GitHub: open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** and enter `recovery-138`. The log shows the new receipt. Copy it into [receipts/](receipts). The others are not offered there, because GitHub starts each run without the requests that were counted before.
 
 A live check passes only when one run finds a known record by search, reads the same record by its ID, moves on by one page, and sees the same title on the public page. Page 2 has to hold exactly the records that come next, so the check compares it with a longer first page. Every answer of eScholarship starts with the first record. There, page 2 has to bring ten new records, or as many as are left. The receipt keeps the IDs of each page under `pages`.
 

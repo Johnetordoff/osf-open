@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'public, all, standalone, a group or one Finder key (for example zenodo or r1-001)'
+        description: 'public, all, standalone, a group, one Finder key (for example zenodo or r1-001) or recovery-138'
         required: true
         type: string
         default: public
@@ -37,4 +37,12 @@ jobs:
               break
             fi
           done
+          # Direct R1 adapters that cannot be reached from where they are built. Others keep their request history elsewhere.
+          if [[ "$TARGET" == recovery-138 ]]; then
+            campus="${TARGET#recovery-}"
+            code=0
+            python3 -I -B r1-recovery/live_check.py --robots "$campus" || code=$?
+            git diff --unified=0 -- r1-recovery/receipts
+            exit "$code"
+          fi
           python3 -I -B analytics/finder_smoke.py --summary "$GITHUB_STEP_SUMMARY" -- "$TARGET"
