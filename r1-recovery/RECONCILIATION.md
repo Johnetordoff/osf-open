@@ -35,7 +35,7 @@ Checked on 23 and 24 December 2026, and again on 25 December for Montana State (
     - Maine's catalog search (132) asked for a login with HTTP 401.
     - The Texas Data Repository (093), eScholarship (109), Virginia (171) and, on 24 December, KiltHub's website (013) did not show us their robots.txt: HTTP 403, 403, 202 and 202.
     - Dryad, where we first looked for UC Berkeley (101), and Johns Hopkins (039) refused the first search with HTTP 403. At Johns Hopkins it was a check for robots.
-    - On 25 December, Montana State's site (051) closed the connection when we asked for its robots.txt. NC State's (055) leaves the tool's address open in that file, but answered our search there with a web page (HTTP 200) instead of data. We cannot tell whether these were refusals or faults.
+    - On 25 December, the connection to Montana State's site (051) was closed without an answer when we asked for its robots.txt. NC State's site (055) leaves the tool's address open in that file, but it answered our search there with a web page (HTTP 200) instead of data. We cannot tell whether these were refusals or faults.
 10. **The tracker's hold comment of 21 December also says ["resolve known source holds first"](https://github.com/Johnetordoff/osf-open/issues/104#issuecomment-7897538528)** for a second group: 007, 039, 067, 093, 101, 138, 171 and 183. For some of them no hold is on record. We read it this way: no request where a hold or a check for robots is known (067, 183, and Boston College's two other sites), and careful live checks for the rest. We did not keep to that everywhere:
     - For Johns Hopkins (039), an outside report from August had named such a check at another address of the same site. We sent one search all the same, and it met that check.
     - At Virginia (171), the public page showed our program such a check on 23 December at 20:01:59 UTC, and robots.txt did the same two hours later. We left the page alone, but we ran two more live checks on the interface for programs, which kept answering.
@@ -98,7 +98,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Boston College Law Library, lawresearchhelp@bc.edu | Say whether the tool may use the search of LIRA, the Law School's repository. LIRA's robots.txt closes it to all programs. | 007 |
 | Boston College Libraries, urbc-ggroup@bc.edu | Permission and a documented search address for the campus repository, `ur.bc.edu`, which refused us with HTTP 403 | 007 |
 | Rutgers University Libraries, rucore@libraries.rutgers.edu | Say whether the tool, which people use from AI apps, may use the search service. The site's robots.txt closes it to all programs, and the whole site to many AI programs, although the library's own page offers it to programs. | 071 |
-| Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) | Say whether a small read-only tool may use the search of ScholarWorks, and why the site closed the connection when we asked for its robots.txt on 25 December 2026, 14:44:10 UTC | 051 |
+| Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) | Say whether a small read-only tool may use the search of ScholarWorks, and whether its site closed the connection when we asked for its robots.txt on 25 December 2026, 14:44:10 UTC | 051 |
 | NC State University Libraries, repository@ncsu.edu | Say whether a small read-only tool may use the search. The site's robots.txt leaves the tool's address open, but on 25 December 2026, 14:45:03 UTC, a web page came back instead of data. | 055 |
 | East Carolina University Libraries, scholarlycomm@ecu.edu | Say whether a small read-only tool may use the search. A project note mentions earlier refusals there. | 024 |
 | Texas A&M University Libraries, digital@library.tamu.edu | Say whether a tool that shows a few results at a time fits the user agreement | 080 |
@@ -155,7 +155,7 @@ Outside this folder, this work adds three lines to [`scripts/check_offline.sh`](
 | 024 | [East Carolina University](incidents/024-east-carolina.md) | The ScholarShip | On hold |
 | 039 | [Johns Hopkins University](incidents/039-johns-hopkins.md) | Johns Hopkins Research Data Repository | On hold: human check |
 | 042 | [Lehigh University](incidents/042-lehigh.md) | The Lehigh Preserve | Blocked: needs permission |
-| 051 | [Montana State University](incidents/051-montana-state.md) | ScholarWorks | On hold: the site gave no answer |
+| 051 | [Montana State University](incidents/051-montana-state.md) | ScholarWorks | On hold: no answer came back |
 | 055 | [NC State University](incidents/055-nc-state.md) | NC State Repository | On hold: a web page instead of data |
 | 057 | [Northeastern University](incidents/057-northeastern.md) | Digital Repository Service | Blocked: needs permission |
 | 067 | [Princeton University](incidents/067-princeton.md) | Princeton Data Commons | On hold: needs permission |

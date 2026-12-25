@@ -8,7 +8,7 @@ State on 25 December 2026, 14:45 UTC, with the project owner's decisions up to t
 - **2 more work on the live site**, but a person still has to compare the title: 013, 022.
 - **1 found and read a known record in an earlier version** of the tool. The present version still needs its live check: 171. For Virginia (171), a person should first read the site's rules for programs.
 - **1 is built, but its site is gone**: 138. On 25 December 2026 the address of UMass Lowell's older repository no longer existed.
-- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183. The project owner allowed one live check each for Montana State (051) and NC State (055) on 25 December 2026. Neither passed: Montana State's site closed the connection without an answer, and NC State's answered the search with a web page instead of data.
+- **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183. The project owner allowed one live check each for Montana State (051) and NC State (055) on 25 December 2026. Neither passed: the connection to Montana State's site was closed without an answer, and NC State's site answered the search with a web page instead of data.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
 
 Each tool asks the site that holds the records, never an index of it. Some cover less than all of a university's research:

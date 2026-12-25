@@ -1,6 +1,6 @@
 # 051 · Montana State University
 
-**On hold: no answer.** The tool for ScholarWorks is built and passes its offline tests. On 25 December 2026 the site closed the connection without an answer to our first request, for its robots.txt. We sent nothing more, and the tool is switched off until the library agrees.
+**On hold: no answer.** The tool for ScholarWorks is built and passes its offline tests. On 25 December 2026 the connection was closed without an answer to our first request, for the site's robots.txt. We sent nothing more, and the tool is switched off until the library agrees.
 
 ## What failed
 
@@ -9,9 +9,9 @@
 
 ## Root cause
 
-Not established. Two causes fit: a filter in front of the site, or a short fault of the site. A filter may go by the name of our program or by the network that our test ran on. It would also fit the project's hold of 21 December. The log of our own network shows no failure for this site, and NC State's site, which was added to our network list together with this one, answered five seconds later. We found no public notice of a filter or a fault, and the library says that the repository is open to search engines.
+Not established. Three causes fit: a filter in front of the site, a short fault of the site, or a fault of the network that our requests pass through. The last one is less likely, because the log of that network shows no failure for this site, and NC State's site, which was added to our network list together with this one, answered five seconds later. A filter may go by the name of our program or by the network that our test ran on. It would also fit the project's hold of 21 December. We found no public notice of a filter or a fault, and the library says that the repository is open to search engines.
 
-Confidence: low. To confirm: A person opens https://scholarworks.montana.edu/robots.txt in a browser. If it does not open there either, the site probably has a lasting fault, or its filter covers that person's network too. A second try from another network helps to tell. If it does open, that settles nothing, because a filter and a short fault that is over look the same. The university's [status page](https://www.montana.edu/uit/services-status/), which we have not read, may show a fault. Only the library can say for certain.
+Confidence: low. To confirm: A person opens https://scholarworks.montana.edu/robots.txt in a browser. If it does not open there either, the site probably has a lasting fault, or its filter covers that person's network too. A second try from another network helps to tell. If it does open, that settles nothing, because a filter and a short fault that is over look the same, there or in our own network. The university's [status page](https://www.montana.edu/uit/services-status/), which we have not read, may show a fault. Only the library can say for certain.
 
 ## Correction
 
@@ -19,11 +19,11 @@ The tool asks DSpace's search at `/server/api`. The site shows that address, but
 
 Built: `montana_state_scholarworks_direct_search` and `montana_state_scholarworks_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) whether a small read-only tool may use the search, and why the site closed the connection. For its logs: the request went out on 25 December 2026 at 14:44:10 UTC (7:44 a.m. in Bozeman) under the name `research-metadata-check/1.0`. When it agrees and the project owner lifts the hold, read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check.
+**Next step:** Ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) whether a small read-only tool may use the search, and whether its site closed the connection to us. For its logs: the request went out on 25 December 2026 at 14:44:10 UTC (7:44 a.m. in Bozeman) under the name `research-metadata-check/1.0`. When it agrees and the project owner lifts the hold, read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check.
 
 ## Live check
 
-- **25 December 2026, 14:44:10 UTC, one request.** We asked the site for its robots.txt. It closed the connection without an answer.
+- **25 December 2026, 14:44:10 UTC, one request.** We asked the site for its robots.txt. The connection was closed without an answer.
 
 Every request, with its time, address and HTTP status: [receipts/051.json](../receipts/051.json). The check of the tool has not run.
 
@@ -54,7 +54,7 @@ The search and the lookup are the ones the tool sends for the first known record
 Most pages outside GitHub were read through search results only, because our test environment could not open them at the time. We read directly only the public interfaces of DataCite and OpenAlex.
 
 - "ScholarWorks is a tool that is open to the public and as such is accessible by search engines and through its own interface to as wide an audience as possible." ([official](https://www.lib.montana.edu/services/publication/swpolicies.html))
-- We could not read the site's robots.txt, because the site closed the connection. The text of the end user agreement, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
+- We could not read the site's robots.txt, because the connection was closed without an answer. The text of the end user agreement, rate limits and bot notices were not found. ([where we looked](https://scholarworks.montana.edu))
 
 ## Still open
 
