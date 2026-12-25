@@ -1,0 +1,32 @@
+[
+  {
+    "campus": "051",
+    "school": "Montana State University",
+    "repository": "ScholarWorks",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check.",
+    "commit": "7bab3ea2bb2983d1e0ef7e7c10a6d1db4bf74c9e",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-25T14:44:10Z",
+    "finished_utc": "2026-12-25T14:44:11Z",
+    "requests": [
+      {
+        "utc": "2026-12-25T14:44:10Z",
+        "host": "scholarworks.montana.edu",
+        "method": "GET",
+        "url": "https://scholarworks.montana.edu/robots.txt",
+        "status": null,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

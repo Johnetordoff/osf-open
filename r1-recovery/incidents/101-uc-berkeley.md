@@ -32,9 +32,7 @@ Built: `ucb_escholarship_search` and `ucb_escholarship_record`. The code is in [
 - **24 December 2026, 04:53:26 UTC, no pass.** 4 requests, last answer HTTP 200. Not shown: title on the public page.
 - **24 December 2026, title checked by a person.** John Tordoff, the project owner, opened the public page and reported that it shows the same title: "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
 
-Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there.
-
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/29x334z7) and compares its title with "Wildfire smoke impacts on indoor air quality assessed using crowdsourced data in California".
+Every request, with its time, address and HTTP status: [receipts/101.json](../receipts/101.json). The text of the answers is not kept there. The requests that tested the packaged tool on 24 December, before its release, are not there either ([#159](https://github.com/Johnetordoff/osf-open/pull/159)).
 
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
@@ -56,7 +54,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
-**Other sources.** [Dryad](https://datadryad.org/) holds research data with a Berkeley author. It refused us, so we send it nothing more until it agrees. If it does, the earlier tool can come back as a second source: its code is still here. The Library Dataverse holds licensed data behind a sign-in, so it does not fit. The project's list for depositing also names the [Berkeley Law Scholarship Repository](https://lawcat.berkeley.edu/collection/Repository). We did not look at it. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)).
+**Other sources.** [Dryad](https://datadryad.org/) holds research data with a Berkeley author. It refused our earlier tool on 23 December. On 25 December the project released a separate [Finder for UC Berkeley Research Data](../../plugins/finder-for-uc-berkeley-research-data/README.md), which searches Dryad and passed its live check on GitHub ([run](https://github.com/Johnetordoff/osf-open/actions/runs/51696985149)). So our earlier tool stays switched off. The Library Dataverse holds licensed data behind a sign-in, so it does not fit. The project's list for depositing also names the [Berkeley Law Scholarship Repository](https://lawcat.berkeley.edu/collection/Repository). We did not look at it. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)).
 
 ## Limits and permission
 
@@ -78,8 +76,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- Does the project owner accept eScholarship for this university? The project's directory and its queue of 20 December name Dryad. eScholarship is where the university's articles and theses are. Dryad has research data, and there the project noted on 21 December: "Affiliation is not campus repository proof" ([tracker](https://github.com/Johnetordoff/osf-open/issues/112#issuecomment-7907895063)).
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
+- eScholarship offers programs no title or full-text search. The project owner accepted a search by keyword, but it misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too. Should a later version ask for both?
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
 - Which rule of Dryad refused us, and until when? Its code blocks an address for up to a month after requests that look like an attack, and other programs may have used our address before us.
 

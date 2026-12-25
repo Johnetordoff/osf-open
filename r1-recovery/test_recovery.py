@@ -891,9 +891,16 @@ class Acceptance(unittest.TestCase):
         self.requests.append((self.clock, url, headers))
         self.saved.append(live_check.runs("000")[-1])
         reply = self.replies.pop(0)
-        status, headers, text = reply if isinstance(reply, tuple) else (
+        if isinstance(reply, Exception):
+            raise reply
+        status, headers, text, *error = reply if isinstance(reply, tuple) else (
             200, {"content-type": "application/json"}, json.dumps(reply))
-        return core.Response(status, headers, [text.encode()])
+
+        def chunks():
+            yield text.encode()
+            if error:
+                raise error[0]
+        return core.Response(status, headers, chunks())
 
     def sleep(self, seconds):
         self.clock += seconds
@@ -1278,7 +1285,7 @@ class Acceptance(unittest.TestCase):
 
     def test_robots_txt_is_read_first_and_kept(self):
         def robots(text, status=200, kind="text/plain"):
-            return status, {"content-type": kind}, text
+            return status, {"content-type": kind, "content-length": str(len(text))}, text
         for text in ("User-agent: *\nDisallow: /search\n", "", "User-agent: other\nDisallow: /\n"):
             with self.subTest(text):
                 self.setUp()
@@ -1288,7 +1295,7 @@ class Acceptance(unittest.TestCase):
                 self.assertTrue(self.requests[0][1].endswith("/robots.txt"))
                 self.assertEqual([r["finder"] for r in live_check.runs("000")], [None, "campus"])
         self.setUp()
-        self.replies = [robots("gone", 404), *self.good()]  # No file, no rules.
+        self.replies = [(*robots("gone" * 200000, 404), ConnectionResetError("closed")), *self.good()]  # No file, no rules.
         self.assertEqual(self.main("--robots", "000")[0], 0)
         for reply, why in ((robots("User-agent: *\nDisallow: /api\n"), "robots.txt closes"),
                            (robots("User-agent: *\nDisallow: /*/search\n"), "robots.txt closes"),
@@ -1301,6 +1308,106 @@ class Acceptance(unittest.TestCase):
                 code, out = self.main("--robots", "000")
                 self.assertEqual((code, len(self.requests)), (1, 1), out)  # Nothing but robots.txt was asked for.
                 self.assertIn(why, out)
+                self.assertEqual("rest_until" in live_check.runs("000")[0]["requests"][0], "could not be read" in why)
+
+    def test_robots_txt_is_asked_for_once_in_a_run(self):
+        for status in (200, 404):  # The second campus is on the same host, so it has to wait for an hour.
+            with self.subTest(status):
+                self.setUp()
+                self.replies = [(status, {"content-type": "text/plain"}, ""), *self.good(), *self.good()]
+                code, out = self.main("--robots", "--wait", "000", "001")
+                self.assertEqual([code, out.count("PASS"), out.count("waiting: no room")], [0, 2, 1], out)
+                self.assertEqual([url.endswith("/robots.txt") for _, url, _ in self.requests], [True] + [False] * 8)
+        page = "<p>Are you a robot?</p>"
+        cut = {"content-length": "94"}  # The last four answers break off. Python reports no error if the length was announced.
+        for reply in (ConnectionResetError("closed"), (500, {}, ""), (200, {}, page), (200, {}, page * 25000), (200, {}, "#" * 512001),
+                      (200, {}, page, ConnectionResetError("closed")), (200, {}, "", ConnectionResetError("closed")),
+                      (200, cut, "User-agent: *\nDisallow:"), (200, cut, "")):
+            with self.subTest(str(reply)[:40]):
+                self.setUp()
+                self.replies = [reply] * 2
+                code, out = self.main("--robots", "--wait", "000", "001")
+                self.assertEqual([code, len(self.requests), out.count("robots.txt could not be read")], [1, 1, 2], out)
+                self.assertEqual(finders.rests("data.example.edu") > 0, isinstance(reply, tuple), out)  # Any answer rests the site.
+
+    def test_robots_txt_is_asked_for_only_if_the_check_can_follow(self):
+        self.run_check(*self.good())
+        code, out = self.main("--robots", "000")  # Four of five requests an hour are gone.
+        self.assertEqual([code, len(self.requests), out.count("not run: no room under 5 requests an hour")], [1, 4, 1], out)
+        self.setUp()
+        finders.take_turn("data.example.edu", rest_until=core.now_ms() + 3600000)  # It refused a Finder on this computer.
+        code, out = self.main("--robots", "--wait", "000")
+        self.assertEqual([code, self.requests, out.count("resting for a Finder")], [1, [], 1], out)
+
+    def test_robots_txt_is_not_asked_for_on_a_shared_host(self):
+        self.campus = dict(self.campus, interval=61000, landing_needs_a_person="a human check", **SITES["escholarship"])
+        code, out = self.main("--robots", "--wait", "000", "001")
+        self.assertEqual([code, self.requests, out.count("not run: leave out --robots here")], [1, [], 2], out)
+
+    def test_a_longer_pause_in_robots_txt_is_kept(self):
+        def asks(text):
+            return 200, {"content-type": "text/plain"}, "User-agent: *\nCrawl-delay: " + text + "\n"
+        put = ' between two requests. Set "interval" in campuses.json to %d first'
+        for text, why in (("10", "10 seconds" + put % 10000), ("2.5 # please", "2.5 seconds" + put % 2500), ("1", "1 second" + put % 2200),
+                          ("10s", "a pause that this program cannot read"), ("ten", "a pause that this program cannot read")):
+            with self.subTest(text):
+                self.setUp()
+                self.replies = [asks(text)]
+                code, out = self.main("--robots", "000", "001")
+                self.assertEqual([code, len(self.requests), out.count("robots.txt asks for " + why)], [1, 1, 2], out)
+        self.assertNotIn("robots.txt asks", self.main()[1])  # Nothing was checked, so the overview has no result.
+        self.setUp()
+        self.campus, self.replies = dict(self.campus, interval=10000), [asks("10.0"), *self.good()]
+        self.assertEqual(self.main("--robots", "000")[0], 0)
+        times = [t for t, _, _ in self.requests]
+        self.assertTrue(all(b - a >= 10 for a, b in zip(times, times[1:])), times)
+        self.setUp()
+        self.replies = [(200, {}, "User-agent: *\nCrawl-delay: 20\nDisallow: /\n")]
+        self.assertIn("robots.txt closes", self.main("--robots", "000")[1])  # That counts more than the pause.
+
+    def test_robots_txt_is_read_like_the_standard_says(self):
+        def rules(*lines):
+            return live_check.Rules("\r\n".join(lines))
+        api = "https://data.example.edu/api/search?q=tidal%20marsh"
+        everyone = "User-agent: *"
+        for closed, lines in (
+                (False, []), (False, ["# nothing"]), (False, [everyone, "Disallow:"]), (True, [everyone, "Disallow: /"]),
+                (True, ["\ufeff" + everyone, "Disallow: /"]), (True, ["user-agent:*", "DISALLOW : /api # no programs"]),
+                (True, [everyone, "Allow: /", "Disallow: /api/"]),  # The longest line decides, wherever it stands.
+                (False, [everyone, "Disallow: /", "Allow: /api/"]), (False, [everyone, "Disallow: /api", "Allow: /api"]),
+                (True, [everyone, "Disallow: /admin", "", "Disallow: /api/"]),  # An empty line ends nothing.
+                (True, [everyone, "Allow: /", "User-agent: other", "Allow: /", everyone, "Disallow: /api/"]),
+                (True, ["User-agent: other", everyone, "Disallow: /api/"]), (False, ["User-agent: other", "Disallow: /"]),
+                (True, ["User-agent: Research-Metadata-Check/1.0", "Disallow: /", everyone, "Allow: /"]),
+                (False, ["User-agent: research-metadata-check", "Disallow: /admin", everyone, "Disallow: /"]),
+                (True, [everyone, "Sitemap: https://data.example.edu/map.xml", "User-agent: other", "Disallow: /*/search"]),
+                (False, [everyone, "Crawl-delay: 1", "User-agent: other", "Disallow: /"]),
+                (True, ["Disallow: /", everyone, "Allow: /admin"]), (True, ["User agent: *", "Disallow: /"]),
+                (True, ["Allow: /api", everyone, "Disallow: /"]), (True, [everyone + " and all others", "Disallow: /"]),
+                (True, [everyone, "Disallow: /%61pi/"]), (False, [everyone, "Disallow: /%2A"]),  # A star that means itself.
+                (True, [everyone, "Disallow: /*?q="]), (True, [everyone, "Disallow: api"]),
+                (True, [everyone, "Allow: /api/search", "Disallow: /*?"]), (True, [everyone, "Disallow: /api/", "Allow: /*a*p*i"]),
+                (True, [everyone, "Disallow: /api/s", "Allow: /%61pi/"]),
+                (False, [everyone, "Disallow: /", "Allow: /api/*"]),
+                (True, [everyone, "Disallow: /*tidal marsh$"]), (True, [everyone, "Disallow: /*%20marsh$"]),
+                (True, [everyone, "Disallow: /*%"]), (True, [everyone, "Disallow: /%61pi/*%2"]),  # Decoded, the address has no %.
+                (False, [everyone, "Disallow: /", "Allow: /%61pi"]), (True, [everyone, "Disallow: /", "Allow: /api%2F"]),
+                (True, [everyone, "Disallow: /", "Allow: api"]),
+                (False, [everyone, "Disallow: /api/search$"]), (False, [everyone, "Disallow: /*tidal$"]),
+                (False, [everyone, "Disallow: " + "/*" * 40 + "!"]), (False, [everyone, "Disallow: /" + "*" * 40 + "!"])):
+            with self.subTest(lines):
+                self.assertEqual(rules(*lines).closes(api), closed)
+        for closed, lines in ((True, ["Disallow: /\u00e9", "Allow: /*api"]), (False, ["Disallow: /", "Allow: /\u00e9"])):
+            self.assertEqual(rules(everyone, *lines).closes("https://data.example.edu/%C3%A9/api"), closed, lines)
+        for delay, lines in ((0, [everyone, "Crawl-delay:"]), (0, ["User-agent: other", "Crawl-delay: 9"]),
+                             (7.5, [everyone, "Crawl-delay: 5", "", "Crawl-delay: 7.5"]), (3, ["Crawl delay: 3", everyone]),
+                             (float("inf"), [everyone, "Request-rate: 1/10", "Crawl-delay: 1"])):
+            self.assertEqual(rules(*lines).delay, delay, lines)
+        for text in ('{"error": "no"}', "\n<html>\nUser-agent: research-metadata-check/1.0\n</html>", "Not found"):
+            self.assertFalse(live_check.Rules(text).known, text)
+        self.assertTrue(rules("Disallow: /admin").known)  # Some sites leave out the line above it.
+        self.replies = [(200, {"content-type": "text/html"}, "User-agent: *\nDisallow: /admin\n"), *self.good()]
+        self.assertEqual(self.main("--robots", "000")[0], 0)  # Some sites name the wrong type for a real file.
 
     def test_a_run_that_is_cut_off_rests_the_host(self):
         self.run_check(*self.good())  # What was on file when the first request left:

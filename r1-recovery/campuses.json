@@ -165,18 +165,18 @@
     "kind": "dspace",
     "api": "https://scholarworks.montana.edu/server/api",
     "site": "https://scholarworks.montana.edu",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The connection was closed without an answer on 25 December 2026, when this project asked for the site's robots.txt. Ask Montana State University Library first.",
     "without": "610c29f4-db2a-4271-823e-579af0f45922",
     "samples": [
+      {
+        "query": "Viewfinder AI library",
+        "id": "8a33aa80-f149-4c45-b1f5-6a596180cbfc",
+        "title": "Viewfinder Case Study: Evaluating AI features in licensed library resources"
+      },
       {
         "query": "counterfactual explanations neural network",
         "id": "7ec4e6a4-ffa5-4405-9cc7-66048b8919ad",
         "title": "Counterfactual Explanations of Neural Network-Generated Response Curves"
-      },
-      {
-        "query": "evaluating AI features library resources",
-        "id": "8a33aa80-f149-4c45-b1f5-6a596180cbfc",
-        "title": "Viewfinder Case Study: Evaluating AI features in licensed library resources"
       }
     ]
   },
@@ -189,18 +189,18 @@
     "kind": "dspace",
     "api": "https://repository.lib.ncsu.edu/server/api",
     "site": "https://repository.lib.ncsu.edu",
-    "hold": "The project owner's hold of 21 December 2026 (issue #104) asks for no live attempts.",
+    "hold": "The site answered this project's first search with a web page instead of data on 25 December 2026. Ask NC State University Libraries first.",
     "note": "This repository also holds the Winter Simulation Conference proceedings, whose authors can be from anywhere.",
     "samples": [
+      {
+        "query": "QLCS",
+        "id": "79d8314a-8817-4332-9da8-5ffbf02237a7",
+        "title": "Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS."
+      },
       {
         "query": "southern leaf blight near-isogenic lines maize",
         "id": "69d2aee4-447c-4a95-bf78-afeaa2165714",
         "title": "Genetic Analysis of Southern Leaf Blight, Gray Leaf Spot, and Northern Leaf Blight Resistance Using Near-Isogenic Lines and Mapping Populations in Maize"
-      },
-      {
-        "query": "QLCS mesovortices dual-doppler",
-        "id": "79d8314a-8817-4332-9da8-5ffbf02237a7",
-        "title": "Dual-Doppler Time Series of QLCS Mesovortices Observed During PERiLS."
       }
     ]
   },

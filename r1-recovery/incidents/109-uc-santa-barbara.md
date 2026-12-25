@@ -31,8 +31,6 @@ Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in
 
 Every request, with its time, address and HTTP status: [receipts/109.json](../receipts/109.json). The text of the answers is not kept there.
 
-To finish it, a person opens [the public page](https://escholarship.org/uc/item/6kq360ss) and compares its title with "Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions".
-
 Known public records. The live check looks for the first one. It uses the second search only when the first one finds too few records for a second page:
 
 - [Socio-Sexuality, Self-Reported Physical Formidability, and the Dark Triad: Predictors of Gossip Behavior and Cognitions](https://escholarship.org/uc/item/6kq360ss), with the search "dark triad"
@@ -53,7 +51,7 @@ The search and the lookup are the ones the tool sends for the first known record
 
 **Keeping to this university.** All UC campuses share eScholarship. Every search is limited to this campus. A lookup succeeds only if the campus is among the item's units or their parents.
 
-**Other sources.** The library also runs the Alexandria Digital Research Library, which holds theses since 2011. We found no confirmation that its search is open to programs. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)). The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://guides.library.ucsb.edu/data_management/repositories) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. If Dryad agrees, the code of that tool, which is still here, can search this university's data too, with settings of its own.
+**Other sources.** The library also runs the Alexandria Digital Research Library, which holds theses since 2011. We found no confirmation that its search is open to programs. An index is no substitute here. On 23 December the project built a Finder for this campus on OpenAlex and dropped it 27 minutes later, because the source there holds the DOIs of many publishers ([note](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/OPENAI-HANDOFF.md#L32)). The university's researchers can publish their data at [Dryad](https://datadryad.org/). The project's [list of institutions](https://github.com/Johnetordoff/osf-open/blob/f535b9a651ec4d8a27d2585816bee5c9e80b2f2a/study-ledger/review/institutions.json) has named it since 24 December 2026, with [this library page](https://guides.library.ucsb.edu/data_management/repositories) as its source. Dryad refused the first search of our earlier tool for UC Berkeley on 23 December with HTTP 403 ([receipt](../receipts/101.json)), so we have not asked it about this university. The likely cause was the address of our test environment: on 25 December the project's [Finder for UC Berkeley Research Data](../../plugins/finder-for-uc-berkeley-research-data/README.md), which searches Dryad, passed its live check on GitHub ([run](https://github.com/Johnetordoff/osf-open/actions/runs/51696985149)). A Finder like it could cover this university's data too.
 
 ## Limits and permission
 
@@ -71,9 +69,8 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- eScholarship offers programs no title or full-text search. Is a search by keyword enough? It misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too, so a later version could ask for both.
+- eScholarship offers programs no title or full-text search. The project owner accepted a search by keyword, but it misses every item that has no keywords. At UC Santa Cruz, 18,241 of the 20,933 public items had keywords on 24 December 2026, so a search can find 87% of them ([receipt](../receipts/110.json)). We did not count this campus. One of our test records at UC Santa Cruz, [a thesis in economics](https://escholarship.org/uc/item/0n95f6v3), has none, only a subject. eScholarship can filter by subject too. Should a later version ask for both?
 - Does eScholarship count its limit per caller or for everyone together? In the second case all UC tools of the project need one common count.
-- Should the library's own thesis repository represent the campus instead?
 
 ---
 

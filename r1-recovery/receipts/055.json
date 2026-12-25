@@ -1,0 +1,67 @@
+[
+  {
+    "campus": "055",
+    "school": "NC State University",
+    "repository": "NC State Repository",
+    "finder": null,
+    "purpose": "Read what the site asks of programs before the first check.",
+    "commit": "7bab3ea2bb2983d1e0ef7e7c10a6d1db4bf74c9e",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-25T14:44:15Z",
+    "finished_utc": "2026-12-25T14:44:15Z",
+    "requests": [
+      {
+        "utc": "2026-12-25T14:44:15Z",
+        "host": "repository.lib.ncsu.edu",
+        "method": "GET",
+        "url": "https://repository.lib.ncsu.edu/robots.txt",
+        "status": 200,
+        "type": "text/plain",
+        "ms": 272
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  },
+  {
+    "campus": "055",
+    "school": "NC State University",
+    "repository": "NC State Repository",
+    "finder": "ncsu_repository_direct",
+    "fingerprint": "1387607af419a194",
+    "commit": "7bab3ea2bb2983d1e0ef7e7c10a6d1db4bf74c9e",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-25T14:45:03Z",
+    "finished_utc": "2026-12-25T14:45:04Z",
+    "stopped": "search: HTTP 200. The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
+    "requests": [
+      {
+        "utc": "2026-12-25T14:45:03Z",
+        "host": "repository.lib.ncsu.edu",
+        "method": "GET",
+        "url": "https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=10",
+        "status": 200,
+        "type": "text/html",
+        "ms": 320,
+        "rest_until": "2026-12-25T15:45:05Z"
+      }
+    ],
+    "pages": [],
+    "checks": {
+      "handshake": true,
+      "read_only": true,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false
+  }
+]

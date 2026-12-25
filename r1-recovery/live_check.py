@@ -9,9 +9,10 @@ known record listed in campuses.json, an exact lookup returns the same record, p
 on by one page, and the public landing page shows the same title.
 
 Limits, counted over the last hour from the saved receipts: 20 requests in all and 5 per
-host, at least 2.2 seconds apart. A run starts only if its four usual requests fit. The
-first refusal, throttle or challenge ends the run and rests that host for an hour or longer.
-Nothing is retried. Campuses with a "hold" are skipped.
+host, at least 2.2 seconds apart. A run starts only if its four usual requests fit, and with
+--robots one more, for the site's robots.txt. The first refusal, throttle or challenge ends
+the run and rests that host for an hour or longer. Nothing is retried. Campuses with a "hold"
+are skipped.
 """
 import argparse
 import asyncio
@@ -22,13 +23,14 @@ import html
 import inspect
 import io
 import json
+import math
 import os
 import re
+import string
 import subprocess
 import sys
 import time
 import urllib.parse
-import urllib.robotparser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -114,7 +116,9 @@ class Network:
         self.now, self.sleep, self.fetch = now, sleep, fetch
         self.past = [r for name in (os.listdir(RECEIPTS) if os.path.isdir(RECEIPTS) else []) if name.endswith(".json")
                      for run in runs(name[:-5]) for r in run["requests"]]
-        self.run, self.interval, self.stopped, self.save, self.rules = [], GAP, None, lambda: None, {}
+        self.run, self.interval, self.stopped, self.save = [], GAP, None, lambda: None
+        self.rules, self.unread = {}, {}  # What each robots.txt says, or why it could not be read.
+        self.kept = 0  # The pause in seconds that the tool keeps for the people who run it.
 
     def room(self, *hosts):
         """Stop unless these requests, one for each host named, all fit the limits now."""
@@ -151,8 +155,14 @@ class Network:
 
     def send(self, url, method, body, headers):
         host = urllib.parse.urlsplit(url).hostname
-        if host in self.rules and self.rules[host].closes(url):
+        rules = self.rules.get(host)
+        if rules and rules.closes(url):
             raise Stop("robots.txt closes " + url.split("?")[0] + " to programs")
+        if rules and rules.delay == math.inf:
+            raise Stop("robots.txt asks for a pause that this program cannot read. Read the file yourself")
+        if rules and rules.delay > self.kept:
+            raise Stop('robots.txt asks for %g second%s between two requests. Set "interval" in campuses.json to %d first' % (
+                rules.delay, "" if rules.delay == 1 else "s", max(1000 * GAP, math.ceil(1000 * rules.delay))))
         self.room(host)
         self.pause(host)
         started = time.monotonic()
@@ -242,51 +252,130 @@ def landing(network, url):
     return data.decode("utf-8", "replace")
 
 
+def coded(text):
+    """An address as RFC 9309 compares it: letters, digits and -._~ are never written as codes, and all codes in capitals."""
+    return re.sub("%[0-9A-Fa-f]{2}", lambda code: urllib.parse.quote(urllib.parse.unquote_to_bytes(code[0]), ""), text)
+
+
 class Rules:
-    """What a robots.txt asks of programs. Patterns with * or $ count for every program here, so doubt means closed."""
+    """What a robots.txt asks of this program, read as RFC 9309 says: all groups that name it count together, or else all
+    those for every program, and the longest line that covers an address decides. Python's own reader overlooks groups in
+    some versions. Most doubts count as closed: a "Disallow" above the first group belongs to those for every program, and
+    one that fits only the decoded address closes it too. No "Allow" outweighs a "Disallow" with a *, because its length can
+    be measured in two ways. But a line with a pause ends a list of names, as in Python's reader. By the letter of the
+    standard, the list goes on. "known" is false for a text that is no robots.txt, such as a check for robots."""
 
     def __init__(self, text):
-        self.rules = urllib.robotparser.RobotFileParser()
-        self.rules.parse(text.splitlines())
-        patterns = re.findall(r"(?im)^[ \t]*disallow[ \t]*:[ \t]*([^\s#]*[*$][^\s#]*)", text)
-        self.patterns = [re.compile(".*".join(map(re.escape, p.removesuffix("$").split("*"))) + ("$" if p.endswith("$") else ""))
-                         for p in patterns]
+        own = core.USER_AGENT.split("/")[0].lower()
+        text, groups, names, naming, keys = re.sub(r"^[\ufeff\s]+", "", text), {"*": []}, {"*"}, False, set()
+        for line in text.splitlines():
+            key, _, value = line.split("#")[0].partition(":")
+            key, value = re.sub(r"[\s_-]", "", key).lower(), value.strip()
+            keys.add(key)
+            if key == "useragent":  # Several in a row name one group. Only two names matter here.
+                names, naming = (names if naming else set()) | {re.split(r"[/\s]", value.lower())[0]} & {own, "*"}, True
+                for name in names:
+                    groups.setdefault(name, [])
+            elif key in ("allow", "disallow", "crawldelay", "requestrate"):
+                naming = False
+                # An "Allow" opens nothing above the first group or without its first slash.
+                if value and (key != "allow" or "useragent" in keys and value[0] in "/*"):
+                    for name in names:
+                        groups[name].append((key, value))
+        lines = groups.get(own, groups["*"])
+        self.known = not text.startswith("<") and (keys <= {""} or bool(keys & {"useragent", "disallow", "sitemap"}))
+        self.lines = [(urllib.parse.quote(value if value[0] in "/*" else "/" + value, string.printable), key == "allow")
+                      for key, value in lines if key.endswith("allow")]  # A letter outside ASCII counts as its codes.
+        self.delay = max([float(value) if re.fullmatch(r"[0-9]+(\.[0-9]*)?", value) else math.inf  # Such as "10s" or "1/10".
+                          for key, value in lines if not key.endswith("allow")], default=0)
 
     def closes(self, url):
-        path = url[len(urllib.parse.urljoin(url, "/")) - 1:]
-        return not self.rules.can_fetch(core.USER_AGENT, url) or any(p.match(path) for p in self.patterns)
+        path, longest = url[len(urllib.parse.urljoin(url, "/")) - 1:] or "/", (0, True)
+        for line, allow in self.lines:
+            fits = [self.covers(line, path, read) for read in (coded, urllib.parse.unquote)]
+            if all(fits) or any(fits) and not allow:
+                length = len(urllib.parse.unquote(line).replace("*", "")) if allow else math.inf if "*" in line else len(line)
+                longest = max(longest, (length, allow))  # Of two equally long lines, the one that allows.
+        return not longest[1]
+
+    @staticmethod
+    def covers(line, path, read):
+        """A line covers every path that starts with it. * stands for any text, and $ at the end for the end of the path."""
+        first, *rest = map(read, line.removesuffix("$").split("*"))
+        path = read(path)
+        if not path.startswith(first):
+            return False
+        at = len(first)
+        for part in rest:
+            found = path.find(part, at)
+            if found < 0:
+                return False
+            at = found + len(part)
+        return not line.endswith("$") or at == len(path) or bool(rest) and path.endswith(rest[-1])
+
+
+def ready(campus, network, extra=0):
+    """Begin a run. Stop unless all its requests can follow now, and this many more to its host. Returns the tool, its
+    host and the host of the public page, if the program opens that page."""
+    network.run, network.stopped, network.interval = [], None, max(GAP, campus.get("interval", 0) / 1000)
+    options = finders.options(dict(campus, interval=0))  # The runner paces requests itself, more slowly than the Finder would.
+    host = urllib.parse.urlsplit(options["client"].origin).hostname
+    page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
+    pages = [] if campus.get("landing_needs_a_person") else [page]
+    # Two searches, a lookup and the public page, which can be on another host. For more than ten hits, there is often a third search.
+    searches = 3 if getattr(finders.KINDS[campus["kind"]], "whole", False) else 2
+    network.room(*[host] * (extra + searches + 1), *pages)
+    rest = finders.rests(host)
+    if rest:
+        raise Resting(host + " is resting for a Finder on this computer", min(rest / 1000, network.now() + 1e9))
+    try:
+        finders.take_turn(host)  # Counts nothing here.
+    except finders.FinderError:
+        raise Later("Finders on this computer use both turns of " + host, network.now() + 62) from None
+    return options, host, pages
 
 
 def read_rules(campus, network):
-    """Ask the site for its robots.txt, one request. Later requests of this runner keep to it. Returns why the check
-    cannot go on, or nothing. A site without the file (HTTP 404) has no rules."""
+    """Ask the site for its robots.txt, once in a run of this program whatever comes back, and only if the check can
+    follow. Later requests keep to it. Returns why the check cannot go on, or nothing. A site without the file (HTTP 404)
+    has no rules."""
+    if getattr(finders.KINDS[campus["kind"]], "shared", 0):  # The site would count this request, but those Finders would not.
+        return "leave out --robots here, because several Finders share this site's limit. Read its robots.txt yourself first"
     origin = "https://" + urllib.parse.urlsplit(finders.options(campus)["client"].origin).netloc
+    host = urllib.parse.urlsplit(origin).hostname
+    if host in network.rules or host in network.unread:
+        return network.unread.get(host)
+    ready(campus, network, 1)
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"], "finder": None,
            "purpose": "Read what the site asks of programs.", "commit": commit(), "user_agent": core.USER_AGENT,
-           "started_utc": utc(network.now()), "finished_utc": utc(network.now()), "requests": [],
+           "started_utc": utc(network.now()), "finished_utc": utc(network.now()), "requests": network.run,
            "checks": dict.fromkeys(CHECKS, False), "qualified": False}
-    before = runs(campus["key"])
+    before, problem = runs(campus["key"]), None
     network.save = lambda: save(campus["key"], before + [run])
-    network.run, network.stopped, network.interval, problem = run["requests"], None, GAP, None
     try:
         response = network(origin + "/robots.txt", 0, headers={"Accept": "text/plain", "User-Agent": core.USER_AGENT})
         data, deadline = b"", time.monotonic() + 30
-        for chunk in response.chunks:
+        for chunk in response.chunks if response.status == 200 else ():
             data += chunk
-            if len(data) > 500000 or time.monotonic() > deadline:
-                raise Stop("too long")
-        text = data.decode("utf-8", "replace")
+            if len(data) > 512000 or time.monotonic() > deadline:
+                problem = "it takes more than 500 KiB or 30 seconds"
+                break
         response.close()
-        if response.status == 200 and "html" not in network.run[-1]["type"]:
-            network.rules[urllib.parse.urlsplit(origin).hostname] = Rules(text)
-        elif response.status != 404:
-            problem = "HTTP %s, %s" % (response.status, network.run[-1]["type"])
+        rules = Rules(data.decode("utf-8", "replace"))
+        if response.status not in (200, 404) or not rules.known:
+            problem = "HTTP %s, %s" % (response.status, network.run[-1]["type"] or "no type")
+        elif response.status == 200 and len(data) < core.js_number(response.headers.get("content-length")):
+            problem = problem or "the answer broke off"  # Python reports no error here.
     except Later:
         raise
     except Exception as error:
         problem = reason(error)
     if problem:
-        run["stopped"] = "robots.txt could not be read: " + problem
+        if network.run[-1]["status"]:  # An answer, but not the file. It may be a check for robots.
+            network.rest()
+        run["stopped"] = network.unread[host] = "robots.txt could not be read: " + problem
+    else:
+        network.rules[host] = rules
     run["finished_utc"] = utc(network.now())
     network.save()
     network.past, network.run = network.past + network.run, []
@@ -295,22 +384,9 @@ def read_rules(campus, network):
 
 def check(campus, network):
     """One acceptance run. Every check starts false and turns true only on evidence from this run."""
-    # The runner paces requests itself, more slowly than the Finder would.
-    options = finders.options(dict(campus, interval=0))
-    network.run, network.stopped, network.interval = [], None, max(GAP, campus.get("interval", 0) / 1000)
-    host = urllib.parse.urlsplit(options["client"].origin).hostname
-    page = urllib.parse.urlsplit(campus.get("site") or campus.get("pages") or options["client"].origin).hostname
-    pages = [] if campus.get("landing_needs_a_person") else [page]
+    options, host, pages = ready(campus, network)
     whole = getattr(finders.KINDS[campus["kind"]], "whole", False)
-    # Two searches, a lookup and the public page, which can be on another host. For more than ten hits, there is often a third search.
-    network.room(*[host] * (4 if whole else 3), *pages)
-    rest = finders.rests(host)
-    if rest:
-        raise Resting(host + " is resting for a Finder on this computer", min(rest / 1000, network.now() + 1e9))
-    try:
-        finders.take_turn(host)  # Counts nothing here.
-    except finders.FinderError:
-        raise Later("Finders on this computer use both turns of " + host, network.now() + 62) from None
+    network.kept = campus.get("interval", 0) / 1000  # Without this setting, a tool lets two requests leave together.
     run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"],
            "finder": campus["id"], "fingerprint": fingerprint(campus), "commit": commit(),
            "user_agent": core.USER_AGENT, "started_utc": utc(network.now()),
@@ -451,7 +527,7 @@ def main():
                     print(key + "  not run: " + closed, flush=True)
                     break
                 run = check(campus, network)
-            except Later as later:  # Nothing was sent.
+            except Later as later:  # Nothing was sent, or only the request for robots.txt.
                 if not args.wait or isinstance(later, Resting):
                     print(key + "  not run: " + str(later), flush=True)
                     break

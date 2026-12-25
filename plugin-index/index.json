@@ -1674,7 +1674,7 @@
       "incidents": [
         {
           "path": "r1-recovery/incidents/051-montana-state.md",
-          "status": "On hold."
+          "status": "On hold: no answer."
         }
       ],
       "locales": {
@@ -3943,7 +3943,7 @@
       "incidents": [
         {
           "path": "r1-recovery/incidents/051-montana-state.md",
-          "status": "On hold."
+          "status": "On hold: no answer."
         }
       ],
       "locales": {
@@ -4021,7 +4021,7 @@
       "incidents": [
         {
           "path": "r1-recovery/incidents/055-nc-state.md",
-          "status": "On hold."
+          "status": "On hold: a web page instead of data."
         }
       ],
       "locales": {
