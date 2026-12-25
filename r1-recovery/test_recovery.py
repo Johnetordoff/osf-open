@@ -1397,6 +1397,8 @@ class Acceptance(unittest.TestCase):
                 (False, [everyone, "Disallow: " + "/*" * 40 + "!"]), (False, [everyone, "Disallow: /" + "*" * 40 + "!"])):
             with self.subTest(lines):
                 self.assertEqual(rules(*lines).closes(api), closed)
+        for closed, lines in ((True, ["Disallow: /\u00e9", "Allow: /*api"]), (False, ["Disallow: /", "Allow: /\u00e9"])):
+            self.assertEqual(rules(everyone, *lines).closes("https://data.example.edu/%C3%A9/api"), closed, lines)
         for delay, lines in ((0, [everyone, "Crawl-delay:"]), (0, ["User-agent: other", "Crawl-delay: 9"]),
                              (7.5, [everyone, "Crawl-delay: 5", "", "Crawl-delay: 7.5"]), (3, ["Crawl delay: 3", everyone]),
                              (float("inf"), [everyone, "Request-rate: 1/10", "Crawl-delay: 1"])):

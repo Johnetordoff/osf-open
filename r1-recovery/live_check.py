@@ -26,6 +26,7 @@ import json
 import math
 import os
 import re
+import string
 import subprocess
 import sys
 import time
@@ -283,7 +284,8 @@ class Rules:
                         groups[name].append((key, value))
         lines = groups.get(own, groups["*"])
         self.known = not text.startswith("<") and (keys <= {""} or bool(keys & {"useragent", "disallow", "sitemap"}))
-        self.lines = [(value if value[0] in "/*" else "/" + value, key == "allow") for key, value in lines if key.endswith("allow")]
+        self.lines = [(urllib.parse.quote(value if value[0] in "/*" else "/" + value, string.printable), key == "allow")
+                      for key, value in lines if key.endswith("allow")]  # A letter outside ASCII counts as its codes.
         self.delay = max([float(value) if re.fullmatch(r"[0-9]+(\.[0-9]*)?", value) else math.inf  # Such as "10s" or "1/10".
                           for key, value in lines if not key.endswith("allow")], default=0)
 
