@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finder-for-uc-berkeley-research-data",
+  "version": "0.1.0",
+  "description": "Search datasets in Dryad by UC Berkeley authors and check an exact dataset DOI. Public metadata with source links.",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-uc-berkeley-research-data",
+  "keywords": [
+    "UC Berkeley",
+    "Dryad",
+    "research data",
+    "datasets",
+    "DOI"
+  ]
+}

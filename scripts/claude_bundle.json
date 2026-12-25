@@ -1,7 +1,7 @@
 {
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
   "keywords": [
     "research data",
@@ -223,6 +223,14 @@
       "id": "dataset DOI",
       "finder": "chop_dataverse",
       "host": "dataverse.harvard.edu"
+    },
+    {
+      "key": "uc-berkeley-research-data",
+      "name": "UC Berkeley Research Data",
+      "holds": "Datasets in Dryad with an author at UC Berkeley",
+      "id": "Dryad DOI",
+      "finder": "uc_berkeley_research_data",
+      "host": "datadryad.org"
     },
     {
       "key": "gsk",

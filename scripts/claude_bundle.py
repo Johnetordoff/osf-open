@@ -1,6 +1,6 @@
 """Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
 
-It ships skills and no server: a local server does not run in Claude chat, and 343 plugins would load too
+It ships skills and no server: a local server does not run in Claude chat, and 344 plugins would load too
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
 run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
 """
@@ -35,7 +35,7 @@ WRITTEN = (".claude-plugin/icon.png", "README.md", RESEARCH + "SKILL.md", RESEAR
 MODULES = ("finder_core.py", "finder_text.py", "affiliation.py", "clinicaltrials.py", "lookup.py")
 FINDERS = {name.replace("-", "_"): ROOT / f"plugins/finder-for-{name}/runtime.py" for name in (
     "figshare", "dryad", "harvard-dataverse", "mendeley-data", "pangaea", "zenodo", "internet-archive",
-    "chop-dataverse", "gsk", "monell", "msk-cbioportal", "regeneron", "wistar")}
+    "chop-dataverse", "gsk", "monell", "msk-cbioportal", "regeneron", "uc-berkeley-research-data", "wistar")}
 FINDERS |= {name.replace("-", "_"): ROOT / f"plugins/claude/finder-for-{name}/runtime.py" for name in (
     "yale-dataverse", "ucla-dataverse", "northwestern-prism")}
 FINDERS["agencies"] = ROOT / "addons/science-finders/finder.py"
