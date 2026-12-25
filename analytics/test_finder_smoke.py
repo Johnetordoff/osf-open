@@ -5,6 +5,8 @@ from io import StringIO
 import json
 from pathlib import Path
 import runpy
+import tempfile
+import time
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -40,6 +42,20 @@ class FinderChecks(unittest.TestCase):
         self.case = cases["zenodo"]
         self.budget = Budget("example")
         self.budget.pause = 0
+
+    def test_a_local_finder_is_timed_per_answer_and_not_while_it_waits_its_turn(self):
+        server = "import sys, time\nfor line in sys.stdin:\n    if 'hang' in line:\n        time.sleep(30)\n    print('{}', flush=True)\n"
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "runtime.py").write_text(server, encoding="utf-8")
+            with patch.dict(fs["check_one"].__globals__, ROOT=Path(folder), ANSWER_TIME=2), fs["local"](["runtime.py"]) as send:
+                self.assertEqual(send({"id": 1}), {})
+                time.sleep(2.5)  # Other checks have the turn.
+                self.assertEqual(send({"id": 2}), {})
+                started = time.monotonic()
+                with self.assertRaises(Problem) as stopped:
+                    send({"id": 3, "method": "hang"})
+                self.assertEqual(stopped.exception.code, "stdio_response")
+                self.assertLess(time.monotonic() - started, 20)
 
     def test_roster(self):
         campus = [c for c in cases.values() if c["group"] == "campus" and "campus" in c]
