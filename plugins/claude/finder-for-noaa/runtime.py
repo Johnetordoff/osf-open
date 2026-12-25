@@ -4,7 +4,7 @@
 A read-only MCP stdio server that uses only the Python standard library.
 Usage: python3 finder.py PROFILE   (for example: python3 finder.py osti)
 Ported from finder.mjs and next-profiles.mjs. Tool names, inputs, outputs, wire
-format and error messages are unchanged. Returned text is untrusted data.
+format and English messages are unchanged. Returned text is untrusted data.
 """
 import asyncio
 import datetime
@@ -12,6 +12,7 @@ import decimal
 import email.utils
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -607,6 +608,12 @@ PROFILES = {
              "help": "numeric OSTI record ID"},
 }
 
+# --- What the Finder says, in the six official UN languages -----------------------
+# Each English sentence is the key. Titles, names, identifiers and links of a record are never translated.
+# The translations were drafted with AI and have not been reviewed by native speakers.
+LANGUAGES = ("en", "ar", "zh", "fr", "ru", "es")
+_kept = os.environ.get("OPEN_SCHOLARSHIP_LANGUAGE", "")[:2].lower()  # A person's lasting choice, such as "fr".
+DEFAULT_LANGUAGE = _kept if _kept in LANGUAGES else "en"
 ERROR_TEXT = {
     "invalid": "Use public keywords or a valid repository ID. No URLs, credentials or extra arguments.",
     "busy": "Provider requests are paused. Wait for the cooldown before trying again.",
@@ -619,13 +626,123 @@ ERROR_TEXT = {
     "size": "Metadata exceeded the response size limit.",
     "upstream": "The provider returned an unsuccessful HTTP response.",
 }
+WAIT = " Wait at least {count} seconds."
+OMITTED = "Skipped {count} duplicate or unverified result(s)."
+SKIPPED = "Skipped {count} duplicate or unverified catalog entries before local filtering."
+TEXT = {
+    ERROR_TEXT["invalid"]: (
+        "استخدم كلمات مفتاحية عامة أو معرّفًا صالحًا في المستودع، بلا روابط أو بيانات دخول أو وسائط إضافية.",
+        "请使用公开关键词或有效的存储库 ID。请勿包含网址、登录凭据或多余参数。",
+        "Utilisez des mots-clés publics ou un identifiant valide de l’entrepôt, sans URL, identifiants de connexion ni argument supplémentaire.",
+        "Используйте общедоступные ключевые слова или действительный идентификатор репозитория. Без ссылок, учётных данных "
+        "и лишних аргументов.",
+        "Usa palabras clave públicas o un ID válido del repositorio, sin URL, credenciales ni argumentos adicionales."),
+    ERROR_TEXT["busy"]: (
+        "الطلبات إلى المصدر متوقّفة مؤقتًا. انتظر انتهاء فترة التوقّف قبل المحاولة من جديد.",
+        "对数据来源的请求已暂停。请等待暂停期结束后再试。",
+        "Les requêtes vers la source sont suspendues. Attendez la fin de la pause avant de réessayer.",
+        "Запросы к источнику приостановлены. Дождитесь окончания паузы, прежде чем повторить попытку.",
+        "Las solicitudes a la fuente están en pausa. Espera a que termine la pausa antes de volver a intentarlo."),
+    ERROR_TEXT["queued"]: (
+        "هناك عدة عمليات بحث محلية قيد الانتظار. انتظر حتى تنتهي.",
+        "有多个本地查询正在等待。请等它们完成。",
+        "Plusieurs recherches locales sont en attente. Attendez qu’elles se terminent.",
+        "Несколько локальных запросов ещё ожидают выполнения. Дождитесь их завершения.",
+        "Hay varias consultas locales pendientes. Espera a que terminen."),
+    ERROR_TEXT["clock"]: (
+        "تغيّرت ساعة الجهاز أثناء تنظيم وتيرة الطلبات. حاول لاحقًا.",
+        "在控制请求间隔时，本机时钟发生了变化。请稍后再试。",
+        "L’horloge de l’ordinateur a changé pendant l’espacement des requêtes. Réessayez plus tard.",
+        "Часы компьютера изменились во время ожидания между запросами. Повторите попытку позже.",
+        "El reloj del equipo cambió mientras se espaciaban las solicitudes. Inténtalo más tarde."),
+    ERROR_TEXT["unavailable"]: (
+        "تعذّر التحقّق من السجل العام.", "无法核实该公开记录。", "La notice publique n’a pas pu être vérifiée.",
+        "Не удалось проверить общедоступную запись.", "No se pudo verificar el registro público."),
+    ERROR_TEXT["schema"]: (
+        "بيانات وصفية غير متوقّعة. لم يُؤكَّد أي سجل.", "元数据异常。未确认任何记录。",
+        "Métadonnées inattendues. Aucune notice n’a été confirmée.",
+        "Неожиданные метаданные. Ни одна запись не подтверждена.",
+        "Metadatos inesperados. No se confirmó ningún registro."),
+    ERROR_TEXT["network"]: (
+        "الخدمة العامة غير متاحة أو الوصول إلى الشبكة محظور.", "公开服务不可用，或网络访问被阻止。",
+        "Le service public est indisponible ou l’accès au réseau est bloqué.",
+        "Общедоступный сервис недоступен, или доступ к сети заблокирован.",
+        "El servicio público no está disponible o el acceso a la red está bloqueado."),
+    ERROR_TEXT["redirect"]: (
+        "أعاد المصدر توجيه الطلب، ولم تُتبَع إعادة التوجيه.", "数据来源重定向了请求；未跟随重定向。",
+        "La source a redirigé la requête ; la redirection n’a pas été suivie.",
+        "Источник перенаправил запрос; переход по перенаправлению не выполнялся.",
+        "La fuente redirigió la solicitud; no se siguió la redirección."),
+    ERROR_TEXT["size"]: (
+        "تجاوزت البيانات الوصفية الحدّ الأقصى لحجم الرد.", "元数据超出了响应大小上限。",
+        "Les métadonnées dépassent la taille maximale de réponse.", "Метаданные превысили допустимый размер ответа.",
+        "Los metadatos superaron el tamaño máximo de respuesta."),
+    ERROR_TEXT["upstream"]: (
+        "أعاد المصدر رد HTTP يفيد بفشل الطلب.", "数据来源返回了失败的 HTTP 响应。",
+        "La source a renvoyé une réponse HTTP en échec.", "Источник вернул ответ HTTP с ошибкой.",
+        "La fuente devolvió una respuesta HTTP fallida."),
+    WAIT: (
+        " عدد الثواني التي يجب انتظارها على الأقل: {count}.", "请至少等待 {count} 秒。", " Attendez au moins {count} secondes.",
+        " Подождите не менее {count} с.", " Espera al menos {count} segundos."),
+    OMITTED: (
+        "عدد النتائج المكرّرة أو غير المؤكَّدة التي جرى تخطّيها: {count}.", "已跳过 {count} 条重复或未经核实的结果。",
+        "Résultats en double ou non vérifiés ignorés : {count}.", "Пропущено повторных или непроверенных результатов: {count}.",
+        "Resultados duplicados o sin verificar omitidos: {count}."),
+    SKIPPED: (
+        "عدد مدخلات الفهرس المكرّرة أو غير المؤكَّدة التي جرى تخطّيها قبل التصفية المحلية: {count}.",
+        "在本地筛选前已跳过 {count} 条重复或未经核实的目录条目。",
+        "Entrées de catalogue en double ou non vérifiées ignorées avant le filtrage local : {count}.",
+        "Пропущено повторных или непроверенных записей каталога до локального отбора: {count}.",
+        "Entradas del catálogo duplicadas o sin verificar omitidas antes del filtrado local: {count}."),
+    # What a record says about access
+    "metadata only; download access not checked": (
+        "بيانات وصفية فقط؛ لم يُتحقَّق من إمكانية التنزيل", "仅元数据；未检查能否下载",
+        "métadonnées seulement ; accès au téléchargement non vérifié", "только метаданные; возможность загрузки не проверялась",
+        "solo metadatos; no se comprobó el acceso a la descarga"),
+    "metadata only; file access not checked": (
+        "بيانات وصفية فقط؛ لم يُتحقَّق من إمكانية الوصول إلى الملفات", "仅元数据；未检查文件访问权限",
+        "métadonnées seulement ; accès aux fichiers non vérifié", "только метаданные; доступ к файлам не проверялся",
+        "solo metadatos; no se comprobó el acceso a los archivos"),
+    "metadata only; full-text access not checked": (
+        "بيانات وصفية فقط؛ لم يُتحقَّق من إمكانية الوصول إلى النص الكامل", "仅元数据；未检查全文访问权限",
+        "métadonnées seulement ; accès au texte intégral non vérifié", "только метаданные; доступ к полному тексту не проверялся",
+        "solo metadatos; no se comprobó el acceso al texto completo"),
+    "public metadata; downstream access not verified": (
+        "بيانات وصفية عامة؛ لم يُتحقَّق من الوصول إلى المحتوى نفسه", "公开元数据；未核实内容本身的访问权限",
+        "métadonnées publiques ; accès au contenu lui-même non vérifié",
+        "общедоступные метаданные; доступ к самому содержимому не проверялся",
+        "metadatos públicos; no se verificó el acceso al contenido"),
+    "findable DataCite metadata; dataset access not verified": (
+        "بيانات وصفية معلنة في DataCite؛ لم يُتحقَّق من الوصول إلى مجموعة البيانات", "DataCite 中可检索的元数据；未核实数据集的访问权限",
+        "métadonnées DataCite publiques ; accès au jeu de données non vérifié",
+        "общедоступные метаданные DataCite; доступ к набору данных не проверялся",
+        "metadatos públicos de DataCite; no se verificó el acceso al conjunto de datos"),
+    "TRI facility directory metadata, not a risk assessment or release quantities": (
+        "بيانات وصفية من دليل منشآت TRI، وليست تقييمًا للمخاطر ولا كميات انبعاثات", "TRI 设施目录元数据，并非风险评估，也不是排放量",
+        "métadonnées du répertoire des installations TRI, et non une évaluation des risques ni des quantités rejetées",
+        "метаданные справочника объектов TRI, а не оценка риска и не объёмы выбросов",
+        "metadatos del directorio de instalaciones TRI; no son una evaluación de riesgos ni cantidades emitidas"),
+    "CO-OPS water-level station metadata; measurements not retrieved": (
+        "بيانات وصفية لمحطة قياس منسوب المياه التابعة لـ CO-OPS؛ لم تُسترجع القياسات", "CO-OPS 水位站元数据；未获取测量数据",
+        "métadonnées d’une station de niveau d’eau CO-OPS ; mesures non récupérées",
+        "метаданные станции CO-OPS по измерению уровня воды; измерения не загружались",
+        "metadatos de una estación de nivel del agua de CO-OPS; no se obtuvieron las mediciones"),
+}
 
 
-def failure(error, remaining):
+def say(text, language, **values):
+    """The sentence in this language, or in English where no translation exists."""
+    if language != "en" and text in TEXT:
+        text = TEXT[text][LANGUAGES.index(language) - 1]
+    for name, value in values.items():
+        text = text.replace("{" + name + "}", str(value))
+    return text
+
+
+def failure(error, remaining, language="en"):
     code = error.code if isinstance(error, FinderError) and error.code in ERROR_TEXT else "schema"
-    wait = (" Wait at least " + number_text(math.ceil(remaining / 1000)) + " seconds."
-            if code == "busy" and remaining > 0 else "")
-    return {"isError": True, "content": [{"type": "text", "text": ERROR_TEXT[code] + wait}]}
+    wait = say(WAIT, language, count=number_text(math.ceil(remaining / 1000))) if code == "busy" and remaining > 0 else ""
+    return {"isError": True, "content": [{"type": "text", "text": say(ERROR_TEXT[code], language) + wait}]}
 
 
 _URLISH = re.compile(r"https?://|@[^" + WS + r"]+\.", I)
@@ -636,7 +753,12 @@ def bad_query(q):
             or _URLISH.search(q) is not None or _SECRETS.search(q) is not None)
 
 
-def search_page(profile, data, limit, page):
+def spoken(item, language):
+    """What this Finder adds to a record follows the language. The source's own words do not."""
+    return dict(item, access=say(item["access"], language)) if "access" in item else item
+
+
+def search_page(profile, data, limit, page, language="en"):
     local = "searchRows" in profile
     rows, skipped = (data["rows"], data["skippedCatalogCount"]) if local else (data, 0)
     if len(rows) > limit:
@@ -652,13 +774,13 @@ def search_page(profile, data, limit, page):
         if item["id"] in seen:
             continue
         seen.add(item["id"])
-        records.append(item)
+        records.append(spoken(item, language))
     if rows and not records:
         raise FinderError("schema")
     omitted = len(rows) - len(records)
-    warnings = ["Skipped " + str(omitted) + " duplicate or unverified result(s)."] if omitted else []
+    warnings = [say(OMITTED, language, count=omitted)] if omitted else []
     if skipped:
-        warnings.append("Skipped " + str(skipped) + " duplicate or unverified catalog entries before local filtering.")
+        warnings.append(say(SKIPPED, language, count=skipped))
     # Page offsets count rows returned by the provider, including omitted ones.
     more = data["hasMore"] if local else len(rows) == limit
     result = {"repository": profile["title"], "page": page, "limit": limit, "count": len(records),
@@ -746,18 +868,23 @@ class Finder:
         self.tail = None
         annotations = {"readOnlyHint": True, "openWorldHint": True, "destructiveHint": False, "idempotentHint": True}
         title = self.profile["title"]
+        language = {"type": "string", "enum": list(LANGUAGES), "default": "en",
+                    "description": "Language of messages and warnings: English, Arabic, Chinese, French, Russian or Spanish. "
+                                   "Titles, names and identifiers stay as published. Independent of the search words."}
         self.tools = [
             {"name": key + "_search", "description": self.profile.get("searchHelp", "Search public " + title + " metadata.")
              + " Limit 5 or 10; public keywords only.",
              "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
                  "query": {"type": "string", "minLength": 1, "maxLength": 160},
                  "limit": {"type": "integer", "enum": [5, 10], "default": 5},
-                 "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1}}, "required": ["query"]},
+                 "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1},
+                 "language": language}, "required": ["query"]},
              "annotations": annotations},
             {"name": key + "_record", "description": "Read exactly one public record. ID: " + self.profile["help"]
              + ". Metadata only.",
              "inputSchema": {"type": "object", "additionalProperties": False,
-                             "properties": {"id": {"type": "string", "maxLength": 100, "minLength": 1}}, "required": ["id"]},
+                             "properties": {"id": {"type": "string", "maxLength": 100, "minLength": 1}, "language": language},
+                             "required": ["id"]},
              "annotations": annotations}]
 
     # Space ordinary search → record calls without manufacturing provider errors.
@@ -825,10 +952,12 @@ class Finder:
         return data
 
     async def call(self, name, args):
-        profile = self.profile
+        profile, asked = self.profile, get(args, "language")
+        language = asked if isinstance(asked, str) and asked in LANGUAGES else DEFAULT_LANGUAGE
         try:
-            if not plain(args):
+            if not plain(args) or "language" in args and asked != language:
                 raise FinderError("invalid")
+            args = {k: v for k, v in args.items() if k != "language"}
             if name == self.tools[0]["name"]:
                 if any(k not in ("query", "limit", "page") for k in args):
                     raise FinderError("invalid")
@@ -839,7 +968,7 @@ class Finder:
                 q = trim(query)
                 data = await self.request(profile["searchURL"](q, limit, page))
                 rows = profile["searchRows"](data, q, limit, page) if "searchRows" in profile else profile["rows"](data)
-                result = search_page(profile, rows, limit, page)
+                result = search_page(profile, rows, limit, page, language)
             elif name == self.tools[1]["name"]:
                 if len(args) != 1:
                     raise FinderError("invalid")
@@ -854,12 +983,14 @@ class Finder:
                 item = profile["map"](rows[0])
                 if item["id"] != raw:
                     raise FinderError("unavailable")
-                result = {"repository": profile["title"], "record": item}
+                result = {"repository": profile["title"], "record": spoken(item, language)}
             else:
                 raise FinderError("invalid")
+            if asked is not None:
+                result = dict(result, language=language, direction="rtl" if language == "ar" else "ltr")
             return {"content": [{"type": "text", "text": to_json(result)}], "structuredContent": result}
         except Exception as e:
-            return failure(e, self.pause - self.now())
+            return failure(e, self.pause - self.now(), language)
 
     async def dispatch(self, message):
         mid = get(message, "id")

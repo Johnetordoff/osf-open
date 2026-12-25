@@ -243,6 +243,43 @@ class FederalProfiles(unittest.TestCase):
                 self.assertEqual(data["records"][0]["id"], ident(key, row))
                 self.assertNotIn("Should never return", found["content"][0]["text"])
 
+    def test_messages_follow_the_language_and_records_do_not(self):
+        for key, row in ROWS.items():
+            kit = Kit(key, [page_of(key, [None, row]), wrap(key, row, False)] * len(finder.LANGUAGES))
+            plain = kit.call(key + "_search", {"query": "sediment"})["structuredContent"]
+            kit.advance()
+            exact = kit.call(key + "_record", {"id": ident(key, row)})["structuredContent"]
+            self.assertNotIn("language", plain)
+            for language in finder.LANGUAGES[1:]:
+                with self.subTest(key=key, language=language):
+                    kit.advance()
+                    found = kit.call(key + "_search", {"query": "sediment", "language": language})["structuredContent"]
+                    kit.advance()
+                    one = kit.call(key + "_record", {"id": ident(key, row), "language": language})["structuredContent"]
+                    for answer in (found, one):
+                        self.assertEqual((answer["language"], answer["direction"]), (language, "rtl" if language == "ar" else "ltr"))
+                    self.assertEqual(found["warnings"], [finder.say(finder.OMITTED, language, count=1)])
+                    self.assertNotEqual(found["warnings"], plain["warnings"])
+                    for got, english in ((found["records"][0], plain["records"][0]), (one["record"], exact["record"])):
+                        self.assertNotEqual(got["access"], english["access"])
+                        self.assertEqual(dict(got, access=None), dict(english, access=None))
+                    refused = kit.call(key + "_search", {"query": "https://example.org", "language": language})
+                    self.assertEqual(refused["content"][0]["text"], finder.say(finder.ERROR_TEXT["invalid"], language))
+
+    def test_an_unknown_language_is_refused_before_any_request(self):
+        for value in ("de", "", None, 5, ["fr"]):
+            with self.subTest(value=value):
+                refused = Kit("osti", []).call("osti_search", {"query": "test", "language": value})
+                self.assertEqual(refused["content"][0]["text"], finder.ERROR_TEXT["invalid"])
+
+    def test_every_sentence_has_every_language_and_the_same_values(self):
+        self.assertLessEqual({*finder.ERROR_TEXT.values(), finder.WAIT, finder.OMITTED, finder.SKIPPED}, set(finder.TEXT))
+        for english, lines in finder.TEXT.items():
+            with self.subTest(text=english):
+                self.assertEqual(len(lines), len(finder.LANGUAGES) - 1)
+                for line in lines:
+                    self.assertEqual(line.count("{count}"), english.count("{count}"))
+
     def test_no_matches_all_invalid_pages_and_private_exact_records_differ(self):
         for key, row in ROWS.items():
             with self.subTest(key=key):

@@ -46,7 +46,6 @@ TOOLS = {
                          "compare": "archive_compare", "verify": "archive_verify_file"},
     "directory": {"search": "university_search", "record": "university_record"},
 }
-ENGLISH_ONLY = ("agencies", "yale_dataverse", "ucla_dataverse", "northwestern_prism")
 CITING = ("arxiv", "figshare", "dryad", "harvard_dataverse", "mendeley_data", "pangaea", "affiliation")
 ROUTES = {"OpenAlex": "api.openalex.org", "OpenAIRE": "api.openaire.eu", "DataCite": "api.datacite.org"}
 PUBLISHED_ID = re.compile(r"\s*(?:(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?(10\.[0-9]{4,9}/[^\s?#%]{1,280})|(PMC[0-9]{1,9}))\s*", re.I)
@@ -149,8 +148,6 @@ def prepare(request):
     supported = actions(source)
     if not isinstance(action, str) or action not in supported:
         raise Problem(source["name"] + " supports these actions: " + ", ".join(supported) + ".")
-    if source["finder"] in ENGLISH_ONLY:
-        given.pop("language", None)
     limit = given.get("limit")
     if source["finder"] == "zenodo" and "id" in given:
         given["record"] = given.pop("id")
