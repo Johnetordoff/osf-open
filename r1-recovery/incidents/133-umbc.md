@@ -1,6 +1,6 @@
 # 133 · University of Maryland, Baltimore County
 
-**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: `mdsoar.org` answered our client with HTTP 400. John Tordoff opened it on 24 December 2026 and the title matched.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person.** On 24 December 2026, one run searched ScholarWorks@UMBC on the shared MD-SOAR service, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: `mdsoar.org` answered our client with HTTP 400. John Tordoff opened it on 24 December 2026 and the title matched.
 
 ## What failed
 
@@ -19,7 +19,7 @@ The tool searches the UMBC part of MD-SOAR. It asks `api.mdsoar.org` and links t
 
 Built: `umbc_scholarworks_search` and `umbc_scholarworks_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The title is confirmed. The project owner decides whether that completes the check.
+**Next step:** None.
 
 ## Live check
 

@@ -1,6 +1,6 @@
 # 109 · UC Santa Barbara
 
-**Search and lookup work, and a person confirmed the title.** On 24 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: eScholarship refused such a page for UC San Francisco with HTTP 403. John Tordoff opened it on 24 December 2026 and the title matched. Search matches an item's own keywords, not its title or text, so it misses items that have none.
+**Passed on 25 December 2026 (UTC) by decision of the project owner, John Tordoff, who accepted a title checked by a person, for a search by keyword only.** On 24 December 2026, one run searched eScholarship, UC Santa Barbara, found a known record, read the same record by its ID and moved on by one page. A program could not confirm the title on the public page: eScholarship refused such a page for UC San Francisco with HTTP 403. John Tordoff opened it on 24 December 2026 and the title matched. Search matches an item's own keywords, not its title or text, so it misses items that have none.
 
 ## What failed
 
@@ -20,7 +20,7 @@ The tool searches the campus's own part of eScholarship by keyword, because eSch
 
 Built: `ucsb_escholarship_search` and `ucsb_escholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** The title is confirmed. The project owner decides whether that completes the check. The owner also says whether a search by keyword is enough.
+**Next step:** Decide how all UC tools of the project together keep eScholarship's limit of two requests a minute.
 
 ## Live check
 
