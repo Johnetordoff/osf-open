@@ -94,7 +94,7 @@ We have asked nobody yet. The project owner decides who writes to each library o
 | Lehigh Libraries, preserve@lehigh.edu | Permission and the current harvesting address | 042 |
 | Northeastern University Library, Library-Repository-Team@northeastern.edu | Permission, and which public collection to search | 057 |
 | University of Maine library, um.library.spc@maine.edu | Open the catalog's search for programs, or give us a login that can only read | 132 |
-| UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository still runs. Our three tries got no connection. A person can also open https://uml.dspacedirect.org in a browser to see. | 138 |
+| UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)) | Say whether the older repository is closed, and whether programs may search RAD with a read-only login. The address uml.dspacedirect.org no longer existed on 25 December 2026. | 138 |
 | Drexel University Libraries, libsystems@drexel.edu; UT Dallas Libraries, libspco@utdallas.edu; Tulane University Libraries, digital@tulane.edu | Say whether they welcome the tool. Those for 089 and 095 were released on 24 December 2026 without asking. Their search is open, but its supplier describes it as a service for library systems. | 022, 089, 095 |
 
 ## Pages for a person to open
@@ -109,10 +109,9 @@ John Tordoff opened the pages for 089, 095, 101, 108, 109, 110 and 133 on 24 Dec
 | 022 | Drexel University | [Capacitive Performance of Two-Dimensional Metal Carbides](https://drexel.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&vid=01DRXU_INST:01DRXU&docid=alma991007976159704721) | not tried |
 | 171 | University of Virginia | [The University of Virginia Rotunda 3D Data](https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi%3A10.18130%2FV3%2FC1HNCH) | a check for robots, HTTP 202 |
 
-Two more pages to open, which our program could not read:
+One more page to open, which our program could not read:
 
 - **Virginia (171):** https://dataverse.lib.virginia.edu/robots.txt, the site's rules for programs. Note what it says about `/api`, the address that the tool uses. If it closes that address, the tool has to stop until the library agrees (libra@virginia.edu).
-- **UMass Lowell (138):** https://uml.dspacedirect.org. Note whether the site still runs. Our three tries got no connection.
 
 ## Tests
 
@@ -158,7 +157,7 @@ The rest of the project is unchanged. Outside this folder, this work adds only t
 | 123 | [University of Houston](incidents/123-houston.md) | University of Houston Institutional Repository | On hold |
 | 132 | [University of Maine](incidents/132-maine.md) | Specto, University of Maine Collections | Blocked: the library's search needs a login |
 | 133 | [University of Maryland, Baltimore County](incidents/133-umbc.md) | ScholarWorks@UMBC | Passed, title checked by a person |
-| 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site did not answer |
+| 138 | [UMass Lowell](incidents/138-umass-lowell.md) | Scholarship@UMass Lowell | Built, but the site's address no longer exists |
 | 167 | [UT Southwestern](incidents/167-ut-southwestern.md) | UT Southwestern Institutional Repository | On hold |
 | 171 | [University of Virginia](incidents/171-virginia.md) | LibraData, University of Virginia Dataverse | Search and lookup worked in an earlier version; present version not checked live |
 | 183 | [Weill Cornell Medicine](incidents/183-weill-cornell.md) | Weill Cornell Medicine in eCommons | On hold: human check |

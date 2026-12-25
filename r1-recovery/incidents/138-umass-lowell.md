@@ -1,6 +1,6 @@
 # 138 · UMass Lowell
 
-**Built, but the site did not answer.** The tool for Scholarship@UMass Lowell is built and passes its offline tests. On 23 and 24 December 2026 we tried three times to reach the site, and no connection came about, so the live check has not run. The university's current repository, RAD, offers no open search for programs, so the project owner decides whether the older one counts.
+**Built, but the old site's address no longer exists.** The tool for Scholarship@UMass Lowell passes its offline tests. On 25 December 2026 GitHub's network found no address for `uml.dspacedirect.org` in two tries, so the site has probably been closed. That is our reading; the library has not said so. The university's current repository, RAD, offers no open search for programs.
 
 ## What failed
 
@@ -9,9 +9,9 @@
 
 ## Root cause
 
-The repository was never tried before 23 December 2026. The project knew only two repository addresses: RAD, whose search for programs needs a sign-in, and `libspace.uml.edu`, for which we found no public page ([list](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/supplements.jsonl#L608)). The present address of the older repository was missing. On 23 and 24 December we could not reach it. We do not know whether it is closed.
+The repository was never tried before 23 December 2026. The project knew only two repository addresses: RAD, whose search for programs needs a sign-in, and `libspace.uml.edu`, for which we found no public page ([list](https://github.com/Johnetordoff/osf-open/blob/f3122c6e3b71dece68252b72cc40991964f03925/university/supplements.jsonl#L608)). The present address of the older repository was missing. On 25 December that address no longer existed.
 
-Confidence: medium. To confirm: One live search on the older repository that finds a known record.
+Confidence: high that the address is gone, medium that the repository was closed for good. To confirm: the library says so.
 
 ## Correction
 
@@ -19,13 +19,15 @@ The tool uses Scholarship@UMass Lowell. Its software, DSpace, documents an open 
 
 Built: `umass_lowell_scholarship_search` and `umass_lowell_scholarship_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** A person opens https://uml.dspacedirect.org in a browser, which shows whether the site still runs. If it does not, ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether it is closed. If it runs, read its robots.txt. If that leaves `/server` open, run one live check. If it closes `/server`, put the university on hold and ask the library.
+**Next step:** Ask UMass Lowell Library, ask@uml.libanswers.com ([contact](https://libguides.uml.edu/uml-ir/contact)), whether the older repository is closed and whether programs may search RAD with a read-only login. Until then this tool has nothing to search.
 
 ## Live check
 
 - **23 December 2026, 20:59:09 UTC, one request.** We asked the site for its robots.txt. No answer.
 - **23 December 2026, 22:03:02 UTC, one request.** We tried once more. No answer.
 - **24 December 2026, 01:18:01 UTC, one request.** We tried a third time. No answer.
+- **25 December 2026.** Our test environment said this time that its own network settings block the site. So these failures say nothing about the site itself. The check can now run on GitHub, see [the README](../README.md#test).
+- **25 December 2026, 12:51:52 and 12:52:29 UTC, two runs on GitHub.** Each asked for robots.txt and ended with "Name or service not known": the name `uml.dspacedirect.org` led to no address ([first](https://github.com/Johnetordoff/osf-open/actions/runs/51787929743), [second](https://github.com/Johnetordoff/osf-open/actions/runs/51788003710)). Nothing reached a site.
 
 Every request, with its time, address and HTTP status: [receipts/138.json](../receipts/138.json). The text of the answers is not kept there. The check of the tool has not run.
 
@@ -62,7 +64,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- Is the older site still running? Our three tries got no connection.
+- Was the older site closed, and where are its items now? Its address no longer exists. RAD has a public page for [theses and dissertations](https://uml.access.preservica.com/institutional-respository/), but it does not mention the older repository.
 - May the older repository stand for the university? The newest item that we saw is from April 2021. According to search results, the [announcement of RAD](https://www.uml.edu/myuml/submissions/2025/2025-10-27-15-27-55-introducing-umass-lowell-rad-resea.aspx) in October 2025 does not say what happens to the older one. A university publishing fund named it in [2022](https://www.uml.edu/office-sustainability/curriculum-research/sustainable-publishing-fund.aspx), and a [newer page](https://www.uml.edu/office-sustainability/curriculum-research/open-access-publishing-fund.aspx) of the fund's office no longer does.
 - Would the library issue a read-only login for RAD?
 

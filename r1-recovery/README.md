@@ -7,7 +7,7 @@ State on 24 December 2026, 06:57 UTC, with the project owner's decisions up to 2
 - **7 passed**: 089, 095, 101, 108, 109, 110, 133. A known record is found, the exact lookup gives the same record, and page 2 moves on. These sites do not show the title on the public page to a program, so the project owner opened it and accepted that as the last step. `live_check.py` still prints `no pass` for them, because it counts only what a program saw. Limits: 089 and 095 cover theses only. 101, 108, 109 and 110 search only an item's own keywords. 101 uses eScholarship instead of Dryad.
 - **2 more work on the live site**, but a person still has to compare the title: 013, 022.
 - **1 found and read a known record in an earlier version** of the tool. The present version still needs its live check: 171. For Virginia (171), a person should first read the site's rules for programs.
-- **1 is built, but not confirmed live**: 138.
+- **1 is built, but its site is gone**: 138. On 25 December 2026 the address of UMass Lowell's older repository no longer existed.
 - **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
 
@@ -50,7 +50,10 @@ When a repository refuses, throttles or shows a check for robots, the tools on y
 python3 r1-recovery/test_recovery.py    # offline, made-up records
 python3 r1-recovery/live_check.py       # show the last live result of each university
 python3 r1-recovery/live_check.py 133   # check one live, usually 3 or 4 requests
+python3 r1-recovery/live_check.py --robots 133   # read robots.txt first and keep to it
 ```
+
+UMass Lowell (138) can also be checked on GitHub: open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** and enter `recovery-138`. The log shows the new receipt. Copy it into [receipts/](receipts). The others are not offered there, because GitHub starts each run without the requests that were counted before.
 
 A live check passes only when one run finds a known record by search, reads the same record by its ID, moves on by one page, and sees the same title on the public page. Page 2 has to hold exactly the records that come next, so the check compares it with a longer first page. Every answer of eScholarship starts with the first record. There, page 2 has to bring ten new records, or as many as are left. The receipt keeps the IDs of each page under `pages`.
 

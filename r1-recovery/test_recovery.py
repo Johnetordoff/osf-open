@@ -1276,6 +1276,32 @@ class Acceptance(unittest.TestCase):
         self.assertIn("unknown campus 13. ", out.getvalue())
         self.assertEqual(self.requests, [])
 
+    def test_robots_txt_is_read_first_and_kept(self):
+        def robots(text, status=200, kind="text/plain"):
+            return status, {"content-type": kind}, text
+        for text in ("User-agent: *\nDisallow: /search\n", "", "User-agent: other\nDisallow: /\n"):
+            with self.subTest(text):
+                self.setUp()
+                self.replies = [robots(text), *self.good()]
+                code, out = self.main("--robots", "000")
+                self.assertEqual((code, len(self.requests)), (0, 5), out)
+                self.assertTrue(self.requests[0][1].endswith("/robots.txt"))
+                self.assertEqual([r["finder"] for r in live_check.runs("000")], [None, "campus"])
+        self.setUp()
+        self.replies = [robots("gone", 404), *self.good()]  # No file, no rules.
+        self.assertEqual(self.main("--robots", "000")[0], 0)
+        for reply, why in ((robots("User-agent: *\nDisallow: /api\n"), "robots.txt closes"),
+                           (robots("User-agent: *\nDisallow: /*/search\n"), "robots.txt closes"),
+                           (robots("User-agent: *\nDisallow: /\n"), "robots.txt closes"),
+                           (robots("<html>Are you a robot?</html>", 200, "text/html"), "could not be read: HTTP 200, text/html"),
+                           (robots("no", 403), "could not be read: HTTP 403"), (robots("", 202), "could not be read: HTTP 202")):
+            with self.subTest(reply):
+                self.setUp()
+                self.replies = [reply]
+                code, out = self.main("--robots", "000")
+                self.assertEqual((code, len(self.requests)), (1, 1), out)  # Nothing but robots.txt was asked for.
+                self.assertIn(why, out)
+
     def test_a_run_that_is_cut_off_rests_the_host(self):
         self.run_check(*self.good())  # What was on file when the first request left:
         live_check.save("000", [self.saved[0]])
