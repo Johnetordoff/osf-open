@@ -54,6 +54,7 @@ It needs Python 3.10 or newer and access to the source's site. If either is miss
 | `crick`, `janelia` | Datasets from the Francis Crick Institute and Janelia Research Campus | DOI |
 | `cshl`, `rockefeller` | Repositories of Cold Spring Harbor Laboratory and Rockefeller University | DOI |
 | `chop-dataverse`, `wistar` | Datasets from the Children's Hospital of Philadelphia and The Wistar Institute | DOI, GSE accession |
+| `uc-berkeley-research-data` | Datasets in Dryad with an author at UC Berkeley | DOI |
 | `gsk`, `regeneron` | Clinical trials that GSK or Regeneron leads | NCT number |
 | `monell` | PubMed articles on taste and smell by Monell authors | PubMed ID |
 | `msk-cbioportal` | Cancer genomics studies at Memorial Sloan Kettering's cBioPortal | Study ID |

@@ -199,6 +199,14 @@
    "host": "dataverse.harvard.edu"
   },
   {
+   "key": "uc-berkeley-research-data",
+   "name": "UC Berkeley Research Data",
+   "holds": "Datasets in Dryad with an author at UC Berkeley",
+   "id": "Dryad DOI",
+   "finder": "uc_berkeley_research_data",
+   "host": "datadryad.org"
+  },
+  {
    "key": "gsk",
    "name": "GSK Study Register",
    "holds": "Clinical trials that GSK leads",

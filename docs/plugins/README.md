@@ -55,7 +55,7 @@ claude plugin install finder-for-zenodo@osf-open-plugins
 
 Replace the name to install another plugin: `osf-open`, `study-ledger`, `study-ledger-review`, `finder-for-harvard-dataverse`, `finder-for-figshare`, `finder-for-dryad`, `finder-for-pangaea`, `finder-for-mendeley-data` or `finder-for-university-repositories`.
 
-For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 343 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`.
+For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 344 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`.
 
 The [Claude edition list](CLAUDE-EDITIONS.md) has 123 more, including preprint servers, city and state open data, European universities, repositories from Oxford to Cape Town, science agencies, retraction and replication checks, U.S. court sources and paper translation.
 

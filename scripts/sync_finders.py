@@ -8,7 +8,8 @@ SKILLS = ROOT / "plugins/claude-skills"
 CORE = ("finder_core.py", "finder_text.py")
 LOOKUP = (*CORE, "lookup.py")
 SOURCE_MODULES = {
-    "chop-dataverse": LOOKUP, "monell": LOOKUP, "msk-cbioportal": LOOKUP, "wistar": LOOKUP,
+    "chop-dataverse": LOOKUP, "monell": LOOKUP, "msk-cbioportal": LOOKUP, "uc-berkeley-research-data": LOOKUP,
+    "wistar": LOOKUP,
     "gsk": (*LOOKUP, "clinicaltrials.py"), "regeneron": (*LOOKUP, "clinicaltrials.py"),
     "internet-archive": CORE,
 }

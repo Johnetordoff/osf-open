@@ -2,7 +2,7 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-This plugin holds the work of all 343 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
+This plugin holds the work of all 344 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
 
 ## Install
 
@@ -37,7 +37,7 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 | Skill | Use it to |
 | --- | --- |
-| `find-research` | Search 52 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
+| `find-research` | Search 53 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
 | `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and make a report on up to 50 studies |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
@@ -67,7 +67,7 @@ The scripts send a request only to the site that holds the records you ask for.
 | --- | --- |
 | `zenodo.org` | Zenodo |
 | `api.figshare.com` | Figshare |
-| `datadryad.org` | Dryad |
+| `datadryad.org` | Dryad, and the datasets there by UC Berkeley authors |
 | `api.datacite.org` | arXiv, Mendeley Data, PANGAEA, U.S. universities, Smithsonian, USDA, the Francis Crick Institute, Janelia, and dataset checks |
 | `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet, U.S. research, thousands of university repositories, funders, awards and papers to translate |
 | `api.openaire.eu` | Thousands more repositories, most of them in Europe |
