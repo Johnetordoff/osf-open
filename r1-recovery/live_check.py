@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import urllib.robotparser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -113,7 +114,7 @@ class Network:
         self.now, self.sleep, self.fetch = now, sleep, fetch
         self.past = [r for name in (os.listdir(RECEIPTS) if os.path.isdir(RECEIPTS) else []) if name.endswith(".json")
                      for run in runs(name[:-5]) for r in run["requests"]]
-        self.run, self.interval, self.stopped, self.save = [], GAP, None, lambda: None
+        self.run, self.interval, self.stopped, self.save, self.rules = [], GAP, None, lambda: None, {}
 
     def room(self, *hosts):
         """Stop unless these requests, one for each host named, all fit the limits now."""
@@ -150,6 +151,8 @@ class Network:
 
     def send(self, url, method, body, headers):
         host = urllib.parse.urlsplit(url).hostname
+        if host in self.rules and self.rules[host].closes(url):
+            raise Stop("robots.txt closes " + url.split("?")[0] + " to programs")
         self.room(host)
         self.pause(host)
         started = time.monotonic()
@@ -237,6 +240,57 @@ def landing(network, url):
             break
     response.close()
     return data.decode("utf-8", "replace")
+
+
+class Rules:
+    """What a robots.txt asks of programs. Patterns with * or $ count for every program here, so doubt means closed."""
+
+    def __init__(self, text):
+        self.rules = urllib.robotparser.RobotFileParser()
+        self.rules.parse(text.splitlines())
+        patterns = re.findall(r"(?im)^[ \t]*disallow[ \t]*:[ \t]*([^\s#]*[*$][^\s#]*)", text)
+        self.patterns = [re.compile(".*".join(map(re.escape, p.removesuffix("$").split("*"))) + ("$" if p.endswith("$") else ""))
+                         for p in patterns]
+
+    def closes(self, url):
+        path = url[len(urllib.parse.urljoin(url, "/")) - 1:]
+        return not self.rules.can_fetch(core.USER_AGENT, url) or any(p.match(path) for p in self.patterns)
+
+
+def read_rules(campus, network):
+    """Ask the site for its robots.txt, one request. Later requests of this runner keep to it. Returns why the check
+    cannot go on, or nothing. A site without the file (HTTP 404) has no rules."""
+    origin = "https://" + urllib.parse.urlsplit(finders.options(campus)["client"].origin).netloc
+    run = {"campus": campus["key"], "school": campus["school"], "repository": campus["repository"], "finder": None,
+           "purpose": "Read what the site asks of programs.", "commit": commit(), "user_agent": core.USER_AGENT,
+           "started_utc": utc(network.now()), "finished_utc": utc(network.now()), "requests": [],
+           "checks": dict.fromkeys(CHECKS, False), "qualified": False}
+    before = runs(campus["key"])
+    network.save = lambda: save(campus["key"], before + [run])
+    network.run, network.stopped, network.interval, problem = run["requests"], None, GAP, None
+    try:
+        response = network(origin + "/robots.txt", 0, headers={"Accept": "text/plain", "User-Agent": core.USER_AGENT})
+        data, deadline = b"", time.monotonic() + 30
+        for chunk in response.chunks:
+            data += chunk
+            if len(data) > 500000 or time.monotonic() > deadline:
+                raise Stop("too long")
+        text = data.decode("utf-8", "replace")
+        response.close()
+        if response.status == 200 and "html" not in network.run[-1]["type"]:
+            network.rules[urllib.parse.urlsplit(origin).hostname] = Rules(text)
+        elif response.status != 404:
+            problem = "HTTP %s, %s" % (response.status, network.run[-1]["type"])
+    except Later:
+        raise
+    except Exception as error:
+        problem = reason(error)
+    if problem:
+        run["stopped"] = "robots.txt could not be read: " + problem
+    run["finished_utc"] = utc(network.now())
+    network.save()
+    network.past, network.run = network.past + network.run, []
+    return run.get("stopped")
 
 
 def check(campus, network):
@@ -365,6 +419,7 @@ def main():
     parser = argparse.ArgumentParser(description="Live acceptance of R1 recovery Finders.")
     parser.add_argument("campus", nargs="*", help="three-digit campus keys")
     parser.add_argument("--wait", action="store_true", help="wait until the limits allow each campus")
+    parser.add_argument("--robots", action="store_true", help="read robots.txt first and keep to it")
     args = parser.parse_args()
     if not args.campus:
         for campus in finders.campuses():  # A run of an earlier Finder says nothing about this one.
@@ -391,6 +446,10 @@ def main():
                 print(key + "  skipped: " + (campus.get("hold") or campus.get("blocked")), flush=True)
                 break
             try:
+                closed = args.robots and read_rules(campus, network)
+                if closed:
+                    print(key + "  not run: " + closed, flush=True)
+                    break
                 run = check(campus, network)
             except Later as later:  # Nothing was sent.
                 if not args.wait or isinstance(later, Resting):

@@ -1,6 +1,6 @@
 # 138 · UMass Lowell
 
-**Built, but the site did not answer.** The tool for Scholarship@UMass Lowell is built and passes its offline tests. On 23 and 24 December 2026 we tried three times to reach the site, and no connection came about, so the live check has not run. The university's current repository, RAD, offers no open search for programs, so the project owner decides whether the older one counts.
+**Built, but not reached yet.** The tool for Scholarship@UMass Lowell is built and passes its offline tests. On 23 and 24 December 2026 we tried three times to reach the site, and no connection came about. Our own test environment blocks the site, so the live check has not run. The university's current repository, RAD, offers no open search for programs, so the project owner decides whether the older one counts.
 
 ## What failed
 
@@ -26,6 +26,7 @@ Built: `umass_lowell_scholarship_search` and `umass_lowell_scholarship_record`. 
 - **23 December 2026, 20:59:09 UTC, one request.** We asked the site for its robots.txt. No answer.
 - **23 December 2026, 22:03:02 UTC, one request.** We tried once more. No answer.
 - **24 December 2026, 01:18:01 UTC, one request.** We tried a third time. No answer.
+- **25 December 2026.** Our test environment said this time that its own network settings block the site. So these failures say nothing about the site itself. The check can now run on GitHub, see [the README](../README.md#test).
 
 Every request, with its time, address and HTTP status: [receipts/138.json](../receipts/138.json). The text of the answers is not kept there. The check of the tool has not run.
 
@@ -62,7 +63,7 @@ Most pages outside GitHub were read through search results only, because our tes
 
 ## Still open
 
-- Is the older site still running? Our three tries got no connection.
+- Is the older site still running? Our tries did not reach it, because our test environment blocks it.
 - May the older repository stand for the university? The newest item that we saw is from April 2021. According to search results, the [announcement of RAD](https://www.uml.edu/myuml/submissions/2025/2025-10-27-15-27-55-introducing-umass-lowell-rad-resea.aspx) in October 2025 does not say what happens to the older one. A university publishing fund named it in [2022](https://www.uml.edu/office-sustainability/curriculum-research/sustainable-publishing-fund.aspx), and a [newer page](https://www.uml.edu/office-sustainability/curriculum-research/open-access-publishing-fund.aspx) of the fund's office no longer does.
 - Would the library issue a read-only login for RAD?
 
