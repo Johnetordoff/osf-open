@@ -324,6 +324,10 @@ def verify(case, send, budget, report, site=Direct):
     report.update(status="pass", stage="complete")
 
 
+# The longest that a local Finder may take over one answer, in seconds.
+ANSWER_TIME = 65
+
+
 @contextmanager
 def local(command):
     # A separate process per case keeps each connection and its MCP state isolated.
@@ -342,21 +346,23 @@ def local(command):
             path = Path(output) / "r1/plugins" / name / "runtime.py"
         with subprocess.Popen([sys.executable, "-I", "-B", str(path), *args], cwd=path.parent, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
-            timer = threading.Timer(65, process.kill)
-            timer.start()
-
             def send(message):
                 process.stdin.write(json.dumps(message).encode() + b"\n")
                 process.stdin.flush()
                 if "id" in message:
-                    line = process.stdout.readline(MAX_BODY + 1)
+                    # Time each answer, not the process: it also waits for its turn behind other checks.
+                    timer = threading.Timer(ANSWER_TIME, process.kill)
+                    timer.start()
+                    try:
+                        line = process.stdout.readline(MAX_BODY + 1)
+                    finally:
+                        timer.cancel()
                     require(0 < len(line) <= MAX_BODY, "stdio_response")
                     return json.loads(line)
 
             try:
                 yield send
             finally:
-                timer.cancel()
                 process.kill()
 
 
