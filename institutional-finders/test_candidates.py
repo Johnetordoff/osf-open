@@ -48,6 +48,31 @@ class Candidates(unittest.TestCase):
                     self.assertEqual(rows[7]["error"]["code"],-32602)
 
 
+    def test_messages_follow_the_language_and_records_do_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            build(tmp)
+            for key, p in PROFILES.items():
+                record = "abcde-fghij" if p["kind"] == "invenio" else p["prefix"] + ("/YU" if key == "yale-dataverse" else "/S6") + "/TEST01"
+                calls = [(name, dict(arguments, **({"language": language} if language else {})))
+                         for language in (None, "ar", "zh", "fr", "ru", "es", "de")
+                         for name, arguments in ((p["key"] + "_record", {"id": record}), (p["key"] + "_search", {"query": "https://x.org"}))]
+                lines = "".join(rpc(i, "tools/call", name=name, arguments=arguments) for i, (name, arguments) in enumerate(calls, 1))
+                out = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "fixture.py"), "runtime.py"], cwd=Path(tmp) / p["slug"],
+                                     input=lines, encoding="utf-8", capture_output=True, check=True, timeout=15)
+                rows = [json.loads(line)["result"] for line in out.stdout.splitlines()]
+                english, refusal = rows[0]["structuredContent"], rows[1]["content"][0]["text"]
+                self.assertTrue(refusal.endswith("use only its id. " + p["idHelp"]))
+                self.assertNotIn("language", english)
+                for i, language in enumerate(("ar", "zh", "fr", "ru", "es"), 1):
+                    with self.subTest(key=key, language=language):
+                        direction = "rtl" if language == "ar" else "ltr"
+                        self.assertEqual(rows[2 * i]["structuredContent"], dict(english, language=language, direction=direction))
+                        text = rows[2 * i + 1]["content"][0]["text"]
+                        self.assertNotIn(p["idHelp"], text)
+                        self.assertIn(p["example"] if p["kind"] == "invenio" else p["prefix"], text)
+                        self.assertNotIn("{", text)
+                self.assertEqual([r["content"][0]["text"] for r in rows[12:]], [refusal] * 2)
+
     def test_catalog_and_queue(self):
         queue = re.findall(r"^\| \d+ \| [^|]+ \| [^|]+ \| ([a-z0-9-]+) \|", (ROOT / "QUEUE.md").read_text(), re.M)
         self.assertGreaterEqual(len(queue), 22)

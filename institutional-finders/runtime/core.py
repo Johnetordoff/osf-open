@@ -5,6 +5,7 @@ import decimal
 import email.utils
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -326,7 +327,7 @@ def request_json(url):
 
 # Keep usable neighbors when a result is malformed or belongs to another source.
 # The provider's total includes any entries we could not verify.
-def page_result(found, page, limit):
+def page_result(found, page, limit, language="en"):
     rows, parse = found["rows"], found["parse"]
     exact = found.get("exact", True)
     if not isinstance(rows, list) or len(rows) > limit:
@@ -348,7 +349,7 @@ def page_result(found, page, limit):
     if rows and not records:
         raise Failure("schema")
     omitted = len(rows) - len(records)
-    warnings = ["Omitted " + str(omitted) + " unverified or duplicate result(s)."] if omitted else []
+    warnings = [say(OMITTED, language, count=omitted)] if omitted else []
     reported = count(found.get("total"))
     more = None if reported is None else True if page * limit < reported else False if exact else None
     return {"repository": provider["name"], "page": page, "limit": limit, "count": len(records), "records": records,
@@ -356,7 +357,56 @@ def page_result(found, page, limit):
             "totalIsExact": None if reported is None else exact, "hasMore": more}
 
 
+# What the Finder says, in the six official UN languages. Each English sentence is the key. build.py puts the sentences
+# that other Finders share in SHARED_TEXT. Titles, names, identifiers and links of a record are never translated.
+# The translations were drafted with AI and have not been reviewed by native speakers.
+LANGUAGES = ("en", "ar", "zh", "fr", "ru", "es")
+_kept = os.environ.get("OPEN_SCHOLARSHIP_LANGUAGE", "")[:2].lower()  # A person's lasting choice, such as "fr".
+DEFAULT_LANGUAGE = _kept if _kept in LANGUAGES else "en"
+OMITTED = "Omitted {count} unverified or duplicate result(s)."
+INVALID = "Use public keywords, a limit of 1–10 and page 1–25 for search. For one record use only its id. {help}"
+TEXT = dict(SHARED_TEXT, **{
+    OMITTED: (
+        "عدد النتائج غير المؤكَّدة أو المكرّرة التي حُذفت: {count}.", "已略去 {count} 条未经核实或重复的结果。",
+        "Résultats non vérifiés ou en double omis : {count}.", "Не показано непроверенных или повторных результатов: {count}.",
+        "Resultados sin verificar o duplicados omitidos: {count}."),
+    INVALID: (
+        "للبحث استخدم كلمات مفتاحية عامة وحدًّا من 1 إلى 10 وصفحة من 1 إلى 25. لسجل واحد استخدم معرّفه id فقط. {help}",
+        "搜索时请使用公开关键词，limit 为 1–10，page 为 1–25。查询单条记录时只需提供其 id。{help}",
+        "Pour la recherche, utilisez des mots-clés publics, une limite de 1 à 10 et une page de 1 à 25. Pour une seule notice, "
+        "indiquez uniquement son id. {help}",
+        "Для поиска используйте общедоступные ключевые слова, limit от 1 до 10 и page от 1 до 25. Для одной записи укажите "
+        "только её id. {help}",
+        "Para buscar, usa palabras clave públicas, un límite de 1 a 10 y una página de 1 a 25. Para un solo registro, usa "
+        "únicamente su id. {help}"),
+    provider["idHelp"]: {
+        "dataverse": (
+            "معرّف DOI عام في {name} يبدأ بـ {prefix}/، أو رابطه على doi.org.",
+            "{name} 中以 {prefix}/ 开头的公开 DOI，或其 doi.org 链接。",
+            "Un DOI public de {name} commençant par {prefix}/, ou son lien doi.org.",
+            "Общедоступный DOI из {name}, начинающийся с {prefix}/, или ссылка на него на doi.org.",
+            "Un DOI público de {name} que empiece por {prefix}/, o su enlace de doi.org."),
+        "invenio": (
+            "معرّف سجل عام في {name}، مثل {example}.", "{name} 的公开记录 ID，例如 {example}。",
+            "L’identifiant d’une notice publique de {name}, par exemple {example}.",
+            "Идентификатор общедоступной записи в {name}, например {example}.",
+            "El ID de un registro público de {name}, por ejemplo {example}."),
+    }[provider["kind"]]})
+
+
+def say(text, language, **values):
+    """The sentence in this language, or in English where no translation exists."""
+    if language != "en" and text in TEXT:
+        text = TEXT[text][LANGUAGES.index(language) - 1]
+    for name, value in values.items():
+        text = text.replace("{" + name + "}", str(value))
+    return text
+
+
 PROTOCOL = "2026-07-28"
+LANGUAGE = {"type": "string", "enum": list(LANGUAGES), "default": "en",
+            "description": "Language of messages and warnings: English, Arabic, Chinese, French, Russian or Spanish. "
+                           "Titles, names and identifiers stay as published. Independent of the search words."}
 ANNOTATIONS = {"securitySchemes": [{"type": "noauth"}],
                "annotations": {"readOnlyHint": True, "openWorldHint": True, "destructiveHint": False, "idempotentHint": True}}
 tools = [dict(t, **ANNOTATIONS) for t in [
@@ -365,60 +415,68 @@ tools = [dict(t, **ANNOTATIONS) for t in [
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "query": {"type": "string", "description": "Public keywords only. Never send private text, secrets or URLs.", "minLength": 1, "maxLength": 160},
          "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
-         "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1}}, "required": ["query"]}},
+         "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1},
+         "language": LANGUAGE}, "required": ["query"]}},
     {"name": provider["key"] + "_record", "title": "Read a " + provider["name"] + " record",
      "description": "Read one published record. " + provider["idHelp"] + " Cite only returned metadata. No file downloads.",
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
-         "id": {"type": "string", "minLength": 1, "maxLength": 320, "description": provider["idHelp"]}}, "required": ["id"]}}]]
+         "id": {"type": "string", "minLength": 1, "maxLength": 320, "description": provider["idHelp"]},
+         "language": LANGUAGE}, "required": ["id"]}}]]
 MESSAGES = {
     "network": "Could not connect to the repository. Check service availability and try later.",
     "redirect": "The repository redirected the lookup, often a sign of maintenance. No redirect was followed. Check the repository website and try later.",
     "offline": "The repository search is not available right now. This is not an empty result. Check the repository website and try later.",
     "format": "The repository did not return readable JSON. Try later.",
     "busy": "Repository requests are temporarily limited. Stop here and wait for the provider cooldown before another lookup.",
-    "invalid": "Use public keywords, a limit of 1–10 and page 1–25 for search. For one record use only its id. " + provider["idHelp"],
-    "unavailable": "A public record could not be confirmed. Check its identifier and publication status in " + provider["name"] + ".",
+    "invalid": INVALID,
+    "unavailable": "A public record could not be confirmed. Check its identifier and publication status in {name}.",
     "schema": "The repository response could not be verified. Check the original record before citing.",
     "too large": "Record metadata exceeds the safe size limit. Open the record on the repository.",
 }
 
 
-def failure(code):
-    text = MESSAGES.get(code) if code else None
-    if text is None:
-        text = ("Repository returned HTTP " + code[4:] + ". Check the lookup before trying later."
-                if code and re.fullmatch("http[45][0-9]{2}", code) else "Unexpected metadata. No record was confirmed.")
+def failure(code, language="en"):
+    status = code[4:] if code and re.fullmatch("http[45][0-9]{2}", code) else None
+    text = MESSAGES.get(code) or ("Repository returned HTTP {status}. Check the lookup before trying later." if status
+                                  else "Unexpected metadata. No record was confirmed.")
+    text = say(text, language, status=status, help=say(provider["idHelp"], language), name=provider["name"],
+               prefix=provider.get("prefix"), example=provider["example"])
     return {"isError": True, "content": [{"type": "text", "text": text}]}
 
 
 def invoke(which, args):
-    if not plain(args):
-        return failure("invalid")
+    asked = get(args, "language")
+    language = asked if isinstance(asked, str) and asked in LANGUAGES else DEFAULT_LANGUAGE
+    if not plain(args) or "language" in args and asked != language:
+        return failure("invalid", language)
+    args = {k: v for k, v in args.items() if k != "language"}
     try:
         if which == tools[0]["name"]:
             if any(k not in ("query", "limit", "page") for k in args):
-                return failure("invalid")
+                return failure("invalid", language)
             query, limit, page = args.get("query"), args.get("limit", 5), args.get("page", 1)
             if (not isinstance(query, str) or not trim(query) or length(query) > 160 or re.search("https?://", query, I)
                     or CONTROLS.search(query) or SENSITIVE.search(query) or not is_integer(limit) or not 1 <= limit <= 10
                     or not is_integer(page) or not 1 <= page <= 25):
-                return failure("invalid")
+                return failure("invalid", language)
             limit, page = num(limit), num(page)
             try:
                 found = search(trim(query), limit, page)
             except Failure as error:
                 # A missing search service is an outage, not an unknown record identifier.
                 raise Failure("offline") if error.code == "unavailable" else error
-            output = page_result(found, page, limit)
+            output = page_result(found, page, limit, language)
         else:
             if len(args) != 1 or not isinstance(args.get("id"), str) or length(args["id"]) > 320:
-                return failure("invalid")
+                return failure("invalid", language)
             output = {"repository": provider["name"], "record": record(args["id"])}
+        if asked is not None:
+            output = dict(output, language=language, direction="rtl" if language == "ar" else "ltr")
         return {"content": [{"type": "text", "text": to_json(output)}], "structuredContent": output}
     except Failure as error:
-        return failure(error.code)
+        return failure(error.code, language)
     except Exception:
-        return failure(None)
+        return failure(None, language)
 
 
 def dispatch(message):
