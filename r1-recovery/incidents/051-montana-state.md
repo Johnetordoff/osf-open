@@ -9,9 +9,9 @@
 
 ## Root cause
 
-Not established. Two causes fit: a filter in front of the site that drops programs it does not know, or a short fault of the site. A filter would also fit the project's hold of 21 December. The log of our own network shows no failure for this site, and NC State's site, which was added to our network list together with this one, answered five seconds later. We found no public notice of a filter or a fault, and the library says that the repository is open to search engines.
+Not established. Two causes fit: a filter in front of the site, or a short fault of the site. A filter may go by the name of our program or by the network that our test ran on. It would also fit the project's hold of 21 December. The log of our own network shows no failure for this site, and NC State's site, which was added to our network list together with this one, answered five seconds later. We found no public notice of a filter or a fault, and the library says that the repository is open to search engines.
 
-Confidence: low. To confirm: A person opens https://scholarworks.montana.edu/robots.txt in a browser. If it does not open there either, the site has a fault. If it does, a filter against programs is more likely. The library can say for certain.
+Confidence: low. To confirm: A person opens https://scholarworks.montana.edu/robots.txt in a browser. If it does not open there either, the site has a lasting fault. If it does, that settles nothing, because a filter and a short fault that is over look the same. The university's [status page](https://www.montana.edu/uit/services-status/), which we have not read, may show a fault. Only the library can say for certain.
 
 ## Correction
 
@@ -19,7 +19,7 @@ The tool asks DSpace's search at `/server/api`. The site shows that address, but
 
 Built: `montana_state_scholarworks_direct_search` and `montana_state_scholarworks_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) whether a small read-only tool may use the search, and why the site closed the connection. When it agrees and the project owner lifts the hold, read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check.
+**Next step:** Ask Montana State University Library ([Ask the Library](https://ask.lib.montana.edu)) whether a small read-only tool may use the search, and why the site closed the connection. For its logs: the request went out on 25 December 2026 at 14:44:10 UTC (7:44 a.m. in Bozeman) under the name `research-metadata-check/1.0`. When it agrees and the project owner lifts the hold, read https://scholarworks.montana.edu/robots.txt, and if it leaves `/server` open, run one live check.
 
 ## Live check
 

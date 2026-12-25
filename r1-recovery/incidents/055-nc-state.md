@@ -1,6 +1,6 @@
 # 055 · NC State University
 
-**On hold: a web page instead of data.** The tool for the NC State Repository is built and passes its offline tests. On 25 December 2026 the site's robots.txt left the search open, but the site answered our first search with a web page instead of data, and we stopped. The tool is switched off until the library agrees.
+**On hold: a web page instead of data.** The tool for the NC State Repository is built and passes its offline tests. On 25 December 2026 the site's robots.txt left open the address that our tool uses, but our first search there got a web page instead of data, and we stopped. The tool is switched off until the library agrees.
 
 ## What failed
 
@@ -9,17 +9,23 @@
 
 ## Root cause
 
-Not established. At UMBC (133), which also runs DSpace, the same kind of search returns data. Here a web page came back, probably from a filter that checks for robots. Some filters send their check with HTTP 200, such as Anubis with its [usual settings](https://github.com/TecharoHQ/anubis/blob/v1.23.1/data/botPolicies.yaml#L210-L212). An error or maintenance page is possible too. Our receipt keeps the type of an answer and not its text, so we cannot tell which it was. The library's terms say that automated activity which slows the site may be blocked, but we found no public notice of a check for robots.
+Not established. At UMBC (133), which also runs DSpace, the same kind of search returns data. So the form of our request is probably not the cause. Three causes fit:
 
-Confidence: low. To confirm: A person opens [the same search](https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=10) in a browser. Data with many curly brackets means that the site treats our program differently. A web page shows in its own words what stopped us. The library can say for certain.
+- A check for robots. Those that we met at other sites came with HTTP 202 or 403, but some filters use 200 ([for example Anubis](https://github.com/TecharoHQ/anubis/blob/v1.23.1/data/botPolicies.yaml#L210-L212)). The library's terms say that automated activity which slows the site may be blocked. We found no public notice of a check for robots.
+- An error or maintenance page.
+- A web server that passes this address to DSpace's website program instead of its search interface. The robots.txt that we got comes from that program. In releases such as 7.6.3, 8.1 and 9.0 it answers any address that it does not know with its start page and HTTP 200 ([code of 8.1](https://github.com/DSpace/dspace-angular/blob/dspace-8.1/server.ts#L223-L232)).
+
+Our receipt keeps the type of an answer and not its text, so we cannot tell which it was.
+
+Confidence: low. To confirm: A person opens [the same search](https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=10) in a browser. Data, with many curly brackets, means that the search works for people. Then either the site treats our program differently, or we met a short fault. If the repository's own website appears, for example with "page not found", the search is not open at this address. Any other page says in its own words what stopped us. Only the library can say for certain.
 
 ## Correction
 
-The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt, and that file leaves the tool's addresses open. Nothing in the tool is known to be wrong. A tool must not try to pass a check for robots, so the library has to let it in.
+The tool asks DSpace's search at `/server/api`. It accepts an item with any handle, the permanent number that the repository gives each item, because the handles here have at least four different beginnings. The library's terms ask programs to follow the site's robots.txt, and that file leaves the tool's addresses open. Nothing in the tool is known to be wrong. If the web page was a check for robots, the tool must not try to pass it, and only the library can let it in.
 
 Built: `ncsu_repository_direct_search` and `ncsu_repository_direct_record`. The code is in [`finders.py`](../finders.py) and the settings are in [`campuses.json`](../campuses.json).
 
-**Next step:** Ask NC State University Libraries, repository@ncsu.edu, whether a small read-only tool may use the search, and what answered it with a web page. When they agree and the project owner lifts the hold, run one live check.
+**Next step:** Ask NC State University Libraries, repository@ncsu.edu, whether a small read-only tool may use the search, and what answered it with a web page. For their logs: the search went out on 25 December 2026 at 14:45:03 UTC (9:45 a.m. in Raleigh) under the name `research-metadata-check/1.0`. When they agree and the project owner lifts the hold, run one live check.
 
 ## Live check
 
@@ -38,7 +44,7 @@ Known public records. The live check looks for the first one. It uses the second
 | | |
 | --- | --- |
 | Official repository | [NC State Repository](https://repository.lib.ncsu.edu) ([official](https://www.lib.ncsu.edu/repository)) |
-| Software | DSpace 7 or later, judging by [the form of its file addresses](https://repository.lib.ncsu.edu/server/api/core/bitstreams/d01a12ea-5e59-4d84-9370-bf6999be0190/content). The exact release is not known. |
+| Software | DSpace, probably 7.6.2 or later. The site's robots.txt equals [the template of that release](https://github.com/DSpace/dspace-angular/blob/dspace-7.6.2/src/robots.txt.ejs), which later releases still use, and [its file addresses](https://repository.lib.ncsu.edu/server/api/core/bitstreams/d01a12ea-5e59-4d84-9370-bf6999be0190/content) have the form of DSpace 7 or later. The exact release is not known. |
 | Search | `GET https://repository.lib.ncsu.edu/server/api/discover/search/objects?query=qlcs&dsoType=item&page=0&size=5` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/search-endpoint.md)) |
 | Exact record | `GET https://repository.lib.ncsu.edu/server/api/core/items/79d8314a-8817-4332-9da8-5ffbf02237a7` ([usual for this software, not confirmed here](https://github.com/DSpace/RestContract/blob/2a0f9a4e1726c26b6e79a160e6dc09c82f587e1f/items.md)) |
 | Public page | `https://repository.lib.ncsu.edu/items/{id}` ([official](https://repository.lib.ncsu.edu/items/69d2aee4-447c-4a95-bf78-afeaa2165714)) |
@@ -57,6 +63,7 @@ Most pages outside GitHub were read through search results only, because our tes
 - "Automated tools, such as bots, crawlers, or scrapers, are expected to conform to the robots.txt and/or sitemap published on each subdomain. Automated activity that has a negative impact on site performance may be blocked or restricted." ([official](https://www.lib.ncsu.edu/terms-of-use))
 - Annual report 2025-26: "Worked to ensure the reliability of the Libraries' mission-critical website in the face of heightened traffic and threats from Internet crawlers and bots." It speaks of the main website, not the repository. ([official](https://www.lib.ncsu.edu/sites/default/files/pdf/2026-08/Libraries-Annual-Report-2025-26.pdf))
 - robots.txt closes `/search`, the pages for administration and submission, and filtered lists on entity pages. It leaves `/server/api` and `/items/` open, which the tool uses, and it asks for no delay. We read it on 25 December 2026, before the first search. ([official](https://repository.lib.ncsu.edu/robots.txt))
+- The file gives the site map as `http://localhost:4000/sitemap_index.xml`, an internal address that nobody outside can open. That is worth telling the library, because its terms point programs to the site map too.
 - No published rate limit was found. ([where we looked](https://repository.lib.ncsu.edu))
 
 ## Still open

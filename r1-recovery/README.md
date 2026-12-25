@@ -23,7 +23,7 @@ More here:
 
 - [RECONCILIATION.md](RECONCILIATION.md): how the list of 29 compares with the tracker and the live directory, where each university stands, and who can unblock what.
 - [incidents/](incidents): one file per university with the failure, evidence, root cause, correction and live result.
-- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request that we sent by hand. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). At eScholarship, four early checks without a `pages` entry, two for 108 and one each for 109 and 110, say that page 2 passed. That proves nothing, because the check asked for the same first records again.
+- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request outside the check of a tool. We sent most of them by hand, and `live_check.py --robots` writes one when it reads robots.txt. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). At eScholarship, four early checks without a `pages` entry, two for 108 and one each for 109 and 110, say that page 2 passed. That proves nothing, because the check asked for the same first records again.
 
 ## Use one
 
@@ -40,7 +40,7 @@ The second command prints nothing and waits for the app. To let your app start i
 {"mcpServers": {"umbc": {"command": "python3", "args": ["/full/path/osf-open/r1-recovery/finders.py", "133"]}}}
 ```
 
-Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools wait until the university passes its live check, and so do licenses and lists of files. General messages and warnings come in the project's six languages, if the app asks for one. What a tool says about its own repository is in English only, and so are two general messages: that a university is on hold, and that results are counted but none could be shown.
+Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools, licenses and lists of files are still left out, also for the seven that passed. General messages and warnings come in the project's six languages, if the app asks for one. What a tool says about its own repository is in English only, and so are two general messages: that a university is on hold, and that results are counted but none could be shown.
 
 When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The four servers that use eScholarship (101, 108, 109 and 110) share its limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only.
 
@@ -53,7 +53,7 @@ python3 r1-recovery/live_check.py 133   # check one live, usually 3 or 4 request
 python3 r1-recovery/live_check.py --robots 133   # read robots.txt first and keep to it
 ```
 
-UMass Lowell (138) can also be checked on GitHub: open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** and enter `recovery-138`. The log shows the new receipt. Copy it into [receipts/](receipts). The others are not offered there, because GitHub starts each run without the requests that were counted before.
+UMass Lowell (138) can also be checked on GitHub: open [Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml), choose **Run workflow** and enter `recovery-138`. The log shows the new receipt. Copy it into [receipts/](receipts). On 25 December 2026 this check found that the site's address no longer exists, so run it again only if the library says that the site is back. The others are not offered there, because GitHub starts each run without the requests that were counted before.
 
 A live check passes only when one run finds a known record by search, reads the same record by its ID, moves on by one page, and sees the same title on the public page. Page 2 has to hold exactly the records that come next, so the check compares it with a longer first page. Every answer of eScholarship starts with the first record. There, page 2 has to bring ten new records, or as many as are left. The receipt keeps the IDs of each page under `pages`.
 
@@ -61,7 +61,7 @@ A live check passes only when one run finds a known record by search, reads the 
 | --- | --- |
 | `PASS` | All of that worked in the run at the time shown |
 | `no pass` | Something was missing, and the line says what |
-| `not run` | This tool's check has sent nothing: nobody has started it, the limits leave no room, or the host rests. The list of all universities also gives the reason for those on hold or without a tool. Requests sent by hand and runs of an earlier tool do not show here. They are in `receipts/` and in the incident file |
+| `not run` | This tool's check has sent nothing: nobody has started it, the limits leave no room, the host rests, or, with `--robots`, the site's robots.txt could not be read or does not allow the check. The list of all universities also gives the reason for those on hold or without a tool. Requests sent by hand, requests for robots.txt and runs of an earlier tool do not show there. They are in `receipts/` and in the incident file |
 | `skipped` | You named a university that is on hold or has no tool |
 | `waiting` | With `--wait`: the limits leave no room yet |
 | `with an earlier version` | The tool, its settings or the rules of the check have changed since, so check it again |
@@ -70,7 +70,7 @@ Some sites check for robots on their record pages, and some library catalogs bui
 
 The runner keeps to 20 requests an hour and 5 per host. It stops at the first refusal, throttle or challenge page, rests that host for at least an hour, and never retries. Add `--wait` to check several universities in turn as the limits allow. The limits count the requests in `receipts/` of one checkout. The project shares one limit of 20 an hour, and the runner cannot see the requests of other live tests. So look at the project's [Actions page](https://github.com/Johnetordoff/osf-open/actions) first, and start nothing while another live test is running.
 
-The runner reads robots.txt only with `--robots`. Read it once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first. If the site does not show the file to a program, go on only where the site itself offers the tool's address to other people's programs, as Virginia (171) and eScholarship (101, 108, 109 and 110) do. Otherwise put the university on hold too.
+The runner reads robots.txt only with `--robots`. Then it asks the tool's host for the file once in a run, sends nothing to an address that the file closes, and stops if the file asks for a longer pause than the tool's `interval`. It does not show or keep the text. So read the file yourself once before the first live check of a site, and write what it says into the incident file. If it closes the address that the tool uses, put the university on hold and ask the library first. If the site does not show the file to a program, go on only where the site itself offers the tool's address to other people's programs, as Virginia (171) and eScholarship (101, 108, 109 and 110) do. Leave out `--robots` for these five, because the runner would stop there. Otherwise put the university on hold too.
 
 The servers and the live check send the same client name, `research-metadata-check/1.0`, so a pass holds for the tool that people run. The name is set at the top of [finders.py](finders.py). After changing it, check every university again.
 
