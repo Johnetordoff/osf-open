@@ -48,6 +48,21 @@ It needs Python 3.12 or later and nothing else. `new` also accepts the private d
 | Figshare | Private article | File embargo | No, use the website | Publish, which starts review where the institution curates |
 | Dryad | In-progress dataset, CC0-1.0 only | No | No | Submit for curation |
 
+### Test-site trials
+
+[`trial.py`](trial.py) creates one private draft of made-up data on an official test site, stops before the second file, resumes from the receipt and reads everything back. It has no code that submits or publishes. Run it on a computer, or start the [Publisher test-site trial](https://github.com/Johnetordoff/osf-open/actions/workflows/publisher-test-site.yml) on GitHub. The GitHub run needs a token of a test-site account in the repository's Actions secrets, as `DATAVERSE_DEMO_TOKEN` or `ZENODO_SANDBOX_TOKEN`. Never store a token of a live repository there.
+
+```sh
+python3 trial.py dataverse --collection my-trial
+python3 trial.py zenodo
+```
+
+| Test site | Date | What was shown | Source |
+| --- | --- | --- | --- |
+| Zenodo sandbox | 2026-12-25 | Private draft created, file sent and read back as a match with `publish.py`. Resume and submit not tried | Reported by the owner. No run log |
+| Dataverse demo | | Not run | |
+| Dryad sandbox | | Not run | |
+
 ### Before a live repository can be switched on
 
 1. Run a synthetic draft, upload, readback and resume on that platform's official test site, with its owner's account. Record the date, commit, software version and result.

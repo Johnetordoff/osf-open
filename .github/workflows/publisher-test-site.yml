@@ -1,0 +1,45 @@
+name: Publisher test-site trial
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Official test site
+        required: true
+        type: choice
+        options: [dataverse, zenodo]
+      collection:
+        description: 'Dataverse only: the last part of your collection address on demo.dataverse.org'
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: publisher-test-site
+  cancel-in-progress: false
+jobs:
+  trial:
+    if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out this public commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Create, interrupt, resume and read back one private draft of made-up data
+        env:
+          SITE: ${{ inputs.site }}
+          COLLECTION: ${{ inputs.collection }}
+          # Tokens of test-site accounts only. Neither works at a live repository.
+          OSF_PUBLISHER_TOKEN: ${{ inputs.site == 'dataverse' && secrets.DATAVERSE_DEMO_TOKEN || secrets.ZENODO_SANDBOX_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$OSF_PUBLISHER_TOKEN" || { echo "::error::Add the test-site token to this repository's Actions secrets first."; exit 1; }
+          args=("$SITE")
+          if [[ "$SITE" == dataverse ]]; then args+=(--collection "$COLLECTION"); fi
+          echo "Commit $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -B publishers/trial.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
