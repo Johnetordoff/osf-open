@@ -23,7 +23,7 @@ More here:
 
 - [RECONCILIATION.md](RECONCILIATION.md): how the list of 29 compares with the tracker and the live directory, where each university stands, and who can unblock what.
 - [incidents/](incidents): one file per university with the failure, evidence, root cause, correction and live result.
-- [receipts/](receipts): every live request, with its time, address and HTTP status. An entry with `"finder": null` is a single request outside the check of a tool. We sent most of them by hand, and `live_check.py --robots` writes one when it reads robots.txt. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). At eScholarship, four early checks without a `pages` entry, two for 108 and one each for 109 and 110, say that page 2 passed. That proves nothing, because the check asked for the same first records again.
+- [receipts/](receipts): every live request of this work to a repository or library, with its time, address and HTTP status. Our lookups in two public indexes are not kept there, and neither are eight requests that tested the packaged tools for 089, 095, 101 and 133 before the release on 24 December ([#159](https://github.com/Johnetordoff/osf-open/pull/159)). An entry with `"finder": null` is a single request outside the check of a tool. We sent most of them by hand, and `live_check.py --robots` writes one when it reads robots.txt. No check ran there, so its `checks` all say `false`, and the incident file says what came back. Addresses of public pages are kept without the part after the question mark, except in two early entries, for Rutgers (071) and Virginia (171). At eScholarship, four early checks without a `pages` entry, two for 108 and one each for 109 and 110, say that page 2 passed. That proves nothing, because the check asked for the same first records again.
 
 ## Use one
 
@@ -85,6 +85,8 @@ Settings are in [campuses.json](campuses.json). A server that is already running
 - `note` is shown with every search, where a result needs a warning.
 - `samples` are the two searches of the live check. The first has to find the record that is named with it. Choose one that finds at least two records. The check uses the second only when the first finds too few for a second page: one, or up to ten for the four eScholarship tools. It does not compare the record named with the second. The second search takes one request more, so with `--robots` a check can need six requests to one host. Only five fit in an hour, so it then ends as `no pass`.
 - `interval` is the pause between any two requests in milliseconds, where a site asks for one. Without it, a tool keeps to one request every 2.2 seconds, but after a break two can leave together. The four eScholarship tools (101, 108, 109, 110) differ: only the live check waits that long. On one computer they share two requests a minute, at least four seconds apart.
+
+The project's [plugin index](../plugin-index/README.md) copies the words in bold at the top of each incident file. After changing them, run `python3 scripts/build_master_plugin_index.py` from the top folder of the project. Otherwise the project's offline checks fail.
 
 ---
 
