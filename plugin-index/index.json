@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "sourcePath": "plugins/open-scholarship-finders",
       "sourceKind": "local",
       "scope": "finder",

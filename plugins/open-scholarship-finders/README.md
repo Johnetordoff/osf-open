@@ -100,7 +100,7 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.gbif.org` | Specimens at Harvard, the New York Botanical Garden and the Academy of Natural Sciences |
 | `gnomad.broadinstitute.org` | gnomAD genes |
 
-`find-institute-data` has no script. Claude uses its own web search there.
+`find-institute-data` and `find-slavery-records` have no script. Claude uses its own web search there.
 
 ## Limits
 
@@ -138,7 +138,7 @@ The MIT license covers the code. Each source's own terms still apply to its data
 
 ## Privacy
 
-Your search words and record IDs go to the site you search. The scripts save nothing, except a report file that you ask for, and send nothing to the plugin's author. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the site you search. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 
