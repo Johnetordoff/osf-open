@@ -88,5 +88,67 @@
       "public_landing_title_match": false
     },
     "qualified": false
+  },
+  {
+    "campus": "138",
+    "school": "UMass Lowell",
+    "repository": "Scholarship@UMass Lowell",
+    "finder": null,
+    "purpose": "Read what the site asks of programs.",
+    "commit": "3363ca7f94fb5555da3a78c629c81b535eba5a03",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-25T12:51:52Z",
+    "finished_utc": "2026-12-25T12:51:52Z",
+    "requests": [
+      {
+        "utc": "2026-12-25T12:51:52Z",
+        "host": "uml.dspacedirect.org",
+        "method": "GET",
+        "url": "https://uml.dspacedirect.org/robots.txt",
+        "status": null,
+        "error": "URLError: [Errno -2] Name or service not known"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "stopped": "robots.txt could not be read: URLError: [Errno -2] Name or service not known"
+  },
+  {
+    "campus": "138",
+    "school": "UMass Lowell",
+    "repository": "Scholarship@UMass Lowell",
+    "finder": null,
+    "purpose": "Read what the site asks of programs.",
+    "commit": "3363ca7f94fb5555da3a78c629c81b535eba5a03",
+    "user_agent": "research-metadata-check/1.0",
+    "started_utc": "2026-12-25T12:52:29Z",
+    "finished_utc": "2026-12-25T12:52:29Z",
+    "requests": [
+      {
+        "utc": "2026-12-25T12:52:29Z",
+        "host": "uml.dspacedirect.org",
+        "method": "GET",
+        "url": "https://uml.dspacedirect.org/robots.txt",
+        "status": null,
+        "error": "URLError: [Errno -2] Name or service not known"
+      }
+    ],
+    "checks": {
+      "handshake": false,
+      "read_only": false,
+      "known_record_found": false,
+      "search_and_lookup_match": false,
+      "pagination_pass": false,
+      "public_landing_title_match": false
+    },
+    "qualified": false,
+    "stopped": "robots.txt could not be read: URLError: [Errno -2] Name or service not known"
   }
 ]

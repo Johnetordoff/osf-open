@@ -7,7 +7,7 @@ State on 24 December 2026, 06:57 UTC, with the project owner's decisions up to 2
 - **7 passed**: 089, 095, 101, 108, 109, 110, 133. A known record is found, the exact lookup gives the same record, and page 2 moves on. These sites do not show the title on the public page to a program, so the project owner opened it and accepted that as the last step. `live_check.py` still prints `no pass` for them, because it counts only what a program saw. Limits: 089 and 095 cover theses only. 101, 108, 109 and 110 search only an item's own keywords. 101 uses eScholarship instead of Dryad.
 - **2 more work on the live site**, but a person still has to compare the title: 013, 022.
 - **1 found and read a known record in an earlier version** of the tool. The present version still needs its live check: 171. For Virginia (171), a person should first read the site's rules for programs.
-- **1 is built, but not confirmed live**: 138.
+- **1 is built, but its site is gone**: 138. On 25 December 2026 the address of UMass Lowell's older repository no longer existed.
 - **15 are built and on hold**, so nothing is sent: 005, 007, 024, 039, 051, 055, 067, 071, 080, 081, 091, 093, 123, 167, 183.
 - **3 have no tool yet**: 042, 057, 132. The first two need the library's permission, and the third a login.
 
