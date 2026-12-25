@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts/finders"))
 import finder_core as core  # noqa: E402
 import lookup  # noqa: E402
 
-LOOKUPS = ("chop-dataverse", "gsk", "regeneron", "monell", "wistar", "msk-cbioportal")
+LOOKUPS = ("chop-dataverse", "gsk", "regeneron", "monell", "wistar", "msk-cbioportal", "uc-berkeley-research-data")
 
 
 def load(slug):
@@ -172,6 +172,62 @@ class Collections(Case):
         record = call("msk_cbioportal_record", id="https://www.cbioportal.org/study/summary?id=lung_msk_2024")["record"]
         self.assertEqual((record["referenceGenome"], record["samples"], record["pmid"]), ("hg19", 20, "39185963"))
         self.assertIn("could not be confirmed", call("msk_cbioportal_record", id="missing_2020"))
+
+
+class BerkeleyData(Case):
+    ROR = "https://ror.org/01an7q238"
+
+    @classmethod
+    def row(cls, doi, berkeley=({"affiliationROR": ROR},), **extra):
+        """A made-up Dryad dataset with one author from elsewhere, then one with each given affiliation."""
+        people = ({"affiliationROR": "https://ror.org/000000000", "affiliations": [{"identifier": None}]}, *berkeley)
+        return dict({"identifier": "doi:" + doi, "title": "Snow <i>survey</i>", "visibility": "public",
+                     "curationStatus": "Published", "publicationDate": "2026-01-02", "versionNumber": 3,
+                     "license": "https://spdx.org/licenses/CC0-1.0.html", "abstract": "<p>About snow</p>", "keywords": ["snow"],
+                     "authors": [{"firstName": "Kai", "lastName": f"Lee {i}", "email": "kai@example.invalid", **person}
+                                 for i, person in enumerate(people)]}, **extra)
+
+    def test_every_search_asks_for_berkeley_and_leaves_out_other_datasets(self):
+        rows = [self.row("10.5061/dryad.ABC"), self.row("10.5061/dryad.other", ()),
+                self.row("10.6078/D1K12N", ({"affiliations": [{"identifier": self.ROR}]},), curationStatus="Embargoed"),
+                self.row("10.5061/dryad.gone", curationStatus="Withdrawn"), self.row("10.5061/dryad.hidden", visibility="restricted")]
+
+        def handler(u, p):
+            self.assertEqual((u.netloc, u.path), ("datadryad.org", "/api/v2/search"))
+            self.assertEqual(p, {"q": ["snow a b"], "affiliation": [self.ROR], "per_page": ["5"], "page": ["2"]})
+            return reply({"_embedded": {"stash:datasets": rows}, "total": 11})
+        page = self.finder("uc-berkeley-research-data", handler)("uc_berkeley_research_data_search", query="snow: a/b?", page=2)
+        self.assertEqual([r["id"] for r in page["records"]], ["10.5061/dryad.abc", "10.6078/D1K12N"])
+        self.assertEqual((page["omittedCount"], page["reportedTotal"], page["hasMore"]), (3, 11, True))
+        first = page["records"][0]
+        self.assertEqual((first["title"], first["version"], first["status"]), ("Snow survey", 3, "Published"))
+        self.assertEqual((first["authors"], first["berkeleyAuthors"]), (["Kai Lee 0", "Kai Lee 1"], ["Kai Lee 1"]))
+        self.assertNotIn("@", json.dumps(page))
+
+    def test_lookup_needs_the_same_dataset_and_a_berkeley_author(self):
+        answers = {"10.5061/dryad.abc": self.row("10.5061/dryad.abc"), "10.5061/dryad.other": self.row("10.5061/dryad.other", ()),
+                   "10.5061/dryad.moved": self.row("10.5061/dryad.abc")}
+
+        def handler(u, p):
+            start, doi = urllib.parse.unquote(u.path).split("doi:")
+            self.assertEqual((u.netloc, start), ("datadryad.org", "/api/v2/datasets/"))
+            return reply(answers[doi]) if doi in answers else reply({}, 404)
+        call = self.finder("uc-berkeley-research-data", handler)
+        record = call("uc_berkeley_research_data_record", id="https://datadryad.org/stash/dataset/doi%3A10.5061%2Fdryad.ABC")["record"]
+        self.assertEqual((record["id"], record["url"]), ("10.5061/dryad.abc", "https://doi.org/10.5061/dryad.abc"))
+        self.assertEqual((record["summary"], record["keywords"]), ("About snow", ["snow"]))
+        self.assertNotIn("@", json.dumps(record))
+        for doi, problem in (("10.5061/dryad.other", "confirmed"), ("10.5061/dryad.none", "confirmed"), ("10.5061/dryad.moved", "verified")):
+            self.assertIn("could not be " + problem, call("uc_berkeley_research_data_record", id=doi))
+
+    def test_addresses_that_dryad_blocks_visitors_for_are_never_sent(self):
+        call = self.finder("uc-berkeley-research-data", lambda u, p: self.fail("unexpected request"))
+        for bad in ("10.5061/index.php", "10.5061/wp-login", "10.5061/WordPress.1", "10.5061/dryad.a/b", "https://example.org/10.5061/x"):
+            self.assertIn("UC Berkeley's ROR ID", call("uc_berkeley_research_data_record", id=bad))
+
+    def test_a_refused_search_is_not_an_empty_result(self):
+        call = self.finder("uc-berkeley-research-data", lambda u, p: reply(status=403, body=b"Forbidden"))
+        self.assertIn("not an empty result", call("uc_berkeley_research_data_search", query="snow"))
 
 
 class Literature(Case):
