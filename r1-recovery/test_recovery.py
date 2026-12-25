@@ -893,9 +893,14 @@ class Acceptance(unittest.TestCase):
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
-        status, headers, text = reply if isinstance(reply, tuple) else (
+        status, headers, text, *error = reply if isinstance(reply, tuple) else (
             200, {"content-type": "application/json"}, json.dumps(reply))
-        return core.Response(status, headers, [text.encode()])
+
+        def chunks():
+            yield text.encode()
+            if error:
+                raise error[0]
+        return core.Response(status, headers, chunks())
 
     def sleep(self, seconds):
         self.clock += seconds
@@ -1313,12 +1318,15 @@ class Acceptance(unittest.TestCase):
                 code, out = self.main("--robots", "--wait", "000", "001")
                 self.assertEqual([code, out.count("PASS"), out.count("waiting: no room")], [0, 2, 1], out)
                 self.assertEqual([url.endswith("/robots.txt") for _, url, _ in self.requests], [True] + [False] * 8)
-        for reply in (ConnectionResetError("closed"), (500, {}, ""), (200, {}, "<p>Are you a robot?</p>"), (200, {}, "x" * 500001)):
+        page = "<p>Are you a robot?</p>"
+        for reply in (ConnectionResetError("closed"), (500, {}, ""), (200, {}, page), (200, {}, page * 25000), (200, {}, "#" * 512001),
+                      (200, {}, page, ConnectionResetError("closed"))):  # The last one breaks off.
             with self.subTest(str(reply)[:40]):
                 self.setUp()
                 self.replies = [reply] * 2
                 code, out = self.main("--robots", "--wait", "000", "001")
                 self.assertEqual([code, len(self.requests), out.count("robots.txt could not be read")], [1, 1, 2], out)
+                self.assertEqual(finders.rests("data.example.edu") > 0, isinstance(reply, tuple), out)  # Any answer rests the site.
 
     def test_robots_txt_is_asked_for_only_if_the_check_can_follow(self):
         self.run_check(*self.good())
@@ -1329,18 +1337,10 @@ class Acceptance(unittest.TestCase):
         code, out = self.main("--robots", "--wait", "000")
         self.assertEqual([code, self.requests, out.count("resting for a Finder")], [1, [], 1], out)
 
-    def test_robots_txt_takes_a_turn_on_a_shared_host(self):
+    def test_robots_txt_is_not_asked_for_on_a_shared_host(self):
         self.campus = dict(self.campus, interval=61000, landing_needs_a_person="a human check", **SITES["escholarship"])
-        for used, delay in ((0, 30), (1, 4), (2, 4)):
-            with self.subTest(used):
-                self.setUp()
-                for _ in range(used):  # By the Finders on this computer.
-                    finders.take_turn("escholarship.org", 4500)
-                self.replies = [(200, {}, "User-agent: *\nCrawl-delay: %d\nDisallow: /search\n" % delay), {"errors": []}]
-                start, out = self.clock, self.main("--robots", "000")[1]
-                self.assertEqual([t - start for t, _, _ in self.requests], ([0], [4.5, 66], [])[used])  # Then a pause of 61 s.
-                self.assertIn(['asks for 30 seconds between two requests. Set "shared" in finders.py to 30000 first',
-                               "no pass", "both turns of escholarship.org"][used], out)
+        code, out = self.main("--robots", "--wait", "000", "001")
+        self.assertEqual([code, self.requests, out.count("not run: leave out --robots here")], [1, [], 2], out)
 
     def test_a_longer_pause_in_robots_txt_is_kept(self):
         def asks(text):
@@ -1381,12 +1381,16 @@ class Acceptance(unittest.TestCase):
                 (True, [everyone, "Sitemap: https://data.example.edu/map.xml", "User-agent: other", "Disallow: /*/search"]),
                 (False, [everyone, "Crawl-delay: 1", "User-agent: other", "Disallow: /"]),
                 (True, ["Disallow: /", everyone, "Allow: /admin"]), (True, ["User agent: *", "Disallow: /"]),
+                (True, ["Allow: /api", everyone, "Disallow: /"]), (True, [everyone + " and all others", "Disallow: /"]),
                 (True, [everyone, "Disallow: /%61pi/"]), (False, [everyone, "Disallow: /%2A"]),  # A star that means itself.
                 (True, [everyone, "Disallow: /*?q="]), (True, [everyone, "Disallow: api"]),
                 (True, [everyone, "Allow: /api/search", "Disallow: /*?"]), (True, [everyone, "Disallow: /api/", "Allow: /*a*p*i"]),
                 (True, [everyone, "Disallow: /api/s", "Allow: /%61pi/"]),
                 (False, [everyone, "Disallow: /", "Allow: /api/*"]),
                 (True, [everyone, "Disallow: /*tidal marsh$"]), (True, [everyone, "Disallow: /*%20marsh$"]),
+                (True, [everyone, "Disallow: /*%"]), (True, [everyone, "Disallow: /%61pi/*%2"]),  # Decoded, the address has no %.
+                (False, [everyone, "Disallow: /", "Allow: /%61pi"]), (True, [everyone, "Disallow: /", "Allow: /api%2F"]),
+                (True, [everyone, "Disallow: /", "Allow: api"]),
                 (False, [everyone, "Disallow: /api/search$"]), (False, [everyone, "Disallow: /*tidal$"]),
                 (False, [everyone, "Disallow: " + "/*" * 40 + "!"]), (False, [everyone, "Disallow: /" + "*" * 40 + "!"])):
             with self.subTest(lines):
@@ -1397,6 +1401,7 @@ class Acceptance(unittest.TestCase):
             self.assertEqual(rules(*lines).delay, delay, lines)
         for text in ('{"error": "no"}', "\n<html>\nUser-agent: research-metadata-check/1.0\n</html>", "Not found"):
             self.assertFalse(live_check.Rules(text).known, text)
+        self.assertTrue(rules("Disallow: /admin").known)  # Some sites leave out the line above it.
         self.replies = [(200, {"content-type": "text/html"}, "User-agent: *\nDisallow: /admin\n"), *self.good()]
         self.assertEqual(self.main("--robots", "000")[0], 0)  # Some sites name the wrong type for a real file.
 
