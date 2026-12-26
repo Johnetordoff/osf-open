@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "open-scholarship-local": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/absolute/path/to/osf-open/local_gateway/server.py"
+      ],
+      "cwd": "/absolute/path/to/osf-open"
+    }
+  }
+}
