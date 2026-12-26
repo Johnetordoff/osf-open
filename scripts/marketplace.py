@@ -5,11 +5,13 @@ import json
 from zipfile import ZipFile
 
 if __package__:
+    from .build_master_plugin_index import product_titles
     from .claude_bundle import catalog_entries as claude_bundle_entries
     from .claude_ports import catalog_entries as claude_port_entries
     from .repository_finders import catalog_entries, marketplace_main
     from .package import ROOT, claude_plugin, encode, read
 else:
+    from build_master_plugin_index import product_titles
     from claude_bundle import catalog_entries as claude_bundle_entries
     from claude_ports import catalog_entries as claude_port_entries
     from repository_finders import catalog_entries, marketplace_main
@@ -66,6 +68,10 @@ def generate():
     catalog["plugins"].append(study_ledger_source(repo))
     catalog["plugins"].extend(catalog_entries(claude=True))
     catalog["plugins"].extend(claude_port_entries())
+    # Claude reads the entry before installation, even for archived plugins.
+    titles = product_titles(catalog["plugins"])
+    for entry in catalog["plugins"]:
+        entry["displayName"] = titles[entry["name"]]
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 

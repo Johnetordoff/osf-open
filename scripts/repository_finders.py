@@ -25,13 +25,19 @@ def _metadata(name, path, claude_path):
     return meta
 
 
+def _titles():
+    return json.loads((ROOT / "plugin-index/titles.json").read_text(encoding="utf-8"))
+
+
 def repository_entries(claude=False):
+    titles = _titles() if claude else {}
     for provider in FINDERS:
         name = "finder-for-" + provider
         path = "./plugins/" + name
         meta = _metadata(name, path, path)
         if claude:
-            yield dict(name=name, source=path, description=meta["description"], version=meta["version"])
+            yield dict(name=name, source=path, description=meta["description"],
+                       version=meta["version"], displayName=titles[name])
         else:
             yield local_entry(name, path)
 
@@ -45,7 +51,7 @@ def catalog_entries(claude=False):
     if claude:
         yield dict(name=name, description="Compare study outcomes, sample sizes and analysis plans. "
                    "Check dataset citations and export a single review or a batch.",
-                   version=meta["version"], source=claude_path)
+                   version=meta["version"], source=claude_path, displayName=_titles()[name])
     else:
         yield local_entry(name, path)
     yield from repository_entries(claude)
@@ -56,10 +62,11 @@ def catalog_entries(claude=False):
 
 def packaged(manifests):
     """Claude catalog entries read from each package's own manifest."""
+    titles = _titles()
     for manifest in manifests:
         meta = json.loads(manifest.read_text())
         yield dict(name=meta["name"], source="./" + manifest.parent.parent.relative_to(ROOT).as_posix(),
-                   description=meta["description"], version=meta["version"])
+                   description=meta["description"], version=meta["version"], displayName=titles[meta["name"]])
 
 
 def r1_entries():

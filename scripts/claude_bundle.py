@@ -199,7 +199,7 @@ def generate():
 def catalog_entries():
     config = load()
     yield dict(name=config["name"], source="./" + OUTPUT.relative_to(ROOT).as_posix(),
-               description=config["description"], version=config["version"])
+               description=config["description"], version=config["version"], displayName=config["displayName"])
 
 
 if __name__ == "__main__":

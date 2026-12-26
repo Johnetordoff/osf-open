@@ -14,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "local-gateway" / "registry.json"
+PRODUCT_TITLES = json.loads((ROOT / "plugin-index" / "titles.json").read_text(encoding="utf-8"))
+TOOL_LABELS = {"search": "Search", "record": "Read Record", "fetch": "Read Record",
+               "files": "List Files", "contributors": "List Contributors"}
 SECRET_MARKERS = ("TOKEN", "SECRET", "PASSWORD", "API_KEY", "AUTH", "COOKIE", "CREDENTIAL")
 PROTOCOL_VERSION = "2025-06-18"
 MAX_INPUT_BYTES = 1_000_000
@@ -36,7 +39,11 @@ def public_definition(entry, tool):
     value = dict(tool["definition"])
     value["name"] = tool["gatewayName"]
     description = value.get("description", "")
-    value["description"] = f"[{entry['name']}] {description}".rstrip()
+    product = PRODUCT_TITLES[entry["name"]]
+    value["description"] = f"[{product}] {description}".rstrip()
+    if not value.get("title"):
+        action = TOOL_LABELS.get(tool["upstreamName"].rsplit("_", 1)[-1])
+        value["title"] = f"{product} · {action}" if action else product
     return value
 
 
@@ -108,7 +115,8 @@ def handle(request, value, tools):
         return {"jsonrpc": "2.0", "id": request_id, "result": {
             "protocolVersion": request.get("params", {}).get("protocolVersion", PROTOCOL_VERSION),
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "open-scholarship-local-gateway", "version": "1"},
+            "serverInfo": {"name": "open-scholarship-local-gateway",
+                           "title": "Open Scholarship Local Gateway", "version": "1"},
         }}
     if method == "ping":
         return {"jsonrpc": "2.0", "id": request_id, "result": {}}

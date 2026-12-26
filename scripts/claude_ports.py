@@ -40,7 +40,7 @@ def load():
 def catalog_entries():
     for item in load():
         yield dict(name=item["name"], source="./plugins/claude/" + item["name"],
-                   description=item["description"], version=item["version"])
+                   description=item["description"], version=item["version"], displayName=item["title"])
 
 
 def encode(value):

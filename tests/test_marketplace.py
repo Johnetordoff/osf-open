@@ -11,6 +11,17 @@ from scripts import claude_icons, marketplace, openai_marketplace, r1_direct, r1
 
 
 class MarketplaceTests(TestCase):
+    def test_claude_display_names_match_reviewed_titles(self):
+        root = repository_finders.ROOT
+        titles = json.loads((root / "plugin-index/titles.json").read_text(encoding="utf-8"))
+        for catalog, names in ((marketplace.CATALOG, titles),
+                               (root / "study-ledger/.claude-plugin/marketplace.json", ["study-ledger"])):
+            entries = json.loads(catalog.read_text(encoding="utf-8"))["plugins"]
+            self.assertCountEqual((e["name"] for e in entries), names)
+            for entry in entries:
+                with self.subTest(catalog=catalog, plugin=entry["name"]):
+                    self.assertEqual(entry["displayName"], titles[entry["name"]])
+
     def test_catalogs_and_portable_files_match_checkout(self):
         for module in marketplace, openai_marketplace:
             with self.subTest(module=module.__name__), patch("sys.argv", [module.__file__, "--check"]):
