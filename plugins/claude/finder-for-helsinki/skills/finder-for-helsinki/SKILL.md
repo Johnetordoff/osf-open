@@ -1,9 +1,9 @@
 ---
 name: finder-for-helsinki
-description: "Use when the user asks about University of Helsinki and Helda client organisations public records. Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links."
+description: "Use when the user asks about University of Helsinki and Helda Client Organisations public records. Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links."
 ---
 
-# Finder for University of Helsinki and Helda client organisations
+# Finder for University of Helsinki and Helda Client Organisations
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

@@ -1,9 +1,9 @@
 ---
 name: finder-for-des-moines-pa
-description: "Use when the user asks about Des Moines University Physician Associate student works public records. Search public Des Moines University Physician Associate student works and check an exact record. Metadata with source links."
+description: "Use when the user asks about Des Moines University Physician Associate Student Works public records. Search public Des Moines University Physician Associate student works and check an exact record. Metadata with source links."
 ---
 
-# Finder for Des Moines University Physician Associate student works
+# Finder for Des Moines University Physician Associate Student Works
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

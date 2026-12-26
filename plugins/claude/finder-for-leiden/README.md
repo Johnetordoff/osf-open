@@ -1,4 +1,4 @@
-# Finder for Leiden University and LUMC collections for Claude
+# Finder for Leiden University and LUMC Collections for Claude
 
 Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links.
 
@@ -13,7 +13,7 @@ It connects to the same hosted service as the ChatGPT edition. No account or API
 
 ## Try it
 
-> Use Finder for Leiden University and LUMC collections to search for “klimaat”. Check the first result and cite it.
+> Use Finder for Leiden University and LUMC Collections to search for “klimaat”. Check the first result and cite it.
 
 Set locale to one of nl, en and use the same value for the record check. It sets the interface language. Keep original titles; do not present your own translation as the source title. Coverage is what OpenAIRE has indexed for this repository.
 

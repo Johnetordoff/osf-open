@@ -4,7 +4,7 @@ const hourly={'api.gbif.org':240,'api.us.socrata.com':240,'api.datacite.org':240
 const version='1.0.0';
 const metricVersion=key=>products[key]?.release||'0.1.0';
 export const products={
- 'open-new-york':{title:'Open New York — statewide catalog',kind:'socrata',domain:'data.ny.gov',src:'https://data.ny.gov/',probe:'parks',candidate:true},
+ 'open-new-york':{productTitle:'Finder for Open New York State',title:'Open New York — statewide catalog',kind:'socrata',domain:'data.ny.gov',src:'https://data.ny.gov/',probe:'parks',candidate:true},
  'connecticut-open-data':{title:'Connecticut Open Data',kind:'socrata',domain:'data.ct.gov',src:'https://data.ct.gov/',probe:'transportation',candidate:true},
  'delaware-open-data':{title:'Delaware Open Data',kind:'socrata',domain:'data.delaware.gov',src:'https://data.delaware.gov/',probe:'bridges',candidate:true},
  'new-jersey-open-data':{title:'New Jersey Open Data',kind:'socrata',domain:'data.nj.gov',src:'https://data.nj.gov/',probe:'municipalities',candidate:true},
@@ -16,14 +16,14 @@ export const products={
  'cambridge-open-data':{title:'Cambridge Open Data',kind:'socrata',domain:'data.cambridgema.gov',src:'https://data.cambridgema.gov/',probe:'trees',release:'0.2.0'},
  'analyze-boston':{title:'Analyze Boston',kind:'ckan',domain:'data.boston.gov',src:'https://data.boston.gov/',probe:'311',release:'0.2.0'},
  'dandi':{title:'DANDI Archive',kind:'dandi',src:'https://dandiarchive.org/',probe:'Neuropixels',release:'0.3.0'},
- 'tufts-dataverse':{title:'Tufts Dataverse collection',kind:'dataverse',subtree:'tufts',src:'https://dataverse.harvard.edu/dataverse/tufts',probe:'research',release:'0.2.0'},
- 'jpal-dataverse':{title:'MIT J-PAL Dataverse collection',kind:'dataverse',subtree:'jpal',src:'https://dataverse.harvard.edu/dataverse/jpal',probe:'education',release:'0.2.0'},
+ 'tufts-dataverse':{productTitle:'Finder for Tufts Dataverse',title:'Tufts Dataverse collection',kind:'dataverse',subtree:'tufts',src:'https://dataverse.harvard.edu/dataverse/tufts',probe:'research',release:'0.2.0'},
+ 'jpal-dataverse':{productTitle:'Finder for MIT J-PAL Dataverse',title:'MIT J-PAL Dataverse collection',kind:'dataverse',subtree:'jpal',src:'https://dataverse.harvard.edu/dataverse/jpal',probe:'education',release:'0.2.0'},
  'open-data-philly':{title:'OpenDataPhilly',kind:'jkan',src:'https://opendataphilly.org/',probe:'parks',release:'0.3.0'},
  'massgis':{title:'MassGIS Data Hub',kind:'hub',src:'https://gis.data.mass.gov/',probe:'wetlands',release:'0.3.0'},
  'dvrpc':{title:'DVRPC Traffic Data',kind:'esri',src:'https://arcgis.dvrpc.org/portal/rest/services/transportation/TrafficCounts/FeatureServer',probe:'traffic',release:'0.3.0'},
- 'physionet':{title:'PhysioNet DOI catalog',kind:'datacite',host:'physionet.org',pathPrefix:'/content/',src:'https://physionet.org/',probe:'ECG',release:'0.3.0'},
+ 'physionet':{productTitle:'Finder for PhysioNet DOI Catalog',title:'PhysioNet DOI catalog',kind:'datacite',host:'physionet.org',pathPrefix:'/content/',src:'https://physionet.org/',probe:'ECG',release:'0.3.0'},
  'gnomad':{title:'Broad gnomAD',kind:'gnomad',src:'https://gnomad.broadinstitute.org/',probe:'BRCA1',release:'0.3.0'},
- 'genie':{title:'AACR Project GENIE public registry release documentation',kind:'genie',src:'https://aacrprojectgenie.org/data/',probe:'registry',release:'0.4.0'},
+ 'genie':{productTitle:'Finder for AACR Project GENIE',title:'AACR Project GENIE public registry release documentation',kind:'genie',src:'https://aacrprojectgenie.org/data/',probe:'registry',release:'0.4.0'},
  'genie-publications':{title:'AACR Project GENIE public research citations',kind:'genie-pubs',src:'https://aacrprojectgenie.org/data/',probe:'precision medicine',release:'0.4.0'},
  'columbia-academic-commons':{title:'Columbia Academic Commons',kind:'columbia-datacite',src:'https://academiccommons.columbia.edu/',probe:'climate'},
 
@@ -250,6 +250,7 @@ export async function searchOrLookup(cfg,op,v,get){
  }else throw new Error('rejected');
  rows=uniq(rows);if(exact)rows=rows.filter(x=>x.id.toLowerCase()===v.toLowerCase());return rows;
 }
+const productTitle=profile=>profile.productTitle??('Finder for '+profile.title);
 const profiles=Object.fromEntries(Object.entries(products).filter(([k])=>k!=='genie-publications'));
 const versions=['2025-03-26','2025-06-18','2025-11-25','2026-07-28'];
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
@@ -276,7 +277,7 @@ export default {async fetch(req,env){
  const u=new URL(req.url),path=u.pathname;
  if(path==='/'&&req.method==='GET'){
   const available=[];for(const pair of Object.entries(profiles)){if(await qualified(env,pair[0]))available.push(pair)}
-  const list=available.map(([key,p])=>'<li><strong>'+p.title+(p.candidate?' (beta)':'')+'</strong> — <a href="'+p.src+'">Source</a> — <code>'+u.origin+'/'+key+'/mcp</code></li>').join('');
+  const list=available.map(([key,p])=>'<li><strong>'+productTitle(p)+(p.candidate?' (beta)':'')+'</strong> — <a href="'+p.src+'">Source</a> — <code>'+u.origin+'/'+key+'/mcp</code></li>').join('');
   return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regional Research Finders</title><style>body{max-width:58rem;margin:auto;padding:1.25rem;font:1rem/1.6 system-ui;color:#173c31}h1{font-size:clamp(1.6rem,5vw,3rem)}li{padding:.5rem}a{color:#175c43}code{overflow-wrap:anywhere}</style><main><h1>Regional Research Finders</h1><p>Connect a compatible MCP client using the public Streamable HTTP endpoint. Search public metadata only. Check original rights and scope; no restricted data or account access.</p><ul>'+list+'</ul><p>Aggregate quality counts only; no queries, account IDs or IP addresses retained by this worker. Whole public catalog pages may be reused for up to seven days. QA is separate; anonymous calls do not establish real users. Provider rate limits are shared. Science History Institute is not yet available.</p></main><footer>The Open Scholarship Framework is a privately funded initiative from John Edward Tordoff, a former lead contributor to the Open Science Framework. Independent of the Center for Open Science (COS). <a href="https://openscholarshipframework.org/about/">About</a> · <a href="https://github.com/Johnetordoff/osf-open/issues">Support</a></footer></html>',{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none';style-src 'unsafe-inline';base-uri 'none';frame-ancestors 'none'"}});
  }
  const match=/^\/([a-z0-9-]+)\/mcp$/.exec(path),key=match?.[1];if(!Object.hasOwn(profiles,key??''))return json({error:'not found'},404);
@@ -287,7 +288,7 @@ export default {async fetch(req,env){
  const m=await bodyJSON(req).catch(()=>null);if(!m||Array.isArray(m)||m.jsonrpc!=='2.0'||typeof m.method!=='string')return err(null,-32600,'Invalid request');
  if(!Object.hasOwn(m,'id'))return ['notifications/initialized','notifications/cancelled'].includes(m.method)?new Response(null,{status:202,headers}):err(null,-32600,'Invalid notification');
  if(typeof m.id!=='string'&&!Number.isSafeInteger(m.id))return err(null,-32600,'Invalid request ID');
- if(m.method==='initialize')return rpc(m.id,{protocolVersion:versions.includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'finder-for-'+key,version}});
+ if(m.method==='initialize')return rpc(m.id,{protocolVersion:versions.includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'finder-for-'+key,title:productTitle(profiles[key]),version}});
  if(m.method==='server/discover')return rpc(m.id,{supportedVersions:versions,capabilities:{tools:{}}});
  if(m.method==='ping')return rpc(m.id,{});
  if(m.method==='tools/list')return rpc(m.id,{tools:tools(key)});

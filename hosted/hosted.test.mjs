@@ -8,6 +8,26 @@ import repositories from './repositories/index.mjs';
 import {finders as r1} from './repositories/r1.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
+test('MCP display titles match the public directory and leave package IDs intact', async () => {
+  const titles = JSON.parse(read('../plugin-index/titles.json'));
+  for (const app of [repositories, regional]) {
+    const root = 'https://example.invalid';
+    const page = await (await app.fetch(new Request(root + '/'), {})).text();
+    const links = [...page.matchAll(/<code>https:\/\/example\.invalid(\/[a-z0-9-]+\/mcp)<\/code>/g)];
+    assert.ok(links.length > 0);
+    for (const [, route] of links) {
+      const response = await app.fetch(new Request(root + route, {method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify({jsonrpc: '2.0', id: 1, method: 'initialize'})}), {});
+      const info = (await response.json()).result.serverInfo;
+      assert.match(info.name, /^finder-for-[a-z0-9-]+$/);
+      assert.match(info.title, /^(?:Finder for .+|.+ Finder)$/);
+      assert.ok(page.includes('>' + info.title + '<'), route);
+      if (Object.hasOwn(titles, info.name)) assert.equal(info.title, titles[info.name]);
+    }
+  }
+});
+
 function database() {
   const db = new DatabaseSync(':memory:');
   db.exec(read('schema.sql')); db.exec(read('0001_source_page.sql'));

@@ -1,4 +1,4 @@
-# Finder for University of Helsinki and Helda client organisations for Claude
+# Finder for University of Helsinki and Helda Client Organisations for Claude
 
 Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links.
 
@@ -13,7 +13,7 @@ It connects to the same hosted service as the ChatGPT edition. No account or API
 
 ## Try it
 
-> Use Finder for University of Helsinki and Helda client organisations to search for “ilmasto”. Check the first result and cite it.
+> Use Finder for University of Helsinki and Helda Client Organisations to search for “ilmasto”. Check the first result and cite it.
 
 Set locale to one of fi, sv, en and use the same value for the record check. It sets the interface language. Keep original titles; do not present your own translation as the source title.
 

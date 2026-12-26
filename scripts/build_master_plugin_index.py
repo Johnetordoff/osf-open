@@ -282,7 +282,22 @@ def build():
     }
 
 
+def product_titles(entries):
+    """Require a reviewed display title for each stable marketplace identifier."""
+    titles = load(ROOT / "plugin-index" / "titles.json")
+    ids = {e["name"] for e in entries}
+    if set(titles) != ids:
+        raise ValueError(f"Update plugin-index/titles.json for {sorted(set(titles) ^ ids)}")
+    for key, title in titles.items():
+        if (not isinstance(title, str) or not title.strip() or title.strip() != title
+                or title.islower() or title in ids or re.search(r"[\[\]|<>\n\r`]", title)
+                or re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+", title)):
+            raise ValueError(f"Supply a capitalized product title for {key}")
+    return titles
+
+
 def markdown(index):
+    titles = product_titles(index["entries"])
     s = index["summary"]
     lines = ["# Master Plugin Index", "",
              "Generated from the tracked Claude marketplace. This is an inventory and compatibility ledger, not a release claim.", "",
@@ -294,14 +309,23 @@ def markdown(index):
              "- Local model tool-calling passes in this index: **0**", "",
              "The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enumeration is not present in the repository; the current marketplace has " + str(s["entries"]) + " entries. The difference is retained for reconciliation rather than guessed or deleted.", "",
              "## Status ledger", "",
-             "| ID | Version | Scope | Source | Local gateway | Gemini CLI | Antigravity | Live use case |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Product | Version | Scope | Source | Local gateway | Gemini CLI | Antigravity | Live use case |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for e in index["entries"]:
-        g=e["clients"]["geminiCLI"]; a=e["clients"]["antigravity"]
-        source=e["sourcePath"] or "pinned archive"
-        lines.append(f"| `{e['id']}` | {e['version'] or 'unknown'} | {e['scope']} | `{source}` | {e['runtime']['status']} | {g['configuration']} / {g['nativeDiscovery']} | {a['configuration']} / {a['nativeDiscovery']} | {a['liveUseCase']} |")
+        g = e["clients"]["geminiCLI"]
+        a = e["clients"]["antigravity"]
+        title = titles[e["name"]]
+        path = e["sourcePath"]
+        source = "Local package" if path else "Pinned archive"
+        product = f"[{title}](../{path}/)" if path else f"[{title}](../study-ledger/README.md)"
+        scope_label = e["scope"].replace("-", " ").title().replace(" Or ", " or ")
+        states = [e["runtime"]["status"], f"{g['configuration']} / {g['nativeDiscovery']}",
+                  f"{a['configuration']} / {a['nativeDiscovery']}", a["liveUseCase"]]
+        cells = [product, e["version"] or "unknown", scope_label, source,
+                 *(s.replace("-", " ") for s in states)]
+        lines.append("| " + " | ".join(cells) + " |")
     lines += ["", "## Measurement notes", "",
               "Code counts are deterministic physical-line counts over tracked Python, JavaScript/TypeScript, shell and SQL files. Shared code is exact byte-identical code found in another indexed source. No latency, memory or request-count improvement is claimed by this inventory.", "",
-              "See `index.json` for policies, incident links, authentication, locales, code metrics and separate per-client fields.", ""]
+              "The [technical index](index.json) includes package IDs, source paths, policies, incidents and client evidence. Update the [product titles](titles.json) when the catalog changes. Keep package IDs in commands and URLs.", ""]
     return "\n".join(lines)
 
 

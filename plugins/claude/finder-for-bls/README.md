@@ -1,4 +1,4 @@
-# Finder for BLS surveys and series for Claude
+# Finder for BLS Surveys and Series for Claude
 
 Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.
 
@@ -13,7 +13,7 @@ It runs on your computer and needs Python 3.12 or newer, with only the standard 
 
 ## Try it
 
-> Use Finder for BLS surveys and series to search for “consumer price”. Check the first result and cite it.
+> Use Finder for BLS Surveys and Series to search for “consumer price”. Check the first result and cite it.
 
 Search matches survey names or abbreviations. A series record returns up to 12 observations; cite the series ID and period. BLS sets a daily limit per network address. If it is reached, try again the next day.
 

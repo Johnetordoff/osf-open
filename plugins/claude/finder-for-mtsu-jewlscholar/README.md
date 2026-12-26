@@ -1,4 +1,4 @@
-# Finder for Middle Tennessee State University records in JEWLScholar for Claude
+# Finder for Middle Tennessee State University Records in JEWLScholar for Claude
 
 Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links.
 
@@ -13,7 +13,7 @@ It connects to the same hosted service as the ChatGPT edition. No account or API
 
 ## Try it
 
-> Use Finder for Middle Tennessee State University records in JEWLScholar to search for “Tennessee”. Check the first result and cite it.
+> Use Finder for Middle Tennessee State University Records in JEWLScholar to search for “Tennessee”. Check the first result and cite it.
 
 This covers one repository or collection, not the whole university. A search scans one bounded page of titles at a time. To see more, repeat it with the returned continuation and offset values.
 

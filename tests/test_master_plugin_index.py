@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("master_index", ROOT / "scripts/build_master_plugin_index.py")
@@ -37,6 +38,30 @@ class MasterPluginIndexTests(unittest.TestCase):
         self.assertNotIn(str(ROOT), text)
         for forbidden in ("api_key", "password", "authorization", "bearer "):
             self.assertNotIn(forbidden, text.lower())
+
+    def test_titles_are_required_and_never_default_to_ids(self):
+        entries = [{"name": "finder-for-example"}]
+        for titles in ({}, {"finder-for-example": "finder-for-example"},
+                       {"finder-for-example": "Finder-For-Example"},
+                       {"finder-for-example": "finder for example"}):
+            with self.subTest(titles=titles), patch.object(INDEX, "load", return_value=titles):
+                with self.assertRaises(ValueError):
+                    INDEX.product_titles(entries)
+
+    def test_public_tables_use_display_titles(self):
+        titles = INDEX.product_titles(self.value["entries"])
+        for group in ("r1-campuses", "r1-repositories", "r1-direct"):
+            guide = (ROOT / "plugins" / group / "README.md").read_text(encoding="utf-8")
+            for e in self.value["entries"]:
+                if (e["sourcePath"] or "").startswith(f"plugins/{group}/"):
+                    target = e["name"] + ("/" if group == "r1-campuses" else "/README.md")
+                    self.assertIn(f"[{titles[e['name']]}]({target})", guide)
+        for path in ("README.md", "docs/plugins/README.md", "docs/plugins/CLAUDE-EDITIONS.md",
+                     "plugin-index/README.md"):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            for key in titles:
+                self.assertNotIn(f"[{key}](", text)
+                self.assertNotIn(f"[`{key}`](", text)
 
     def test_generated_files_are_current(self):
         for path, value in {
