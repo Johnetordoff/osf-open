@@ -83,8 +83,8 @@ def facts(source,key,body):
         m=obj["attributes"]
         if (obj.get("type")!="dois" or identifier(obj.get("id"),source)!=key
                 or identifier(m["doi"],source)!=key or m["state"]!="findable"): raise ValueError()
-        title=text(m["titles"][0]["title"])
-        typ=text(m["types"]["resourceTypeGeneral"],80)
+        title=text((m.get("titles") or [{}])[0].get("title"))
+        typ=text((m.get("types") or {}).get("resourceTypeGeneral"),80)
         when=day([[m.get("publicationYear")]])
         publisher=text(m.get("publisher"))
         for item in m.get("relatedIdentifiers",[]):
@@ -183,8 +183,8 @@ def collect(items,fetch=get,wait=time.sleep):
             detail["reason"]="transport unavailable"
             holds[provider]={"reason":"transport"}
         except EvidenceError as e:
+            # One incomplete record says nothing about the provider. Go on to the next.
             detail["reason"]=str(e)
-            holds[provider]={"reason":"invalid response"}
         except (ValueError,KeyError,IndexError,TypeError,AttributeError,RecursionError):
             detail["reason"]="response or identity could not be verified"
             holds[provider]={"reason":"invalid response"}

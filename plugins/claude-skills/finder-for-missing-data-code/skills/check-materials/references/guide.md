@@ -15,7 +15,7 @@ Compare selected DOI and GitHub records with a research availability statement. 
 
 ## Reading the results
 
-Use `python3 -I -B scripts/extract.py < passage.txt` to suggest DOI and GitHub candidates locally. It recognizes identifiers separated by spaces or common Chinese, Arabic and typographic punctuation in selected UTF-8 text. Check punctuation, registry, exact spelling and public status before sending selected identifiers. Use a separate role for data, code or supplement. Add a slot with just the role for each missing ID. Inspect checklist, counts_by_position and related_materials. A hasPart relationship is a lead only. Separate metadata existence, access labels and actual file availability. Check versions, dependencies and instructions manually. Never execute downloaded code or claim reproducibility.
+Use `python3 -I -B scripts/extract.py < passage.txt` to suggest DOI and GitHub candidates locally. It finds DOIs and GitHub addresses in selected UTF-8 text, including ones inside brackets, quotes or links. `other_links` counts web links it cannot read, such as a Zenodo record page. Open those yourself. Check punctuation, registry, exact spelling and public status before sending selected identifiers. Use a separate role for data, code or supplement. Add a slot with just the role for each missing ID. Inspect checklist, counts_by_position and related_materials. A hasPart relationship is a lead only. Separate metadata existence, access labels and actual file availability. Check versions, dependencies and instructions manually. Never execute downloaded code or claim reproducibility.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ Exit 0 means all IDs matched metadata. Review the findings even then. Exit 1 ind
 
 ## Privacy and support
 
-This optional Finder runs locally. Only selected identifiers go to the chosen registry over HTTPS. Providers receive network metadata. No keys, analytics, remote storage or repository writes. The host's handling of chat and files still applies. Keep outputs private. Transfer selected public evidence manually to Study Ledger if desired.
+This optional Finder runs locally. Only selected identifiers go to the chosen registry over HTTPS. Providers receive network metadata. No keys, analytics, remote storage or repository writes. The host's handling of chat and files still applies. Keep outputs private.
 
 [Crossref relationships](https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/relationships/) · [DataCite](https://support.datacite.org/) · [GitHub](https://docs.github.com/en/rest/repos/repos#get-a-repository) · [Report an issue without sensitive material](https://github.com/Johnetordoff/osf-open/issues)
 

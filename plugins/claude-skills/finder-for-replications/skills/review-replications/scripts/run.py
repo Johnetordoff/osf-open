@@ -24,12 +24,14 @@ def norm(v):
     return " ".join(unicodedata.normalize("NFKC",v).casefold().split())
 def ident(x):
     if type(x)!=str or not x.isascii() or len(x)>250: return ""
-    x=x.strip().lower().removeprefix("https://doi.org/")
+    x=re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)","",x.strip().lower())
     if not re.fullmatch(r"10\.[0-9]{4,9}/[a-z0-9_./;()+:-]+",x) or any(s in ("",".","..") for s in x.split("/")): return ""
     return x
 def topic(x):
-    require(type(x)==str and len(x)<=75 and len(x.strip())>=3 and re.fullmatch(r"[\w][\w \-']+",x) and len(x.split())<=8)
-    return x.strip()
+    require(type(x)==str)
+    x=x.replace("\u2019","'").strip()  # Phones and word processors type a curly apostrophe.
+    require(3<=len(x)<=75 and re.fullmatch(r"[\w][\w \-',&()+]+",x) and len(x.split())<=8)
+    return x
 def names(v):
     require(type(v)==list and len(v)<=15 and all(type(n)==str and 1<=len(n)<=140 and text(n) for n in v))
     return sorted({norm(n) for n in v})
@@ -99,12 +101,23 @@ TERMS = {
     "fr": "réplication", "ru": "репликация", "es": "replicación",
 }
 SIGNAL = re.compile(
-    r"\b(?:replications?|replicating|replicated|reproducibility|reproducible"
+    r"\b(?:replications?|replicat(?:e[sd]?|ing)|replicab(?:le|ility)|reproducibility|reproducible"
     r"|réplications?|reproductibilité|étude de reproduction"
     r"|replicaci(?:ón|ones)|reproducibilidad|estudio de réplica"
     r"|репликаци[яиюей]|воспроизводимость|повторное исследование"
     r"|(?:ال)?دراسة (?:ال)?تكرارية|تكرار (?:الدراسة|التجربة)|إعادة (?:الدراسة|التجربة)|قابلية التكرار)\b"
     r"|重复研究|重複研究|重复实验|重複實驗|复现研究|復現研究|可重复性|可重複性|可复现性|可復現性", re.I)
+
+# In biology "replication" also means a virus or a genome copying itself.
+BIOLOGY = re.compile(
+    r"\b(?:virus(?:es)?|viral|retroviral|phage|plasmid|DNA|RNA|chromosom(?:e|al)|HIV(?:-[12])?|HBV|HCV|HPV"
+    r"|SARS-CoV(?:-2)?|influenza|coronavirus(?:es)?) (?:[\w-]+ )?replicat"
+    r"|\bgenom(?:e|ic) replication\b"
+    r"|\breplication (?:forks?|origins?|stress|timing|factors?|proteins?|complex(?:es)?|cycles?|licensing|machinery|compartments?)\b"
+    r"|\breplication[- ](?:competent|incompetent|deficient|defective|dependent|coupled)\b"
+    r"|\breplication of (?:the |human )?(?:\w+ )?(?:virus(?:es)?|HIV(?:-[12])?|HBV|HCV|SARS-CoV(?:-2)?|influenza|phage|plasmids?)\b"
+    r"|\b(?:biological|technical) replicates\b|病毒复制|DNA ?复制|репликаци[яиюей] (?:вируса|ДНК|РНК)"
+    r"|r[ée]plicaci[óo]n (?:viral|del virus|del ADN)|r[ée]plication (?:virale|du virus|de l['\u2019]ADN)", re.I)
 
 def execute(o,get=fetch,language="en"):
     r=dict(product=MODE,version="0.1.0",requests=0)
@@ -145,7 +158,10 @@ def flag(m,w,original):
         require(isinstance(refs,list))
         direct=any(ident(ref.get("DOI"))==original for ref in refs if isinstance(ref,dict))
     hit=SIGNAL.search(s)
-    return dict(**w,title_signal=hit.group() if hit else None,cites_selected_doi=direct,
+    copying=bool(BIOLOGY.search(s))
+    return dict(**w,title_signal=hit.group() if hit else None,
+                screen_as="possible biological replication, not a repeat study" if copying else "needs methods review",
+                cites_selected_doi=direct,
                 review="Read methods and outcomes before classification. A title or reference alone is insufficient.")
 def evaluate(o,r,get,language="en"):
     fields(o,"topic doi original")
@@ -171,7 +187,9 @@ def evaluate(o,r,get,language="en"):
         if f["title_signal"] and w["doi"]!=original:
             leads[w["doi"]]=f
     require(not items or skipped<len(items))
-    return {"examined":len(items),"invalid_metadata":skipped,"candidates":list(leads.values()),
+    # Likely repeat studies first. Relevance order is kept within each group.
+    found=sorted(leads.values(),key=lambda f:f["screen_as"]!="needs methods review")
+    return {"examined":len(items),"invalid_metadata":skipped,"candidates":found,
             "next":"Select a candidate DOI for an exact check. Review samples, procedures and independence." if MODE=="replications" else "Check estimates, intervals, power and outcome definitions. A null result does not establish no effect.",
             "limits":"One relevance-ranked page. Title clues can describe methods or commentary. References, if deposited, are checked only in exact mode."}
 

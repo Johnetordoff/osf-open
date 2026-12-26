@@ -12,7 +12,7 @@ Screen one page of Crossref titles for null-result language and verify selected 
 
 ## Inputs and results
 
-Use either topic or doi. With topic, optionally specify phrase as null results, no association or no significant difference. The topic and phrase go to Crossref. Up to eight records are screened locally for selected title cues in the six languages. Include exact title signal, links, dates and any methods or commentary flags. Verify the outcomes, uncertainty, power and publication type separately. A null test does not establish no effect. A zero-match screen is inconclusive.
+Use either topic or doi. With topic, optionally specify phrase as null results, no association or no significant difference. The topic and phrase go to Crossref. Up to eight records are screened locally for selected title cues in the six languages. Include exact title signal, links, dates and any methods or commentary flags. When `topic_in_title` is false, no word of the topic is in the title, so the record may be about null results in general. Verify the outcomes, uncertainty, power and publication type separately. A null test does not establish no effect. A zero-match screen is inconclusive.
 
 ## Local command
 

@@ -149,6 +149,32 @@ class Evidence(TestCase):
         self.assertEqual([c["outcome"] for c in run_py.report(rows["items"])["checklist"]],
                          ["metadata-found", "unresolved-link", "unverified", "check-kind"])
 
+    def test_materials_are_read_the_way_papers_print_them(self):
+        candidates = load("finder-for-missing-data-code", "extract.py").candidates
+        for passage, expected in (
+                ("Data are in Dryad (https://doi.org/10.5061/dryad.x1) and code is on GitHub (https://github.com/lab/code).",
+                 ["10.5061/dryad.x1", "lab/code"]),
+                ("Data [doi: 10.5281/zenodo.123456], \"https://doi.org/10.5281/zenodo.123457\"",
+                 ["10.5281/zenodo.123456", "10.5281/zenodo.123457"]),
+                ("http://dx.doi.org/10.5061/dryad.x1; www.github.com/lab/code/tree/v1.0", ["10.5061/dryad.x1", "lab/code"]),
+                ("See (https://doi.org/10.1016/S0140-6736(97)11096-0).", ["10.1016/s0140-6736(97)11096-0"]),
+                ("数据见（https://doi.org/10.5061/dryad.x1）。", ["10.5061/dryad.x1"]),
+                ("Mail jane@github.com/ or read section 110.1234/5", [])):
+            with self.subTest(passage):
+                self.assertEqual(candidates(passage)["candidate_identifiers"], expected)
+        links = "Data: https://zenodo.org/records/123456, https://datadryad.org/dataset/doi:10.5061/dryad.x1 and https://doi.org/10.1000/a"
+        self.assertEqual(candidates(links)["other_links"], 1)
+
+    def test_one_incomplete_record_does_not_stop_the_batch(self):
+        for package in ("finder-for-missing-data-code", "finder-for-reuse-rights", "finder-for-study-families"):
+            with self.subTest(package):
+                works = {"10.1000/untitled": self.crossref("10.1000/untitled", title=[]), "10.1000/good": self.crossref("10.1000/good")}
+                rows = load(package, "run.py").collect(
+                    [{"source": "crossref", "id": i} for i in works],
+                    lambda url: json.dumps(works[url.split("/works/")[1]]).encode(), lambda _s: None)
+                self.assertEqual([i["state"] for i in rows["items"]], ["unverified", "matched"])
+                self.assertEqual(rows["holds"], {})
+
     def test_reuse_rights_draft_credit_only_for_one_clear_license(self):
         run_py = load("finder-for-reuse-rights", "run.py")
         cc = {"URL": "https://creativecommons.org/licenses/by-nc/4.0/", "content-version": "vor", "start": {"date-parts": [[2020, 1, 1]]}}
@@ -163,6 +189,17 @@ class Evidence(TestCase):
         self.assertIn("CC BY-NC 4.0 (vor)", report[0]["attribution_draft"])
         self.assertTrue(any("noncommercial" in c for c in report[0]["checks"]))
         self.assertNotIn("attribution_draft", report[1])
+
+    def test_a_license_with_no_stated_version_still_drafts_credit(self):
+        run_py = load("finder-for-reuse-rights", "run.py")
+        work = self.crossref("10.1000/a", license=[{"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": "unspecified",
+                                                    "start": {"date-parts": [[2007, 3, 21]]}}])
+        rows = run_py.collect([{"source": "crossref", "id": "10.1000/a", "purpose": "share"}],
+                              lambda url: json.dumps(work).encode(), lambda _s: None)
+        (item,) = run_py.report(rows["items"])["items"]
+        self.assertEqual(item["state"], "license-indicated")
+        self.assertIn("CC BY 4.0 (version not stated)", item["attribution_draft"])
+        self.assertTrue(any("which version" in c for c in item["checks"]))
 
     def test_study_families_link_versions_and_shared_trials(self):
         run_py = load("finder-for-study-families", "run.py")
@@ -198,6 +235,28 @@ class Evidence(TestCase):
             found = replications.execute({"doi": "10.1000/rep", "original": original}, lambda url, data: json.dumps(work).encode())
             self.assertIs(found["result"]["cites_selected_doi"], expected)
         self.assertEqual(replications.execute({"topic": "x"}, get)["status"], "unverified")
+
+    def test_title_screens_catch_everyday_wording(self):
+        def screen(package, topic, *titles):
+            page = {"status": "ok", "message-type": "work-list", "message": {"items": [
+                {"DOI": f"10.1000/{i}", "title": [t]} for i, t in enumerate(titles)]}}
+            return load(package, "run.py").execute({"topic": topic}, lambda *_: json.dumps(page).encode())["result"]["candidates"]
+        repeats = screen("finder-for-replications", "Alzheimer’s disease", "Hepatitis B virus replication", "Failure to replicate",
+                         "Replicability of experiments", "Replication of a genome-wide association study", "Unrelated")
+        self.assertEqual([c["title"] for c in repeats], ["Failure to replicate", "Replicability of experiments",
+                                                         "Replication of a genome-wide association study", "Hepatitis B virus replication"])
+        self.assertEqual([c["screen_as"].split()[0] for c in repeats], ["needs", "needs", "needs", "possible"])
+        nulls = screen("finder-for-negative-results", "vitamin D fractures", "Interpreting “Null” Results",
+                       "Vitamin D supplementation does not prevent fractures", "Calcium-Vitamin D Trial Results Null, But Still Intriguing",
+                       "HER2-negative results", "Vitamin D and fractures")
+        self.assertEqual([(c["doi"], c["topic_in_title"]) for c in nulls], [("10.1000/1", True), ("10.1000/2", True), ("10.1000/0", False)])
+
+    def test_exact_checks_accept_the_usual_doi_forms(self):
+        for package in ("finder-for-replications", "finder-for-negative-results", "finder-for-research-conflicts"):
+            ident = load(package, "run.py").ident
+            for form in ("10.1000/abc", "doi:10.1000/abc", "https://doi.org/10.1000/ABC", "http://dx.doi.org/10.1000/abc"):
+                self.assertEqual(ident(form), "10.1000/abc", (package, form))
+            self.assertEqual(ident("https://example.org/10.1000/abc"), "")
 
     def test_conflicts_funding_and_continuity(self):
         conflicts = load("finder-for-research-conflicts", "run.py")

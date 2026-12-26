@@ -15,7 +15,7 @@ Review license evidence for publications, datasets and software. Flag figure cre
 
 ## Reading the results
 
-Select part whole, figure, table, file or excerpt and purpose review, share, commercial or adapt. Match each term_index to record.terms, starting at one. Check the exact item and date. vor indicates the version of record, am the accepted manuscript and tdm text and data mining. Separate mining and general reuse. Never inherit a parent's terms for its parts. Inspect third-party credits, exclusions and incomplete creator lists. A component with its own DOI may be checked separately. Verify GitHub license files at the exact commit. Keep credits conditional. Free access cannot establish permission. No legal clearance or outreach.
+Select part whole, figure, table, file or excerpt and purpose review, share, commercial or adapt. Match each term_index to record.terms, starting at one. Check the exact item and date. vor indicates the version of record, am the accepted manuscript, unspecified a license whose version the publisher did not state, and tdm text and data mining. Separate mining and general reuse. Never inherit a parent's terms for its parts. Inspect third-party credits, exclusions and incomplete creator lists. A component with its own DOI may be checked separately. Verify GitHub license files at the exact commit. Keep credits conditional. Free access cannot establish permission. No legal clearance or outreach.
 
 ## Run locally
 

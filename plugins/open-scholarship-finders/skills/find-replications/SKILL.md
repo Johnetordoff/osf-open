@@ -7,7 +7,7 @@ description: "Use when the user wants replication studies on a topic, or wants t
 
 Read references/guide.md first. Use the user's language, keep original titles and identifiers and show compact lists on small screens. Preserve identifiers in code spans for right-to-left text.
 
-Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication.
+Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication. In biology, replication can mean a virus or DNA copying itself. `screen_as` marks those titles and lists them last.
 
 Use only the selected public inputs. Explain what leaves the device before a network lookup. Clarify ambiguous IDs or disclosure scope. Keep private notes, manuscripts, account data, credentials and medical records out of inputs. Respect offline requests, provider holds and per-host limits.
 

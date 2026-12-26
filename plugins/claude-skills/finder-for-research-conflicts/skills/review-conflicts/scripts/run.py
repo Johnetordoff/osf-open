@@ -25,7 +25,7 @@ def norm(v):
     return " ".join(unicodedata.normalize("NFKC",v).casefold().split())
 def ident(x):
     if type(x)!=str or not x.isascii() or len(x)>250: return ""
-    x=x.strip().lower().removeprefix("https://doi.org/")
+    x=re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)","",x.strip().lower())
     if not re.fullmatch(r"10\.[0-9]{4,9}/[a-z0-9_./;()+:-]+",x) or any(s in ("",".","..") for s in x.split("/")): return ""
     return x
 def topic(x):

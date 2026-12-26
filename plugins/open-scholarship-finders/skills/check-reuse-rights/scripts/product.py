@@ -2,6 +2,7 @@
 import datetime as dt
 import re
 NAME="Finder for Reuse Rights"
+SCOPES={"unspecified":"version not stated"}
 
 def interpret(t,today):
     uri=t["uri"].lower()
@@ -9,7 +10,7 @@ def interpret(t,today):
     start=t["starts"]
     if scope in ("tdm","text-mining"): return "text-mining-only"
     if start and (len(start)!=10 or start>today): return "check-effective-date"
-    if scope not in ("record","repository","vor","am","submitted-version"): return "scope-unclear"
+    if scope not in ("record","repository","vor","am","submitted-version","unspecified"): return "scope-unclear"
     match=re.fullmatch(r"https?://creativecommons\.org/licenses/(by(?:-nc)?(?:-nd|-sa)?)/(4\.0|3\.0|2\.5|2\.0|1\.0)(?:/(?:legalcode|deed(?:\.[a-z_-]+)?)?)?",uri)
     if match: return "CC "+match[1].upper()+" "+match[2]
     if re.fullmatch(r"https?://creativecommons\.org/publicdomain/zero/1\.0(?:/(?:legalcode|deed(?:\.[a-z_-]+)?)?)?",uri):
@@ -54,8 +55,10 @@ def report(rows,today=None):
                 by=", ".join(m["creators"]) or "[verify creators]"
                 if m["creators_incomplete"]: by+=" [check full credits]"
                 term=m["terms"][usable[0]["term_index"]-1]
-                d["attribution_draft"]=f'{by}. {m["title"]}. {r["url"]}. {label} ({scope}), {term["uri"]}. Changes [describe or state none].'
+                d["attribution_draft"]=f'{by}. {m["title"]}. {r["url"]}. {label} ({SCOPES.get(scope,scope)}), {term["uri"]}. Changes [describe or state none].'
                 d["checks"].append("Confirm the exact version and credit requirements with the source.")
+                if scope=="unspecified":
+                    d["checks"].append("The publisher did not tell Crossref which version this license covers. Check the license line on the article page.")
             if "-NC" in label and r["purpose"]=="commercial":
                 d["checks"].append("Commercial reuse needs separate review of noncommercial terms and any additional permission.")
             if "-ND" in label and r["purpose"]=="adapt":

@@ -51,17 +51,6 @@ for row in ROWS:
 '''
 
 
-# The single skills suggest Study Ledger, an app of its own. This plugin gives its results in the conversation.
-WORDING = (("Offer a copyable summary for Study Ledger.", "Offer a summary that the user can copy."),
-           ("Optionally provide a short note to copy into Study Ledger.", "Offer a short note that the user can copy."),
-           ("A user may copy the report into Study Ledger.", "The user may copy the report."),
-           ("It is suitable for manual transfer to Study Ledger; no live Study Ledger integration or write is present.",
-            "Nothing is sent anywhere."),
-           (" Transfer selected public evidence manually to Study Ledger if desired.", ""),
-           (" This optional Finder does not automatically connect to Study Ledger.", ""),
-           ("| Carry findings into Study Ledger |", "| Keep the findings |"))
-
-
 def load():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
@@ -167,10 +156,6 @@ def skill(item):
             else:  # The version is the single plugin's.
                 text = re.sub(r"Beta [0-9.]+ · | · Beta [0-9.]+| · [0-9]+\.[0-9]+\.[0-9]+(?=\n)", "", text)
                 text = text.replace(f"the {old} directory", f"the {new} directory")
-            for before, after in WORDING:
-                text = text.replace(before, after)
-            if name.endswith("six-languages.md"):
-                text = "".join(line for line in text.splitlines(True) if "Study Ledger" not in line)
             for before, after in item.get("replace", ()):
                 if name == "SKILL.md" and text.count(before) != 1:
                     raise SystemExit(f"{item['from']} no longer says: {before}")
