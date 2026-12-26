@@ -1,6 +1,6 @@
 {
   "name": "osf-open-editor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Preview, apply and undo edits to a local copy of OSF project, registration or preprint metadata before you make them on OSF. Never changes OSF itself.",
   "author": {
     "name": "John Tordoff"

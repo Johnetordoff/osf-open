@@ -17,7 +17,7 @@ The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enume
 | Product | Version | Scope | Source | Local gateway | Gemini CLI | Antigravity | Live use case |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [OSF Open](../plugins/osf-open/) | 0.3.0 | Other | Local package | portable stdio candidate | not generated / unverified | not generated / unverified | unverified |
-| [Open Scholarship Finders](../plugins/open-scholarship-finders/) | 0.3.2 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
+| [Open Scholarship Finders](../plugins/open-scholarship-finders/) | 0.3.3 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Study Ledger](../study-ledger/README.md) | 0.3.2 | Study Ledger | Pinned archive | unavailable | released candidate / connected | released candidate / strict install pass | unverified |
 | [Study Ledger Review](../plugins/study-ledger-review-claude-code/) | 0.3.2 | Study Ledger | Local package | remote or mixed | not generated / unverified | not generated / unverified | unverified |
 | [Finder for Harvard Dataverse](../plugins/finder-for-harvard-dataverse/) | 1.1.1 | Finder | Local package | portable stdio candidate | staged / pass | staged / partial native install pass | installed runtime search and exact lookup pass |
@@ -278,7 +278,7 @@ The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enume
 | [Finder for U.S. State Courts](../plugins/claude-skills/finder-for-us-state-courts/) | 0.1.1 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Finder for Whitehead Institute GEO](../plugins/claude-skills/finder-for-whitehead-geo/) | 1.0.2 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Methodical Paper Review](../plugins/claude-skills/methodical-paper-review/) | 0.1.0 | Research Utility | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
-| [OSF Open Editor](../plugins/claude-skills/osf-open-editor/) | 0.1.0 | Publisher or Editor | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
+| [OSF Open Editor](../plugins/claude-skills/osf-open-editor/) | 0.1.1 | Publisher or Editor | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [বাংলা গবেষণা অনুবাদক](../plugins/claude-skills/scientific-paper-translator-bn/) | 0.1.4 | Translator | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Traductor Científico Español](../plugins/claude-skills/scientific-paper-translator-es/) | 0.1.4 | Translator | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Mtafsiri wa Tafiti Kiswahili](../plugins/claude-skills/scientific-paper-translator-sw/) | 0.1.4 | Translator | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |

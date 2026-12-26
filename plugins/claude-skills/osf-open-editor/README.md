@@ -25,7 +25,7 @@ Claude keeps your metadata in a file, shows every before and after value, applie
 
 ## Limits
 
-It edits a practice copy only. You make the final change on OSF yourself. Registrations are mostly frozen there.
+It edits a practice copy only. You make the final change on OSF yourself. Registrations are mostly frozen there, and projects become read-only on [February 19, 2027](https://www.cos.io/osf-changes).
 
 ## Privacy
 
