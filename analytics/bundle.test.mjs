@@ -7,6 +7,9 @@ import "./checks.test.mjs";
 import "./framework.test.mjs";
 import "./failure-evidence.test.mjs";
 import "./catalog-search.test.mjs";
+import "./transport-discovery.test.mjs";
+import "./probe-resilience.test.mjs";
+import "../study-ledger/chatgpt/read-resilience.test.mjs";
 const writes=[];
 const env={QA_TOKEN:"test",DB:{prepare(sql){return {bind(...params){return {sql,params}}}},async batch(s){writes.push(...s)}}};
 async function call(method,params,id=1,client="registry"){

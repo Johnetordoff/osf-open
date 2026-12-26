@@ -144,3 +144,11 @@ Arbitrary caller-chosen names, values and identifiers are not saved. Other
 unknown methods are still refused; fixed standard method categories allow
 triage without retaining arbitrary method strings. Do not count negotiation
 refusals as runtime defects or erase old evidence.
+
+### Interpreting a failed public lookup
+
+HEAD and OPTIONS on a known MCP route return 204 with the supported message type. Neither request calls the provider or counts as adoption. Cross-origin requests are refused. GET and event-stream negotiation still return 405 with POST guidance. Use POST with JSON-RPC 2.0 and omit the ID on notifications.
+
+During a shared provider interruption, the current scheduled group stops further record requests. Unrelated page checks continue. A deferred integration is unverified. A partial registry run leaves an interruption receipt in framework_check_history and cannot replace a complete five-tool snapshot. Honor the shared deadline before another provider check. A malformed reply, inaccessible public record and failed connection remain distinct. Use the matching search result's lookup object and never treat a collection index URL as a record.
+
+Run the bundled tests to cover the metadata, input, interruption and recovery cases. Review actual recovery per client and operation before acknowledging counters. New occurrences on the same day must stay visible.

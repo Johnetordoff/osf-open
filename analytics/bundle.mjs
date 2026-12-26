@@ -434,22 +434,30 @@ function check(ok, message = "Unexpected OSF response.",reason="invalid_response
   if (!ok) throw new OSFError(message,reason);
 }
 
-async function readBounded(stream, cap) {
+async function readBounded(stream, cap, providerResponse = false) {
   check(stream);
   const reader = stream.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
+  const decode = (value, options) => {
+    try { return decoder.decode(value, options); }
+    catch (e) {
+      if (!providerResponse) throw e;
+      throw new OSFError("OSF returned invalid UTF-8.");
+    }
+  };
   let text = "";
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) return text + decoder.decode();
+      if (done) return text + decode();
       cap -= value.length;
-      if (cap < 0) {
-        await reader.cancel();
+      if (cap < 0)
         throw new OSFError("Response too large. Try fewer results.","response_too_large");
-      }
-      text += decoder.decode(value, { stream: true });
+      text += decode(value, { stream: true });
     }
+  } catch (e) {
+    try { await reader.cancel(); } catch {} // Preserve the original failure.
+    throw e;
   } finally {
     reader.releaseLock();
   }
@@ -480,7 +488,11 @@ function providerError(status, wait, source, deferred = false) {
   return err;
 }
 
-async function read(path, allowShortRetry, providerGate) {
+const unavailableRecord = "Public OSF record unavailable. The record may be private, missing or under embargo. Do not repeat this ID or try its files. Search by title with osf_search and copy the intended result's lookup object, including kind and version. Stop if there is no public match.";
+async function discardResponse(res) {
+  try { await res.body?.cancel(); } catch {} // Keep the provider verdict even if cleanup fails.
+}
+async function read(path, allowShortRetry, providerGate, collection = false) {
   try {
     const held = providerGate && await providerGate.current();
     if (held && held.until > Date.now())
@@ -498,12 +510,11 @@ async function read(path, allowShortRetry, providerGate) {
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
       if (!providerGate && allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
-        await res.body?.cancel();
+        await discardResponse(res);
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
       }
     }
-    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
     if (res.status === 429 || res.status === 503) {
       const status = res.status;
       const delay = retrySeconds(res.headers.get("Retry-After"));
@@ -513,11 +524,19 @@ async function read(path, allowShortRetry, providerGate) {
       const source = delay !== null ? "provider" : wait !== null ? "fallback" : undefined;
       if (providerGate && wait !== null)
         await providerGate.hold({until: Date.now() + wait * 1000, status, source});
-      try { await res.body?.cancel(); } catch {} // Discard private upstream body.
+      await discardResponse(res);
       throw providerError(status, wait, source);
     }
-    check(res.ok, "OSF request failed. Please try again later.","upstream_http");
-    const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
+    if (!res.ok) {
+      await discardResponse(res);
+      if (!collection && [401, 403, 404, 410].includes(res.status))
+        throw new OSFError(unavailableRecord, "record_unavailable");
+      throw new OSFError("OSF request failed. Please try again later.", "upstream_http");
+    }
+    const text = await readBounded(res.body, 4 * 1024 * 1024, true);
+    let doc;
+    try { doc = JSON.parse(text); }
+    catch { throw new OSFError("OSF returned invalid JSON."); }
     check(object(doc) && Object.hasOwn(doc, "data"));
     return doc;
   } catch (e) {
@@ -530,8 +549,10 @@ function valid(kind, id) {
   return plain(id) && (kind === "preprint" ? versioned : guid).test(id);
 }
 function recordId(kind, input) {
-  const message = "Invalid OSF identifier. Use a public ID or clean https://osf.io/ record link returned by osf_search; omit private keys.";
+  const message = "Invalid OSF identifier. Use osf_search with the public title and kind. Copy the matching lookup object or a clean https://osf.io/ record link. Omit private keys.";
   check(plain(input) && input.length <= 512, message,"invalid_identifier");
+  // The collection names themselves fit the bare ID pattern.
+  check(!/^https:\/\/osf\.io\/(?:preprints|registries|registrations)\/?$/i.test(input), message, "invalid_identifier");
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
     registration:
@@ -587,7 +608,7 @@ function record(item, kind, detail) {
     a = item?.attributes,
     links = item?.links ?? {};
   check(valid(kind, id) && item.type === collections[kind] && object(a));
-  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
+  check(a.public === true && !a.embargoed, unavailableRecord, "record_unavailable");
   const data = {
     id,
     kind,
@@ -722,7 +743,7 @@ async function execute(name, args, allowShortRetry = true, providerGate = null) 
       try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry, providerGate); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
-          throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
+          throw new OSFError("Could not read the public " + kind + " for comparison. Use osf_search with that kind and title. Only retry with a confirmed public lookup identifier.", e.reason);
         throw e;
       }
     };
@@ -760,7 +781,7 @@ async function execute(name, args, allowShortRetry = true, providerGate = null) 
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate, true);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -796,8 +817,10 @@ async function execute(name, args, allowShortRetry = true, providerGate = null) 
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files
-        ? "The public record was readable, but this OSF Storage directory is unavailable. Retry the root listing, then use a returned folder ID; not every record exposes storage."
-        : "The public record was readable, but its contributor listing is unavailable. Retry the exact public record and kind; not every record exposes this relationship.", e.reason);
+        ? "The public record was readable, but this OSF Storage directory is unavailable. " + (folder_id
+          ? "Omit folder_id to list the root, then use only a returned folder ID."
+          : "No public root listing is available. Use the record page and do not guess folder IDs.")
+        : "The public record was readable, but its contributor listing is unavailable. Check the record page for attribution before citing.", e.reason);
     throw e;
   }
   return {
@@ -890,13 +913,13 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "", providerG
   let id = null;
   const error = (code, message, data) => ({ jsonrpc: "2.0", id, error: { code, message, ...(data ? {data} : {}) } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
-    return error(-32600, "Invalid request");
+    return error(-32600, 'Invalid request. POST a JSON-RPC object such as {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}.');
   if (!Object.hasOwn(req, "id")) return null;
   if (!Number.isSafeInteger(req.id) && typeof req.id !== "string")
-    return error(-32600, "Invalid request ID");
+    return error(-32600, "Use a string or safe integer for the request ID. Omit id for notifications.");
   id = req.id;
   const { method, params = {} } = req;
-  if (!validObject(params)) return error(-32602, "Invalid parameters");
+  if (!validObject(params)) return error(-32602, "Supply params as an object. For tools/call include name and an arguments object matching tools/list.");
   let result;
   switch (method) {
     case "server/discover":
@@ -957,8 +980,12 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "", providerG
       }
       break;
     }
+    case "notifications/initialized":
+    case "notifications/cancelled":
+    case "notifications/roots/list_changed":
+      return error(-32600, "Send notifications without an id. Use ping for a request that needs a response.");
     default:
-      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call for the advertised read-only tools.");
+      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call. Supply the advertised tool name in params.name, never as the RPC method.");
   }
   const revision = params._meta?.["io.modelcontextprotocol/protocolVersion"] ?? wireVersion;
   if (revision === "2026-07-28" && ["tools/list","tools/call","resources/list","resources/templates/list","prompts/list"].includes(method))
@@ -990,6 +1017,8 @@ async function localDispatch(target,options,env){
   try{const reply=await rpcDispatch.dispatch(msg,allowShortRetry,options.headers?.["mcp-protocol-version"],providerGate(env?.DB));const wait=reply?.result?._meta?.retryAfterSeconds;const headers=Number.isSafeInteger(wait)&&wait>0?{"Retry-After":String(wait)}:{};return reply===null?new Response(null,{status:202}):Response.json(reply,{headers});}
   catch{return Response.json({error:"Study Ledger request unavailable"},{status:503});}
 }
+
+
 // Fixed read-only checks. Never accept a destination, identifier or headers from a caller.
 const frameworkCron = "4,9,14,20 * * * *";
 const probeMinutes = [4, 9, 14, 20];
@@ -1025,6 +1054,18 @@ async function smallReply(response) {
   } finally { reader.releaseLock(); }
 }
 
+// Both scheduled jobs read the same OSF API. A tool error may arrive inside
+// HTTP 200. Stop the current group only for a shared provider failure, never for
+// an individual missing record, a bad fixture, or an unrelated page failure.
+function probeInterruption(meta) {
+  if (meta?.rateLimited === true || meta?.upstreamStatus === 429 ||
+      meta?.diagnosticReason === "tool_rate_limit") return "throttle";
+  if (meta?.providerCooldown === true || meta?.upstreamStatus === 503 ||
+      ["provider_cooldown","upstream_503","upstream_http","upstream_network","upstream_timeout"]
+        .includes(meta?.diagnosticReason)) return "unavailable";
+  return null;
+}
+
 // A route is usable only after successful discovery and a matching public record.
 async function checkIntegration(name, handle, env, external = fetch) {
   let status = 0, phase = "page";
@@ -1045,6 +1086,10 @@ async function checkIntegration(name, handle, env, external = fetch) {
     for (const method of ["tools/list","tools/call"]) {
       phase = method === "tools/list" ? "discovery" : "record";
       status = 0;
+      // Discovery is independent of OSF. Check immediately before dispatch,
+      // including for Pages, so a held request never becomes a synthetic error.
+      if (phase === "record" && await providerGate(env?.DB).current())
+        return outcome("unverified");
       const id = "framework-" + phase;
       const params = phase === "record" ?
         {name:"osf_fetch",arguments:{kind:"project",identifier:"4827u"}} : {};
@@ -1061,7 +1106,9 @@ async function checkIntegration(name, handle, env, external = fetch) {
       const obj = JSON.parse(await smallReply(response));
       if (obj?.jsonrpc !== "2.0" || obj.id !== id || "error" in obj || !obj.result) return outcome("protocol");
       const meta = obj.result._meta;
-      if (meta?.rateLimited === true || meta?.diagnosticReason === "tool_rate_limit") {
+      const interruption = probeInterruption(meta);
+      if (interruption === "unavailable") return {...outcome("content"), unavailable:true};
+      if (interruption === "throttle") {
         const retry = meta.retryAfterSeconds;
         return {...outcome("content"), throttled:true,
           ...(Number.isSafeInteger(retry) && retry >= 0 ? {retryAfterSeconds:retry} : {})};
@@ -1098,8 +1145,15 @@ async function runFrameworkGroup(handle,env,clients,scheduledTime) {
   const time = new Date(scheduledTime);
   const names = frameworkGroup(clients,time.getUTCMinutes());
   const slot = Math.floor(scheduledTime/3600000) % 168;
+  let deferRecords = false;
   for (const name of names) {
-    const row = await checkIntegration(name,handle,env);
+    const page = pagesToCheck.some(([label]) => label === name);
+    const row = deferRecords && !page
+      ? {name,phase:"record",status:0,reason:"unverified"}
+      : await checkIntegration(name,handle,env);
+    if (!page && (row.throttled || row.unavailable || row.status === 429 ||
+        row.status === 408 || row.status >= 500 || row.reason === "network" ||
+        row.reason === "unverified")) deferRecords = true;
     await env.DB.prepare(`
       INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
       VALUES (?,?,?,?,?,?)
@@ -1109,6 +1163,9 @@ async function runFrameworkGroup(handle,env,clients,scheduledTime) {
     `).bind(name,slot,time.toISOString(),row.phase,row.status,row.reason).run();
   }
 }
+
+
+
 
 
 // Fixed, public fixtures only. Each tool gets its own verdict, independent of search order.
@@ -1138,9 +1195,10 @@ const registryCases = [
     data.link_status === "explicit" && data.publication_minus_registration_days === 18],
 ];
 
-async function checkRegistryTool(handle, env, [name, args, accepts]) {
+async function checkRegistryTool(handle, env, [name, args, accepts], scheduled) {
   const id = "registry-check-" + name;
   const jobs = [];
+  let received = false;
   try {
     // Invoke the same handler in-process, including rate limits and healthcheck exclusion.
     const request = new Request("https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/registry", {
@@ -1149,20 +1207,26 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
       body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {name, arguments: args}}),
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
-    if (response.status === 429) return {throttle: 429};
-    if (response.status === 503) return {unavailable: 503};
-    if (response.status !== 200) return false;
+    received = true;
+    if (response.status !== 200) {
+      try { await response.body?.cancel(); } catch {}
+      // A bare 500 may be specific to this tool. A gateway outage or a
+      // provider throttle is shared by the remaining tests.
+      if ([408,429,502,503,504].includes(response.status))
+        return {stop:response.status === 429 ? "throttle" : "unavailable",status:response.status,reason:"http"};
+      return false;
+    }
     const reply = await response.json();
     const result = reply?.result;
-    if (result?._meta?.upstreamStatus === 503 || (result?._meta?.providerCooldown === true && result?._meta?.rateLimited !== true)) return {unavailable: 200};
-    if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
-      return {throttle: 200};
+    const stop = probeInterruption(result?._meta);
+    if (stop) return {stop,status:200,reason:"content"};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
       result?.isError === false && Array.isArray(result.content) && result.content.length === 1 &&
       result.content[0]?.type === "text" &&
       result.content[0].text === JSON.stringify(result.structuredContent) &&
       accepts(result.structuredContent);
   } catch {
+    if (scheduled && !received) return {stop:"unavailable",status:0,reason:"network"};
     return false;
   } finally {
     await Promise.allSettled(jobs);
@@ -1172,11 +1236,14 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
 async function runRegistryChecks(handle, env, scheduledTime) {
   const time = new Date().toISOString();
   const flags = [];
+  const gate = providerGate(env?.DB);
   for (const check of registryCases) {
-    const result = await checkRegistryTool(handle, env, check);
-    if (result?.throttle || result?.unavailable) {
-      // A partial run cannot fill a five-boolean snapshot. Preserve the actual
-      // throttle privately and leave the missing scheduled slot visible.
+    const result = await gate.current()
+      ? {stop:"deferred", status:0, reason:"unverified"}
+      : await checkRegistryTool(handle, env, check, scheduledTime !== undefined);
+    if (result?.stop) {
+      // A partial run cannot fill a five-boolean snapshot. Preserve a single
+      // interruption receipt and leave the incomplete hourly slot empty.
       const at = scheduledTime ?? Date.parse(time);
       await env.DB.prepare(`
         INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
@@ -1184,8 +1251,8 @@ async function runRegistryChecks(handle, env, scheduledTime) {
         ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
           phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
         WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
-      `).bind("native-registry-"+check[0]+(result.unavailable?"-unavailable":"-throttle"),Math.floor(at/3600000)%168,
-        new Date(at).toISOString(),"adapter",(result.throttle||result.unavailable),(result.throttle||result.unavailable)===200?"content":"http").run();
+      `).bind("native-registry-"+check[0]+"-"+result.stop,Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",result.status,result.reason).run();
       return;
     }
     flags.push(result ? 1 : 0);
@@ -1522,7 +1589,7 @@ function searchIssue(msg){
   if(Object.keys(a).some(k=>!["kind","query","limit","page"].includes(k)))return "unexpected_argument";
   return "invalid_params";
 }
-const searchHints={unknown_tool:"Unknown tool. Refresh tools/list and use the exact advertised name and schema: osf_search, osf_fetch, osf_files, osf_contributors or osf_compare. Generic search/fetch/lookup names are not aliases.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind with the public title query. Choose project, registration or preprint. See tools/list for examples.",invalid_kind:"kind must be project, registration or preprint. For OSF nodes use project. See tools/list for examples.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
+const searchHints={unknown_tool:"Unknown tool. Refresh tools/list and use the exact advertised name and schema: osf_search, osf_fetch, osf_files, osf_contributors or osf_compare. Generic search/fetch/lookup names are not aliases.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind and query. Choose project, registration or preprint. Example arguments {\"kind\":\"project\",\"query\":\"reproducibility\"}. See tools/list.",invalid_kind:"kind must be project, registration or preprint. For OSF nodes use project. See tools/list for examples.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
 // This gateway serves Study Ledger. Its tool results contain text blocks and
 // optionally structured output. Transport success alone is insufficient.
 function validToolResult(result) {
@@ -1860,13 +1927,18 @@ export function makeHandler(upstream=fetch) {
       return record(env,{...context,kind:"protocol_request",success:false,quality,diagnostic:transportDiagnostic(reason,status,code)});
     };
     const failure=(...args)=>ctx.waitUntil(protocolFailure(...args).catch(()=>{}));
-    const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return json({error:message},status);};
+    const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return Response.json({error:message},{status,headers:{...base,"accept-post":"application/json"}});};
+    // Only message POSTs reach dispatch. Metadata requests do not use the
+    // research budget, credit adoption, or authorize a cross-origin POST.
+    if(req.headers.has("origin")&&req.headers.get("origin")!==u.origin)
+      return reject("origin_not_allowed",403,"Origin not allowed. Use a same-origin client or a trusted server connection.");
+    if(req.method==="HEAD"||req.method==="OPTIONS")
+      return new Response(null,{status:204,headers:{...base,allow:"POST, HEAD, OPTIONS","accept-post":"application/json"}});
     if(req.method!=="POST"){
       const sseProbe=req.method==="GET"&&(req.headers.get("accept")||"").split(",").some(t=>t.trim().split(";")[0].trim().toLowerCase()==="text/event-stream");
       failure(sseProbe?"sse_not_supported":"method_not_allowed",405);
-      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."},{status:405,headers:{...base,allow:"POST"}});
+      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."},{status:405,headers:{...base,allow:"POST","accept-post":"application/json"}});
     }
-    if(req.headers.get("origin")&&req.headers.get("origin")!==u.origin)return reject("origin_not_allowed",403,"Origin not allowed");
     if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return reject("unsupported_media_type",415,"Expected JSON");
     let msg;try{msg=await body(req);}catch(e){return e?.message==="too large"?reject("oversized_message",413,"Oversized JSON"):reject("invalid_json",400,"Invalid JSON",-32700);}
     if(!object(msg))return reject("invalid_message",400,"Invalid message",-32600);
@@ -1911,7 +1983,7 @@ export function makeHandler(upstream=fetch) {
         if (!finder&&diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
           return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
-            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason,...(diagnostic.reason==="unknown_tool"?{availableTools:[...publicTools]}:{})}}}),{status:response.status,headers:h});
+            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. For listings, use an integer limit of 1 to 10. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason,...(diagnostic.reason==="unknown_tool"?{availableTools:[...publicTools]}:{})}}}),{status:response.status,headers:h});
         }
       }
     }

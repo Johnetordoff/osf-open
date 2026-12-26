@@ -30,6 +30,10 @@ function database() {
 }
 const snapshot = DB => app.fetch(new Request("https://example.org/checks.json"), {DB});
 
+// An invalid response fails the individual tool's fixture. A collection HTTP
+// outage now correctly stops the group, so it cannot test a complete slot.
+const invalidRecord = async () => Response.json({});
+
 test("hourly production bundle verifies public tool results, excludes all five and still runs retention", async t => {
   const DB = database();
   const project = {id: "4827u", type: "nodes", attributes: {public: true, title: "Reproducibility test"}};
@@ -130,11 +134,12 @@ test("a failed snapshot write never blocks the original retention task", async t
     if (sql.includes("INSERT INTO registry_checks")) throw Error("storage unavailable");
     return prepare(sql);
   };
-  t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
+  t.mock.method(globalThis, "fetch", invalidRecord);
   const tasks = [];
   await app.scheduled(hour(3), {DB}, {waitUntil: task => tasks.push(task)});
   const jobs = await Promise.allSettled(tasks);
   assert.equal(jobs.filter(job => job.status === "rejected").length, 1);
+  assert.equal(jobs.find(job => job.status === "rejected").reason.message, "storage unavailable");
   assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
   assert.equal(DB.writes.length, 0);
 });
@@ -142,7 +147,7 @@ test("a failed snapshot write never blocks the original retention task", async t
 test("hourly checks retain separate failed ticks and run cleanup only at 03:17 UTC", async t => {
   const {default: worker} = await import("./bundle.mjs?multiple-hours");
   const DB = database();
-  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
+  const fetch = t.mock.method(globalThis, "fetch", invalidRecord);
   for (const h of [2, 3, 4]) {
     const tasks = [];
     await worker.scheduled(hour(h), {DB}, {waitUntil: task => tasks.push(task)});
@@ -164,7 +169,7 @@ test("hourly checks retain separate failed ticks and run cleanup only at 03:17 U
 test("only expected UTC triggers run checks, with backwards-compatible daily rollout", async t => {
   const {default: worker} = await import("./bundle.mjs?trigger-routing");
   const DB = database();
-  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 404}));
+  const fetch = t.mock.method(globalThis, "fetch", invalidRecord);
   const tasks = [];
   const ctx = {waitUntil: task => tasks.push(task)};
   for (const event of [{}, hour(3, "0 * * * *"), hour(2, "17 3 * * *"),
@@ -178,6 +183,28 @@ test("only expected UTC triggers run checks, with backwards-compatible daily rol
   assert.equal(fetch.mock.callCount(), 5);
   assert.equal(DB.history.length, 1);
   assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length, 4);
+});
+
+test("a collection 404 stops the scheduled group and cleanup still completes", async t => {
+  const {default: worker} = await import("./bundle.mjs?collection-http");
+  const DB = database(), receipts = [], tasks = [];
+  const original = DB.prepare.bind(DB);
+  DB.prepare = sql => sql.includes("INSERT INTO framework_check_history")
+    ? {bind:(...values)=>({run:async()=>receipts.push(values)})} : original(sql);
+  const probe = t.mock.method(globalThis,"fetch",async () => new Response(null,{status:404}));
+  await worker.scheduled(hour(3), {DB}, {waitUntil:task => tasks.push(task)});
+  await Promise.all(tasks);
+  assert.equal(probe.mock.callCount(),1);
+  assert.equal(DB.history.length,0);
+  assert.equal(DB.writes.length,0);
+  assert.deepEqual(receipts,[["native-registry-osf_search-unavailable",
+    Math.floor(hour(3).scheduledTime / 3600000) % 168, new Date(hour(3).scheduledTime).toISOString(),
+    "adapter",200,"content"]]);
+  const failures = DB.statements.filter(row=>row.sql.includes("INSERT INTO failure_hourly("));
+  assert.equal(failures.length,1);
+  assert.ok(failures[0].params.includes("upstream_http"));
+  assert.equal(failures[0].params.at(-1),"verified_qa");
+  assert.equal(DB.statements.filter(row => row.sql.startsWith("DELETE FROM")).length,4);
 });
 
 test("scheduled registry stops on a short upstream throttle without retrying or fabricating a full slot", async t => {
