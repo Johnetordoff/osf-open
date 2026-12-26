@@ -1,9 +1,9 @@
 ---
 name: finder-for-acu-honors
-description: "Use when the user asks about Abilene Christian University honors works public records. Search public Abilene Christian University honors works and check an exact record. Metadata with source links."
+description: "Use when the user asks about Abilene Christian University Honors Works public records. Search public Abilene Christian University honors works and check an exact record. Metadata with source links."
 ---
 
-# Finder for Abilene Christian University honors works
+# Finder for Abilene Christian University Honors Works
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

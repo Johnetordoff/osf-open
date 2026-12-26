@@ -1,4 +1,4 @@
-# Finder for Oakland University repository records for Claude
+# Finder for Oakland University Repository Records for Claude
 
 Search public Oakland University repository records and check an exact record. Metadata with source links.
 
@@ -13,7 +13,7 @@ It connects to the same hosted service as the ChatGPT edition. No account or API
 
 ## Try it
 
-> Use Finder for Oakland University repository records to search for “education”. Check the first result and cite it.
+> Use Finder for Oakland University Repository Records to search for “education”. Check the first result and cite it.
 
 This covers one repository or collection, not the whole university. A search scans one bounded page of titles at a time. To see more, repeat it with the returned continuation and offset values.
 

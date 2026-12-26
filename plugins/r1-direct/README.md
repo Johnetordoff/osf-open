@@ -9,13 +9,13 @@ These ask the university's own repository or library catalog, never an index of 
 
 | University | Source | Plugin |
 | --- | --- | --- |
-| UT Dallas | UT Dallas Theses and Dissertations | [`finder-for-ut-dallas-theses`](finder-for-ut-dallas-theses/README.md) |
-| Tulane University | Tulane Theses and Dissertations Archive | [`finder-for-tulane-theses`](finder-for-tulane-theses/README.md) |
-| UC Berkeley | eScholarship, UC Berkeley | [`finder-for-uc-berkeley-escholarship`](finder-for-uc-berkeley-escholarship/README.md) |
-| UC San Francisco | eScholarship, UC San Francisco | [`finder-for-ucsf-escholarship`](finder-for-ucsf-escholarship/README.md) |
-| UC Santa Barbara | eScholarship, UC Santa Barbara | [`finder-for-uc-santa-barbara-escholarship`](finder-for-uc-santa-barbara-escholarship/README.md) |
-| UC Santa Cruz | eScholarship, UC Santa Cruz | [`finder-for-uc-santa-cruz-escholarship`](finder-for-uc-santa-cruz-escholarship/README.md) |
-| University of Maryland, Baltimore County | ScholarWorks@UMBC | [`finder-for-umbc-scholarworks`](finder-for-umbc-scholarworks/README.md) |
+| UT Dallas | UT Dallas Theses and Dissertations | [Finder for UT Dallas Theses](finder-for-ut-dallas-theses/README.md) |
+| Tulane University | Tulane Theses and Dissertations Archive | [Finder for Tulane Theses](finder-for-tulane-theses/README.md) |
+| UC Berkeley | eScholarship, UC Berkeley | [Finder for UC Berkeley eScholarship](finder-for-uc-berkeley-escholarship/README.md) |
+| UC San Francisco | eScholarship, UC San Francisco | [Finder for UCSF eScholarship](finder-for-ucsf-escholarship/README.md) |
+| UC Santa Barbara | eScholarship, UC Santa Barbara | [Finder for UC Santa Barbara eScholarship](finder-for-uc-santa-barbara-escholarship/README.md) |
+| UC Santa Cruz | eScholarship, UC Santa Cruz | [Finder for UC Santa Cruz eScholarship](finder-for-uc-santa-cruz-escholarship/README.md) |
+| University of Maryland, Baltimore County | ScholarWorks@UMBC | [Finder for ScholarWorks@UMBC](finder-for-umbc-scholarworks/README.md) |
 
 **Checked on 24 December 2026.** Search, exact lookup and page 2 worked for all seven. A program could not read the public pages, so John Tordoff opened one for each and confirmed its title. He accepted that check, so [R1 recovery](../../r1-recovery/README.md) counts all seven as passed, with their limits.
 

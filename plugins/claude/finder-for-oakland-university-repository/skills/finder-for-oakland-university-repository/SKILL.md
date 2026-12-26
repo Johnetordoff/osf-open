@@ -1,9 +1,9 @@
 ---
 name: finder-for-oakland-university-repository
-description: "Use when the user asks about Oakland University repository records public records. Search public Oakland University repository records and check an exact record. Metadata with source links."
+description: "Use when the user asks about Oakland University Repository Records public records. Search public Oakland University repository records and check an exact record. Metadata with source links."
 ---
 
-# Finder for Oakland University repository records
+# Finder for Oakland University Repository Records
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

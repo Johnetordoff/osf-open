@@ -1,9 +1,9 @@
 ---
 name: finder-for-mtsu-jewlscholar
-description: "Use when the user asks about Middle Tennessee State University records in JEWLScholar public records. Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links."
+description: "Use when the user asks about Middle Tennessee State University Records in JEWLScholar public records. Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links."
 ---
 
-# Finder for Middle Tennessee State University records in JEWLScholar
+# Finder for Middle Tennessee State University Records in JEWLScholar
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

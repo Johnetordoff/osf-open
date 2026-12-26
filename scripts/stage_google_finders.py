@@ -62,7 +62,11 @@ def make_configs(root):
     if "extensions" in meta:
         portable["extensions"] = meta["extensions"]
     interface = meta.get("extensions",{}).get("com.openai",{}).get("interface",{})
-    portable["displayName"] = interface.get("displayName", name)
+    title = interface.get("displayName", meta.get("displayName"))
+    if (not isinstance(title, str) or not title.strip() or title != title.strip()
+            or title.islower() or re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+", title)):
+        raise ValueError("A capitalized product title is required before staging")
+    portable["displayName"] = title
     prompts = interface.get("defaultPrompt", [])
     if isinstance(prompts, list) and prompts:
         portable["suggestedPrompts"] = prompts[:3]

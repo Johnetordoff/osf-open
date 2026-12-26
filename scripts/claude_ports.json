@@ -361,7 +361,7 @@
  },
  {
   "name": "finder-for-helsinki",
-  "title": "Finder for University of Helsinki and Helda client organisations",
+  "title": "Finder for University of Helsinki and Helda Client Organisations",
   "description": "Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "europe",
@@ -373,7 +373,7 @@
  },
  {
   "name": "finder-for-leiden",
-  "title": "Finder for Leiden University and LUMC collections",
+  "title": "Finder for Leiden University and LUMC Collections",
   "description": "Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links.",
   "version": "0.1.0",
   "family": "europe",
@@ -433,7 +433,7 @@
  },
  {
   "name": "finder-for-acu-honors",
-  "title": "Finder for Abilene Christian University honors works",
+  "title": "Finder for Abilene Christian University Honors Works",
   "description": "Search public Abilene Christian University honors works and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "campus",
@@ -445,7 +445,7 @@
  },
  {
   "name": "finder-for-des-moines-pa",
-  "title": "Finder for Des Moines University Physician Associate student works",
+  "title": "Finder for Des Moines University Physician Associate Student Works",
   "description": "Search public Des Moines University Physician Associate student works and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "campus",
@@ -457,7 +457,7 @@
  },
  {
   "name": "finder-for-mtsu-jewlscholar",
-  "title": "Finder for Middle Tennessee State University records in JEWLScholar",
+  "title": "Finder for Middle Tennessee State University Records in JEWLScholar",
   "description": "Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "campus",
@@ -469,7 +469,7 @@
  },
  {
   "name": "finder-for-oakland-university-repository",
-  "title": "Finder for Oakland University repository records",
+  "title": "Finder for Oakland University Repository Records",
   "description": "Search public Oakland University repository records and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "campus",
@@ -481,7 +481,7 @@
  },
  {
   "name": "finder-for-unk-art-papers",
-  "title": "Finder for University of Nebraska at Kearney Art 895 research papers",
+  "title": "Finder for University of Nebraska at Kearney Art 895 Research Papers",
   "description": "Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links.",
   "version": "0.3.0",
   "family": "campus",
@@ -613,7 +613,7 @@
  },
  {
   "name": "finder-for-bls",
-  "title": "Finder for BLS surveys and series",
+  "title": "Finder for BLS Surveys and Series",
   "description": "Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.",
   "version": "0.1.1",
   "family": "science",

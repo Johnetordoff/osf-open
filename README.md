@@ -16,20 +16,20 @@ Each Finder is a separate local plugin. Install the one you need. The local Find
 
 | Repository | Plugin in this marketplace | What it checks |
 | --- | --- | --- |
-| Harvard Dataverse | [finder-for-harvard-dataverse](plugins/finder-for-harvard-dataverse/README.md) | Dataset DOI, published version, file restrictions and license |
-| Figshare | [finder-for-figshare](plugins/finder-for-figshare/README.md) | Public articles, versioned DOI and file metadata |
-| Open Science Framework (OSF) | [osf-open](docs/plugins/osf-open.md) | Public projects, registrations and preprints using the existing OSF tools |
-| Zenodo | [finder-for-zenodo](plugins/finder-for-zenodo/README.md) | Release comparisons and APA-style, RIS and BibTeX citations |
-| Dryad | [finder-for-dryad](plugins/finder-for-dryad/README.md) | Dataset DOI, authors, publication date and keywords |
-| PANGAEA | [finder-for-pangaea](plugins/finder-for-pangaea/README.md) | Title phrases and public DOI metadata indexed by DataCite |
-| Mendeley Data | [finder-for-mendeley-data](plugins/finder-for-mendeley-data/README.md) | Public DOIs and dataset citations indexed by DataCite |
-| University repositories | [finder-for-university-repositories](plugins/finder-for-university-repositories/README.md) | Local directory, source-specific public metadata search and record checks (beta) |
+| Harvard Dataverse | [Finder for Harvard Dataverse](plugins/finder-for-harvard-dataverse/README.md) | Dataset DOI, published version, file restrictions and license |
+| Figshare | [Finder for Figshare](plugins/finder-for-figshare/README.md) | Public articles, versioned DOI and file metadata |
+| Open Science Framework (OSF) | [OSF Open](docs/plugins/osf-open.md) | Public projects, registrations and preprints using the existing OSF tools |
+| Zenodo | [Finder for Zenodo](plugins/finder-for-zenodo/README.md) | Release comparisons and APA-style, RIS and BibTeX citations |
+| Dryad | [Finder for Dryad](plugins/finder-for-dryad/README.md) | Dataset DOI, authors, publication date and keywords |
+| PANGAEA | [Finder for PANGAEA](plugins/finder-for-pangaea/README.md) | Title phrases and public DOI metadata indexed by DataCite |
+| Mendeley Data | [Finder for Mendeley Data](plugins/finder-for-mendeley-data/README.md) | Public DOIs and dataset citations indexed by DataCite |
+| University repositories | [Finder for University Repositories](plugins/finder-for-university-repositories/README.md) | Local directory, source-specific public metadata search and record checks (beta) |
 
 [University Finder candidates](university/README.md) include separate local builds for individual repositories. Index coverage varies. Directory entries and unverified candidates do not imply a public listing or live access.
 
 ### Install in Codex
 
-Add the repository once, then use the desired plugin name from the table. If you already added this marketplace, refresh it in your client.
+Add the marketplace once. Follow the link for your plugin above to copy its installation command, or look up the exact package ID in the [Codex catalog](.agents/plugins/marketplace.json). If you already added this marketplace, refresh it in your client.
 
 ```shell
 codex plugin marketplace add Johnetordoff/osf-open

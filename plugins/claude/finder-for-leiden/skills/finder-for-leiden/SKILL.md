@@ -1,9 +1,9 @@
 ---
 name: finder-for-leiden
-description: "Use when the user asks about Leiden University and LUMC collections public records. Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links."
+description: "Use when the user asks about Leiden University and LUMC Collections public records. Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links."
 ---
 
-# Finder for Leiden University and LUMC collections
+# Finder for Leiden University and LUMC Collections
 
 1. Call `search` with short public keywords. If nothing matches, shorten the phrase or ask for an exact ID.
 2. Call `lookup` with the exact ID returned by the search before you cite a record. Copy the ID unchanged.

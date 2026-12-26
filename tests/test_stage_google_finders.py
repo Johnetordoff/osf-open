@@ -36,6 +36,26 @@ class GoogleFinderStageTests(unittest.TestCase):
             self.assertEqual(stage.load(dest/"plugin.json")["extensions"]["com.openai"]["interface"]["displayName"],"Finder Example")
             self.assertFalse((dest/"server.json").exists())
 
+    def test_staging_requires_display_title_separate_from_id(self):
+        with tempfile.TemporaryDirectory() as t:
+            root, name = self.fixture(t)
+            meta = stage.load(root / "plugin.json")
+            ui = meta["extensions"]["com.openai"]["interface"]
+            for invalid in (None, "", "  ", name, "Finder-For-Example", "finder for example"):
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "product title"):
+                    ui["displayName"] = invalid
+                    stage.dump(root / "plugin.json", meta)
+                    stage.make_configs(root)
+            del ui["displayName"]
+            stage.dump(root / "plugin.json", meta)
+            with self.assertRaisesRegex(ValueError, "product title"):
+                stage.make_configs(root)
+            meta["displayName"] = "Finder for arXiv"
+            stage.dump(root / "plugin.json", meta)
+            _, _, portable, _ = stage.make_configs(root)
+            self.assertEqual(portable["name"], name)
+            self.assertEqual(portable["displayName"], "Finder for arXiv")
+
     def test_reject_credentials_and_unqualified_transport(self):
         for extra in ({"env":{"TOKEN":"fixture"}},{"url":"https://example.org/mcp"},
                       {"type":"http"},{"args":["${PLUGIN_ROOT}/../secret"]}):

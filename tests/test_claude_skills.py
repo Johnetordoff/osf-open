@@ -55,12 +55,13 @@ def refused(url, code, retry=None):
 class Packages(TestCase):
     def test_each_package_is_complete_and_listed(self):
         guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
+        titles = json.loads((ROOT / "plugin-index/titles.json").read_text(encoding="utf-8"))
         listed = {e["name"]: e for e in repository_finders.source_entries()}
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]
         for name, entry in listed.items():
             with self.subTest(name):
                 self.assertIn(entry, market)
-                self.assertEqual(guide.count(f"| [`{name}`]({entry['source'].replace('./', '../../', 1)}/README.md) "
+                self.assertEqual(guide.count(f"| [{titles[name]}]({entry['source'].replace('./', '../../', 1)}/README.md) "
                                              f"| {entry['description']} |"), 1)
         self.assertEqual(len(listed), len(PACKAGES) + len(repository_finders.SOURCE_FINDERS))
         for folder in PACKAGES:

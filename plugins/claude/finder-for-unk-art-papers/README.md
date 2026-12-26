@@ -1,4 +1,4 @@
-# Finder for University of Nebraska at Kearney Art 895 research papers for Claude
+# Finder for University of Nebraska at Kearney Art 895 Research Papers for Claude
 
 Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links.
 
@@ -13,7 +13,7 @@ It connects to the same hosted service as the ChatGPT edition. No account or API
 
 ## Try it
 
-> Use Finder for University of Nebraska at Kearney Art 895 research papers to search for “art”. Check the first result and cite it.
+> Use Finder for University of Nebraska at Kearney Art 895 Research Papers to search for “art”. Check the first result and cite it.
 
 This covers one repository or collection, not the whole university. A search scans one bounded page of titles at a time. To see more, repeat it with the returned continuation and offset values.
 

@@ -21,8 +21,8 @@ Independent, repository-specific AI research tools maintained by John Tordoff. S
 | Mendeley Data | DataCite-indexed dataset citations and versioned DOI lookup | [Finder for Mendeley Data](../../plugins/finder-for-mendeley-data/README.md) |
 | University repositories | Finding the public repository of a university | [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md) |
 | 187 R1 universities | DataCite records by university affiliation, across all campuses or a selection (hosted server, Claude package) | [Finder for R1 Universities](../../plugins/r1-universities/README.md) |
-| One R1 university | DataCite records for a single campus, with one Claude plugin per university | [R1 campus Finders](../../plugins/r1-campuses/README.md) |
-| 22 R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex or DataCite (local, Claude packages) | [R1 repository Finders](../../plugins/r1-repositories/README.md) |
+| One R1 university | DataCite records for a single campus, with one Claude plugin per university | [R1 Campus Finders](../../plugins/r1-campuses/README.md) |
+| 22 R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex or DataCite (local, Claude packages) | [R1 Repository Finders](../../plugins/r1-repositories/README.md) |
 | 7 R1 repositories, direct | Records asked from the university's own repository or library catalog, such as ScholarWorks@UMBC (local, Claude packages) | [Direct R1 Finders](../../plugins/r1-direct/README.md) |
 
 Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these plugins edits a source repository.
@@ -36,7 +36,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
-| Claude Code | Add the same source marketplace and install a plugin by name, as shown below. Checked in Claude Code 2.1.356 on 2026-12-22: all ten plugins install, and the seven Finders and OSF Open connect. Live provider lookups and the hosted Study Ledger connection were not checked in that run. |
+| Claude Code | Add the same source marketplace and install a plugin by its package ID, as shown below. Checked in Claude Code 2.1.356 on 2026-12-22: all ten plugins install, and the seven Finders and OSF Open connect. Live provider lookups and the hosted Study Ledger connection were not checked in that run. |
 | Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The Finders and the OSF Open server require Python 3.12 or newer and use only its standard library. |
 
 Example for Codex:
@@ -53,7 +53,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-zenodo@osf-open-plugins
 ```
 
-Replace the name to install another plugin: `osf-open`, `study-ledger`, `study-ledger-review`, `finder-for-harvard-dataverse`, `finder-for-figshare`, `finder-for-dryad`, `finder-for-pangaea`, `finder-for-mendeley-data` or `finder-for-university-repositories`.
+To install another plugin, choose its title in the table above and follow the installation instructions in its guide. Copy the exact package ID from the [Codex catalog](../../.agents/plugins/marketplace.json) or [Claude catalog](../../.claude-plugin/marketplace.json).
 
 For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 344 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`.
 

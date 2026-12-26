@@ -25,9 +25,13 @@ class ClaudePorts(TestCase):
         names = [p["name"] for p in market]
         self.assertEqual(len(names), len(set(names)))
         guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
+        titles = json.loads((ROOT / "plugin-index/titles.json").read_text(encoding="utf-8"))
+        for item in claude_ports.load():
+            self.assertEqual(item["title"], titles[item["name"]])
         for entry in claude_ports.catalog_entries():
             self.assertIn(entry, market)
-            self.assertIn(f"[`{entry['name']}`]", guide)
+            target = entry["source"].replace("./", "../../", 1)
+            self.assertEqual(guide.count(f"[{titles[entry['name']]}]({target}/README.md)"), 1)
             self.assertIn(entry["description"], guide)
 
     def test_packages(self):
