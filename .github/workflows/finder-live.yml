@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
+      # Fail closed until all clients use the same verified atomic admission broker.
+      # A workflow input, elapsed cooldown or an isolated runner is not a claim.
+      - name: Require complete shared admission before any QA dispatch
+        shell: bash
+        run: |
+          echo "Deferred: complete shared dispatch accounting, holds, claims and provider permission are unverified."
+          exit 1
       - name: Check out this public commit without credentials
         shell: bash
         run: |
