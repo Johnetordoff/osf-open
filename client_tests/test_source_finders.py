@@ -310,6 +310,33 @@ class Limits(Case):
             call("monell_cite", id="42773557")
 
 
+class PastedLinks(unittest.TestCase):
+    """People paste the address of the page that they are reading."""
+    PAGES = {
+        "mendeley-data": {"https://data.mendeley.com/datasets/by74pydg42/1": "10.17632/by74pydg42.1",
+                          "https://data.mendeley.com/datasets/by74pydg42": "10.17632/by74pydg42"},
+        "pangaea": {"https://doi.pangaea.de/10.1594/PANGAEA.865017": "10.1594/PANGAEA.865017"},
+        "dryad": {"https://datadryad.org/dataset/doi:10.5061/dryad.j1fd7": "10.5061/dryad.j1fd7",
+                  "https://datadryad.org/stash/dataset/doi:10.5061/dryad.j1fd7": "10.5061/dryad.j1fd7",
+                  "https://datadryad.org/dataset/doi%3A10.5061%2Fdryad.j1fd7": "10.5061/dryad.j1fd7"}}
+
+    def test_a_page_address_gives_the_record_id(self):
+        for slug, pages in self.PAGES.items():
+            normalize = load(slug).PROVIDER["normalize"]
+            for page, rid in pages.items():
+                with self.subTest(page):
+                    self.assertEqual(normalize(page), rid)
+                    self.assertEqual(normalize("https://doi.org/" + rid), rid)
+                for other in (page.replace("https://", "https://example.org/"), page + "/../x", page + "?token=1"):
+                    with self.subTest(other), self.assertRaises(Exception):
+                        normalize(other)
+        zenodo = load("zenodo")
+        for page in ("https://zenodo.org/records/10916799", "https://zenodo.org/record/10916799",
+                     "https://zenodo.org/doi/10.5281/zenodo.10916799", "https://doi.org/10.5281/zenodo.10916799"):
+            with self.subTest(page):
+                self.assertEqual(zenodo.record_id(page), "10916799")
+
+
 class InternetArchive(Case):
     DATA = b"example data"
     SHA = hashlib.sha256(DATA).hexdigest()
