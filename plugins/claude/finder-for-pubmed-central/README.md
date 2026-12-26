@@ -15,7 +15,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Use Finder for PubMed Central to search for “FAIR guiding principles”. Check the first result and cite it.
 
-> Check PMC4792175 in PubMed Central and cite it.
+> Check PMC5086170 in PubMed Central and cite it.
 
 > Find three PubMed Central records about “FAIR guiding principles” and list their authors and links.
 
