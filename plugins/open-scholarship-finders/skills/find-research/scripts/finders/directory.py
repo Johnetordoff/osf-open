@@ -18,7 +18,6 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-import zlib
 from pathlib import Path
 
 WS = "\t\n\x0b\x0c\r \xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
@@ -909,7 +908,7 @@ def fold(s):
 
 # --- Tools ---------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
-META = {'name': 'finder-for-university-repositories', 'version': '0.1.1', 'extensions': {'com.openai': {'interface': {'displayName': 'Finder for University Repositories'}}}}
+META = {'name': 'finder-for-university-repositories', 'version': '0.1.2', 'extensions': {'com.openai': {'interface': {'displayName': 'Finder for University Repositories'}}}}
 ROWS = [dict(zip(('id', 'name', 'institution', 'country', 'url', 'aliases', 'registries', 'scope', 'route', 'slug'), row)) for part in sorted((HERE.parents[1] / "data").glob("repositories-*.json"))
         for row in json.loads(part.read_text(encoding="utf-8"))]
 for row in ROWS:
@@ -924,7 +923,7 @@ DIRECTORY_QUERY = {"type": "string", "minLength": 1, "maxLength": 300,
                    "description": "Public repository or institution name, bare hostname, source ID or local Finder name. "
                                   "Omit schemes, paths and private information."}
 HOSTNAME = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", I)
-LIMIT = {"type": "integer", "minimum": 1, "maximum": 10, "default": 3}
+LIMIT = {"type": "integer", "minimum": 1, "maximum": 10, "default": 3, "description": "Number of results."}
 SCOPE = {"source": {"type": "string", "minLength": 1, "maxLength": 200,
                     "description": "Exact source ID returned by find_repositories."}} if DIRECTORY else {}
 # Explicit Google-only mode for individual profiles; preserve canonical MCP names elsewhere.
@@ -947,15 +946,18 @@ def tool(name, title, description, properties, required, remote=True):
 TOOLS = ([tool("find_repositories", "Find a repository",
                "Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. "
                "Check institution, country and coverage before choosing.",
-               {"query": DIRECTORY_QUERY, "country": {"type": "string", "pattern": "^[a-zA-Z]{2}$"},
-                "page": {"type": "integer", "minimum": 1, "maximum": 5000, "default": 1}}, ["query"], False)]
+               {"query": DIRECTORY_QUERY,
+                "country": {"type": "string", "pattern": "^[a-zA-Z]{2}$", "description": "Two-letter country code, such as US."},
+                "page": {"type": "integer", "minimum": 1, "maximum": 5000, "default": 1,
+                         "description": "Page number. Each page lists up to ten repositories."}}, ["query"], False)]
          if DIRECTORY else []) + [
     tool(PREFIX + "_search", "Search a repository",
          "Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
          dict(SCOPE, query=QUERY, limit=LIMIT), [*SCOPE, "query"]),
     tool(PREFIX + "_record", "Check a repository record",
          "Check one exact ID from a search against the same repository. Cite the returned record link.",
-         dict(SCOPE, id={"type": "string", "minLength": 1, "maxLength": 240}), [*SCOPE, "id"]),
+         dict(SCOPE, id={"type": "string", "minLength": 1, "maxLength": 240,
+                         "description": "The exact record ID that a search returned."}), [*SCOPE, "id"]),
 ]
 FAILURE = {
     "invalid": "Check the tool schema and source ID. Supply public keywords or the exact returned record ID.",

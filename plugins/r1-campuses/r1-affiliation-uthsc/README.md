@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25198793 and cite it if it lists The University of Tennessee Health Science Center.
 
-> Find a dataset by The University of Tennessee Health Science Center authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25198793 into Spanish. Keep the original beside it.
 
 ## Tools
 

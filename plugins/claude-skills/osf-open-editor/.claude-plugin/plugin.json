@@ -1,6 +1,6 @@
 {
   "name": "osf-open-editor",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Preview, apply and undo edits to a local copy of OSF project, registration or preprint metadata before you make them on OSF. Never changes OSF itself.",
   "author": {
     "name": "John Tordoff"
@@ -8,12 +8,16 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/osf-open-editor",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/osf-open-editor",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "OSF",
     "metadata",
     "editing",
     "draft preview"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "OSF Open Editor"
 }

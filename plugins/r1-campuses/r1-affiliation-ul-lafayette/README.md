@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17632/5ym6hsrbn4.1 and cite it if it lists University of Louisiana at Lafayette.
 
-> Find a dataset by University of Louisiana at Lafayette authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17632/5ym6hsrbn4.1 into Spanish. Keep the original beside it.
 
 ## Tools
 

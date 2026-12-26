@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.14305/gsdmsa.21680 and cite it if it lists Syracuse University.
 
-> Find a dataset by Syracuse University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.14305/gsdmsa.21680 into Spanish. Keep the original beside it.
 
 ## Tools
 

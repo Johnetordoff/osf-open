@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.82901/nemar.nm001047 and cite it if it lists New York University.
 
-> Find a dataset by New York University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.82901/nemar.nm001047 into Spanish. Keep the original beside it.
 
 ## Tools
 

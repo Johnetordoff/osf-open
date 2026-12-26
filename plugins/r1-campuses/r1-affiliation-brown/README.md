@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25438101 and cite it if it lists Brown University.
 
-> Find a dataset by Brown University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25438101 into Spanish. Keep the original beside it.
 
 ## Tools
 

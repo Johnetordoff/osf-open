@@ -9,9 +9,9 @@ Use the bundled local directory to resolve 202 surveyed court/source scopes. Rea
 
 Run from this skill directory using Python 3.10+.
 
-- `python3 scripts/court_finder.py search "Pennsylvania"` (use a place, court name or court code)
+- `python3 scripts/court_finder.py search "Pennsylvania"` (use a place, a court name, a court code or a short name such as EDNY, N.D. Cal., 9th Cir. or Bankr. D. Del.)
 - `python3 scripts/court_finder.py lookup "govinfo:paed"` (use the exact ID a search returned)
-- `python3 scripts/court_finder.py route "govinfo:paed"` (the source, access note and evidence for one entry)
+- `python3 scripts/court_finder.py route "govinfo:paed"` (the official source, the court's own site, the access rules and the next step)
 - `python3 scripts/court_finder.py --language es search "Pennsylvania"` (notices in ar, zh, en, fr, ru or es. Names stay in English)
 - For a GovInfo court whose entry says `listed`, with an RSS file the user saved: `python3 scripts/court_finder.py import-feed "govinfo:meb" /path/to/feed.xml`. Add `--id` with an opinion ID to pick one. It reads the local file only, and the result is an unverified snapshot.
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25400840 and cite it if it lists The University of Texas at El Paso.
 
-> Find a dataset by The University of Texas at El Paso authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25400840 into Spanish. Keep the original beside it.
 
 ## Tools
 

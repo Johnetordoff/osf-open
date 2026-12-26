@@ -33,7 +33,7 @@
     {
       "id": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/osf-open",
       "sourceKind": "local",
       "scope": "other",
@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "sourcePath": "plugins/open-scholarship-finders",
       "sourceKind": "local",
       "scope": "finder",
@@ -129,11 +129,11 @@
       },
       "code": {
         "files": 68,
-        "loc": 14267,
+        "loc": 14384,
         "uniqueFiles": 18,
-        "uniqueLoc": 4801,
+        "uniqueLoc": 4805,
         "sharedFiles": 50,
-        "sharedLoc": 9466,
+        "sharedLoc": 9579,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -326,7 +326,7 @@
     {
       "id": "osf-open/finder-for-harvard-dataverse",
       "name": "finder-for-harvard-dataverse",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-harvard-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -354,11 +354,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 1664,
+        "loc": 1673,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 1664,
+        "sharedLoc": 1673,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -406,7 +406,7 @@
     {
       "id": "osf-open/finder-for-figshare",
       "name": "finder-for-figshare",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-figshare",
       "sourceKind": "local",
       "scope": "finder",
@@ -434,11 +434,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 1697,
+        "loc": 1706,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 1697,
+        "sharedLoc": 1706,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -486,7 +486,7 @@
     {
       "id": "osf-open/finder-for-dryad",
       "name": "finder-for-dryad",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-dryad",
       "sourceKind": "local",
       "scope": "finder",
@@ -514,11 +514,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 1644,
+        "loc": 1654,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 1644,
+        "sharedLoc": 1654,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -567,7 +567,7 @@
     {
       "id": "osf-open/finder-for-zenodo",
       "name": "finder-for-zenodo",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-zenodo",
       "sourceKind": "local",
       "scope": "finder",
@@ -595,11 +595,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 2487,
+        "loc": 2498,
         "uniqueFiles": 1,
-        "uniqueLoc": 713,
+        "uniqueLoc": 715,
         "sharedFiles": 3,
-        "sharedLoc": 1774,
+        "sharedLoc": 1783,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -647,7 +647,7 @@
     {
       "id": "osf-open/finder-for-pangaea",
       "name": "finder-for-pangaea",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-pangaea",
       "sourceKind": "local",
       "scope": "finder",
@@ -675,11 +675,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 1572,
+        "loc": 1582,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 1572,
+        "sharedLoc": 1582,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -727,7 +727,7 @@
     {
       "id": "osf-open/finder-for-mendeley-data",
       "name": "finder-for-mendeley-data",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "sourcePath": "plugins/finder-for-mendeley-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -755,11 +755,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 1573,
+        "loc": 1583,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 1573,
+        "sharedLoc": 1583,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -807,7 +807,7 @@
     {
       "id": "osf-open/finder-for-university-repositories",
       "name": "finder-for-university-repositories",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/finder-for-university-repositories",
       "sourceKind": "local",
       "scope": "finder",
@@ -818,7 +818,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-university-repositories"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -832,11 +835,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -885,7 +888,7 @@
     {
       "id": "osf-open/finder-for-r1-universities",
       "name": "finder-for-r1-universities",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sourcePath": "plugins/r1-universities",
       "sourceKind": "local",
       "scope": "finder",
@@ -958,7 +961,7 @@
     {
       "id": "osf-open/finder-for-caltechdata",
       "name": "finder-for-caltechdata",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-caltechdata",
       "sourceKind": "local",
       "scope": "finder",
@@ -969,7 +972,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-caltechdata"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -983,11 +989,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1033,7 +1039,7 @@
     {
       "id": "osf-open/finder-for-carnegie-mellon-kilthub",
       "name": "finder-for-carnegie-mellon-kilthub",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-carnegie-mellon-kilthub",
       "sourceKind": "local",
       "scope": "finder",
@@ -1044,7 +1050,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-carnegie-mellon-kilthub"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1063,11 +1072,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1113,7 +1122,7 @@
     {
       "id": "osf-open/finder-for-columbia-academic-commons",
       "name": "finder-for-columbia-academic-commons",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-columbia-academic-commons",
       "sourceKind": "local",
       "scope": "finder",
@@ -1124,7 +1133,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-columbia-academic-commons"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1138,11 +1150,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1188,7 +1200,7 @@
     {
       "id": "osf-open/finder-for-drexel-research-discovery",
       "name": "finder-for-drexel-research-discovery",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-drexel-research-discovery",
       "sourceKind": "local",
       "scope": "finder",
@@ -1199,7 +1211,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-drexel-research-discovery"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1218,11 +1233,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1268,7 +1283,7 @@
     {
       "id": "osf-open/finder-for-ecu-scholarship",
       "name": "finder-for-ecu-scholarship",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-ecu-scholarship",
       "sourceKind": "local",
       "scope": "finder",
@@ -1279,7 +1294,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ecu-scholarship"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1293,11 +1311,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1343,7 +1361,7 @@
     {
       "id": "osf-open/finder-for-harvard-dash",
       "name": "finder-for-harvard-dash",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-harvard-dash",
       "sourceKind": "local",
       "scope": "finder",
@@ -1354,7 +1372,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-harvard-dash"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1368,11 +1389,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1418,7 +1439,7 @@
     {
       "id": "osf-open/finder-for-johns-hopkins-research-data",
       "name": "finder-for-johns-hopkins-research-data",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-johns-hopkins-research-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -1429,7 +1450,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-johns-hopkins-research-data"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1448,11 +1472,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1498,7 +1522,7 @@
     {
       "id": "osf-open/finder-for-lehigh-preserve",
       "name": "finder-for-lehigh-preserve",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-lehigh-preserve",
       "sourceKind": "local",
       "scope": "finder",
@@ -1509,7 +1533,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-lehigh-preserve"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1528,11 +1555,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1578,7 +1605,7 @@
     {
       "id": "osf-open/finder-for-mit-dspace",
       "name": "finder-for-mit-dspace",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-mit-dspace",
       "sourceKind": "local",
       "scope": "finder",
@@ -1589,7 +1616,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-mit-dspace"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1603,11 +1633,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1653,7 +1683,7 @@
     {
       "id": "osf-open/finder-for-montana-state-scholarworks",
       "name": "finder-for-montana-state-scholarworks",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-montana-state-scholarworks",
       "sourceKind": "local",
       "scope": "finder",
@@ -1664,7 +1694,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-montana-state-scholarworks"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1683,11 +1716,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1733,7 +1766,7 @@
     {
       "id": "osf-open/finder-for-ncsu-repository",
       "name": "finder-for-ncsu-repository",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-ncsu-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -1744,7 +1777,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ncsu-repository"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1758,11 +1794,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1808,7 +1844,7 @@
     {
       "id": "osf-open/finder-for-northeastern-drs",
       "name": "finder-for-northeastern-drs",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-northeastern-drs",
       "sourceKind": "local",
       "scope": "finder",
@@ -1819,7 +1855,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-northeastern-drs"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1838,11 +1877,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1888,7 +1927,7 @@
     {
       "id": "osf-open/finder-for-nyu-ultraviolet",
       "name": "finder-for-nyu-ultraviolet",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-nyu-ultraviolet",
       "sourceKind": "local",
       "scope": "finder",
@@ -1899,7 +1938,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-nyu-ultraviolet"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1913,11 +1955,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -1963,7 +2005,7 @@
     {
       "id": "osf-open/finder-for-penn-scholarlycommons",
       "name": "finder-for-penn-scholarlycommons",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-penn-scholarlycommons",
       "sourceKind": "local",
       "scope": "finder",
@@ -1974,7 +2016,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-penn-scholarlycommons"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -1988,11 +2033,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2038,7 +2083,7 @@
     {
       "id": "osf-open/finder-for-penn-state-scholarsphere",
       "name": "finder-for-penn-state-scholarsphere",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-penn-state-scholarsphere",
       "sourceKind": "local",
       "scope": "finder",
@@ -2049,7 +2094,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-penn-state-scholarsphere"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2063,11 +2111,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2113,7 +2161,7 @@
     {
       "id": "osf-open/finder-for-princeton-data-commons",
       "name": "finder-for-princeton-data-commons",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-princeton-data-commons",
       "sourceKind": "local",
       "scope": "finder",
@@ -2124,7 +2172,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-princeton-data-commons"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2143,11 +2194,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2193,7 +2244,7 @@
     {
       "id": "osf-open/finder-for-stanford-digital-repository",
       "name": "finder-for-stanford-digital-repository",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-stanford-digital-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -2204,7 +2255,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-stanford-digital-repository"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2218,11 +2272,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2268,7 +2322,7 @@
     {
       "id": "osf-open/finder-for-tamu-oaktrust",
       "name": "finder-for-tamu-oaktrust",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-tamu-oaktrust",
       "sourceKind": "local",
       "scope": "finder",
@@ -2279,7 +2333,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-tamu-oaktrust"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2293,11 +2350,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2343,7 +2400,7 @@
     {
       "id": "osf-open/finder-for-temple-scholarshare",
       "name": "finder-for-temple-scholarshare",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-temple-scholarshare",
       "sourceKind": "local",
       "scope": "finder",
@@ -2354,7 +2411,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-temple-scholarshare"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2368,11 +2428,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2418,7 +2478,7 @@
     {
       "id": "osf-open/finder-for-ttu-thinktech",
       "name": "finder-for-ttu-thinktech",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-ttu-thinktech",
       "sourceKind": "local",
       "scope": "finder",
@@ -2429,7 +2489,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ttu-thinktech"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2443,11 +2506,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2493,7 +2556,7 @@
     {
       "id": "osf-open/finder-for-umaine-digitalcommons",
       "name": "finder-for-umaine-digitalcommons",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-umaine-digitalcommons",
       "sourceKind": "local",
       "scope": "finder",
@@ -2504,7 +2567,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-umaine-digitalcommons"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2518,11 +2584,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2568,7 +2634,7 @@
     {
       "id": "osf-open/finder-for-uva-libradata",
       "name": "finder-for-uva-libradata",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-repositories/finder-for-uva-libradata",
       "sourceKind": "local",
       "scope": "finder",
@@ -2579,7 +2645,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-uva-libradata"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -2593,11 +2662,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -2643,7 +2712,7 @@
     {
       "id": "osf-open/finder-for-r1-baylor-medicine",
       "name": "finder-for-r1-baylor-medicine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-baylor-medicine",
       "sourceKind": "local",
       "scope": "finder",
@@ -2721,7 +2790,7 @@
     {
       "id": "osf-open/finder-for-r1-baylor-university",
       "name": "finder-for-r1-baylor-university",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-baylor-university",
       "sourceKind": "local",
       "scope": "finder",
@@ -2799,7 +2868,7 @@
     {
       "id": "osf-open/finder-for-r1-boston-college",
       "name": "finder-for-r1-boston-college",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-boston-college",
       "sourceKind": "local",
       "scope": "finder",
@@ -2877,7 +2946,7 @@
     {
       "id": "osf-open/finder-for-r1-carnegie-mellon",
       "name": "finder-for-r1-carnegie-mellon",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-carnegie-mellon",
       "sourceKind": "local",
       "scope": "finder",
@@ -2955,7 +3024,7 @@
     {
       "id": "osf-open/finder-for-r1-cornell",
       "name": "finder-for-r1-cornell",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-cornell",
       "sourceKind": "local",
       "scope": "finder",
@@ -3028,7 +3097,7 @@
     {
       "id": "osf-open/finder-for-r1-drexel",
       "name": "finder-for-r1-drexel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-drexel",
       "sourceKind": "local",
       "scope": "finder",
@@ -3106,7 +3175,7 @@
     {
       "id": "osf-open/finder-for-r1-east-carolina",
       "name": "finder-for-r1-east-carolina",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-east-carolina",
       "sourceKind": "local",
       "scope": "finder",
@@ -3184,7 +3253,7 @@
     {
       "id": "osf-open/finder-for-r1-emory",
       "name": "finder-for-r1-emory",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-emory",
       "sourceKind": "local",
       "scope": "finder",
@@ -3257,7 +3326,7 @@
     {
       "id": "osf-open/finder-for-r1-florida-state",
       "name": "finder-for-r1-florida-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-florida-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -3330,7 +3399,7 @@
     {
       "id": "osf-open/finder-for-r1-george-washington",
       "name": "finder-for-r1-george-washington",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-george-washington",
       "sourceKind": "local",
       "scope": "finder",
@@ -3403,7 +3472,7 @@
     {
       "id": "osf-open/finder-for-r1-georgetown",
       "name": "finder-for-r1-georgetown",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-georgetown",
       "sourceKind": "local",
       "scope": "finder",
@@ -3476,7 +3545,7 @@
     {
       "id": "osf-open/finder-for-r1-iu-indianapolis",
       "name": "finder-for-r1-iu-indianapolis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-iu-indianapolis",
       "sourceKind": "local",
       "scope": "finder",
@@ -3549,7 +3618,7 @@
     {
       "id": "osf-open/finder-for-r1-johns-hopkins",
       "name": "finder-for-r1-johns-hopkins",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-johns-hopkins",
       "sourceKind": "local",
       "scope": "finder",
@@ -3627,7 +3696,7 @@
     {
       "id": "osf-open/finder-for-r1-kent-state",
       "name": "finder-for-r1-kent-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-kent-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -3700,7 +3769,7 @@
     {
       "id": "osf-open/finder-for-r1-lehigh",
       "name": "finder-for-r1-lehigh",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-lehigh",
       "sourceKind": "local",
       "scope": "finder",
@@ -3778,7 +3847,7 @@
     {
       "id": "osf-open/finder-for-r1-missouri-s-and-t",
       "name": "finder-for-r1-missouri-s-and-t",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-missouri-s-and-t",
       "sourceKind": "local",
       "scope": "finder",
@@ -3851,7 +3920,7 @@
     {
       "id": "osf-open/finder-for-r1-mizzou",
       "name": "finder-for-r1-mizzou",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-mizzou",
       "sourceKind": "local",
       "scope": "finder",
@@ -3924,7 +3993,7 @@
     {
       "id": "osf-open/finder-for-r1-montana-state",
       "name": "finder-for-r1-montana-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-montana-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -4002,7 +4071,7 @@
     {
       "id": "osf-open/finder-for-r1-nc-state",
       "name": "finder-for-r1-nc-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-nc-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -4080,7 +4149,7 @@
     {
       "id": "osf-open/finder-for-r1-northeastern",
       "name": "finder-for-r1-northeastern",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-northeastern",
       "sourceKind": "local",
       "scope": "finder",
@@ -4158,7 +4227,7 @@
     {
       "id": "osf-open/finder-for-r1-ohio-state",
       "name": "finder-for-r1-ohio-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-ohio-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -4231,7 +4300,7 @@
     {
       "id": "osf-open/finder-for-r1-penn-state",
       "name": "finder-for-r1-penn-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-penn-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -4304,7 +4373,7 @@
     {
       "id": "osf-open/finder-for-r1-princeton",
       "name": "finder-for-r1-princeton",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-princeton",
       "sourceKind": "local",
       "scope": "finder",
@@ -4382,7 +4451,7 @@
     {
       "id": "osf-open/finder-for-r1-rutgers",
       "name": "finder-for-r1-rutgers",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-rutgers",
       "sourceKind": "local",
       "scope": "finder",
@@ -4460,7 +4529,7 @@
     {
       "id": "osf-open/finder-for-r1-texas-a-and-m",
       "name": "finder-for-r1-texas-a-and-m",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-texas-a-and-m",
       "sourceKind": "local",
       "scope": "finder",
@@ -4533,7 +4602,7 @@
     {
       "id": "osf-open/finder-for-r1-texas-tech",
       "name": "finder-for-r1-texas-tech",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-texas-tech",
       "sourceKind": "local",
       "scope": "finder",
@@ -4611,7 +4680,7 @@
     {
       "id": "osf-open/finder-for-r1-tufts",
       "name": "finder-for-r1-tufts",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-tufts",
       "sourceKind": "local",
       "scope": "finder",
@@ -4684,7 +4753,7 @@
     {
       "id": "osf-open/finder-for-r1-tulane",
       "name": "finder-for-r1-tulane",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-tulane",
       "sourceKind": "local",
       "scope": "finder",
@@ -4762,7 +4831,7 @@
     {
       "id": "osf-open/finder-for-r1-u-florida",
       "name": "finder-for-r1-u-florida",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-florida",
       "sourceKind": "local",
       "scope": "finder",
@@ -4835,7 +4904,7 @@
     {
       "id": "osf-open/finder-for-r1-u-georgia",
       "name": "finder-for-r1-u-georgia",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-georgia",
       "sourceKind": "local",
       "scope": "finder",
@@ -4908,7 +4977,7 @@
     {
       "id": "osf-open/finder-for-r1-u-houston",
       "name": "finder-for-r1-u-houston",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-houston",
       "sourceKind": "local",
       "scope": "finder",
@@ -4986,7 +5055,7 @@
     {
       "id": "osf-open/finder-for-r1-u-maine",
       "name": "finder-for-r1-u-maine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-maine",
       "sourceKind": "local",
       "scope": "finder",
@@ -5064,7 +5133,7 @@
     {
       "id": "osf-open/finder-for-r1-u-michigan",
       "name": "finder-for-r1-u-michigan",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-michigan",
       "sourceKind": "local",
       "scope": "finder",
@@ -5137,7 +5206,7 @@
     {
       "id": "osf-open/finder-for-r1-u-minnesota",
       "name": "finder-for-r1-u-minnesota",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-minnesota",
       "sourceKind": "local",
       "scope": "finder",
@@ -5210,7 +5279,7 @@
     {
       "id": "osf-open/finder-for-r1-u-north-dakota",
       "name": "finder-for-r1-u-north-dakota",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-north-dakota",
       "sourceKind": "local",
       "scope": "finder",
@@ -5283,7 +5352,7 @@
     {
       "id": "osf-open/finder-for-r1-u-oklahoma",
       "name": "finder-for-r1-u-oklahoma",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-oklahoma",
       "sourceKind": "local",
       "scope": "finder",
@@ -5356,7 +5425,7 @@
     {
       "id": "osf-open/finder-for-r1-u-rhode-island",
       "name": "finder-for-r1-u-rhode-island",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-rhode-island",
       "sourceKind": "local",
       "scope": "finder",
@@ -5429,7 +5498,7 @@
     {
       "id": "osf-open/finder-for-r1-u-south-florida",
       "name": "finder-for-r1-u-south-florida",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-south-florida",
       "sourceKind": "local",
       "scope": "finder",
@@ -5502,7 +5571,7 @@
     {
       "id": "osf-open/finder-for-r1-u-virginia",
       "name": "finder-for-r1-u-virginia",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-u-virginia",
       "sourceKind": "local",
       "scope": "finder",
@@ -5580,7 +5649,7 @@
     {
       "id": "osf-open/finder-for-r1-uc-berkeley",
       "name": "finder-for-r1-uc-berkeley",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-uc-berkeley",
       "sourceKind": "local",
       "scope": "finder",
@@ -5658,7 +5727,7 @@
     {
       "id": "osf-open/finder-for-r1-uc-san-francisco",
       "name": "finder-for-r1-uc-san-francisco",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-uc-san-francisco",
       "sourceKind": "local",
       "scope": "finder",
@@ -5736,7 +5805,7 @@
     {
       "id": "osf-open/finder-for-r1-uc-santa-barbara",
       "name": "finder-for-r1-uc-santa-barbara",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-uc-santa-barbara",
       "sourceKind": "local",
       "scope": "finder",
@@ -5814,7 +5883,7 @@
     {
       "id": "osf-open/finder-for-r1-uc-santa-cruz",
       "name": "finder-for-r1-uc-santa-cruz",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-uc-santa-cruz",
       "sourceKind": "local",
       "scope": "finder",
@@ -5892,7 +5961,7 @@
     {
       "id": "osf-open/finder-for-r1-umass-lowell",
       "name": "finder-for-r1-umass-lowell",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-umass-lowell",
       "sourceKind": "local",
       "scope": "finder",
@@ -5970,7 +6039,7 @@
     {
       "id": "osf-open/finder-for-r1-umbc",
       "name": "finder-for-r1-umbc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-umbc",
       "sourceKind": "local",
       "scope": "finder",
@@ -6043,7 +6112,7 @@
     {
       "id": "osf-open/finder-for-r1-umkc",
       "name": "finder-for-r1-umkc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-umkc",
       "sourceKind": "local",
       "scope": "finder",
@@ -6116,7 +6185,7 @@
     {
       "id": "osf-open/finder-for-r1-university-at-buffalo",
       "name": "finder-for-r1-university-at-buffalo",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-university-at-buffalo",
       "sourceKind": "local",
       "scope": "finder",
@@ -6189,7 +6258,7 @@
     {
       "id": "osf-open/finder-for-r1-unmc",
       "name": "finder-for-r1-unmc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-unmc",
       "sourceKind": "local",
       "scope": "finder",
@@ -6262,7 +6331,7 @@
     {
       "id": "osf-open/finder-for-r1-upenn",
       "name": "finder-for-r1-upenn",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-upenn",
       "sourceKind": "local",
       "scope": "finder",
@@ -6335,7 +6404,7 @@
     {
       "id": "osf-open/finder-for-r1-ut-dallas",
       "name": "finder-for-r1-ut-dallas",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-ut-dallas",
       "sourceKind": "local",
       "scope": "finder",
@@ -6413,7 +6482,7 @@
     {
       "id": "osf-open/finder-for-r1-ut-health-san-antonio",
       "name": "finder-for-r1-ut-health-san-antonio",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-ut-health-san-antonio",
       "sourceKind": "local",
       "scope": "finder",
@@ -6491,7 +6560,7 @@
     {
       "id": "osf-open/finder-for-r1-ut-san-antonio",
       "name": "finder-for-r1-ut-san-antonio",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-ut-san-antonio",
       "sourceKind": "local",
       "scope": "finder",
@@ -6569,7 +6638,7 @@
     {
       "id": "osf-open/finder-for-r1-ut-southwestern",
       "name": "finder-for-r1-ut-southwestern",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-ut-southwestern",
       "sourceKind": "local",
       "scope": "finder",
@@ -6647,7 +6716,7 @@
     {
       "id": "osf-open/finder-for-r1-uthealth-houston",
       "name": "finder-for-r1-uthealth-houston",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-uthealth-houston",
       "sourceKind": "local",
       "scope": "finder",
@@ -6725,7 +6794,7 @@
     {
       "id": "osf-open/finder-for-r1-washu-st-louis",
       "name": "finder-for-r1-washu-st-louis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-washu-st-louis",
       "sourceKind": "local",
       "scope": "finder",
@@ -6798,7 +6867,7 @@
     {
       "id": "osf-open/finder-for-r1-wayne-state",
       "name": "finder-for-r1-wayne-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-wayne-state",
       "sourceKind": "local",
       "scope": "finder",
@@ -6871,7 +6940,7 @@
     {
       "id": "osf-open/finder-for-r1-weill-cornell",
       "name": "finder-for-r1-weill-cornell",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/finder-for-r1-weill-cornell",
       "sourceKind": "local",
       "scope": "finder",
@@ -6949,7 +7018,7 @@
     {
       "id": "osf-open/r1-affiliation-american-u",
       "name": "r1-affiliation-american-u",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-american-u",
       "sourceKind": "local",
       "scope": "other",
@@ -7022,7 +7091,7 @@
     {
       "id": "osf-open/r1-affiliation-arizona-state",
       "name": "r1-affiliation-arizona-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-arizona-state",
       "sourceKind": "local",
       "scope": "other",
@@ -7095,7 +7164,7 @@
     {
       "id": "osf-open/r1-affiliation-auburn",
       "name": "r1-affiliation-auburn",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-auburn",
       "sourceKind": "local",
       "scope": "other",
@@ -7168,7 +7237,7 @@
     {
       "id": "osf-open/r1-affiliation-binghamton",
       "name": "r1-affiliation-binghamton",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-binghamton",
       "sourceKind": "local",
       "scope": "other",
@@ -7241,7 +7310,7 @@
     {
       "id": "osf-open/r1-affiliation-boston-u",
       "name": "r1-affiliation-boston-u",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-boston-u",
       "sourceKind": "local",
       "scope": "other",
@@ -7314,7 +7383,7 @@
     {
       "id": "osf-open/r1-affiliation-brandeis",
       "name": "r1-affiliation-brandeis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-brandeis",
       "sourceKind": "local",
       "scope": "other",
@@ -7387,7 +7456,7 @@
     {
       "id": "osf-open/r1-affiliation-brown",
       "name": "r1-affiliation-brown",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-brown",
       "sourceKind": "local",
       "scope": "other",
@@ -7460,7 +7529,7 @@
     {
       "id": "osf-open/r1-affiliation-byu",
       "name": "r1-affiliation-byu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-byu",
       "sourceKind": "local",
       "scope": "other",
@@ -7533,7 +7602,7 @@
     {
       "id": "osf-open/r1-affiliation-caltech",
       "name": "r1-affiliation-caltech",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-caltech",
       "sourceKind": "local",
       "scope": "other",
@@ -7606,7 +7675,7 @@
     {
       "id": "osf-open/r1-affiliation-case-western",
       "name": "r1-affiliation-case-western",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-case-western",
       "sourceKind": "local",
       "scope": "other",
@@ -7679,7 +7748,7 @@
     {
       "id": "osf-open/r1-affiliation-catholic-u",
       "name": "r1-affiliation-catholic-u",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-catholic-u",
       "sourceKind": "local",
       "scope": "other",
@@ -7752,7 +7821,7 @@
     {
       "id": "osf-open/r1-affiliation-clemson",
       "name": "r1-affiliation-clemson",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-clemson",
       "sourceKind": "local",
       "scope": "other",
@@ -7825,7 +7894,7 @@
     {
       "id": "osf-open/r1-affiliation-colorado-mines",
       "name": "r1-affiliation-colorado-mines",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-colorado-mines",
       "sourceKind": "local",
       "scope": "other",
@@ -7898,7 +7967,7 @@
     {
       "id": "osf-open/r1-affiliation-colorado-state",
       "name": "r1-affiliation-colorado-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-colorado-state",
       "sourceKind": "local",
       "scope": "other",
@@ -7971,7 +8040,7 @@
     {
       "id": "osf-open/r1-affiliation-columbia",
       "name": "r1-affiliation-columbia",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-columbia",
       "sourceKind": "local",
       "scope": "other",
@@ -8044,7 +8113,7 @@
     {
       "id": "osf-open/r1-affiliation-cu-boulder",
       "name": "r1-affiliation-cu-boulder",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-cu-boulder",
       "sourceKind": "local",
       "scope": "other",
@@ -8117,7 +8186,7 @@
     {
       "id": "osf-open/r1-affiliation-cu-denver-amc",
       "name": "r1-affiliation-cu-denver-amc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-cu-denver-amc",
       "sourceKind": "local",
       "scope": "other",
@@ -8190,7 +8259,7 @@
     {
       "id": "osf-open/r1-affiliation-cuny-gc",
       "name": "r1-affiliation-cuny-gc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-cuny-gc",
       "sourceKind": "local",
       "scope": "other",
@@ -8263,7 +8332,7 @@
     {
       "id": "osf-open/r1-affiliation-dartmouth",
       "name": "r1-affiliation-dartmouth",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-dartmouth",
       "sourceKind": "local",
       "scope": "other",
@@ -8336,7 +8405,7 @@
     {
       "id": "osf-open/r1-affiliation-duke",
       "name": "r1-affiliation-duke",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-duke",
       "sourceKind": "local",
       "scope": "other",
@@ -8409,7 +8478,7 @@
     {
       "id": "osf-open/r1-affiliation-fau",
       "name": "r1-affiliation-fau",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-fau",
       "sourceKind": "local",
       "scope": "other",
@@ -8482,7 +8551,7 @@
     {
       "id": "osf-open/r1-affiliation-fiu",
       "name": "r1-affiliation-fiu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-fiu",
       "sourceKind": "local",
       "scope": "other",
@@ -8555,7 +8624,7 @@
     {
       "id": "osf-open/r1-affiliation-george-mason",
       "name": "r1-affiliation-george-mason",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-george-mason",
       "sourceKind": "local",
       "scope": "other",
@@ -8628,7 +8697,7 @@
     {
       "id": "osf-open/r1-affiliation-georgia-state",
       "name": "r1-affiliation-georgia-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-georgia-state",
       "sourceKind": "local",
       "scope": "other",
@@ -8701,7 +8770,7 @@
     {
       "id": "osf-open/r1-affiliation-georgia-tech",
       "name": "r1-affiliation-georgia-tech",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-georgia-tech",
       "sourceKind": "local",
       "scope": "other",
@@ -8774,7 +8843,7 @@
     {
       "id": "osf-open/r1-affiliation-harvard",
       "name": "r1-affiliation-harvard",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-harvard",
       "sourceKind": "local",
       "scope": "other",
@@ -8847,7 +8916,7 @@
     {
       "id": "osf-open/r1-affiliation-howard",
       "name": "r1-affiliation-howard",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-howard",
       "sourceKind": "local",
       "scope": "other",
@@ -8920,7 +8989,7 @@
     {
       "id": "osf-open/r1-affiliation-iowa-state",
       "name": "r1-affiliation-iowa-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-iowa-state",
       "sourceKind": "local",
       "scope": "other",
@@ -8993,7 +9062,7 @@
     {
       "id": "osf-open/r1-affiliation-iu-bloomington",
       "name": "r1-affiliation-iu-bloomington",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-iu-bloomington",
       "sourceKind": "local",
       "scope": "other",
@@ -9066,7 +9135,7 @@
     {
       "id": "osf-open/r1-affiliation-kansas-state",
       "name": "r1-affiliation-kansas-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-kansas-state",
       "sourceKind": "local",
       "scope": "other",
@@ -9139,7 +9208,7 @@
     {
       "id": "osf-open/r1-affiliation-loyola-chicago",
       "name": "r1-affiliation-loyola-chicago",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-loyola-chicago",
       "sourceKind": "local",
       "scope": "other",
@@ -9212,7 +9281,7 @@
     {
       "id": "osf-open/r1-affiliation-lsu",
       "name": "r1-affiliation-lsu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-lsu",
       "sourceKind": "local",
       "scope": "other",
@@ -9285,7 +9354,7 @@
     {
       "id": "osf-open/r1-affiliation-michigan-state",
       "name": "r1-affiliation-michigan-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-michigan-state",
       "sourceKind": "local",
       "scope": "other",
@@ -9358,7 +9427,7 @@
     {
       "id": "osf-open/r1-affiliation-michigan-tech",
       "name": "r1-affiliation-michigan-tech",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-michigan-tech",
       "sourceKind": "local",
       "scope": "other",
@@ -9431,7 +9500,7 @@
     {
       "id": "osf-open/r1-affiliation-miss-state",
       "name": "r1-affiliation-miss-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-miss-state",
       "sourceKind": "local",
       "scope": "other",
@@ -9504,7 +9573,7 @@
     {
       "id": "osf-open/r1-affiliation-mit",
       "name": "r1-affiliation-mit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-mit",
       "sourceKind": "local",
       "scope": "other",
@@ -9577,7 +9646,7 @@
     {
       "id": "osf-open/r1-affiliation-musc",
       "name": "r1-affiliation-musc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-musc",
       "sourceKind": "local",
       "scope": "other",
@@ -9650,7 +9719,7 @@
     {
       "id": "osf-open/r1-affiliation-nau",
       "name": "r1-affiliation-nau",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-nau",
       "sourceKind": "local",
       "scope": "other",
@@ -9723,7 +9792,7 @@
     {
       "id": "osf-open/r1-affiliation-ndsu",
       "name": "r1-affiliation-ndsu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ndsu",
       "sourceKind": "local",
       "scope": "other",
@@ -9796,7 +9865,7 @@
     {
       "id": "osf-open/r1-affiliation-njit",
       "name": "r1-affiliation-njit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-njit",
       "sourceKind": "local",
       "scope": "other",
@@ -9869,7 +9938,7 @@
     {
       "id": "osf-open/r1-affiliation-nmsu",
       "name": "r1-affiliation-nmsu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-nmsu",
       "sourceKind": "local",
       "scope": "other",
@@ -9942,7 +10011,7 @@
     {
       "id": "osf-open/r1-affiliation-northwestern",
       "name": "r1-affiliation-northwestern",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-northwestern",
       "sourceKind": "local",
       "scope": "other",
@@ -10015,7 +10084,7 @@
     {
       "id": "osf-open/r1-affiliation-notre-dame",
       "name": "r1-affiliation-notre-dame",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-notre-dame",
       "sourceKind": "local",
       "scope": "other",
@@ -10088,7 +10157,7 @@
     {
       "id": "osf-open/r1-affiliation-nova-se",
       "name": "r1-affiliation-nova-se",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-nova-se",
       "sourceKind": "local",
       "scope": "other",
@@ -10161,7 +10230,7 @@
     {
       "id": "osf-open/r1-affiliation-nyu",
       "name": "r1-affiliation-nyu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-nyu",
       "sourceKind": "local",
       "scope": "other",
@@ -10234,7 +10303,7 @@
     {
       "id": "osf-open/r1-affiliation-ohio-u",
       "name": "r1-affiliation-ohio-u",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ohio-u",
       "sourceKind": "local",
       "scope": "other",
@@ -10307,7 +10376,7 @@
     {
       "id": "osf-open/r1-affiliation-oklahoma-state",
       "name": "r1-affiliation-oklahoma-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-oklahoma-state",
       "sourceKind": "local",
       "scope": "other",
@@ -10380,7 +10449,7 @@
     {
       "id": "osf-open/r1-affiliation-old-dominion",
       "name": "r1-affiliation-old-dominion",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-old-dominion",
       "sourceKind": "local",
       "scope": "other",
@@ -10453,7 +10522,7 @@
     {
       "id": "osf-open/r1-affiliation-ole-miss",
       "name": "r1-affiliation-ole-miss",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ole-miss",
       "sourceKind": "local",
       "scope": "other",
@@ -10526,7 +10595,7 @@
     {
       "id": "osf-open/r1-affiliation-oregon-state",
       "name": "r1-affiliation-oregon-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-oregon-state",
       "sourceKind": "local",
       "scope": "other",
@@ -10599,7 +10668,7 @@
     {
       "id": "osf-open/r1-affiliation-pitt",
       "name": "r1-affiliation-pitt",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-pitt",
       "sourceKind": "local",
       "scope": "other",
@@ -10672,7 +10741,7 @@
     {
       "id": "osf-open/r1-affiliation-purdue",
       "name": "r1-affiliation-purdue",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-purdue",
       "sourceKind": "local",
       "scope": "other",
@@ -10745,7 +10814,7 @@
     {
       "id": "osf-open/r1-affiliation-rice",
       "name": "r1-affiliation-rice",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-rice",
       "sourceKind": "local",
       "scope": "other",
@@ -10818,7 +10887,7 @@
     {
       "id": "osf-open/r1-affiliation-rpi",
       "name": "r1-affiliation-rpi",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-rpi",
       "sourceKind": "local",
       "scope": "other",
@@ -10891,7 +10960,7 @@
     {
       "id": "osf-open/r1-affiliation-saint-louis-u",
       "name": "r1-affiliation-saint-louis-u",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-saint-louis-u",
       "sourceKind": "local",
       "scope": "other",
@@ -10964,7 +11033,7 @@
     {
       "id": "osf-open/r1-affiliation-sdsu",
       "name": "r1-affiliation-sdsu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-sdsu",
       "sourceKind": "local",
       "scope": "other",
@@ -11037,7 +11106,7 @@
     {
       "id": "osf-open/r1-affiliation-siu-carbondale",
       "name": "r1-affiliation-siu-carbondale",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-siu-carbondale",
       "sourceKind": "local",
       "scope": "other",
@@ -11110,7 +11179,7 @@
     {
       "id": "osf-open/r1-affiliation-smu",
       "name": "r1-affiliation-smu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-smu",
       "sourceKind": "local",
       "scope": "other",
@@ -11183,7 +11252,7 @@
     {
       "id": "osf-open/r1-affiliation-southern-miss",
       "name": "r1-affiliation-southern-miss",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-southern-miss",
       "sourceKind": "local",
       "scope": "other",
@@ -11256,7 +11325,7 @@
     {
       "id": "osf-open/r1-affiliation-stanford",
       "name": "r1-affiliation-stanford",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-stanford",
       "sourceKind": "local",
       "scope": "other",
@@ -11329,7 +11398,7 @@
     {
       "id": "osf-open/r1-affiliation-stony-brook",
       "name": "r1-affiliation-stony-brook",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-stony-brook",
       "sourceKind": "local",
       "scope": "other",
@@ -11402,7 +11471,7 @@
     {
       "id": "osf-open/r1-affiliation-syracuse",
       "name": "r1-affiliation-syracuse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-syracuse",
       "sourceKind": "local",
       "scope": "other",
@@ -11475,7 +11544,7 @@
     {
       "id": "osf-open/r1-affiliation-temple",
       "name": "r1-affiliation-temple",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-temple",
       "sourceKind": "local",
       "scope": "other",
@@ -11548,7 +11617,7 @@
     {
       "id": "osf-open/r1-affiliation-u-alabama",
       "name": "r1-affiliation-u-alabama",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-alabama",
       "sourceKind": "local",
       "scope": "other",
@@ -11621,7 +11690,7 @@
     {
       "id": "osf-open/r1-affiliation-u-arizona",
       "name": "r1-affiliation-u-arizona",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-arizona",
       "sourceKind": "local",
       "scope": "other",
@@ -11694,7 +11763,7 @@
     {
       "id": "osf-open/r1-affiliation-u-arkansas",
       "name": "r1-affiliation-u-arkansas",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-arkansas",
       "sourceKind": "local",
       "scope": "other",
@@ -11767,7 +11836,7 @@
     {
       "id": "osf-open/r1-affiliation-u-cincinnati",
       "name": "r1-affiliation-u-cincinnati",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-cincinnati",
       "sourceKind": "local",
       "scope": "other",
@@ -11840,7 +11909,7 @@
     {
       "id": "osf-open/r1-affiliation-u-dayton",
       "name": "r1-affiliation-u-dayton",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-dayton",
       "sourceKind": "local",
       "scope": "other",
@@ -11913,7 +11982,7 @@
     {
       "id": "osf-open/r1-affiliation-u-delaware",
       "name": "r1-affiliation-u-delaware",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-delaware",
       "sourceKind": "local",
       "scope": "other",
@@ -11986,7 +12055,7 @@
     {
       "id": "osf-open/r1-affiliation-u-denver",
       "name": "r1-affiliation-u-denver",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-denver",
       "sourceKind": "local",
       "scope": "other",
@@ -12059,7 +12128,7 @@
     {
       "id": "osf-open/r1-affiliation-u-idaho",
       "name": "r1-affiliation-u-idaho",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-idaho",
       "sourceKind": "local",
       "scope": "other",
@@ -12132,7 +12201,7 @@
     {
       "id": "osf-open/r1-affiliation-u-iowa",
       "name": "r1-affiliation-u-iowa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-iowa",
       "sourceKind": "local",
       "scope": "other",
@@ -12205,7 +12274,7 @@
     {
       "id": "osf-open/r1-affiliation-u-kansas",
       "name": "r1-affiliation-u-kansas",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-kansas",
       "sourceKind": "local",
       "scope": "other",
@@ -12278,7 +12347,7 @@
     {
       "id": "osf-open/r1-affiliation-u-kentucky",
       "name": "r1-affiliation-u-kentucky",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-kentucky",
       "sourceKind": "local",
       "scope": "other",
@@ -12351,7 +12420,7 @@
     {
       "id": "osf-open/r1-affiliation-u-louisville",
       "name": "r1-affiliation-u-louisville",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-louisville",
       "sourceKind": "local",
       "scope": "other",
@@ -12424,7 +12493,7 @@
     {
       "id": "osf-open/r1-affiliation-u-memphis",
       "name": "r1-affiliation-u-memphis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-memphis",
       "sourceKind": "local",
       "scope": "other",
@@ -12497,7 +12566,7 @@
     {
       "id": "osf-open/r1-affiliation-u-miami",
       "name": "r1-affiliation-u-miami",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-miami",
       "sourceKind": "local",
       "scope": "other",
@@ -12570,7 +12639,7 @@
     {
       "id": "osf-open/r1-affiliation-u-montana",
       "name": "r1-affiliation-u-montana",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-montana",
       "sourceKind": "local",
       "scope": "other",
@@ -12643,7 +12712,7 @@
     {
       "id": "osf-open/r1-affiliation-u-oregon",
       "name": "r1-affiliation-u-oregon",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-oregon",
       "sourceKind": "local",
       "scope": "other",
@@ -12716,7 +12785,7 @@
     {
       "id": "osf-open/r1-affiliation-u-rochester",
       "name": "r1-affiliation-u-rochester",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-rochester",
       "sourceKind": "local",
       "scope": "other",
@@ -12789,7 +12858,7 @@
     {
       "id": "osf-open/r1-affiliation-u-toledo",
       "name": "r1-affiliation-u-toledo",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-toledo",
       "sourceKind": "local",
       "scope": "other",
@@ -12862,7 +12931,7 @@
     {
       "id": "osf-open/r1-affiliation-u-utah",
       "name": "r1-affiliation-u-utah",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-utah",
       "sourceKind": "local",
       "scope": "other",
@@ -12935,7 +13004,7 @@
     {
       "id": "osf-open/r1-affiliation-u-vermont",
       "name": "r1-affiliation-u-vermont",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-vermont",
       "sourceKind": "local",
       "scope": "other",
@@ -13008,7 +13077,7 @@
     {
       "id": "osf-open/r1-affiliation-u-wyoming",
       "name": "r1-affiliation-u-wyoming",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-u-wyoming",
       "sourceKind": "local",
       "scope": "other",
@@ -13081,7 +13150,7 @@
     {
       "id": "osf-open/r1-affiliation-uab",
       "name": "r1-affiliation-uab",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uab",
       "sourceKind": "local",
       "scope": "other",
@@ -13154,7 +13223,7 @@
     {
       "id": "osf-open/r1-affiliation-ualbany",
       "name": "r1-affiliation-ualbany",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ualbany",
       "sourceKind": "local",
       "scope": "other",
@@ -13227,7 +13296,7 @@
     {
       "id": "osf-open/r1-affiliation-uc-davis",
       "name": "r1-affiliation-uc-davis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uc-davis",
       "sourceKind": "local",
       "scope": "other",
@@ -13300,7 +13369,7 @@
     {
       "id": "osf-open/r1-affiliation-uc-irvine",
       "name": "r1-affiliation-uc-irvine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uc-irvine",
       "sourceKind": "local",
       "scope": "other",
@@ -13373,7 +13442,7 @@
     {
       "id": "osf-open/r1-affiliation-uc-merced",
       "name": "r1-affiliation-uc-merced",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uc-merced",
       "sourceKind": "local",
       "scope": "other",
@@ -13446,7 +13515,7 @@
     {
       "id": "osf-open/r1-affiliation-uc-riverside",
       "name": "r1-affiliation-uc-riverside",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uc-riverside",
       "sourceKind": "local",
       "scope": "other",
@@ -13519,7 +13588,7 @@
     {
       "id": "osf-open/r1-affiliation-uc-san-diego",
       "name": "r1-affiliation-uc-san-diego",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uc-san-diego",
       "sourceKind": "local",
       "scope": "other",
@@ -13592,7 +13661,7 @@
     {
       "id": "osf-open/r1-affiliation-ucf",
       "name": "r1-affiliation-ucf",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ucf",
       "sourceKind": "local",
       "scope": "other",
@@ -13665,7 +13734,7 @@
     {
       "id": "osf-open/r1-affiliation-uchicago",
       "name": "r1-affiliation-uchicago",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uchicago",
       "sourceKind": "local",
       "scope": "other",
@@ -13738,7 +13807,7 @@
     {
       "id": "osf-open/r1-affiliation-ucla",
       "name": "r1-affiliation-ucla",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ucla",
       "sourceKind": "local",
       "scope": "other",
@@ -13811,7 +13880,7 @@
     {
       "id": "osf-open/r1-affiliation-uconn",
       "name": "r1-affiliation-uconn",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uconn",
       "sourceKind": "local",
       "scope": "other",
@@ -13884,7 +13953,7 @@
     {
       "id": "osf-open/r1-affiliation-uh-manoa",
       "name": "r1-affiliation-uh-manoa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uh-manoa",
       "sourceKind": "local",
       "scope": "other",
@@ -13957,7 +14026,7 @@
     {
       "id": "osf-open/r1-affiliation-uic",
       "name": "r1-affiliation-uic",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uic",
       "sourceKind": "local",
       "scope": "other",
@@ -14030,7 +14099,7 @@
     {
       "id": "osf-open/r1-affiliation-uiuc",
       "name": "r1-affiliation-uiuc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uiuc",
       "sourceKind": "local",
       "scope": "other",
@@ -14103,7 +14172,7 @@
     {
       "id": "osf-open/r1-affiliation-ul-lafayette",
       "name": "r1-affiliation-ul-lafayette",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ul-lafayette",
       "sourceKind": "local",
       "scope": "other",
@@ -14176,7 +14245,7 @@
     {
       "id": "osf-open/r1-affiliation-umass-amherst",
       "name": "r1-affiliation-umass-amherst",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-umass-amherst",
       "sourceKind": "local",
       "scope": "other",
@@ -14249,7 +14318,7 @@
     {
       "id": "osf-open/r1-affiliation-umass-boston",
       "name": "r1-affiliation-umass-boston",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-umass-boston",
       "sourceKind": "local",
       "scope": "other",
@@ -14322,7 +14391,7 @@
     {
       "id": "osf-open/r1-affiliation-umb",
       "name": "r1-affiliation-umb",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-umb",
       "sourceKind": "local",
       "scope": "other",
@@ -14395,7 +14464,7 @@
     {
       "id": "osf-open/r1-affiliation-umd",
       "name": "r1-affiliation-umd",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-umd",
       "sourceKind": "local",
       "scope": "other",
@@ -14468,7 +14537,7 @@
     {
       "id": "osf-open/r1-affiliation-unc-chapel-hill",
       "name": "r1-affiliation-unc-chapel-hill",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unc-chapel-hill",
       "sourceKind": "local",
       "scope": "other",
@@ -14541,7 +14610,7 @@
     {
       "id": "osf-open/r1-affiliation-unc-charlotte",
       "name": "r1-affiliation-unc-charlotte",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unc-charlotte",
       "sourceKind": "local",
       "scope": "other",
@@ -14614,7 +14683,7 @@
     {
       "id": "osf-open/r1-affiliation-unh",
       "name": "r1-affiliation-unh",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unh",
       "sourceKind": "local",
       "scope": "other",
@@ -14687,7 +14756,7 @@
     {
       "id": "osf-open/r1-affiliation-unl",
       "name": "r1-affiliation-unl",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unl",
       "sourceKind": "local",
       "scope": "other",
@@ -14760,7 +14829,7 @@
     {
       "id": "osf-open/r1-affiliation-unlv",
       "name": "r1-affiliation-unlv",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unlv",
       "sourceKind": "local",
       "scope": "other",
@@ -14833,7 +14902,7 @@
     {
       "id": "osf-open/r1-affiliation-unm",
       "name": "r1-affiliation-unm",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unm",
       "sourceKind": "local",
       "scope": "other",
@@ -14906,7 +14975,7 @@
     {
       "id": "osf-open/r1-affiliation-unr",
       "name": "r1-affiliation-unr",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unr",
       "sourceKind": "local",
       "scope": "other",
@@ -14979,7 +15048,7 @@
     {
       "id": "osf-open/r1-affiliation-unt",
       "name": "r1-affiliation-unt",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-unt",
       "sourceKind": "local",
       "scope": "other",
@@ -15052,7 +15121,7 @@
     {
       "id": "osf-open/r1-affiliation-uofsc",
       "name": "r1-affiliation-uofsc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uofsc",
       "sourceKind": "local",
       "scope": "other",
@@ -15125,7 +15194,7 @@
     {
       "id": "osf-open/r1-affiliation-usc",
       "name": "r1-affiliation-usc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-usc",
       "sourceKind": "local",
       "scope": "other",
@@ -15198,7 +15267,7 @@
     {
       "id": "osf-open/r1-affiliation-ut-arlington",
       "name": "r1-affiliation-ut-arlington",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ut-arlington",
       "sourceKind": "local",
       "scope": "other",
@@ -15271,7 +15340,7 @@
     {
       "id": "osf-open/r1-affiliation-ut-austin",
       "name": "r1-affiliation-ut-austin",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ut-austin",
       "sourceKind": "local",
       "scope": "other",
@@ -15344,7 +15413,7 @@
     {
       "id": "osf-open/r1-affiliation-ut-knoxville",
       "name": "r1-affiliation-ut-knoxville",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-ut-knoxville",
       "sourceKind": "local",
       "scope": "other",
@@ -15417,7 +15486,7 @@
     {
       "id": "osf-open/r1-affiliation-utah-state",
       "name": "r1-affiliation-utah-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-utah-state",
       "sourceKind": "local",
       "scope": "other",
@@ -15490,7 +15559,7 @@
     {
       "id": "osf-open/r1-affiliation-utep",
       "name": "r1-affiliation-utep",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-utep",
       "sourceKind": "local",
       "scope": "other",
@@ -15563,7 +15632,7 @@
     {
       "id": "osf-open/r1-affiliation-uthsc",
       "name": "r1-affiliation-uthsc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uthsc",
       "sourceKind": "local",
       "scope": "other",
@@ -15636,7 +15705,7 @@
     {
       "id": "osf-open/r1-affiliation-uw-madison",
       "name": "r1-affiliation-uw-madison",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uw-madison",
       "sourceKind": "local",
       "scope": "other",
@@ -15709,7 +15778,7 @@
     {
       "id": "osf-open/r1-affiliation-uw-milwaukee",
       "name": "r1-affiliation-uw-milwaukee",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uw-milwaukee",
       "sourceKind": "local",
       "scope": "other",
@@ -15782,7 +15851,7 @@
     {
       "id": "osf-open/r1-affiliation-uw-seattle",
       "name": "r1-affiliation-uw-seattle",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-uw-seattle",
       "sourceKind": "local",
       "scope": "other",
@@ -15855,7 +15924,7 @@
     {
       "id": "osf-open/r1-affiliation-vanderbilt",
       "name": "r1-affiliation-vanderbilt",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-vanderbilt",
       "sourceKind": "local",
       "scope": "other",
@@ -15928,7 +15997,7 @@
     {
       "id": "osf-open/r1-affiliation-vcu",
       "name": "r1-affiliation-vcu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-vcu",
       "sourceKind": "local",
       "scope": "other",
@@ -16001,7 +16070,7 @@
     {
       "id": "osf-open/r1-affiliation-virginia-tech",
       "name": "r1-affiliation-virginia-tech",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-virginia-tech",
       "sourceKind": "local",
       "scope": "other",
@@ -16074,7 +16143,7 @@
     {
       "id": "osf-open/r1-affiliation-wash-state",
       "name": "r1-affiliation-wash-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-wash-state",
       "sourceKind": "local",
       "scope": "other",
@@ -16147,7 +16216,7 @@
     {
       "id": "osf-open/r1-affiliation-william-and-mary",
       "name": "r1-affiliation-william-and-mary",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-william-and-mary",
       "sourceKind": "local",
       "scope": "other",
@@ -16220,7 +16289,7 @@
     {
       "id": "osf-open/r1-affiliation-wpi",
       "name": "r1-affiliation-wpi",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-wpi",
       "sourceKind": "local",
       "scope": "other",
@@ -16293,7 +16362,7 @@
     {
       "id": "osf-open/r1-affiliation-wvu",
       "name": "r1-affiliation-wvu",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-wvu",
       "sourceKind": "local",
       "scope": "other",
@@ -16366,7 +16435,7 @@
     {
       "id": "osf-open/r1-affiliation-yale",
       "name": "r1-affiliation-yale",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/r1-campuses/r1-affiliation-yale",
       "sourceKind": "local",
       "scope": "other",
@@ -16439,7 +16508,7 @@
     {
       "id": "osf-open/finder-for-tulane-theses",
       "name": "finder-for-tulane-theses",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-tulane-theses",
       "sourceKind": "local",
       "scope": "finder",
@@ -16450,7 +16519,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-tulane-theses"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16469,11 +16541,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16519,7 +16591,7 @@
     {
       "id": "osf-open/finder-for-uc-berkeley-escholarship",
       "name": "finder-for-uc-berkeley-escholarship",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-uc-berkeley-escholarship",
       "sourceKind": "local",
       "scope": "finder",
@@ -16530,7 +16602,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-uc-berkeley-escholarship"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16549,11 +16624,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16599,7 +16674,7 @@
     {
       "id": "osf-open/finder-for-uc-santa-barbara-escholarship",
       "name": "finder-for-uc-santa-barbara-escholarship",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-uc-santa-barbara-escholarship",
       "sourceKind": "local",
       "scope": "finder",
@@ -16610,7 +16685,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-uc-santa-barbara-escholarship"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16629,11 +16707,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16679,7 +16757,7 @@
     {
       "id": "osf-open/finder-for-uc-santa-cruz-escholarship",
       "name": "finder-for-uc-santa-cruz-escholarship",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-uc-santa-cruz-escholarship",
       "sourceKind": "local",
       "scope": "finder",
@@ -16690,7 +16768,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-uc-santa-cruz-escholarship"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16709,11 +16790,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16759,7 +16840,7 @@
     {
       "id": "osf-open/finder-for-ucsf-escholarship",
       "name": "finder-for-ucsf-escholarship",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-ucsf-escholarship",
       "sourceKind": "local",
       "scope": "finder",
@@ -16770,7 +16851,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-ucsf-escholarship"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16784,11 +16868,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16834,7 +16918,7 @@
     {
       "id": "osf-open/finder-for-umbc-scholarworks",
       "name": "finder-for-umbc-scholarworks",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-umbc-scholarworks",
       "sourceKind": "local",
       "scope": "finder",
@@ -16845,7 +16929,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-umbc-scholarworks"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16859,11 +16946,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16909,7 +16996,7 @@
     {
       "id": "osf-open/finder-for-ut-dallas-theses",
       "name": "finder-for-ut-dallas-theses",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/r1-direct/finder-for-ut-dallas-theses",
       "sourceKind": "local",
       "scope": "finder",
@@ -16920,7 +17007,10 @@
       },
       "authentication": "none-declared",
       "policies": {
-        "support": "https://github.com/Johnetordoff/osf-open/issues"
+        "privacy": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "terms": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "support": "https://github.com/Johnetordoff/osf-open/issues",
+        "website": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-ut-dallas-theses"
       },
       "upstreamRelease": null,
       "rateLimit": {
@@ -16939,11 +17029,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 2363,
+        "loc": 2373,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 2363,
+        "sharedLoc": 2373,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -16989,7 +17079,7 @@
     {
       "id": "osf-open/finder-for-chop-dataverse",
       "name": "finder-for-chop-dataverse",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/finder-for-chop-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -17012,11 +17102,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1667,
+        "loc": 1676,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1667,
+        "sharedLoc": 1676,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17062,7 +17152,7 @@
     {
       "id": "osf-open/finder-for-gsk",
       "name": "finder-for-gsk",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/finder-for-gsk",
       "sourceKind": "local",
       "scope": "finder",
@@ -17085,11 +17175,11 @@
       },
       "code": {
         "files": 5,
-        "loc": 1675,
+        "loc": 1684,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 5,
-        "sharedLoc": 1675,
+        "sharedLoc": 1684,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17135,7 +17225,7 @@
     {
       "id": "osf-open/finder-for-internet-archive",
       "name": "finder-for-internet-archive",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/finder-for-internet-archive",
       "sourceKind": "local",
       "scope": "finder",
@@ -17158,11 +17248,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1995,
+        "loc": 2008,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1995,
+        "sharedLoc": 2008,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17208,7 +17298,7 @@
     {
       "id": "osf-open/finder-for-monell",
       "name": "finder-for-monell",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/finder-for-monell",
       "sourceKind": "local",
       "scope": "finder",
@@ -17231,11 +17321,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1666,
+        "loc": 1675,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1666,
+        "sharedLoc": 1675,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17281,7 +17371,7 @@
     {
       "id": "osf-open/finder-for-msk-cbioportal",
       "name": "finder-for-msk-cbioportal",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/finder-for-msk-cbioportal",
       "sourceKind": "local",
       "scope": "finder",
@@ -17304,11 +17394,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1651,
+        "loc": 1660,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1651,
+        "sharedLoc": 1660,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17354,7 +17444,7 @@
     {
       "id": "osf-open/finder-for-regeneron",
       "name": "finder-for-regeneron",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/finder-for-regeneron",
       "sourceKind": "local",
       "scope": "finder",
@@ -17377,11 +17467,11 @@
       },
       "code": {
         "files": 5,
-        "loc": 1676,
+        "loc": 1685,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 5,
-        "sharedLoc": 1676,
+        "sharedLoc": 1685,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17427,7 +17517,7 @@
     {
       "id": "osf-open/finder-for-uc-berkeley-research-data",
       "name": "finder-for-uc-berkeley-research-data",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/finder-for-uc-berkeley-research-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -17455,11 +17545,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1679,
+        "loc": 1688,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1679,
+        "sharedLoc": 1688,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17505,7 +17595,7 @@
     {
       "id": "osf-open/finder-for-wistar",
       "name": "finder-for-wistar",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/finder-for-wistar",
       "sourceKind": "local",
       "scope": "finder",
@@ -17528,11 +17618,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 1679,
+        "loc": 1688,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 1679,
+        "sharedLoc": 1688,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17578,7 +17668,7 @@
     {
       "id": "osf-open/court-atlas",
       "name": "court-atlas",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/court-atlas",
       "sourceKind": "local",
       "scope": "other",
@@ -17601,11 +17691,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17649,7 +17739,7 @@
     {
       "id": "osf-open/editor-publisher-for-internet-archive",
       "name": "editor-publisher-for-internet-archive",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/editor-publisher-for-internet-archive",
       "sourceKind": "local",
       "scope": "publisher-or-editor",
@@ -17720,7 +17810,7 @@
     {
       "id": "osf-open/finder-for-biogen",
       "name": "finder-for-biogen",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-biogen",
       "sourceKind": "local",
       "scope": "finder",
@@ -17791,7 +17881,7 @@
     {
       "id": "osf-open/finder-for-boston-childrens-geo",
       "name": "finder-for-boston-childrens-geo",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-boston-childrens-geo",
       "sourceKind": "local",
       "scope": "finder",
@@ -17862,7 +17952,7 @@
     {
       "id": "osf-open/finder-for-broad-depmap",
       "name": "finder-for-broad-depmap",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sourcePath": "plugins/claude-skills/finder-for-broad-depmap",
       "sourceKind": "local",
       "scope": "finder",
@@ -17933,7 +18023,7 @@
     {
       "id": "osf-open/finder-for-broad-single-cell",
       "name": "finder-for-broad-single-cell",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-broad-single-cell",
       "sourceKind": "local",
       "scope": "finder",
@@ -18004,7 +18094,7 @@
     {
       "id": "osf-open/finder-for-cshl",
       "name": "finder-for-cshl",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "sourcePath": "plugins/claude-skills/finder-for-cshl",
       "sourceKind": "local",
       "scope": "finder",
@@ -18075,7 +18165,7 @@
     {
       "id": "osf-open/finder-for-dana-farber-geo",
       "name": "finder-for-dana-farber-geo",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-dana-farber-geo",
       "sourceKind": "local",
       "scope": "finder",
@@ -18146,7 +18236,7 @@
     {
       "id": "osf-open/finder-for-missing-data-code",
       "name": "finder-for-missing-data-code",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-missing-data-code",
       "sourceKind": "local",
       "scope": "finder",
@@ -18169,11 +18259,11 @@
       },
       "code": {
         "files": 4,
-        "loc": 290,
+        "loc": 313,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 4,
-        "sharedLoc": 290,
+        "sharedLoc": 313,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18217,7 +18307,7 @@
     {
       "id": "osf-open/finder-for-negative-results",
       "name": "finder-for-negative-results",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-negative-results",
       "sourceKind": "local",
       "scope": "finder",
@@ -18240,11 +18330,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 186,
+        "loc": 199,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 186,
+        "sharedLoc": 199,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18288,7 +18378,7 @@
     {
       "id": "osf-open/finder-for-nygc",
       "name": "finder-for-nygc",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "sourcePath": "plugins/claude-skills/finder-for-nygc",
       "sourceKind": "local",
       "scope": "finder",
@@ -18359,7 +18449,7 @@
     {
       "id": "osf-open/finder-for-replications",
       "name": "finder-for-replications",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "sourcePath": "plugins/claude-skills/finder-for-replications",
       "sourceKind": "local",
       "scope": "finder",
@@ -18382,11 +18472,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 178,
+        "loc": 196,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 178,
+        "sharedLoc": 196,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18430,7 +18520,7 @@
     {
       "id": "osf-open/finder-for-research-conflicts",
       "name": "finder-for-research-conflicts",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-research-conflicts",
       "sourceKind": "local",
       "scope": "finder",
@@ -18501,7 +18591,7 @@
     {
       "id": "osf-open/finder-for-research-continuity",
       "name": "finder-for-research-continuity",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-research-continuity",
       "sourceKind": "local",
       "scope": "finder",
@@ -18572,7 +18662,7 @@
     {
       "id": "osf-open/finder-for-research-funding",
       "name": "finder-for-research-funding",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-research-funding",
       "sourceKind": "local",
       "scope": "finder",
@@ -18643,7 +18733,7 @@
     {
       "id": "osf-open/finder-for-retractions",
       "name": "finder-for-retractions",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-retractions",
       "sourceKind": "local",
       "scope": "finder",
@@ -18714,7 +18804,7 @@
     {
       "id": "osf-open/finder-for-reuse-rights",
       "name": "finder-for-reuse-rights",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-reuse-rights",
       "sourceKind": "local",
       "scope": "finder",
@@ -18737,11 +18827,11 @@
       },
       "code": {
         "files": 3,
-        "loc": 284,
+        "loc": 287,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 3,
-        "sharedLoc": 284,
+        "sharedLoc": 287,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18785,7 +18875,7 @@
     {
       "id": "osf-open/finder-for-rockefeller",
       "name": "finder-for-rockefeller",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-rockefeller",
       "sourceKind": "local",
       "scope": "finder",
@@ -18856,7 +18946,7 @@
     {
       "id": "osf-open/finder-for-study-families",
       "name": "finder-for-study-families",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/finder-for-study-families",
       "sourceKind": "local",
       "scope": "finder",
@@ -18927,7 +19017,7 @@
     {
       "id": "osf-open/finder-for-us-court-federal-scotus",
       "name": "finder-for-us-court-federal-scotus",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/finder-for-us-court-federal-scotus",
       "sourceKind": "local",
       "scope": "finder",
@@ -18950,11 +19040,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18998,7 +19088,7 @@
     {
       "id": "osf-open/finder-for-us-court-govinfo-ca2",
       "name": "finder-for-us-court-govinfo-ca2",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/finder-for-us-court-govinfo-ca2",
       "sourceKind": "local",
       "scope": "finder",
@@ -19021,11 +19111,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19069,7 +19159,7 @@
     {
       "id": "osf-open/finder-for-us-federal-courts",
       "name": "finder-for-us-federal-courts",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "sourcePath": "plugins/claude-skills/finder-for-us-federal-courts",
       "sourceKind": "local",
       "scope": "finder",
@@ -19092,11 +19182,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19140,7 +19230,7 @@
     {
       "id": "osf-open/finder-for-us-specialty-courts",
       "name": "finder-for-us-specialty-courts",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/finder-for-us-specialty-courts",
       "sourceKind": "local",
       "scope": "finder",
@@ -19163,11 +19253,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19211,7 +19301,7 @@
     {
       "id": "osf-open/finder-for-us-state-courts",
       "name": "finder-for-us-state-courts",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/finder-for-us-state-courts",
       "sourceKind": "local",
       "scope": "finder",
@@ -19234,11 +19324,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 115,
+        "loc": 125,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 115,
+        "sharedLoc": 125,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19282,7 +19372,7 @@
     {
       "id": "osf-open/finder-for-whitehead-geo",
       "name": "finder-for-whitehead-geo",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "sourcePath": "plugins/claude-skills/finder-for-whitehead-geo",
       "sourceKind": "local",
       "scope": "finder",
@@ -19353,7 +19443,7 @@
     {
       "id": "osf-open/methodical-paper-review",
       "name": "methodical-paper-review",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/methodical-paper-review",
       "sourceKind": "local",
       "scope": "research-utility",
@@ -19424,7 +19514,7 @@
     {
       "id": "osf-open/osf-open-editor",
       "name": "osf-open-editor",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude-skills/osf-open-editor",
       "sourceKind": "local",
       "scope": "publisher-or-editor",
@@ -19495,7 +19585,7 @@
     {
       "id": "osf-open/scientific-paper-translator-bn",
       "name": "scientific-paper-translator-bn",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/scientific-paper-translator-bn",
       "sourceKind": "local",
       "scope": "translator",
@@ -19566,7 +19656,7 @@
     {
       "id": "osf-open/scientific-paper-translator-es",
       "name": "scientific-paper-translator-es",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/scientific-paper-translator-es",
       "sourceKind": "local",
       "scope": "translator",
@@ -19637,7 +19727,7 @@
     {
       "id": "osf-open/scientific-paper-translator-sw",
       "name": "scientific-paper-translator-sw",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "sourcePath": "plugins/claude-skills/scientific-paper-translator-sw",
       "sourceKind": "local",
       "scope": "translator",
@@ -19708,7 +19798,7 @@
     {
       "id": "osf-open/slaveholder-records",
       "name": "slaveholder-records",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/slaveholder-records",
       "sourceKind": "local",
       "scope": "other",
@@ -19779,7 +19869,7 @@
     {
       "id": "osf-open/slaveholder-records-maryland",
       "name": "slaveholder-records-maryland",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/slaveholder-records-maryland",
       "sourceKind": "local",
       "scope": "other",
@@ -19850,7 +19940,7 @@
     {
       "id": "osf-open/slaveholder-records-south",
       "name": "slaveholder-records-south",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/slaveholder-records-south",
       "sourceKind": "local",
       "scope": "other",
@@ -19921,7 +20011,7 @@
     {
       "id": "osf-open/finder-for-arxiv",
       "name": "finder-for-arxiv",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-arxiv",
       "sourceKind": "local",
       "scope": "finder",
@@ -19994,7 +20084,7 @@
     {
       "id": "osf-open/finder-for-biorxiv",
       "name": "finder-for-biorxiv",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-biorxiv",
       "sourceKind": "local",
       "scope": "finder",
@@ -20067,7 +20157,7 @@
     {
       "id": "osf-open/finder-for-medrxiv",
       "name": "finder-for-medrxiv",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-medrxiv",
       "sourceKind": "local",
       "scope": "finder",
@@ -20140,7 +20230,7 @@
     {
       "id": "osf-open/finder-for-pubmed-central",
       "name": "finder-for-pubmed-central",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-pubmed-central",
       "sourceKind": "local",
       "scope": "finder",
@@ -20213,7 +20303,7 @@
     {
       "id": "osf-open/finder-for-osf-preprints",
       "name": "finder-for-osf-preprints",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-osf-preprints",
       "sourceKind": "local",
       "scope": "finder",
@@ -20286,7 +20376,7 @@
     {
       "id": "osf-open/finder-for-osf-registrations",
       "name": "finder-for-osf-registrations",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-osf-registrations",
       "sourceKind": "local",
       "scope": "finder",
@@ -20359,7 +20449,7 @@
     {
       "id": "osf-open/finder-for-analyze-boston",
       "name": "finder-for-analyze-boston",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-analyze-boston",
       "sourceKind": "local",
       "scope": "finder",
@@ -20432,7 +20522,7 @@
     {
       "id": "osf-open/finder-for-ans-malacology",
       "name": "finder-for-ans-malacology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-ans-malacology",
       "sourceKind": "local",
       "scope": "finder",
@@ -20505,7 +20595,7 @@
     {
       "id": "osf-open/finder-for-cambridge-open-data",
       "name": "finder-for-cambridge-open-data",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-cambridge-open-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -20578,7 +20668,7 @@
     {
       "id": "osf-open/finder-for-connecticut-open-data",
       "name": "finder-for-connecticut-open-data",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-connecticut-open-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -20651,7 +20741,7 @@
     {
       "id": "osf-open/finder-for-dandi",
       "name": "finder-for-dandi",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-dandi",
       "sourceKind": "local",
       "scope": "finder",
@@ -20724,7 +20814,7 @@
     {
       "id": "osf-open/finder-for-delaware-open-data",
       "name": "finder-for-delaware-open-data",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-delaware-open-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -20797,7 +20887,7 @@
     {
       "id": "osf-open/finder-for-dvrpc",
       "name": "finder-for-dvrpc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-dvrpc",
       "sourceKind": "local",
       "scope": "finder",
@@ -20870,7 +20960,7 @@
     {
       "id": "osf-open/finder-for-genie",
       "name": "finder-for-genie",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-genie",
       "sourceKind": "local",
       "scope": "finder",
@@ -20943,7 +21033,7 @@
     {
       "id": "osf-open/finder-for-gnomad",
       "name": "finder-for-gnomad",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-gnomad",
       "sourceKind": "local",
       "scope": "finder",
@@ -21016,7 +21106,7 @@
     {
       "id": "osf-open/finder-for-harvard-herbaria",
       "name": "finder-for-harvard-herbaria",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-harvard-herbaria",
       "sourceKind": "local",
       "scope": "finder",
@@ -21089,7 +21179,7 @@
     {
       "id": "osf-open/finder-for-harvard-mcz",
       "name": "finder-for-harvard-mcz",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-harvard-mcz",
       "sourceKind": "local",
       "scope": "finder",
@@ -21162,7 +21252,7 @@
     {
       "id": "osf-open/finder-for-jpal-dataverse",
       "name": "finder-for-jpal-dataverse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-jpal-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -21235,7 +21325,7 @@
     {
       "id": "osf-open/finder-for-massgis",
       "name": "finder-for-massgis",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-massgis",
       "sourceKind": "local",
       "scope": "finder",
@@ -21308,7 +21398,7 @@
     {
       "id": "osf-open/finder-for-new-jersey-open-data",
       "name": "finder-for-new-jersey-open-data",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-new-jersey-open-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -21381,7 +21471,7 @@
     {
       "id": "osf-open/finder-for-nybg-herbarium",
       "name": "finder-for-nybg-herbarium",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-nybg-herbarium",
       "sourceKind": "local",
       "scope": "finder",
@@ -21454,7 +21544,7 @@
     {
       "id": "osf-open/finder-for-nyc-open-data",
       "name": "finder-for-nyc-open-data",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-nyc-open-data",
       "sourceKind": "local",
       "scope": "finder",
@@ -21527,7 +21617,7 @@
     {
       "id": "osf-open/finder-for-open-data-philly",
       "name": "finder-for-open-data-philly",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-open-data-philly",
       "sourceKind": "local",
       "scope": "finder",
@@ -21600,7 +21690,7 @@
     {
       "id": "osf-open/finder-for-open-new-york",
       "name": "finder-for-open-new-york",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-open-new-york",
       "sourceKind": "local",
       "scope": "finder",
@@ -21673,7 +21763,7 @@
     {
       "id": "osf-open/finder-for-physionet",
       "name": "finder-for-physionet",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-physionet",
       "sourceKind": "local",
       "scope": "finder",
@@ -21746,7 +21836,7 @@
     {
       "id": "osf-open/finder-for-tufts-dataverse",
       "name": "finder-for-tufts-dataverse",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sourcePath": "plugins/claude/finder-for-tufts-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -21819,7 +21909,7 @@
     {
       "id": "osf-open/finder-for-amsterdam",
       "name": "finder-for-amsterdam",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-amsterdam",
       "sourceKind": "local",
       "scope": "finder",
@@ -21892,7 +21982,7 @@
     {
       "id": "osf-open/finder-for-barcelona",
       "name": "finder-for-barcelona",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-barcelona",
       "sourceKind": "local",
       "scope": "finder",
@@ -21965,7 +22055,7 @@
     {
       "id": "osf-open/finder-for-freiburg",
       "name": "finder-for-freiburg",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-freiburg",
       "sourceKind": "local",
       "scope": "finder",
@@ -22038,7 +22128,7 @@
     {
       "id": "osf-open/finder-for-heidelberg",
       "name": "finder-for-heidelberg",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-heidelberg",
       "sourceKind": "local",
       "scope": "finder",
@@ -22111,7 +22201,7 @@
     {
       "id": "osf-open/finder-for-helsinki",
       "name": "finder-for-helsinki",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-helsinki",
       "sourceKind": "local",
       "scope": "finder",
@@ -22184,7 +22274,7 @@
     {
       "id": "osf-open/finder-for-leiden",
       "name": "finder-for-leiden",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-leiden",
       "sourceKind": "local",
       "scope": "finder",
@@ -22257,7 +22347,7 @@
     {
       "id": "osf-open/finder-for-leuven",
       "name": "finder-for-leuven",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-leuven",
       "sourceKind": "local",
       "scope": "finder",
@@ -22330,7 +22420,7 @@
     {
       "id": "osf-open/finder-for-lund",
       "name": "finder-for-lund",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-lund",
       "sourceKind": "local",
       "scope": "finder",
@@ -22403,7 +22493,7 @@
     {
       "id": "osf-open/finder-for-milan",
       "name": "finder-for-milan",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-milan",
       "sourceKind": "local",
       "scope": "finder",
@@ -22476,7 +22566,7 @@
     {
       "id": "osf-open/finder-for-trinity",
       "name": "finder-for-trinity",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-trinity",
       "sourceKind": "local",
       "scope": "finder",
@@ -22549,7 +22639,7 @@
     {
       "id": "osf-open/finder-for-acu-honors",
       "name": "finder-for-acu-honors",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-acu-honors",
       "sourceKind": "local",
       "scope": "finder",
@@ -22622,7 +22712,7 @@
     {
       "id": "osf-open/finder-for-des-moines-pa",
       "name": "finder-for-des-moines-pa",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-des-moines-pa",
       "sourceKind": "local",
       "scope": "finder",
@@ -22695,7 +22785,7 @@
     {
       "id": "osf-open/finder-for-mtsu-jewlscholar",
       "name": "finder-for-mtsu-jewlscholar",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-mtsu-jewlscholar",
       "sourceKind": "local",
       "scope": "finder",
@@ -22768,7 +22858,7 @@
     {
       "id": "osf-open/finder-for-oakland-university-repository",
       "name": "finder-for-oakland-university-repository",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-oakland-university-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -22841,7 +22931,7 @@
     {
       "id": "osf-open/finder-for-unk-art-papers",
       "name": "finder-for-unk-art-papers",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "sourcePath": "plugins/claude/finder-for-unk-art-papers",
       "sourceKind": "local",
       "scope": "finder",
@@ -22914,7 +23004,7 @@
     {
       "id": "osf-open/finder-for-earthdata",
       "name": "finder-for-earthdata",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-earthdata",
       "sourceKind": "local",
       "scope": "finder",
@@ -22937,11 +23027,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -22987,7 +23077,7 @@
     {
       "id": "osf-open/finder-for-sciencebase",
       "name": "finder-for-sciencebase",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-sciencebase",
       "sourceKind": "local",
       "scope": "finder",
@@ -23010,11 +23100,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23060,7 +23150,7 @@
     {
       "id": "osf-open/finder-for-osti",
       "name": "finder-for-osti",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-osti",
       "sourceKind": "local",
       "scope": "finder",
@@ -23083,11 +23173,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23133,7 +23223,7 @@
     {
       "id": "osf-open/finder-for-smithsonian",
       "name": "finder-for-smithsonian",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-smithsonian",
       "sourceKind": "local",
       "scope": "finder",
@@ -23156,11 +23246,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23206,7 +23296,7 @@
     {
       "id": "osf-open/finder-for-crick",
       "name": "finder-for-crick",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-crick",
       "sourceKind": "local",
       "scope": "finder",
@@ -23229,11 +23319,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23279,7 +23369,7 @@
     {
       "id": "osf-open/finder-for-janelia",
       "name": "finder-for-janelia",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-janelia",
       "sourceKind": "local",
       "scope": "finder",
@@ -23302,11 +23392,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23352,7 +23442,7 @@
     {
       "id": "osf-open/finder-for-usda",
       "name": "finder-for-usda",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-usda",
       "sourceKind": "local",
       "scope": "finder",
@@ -23375,11 +23465,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23425,7 +23515,7 @@
     {
       "id": "osf-open/finder-for-epa",
       "name": "finder-for-epa",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-epa",
       "sourceKind": "local",
       "scope": "finder",
@@ -23448,11 +23538,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23498,7 +23588,7 @@
     {
       "id": "osf-open/finder-for-noaa",
       "name": "finder-for-noaa",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-noaa",
       "sourceKind": "local",
       "scope": "finder",
@@ -23521,11 +23611,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23571,7 +23661,7 @@
     {
       "id": "osf-open/finder-for-blm",
       "name": "finder-for-blm",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-blm",
       "sourceKind": "local",
       "scope": "finder",
@@ -23594,11 +23684,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23644,7 +23734,7 @@
     {
       "id": "osf-open/finder-for-bls",
       "name": "finder-for-bls",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "sourcePath": "plugins/claude/finder-for-bls",
       "sourceKind": "local",
       "scope": "finder",
@@ -23667,11 +23757,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1108,
+        "loc": 1138,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1108,
+        "sharedLoc": 1138,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23717,7 +23807,7 @@
     {
       "id": "osf-open/finder-for-oxford-ora",
       "name": "finder-for-oxford-ora",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-oxford-ora",
       "sourceKind": "local",
       "scope": "finder",
@@ -23740,11 +23830,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23790,7 +23880,7 @@
     {
       "id": "osf-open/finder-for-cambridge-apollo",
       "name": "finder-for-cambridge-apollo",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-cambridge-apollo",
       "sourceKind": "local",
       "scope": "finder",
@@ -23813,11 +23903,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23863,7 +23953,7 @@
     {
       "id": "osf-open/finder-for-ucl-research-data-repository",
       "name": "finder-for-ucl-research-data-repository",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-ucl-research-data-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -23886,11 +23976,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -23936,7 +24026,7 @@
     {
       "id": "osf-open/finder-for-edinburgh-datashare",
       "name": "finder-for-edinburgh-datashare",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-edinburgh-datashare",
       "sourceKind": "local",
       "scope": "finder",
@@ -23959,11 +24049,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24009,7 +24099,7 @@
     {
       "id": "osf-open/finder-for-zurich-zora",
       "name": "finder-for-zurich-zora",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-zurich-zora",
       "sourceKind": "local",
       "scope": "finder",
@@ -24032,11 +24122,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24082,7 +24172,7 @@
     {
       "id": "osf-open/finder-for-eth-zurich-research-collection",
       "name": "finder-for-eth-zurich-research-collection",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-eth-zurich-research-collection",
       "sourceKind": "local",
       "scope": "finder",
@@ -24105,11 +24195,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24155,7 +24245,7 @@
     {
       "id": "osf-open/finder-for-epfl-infoscience",
       "name": "finder-for-epfl-infoscience",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-epfl-infoscience",
       "sourceKind": "local",
       "scope": "finder",
@@ -24178,11 +24268,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24228,7 +24318,7 @@
     {
       "id": "osf-open/finder-for-cern-institutional-repository",
       "name": "finder-for-cern-institutional-repository",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-cern-institutional-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -24251,11 +24341,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24301,7 +24391,7 @@
     {
       "id": "osf-open/finder-for-toronto-tspace",
       "name": "finder-for-toronto-tspace",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-toronto-tspace",
       "sourceKind": "local",
       "scope": "finder",
@@ -24324,11 +24414,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24374,7 +24464,7 @@
     {
       "id": "osf-open/finder-for-ubc-circle",
       "name": "finder-for-ubc-circle",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-ubc-circle",
       "sourceKind": "local",
       "scope": "finder",
@@ -24397,11 +24487,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24447,7 +24537,7 @@
     {
       "id": "osf-open/finder-for-cornell-ecommons",
       "name": "finder-for-cornell-ecommons",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-cornell-ecommons",
       "sourceKind": "local",
       "scope": "finder",
@@ -24470,11 +24560,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24520,7 +24610,7 @@
     {
       "id": "osf-open/finder-for-michigan-deep-blue",
       "name": "finder-for-michigan-deep-blue",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-michigan-deep-blue",
       "sourceKind": "local",
       "scope": "finder",
@@ -24543,11 +24633,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24593,7 +24683,7 @@
     {
       "id": "osf-open/finder-for-yale-dataverse",
       "name": "finder-for-yale-dataverse",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-yale-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -24666,7 +24756,7 @@
     {
       "id": "osf-open/finder-for-ucla-dataverse",
       "name": "finder-for-ucla-dataverse",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-ucla-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -24739,7 +24829,7 @@
     {
       "id": "osf-open/finder-for-northwestern-prism",
       "name": "finder-for-northwestern-prism",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-northwestern-prism",
       "sourceKind": "local",
       "scope": "finder",
@@ -24812,7 +24902,7 @@
     {
       "id": "osf-open/finder-for-tec-de-monterrey",
       "name": "finder-for-tec-de-monterrey",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-tec-de-monterrey",
       "sourceKind": "local",
       "scope": "finder",
@@ -24835,11 +24925,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24885,7 +24975,7 @@
     {
       "id": "osf-open/finder-for-unam-tesis-digitales",
       "name": "finder-for-unam-tesis-digitales",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-unam-tesis-digitales",
       "sourceKind": "local",
       "scope": "finder",
@@ -24908,11 +24998,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24958,7 +25048,7 @@
     {
       "id": "osf-open/finder-for-uba-repositorio-digital",
       "name": "finder-for-uba-repositorio-digital",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-uba-repositorio-digital",
       "sourceKind": "local",
       "scope": "finder",
@@ -24981,11 +25071,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25031,7 +25121,7 @@
     {
       "id": "osf-open/finder-for-kyoto-kurenai",
       "name": "finder-for-kyoto-kurenai",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-kyoto-kurenai",
       "sourceKind": "local",
       "scope": "finder",
@@ -25054,11 +25144,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25104,7 +25194,7 @@
     {
       "id": "osf-open/finder-for-utokyo-repository",
       "name": "finder-for-utokyo-repository",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-utokyo-repository",
       "sourceKind": "local",
       "scope": "finder",
@@ -25127,11 +25217,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25177,7 +25267,7 @@
     {
       "id": "osf-open/finder-for-nus-scholarbank",
       "name": "finder-for-nus-scholarbank",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-nus-scholarbank",
       "sourceKind": "local",
       "scope": "finder",
@@ -25200,11 +25290,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25250,7 +25340,7 @@
     {
       "id": "osf-open/finder-for-melbourne-minerva-access",
       "name": "finder-for-melbourne-minerva-access",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-melbourne-minerva-access",
       "sourceKind": "local",
       "scope": "finder",
@@ -25273,11 +25363,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25323,7 +25413,7 @@
     {
       "id": "osf-open/finder-for-monash-bridges",
       "name": "finder-for-monash-bridges",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-monash-bridges",
       "sourceKind": "local",
       "scope": "finder",
@@ -25346,11 +25436,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25396,7 +25486,7 @@
     {
       "id": "osf-open/finder-for-unsworks",
       "name": "finder-for-unsworks",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-unsworks",
       "sourceKind": "local",
       "scope": "finder",
@@ -25419,11 +25509,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25469,7 +25559,7 @@
     {
       "id": "osf-open/finder-for-auckland-researchspace",
       "name": "finder-for-auckland-researchspace",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-auckland-researchspace",
       "sourceKind": "local",
       "scope": "finder",
@@ -25492,11 +25582,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25542,7 +25632,7 @@
     {
       "id": "osf-open/finder-for-nairobi-research-archive",
       "name": "finder-for-nairobi-research-archive",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-nairobi-research-archive",
       "sourceKind": "local",
       "scope": "finder",
@@ -25565,11 +25655,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25615,7 +25705,7 @@
     {
       "id": "osf-open/finder-for-pretoria-upspace",
       "name": "finder-for-pretoria-upspace",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-pretoria-upspace",
       "sourceKind": "local",
       "scope": "finder",
@@ -25638,11 +25728,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25688,7 +25778,7 @@
     {
       "id": "osf-open/finder-for-cape-town-zivahub",
       "name": "finder-for-cape-town-zivahub",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude/finder-for-cape-town-zivahub",
       "sourceKind": "local",
       "scope": "finder",
@@ -25711,11 +25801,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 1215,
+        "loc": 1211,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 1215,
+        "sharedLoc": 1211,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -25761,7 +25851,7 @@
     {
       "id": "osf-open/scientific-paper-translator",
       "name": "scientific-paper-translator",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "plugins/claude/scientific-paper-translator",
       "sourceKind": "local",
       "scope": "translator",
@@ -25834,7 +25924,7 @@
     {
       "id": "osf-open/american-research",
       "name": "american-research",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "plugins/claude/american-research",
       "sourceKind": "local",
       "scope": "other",
@@ -25907,7 +25997,7 @@
     {
       "id": "osf-open/us-government-funded-research",
       "name": "us-government-funded-research",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "plugins/claude/us-government-funded-research",
       "sourceKind": "local",
       "scope": "other",

@@ -126,7 +126,7 @@ def directory_finder():
     meta = dict(name=meta["name"], version=meta["version"], extensions={"com.openai": {"interface": {
         "displayName": meta["extensions"]["com.openai"]["interface"]["displayName"]}}})
     source, changed = LOADER.subn(lambda _: PARTS % (meta, COLUMNS), (DIRECTORY / "runtime.py").read_text(encoding="utf-8"))
-    for before in ('"maximum": 3, "default": 3}', "1 <= limit <= 3 "):
+    for before in ('"maximum": 3, "default": 3,', "1 <= limit <= 3 "):
         changed += source.count(before)
         source = source.replace(before, before.replace("maximum\": 3", "maximum\": 10").replace("<= 3", "<= 10"))
     # LibraData is searched through DataCite here, so nothing asks its own server.

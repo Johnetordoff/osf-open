@@ -1,6 +1,6 @@
 {
   "name": "finder-for-broad-depmap",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find Broad Institute DepMap releases and datasets and check an exact version. Works through Claude's own web search.",
   "author": {
     "name": "John Tordoff"
@@ -8,12 +8,16 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-broad-depmap",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-broad-depmap",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "DepMap",
     "Broad Institute",
     "cancer dependencies",
     "datasets"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Finder for Broad Institute DepMap"
 }

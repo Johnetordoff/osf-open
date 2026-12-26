@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.25613/0ep6-ep10 and cite it if it lists Colorado School of Mines.
 
-> Find a dataset by Colorado School of Mines authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.25613/0ep6-ep10 into Spanish. Keep the original beside it.
 
 ## Tools
 

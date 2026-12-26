@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25401738 and cite it if it lists Ohio State University–Main Campus.
 
-> Find a dataset by Ohio State University–Main Campus authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25401738 into Spanish. Keep the original beside it.
 
 ## Tools
 

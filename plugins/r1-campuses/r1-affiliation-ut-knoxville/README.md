@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25343372 and cite it if it lists The University of Tennessee–Knoxville.
 
-> Find a dataset by The University of Tennessee–Knoxville authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25343372 into Spanish. Keep the original beside it.
 
 ## Tools
 

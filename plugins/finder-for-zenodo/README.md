@@ -39,7 +39,7 @@ In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex 
 | `research_brief_zenodo` | `record` | Sums up the citation, access, missing details and version checks |
 | `edit_draft_zenodo` | `record`, `changes` | Shows proposed changes to a citation beside the source |
 
-For example, compare with `{"first": "8347255", "second": "10916799"}` and cite with `{"record": "10.5281/zenodo.10916799", "format": "bibtex"}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
+For example, compare with `{"first": "8347255", "second": "10916799"}`, cite with `{"record": "10.5281/zenodo.10916799", "format": "bibtex"}` and draft with `{"record": "10.5281/zenodo.10916799", "changes": {"title": "Proposed title"}}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
 
 ## Citations and drafts
 

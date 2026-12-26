@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.1594/pangaea.997438 and cite it if it lists Rensselaer Polytechnic Institute.
 
-> Find a dataset by Rensselaer Polytechnic Institute authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.1594/pangaea.997438 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -1,4 +1,15 @@
 [
+["S7407059935","OstData","","","https://www.ostdata.osmikon.de","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S4306402487","OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)","Office of Scientific and Technical Information","US","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S7407051989","OSU-MGR","","","https://osu-mgr.org","","OpenAlex","Other or uncertain","Directory only",""],
+["opendoar____::3bc31a430954d8326605fc690ed22f4d","Otos","Statistics Finland","FI","https://otos.stat.fi","","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["S7407052996","Otto-von-Guericke-Universität Magdeburg","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S4306400880","Otwórz książkę (Funduszu Stypendialnego i Szkoleniowego.)","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S4306401573","Otwórz Książkę (Polish Academy of Sciences)","Polish Academy of Sciences","PL","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["opendoar____::a63fc8c5d915e1f1a40f40e6c7499863","Ounongo Repository","Polytechnic of Namibia","NA","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["S7407064309","ourheritage.ac.nz | OUR Heritage, University of Otago Library, Dunedin, New Zealand","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S7407060106","Outils et Ressources pour un Traitement Optimisé de la LANGue","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S7407052366","OWEY","Institut Pasteur","FR","https://www.pasteur.fr/fr","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["opendoar____::020bf2c45e7bb322f89a226bd2c5d41b","Oxfam Digital Repository","Oxfam","GB","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["S4306521863","Oxford Bibliographies Online Datasets","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S4406922729","Oxford University Mathematical Institute Eprints Archive","","GB","","","OpenAlex","Other or uncertain","Directory only",""],
@@ -1370,15 +1381,5 @@
 ["opendoar____::5c8e07660e3000f141dda8b83107ed6e","SINTEF Open","SINTEF AS","NO","https://sintef.brage.unit.no","","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["S7407060449","SINTETIC catalog","","","https://catalog.sintetic.iit.cnr.it","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S4406922907","SIR - STIKOM Institutional Repository","","ID","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407050789","Sir Alister Hardy Foundation for Ocean Science","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S4363604135","Sir Lawrence Alma-Tadema Collection Online","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["opendoar____::b90c46963248e6d7aab1e0f429743ca0","sir parashurambhau collection","Sir Parashurambhau College","IN","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["opendoar____::9c8661befae6dbcd08304dbf4dcaf0db","Sirnak University Institutional Repository","Şırnak Üniversitesi (Sirnak University)","TR","","Şırnak University Institutional Repository","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407052846","Sisekaitseakadeemia","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407053074","Sistema de gestión de datos de Investigación, Universidad de Antioquia","","","","","OpenAlex","Other or uncertain","Directory only",""],
-["opendoar____::ba825ea8a40c385c33407ebe566fa1bc","Sistema de Gestión del Conocimiento ANLIS MALBRÁN","Administración Nacional de Laboratorios e Institutos de Salud","AR","https://sgc.anlis.gob.ar","(SGC-ANLIS","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407089579","Sistema de Información Científica SIC - USACH","","","https://sic.usach.cl","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407051465","Sistema de Información de Biodiversidad de Ecuador SiB-Ec","Global Biodiversity Information Facility","DK","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S4306402143","Sistema de Revistas de la Universidad de Antioquia (Universidad de Antioquia)","","","","","OpenAlex","Other or uncertain","Directory only",""],
-["S4377196115","Site cant be reached","","","","","OpenAlex","Other or uncertain","Directory only",""]
+["S7407050789","Sir Alister Hardy Foundation for Ocean Science","","","","","OpenAlex","Other or uncertain","OpenAlex",""]
 ]

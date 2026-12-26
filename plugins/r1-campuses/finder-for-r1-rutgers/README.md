@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25431898 and cite it if it lists Rutgers University–New Brunswick.
 
-> Find a dataset by Rutgers University–New Brunswick authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25431898 into Spanish. Keep the original beside it.
 
 ## Tools
 

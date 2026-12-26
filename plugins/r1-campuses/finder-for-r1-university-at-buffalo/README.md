@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5061/dryad.dv41ns2dn and cite it if it lists University at Buffalo.
 
-> Find a dataset by University at Buffalo authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5061/dryad.dv41ns2dn into Spanish. Keep the original beside it.
 
 ## Tools
 

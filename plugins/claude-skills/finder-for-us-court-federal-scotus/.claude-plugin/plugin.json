@@ -1,6 +1,6 @@
 {
   "name": "finder-for-us-court-federal-scotus",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find the official source for U.S. Supreme Court opinions, with access notes. An offline directory entry, not a case search.",
   "author": {
     "name": "John Tordoff"
@@ -8,12 +8,16 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-us-court-federal-scotus",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-us-court-federal-scotus",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "courts",
     "court opinions",
     "legal research",
     "public records"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Finder for Supreme Court of the United States"
 }

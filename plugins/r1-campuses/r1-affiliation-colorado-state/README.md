@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25442974 and cite it if it lists Colorado State University–Fort Collins.
 
-> Find a dataset by Colorado State University–Fort Collins authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25442974 into Spanish. Keep the original beside it.
 
 ## Tools
 

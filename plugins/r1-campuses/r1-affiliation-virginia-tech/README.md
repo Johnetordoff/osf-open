@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.20921915 and cite it if it lists Virginia Polytechnic Institute and State University.
 
-> Find a dataset by Virginia Polytechnic Institute and State University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.20921915 into Spanish. Keep the original beside it.
 
 ## Tools
 

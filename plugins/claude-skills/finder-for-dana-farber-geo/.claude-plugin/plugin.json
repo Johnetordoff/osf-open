@@ -1,6 +1,6 @@
 {
   "name": "finder-for-dana-farber-geo",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Find GEO datasets submitted by Dana-Farber Cancer Institute and check an exact accession. Works through Claude's own web search.",
   "author": {
     "name": "John Tordoff"
@@ -8,12 +8,16 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-dana-farber-geo",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-dana-farber-geo",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "Dana-Farber",
     "GEO",
     "cancer",
     "gene expression"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Finder for Dana-Farber Cancer Institute GEO"
 }

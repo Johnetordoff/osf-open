@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25080653 and cite it if it lists University of Nebraska Medical Center.
 
-> Find a dataset by University of Nebraska Medical Center authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25080653 into Spanish. Keep the original beside it.
 
 ## Tools
 

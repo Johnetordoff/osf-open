@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25400825 and cite it if it lists University of North Carolina at Charlotte.
 
-> Find a dataset by University of North Carolina at Charlotte authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25400825 into Spanish. Keep the original beside it.
 
 ## Tools
 

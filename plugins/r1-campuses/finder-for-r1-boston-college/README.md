@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.7910/dvn/qac8u8 and cite it if it lists Boston College.
 
-> Find a dataset by Boston College authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.7910/dvn/qac8u8 into Spanish. Keep the original beside it.
 
 ## Tools
 

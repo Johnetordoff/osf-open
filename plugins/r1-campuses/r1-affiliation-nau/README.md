@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.7275/z9ej-1e55 and cite it if it lists Northern Arizona University.
 
-> Find a dataset by Northern Arizona University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.7275/z9ej-1e55 into Spanish. Keep the original beside it.
 
 ## Tools
 

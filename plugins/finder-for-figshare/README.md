@@ -37,7 +37,7 @@ In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex 
 | `figshare_compare` | `first`, `second` | Puts the details of two records side by side |
 | `figshare_edit_draft` | `id`, `changes` | Shows proposed changes to a citation beside the source |
 
-For example, search with `{"query": "urban heat", "limit": 3}` and check with `{"id": "7504448.v3"}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
+For example, search with `{"query": "urban heat", "limit": 3}`, check with `{"id": "7504448.v3"}` and draft with `{"id": "7504448.v3", "changes": {"title": "Proposed title"}}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
 
 ## Citations and drafts
 

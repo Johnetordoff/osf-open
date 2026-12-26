@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.22133850 and cite it if it lists Baylor College of Medicine.
 
-> Find a dataset by Baylor College of Medicine authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.22133850 into Spanish. Keep the original beside it.
 
 ## Tools
 

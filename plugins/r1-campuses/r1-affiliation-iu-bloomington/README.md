@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25391784 and cite it if it lists Indiana University–Bloomington.
 
-> Find a dataset by Indiana University–Bloomington authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25391784 into Spanish. Keep the original beside it.
 
 ## Tools
 

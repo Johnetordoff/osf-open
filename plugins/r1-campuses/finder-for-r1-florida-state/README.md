@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.21496898 and cite it if it lists Florida State University.
 
-> Find a dataset by Florida State University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.21496898 into Spanish. Keep the original beside it.
 
 ## Tools
 

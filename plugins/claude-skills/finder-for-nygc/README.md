@@ -1,4 +1,4 @@
-# Finder for New York Genome Center for Claude
+# Finder for New York Genome Center
 
 Find New York Genome Center publications and GEO datasets and check an exact record. Works through Claude's own web search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-nygc@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Find New York Genome Center GEO datasets on gene regulation.
 
 > Check GSE257547. Did the New York Genome Center submit it?
+
+> Which organism does GSE257547 cover, and how many samples does it have?
 
 ## How it works
 
@@ -24,6 +26,16 @@ Claude searches the source's own pages, opens each record and checks its ID and 
 ## Limits
 
 A collaborator or a keyword is not enough. Each result must name the center as the author affiliation or the submitter. Not all sequence data is open.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5285/fcb8c675-e485-4b8b-9e80-facf7d2b8b03 and cite it if it lists University of Maine.
 
-> Find a dataset by University of Maine authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5285/fcb8c675-e485-4b8b-9e80-facf7d2b8b03 into Spanish. Keep the original beside it.
 
 ## Tools
 

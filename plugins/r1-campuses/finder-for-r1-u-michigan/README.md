@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25433221 and cite it if it lists University of Michigan–Ann Arbor.
 
-> Find a dataset by University of Michigan–Ann Arbor authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25433221 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -15,7 +15,8 @@ PROVIDER = datacite_provider(
            "Only public DataCite metadata is available.",
     client="bl.mendeley", prefix="10.17632",
     pattern=r"10\.17632/[a-z0-9]{5,36}(?:\.[1-9][0-9]{0,6})?",
-    canonical=str.lower)
+    canonical=str.lower,
+    page=r"https?://data\.mendeley\.com/datasets/([a-z0-9]{5,36})(?:/([1-9][0-9]{0,6}))?/?")
 
 def serve():
     serve_options(repository_options(PROVIDER))

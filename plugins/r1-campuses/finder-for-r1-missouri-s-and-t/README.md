@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17632/3p65vyw2zs.2 and cite it if it lists Missouri University of Science and Technology.
 
-> Find a dataset by Missouri University of Science and Technology authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17632/3p65vyw2zs.2 into Spanish. Keep the original beside it.
 
 ## Tools
 

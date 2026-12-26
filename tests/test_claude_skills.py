@@ -306,6 +306,27 @@ class Courts(TestCase):
                     self.assertNotEqual(run(package, "court_finder.py", "--language", language, "search", query)[1]["notice"],
                                         run(package, "court_finder.py", "search", query)[1]["notice"])
 
+    def test_courts_are_found_by_the_names_people_write(self):
+        for name, key in (("EDNY", "nyed"), ("S.D.N.Y.", "nysd"), ("N.D. Cal.", "cand"), ("E.D. Pa.", "paed"), ("D. Mass.", "mad"),
+                          ("D.D.C.", "dcd"), ("N.D. W. Va.", "wvnd"), ("D. Guam", "gud"), ("Bankr. D. Del.", "deb"),
+                          ("SDNY bankruptcy", "nysb"), ("2d Cir.", "ca2"), ("9th Cir.", "ca9"), ("D.C. Cir.", "caDC"),
+                          ("Fed. Cir.", "ca13"), ("U.S. Court of Appeals for the Second Circuit", "ca2"), ("U.S. Tax Court", "tc")):
+            with self.subTest(name):
+                found = run("court-atlas", "court_finder.py", "search", name)[1]["data"]["records"]
+                self.assertEqual([r["id"] for r in found], ["govinfo:" + key])
+        self.assertEqual(run("court-atlas", "court_finder.py", "search", "SDNY", "--kind", "bankruptcy_scope")[1]["data"]["total"], 0)
+
+    def test_each_federal_court_links_to_its_own_opinions_or_site(self):
+        rows = json.loads((skill("court-atlas") / "scripts/court-catalog.json").read_text(encoding="utf-8"))
+        federal = [r for r in rows if r["govinfo_code"]]
+        self.assertEqual(sum(r["rss_index_listed"] == "listed" for r in federal), 168)
+        for r in federal:
+            with self.subTest(r["id"]):
+                self.assertRegex(r["court_url"], r"^https?://www\.[a-z0-9]+(?:\.uscourts)?\.gov")
+                page = "https://www.govinfo.gov/app/collection/uscourts/"
+                pages = [u for u in (r["source_url"], r.get("govinfo_url", "")) if u.startswith(page)]
+                self.assertEqual([p.rsplit("/", 1)[1] for p in pages], [r["govinfo_code"]] * (r["rss_index_listed"] == "listed"))
+
     def test_feed_import_accepts_only_the_chosen_court(self):
         link = "https://www.govinfo.gov/app/details/USCOURTS-meb-2_10-ap-02064/USCOURTS-meb-2_10-ap-02064-0"
         feed = ("<rss><channel><item><title>Private v. Caption</title><link>{0}</link></item>"

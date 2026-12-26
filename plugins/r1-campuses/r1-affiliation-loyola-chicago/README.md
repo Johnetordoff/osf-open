@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.6084/m9.figshare.35353159.v2 and cite it if it lists Loyola University Chicago.
 
-> Find a dataset by Loyola University Chicago authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.6084/m9.figshare.35353159.v2 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25437961 and cite it if it lists Rice University.
 
-> Find a dataset by Rice University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25437961 into Spanish. Keep the original beside it.
 
 ## Tools
 

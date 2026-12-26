@@ -1,4 +1,9 @@
 [
+["S4306402104","Faculty of Special Education and Rehabilitation (University of Belgrade)","University of Belgrade","RS","","","OpenAlex ROR","University likely","OpenAlex",""],
+["S7407051098","Faculty of Technology, Policy and Management, TU Delft","Delft University of Technology","NL","","","OpenAlex ROR","University likely","Directory only",""],
+["opendoar____::4fc848051e4459b8a6afeb210c3664ec","Faculty of Textile Technology University of Zagreb - Digital Repository","University of Zagreb","HR","https://repozitorij.ttf.unizg.hr","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S4306402613","Fagarkivet (Oslo Metropolitan University)","OsloMet – Oslo Metropolitan University","NO","","","OpenAlex ROR","University likely","OpenAlex",""],
+["S4377196550","FAHCE-UNLP Institutional Repository Academic Memory (National University of La Plata)","Universidad Nacional de La Plata","AR","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["fairsharing_::0233f3bb964cf325a30f8b1c2ed2da93","FAIRDOMHub","University of Manchester | Heidelberg Institute for Theoretical Studies","","https://fairdomhub.org","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["re3data_____::6f41b9126ef300355edb5493b1958f2c","FAIRequest - transfer unit for data and biomaterials","University of Greifswald","DE","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::81baadacf39a11c56ee30acd5455fced","Fairleigh Dickinson University Digital Archives","Fairleigh Dickinson University","US","https://cdm16322.contentdm.oclc.org","","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -610,8 +615,8 @@
 ["S4306400058","Information Systems of the Library \"Dr. Jorge Villalobos Padilla, SJ\" (Iteso, Universidad Jesuita de Guadalajara)","Instituto Tecnológico y de Estudios Superiores de Occidente","MX","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["S4306400046","Information Technology and Libraries (Boston College)","Boston College","US","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["re3data_____::eb17d413911d52061b0a363f16aef08b","Informationssystem Graffiti in Deutschland (INGRID)","Karlsruhe Institute of Technology | Universität Paderborn, Zentrum für Informations- und Medientechnologien | Deutsche Forschungsgemeinschaft | Karlsruher Institut für Technologie, Institut Kunst- und Baugeschichte | Karlsruhe Institute of Technology, Institut für Kunst- und Baugeschichte | Universi","DE","https://www.uni-paderborn.de/forschungsprojekte/ingrid","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S4306400487","Infoscience","EPFL","CH","https://infoscience.epfl.ch","Infoscience (Ecole Polytechnique Fédérale de Lausanne)","OpenAlex ROR","University likely","OpenAlex","finder-for-epfl-infoscience"],
 ["site-2aea26c70f2f9e17a104","Infoscience","EPFL","CH","https://infoscience.epfl.ch","","DSpace","University likely","Directory only",""],
-["S4306400487","Infoscience","EPFL","CH","https://infoscience.epfl.ch","","OpenAlex ROR","University likely","OpenAlex","finder-for-epfl-infoscience"],
 ["opendoar____::eecca5b6365d9607ee5a9d336962c534","Infoscience - EPFL institutional repository","École polytechnique fédérale de Lausanne (EPFL)","CH","https://infoscience.epfl.ch","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["fairsharing_::b91a76b0b2fa7ce160212f53f3d2edba","INFRA-ART Spectral Library","National Institute for Research and Development in Optoelectronics INOE 2000 | Research and Development National Institute for Metals and Radioactive Resources","RO","https://infra-art.eu","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::d9de6a144a3cc26cb4b3c47b206a121a","INFRA-ART Spectral Library","Research and Development National Institute for Metals and Radioactive Resources","RO","https://infra-art.eu","","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -997,6 +1002,7 @@
 ["opendoar____::3435c378bb76d4357324dd7e69f3cd18","Johns Hopkins Bloomberg School of Public Healths OpenCourseWare","Texas A&M University – San Antonio","US","","JHSPH OpenCourseWare","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["S4363607694","Johns Hopkins Research Data Repository","Johns Hopkins University","US","https://archive.data.jhu.edu","","OpenAlex ROR","University likely","OpenAlex",""],
 ["fairsharing_::e2c4c0b38669387a2a842e1fe391d233","Johns Hopkins Research Data Repository","Johns Hopkins University","US","https://archive.data.jhu.edu","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["gdcc.jhu","Johns Hopkins Research Data Repository","Johns Hopkins University","US","https://archive.data.jhu.edu","","DataCite","University likely","DataCite","finder-for-johns-hopkins-research-data"],
 ["site-0a52010f63eb7c0a2003","Johns Hopkins Research Data Repository","Johns Hopkins University","US","https://archive.data.jhu.edu","","Dataverse","University likely","Directory only",""],
 ["opendoar____::9dee60d3205c5eda2a74f342f26bc6e0","JOOUST Repository","Jaramogi Oginga Odinga University of Science and Technology","KE","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::acef5cc0bd5a0c190494e34ea4b04811","Josai International University Repository","Josai International University","JP","https://jiu.repo.nii.ac.jp","","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -1130,12 +1136,5 @@
 ["opendoar____::caa202034f268232c26fac9435f54e15","KCA University Institutional Repository","KCA University","KE","https://repository.kcau.ac.ke","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::26505e0494662534f633586941b77d0c","Keele Research Repository","Keele University","GB","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["S4306402149","Keele Research Repository (Keele University)","Keele University","GB","","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::112e9d677c7483747f216a1470bed734","Keiai University & Chiba Keiai Junior College Repository","Keiai University","JP","https://keiai.repo.nii.ac.jp","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::a8849b052492b5106526b2331e526138","Keio Associated Repository of Academic resources","Keio University","JP","","KOARA","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4377196406","KeiO Associated Repository of Academic Resources (Keio University)","Keio University","JP","","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::11f38f8ecd71867b42433548d1078e38","Keisen University Repository","Keisen University","JP","https://keisen.repo.nii.ac.jp","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["fairsharing_::15c71b874531f45bba372bfc35e9b8cf","Kelvin Smith Library Digital Collections","Case Western Reserve University","US","https://digital.case.edu","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::c42f891cebbc81aa59f8f183243ac2b9","KeMU Institutional Repository","Kenya Methodist University","KE","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::4c22bd444899d3b6047a10b20a2f26db","Kent Academic Repository","University of Kent","GB","","KAR","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4377196264","Kent Academic Repository (University of Kent)","University of Kent","GB","","","OpenAlex ROR","University likely","OpenAlex",""]
+["opendoar____::112e9d677c7483747f216a1470bed734","Keiai University & Chiba Keiai Junior College Repository","Keiai University","JP","https://keiai.repo.nii.ac.jp","","OpenAIRE ROR","University likely","OpenAIRE",""]
 ]

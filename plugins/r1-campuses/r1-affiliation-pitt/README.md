@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25389706 and cite it if it lists University of Pittsburgh–Pittsburgh Campus.
 
-> Find a dataset by University of Pittsburgh–Pittsburgh Campus authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25389706 into Spanish. Keep the original beside it.
 
 ## Tools
 

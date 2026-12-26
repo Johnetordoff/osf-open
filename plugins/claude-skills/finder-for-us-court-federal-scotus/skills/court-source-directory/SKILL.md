@@ -5,7 +5,7 @@ description: "Use when the user wants the official source for U.S. Supreme Court
 
 # Finder for Supreme Court of the United States
 
-Local directory beta for 1 surveyed scope(s). Use the bundled directory to identify public court sources and their access gates. A directory listing is not live opinion retrieval or a complete collection.
+This directory holds the official source for this one court. It works offline. It says where a court publishes and what access requires. It does not search cases or fetch opinions.
 
 Run from the skill folder using Python 3.10+:
 
@@ -14,7 +14,7 @@ Run from the skill folder using Python 3.10+:
 - `python3 scripts/court_finder.py route "federal:scotus"`
 - `python3 scripts/court_finder.py --language es lookup "federal:scotus"`
 
-The route command returns a local source lead, preserving scope, access, verification status and original URL. Nothing is sent anywhere. For a GovInfo scope explicitly listed in the survey, import a user-selected local RSS XML file via `import-feed COURT_ID FILE`. The result is an unverified local snapshot. Never fetch private records, do paid PACER requests, bypass access restrictions, automate browser challenges, or use an alternate account or proxy. No party profiles, filings, personal background searches, or legal advice. No network access, telemetry, persistent queries or secret collection. Preserve source limits and shared cooldowns. Verify jurisdiction, current law and legal citation at the original source.
+The route command gives the official source, the court's own site, the access rules and the next step. Quote the access rules and the link as given. Nothing is sent anywhere. For a GovInfo scope explicitly listed in the survey, import a user-selected local RSS XML file via `import-feed COURT_ID FILE`. The result is an unverified local snapshot. Never fetch private records, do paid PACER requests, bypass access restrictions, automate browser challenges, or use an alternate account or proxy. No party profiles, filings, personal background searches, or legal advice. No network access, telemetry, persistent queries or secret collection. Preserve source limits and shared cooldowns. Verify jurisdiction, current law and legal citation at the original source.
 
 Support: https://github.com/Johnetordoff/osf-open/issues (no personal data or case contents in reports).
 

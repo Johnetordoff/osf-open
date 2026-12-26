@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.14086942 and cite it if it lists Columbia University in the City of New York.
 
-> Find a dataset by Columbia University in the City of New York authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.14086942 into Spanish. Keep the original beside it.
 
 ## Tools
 

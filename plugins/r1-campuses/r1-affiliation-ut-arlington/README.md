@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25399389 and cite it if it lists The University of Texas at Arlington.
 
-> Find a dataset by The University of Texas at Arlington authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25399389 into Spanish. Keep the original beside it.
 
 ## Tools
 

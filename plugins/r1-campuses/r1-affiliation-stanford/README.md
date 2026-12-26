@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.6084/m9.figshare.35349691.v1 and cite it if it lists Stanford University.
 
-> Find a dataset by Stanford University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.6084/m9.figshare.35349691.v1 into Spanish. Keep the original beside it.
 
 ## Tools
 

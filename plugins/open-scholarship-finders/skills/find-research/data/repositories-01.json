@@ -733,6 +733,7 @@
 ["S4306401524","BRICS Law Journal (University of Tyumen)","University of Tyumen","RU","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["fairsharing_::75e33da9b103b7b91dcd8da0abe1354b","BridgeDb","Heriot-Watt University | University of Missouri, USA | University of Manchester | Gladstone Institute of Cardiovascular Disease, San Francisco, USA | Department of Bioinformatics - BiGCaT, Maastricht University, Maastricht, the Netherlands","","https://bridgedb.github.io","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["fairsharing_::3f4366aeb9c157cf9a30c90693eafc55","Bridges","Monash University","AU","https://bridges.monash.edu","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["monash.repo","Bridges","Monash University","AU","https://bridges.monash.edu","","DataCite","University likely","DataCite","finder-for-monash-bridges"],
 ["opendoar____::3d57fe6de705fec3cecae336ae23a03a","Bridgewater College Digital Commons","Ridgewater College","US","https://digitalcommons.bridgewater.edu","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["S7407053230","Brigham Young University","Brigham Young University","US","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["S4306400895","Bristol Research (University of Bristol)","University of Bristol","GB","https://data.bris.ac.uk/data","","OpenAlex ROR","University likely","OpenAlex",""],
@@ -904,6 +905,7 @@
 ["site-a8d653800137b77fdbd7","CERES","Cranfield University","GB","https://dspace.lib.cranfield.ac.uk","","DSpace","University likely","Directory only",""],
 ["S4306401778","CERES (Cranfield University)","Cranfield University","GB","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["fairsharing_::34f98c7c5d7063181da890ea8d25265a","CERES Research Repository","Cranfield University","GB","https://cord.cranfield.ac.uk","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["cern.cds","CERN Repository","CERN","CH","https://repository.cern","","DataCite","University likely","DataCite","finder-for-cern-institutional-repository"],
 ["re3data_____::3d83b4e38d3a20723a919d54f5d85a0b","CESA | Repositorio de datos académicos","Colegio de Estudios Superiores de Administración","CO","https://opendata.cesa.edu.co","","OpenAIRE ROR Dataverse","University likely","OpenAIRE",""],
 ["site-a6f004719dfd9adc8f52","CEU Repositorio Institucional","Fundación Universitaria San Pablo-CEU","ES","https://repositorioinstitucional.ceu.es","","DSpace","University likely","Directory only",""],
 ["S4306401561","CEU Repositorio Institucional (Fundación Universitaria San Pablo CEU)","Universidad San Pablo CEU","ES","https://repositorioinstitucional.ceu.es/home","","OpenAlex ROR","University likely","OpenAlex",""],
@@ -1122,6 +1124,5 @@
 ["fairsharing_::bc05ca60f2f0d67d0525f41d1d8f8717","correspSearch","Berlin-Brandenburg Academy of Sciences and Humanities","DE","https://correspsearch.net/en/home.html","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["re3data_____::eca3bfe1dc0dd9a579177653039f6ca6","correspSearch - Search scholarly editions of letters","Berlin-Brandenburg Academy of Sciences and Humanities | Deutsche Forschungsgemeinschaft","DE","https://correspsearch.net/en/home.html","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::819e3d6c1381eac87c17617e5165f38c","Corvinus Research Archive","Corvinus University of Budapest","HU","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4306401216","Corvinus Research Archive (Corvinus University of Budapest)","Corvinus University of Budapest","HU","","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::a5e0ff62be0b08456fc7f1e88812af3d","Corvinus University of Budapest Ph.D. dissertations","Corvinus University of Budapest","HU","","Ph.D. dissertations of the Corvinus University of Budapest","OpenAIRE ROR","University likely","OpenAIRE",""]
+["S4306401216","Corvinus Research Archive (Corvinus University of Budapest)","Corvinus University of Budapest","HU","","","OpenAlex ROR","University likely","OpenAlex",""]
 ]

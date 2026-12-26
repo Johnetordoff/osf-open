@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.24634670 and cite it if it lists Carnegie Mellon University.
 
-> Find a dataset by Carnegie Mellon University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.24634670 into Spanish. Keep the original beside it.
 
 ## Tools
 

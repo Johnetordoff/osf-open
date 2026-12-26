@@ -1,4 +1,11 @@
 [
+["S4377196971","Institutional Repository of Institute for the History of Natural Sciences, Chinese Academy of Sciences (Institute for History of Natural Sciences)","Institute for History of Natural Sciences","CN","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["opendoar____::44ac09ac6a149136a4102ee4b4103ae6","Institutional Repository of Institute for the History of Natural Sciences, Chinese Academy of Sciences(IHNS OpenIR,中国科学院自然科学史研究所机构知识库)","Institute for the History of Natural Sciences, Chinese Academy of Sciences","CN","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::778609db5dc7e1a8315717a9cdd8fd6f","Institutional Repository of Institute of Automation, CAS","Chinese Academy of Science (中国科学院)","CN","","SIA OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::046ddf96c233a273fd390c3d0b1a9aa4","Institutional Repository of Institute of Chemistry, CAS","Chinese Academy of Science (中国科学院)","CN","","ICCAS OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::6211080fa89981f66b1a0c9d55c61d0f","Institutional Repository of Institute of Coal Chemistry, CAS","Chinese Academy of Science (中国科学院)","CN","","SXICC OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::68d309812548887400e375eaa036d2f1","Institutional Repository of Institute of Computing Technology, CAS","Chinese Academy of Science (中国科学院)","CN","","ICT OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::e58aea67b01fa747687f038dfde066f6","Institutional Repository of Institute of Earth Environment, CAS","Chinese Academy of Science (中国科学院)","CN","","IEECAS OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["opendoar____::46a558d97954d0692411c861cf78ef79","Institutional Repository of Institute of Geographic Sciences and Natural Resources Research, CAS","Chinese Academy of Science (中国科学院)","CN","","IGSNRR OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["opendoar____::49c0b9d84c2a16fcaf9d25694fda75e1","Institutional Repository of Institute of Modern Physics, CAS","Chinese Academy of Science (中国科学院)","CN","","IMP OpenIR","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["opendoar____::fdf1bc5669e8ff5ba45d02fded729feb","Institutional Repository of Institute of Process Engineering, CAS (IPE-IR）","INSTITUTE OF PROCESS ENGINEERING, CAS(中国科学院过程工程研究所）","CN","","CASIPE-IR","OpenAIRE","Other or uncertain","OpenAIRE",""],
@@ -566,7 +573,6 @@
 ["S7407053304","Legacy IGSN ID re-registration for Geoscience Australia SAMPLES data","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S7407060660","Legal Design Journal","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["opendoar____::9e82757e9a1c12cb710ad680db11f6f1","Legal Tools","International Criminal Court","NL","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407055445","Lehigh Preserve","Lehigh University","US","https://preserve.lehigh.edu","","OpenAlex","University likely","OpenAlex","finder-for-lehigh-preserve"],
 ["S7407051555","Leibniz Centre for Tropical Marine Research (ZMT)","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S7407122331","Leibniz Data Manager - CAIMed","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S7407052941","Leibniz Institute of Ecological Urban and Regional Development","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
@@ -1503,16 +1509,5 @@
 ["opendoar____::49c9adb18e44be0711a94e827042f630","Oslo University Colleges PROJECT.iu.hio.no","Høgskolen i Oslo og Akershus (Oslo and Akershus University College)","NO","","PROJECT.iu.hio.no","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["S7407051672","osnaData","","","https://osnadata.ub.uni-osnabrueck.de","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["opendoar____::908075ea2c025c335f4865f7db427062","Osrodek Karta Biblioteka Cyfrowa","KARTA Center Foundation","PL","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407052966","Ostbayerische Technische Hochschule Regensburg (OTH Regensburg)","","","https://opus4.kobv.de/opus4-oth-regensburg/home","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407059935","OstData","","","https://www.ostdata.osmikon.de","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S4306402487","OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)","Office of Scientific and Technical Information","US","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407051989","OSU-MGR","","","https://osu-mgr.org","","OpenAlex","Other or uncertain","Directory only",""],
-["opendoar____::3bc31a430954d8326605fc690ed22f4d","Otos","Statistics Finland","FI","https://otos.stat.fi","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407052996","Otto-von-Guericke-Universität Magdeburg","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S4306400880","Otwórz książkę (Funduszu Stypendialnego i Szkoleniowego.)","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S4306401573","Otwórz Książkę (Polish Academy of Sciences)","Polish Academy of Sciences","PL","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["opendoar____::a63fc8c5d915e1f1a40f40e6c7499863","Ounongo Repository","Polytechnic of Namibia","NA","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["S7407064309","ourheritage.ac.nz | OUR Heritage, University of Otago Library, Dunedin, New Zealand","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407060106","Outils et Ressources pour un Traitement Optimisé de la LANGue","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
-["S7407052366","OWEY","Institut Pasteur","FR","https://www.pasteur.fr/fr","","OpenAlex","Other or uncertain","OpenAlex",""]
+["S7407052966","Ostbayerische Technische Hochschule Regensburg (OTH Regensburg)","","","https://opus4.kobv.de/opus4-oth-regensburg/home","","OpenAlex","Other or uncertain","OpenAlex",""]
 ]

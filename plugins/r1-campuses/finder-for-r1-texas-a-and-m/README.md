@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17605/osf.io/4nce2 and cite it if it lists Texas A&M University–College Station.
 
-> Find a dataset by Texas A&M University–College Station authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17605/osf.io/4nce2 into Spanish. Keep the original beside it.
 
 ## Tools
 

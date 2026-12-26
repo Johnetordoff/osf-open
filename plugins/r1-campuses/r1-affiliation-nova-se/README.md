@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.25910/pjvr-1d57 and cite it if it lists Nova Southeastern University.
 
-> Find a dataset by Nova Southeastern University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.25910/pjvr-1d57 into Spanish. Keep the original beside it.
 
 ## Tools
 

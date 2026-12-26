@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.21248/hpsg.2014.11 and cite it if it lists University at Albany.
 
-> Find a dataset by University at Albany authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.21248/hpsg.2014.11 into Spanish. Keep the original beside it.
 
 ## Tools
 

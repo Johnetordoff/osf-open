@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.48617/etd.1520 and cite it if it lists Brandeis University.
 
-> Find a dataset by Brandeis University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.48617/etd.1520 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25103541 and cite it if it lists Louisiana State University and Agricultural & Mechanical College.
 
-> Find a dataset by Louisiana State University and Agricultural & Mechanical College authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25103541 into Spanish. Keep the original beside it.
 
 ## Tools
 

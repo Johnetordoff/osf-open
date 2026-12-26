@@ -1,4 +1,4 @@
-# Finder for Missing Data & Code for Claude
+# Finder for Missing Data & Code
 
 Turn a data availability statement into a checklist of datasets, code and supplements, then check their DOI and GitHub records. Does not open files or test whether results reproduce.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-missing-data-code@osf-open-plugins
 ```
 
-The checks are small Python scripts. They need Python 3.10 or newer and access to api.crossref.org, api.datacite.org and api.github.com. No account or API key is needed. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. The checks are small Python scripts. They need Python 3.10 or newer and access to api.crossref.org, api.datacite.org and api.github.com. No account or API key is needed. In Claude chat or Cowork, first allow those sites under Settings > Capabilities. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,17 @@ Claude pulls possible DOIs and GitHub links out of your text on your own device,
 ## Limits
 
 A record that exists does not prove the files are open, complete or usable. Nothing is downloaded or run.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude can't reach the site | In Claude chat or Cowork, allow `api.crossref.org`, `api.datacite.org` and `api.github.com` under Settings > Capabilities, then ask again. |
+| Python 3.10 or newer is needed | In Claude Code, update Python on your computer. In Claude chat or Cowork, turn on code execution under Settings > Capabilities. |
+| Requests are limited | Wait for the time that Claude gives. It does not try another way around the limit. |
+| A link is not picked up | Paste the DOI or address on its own line. Claude shows you the list before it checks anything. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

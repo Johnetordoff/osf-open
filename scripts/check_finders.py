@@ -19,7 +19,7 @@ def read(path):
 def examples(name, guide):
     """Run exactly the input objects that researchers copy from the guide."""
     key = name.removeprefix("finder-for-").replace("-", "_")
-    blocks = re.findall(r"^```json\s*\n(.*?)\n```\s*$", guide, re.M | re.S)
+    blocks = re.findall(r"`(\{[^`]+\})`", guide)
     assert len(blocks) >= 3, (name, "missing research examples")
     for block in blocks:
         args = json.loads(block)

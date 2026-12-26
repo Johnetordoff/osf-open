@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.18366702 and cite it if it lists Washington University in St. Louis.
 
-> Find a dataset by Washington University in St. Louis authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.18366702 into Spanish. Keep the original beside it.
 
 ## Tools
 

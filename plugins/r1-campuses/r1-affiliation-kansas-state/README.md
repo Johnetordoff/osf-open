@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.7910/dvn/cgzwnx and cite it if it lists Kansas State University.
 
-> Find a dataset by Kansas State University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.7910/dvn/cgzwnx into Spanish. Keep the original beside it.
 
 ## Tools
 

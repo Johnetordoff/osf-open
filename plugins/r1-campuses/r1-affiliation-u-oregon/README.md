@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5061/dryad.p2ngf1w6q and cite it if it lists University of Oregon.
 
-> Find a dataset by University of Oregon authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5061/dryad.p2ngf1w6q into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25404713 and cite it if it lists University of Rochester.
 
-> Find a dataset by University of Rochester authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25404713 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.6084/m9.figshare.35337735.v1 and cite it if it lists The University of Texas at San Antonio.
 
-> Find a dataset by The University of Texas at San Antonio authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.6084/m9.figshare.35337735.v1 into Spanish. Keep the original beside it.
 
 ## Tools
 

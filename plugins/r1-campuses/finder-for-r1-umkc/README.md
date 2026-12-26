@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.24946824 and cite it if it lists University of Missouri–Kansas City.
 
-> Find a dataset by University of Missouri–Kansas City authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.24946824 into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -1,4 +1,4 @@
-# Finder for Biogen Clinical Research for Claude
+# Finder for Biogen Clinical Research
 
 Find clinical trials with Biogen as the lead sponsor and check an exact NCT number. Works through Claude's own web search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-biogen@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Find Biogen trials on spinal muscular atrophy. Give the NCT number and status for each.
 
 > Check NCT02594124. Is Biogen the lead sponsor?
+
+> Which Biogen trials are recruiting now? Link to each one.
 
 ## How it works
 
@@ -24,6 +26,16 @@ Claude searches the source's own pages, opens each record and checks its ID and 
 ## Limits
 
 A registration does not show that a treatment works. Patient-level data needs an application through Vivli, which this plugin never submits. Not medical advice.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

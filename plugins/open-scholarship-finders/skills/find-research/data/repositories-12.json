@@ -1,4 +1,14 @@
 [
+["S4363604135","Sir Lawrence Alma-Tadema Collection Online","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["opendoar____::b90c46963248e6d7aab1e0f429743ca0","sir parashurambhau collection","Sir Parashurambhau College","IN","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["opendoar____::9c8661befae6dbcd08304dbf4dcaf0db","Sirnak University Institutional Repository","Şırnak Üniversitesi (Sirnak University)","TR","","Şırnak University Institutional Repository","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["S7407052846","Sisekaitseakadeemia","","","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S7407053074","Sistema de gestión de datos de Investigación, Universidad de Antioquia","","","","","OpenAlex","Other or uncertain","Directory only",""],
+["opendoar____::ba825ea8a40c385c33407ebe566fa1bc","Sistema de Gestión del Conocimiento ANLIS MALBRÁN","Administración Nacional de Laboratorios e Institutos de Salud","AR","https://sgc.anlis.gob.ar","(SGC-ANLIS","OpenAIRE","Other or uncertain","OpenAIRE",""],
+["S7407089579","Sistema de Información Científica SIC - USACH","","","https://sic.usach.cl","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S7407051465","Sistema de Información de Biodiversidad de Ecuador SiB-Ec","Global Biodiversity Information Facility","DK","","","OpenAlex","Other or uncertain","OpenAlex",""],
+["S4306402143","Sistema de Revistas de la Universidad de Antioquia (Universidad de Antioquia)","","","","","OpenAlex","Other or uncertain","Directory only",""],
+["S4377196115","Site cant be reached","","","","","OpenAlex","Other or uncertain","Directory only",""],
 ["opendoar____::4e316bf7cad703ffd97bd72c174b72c6","Sivas Bilim ve Teknoloji University Institutional Repository","Sivas Bilim ve Teknoloji University","TR","https://acikerisim.sivas.edu.tr","","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["opendoar____::eb76370dc310e4cf08aa362593c451a1","Sivas Cumhuriyet University Research Information System","Sivas Cumhuriyet University","TR","https://avesis.cumhuriyet.edu.tr","SCU AVESIS","OpenAIRE","Other or uncertain","OpenAIRE",""],
 ["S4306402648","SJOM (CROSSREF)","Crossref","US","","","OpenAlex","Other or uncertain","OpenAlex",""],
@@ -1279,10 +1289,5 @@
 ["S7407050935","中国科学院科学数据中心","","","https://www.casdc.cn","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["S4306402025","기초학문자료센터(KRM) (Korea Research Foundation)","National Research Foundation of Korea","KR","","","OpenAlex","Other or uncertain","OpenAlex",""],
 ["opendoar____::f0eaf559f89ca17022783964ebe9cdfd","한국해양대학교(KMOU)","","","","","OpenAIRE","Other or uncertain","OpenAIRE",""],
-["cern.cds","CERN Repository","CERN","CH","","","","University likely","DataCite","finder-for-cern-institutional-repository"],
-["monash.repo","Bridges","Monash University","AU","","","","University likely","DataCite","finder-for-monash-bridges"],
-["bl.ucld","UCL Research Data Repository","University College London","GB","","","","University likely","DataCite","finder-for-ucl-research-data-repository"],
-["gdcc.jhu","Johns Hopkins Research Data Repository","Johns Hopkins University","US","","","","University likely","DataCite","finder-for-johns-hopkins-research-data"],
-["pu.dataspace","Princeton Data Commons","Princeton University","US","","","","University likely","DataCite","finder-for-princeton-data-commons"],
 ["uva.libra","LibraData","University of Virginia","US","","","","University likely","DataCite","finder-for-uva-libradata"]
 ]

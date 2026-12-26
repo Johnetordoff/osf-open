@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17632/yrgz726pr9.1 and cite it if it lists University of Arkansas.
 
-> Find a dataset by University of Arkansas authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17632/yrgz726pr9.1 into Spanish. Keep the original beside it.
 
 ## Tools
 

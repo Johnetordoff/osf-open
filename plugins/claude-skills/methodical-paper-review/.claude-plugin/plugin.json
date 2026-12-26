@@ -1,6 +1,6 @@
 {
   "name": "methodical-paper-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Critically review a published journal paper: methods, bias, statistics, uncertainty and claims, with a check for retraction notices. Gives findings in words, never a score.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,11 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/methodical-paper-review",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/methodical-paper-review",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "peer review",
     "critical appraisal",
@@ -15,7 +20,6 @@
     "measurement",
     "retraction"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "network": {
     "hosts": [
       "api.crossref.org"

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.15428277 and cite it if it lists North Carolina State University at Raleigh.
 
-> Find a dataset by North Carolina State University at Raleigh authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.15428277 into Spanish. Keep the original beside it.
 
 ## Tools
 

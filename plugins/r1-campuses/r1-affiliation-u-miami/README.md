@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.3334/cdiac/otg.goship_p21_325020131025 and cite it if it lists University of Miami.
 
-> Find a dataset by University of Miami authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.3334/cdiac/otg.goship_p21_325020131025 into Spanish. Keep the original beside it.
 
 ## Tools
 

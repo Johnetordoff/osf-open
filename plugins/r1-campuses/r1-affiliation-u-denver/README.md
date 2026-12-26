@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.7910/dvn/et0ggj and cite it if it lists University of Denver.
 
-> Find a dataset by University of Denver authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.7910/dvn/et0ggj into Spanish. Keep the original beside it.
 
 ## Tools
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25330931 and cite it if it lists Georgetown University.
 
-> Find a dataset by Georgetown University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25330931 into Spanish. Keep the original beside it.
 
 ## Tools
 

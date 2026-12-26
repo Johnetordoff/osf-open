@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17861/708v-hv14 and cite it if it lists University of Nebraska–Lincoln.
 
-> Find a dataset by University of Nebraska–Lincoln authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17861/708v-hv14 into Spanish. Keep the original beside it.
 
 ## Tools
 

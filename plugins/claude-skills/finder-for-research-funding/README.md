@@ -1,4 +1,4 @@
-# Finder for Research Funding for Claude
+# Finder for Research Funding
 
 Search open Grants.gov opportunities by topic, sorted by closing date, with missing deadlines flagged. Confirm eligibility and terms with the agency.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-research-funding@osf-open-plugins
 ```
 
-The checks are small Python scripts. They need Python 3.10 or newer and access to api.grants.gov. No account or API key is needed. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. The checks are small Python scripts. They need Python 3.10 or newer and access to api.grants.gov. No account or API key is needed. In Claude chat or Cowork, first allow that site under Settings > Capabilities. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,17 @@ Claude searches posted opportunities for one short topic, checks the first ten a
 ## Limits
 
 First ten results only, from U.S. federal sources. It does not decide whether you are eligible. Deadlines and terms change, so check the official notice.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude can't reach the site | In Claude chat or Cowork, allow `api.grants.gov` under Settings > Capabilities, then ask again. |
+| Python 3.10 or newer is needed | In Claude Code, update Python on your computer. In Claude chat or Cowork, turn on code execution under Settings > Capabilities. |
+| Requests are limited | Wait for the time that Claude gives. It does not try another way around the limit. |
+| Nothing is found | Use one or two topic words. Only open and forecast U.S. federal grants are listed. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17615/0cnd-pk39 and cite it if it lists University of North Carolina at Chapel Hill.
 
-> Find a dataset by University of North Carolina at Chapel Hill authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17615/0cnd-pk39 into Spanish. Keep the original beside it.
 
 ## Tools
 

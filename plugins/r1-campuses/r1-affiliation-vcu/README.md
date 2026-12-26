@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.17605/osf.io/e5n3g and cite it if it lists Virginia Commonwealth University.
 
-> Find a dataset by Virginia Commonwealth University authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.17605/osf.io/e5n3g into Spanish. Keep the original beside it.
 
 ## Tools
 

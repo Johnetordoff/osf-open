@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5061/dryad.jdfn2z3tk and cite it if it lists Southern Illinois University–Carbondale.
 
-> Find a dataset by Southern Illinois University–Carbondale authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5061/dryad.jdfn2z3tk into Spanish. Keep the original beside it.
 
 ## Tools
 

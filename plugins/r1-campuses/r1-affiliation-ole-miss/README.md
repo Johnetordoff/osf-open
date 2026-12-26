@@ -17,7 +17,7 @@ It uses a hosted service, so there is nothing else to install and no account or 
 
 > Check DOI 10.5281/zenodo.25328912 and cite it if it lists University of Mississippi.
 
-> Find a dataset by University of Mississippi authors and translate its title into Spanish. Keep the original beside it.
+> Translate the title of DOI 10.5281/zenodo.25328912 into Spanish. Keep the original beside it.
 
 ## Tools
 
