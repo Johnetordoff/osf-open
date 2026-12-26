@@ -9,9 +9,9 @@ To search several campuses, install the combined [Finder for R1 Universities](..
 /plugin install finder-for-r1-cornell@osf-open-plugins
 ```
 
-These plugins find DataCite records whose creator or contributor has the university's ROR. A match does not establish a campus repository deposit, peer review or full-text access. Send public topics only, and respect any reported cooldown. The names, versions and skills match the packages offered on the hosted site.
+These plugins find DataCite records whose creator or contributor has the university's ROR. A match does not establish a campus repository deposit, peer review or full-text access. Send public topics only, and respect any reported cooldown. The names and skills match the packages offered on the hosted site.
 
-To update, download `/campus/NNN/plugin.zip` for keys 001 through 187 into one folder, then run `python3 scripts/r1_campuses.py FOLDER` and `python3 scripts/marketplace.py`.
+Guides, licenses and manifests come from `python3 scripts/r1_campuses.py`. To update the skills too, download `/campus/NNN/plugin.zip` for keys 001 through 187 into one folder and add that folder to the command. Then run `python3 scripts/marketplace.py`.
 
 | Key | University | Location | Plugin |
 | --- | --- | --- | --- |

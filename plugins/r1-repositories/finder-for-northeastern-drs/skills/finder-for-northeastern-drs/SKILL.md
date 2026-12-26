@@ -1,6 +1,6 @@
 ---
 name: finder-for-northeastern-drs
-description: "Use for this workflow. Search Digital Repository Service at Northeastern University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Digital Repository Service public records. Search Digital Repository Service at Northeastern University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Digital Repository Service

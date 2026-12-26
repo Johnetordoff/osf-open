@@ -1,6 +1,6 @@
 {
   "name": "finder-for-cape-town-zivahub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "extensions": {
     "com.openai": {
       "interface": {

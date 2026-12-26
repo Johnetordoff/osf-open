@@ -1,6 +1,6 @@
 ---
 name: finder-for-penn-state-scholarsphere
-description: "Use for this workflow. Search ScholarSphere at Pennsylvania State University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about ScholarSphere public records. Search ScholarSphere at Pennsylvania State University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for ScholarSphere

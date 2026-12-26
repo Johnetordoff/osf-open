@@ -7,6 +7,7 @@
     "kind": "escholarship",
     "unit": "ucsf",
     "interval": 61000,
-    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address."
+    "note": "eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.",
+    "version": "0.1.2"
   }
 ]

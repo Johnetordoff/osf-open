@@ -19,8 +19,9 @@ from finder_core import (  # noqa: E402
 def normalize(rid):
     if not isinstance(rid, str) or length(rid) > 240:
         raise FinderError("invalid")
-    doi = re.sub(r"^(?:doi:[" + WS + r"]*|https?://(?:dx\.)?doi\.org/|https://datadryad\.org/dataset/doi(?::|%3a))",
+    doi = re.sub(r"^(?:doi:[" + WS + r"]*|https?://(?:dx\.)?doi\.org/|https?://(?:www\.)?datadryad\.org/(?:stash/)?dataset/doi(?::|%3a))",
                  "", trim(rid), count=1, flags=I)
+    doi = re.sub("%2f", "/", doi, count=1, flags=I)
     if not re.fullmatch(r"10\.[0-9]{4,9}/[a-z0-9][a-z0-9._-]{0,180}", doi, I):
         raise FinderError("invalid")
     return doi.lower() if re.fullmatch(r"10\.5061/dryad\..+", doi, I) else doi

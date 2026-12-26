@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-ecu-scholarship",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"
@@ -24,9 +24,14 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
-          "Find one record about “coastal” in The ScholarShip. Check its ID and cite the source."
+          "Find one record about “coastal” in The ScholarShip. Check its ID and cite the source.",
+          "Check W2990304734 in The ScholarShip and cite it.",
+          "Find three The ScholarShip records about “coastal”, with their authors, dates and links."
         ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ecu-scholarship",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

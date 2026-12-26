@@ -1,6 +1,6 @@
 {
   "name": "finder-for-northwestern-prism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search published records in Prism, the Northwestern University repository for health sciences, and check an exact record. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,7 +8,11 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-northwestern-prism",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-northwestern-prism",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "prism.northwestern.edu"

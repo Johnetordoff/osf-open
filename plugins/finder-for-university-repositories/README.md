@@ -1,33 +1,76 @@
 # Finder for University Repositories
 
-An independent local beta by John Tordoff. Python 3.12 or later runs the MCP server over stdio with `python3 runtime.py`, using only the standard library. No account, keys, external packages or telemetry.
+Find university repositories by institution or name and check public research citations within one selected source.
 
-1. Run `find_repositories` with a name such as “Temple University”, a bare hostname such as `www.aiddata.org`, an exact source ID or a local Finder name such as `finder-for-mit-dspace`. Directory queries accept up to 300 characters. Omit URL schemes and paths. You can filter by two-letter country code. Check the repository and institution before choosing a source. Each page lists up to ten entries. Check `hasMore` before requesting another page. A `localFinder` value identifies the source package. It does not confirm installation or publication.
-2. Use `university_search` with that source ID, public keywords up to 120 characters and a limit of one to three. With TUScholarShare, try source `S4306402624` and query “climate”.
-3. If some matches cannot be verified, inspect `omittedCount` and `warnings`. A page with no verifiable matches returns an error when an index supplied records. A successful empty page means the index found no results.
-4. Verify the exact returned ID with `university_record` and the same source. Cite the public record URL. Titles, dates and up to twelve names are metadata. A null `authorCount` means author information is unavailable. A count above the number shown means the list is incomplete. Confirm findings and usage rights separately.
+## Install
 
-Directory lookup stays on the local device. Research searches and record checks send the query or public ID and relevant source filter to OpenAlex or OpenAIRE Graph, or to UVA LibraData for that specific adapter. A service or client may keep logs. No files, deposits, sign-in, stored queries or individual tracking. Avoid private material. Stop on throttles or access challenges. No provider fallback. Data from separate MCP processes does not share an in-memory cooldown. Coordinate provider limits across clients.
-
-## Install in Claude Code
-
-Python 3.12 or newer is required.
-
-```
-/plugin install finder-for-university-repositories --marketplace Johnetordoff/osf-open
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-university-repositories@osf-open-plugins
 ```
 
-## Coverage and attribution
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
-The 20 December 2026 directory contains 15,341 source entries. Of these, 8,373 are likely education-linked entries, including colleges, shared archives and research centers. Count sources separately from institutions. Two indexes can list one repository. Missing links, inactive records and incomplete coverage are possible. A directory hit does not prove institutional ownership or live access. The application never fetches a website supplied by a registry or caller.
+In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex plugin add finder-for-university-repositories@osf-open-plugins`. For another local MCP client, run `python3` with the full path to [runtime.py](runtime.py).
 
-- [OpenAlex sources](https://openalex.org/) filtered by repository type, CC0. Searches require a matching repository location. Public API limits apply.
-- P. Manghi et al., [OpenAIRE Graph v12.0.0](https://doi.org/10.5281/zenodo.23496168), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered to institutional sources and education-linked data repositories. Searches require an exact hostedBy key. On 24 December 2026 this Finder found the expected record through the live v4 API and then confirmed it by its ID.
-- [ROR v2.17](https://doi.org/10.5281/zenodo.25205091), CC0. Education labels include exact identifier links and unambiguous name matches.
-- Additional public entries from [Dataverse](https://dataverse.org/installations/), [DSpace](https://dspace.org/registry/), [APIs.io](https://apis.io/) and institutional pages. Supplement records retain individual sources in the project.
-- The compilation normalizes fields, shortens labels, excludes unsafe links and includes manually reviewed profiles. Source terms remain in effect. MIT covers the code. No affiliation, public directory approval or platform compatibility implied.
+## Try it
 
-[Source and validation notes](https://github.com/Johnetordoff/osf-open/tree/feature/university-repository-finders/university) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+> Find Temple University’s TUScholarShare, search for climate, then verify and cite the first record.
+
+> Which repositories does Yale University have? Say which of them you can search.
+
+> Find the repository at www.aiddata.org and tell me who runs it.
+
+## How it works
+
+1. Ask for a university, a repository name or a bare website such as `www.aiddata.org`. You can add a two-letter country code. Each page lists up to ten repositories.
+2. Pick one repository, then search it with a few public words.
+3. Check a record by its ID before you cite it. The search returns titles, dates and up to twelve names.
+
+`localFinder` in a result names the plugin made for that repository. It does not mean that you have it installed.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `find_repositories` | Looks up a repository by university, name, website, source ID or Finder name. Works offline |
+| `university_search` | Searches one repository by public keywords. Returns up to three records |
+| `university_record` | Checks one record by the exact ID that a search returned |
+
+## Limits
+
+- An entry in the directory shows that an index lists the repository. It does not prove who owns it or that it is online.
+- “Directory only” entries can't be searched here. Use the repository's own site.
+- OpenAlex and OpenAIRE hold part of each repository, so an empty result does not mean that nothing exists. OpenAlex also limits how many anonymous requests you can make each day.
+- If some matches can't be verified, the result says how many were left out. If authors are missing, check the original page before citing.
+- The universities and repositories listed here do not run or endorse this plugin.
+
+## Where the list comes from
+
+The directory was compiled on 20 December 2026 and has 15,346 entries. Of these, 8,381 are likely linked to a university, college or research center. One repository can appear in two indexes. The plugin never opens a website from the list.
+
+- [OpenAlex sources](https://openalex.org/), CC0, limited to repositories.
+- P. Manghi et al., [OpenAIRE Graph v12.0.0](https://doi.org/10.5281/zenodo.23496168), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), limited to institutional and education-linked data repositories, with some names shortened.
+- [ROR v2.17](https://doi.org/10.5281/zenodo.25205091), CC0, for the links to education.
+- The public lists of [Dataverse](https://dataverse.org/installations/), [DSpace](https://dspace.org/registry/) and [APIs.io](https://apis.io/), and pages of the institutions.
+
+The MIT license covers the code. Each source's own terms still apply to its data. [How the list is built and checked](https://github.com/Johnetordoff/osf-open/tree/main/university)
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+
+## Privacy
+
+The directory lookup stays on your computer. A search or record check sends your words or the ID to OpenAlex, OpenAIRE, DataCite or, for LibraData, the University of Virginia. They may keep logs. The plugin saves nothing. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

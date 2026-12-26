@@ -1,6 +1,6 @@
 ---
 name: finder-for-princeton-data-commons
-description: "Use for this workflow. Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository."
+description: "Use when the user asks about Princeton Data Commons public records. Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository."
 ---
 
 # Finder for Princeton Data Commons

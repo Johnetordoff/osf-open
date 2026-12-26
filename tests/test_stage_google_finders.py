@@ -67,7 +67,7 @@ class GoogleFinderStageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             root,name=self.fixture(t)
             (root/"data").mkdir()
-            (root/"data/sources.json.gz").write_bytes(b"fixture")
+            (root/"data/sources.json").write_bytes(b"[]")
             (root/"runtime.py").write_text("# --antigravity-tool-aliases")
             dest=stage.stage(root,Path(t)/"out")
             g=stage.load(dest/"gemini-extension.json")["mcpServers"][name]

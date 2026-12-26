@@ -1,6 +1,6 @@
 ---
 name: finder-for-ecu-scholarship
-description: "Use for this workflow. Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about The ScholarShip public records. Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for The ScholarShip

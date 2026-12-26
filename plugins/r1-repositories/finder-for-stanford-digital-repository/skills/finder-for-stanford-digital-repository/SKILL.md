@@ -1,6 +1,6 @@
 ---
 name: finder-for-stanford-digital-repository
-description: "Use for this workflow. Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Stanford Digital Repository public records. Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Stanford Digital Repository

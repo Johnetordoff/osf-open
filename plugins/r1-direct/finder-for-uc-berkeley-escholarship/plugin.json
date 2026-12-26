@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-uc-berkeley-escholarship",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly.",
   "author": {
     "name": "John Tordoff"
@@ -23,9 +23,14 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
-          "Use Finder for UC Berkeley eScholarship to search for “crowdsourcing, smoke”. Check one result by its ID and cite the source."
+          "Use Finder for UC Berkeley eScholarship to search for “crowdsourcing, smoke”. Check one result by its ID and cite the source.",
+          "Check 29x334z7 in UC Berkeley eScholarship and cite it.",
+          "List five UC Berkeley eScholarship records for “crowdsourcing, smoke”, then the next five."
         ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-uc-berkeley-escholarship",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

@@ -1,4 +1,4 @@
-# Finder for USGS ScienceBase for Claude
+# Finder for USGS ScienceBase
 
 Search USGS research items and check an exact record. Public metadata with source links.
 
@@ -9,17 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-sciencebase@osf-open-plugins
 ```
 
-It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed. Start a new session after installing.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
 ## Try it
 
 > Use Finder for USGS ScienceBase to search for “streamflow”. Check the first result and cite it.
 
+> Check 5f8764f782cebef40f1ab181 in USGS ScienceBase and cite it.
+
+> List five USGS ScienceBase records for “streamflow”, then the next five.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `sciencebase_search` | Searches by public keywords |
+| `sciencebase_record` | Checks one record by its exact ID |
+
+## Limits
+
 Metadata does not establish that files are open to download.
+
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go straight to the source API. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go straight to `www.sciencebase.gov`. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

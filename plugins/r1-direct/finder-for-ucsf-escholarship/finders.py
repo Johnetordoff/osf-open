@@ -792,7 +792,8 @@ def options(campus):
                 "Use public keywords, a limit of 1–10 and page 1–25 for search, or one exact id for lookup.") + " " + source.help
         return explain(error)
 
-    return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name, "version": "0.1.0"},
+    return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name,
+                           "version": campus.get("version", "0.1.0")},
             "tools": tools, "invoke": invoke, "errorMessage": message, "client": client}
 
 

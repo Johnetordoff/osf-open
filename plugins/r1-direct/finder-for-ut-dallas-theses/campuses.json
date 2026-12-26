@@ -10,6 +10,7 @@
     "within": "alma.iepa_pid==61266513520001421",
     "pages": "https://search.library.utdallas.edu/nde/fulldisplay?context=L&vid=01UT_DALLAS:NDE&lang=en&docid=alma",
     "interval": 10000,
-    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Theses from before December 2020 may be missing. Some later ones, such as an honors thesis of 2025, are not in it either. Nor are the other collections of the Digital Repository."
+    "note": "This covers the library's collection \"UT Dallas Theses and Dissertations\". Theses from before December 2020 may be missing. Some later ones, such as an honors thesis of 2025, are not in it either. Nor are the other collections of the Digital Repository.",
+    "version": "0.1.2"
   }
 ]

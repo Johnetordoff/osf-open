@@ -29,7 +29,7 @@ def run(root, key, sources=None):
         assert (root/interface[field]).read_bytes().startswith(b'\x89PNG')
     assert (root/'skills'/name/'SKILL.md').is_file()
     for path,var in [('mcp.json','PLUGIN_ROOT'),('.mcp.json','CLAUDE_PLUGIN_ROOT')]:
-        mcp=read(root/path)['mcpServers'][name]
+        mcp,=read(root/path)['mcpServers'].values()
         assert mcp['command']=='python3' and mcp['args']==['${'+var+'}/runtime.py']
     payload=[]
     def send(method,**params):

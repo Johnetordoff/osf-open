@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-drexel-research-discovery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"
@@ -24,9 +24,14 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
-          "Find one record about “health” in Drexel Research Discovery. Check its ID and cite the source."
+          "Find one record about “health” in Drexel Research Discovery. Check its ID and cite the source.",
+          "Check W4400180752 in Drexel Research Discovery and cite it.",
+          "Find three Drexel Research Discovery records about “health”, with their authors, dates and links."
         ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-drexel-research-discovery",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

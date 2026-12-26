@@ -1,5 +1,4 @@
 """Offline regression: stdio framing, safe config generation, and recovery."""
-import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -96,7 +95,7 @@ class Hardening(unittest.TestCase):
             shutil.copyfile(DIRECTORY / "plugin.json", target / "plugin.json")
             (target / "data").mkdir()
             # No actual repository calls are made; synthetic minimal index.
-            (target / "data/sources.json.gz").write_bytes(gzip.compress(b'[{"id":"S123","name":"Fixture","institution":"Fixture","url":"https://example.invalid"}]'))
+            (target / "data/sources.json").write_bytes(b'[{"id":"S123","name":"Fixture","institution":"Fixture","url":"https://example.invalid"}]')
             self.check_frames([sys.executable, "-I", "-B", str(target / "runtime.py")])
 
     def test_institutional_runtime(self):

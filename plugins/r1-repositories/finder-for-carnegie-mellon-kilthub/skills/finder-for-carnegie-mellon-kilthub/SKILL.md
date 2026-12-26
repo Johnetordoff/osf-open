@@ -1,6 +1,6 @@
 ---
 name: finder-for-carnegie-mellon-kilthub
-description: "Use for this workflow. Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about KiltHub public records. Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for KiltHub

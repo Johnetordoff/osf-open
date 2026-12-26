@@ -1,6 +1,6 @@
 {
   "name": "finder-for-leuven",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Search public KU Leuven Association research records in Lirias and check an exact record. Metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,10 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-leuven",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-leuven",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Finder for KU Leuven Association"
 }

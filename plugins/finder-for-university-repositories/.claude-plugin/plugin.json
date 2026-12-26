@@ -1,6 +1,6 @@
 {
   "name": "finder-for-university-repositories",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find university repositories by institution or name and check public research citations within one selected source.",
   "author": {
     "name": "John Tordoff"
@@ -16,11 +16,17 @@
     "public metadata",
     "research citations"
   ],
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-university-repositories",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-university-repositories",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.openalex.org",
       "api.openaire.eu",
+      "api.datacite.org",
       "dataverse.lib.virginia.edu"
     ]
   },

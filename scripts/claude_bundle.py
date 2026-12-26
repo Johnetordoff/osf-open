@@ -4,7 +4,6 @@ It ships skills and no server: a local server does not run in Claude chat, and 3
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
 run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
 """
-import gzip
 import json
 import re
 import runpy
@@ -41,7 +40,7 @@ FINDERS |= {name.replace("-", "_"): ROOT / f"plugins/claude/finder-for-{name}/ru
 FINDERS["agencies"] = ROOT / "addons/science-finders/finder.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 COLUMNS = ("id", "name", "institution", "country", "url", "aliases", "registries", "scope", "route", "slug")
-# The directory Finder reads one compressed file. The plugin holds plain text in parts instead.
+# The directory Finder reads its parts as objects. The plugin holds shorter rows.
 LOADER = re.compile(r"META = json\.loads\(.*?(?=SOURCES = \{r\[)", re.S)
 PARTS = '''META = %s
 ROWS = [dict(zip(%s, row)) for part in sorted((HERE.parents[1] / "data").glob("repositories-*.json"))
@@ -69,15 +68,14 @@ def singles():
     folders = [*(ROOT / "plugins/r1-repositories").glob("*/data"), *(ROOT / "plugins/claude").glob("*/data")]
     found = {}
     for folder in sorted(folders):
-        plain = folder / "sources.json"
-        text = plain.read_bytes() if plain.is_file() else gzip.decompress((folder / "sources.json.gz").read_bytes())
-        found[folder.parent.name], = json.loads(text)
+        found[folder.parent.name], = json.loads((folder / "sources.json").read_text(encoding="utf-8"))
     return found
 
 
 def repositories():
     """Every directory row, with the reviewed names of the repositories that have their own plugin."""
-    rows = {r["id"]: r for r in json.loads(gzip.decompress((DIRECTORY / "data/sources.json.gz").read_bytes()))}
+    parts = sorted((DIRECTORY / "data").glob("*.json"))
+    rows = {r["id"]: r for part in parts for r in json.loads(part.read_text(encoding="utf-8"))}
     reviewed = {r["id"]: r for r in singles().values()}
     # LibraData is listed with its own server and with DataCite. Its plugin uses DataCite.
     rows = {k: r for k, r in rows.items() if r["route"] != "Dataverse"}

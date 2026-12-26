@@ -1,6 +1,6 @@
 {
   "name": "finder-for-ut-dallas-theses",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search UT Dallas Theses and Dissertations (UT Dallas) and check one exact public record. Asks the source directly.",
   "author": {
     "name": "John Tordoff"
@@ -14,6 +14,10 @@
     "research citations"
   ],
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-ut-dallas-theses",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-ut-dallas-theses",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Finder for UT Dallas Theses"
 }

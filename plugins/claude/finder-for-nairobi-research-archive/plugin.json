@@ -1,6 +1,6 @@
 {
   "name": "finder-for-nairobi-research-archive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "extensions": {
     "com.openai": {
       "interface": {

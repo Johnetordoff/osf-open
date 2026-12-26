@@ -66,7 +66,7 @@ class MarketplaceTests(TestCase):
         self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.slugs()})
         for guide in root.glob("*/README.md"):
             # The builder once named a local artwork path as the metadata provider.
-            self.assertRegex(guide.read_text(), "record IDs go to (OpenAlex|DataCite), which")
+            self.assertRegex(guide.read_text(encoding="utf-8"), "record IDs go to (OpenAlex|DataCite), which")
 
     def test_openai_catalog_waits_for_icon_approval(self):
         def listed():

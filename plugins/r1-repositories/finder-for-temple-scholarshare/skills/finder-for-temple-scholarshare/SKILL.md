@@ -1,6 +1,6 @@
 ---
 name: finder-for-temple-scholarshare
-description: "Use for this workflow. Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about TUScholarShare public records. Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for TUScholarShare

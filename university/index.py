@@ -8,7 +8,7 @@ import unicodedata
 from collections import defaultdict, Counter
 from urllib.parse import urlsplit
 from pathlib import Path
-from build import HERE, ROOT, profiles, pack, write
+from build import HERE, named, profiles, write_data
 
 LIKELY = "University likely"
 OTHER = "Other or uncertain"
@@ -41,7 +41,7 @@ def address(value):
 
 
 def directory(path):
-    named={r["id"]:r for r in profiles()}
+    reviewed={r["id"]:r for r in profiles()}
     rows={}
     by_url=defaultdict(list)
     with path.open(encoding="utf-8") as stream:
@@ -67,8 +67,8 @@ def directory(path):
                 regs.append("ROR")
             aliases=clean(raw["aliases"],500)
             slug=""
-            if key in named:
-                p=named[key]
+            if key in reviewed:
+                p=reviewed[key]
                 aliases=(label+" "+aliases).strip()
                 label,institution,country,slug=p["name"],p["institution"],p["country"],p["slug"]
                 likely=True
@@ -105,7 +105,7 @@ def directory(path):
         rows[key]=dict(id=key,name=clean(name),institution=clean(org),country=country,url=url,registries=[platform],
                        scope=LIKELY,route=ONLY,slug="",aliases="")
         by_url[host].append(key)
-    uva=named["uva"]
+    uva=reviewed["uva"]
     matches=[r for r in rows.values() if r["url"]=="https://dataverse.lib.virginia.edu"]
     if len(matches)!=1:
         raise ValueError("Check UVA identity")
@@ -114,9 +114,9 @@ def directory(path):
     del rows[r["id"]]
     r.update({k:v for k,v in uva.items() if k!="term"})
     rows[r["id"]]=r
-    if not set(named).issubset(rows):
+    if not set(reviewed).issubset(rows):
         raise ValueError("Unresolved reviewed source")
-    return sorted(rows.values(),key=lambda r:(r["scope"]!=LIKELY,r["name"].casefold(),r["id"]))
+    return named(rows.values())
 
 
 if __name__=="__main__":
@@ -124,5 +124,5 @@ if __name__=="__main__":
     parser.add_argument("input",type=Path)
     args=parser.parse_args()
     result=directory(args.input)
-    write(ROOT/"data/sources.json.gz",pack(result))
+    write_data(result)
     print(len(result), Counter((r["scope"],r["route"]) for r in result))

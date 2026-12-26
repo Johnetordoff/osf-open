@@ -1,6 +1,6 @@
 ---
 name: finder-for-lehigh-preserve
-description: "Use for this workflow. Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Lehigh Preserve public records. Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Lehigh Preserve

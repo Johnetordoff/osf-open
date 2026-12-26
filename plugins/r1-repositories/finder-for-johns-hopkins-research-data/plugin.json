@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-johns-hopkins-research-data",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"
@@ -24,9 +24,14 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
-          "Find one record about “robot” in Johns Hopkins Research Data Repository. Check its ID and cite the source."
+          "Find one record about “robot” in Johns Hopkins Research Data Repository. Check its ID and cite the source.",
+          "Check 10.7281/t1/ep0w7y in Johns Hopkins Research Data Repository and cite it.",
+          "Find three Johns Hopkins Research Data Repository records about “robot”, with their authors, dates and links."
         ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-johns-hopkins-research-data",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

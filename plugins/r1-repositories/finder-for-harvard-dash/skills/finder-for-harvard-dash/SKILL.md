@@ -1,6 +1,6 @@
 ---
 name: finder-for-harvard-dash
-description: "Use for this workflow. Search Digital Access to Scholarship at Harvard (DASH) at Harvard University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Digital Access to Scholarship at Harvard (DASH) public records. Search Digital Access to Scholarship at Harvard (DASH) at Harvard University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Digital Access to Scholarship at Harvard (DASH)

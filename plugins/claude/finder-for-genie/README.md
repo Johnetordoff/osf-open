@@ -1,4 +1,4 @@
-# Finder for AACR Project GENIE for Claude
+# Finder for AACR Project GENIE
 
 Search AACR Project GENIE release documentation and public literature citations and check an exact record. Public metadata with source links.
 
@@ -9,17 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-genie@osf-open-plugins
 ```
 
-It connects to the same hosted service as the ChatGPT edition. No account or API key is needed. Start a new session after installing.
+It uses a hosted service, so there is nothing else to install and no account or API key. In Claude Code, start a new session after installing. In Claude chat or Cowork, connect it on the plugin's Connectors tab first.
 
 ## Try it
 
-> Use Finder for AACR Project GENIE to search for “precision medicine”. Check the first result and cite it.
+> Use Finder for AACR Project GENIE to search publications for “precision medicine”. Check the first result and cite it.
 
-Set collection to release for official release documentation or to publications for public citations, and use the same value for the record check. No clinical or patient data is available. Never give medical advice from metadata.
+> Check Project GENIE publication pmid:42373270. Give me its title, date and link.
+
+> Find the official release notes for Project GENIE and link to them.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Searches by public keywords |
+| `lookup` | Checks one record by its exact ID |
+
+## Limits
+
+It covers release notes and published citations. It holds no patient data, and nothing here is medical advice.
+
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | In Claude chat or Cowork, connect the plugin on its Connectors tab. In Claude Code, start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go to the hosted service and the source it queries. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the hosted service and the source it queries. The service may count calls and failures. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

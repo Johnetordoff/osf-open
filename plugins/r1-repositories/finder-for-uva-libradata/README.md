@@ -2,16 +2,51 @@
 
 Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.
 
-Find one record about “climate” in LibraData. Check its ID and cite the source.
+## Install
 
-| Tool | Input | Result |
-| --- | --- | --- |
-| `uva_libradata_search` | `query` and optional `limit` (1–3) | Source-checked matches with omitted count and warnings |
-| `uva_libradata_record` | One returned `id` | Verified citation metadata for that exact record |
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-uva-libradata@osf-open-plugins
+```
 
-Both tools are fixed to **LibraData** (`uva.libra`). Keep the record ID from the search. Check the returned authors and source link before citing. A missing author count leaves attribution unknown. A partial result has `omittedCount` and `warnings`. An unverifiable page returns an error.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
-Run locally with Python 3.12 or later using `python3 runtime.py` over MCP stdio. It needs only the standard library. John Tordoff's independent beta has no institutional endorsement. No credentials, direct downloads, saved queries or analytics. Public keywords and record IDs go to DataCite, which may log them. Verify attribution at the original source. Metadata indexes can be incomplete. Source metadata retains its own terms. Code is MIT.
+## Try it
+
+> Find one record about “climate” in LibraData. Check its ID and cite the source.
+
+> Check 10.18130/V3/0GA0YP in LibraData and cite it.
+
+> Find three LibraData records about “climate”, with their authors, dates and links.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `uva_libradata_search` | Searches by public keywords. Returns up to three records |
+| `uva_libradata_record` | Checks one record by the exact ID that a search returned |
+
+## Limits
+
+Results come from the DataCite index of this repository, which can miss records. A record does not show that its files are open to download. If authors, dates or a license are missing, check the original page.
+
+The university does not run or endorse this plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+
+## Privacy
+
+Your search words and record IDs go to DataCite, which may log them. The plugin saves nothing. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

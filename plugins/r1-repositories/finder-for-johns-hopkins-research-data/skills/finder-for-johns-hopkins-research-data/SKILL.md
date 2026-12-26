@@ -1,6 +1,6 @@
 ---
 name: finder-for-johns-hopkins-research-data
-description: "Use for this workflow. Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository."
+description: "Use when the user asks about Johns Hopkins Research Data Repository public records. Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository."
 ---
 
 # Finder for Johns Hopkins Research Data Repository
