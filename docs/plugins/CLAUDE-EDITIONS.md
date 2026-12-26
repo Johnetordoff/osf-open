@@ -24,7 +24,7 @@ This is the edition with scripts. There is a second one, with the same name, so 
 | | Edition with scripts | Edition without scripts |
 | --- | --- | --- |
 | Folder | [`claude/open-scholarship-finders-scripts`](../../claude/open-scholarship-finders-scripts/README.md) | [`plugins/open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) |
-| Version | 0.3.5 | 0.4.2 |
+| Version | 0.3.5 | 0.4.3 |
 | Install | From this GitHub marketplace, with the command above | From Anthropic's plugin directory, when it is listed there |
 | Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude's own page reading sends them to the listed sites, and web search sends words to the app's search service |
 | Repositories in the plugin | More than 13,000 | 715. The name of any other one goes to OpenAlex |
