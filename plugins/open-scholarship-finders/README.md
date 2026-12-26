@@ -8,10 +8,9 @@ It covers the subjects of all 344 single plugins in the [osf-open repository](ht
 
 ## Install
 
-```sh
-claude plugin marketplace add Johnetordoff/osf-open
-claude plugin install open-scholarship-finders@osf-open-plugins
-```
+This edition is made for Anthropic's plugin directory. When the directory lists it, install it from there.
+
+The GitHub marketplace `osf-open-plugins` does not install this edition. It installs the [edition with scripts](https://github.com/Johnetordoff/osf-open/tree/main/claude/open-scholarship-finders-scripts), which has longer lists and sends lookups from its own programs. Both have the same name, so install only one.
 
 Start a new session after installing. Lookups need Claude's web fetch or web search turned on. Claude may ask before it opens a site. The sites are listed below. They need no account or API key.
 
@@ -142,6 +141,8 @@ The lists of repositories and funders were compiled in December 2026 from these 
 The MIT license covers the guides. Each source's own terms still apply to its data.
 
 ## Privacy
+
+This is how the edition without scripts works. The [edition with scripts](https://github.com/Johnetordoff/osf-open/tree/main/claude/open-scholarship-finders-scripts#privacy) sends lookups in another way.
 
 The plugin sends nothing by itself and has no usage measurement. Nothing goes to its author.
 

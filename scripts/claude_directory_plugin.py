@@ -1,11 +1,11 @@
 """Build Open Scholarship Finders for Anthropic's plugin directory: skills and lists, without any script.
 
 The directory takes only Markdown, text, JSON, YAML and images from a personal account, 500 KiB of text in all.
-So the skills here use Claude's own page reading and web search. The scripts stay in the script edition, which
-scripts/claude_bundle.py builds. This script writes the manifest, the license, the lists and the language guides,
+So the skills here use Claude's own page reading and web search. The scripts stay in the edition that the GitHub
+marketplace installs, which scripts/claude_bundle.py builds. This edition has no marketplace entry. This script writes the manifest, the license, the lists and the language guides,
 and refuses files that the directory does not take. The other files are written by hand in the plugin itself.
 
-Run it after scripts/claude_bundle.py, then run scripts/marketplace.py. Nothing here uses the network.
+Run it after scripts/claude_bundle.py. Nothing here uses the network.
 """
 import json
 from pathlib import Path
@@ -90,7 +90,7 @@ def courts():
 
 def manifest(config):
     page = f"{claude_bundle.REPO}/tree/main/{OUTPUT.relative_to(ROOT).as_posix()}"
-    return dict(claude_bundle.manifest(config), version=config["version"], homepage=page, documentationUrl=page)
+    return dict(claude_bundle.manifest(config), version=config["directoryVersion"], homepage=page, documentationUrl=page)
 
 
 def problems(files):
@@ -116,7 +116,8 @@ def problems(files):
 
 def generate():
     config, known = claude_bundle.load(), json.loads(scripted("find-research/data/sources.json"))
-    files = {".claude-plugin/plugin.json": claude_bundle.encode(manifest(config)), "LICENSE": (ROOT / "LICENSE").read_bytes()}
+    files = {".claude-plugin/plugin.json": claude_bundle.encode(manifest(config)), "LICENSE": (ROOT / "LICENSE").read_bytes(),
+             ".claude-plugin/icon.png": (SCRIPTED / ".claude-plugin/icon.png").read_bytes()}
     lists = {"find-research/data/universities.json": universities(known), "find-research/data/repositories.json": repositories(known),
              "trace-us-funding/data/agencies.json": agencies(), "trace-us-funding/data/repositories.json": funded_repositories(),
              "trace-us-funding/data/portals.json": json.loads(scripted("trace-us-funding/data/portals.json")),
@@ -126,19 +127,13 @@ def generate():
         skill = path.parts[-3]
         files[f"skills/{skill}/references/six-languages.md"] = language_guide(skill)
     skills = [path.name for path in sorted((SCRIPTED / "skills").iterdir())]
-    written = [".claude-plugin/icon.png", "README.md", *(f"skills/{name}/SKILL.md" for name in skills),
+    written = ["README.md", *(f"skills/{name}/SKILL.md" for name in skills),
                *(f"skills/{name}.md" for name in ("find-research/references/sources", "review-published-paper/references/interpretation",
                                                   "find-court-sources/references/guide"))]
     files |= {name: (OUTPUT / name).read_bytes() for name in written}
     if found := list(problems(files)):
         raise SystemExit("\n".join(found))
     return {OUTPUT / name: data for name, data in files.items()}
-
-
-def catalog_entries():
-    config = claude_bundle.load()
-    yield dict(name=config["name"], source="./" + OUTPUT.relative_to(ROOT).as_posix(),
-               description=config["description"], version=config["version"], displayName=config["displayName"])
 
 
 if __name__ == "__main__":

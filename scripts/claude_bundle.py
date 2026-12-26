@@ -1,11 +1,11 @@
-"""Build the script edition of Open Scholarship Finders, which does the work of all the single Claude plugins.
+"""Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
 
-It ships skills with scripts and no server: a local server does not run in Claude chat, and 344 plugins would
-load too many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json,
-then run this script and scripts/claude_directory_plugin.py. The files in WRITTEN are edited in the plugin itself.
+It ships skills and no server: a local server does not run in Claude chat, and 344 plugins would load too
+many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
+run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
 
-Anthropic's directory takes no scripts from a personal account, so scripts/claude_directory_plugin.py builds the
-edition without scripts that is submitted there and listed in the marketplace.
+This is the edition in the GitHub marketplace. Anthropic's directory takes no scripts from a personal account, so
+scripts/claude_directory_plugin.py builds a second edition for it, in plugins/open-scholarship-finders.
 """
 import gzip
 import json
@@ -196,7 +196,7 @@ def hosts(config):
 
 def manifest(config):
     page = f"{REPO}/tree/main/{OUTPUT.relative_to(ROOT).as_posix()}"
-    return dict({k: config[k] for k in ("name", "displayName", "version", "description")}, version=config["scriptsVersion"],
+    return dict({k: config[k] for k in ("name", "displayName", "version", "description")},
                 author={"name": "John Tordoff"}, license="MIT", repository=REPO, homepage=page,
                 keywords=config["keywords"], privacyPolicyUrl=REPO + "/blob/main/docs/finders/PRIVACY.md",
                 termsOfServiceUrl=REPO + "/blob/main/docs/finders/TERMS.md", supportUrl=REPO + "/issues",
@@ -246,6 +246,12 @@ def generate():
             files[name] = (OUTPUT / name).read_bytes()
     files["skills/translate-paper/scripts/web.py"] = files[FUNDING + "scripts/web.py"]
     return {OUTPUT / name: data for name, data in files.items()}
+
+
+def catalog_entries():
+    config = load()
+    yield dict(name=config["name"], source="./" + OUTPUT.relative_to(ROOT).as_posix(),
+               description=config["description"], version=config["version"], displayName=config["displayName"])
 
 
 if __name__ == "__main__":

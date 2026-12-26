@@ -2,18 +2,18 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-This is the edition with scripts. It holds the work of all 344 single plugins, and its scripts check every answer. The [edition in the marketplace](../../plugins/open-scholarship-finders/README.md) has no scripts and uses Claude's own page reading instead, because Anthropic's directory takes no scripts from a personal account. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
+This plugin holds the work of all 344 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
+
+This is the edition with scripts. The GitHub marketplace `osf-open-plugins` installs it. A [second edition without scripts](https://github.com/Johnetordoff/osf-open/tree/main/plugins/open-scholarship-finders) is prepared for Anthropic's plugin directory. It has shorter lists and looks everything up with Claude's own page reading and web search. Both have the same name, so install only one.
 
 ## Install
 
-This edition is not in a marketplace. Get a copy of the repository, then start Claude Code with this folder:
-
 ```sh
-git clone https://github.com/Johnetordoff/osf-open
-claude --plugin-dir osf-open/claude/open-scholarship-finders-scripts
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
-Both editions have the same plugin name. In that session Claude Code uses this one. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
+Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
 
 In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
 
@@ -141,7 +141,7 @@ The MIT license covers the code. Each source's own terms still apply to its data
 
 ## Privacy
 
-Your search words and record IDs go to the site you search. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+In this edition, scripts send your search words and record IDs straight to the site you search. `find-institute-data` and `find-slavery-records` have no scripts, and `translate-paper` can look for a paper without one. There Claude's own web search and page reading send the words to the search service of your app and to the pages it opens. The full lists of repositories are in the plugin, so looking up a name in them sends nothing. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 

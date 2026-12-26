@@ -14,9 +14,9 @@
     },
     {
       "name": "open-scholarship-finders",
-      "source": "./plugins/open-scholarship-finders",
+      "source": "./claude/open-scholarship-finders-scripts",
       "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
-      "version": "0.4.0",
+      "version": "0.3.4",
       "displayName": "Open Scholarship Finders"
     },
     {

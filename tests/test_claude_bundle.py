@@ -1,4 +1,4 @@
-"""Check the edition of Open Scholarship Finders with scripts, which holds the other Finders. No network."""
+"""Check the edition of Open Scholarship Finders with scripts, which the marketplace installs. No network."""
 import ast
 import asyncio
 import glob
@@ -17,7 +17,7 @@ from unittest.mock import patch
 from urllib.error import URLError
 from urllib.parse import unquote, urlsplit
 
-from scripts import claude_bundle, claude_directory_plugin
+from scripts import claude_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = claude_bundle.OUTPUT
@@ -76,7 +76,12 @@ class Package(TestCase):
 
     def test_every_other_plugin_is_covered_or_left_out_once(self):
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]
-        self.assertIn(*claude_directory_plugin.catalog_entries(), market)
+        entry, = (p for p in market if p["name"] == CONFIG["name"])  # One entry, for this edition only.
+        self.assertEqual([entry], list(claude_bundle.catalog_entries()))
+        self.assertEqual(entry["source"], "./claude/open-scholarship-finders-scripts")
+        meta = json.loads((ROOT / entry["source"] / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual([entry[k] for k in ("name", "version", "displayName")], [meta[k] for k in ("name", "version", "displayName")])
+        self.assertNotIn("./plugins/open-scholarship-finders", [p["source"] for p in market])
         places = [name for item in CONFIG["leftOut"] for name in item["plugins"]]
         left_out = len(places)
         places += [name for names in CONFIG["written"].values() for name in names]
@@ -96,7 +101,7 @@ class Package(TestCase):
         self.assertIn(f"holds the work of all {count} single plugins", self.readme())
         guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
         self.assertIn(f"holds the work of all {count} single plugins", guide)
-        self.assertIn(f"/{CONFIG['name']}/README.md) | {CONFIG['description']} |", guide)
+        self.assertIn(f"/{PLUGIN.name}/README.md) | {CONFIG['description']} |", guide)
         self.assertIn(f"puts all {count} single plugins into one", (ROOT / "docs/plugins/README.md").read_text(encoding="utf-8"))
 
     def readme(self):
@@ -121,7 +126,7 @@ class Package(TestCase):
         readme = self.readme()
         self.assertTrue(readme.endswith("\n\n---\n\n" + NOTICE + "\n"))
         self.assertIn(CONFIG["description"], readme)
-        self.assertIn(f"claude --plugin-dir osf-open/{PLUGIN.relative_to(ROOT).as_posix()}", readme)
+        self.assertIn(f"claude plugin install {CONFIG['name']}@osf-open-plugins", readme)
         for host in claude_bundle.hosts(CONFIG):
             self.assertEqual(readme.count(f"| `{host}` |"), 1, host)
         for folder in (PLUGIN / "skills").iterdir():

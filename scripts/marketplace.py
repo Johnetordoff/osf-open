@@ -6,13 +6,13 @@ from zipfile import ZipFile
 
 if __package__:
     from .build_master_plugin_index import product_titles
-    from .claude_directory_plugin import catalog_entries as claude_bundle_entries
+    from .claude_bundle import catalog_entries as claude_bundle_entries
     from .claude_ports import catalog_entries as claude_port_entries
     from .repository_finders import catalog_entries, marketplace_main
     from .package import ROOT, claude_plugin, encode, read
 else:
     from build_master_plugin_index import product_titles
-    from claude_directory_plugin import catalog_entries as claude_bundle_entries
+    from claude_bundle import catalog_entries as claude_bundle_entries
     from claude_ports import catalog_entries as claude_port_entries
     from repository_finders import catalog_entries, marketplace_main
     from package import ROOT, claude_plugin, encode, read

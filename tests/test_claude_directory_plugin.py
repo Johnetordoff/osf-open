@@ -83,15 +83,11 @@ class Files(TestCase):
                 continue
             with self.subTest(name):
                 text = path.read_text(encoding="utf-8")
-                if name != "README.md":  # The README has the two install commands.
-                    self.assertNotIn("```", text)
-                    self.assertNotRegex(text, r"(?i)python|node\.js|\bnpx?\b|\bpip\b|\bcurl\b|\bwget\b|powershell|\bbash\b|\.(?:py|mjs|js|sh)\b")
+                self.assertNotIn("```", text)
+                self.assertNotRegex(text, r"(?i)python|node\.js|\bnpx?\b|\bpip\b|\bcurl\b|\bwget\b|powershell|\bbash\b|\.(?:py|mjs|js|sh)\b")
                 self.assertNotRegex(text, r"(?m)^\s*(?:import |from \w+ import |def |function |const |#!)")
                 self.assertNotRegex(text, r"(?<![\w`])@\.|base64|icon\.png|chatgpt")
                 self.assertNotRegex(text, r"[\w.+-]+@[\w-]+\.(?:com|org|net)|/Users/|/home/(?!case-information)")
-        commands = re.findall(r"```sh\n(.*?)```", read("README.md"), re.S)
-        self.assertEqual(commands, ["claude plugin marketplace add Johnetordoff/osf-open\n"
-                                    "claude plugin install open-scholarship-finders@osf-open-plugins\n"])
 
     def test_the_manifest_adds_nothing_that_runs(self):
         meta = rows(".claude-plugin/plugin.json")
@@ -99,9 +95,6 @@ class Files(TestCase):
         self.assertGreater(tuple(map(int, meta["version"].split("."))), (0, 3, 5))
         self.assertEqual(set(meta), {"name", "displayName", "version", "description", "author", "license", "repository", "homepage",
                                      "keywords", "privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl", "icon"})
-        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]
-        entry, = (p for p in market if p["name"] == meta["name"])
-        self.assertEqual((entry["source"], entry["version"]), ("./plugins/open-scholarship-finders", meta["version"]))
         for name in shipped():
             if "/data/" in name:  # Lists of facts, not settings.
                 self.assertTrue(all(isinstance(cell, str) for row in rows(name) for cell in row), name)
@@ -166,6 +159,40 @@ class Guides(TestCase):
         guide = read("skills/find-court-sources/SKILL.md")
         self.assertIn(f"{len(federal) + len(others)} courts", guide)
         self.assertIn(f"{len(federal)} federal courts", guide)
+
+
+class Editions(TestCase):
+    """The marketplace keeps the edition with scripts. Each README says which one it is and what it sends."""
+
+    def test_readmes_say_how_to_install_each_edition(self):
+        command = "claude plugin install open-scholarship-finders@osf-open-plugins"
+        here, there = read("README.md"), (edition.SCRIPTED / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("claude plugin", here)
+        self.assertIn("The GitHub marketplace `osf-open-plugins` does not install this edition.", here)
+        self.assertIn(command, there)
+        self.assertIn("The GitHub marketplace `osf-open-plugins` installs it.", there)
+        for text, other in (here, edition.SCRIPTED), (there, PLUGIN):
+            self.assertIn(f"/tree/main/{other.relative_to(ROOT).as_posix()}", text)
+            self.assertIn("Both have the same name, so install only one.", text)
+
+    def test_privacy_texts_describe_each_edition(self):
+        here, there = (text.split("\n## Privacy\n", 1)[1] for text in
+                       (read("README.md"), (edition.SCRIPTED / "README.md").read_text(encoding="utf-8")))
+        self.assertIn("Web search sends the search words to the search service", here)
+        self.assertIn("goes to OpenAlex", here)
+        self.assertIn("scripts send your search words and record IDs straight to the site you search", there)
+        for skill in SKILLS:  # Skills that already use Claude's own web search are named.
+            if "web search" in edition.scripted(f"{skill}/SKILL.md"):
+                self.assertIn(f"`{skill}`", there)
+        notice = (ROOT / "docs/finders/PRIVACY.md").read_text(encoding="utf-8")
+        for folder in PLUGIN, edition.SCRIPTED:
+            self.assertIn(f"(../../{folder.relative_to(ROOT).as_posix()}/README.md)", notice)
+
+    def test_the_comparison_matches_both_editions(self):
+        guide = (ROOT / "docs/plugins/CLAUDE-EDITIONS.md").read_text(encoding="utf-8")
+        self.assertIn(f"| Version | {CONFIG['version']} | {rows('.claude-plugin/plugin.json')['version']} |", guide)
+        self.assertIn(f"| More than 13,000 | {len(rows('skills/find-research/data/repositories.json'))}. ", guide)
+        self.assertIn("more than 13,000 repositories", (edition.SCRIPTED / "README.md").read_text(encoding="utf-8"))
 
 
 def tables(text):
