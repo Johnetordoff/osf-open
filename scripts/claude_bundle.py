@@ -51,6 +51,17 @@ for row in ROWS:
 '''
 
 
+# The single skills suggest Study Ledger, an app of its own. This plugin gives its results in the conversation.
+WORDING = (("Offer a copyable summary for Study Ledger.", "Offer a summary that the user can copy."),
+           ("Optionally provide a short note to copy into Study Ledger.", "Offer a short note that the user can copy."),
+           ("A user may copy the report into Study Ledger.", "The user may copy the report."),
+           ("It is suitable for manual transfer to Study Ledger; no live Study Ledger integration or write is present.",
+            "Nothing is sent anywhere."),
+           (" Transfer selected public evidence manually to Study Ledger if desired.", ""),
+           (" This optional Finder does not automatically connect to Study Ledger.", ""),
+           ("| Carry findings into Study Ledger |", "| Keep the findings |"))
+
+
 def load():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
@@ -100,6 +111,28 @@ def split(rows):
     return {f"repositories-{n:02}.json": lines(part) for n, part in enumerate(parts, 1)}
 
 
+def changed(path, *pairs):
+    """A copied script with parts replaced that this plugin does not use. Stops if the source no longer has them."""
+    text = (ROOT / path).read_text(encoding="utf-8")
+    for before, after in pairs:
+        if text.count(before) != 1:
+            raise SystemExit(f"{path} has changed. Update claude_bundle.py. It no longer says: {before}")
+        text = text.replace(before, after)
+    return text.encode()
+
+
+def osf_tools():
+    """Study Ledger's tools without its local web server, which this plugin never starts."""
+    text = changed("study-ledger/server.py", ("import argparse\n", ""), ("import sys\n", ""),
+                   ("from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n", ""),
+                   ('"""Read-only OSF tools for MCP clients. Run with --http for a loopback test endpoint."""',
+                    '"""Read-only OSF tools. The script osf.py calls them."""')).decode()
+    kept, found, _ = text.partition("\n\nclass LocalHandler(")
+    if not found:
+        raise SystemExit("study-ledger/server.py has changed. Update osf_tools in claude_bundle.py.")
+    return (kept.rstrip() + "\n").encode()
+
+
 def directory_finder():
     """The directory Finder, reading the parts and returning up to ten records instead of three."""
     meta = json.loads((DIRECTORY / "plugin.json").read_text(encoding="utf-8"))
@@ -109,7 +142,11 @@ def directory_finder():
     for before in ('"maximum": 3, "default": 3}', "1 <= limit <= 3 "):
         changed += source.count(before)
         source = source.replace(before, before.replace("maximum\": 3", "maximum\": 10").replace("<= 3", "<= 10"))
-    if changed != 4:
+    # LibraData is searched through DataCite here, so nothing asks its own server.
+    for before in (',\n           "Dataverse": ("https://dataverse.lib.virginia.edu", "/api/")',):
+        changed += source.count(before)
+        source = source.replace(before, "")
+    if changed != 5:
         raise SystemExit("The directory Finder has changed. Update directory_finder in claude_bundle.py.")
     return source.encode()
 
@@ -130,6 +167,10 @@ def skill(item):
             else:  # The version is the single plugin's.
                 text = re.sub(r"Beta [0-9.]+ · | · Beta [0-9.]+| · [0-9]+\.[0-9]+\.[0-9]+(?=\n)", "", text)
                 text = text.replace(f"the {old} directory", f"the {new} directory")
+            for before, after in WORDING:
+                text = text.replace(before, after)
+            if name.endswith("six-languages.md"):
+                text = "".join(line for line in text.splitlines(True) if "Study Ledger" not in line)
             for before, after in item.get("replace", ()):
                 if name == "SKILL.md" and text.count(before) != 1:
                     raise SystemExit(f"{item['from']} no longer says: {before}")
@@ -176,17 +217,25 @@ def generate():
     files[scripts + "archive_text.py"] = (ROOT / "plugins/finder-for-internet-archive/scripts/archive_text.py").read_bytes()
     files |= {f"{scripts}finders/{name}.py": path.read_bytes() for name, path in FINDERS.items()}
     files[scripts + "finders/directory.py"] = directory_finder()
+    files[scripts + "finders/zenodo.py"] = changed(
+        FINDERS["zenodo"].relative_to(ROOT),
+        ('BASE = "https://zenodo-finder.johnetordoff.chatgpt.site"\n', f'BASE = "{REPO}"\n'), ('BASE + "/support)"', 'BASE + ")"'))
     files |= {RESEARCH + "data/" + name: data for name, data in split(repositories()).items()}
     known = sources(config)
     files[RESEARCH + "data/sources.json"] = (json.dumps(known, ensure_ascii=False, indent=1) + "\n").encode()
     # Study Ledger's code is the newer one. OSF Open adds the script that a skill can run.
     files[OSF + "scripts/osf.py"] = (ROOT / "plugins/osf-open/skills/review-study/scripts/osf.py").read_bytes()
-    files |= {f"{OSF}scripts/{name}": (ROOT / "study-ledger" / name).read_bytes() for name in ("osf_api.py", "server.py", "tools.json")}
+    files |= {f"{OSF}scripts/{name}": (ROOT / "study-ledger" / name).read_bytes() for name in ("osf_api.py", "tools.json")}
+    files[OSF + "scripts/server.py"] = osf_tools()
     version = json.loads((ROOT / "study-ledger/plugin.json").read_text(encoding="utf-8"))["version"]
     files[OSF + "scripts/plugin.json"] = encode({"name": "study-ledger", "version": version})
     batch = ROOT / "plugins/study-ledger-review-claude-code"
     files |= {f"{OSF}scripts/{path.relative_to(batch).as_posix()}": path.read_bytes()
               for path in (batch / "cases.json", batch / "chatgpt/osf.mjs", *sorted((batch / "review").glob("*.mjs")))}
+    files[OSF + "scripts/chatgpt/osf.mjs"] = changed(
+        "plugins/study-ledger-review-claude-code/chatgpt/osf.mjs",
+        ('    data.review_url = "https://study-ledger-research.pages.dev/review";\n', ""),
+        ("compare the full manuscript locally in Study Ledger Review", "compare the full manuscript in this conversation"))
     for item in config["skills"]:
         files.update(skill(item))
     for name in WRITTEN:

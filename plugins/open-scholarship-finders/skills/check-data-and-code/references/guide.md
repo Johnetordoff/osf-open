@@ -45,7 +45,7 @@ Exit 0 means all IDs matched metadata. Review the findings even then. Exit 1 ind
 
 ## Privacy and support
 
-This optional Finder runs locally. Only selected identifiers go to the chosen registry over HTTPS. Providers receive network metadata. No keys, analytics, remote storage or repository writes. The host's handling of chat and files still applies. Keep outputs private. Transfer selected public evidence manually to Study Ledger if desired.
+This optional Finder runs locally. Only selected identifiers go to the chosen registry over HTTPS. Providers receive network metadata. No keys, analytics, remote storage or repository writes. The host's handling of chat and files still applies. Keep outputs private.
 
 [Crossref relationships](https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/relationships/) · [DataCite](https://support.datacite.org/) · [GitHub](https://docs.github.com/en/rest/repos/repos#get-a-repository) · [Report an issue without sensitive material](https://github.com/Johnetordoff/osf-open/issues)
 

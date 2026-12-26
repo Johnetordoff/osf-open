@@ -288,12 +288,11 @@ export async function execute(name, args, allowShortRetry = true) {
     const paper = await lookup("preprint", preprint);
     const data = compareRecords(plan, paper);
     // Preserve the established input schema. Only screen excerpts after identity is established.
-    data.review_url = "https://study-ledger-research.pages.dev/review";
     if (data.link_status === "explicit") {
       const text = [plan.description,...Object.values(plan.registration_responses || {})].filter(Boolean).join("\n");
       data.screening = compareEvidence({text},{text:paper.description})
         .map(({key,status,note}) => ({key,status,note}));
-      data.screening_scope = "Registration excerpts and preprint abstract only. Use osf_fetch to inspect the cited records and compare the full manuscript locally in Study Ledger Review. No inference of adherence.";
+      data.screening_scope = "Registration excerpts and preprint abstract only. Use osf_fetch to inspect the cited records and compare the full manuscript in this conversation. No inference of adherence.";
     }
     return data;
   }

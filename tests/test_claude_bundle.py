@@ -61,6 +61,19 @@ class Package(TestCase):
         with patch("sys.argv", ["claude_bundle.py", "--check"]):
             claude_bundle.marketplace_main("test", PLUGIN, claude_bundle.generate)
 
+    def test_it_has_no_server_and_sends_nobody_to_another_app(self):
+        for path in sorted(PLUGIN.rglob("*")):
+            if path.suffix not in (".py", ".mjs", ".md") or "__pycache__" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.relative_to(PLUGIN).as_posix()):
+                for word in ("http.server", "socketserver", "serve_forever", "createServer", "chatgpt.site"):
+                    self.assertNotIn(word, text)
+                if path.suffix == ".md" and path.name != "README.md":
+                    self.assertNotIn("Study Ledger", text)
+                if path.suffix == ".mjs":
+                    self.assertNotIn("study-ledger-research.pages.dev", text)
+
     def test_every_other_plugin_is_covered_or_left_out_once(self):
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]
         self.assertIn(*claude_bundle.catalog_entries(), market)

@@ -373,8 +373,7 @@ def hostname(link):
 # One sequential, bounded request. No user-selected hosts, redirects, credentials or retries.
 ALLOWED = {"OpenAlex": ("https://api.openalex.org", "/works"),
            "OpenAIRE": ("https://api.openaire.eu", "/graph/v4/research-products"),
-           "DataCite": ("https://api.datacite.org", "/dois"),
-           "Dataverse": ("https://dataverse.lib.virginia.edu", "/api/")}
+           "DataCite": ("https://api.datacite.org", "/dois")}
 MAXIMUM = 4 * 1024 * 1024
 USER_AGENT = "OpenScholarshipFinder/1.0 (+https://github.com/Johnetordoff/osf-open)"
 _JSON_TYPE = re.compile(r"application/(?:[A-Za-z0-9_.+-]+\+)?json(?:[" + WS + r"]*;|\Z)", I)
