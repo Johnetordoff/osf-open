@@ -29,9 +29,9 @@ TEXT.update(ZENODO_TEXT)
 
 VERSION = "1.1.1"
 SERVER_INFO = {"name": "finder-for-zenodo", "version": VERSION, "title": "Finder for Zenodo"}
-BASE = "https://zenodo-finder.johnetordoff.chatgpt.site"
+BASE = "https://github.com/Johnetordoff/osf-open"
 ZENODO = "https://zenodo.org/api/records"
-HEADERS = {"Accept": "application/json", "User-Agent": "FinderForZenodo/" + VERSION + " (+" + BASE + "/support)"}
+HEADERS = {"Accept": "application/json", "User-Agent": "FinderForZenodo/" + VERSION + " (+" + BASE + ")"}
 MAX_BODY = 8 * 1024 * 1024
 
 

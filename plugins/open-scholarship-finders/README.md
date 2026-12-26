@@ -122,7 +122,7 @@ The scripts send a request only to the site that holds the records you ask for.
 | Requests are limited | Wait for the time that Claude gives, or use another source |
 | A source key is not known | Ask Claude to look up the repository by the name of its university |
 
-If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details. To report a security problem, follow the [security policy](https://github.com/Johnetordoff/osf-open/blob/main/SECURITY.md).
 
 ## Where the lists come from
 

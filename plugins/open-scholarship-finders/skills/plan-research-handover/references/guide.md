@@ -36,7 +36,7 @@ Use one UTF-8 JSON object up to 32 KiB. Topic values accept 3–75 characters an
 
 ## Privacy and help
 
-Only the described public fields go to the provider over HTTPS. Providers can observe network metadata. Keep result files private. Chat and file handling depend on your host. No built-in telemetry, credential storage or external writes. This optional Finder does not automatically connect to Study Ledger.
+Only the described public fields go to the provider over HTTPS. Providers can observe network metadata. Keep result files private. Chat and file handling depend on your host. No built-in telemetry, credential storage or external writes.
 
 [Provider documentation](https://docs.github.com/en/rest/repos/repos#get-a-repository) · [Help desk](https://openscholarshipframework.org/help/)
 

@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "sourcePath": "plugins/open-scholarship-finders",
       "sourceKind": "local",
       "scope": "finder",
@@ -129,11 +129,11 @@
       },
       "code": {
         "files": 68,
-        "loc": 14338,
-        "uniqueFiles": 16,
-        "uniqueLoc": 3738,
-        "sharedFiles": 52,
-        "sharedLoc": 10600,
+        "loc": 14267,
+        "uniqueFiles": 18,
+        "uniqueLoc": 4801,
+        "sharedFiles": 50,
+        "sharedLoc": 9466,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -277,10 +277,10 @@
       "code": {
         "files": 6,
         "loc": 977,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 6,
-        "sharedLoc": 977,
+        "uniqueFiles": 1,
+        "uniqueLoc": 421,
+        "sharedFiles": 5,
+        "sharedLoc": 556,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -596,10 +596,10 @@
       "code": {
         "files": 4,
         "loc": 2487,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 2487,
+        "uniqueFiles": 1,
+        "uniqueLoc": 713,
+        "sharedFiles": 3,
+        "sharedLoc": 1774,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {

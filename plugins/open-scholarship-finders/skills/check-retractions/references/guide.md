@@ -21,7 +21,7 @@ The example pairs an article and its erratum. The last position deliberately rem
 | Read corrected results | Open the linked correction and compare the exact finding with your draft. |
 | Review a retraction | Read the notice before relying on the article. Keep distinct notices visible. |
 | Identify gaps | Review unverified, manual-review and the hold field. |
-| Carry findings into Study Ledger | Copy selected public links and your interpretation into your own notes manually. |
+| Keep the findings | Copy selected public links and your interpretation into your own notes manually. |
 
 ## Reading results
 
