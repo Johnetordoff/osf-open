@@ -296,15 +296,16 @@ def rpc(f,req):
     if 'id' not in req: return None
     id=req['id'];method=req.get('method');p=req.get('params',{})
     def reply(result): return {'jsonrpc':'2.0','id':id,'result':result}
-    if method=='initialize': return reply({'protocolVersion':'2025-03-26','capabilities':{'tools':{}},'serverInfo':{'name':'finder-for-'+f.key,'version':'0.1.1'}})
+    if method=='initialize': return reply({'protocolVersion':'2025-03-26','capabilities':{'tools':{}},'serverInfo':{'name':'finder-for-'+f.key,'version':'0.1.2'}})
     if method=='ping': return reply({})
     if method=='tools/list':
         tools=[]
         for op,required in [('search','query'),('record','id')]:
-            props={required:{'type':'string'},'locale':{'type':'string','enum':f.p['locales'],'default':'en'}}
-            if op=='search': props['limit']={'type':'integer','minimum':1,'maximum':5}
+            about='Public keywords, up to 120 characters.' if op=='search' else 'The exact record ID that a search returned.'
+            props={required:{'type':'string','description':about},'locale':{'type':'string','enum':f.p['locales'],'default':'en','description':'Language of the messages. Titles and IDs stay as published.'}}
+            if op=='search': props['limit']={'type':'integer','minimum':1,'maximum':5,'default':3,'description':'Number of results.'}
             desc=LOCALES['en']['browse' if op=='search' and f.p['kind']=='oai' else op]
-            tools.append({'name':f.key+'_'+op,'description':desc+' — '+f.p['name']+(' (OpenAIRE index; repository version unverified)' if f.p['kind']=='openaire' else ''),'inputSchema':{'type':'object','properties':props,'required':[required],'additionalProperties':False},'annotations':{'readOnlyHint':True,'destructiveHint':False}})
+            tools.append({'name':f.key+'_'+op,'title':('Search ' if op=='search' else 'Read a record from ')+f.p['name'],'description':desc+' — '+f.p['name']+(' (OpenAIRE index; repository version unverified)' if f.p['kind']=='openaire' else ''),'inputSchema':{'type':'object','properties':props,'required':[required],'additionalProperties':False},'annotations':{'readOnlyHint':True,'destructiveHint':False,'idempotentHint':True,'openWorldHint':True}})
         return reply({'tools':tools})
     if method=='tools/call' and isinstance(p,dict) and p.get('name') in (f.key+'_search',f.key+'_record'):
         result=f.invoke(p['name'].rsplit('_',1)[-1],p.get('arguments',{}))

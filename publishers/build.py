@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "scripts"))
 from listing import REPO as URL, guide, openai_links  # noqa: E402
 
-OWL_SHA256 = "052928257b6d02b97af1711ab7a6f64dc9320c4adbbd5bf498d293649f81d93c"
+OWL_SHA256 = "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0"  # The approved owl, master.png, at the size of a listing icon.
 VERSION = "0.1.2"
 AUTHOR = {"name": "John Tordoff"}
 DETAILS = {
@@ -65,12 +65,14 @@ def files(provider, owl):
     short, supplementary = DETAILS[provider]
     description = short + ". Local checklist and official handoff only; no live submission or account connection."
     links = openai_links("publishers")
+    about = (f"{description} You get a list of what {record['title']} needs, a checked draft and what is still open. You then submit it "
+             "yourself. The plugin never signs in, uploads or publishes, and it is independent of the repository.")
     interface = {
         "category": "Scientific Research", "displayName": label, "developerName": AUTHOR["name"],
         "defaultPrompt": ["Help me prepare a draft for " + record["title"] + " without submitting anything.",
                           "Which details does " + record["title"] + " need before I can deposit my work?",
                           "Check this draft and list what is missing or not confirmed yet."],
-        "shortDescription": "Prepare publication drafts", "longDescription": description,
+        "shortDescription": "Prepare publication drafts", "longDescription": about,
         "brandColor": "#175C43", "brandColorDark": "#BFC8CB",
         "logo": "./assets/icon.png", "logoDark": "./assets/icon.png",
         "composerIcon": "./assets/icon.png", "composerIconDark": "./assets/icon.png",
@@ -111,7 +113,7 @@ The Open Scholarship Framework is a privately funded initiative from John Edward
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--owl", type=Path, default=ROOT.parent / "marketing/finder-logos/master.png")
+    parser.add_argument("--owl", type=Path, default=ROOT.parent / "marketing/finder-logos/owl-512.png")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     owl = args.owl.read_bytes()

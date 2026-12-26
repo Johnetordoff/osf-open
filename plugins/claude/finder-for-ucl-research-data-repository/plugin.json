@@ -1,6 +1,7 @@
 {
   "name": "finder-for-ucl-research-data-repository",
   "version": "0.1.1",
+  "description": "Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

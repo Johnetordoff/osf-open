@@ -1,6 +1,7 @@
 {
   "name": "finder-for-cern-institutional-repository",
   "version": "0.1.1",
+  "description": "Search public research records in the CERN Repository through DataCite and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

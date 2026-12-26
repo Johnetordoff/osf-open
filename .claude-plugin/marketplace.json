@@ -21,13 +21,9 @@
     },
     {
       "name": "study-ledger",
-      "version": "0.3.2",
       "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",
-      "source": {
-        "source": "archive",
-        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/3f9e3a454bce7344b6df91e92a542cacad68f00c/study-ledger/downloads/0.3.2/study-ledger-claude-code.zip",
-        "sha256": "4db3d817d549a84769db97977bf0f9bfa7f3b76fd610a7e10c5942c05502662d"
-      },
+      "version": "0.3.3",
+      "source": "./plugins/study-ledger-claude",
       "displayName": "Study Ledger"
     },
     {

@@ -8,7 +8,7 @@
   },
   "summary": {
     "entries": 352,
-    "localSources": 351,
+    "localSources": 352,
     "scopes": {
       "finder": 206,
       "other": 137,
@@ -129,11 +129,11 @@
       },
       "code": {
         "files": 66,
-        "loc": 14215,
+        "loc": 14218,
         "uniqueFiles": 16,
         "uniqueLoc": 3914,
         "sharedFiles": 50,
-        "sharedLoc": 10301,
+        "sharedLoc": 10304,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -177,9 +177,9 @@
     {
       "id": "osf-open/study-ledger",
       "name": "study-ledger",
-      "version": "0.3.2",
-      "sourcePath": null,
-      "sourceKind": "pinned-archive",
+      "version": "0.3.3",
+      "sourcePath": "plugins/study-ledger-claude",
+      "sourceKind": "local",
       "scope": "study-ledger",
       "publicationState": "tracked-claude-marketplace-entry",
       "repositoryCoverage": {
@@ -188,10 +188,7 @@
       },
       "authentication": "unknown",
       "policies": {},
-      "upstreamRelease": {
-        "url": "https://raw.githubusercontent.com/Johnetordoff/osf-open/3f9e3a454bce7344b6df91e92a542cacad68f00c/study-ledger/downloads/0.3.2/study-ledger-claude-code.zip",
-        "sha256": "4db3d817d549a84769db97977bf0f9bfa7f3b76fd610a7e10c5942c05502662d"
-      },
+      "upstreamRelease": null,
       "rateLimit": {
         "status": "unreconciled",
         "evidence": []
@@ -211,9 +208,11 @@
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
-        "status": "unavailable",
-        "config": null,
-        "authentication": "unknown"
+        "status": "remote-or-mixed",
+        "config": "plugins/study-ledger-claude/.mcp.json",
+        "authentication": "unknown",
+        "serverCount": 1,
+        "remote": true
       },
       "clients": {
         "claude": {
@@ -24706,11 +24705,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 754,
+        "loc": 755,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 754,
+        "sharedLoc": 755,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24779,11 +24778,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 754,
+        "loc": 755,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 754,
+        "sharedLoc": 755,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24852,11 +24851,11 @@
       },
       "code": {
         "files": 1,
-        "loc": 723,
+        "loc": 724,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 1,
-        "sharedLoc": 723,
+        "sharedLoc": 724,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {

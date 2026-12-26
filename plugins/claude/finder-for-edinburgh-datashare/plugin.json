@@ -1,6 +1,7 @@
 {
   "name": "finder-for-edinburgh-datashare",
   "version": "0.1.1",
+  "description": "Search public datasets in Edinburgh DataShare, the University of Edinburgh data repository, through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

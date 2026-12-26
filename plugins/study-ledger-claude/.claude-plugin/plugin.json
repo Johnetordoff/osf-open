@@ -1,17 +1,31 @@
 {
   "name": "study-ledger",
-  "version": "0.3.2",
+  "version": "0.3.3",
+  "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",
   "author": {
     "name": "John Tordoff"
   },
   "license": "MIT",
-  "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",
   "repository": "https://github.com/Johnetordoff/osf-open",
-  "displayName": "Study Ledger",
   "homepage": "https://study-ledger-research.pages.dev/",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-claude",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "preregistration",
+    "Open Science Framework",
+    "preprint",
+    "registered report",
+    "research transparency",
+    "evidence gaps",
+    "citation verification"
+  ],
   "network": {
     "hosts": [
       "open-scholarship-analytics.john-e-tordoff.workers.dev"
     ]
-  }
+  },
+  "displayName": "Study Ledger"
 }

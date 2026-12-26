@@ -27,7 +27,7 @@ Study Ledger is an independent, read-only tool for public Open Science Framework
 
 ## Install from GitHub
 
-Claude Code installs the Claude ZIP from this project’s marketplace. Claude Code and Gemini CLI use the public HTTPS server. The updated Codex plugin uses its platform-specific remote MCP endpoint; the original offline Python server remains available by generating a local config. For GitHub Copilot use the configuration helper below. Select **one** route per client. Review the repository and prompts before trusting local code. For local Python installations, the client starts [server.py](../server.py) over standard input and output. No OSF account, Python packages or listening port are required.
+Claude Code and Codex install the plugin from this project’s marketplace. Claude Code and Gemini CLI use the public HTTPS server. The updated Codex plugin uses its platform-specific remote MCP endpoint; the original offline Python server remains available by generating a local config. For GitHub Copilot use the configuration helper below. Select **one** route per client. Review the repository and prompts before trusting local code. For local Python installations, the client starts [server.py](../server.py) over standard input and output. No OSF account, Python packages or listening port are required.
 
 | Client | Run in a terminal |
 | --- | --- |

@@ -84,11 +84,11 @@ def repository(item):
     """The server files of a repository Finder, then the name and host of the only service it calls."""
     if item["builder"] == "institutional-finders":
         profile = INSTITUTIONS["PROFILES"][item["name"].removeprefix("finder-for-")]
-        return ({"runtime.py": INSTITUTIONS["runtime"](profile).encode()},
+        return ({"runtime.py": INSTITUTIONS["runtime"](profile, item["version"]).encode()},
                 profile["name"], profile["origin"].removeprefix("https://"))
     row, = (r for table in ("profiles.tsv", "queue_profiles.tsv") for r in profiles(table) if r["slug"] == item["name"])
     # The university runtime reads its name, version and title from plugin.json.
-    identity = dict(name=item["name"], version=item["version"],
+    identity = dict(name=item["name"], version=item["version"], description=item["description"],
                     extensions={"com.openai": {"interface": {"displayName": item["title"]}}})
     return ({"plugin.json": encode(identity), "runtime.py": UNIVERSITY.read_bytes(), "data/sources.json": encode([row])},
             row["route"], f"api.{row['route'].lower()}.org")

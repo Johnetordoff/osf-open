@@ -83,16 +83,22 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(read(path / "plugin.json")["name"], item["name"])
         # The kit points to the registered download. The checkout can be ahead of it.
         self.assertEqual(read(ROOT / "server.json")["version"], self.doc["legacy"]["version"])
-        current = read(ROOT / "study-ledger/plugin.json")
-        mirror = read(ROOT / "plugins/study-ledger-claude/.claude-plugin/plugin.json")
-        self.assertEqual(mirror["name"], current["name"])
-        self.assertEqual(mirror["version"], current["version"])
+        # The packages use the measured routes of the pinned release. Their guides and listings can be newer.
+        plugins = ROOT / "plugins"
+        packages = {".claude-plugin": read(plugins / "study-ledger-claude/.claude-plugin/plugin.json"),
+                    ".agents/plugins": read(plugins / "study-ledger-codex/plugin.json")}
+        self.assertEqual({m["name"] for m in packages.values()}, {read(ROOT / "study-ledger/plugin.json")["name"]})
+        self.assertEqual(len({m["version"] for m in packages.values()}), 1)
+        with ZipFile(ROOT / "study-ledger/downloads/0.3.2/study-ledger-claude-code.zip") as z:
+            self.assertEqual(read(plugins / "study-ledger-claude/.mcp.json"), json.loads(z.read(".mcp.json")))
+        self.assertEqual(read(plugins / "study-ledger-codex/mcp.json"), read(ROOT / "study-ledger/mcp.json"))
         for folder in (".agents/plugins", ".claude-plugin"):
             market = read(ROOT / folder / "marketplace.json")
             entries = [item for item in market["plugins"]
                        if item["name"] + "@" + market["name"] == p["marketplace"]["plugin"]]
             self.assertEqual(len(entries), 1)
             if folder == ".claude-plugin":
-                self.assertEqual(entries[0]["version"], current["version"])
+                self.assertEqual(entries[0]["version"], packages[folder]["version"])
+                self.assertEqual(entries[0]["source"], "./plugins/study-ledger-claude")
             else:
-                self.assertEqual(entries[0]["source"], {"source": "local", "path": "./study-ledger"})
+                self.assertEqual(entries[0]["source"], {"source": "local", "path": "./plugins/study-ledger-codex"})

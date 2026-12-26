@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import claude_icons, marketplace, openai_marketplace, r1_campuses, r1_direct, r1_repositories, repository_finders
+from scripts import (claude_icons, marketplace, openai_marketplace, r1_campuses, r1_direct, r1_repositories,
+                     repository_finders, study_ledger)
 
 
 class MarketplaceTests(TestCase):
@@ -28,7 +29,7 @@ class MarketplaceTests(TestCase):
                         self.assertEqual(manifest["displayName"], entry["displayName"])
 
     def test_catalogs_and_portable_files_match_checkout(self):
-        for module in marketplace, openai_marketplace:
+        for module in marketplace, openai_marketplace, study_ledger:
             with self.subTest(module=module.__name__), patch("sys.argv", [module.__file__, "--check"]):
                 module.main()
 

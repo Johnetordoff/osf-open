@@ -1,6 +1,7 @@
 {
   "name": "finder-for-melbourne-minerva-access",
   "version": "0.1.1",
+  "description": "Search public research records in Minerva Access, the University of Melbourne repository, through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

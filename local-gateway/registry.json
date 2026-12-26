@@ -10100,13 +10100,15 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10,
-                  "default": 5
+                  "default": 5,
+                  "description": "Results per page."
                 },
                 "page": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 25,
-                  "default": 1
+                  "default": 1,
+                  "description": "Page number. Keep the same words and limit."
                 },
                 "language": {
                   "type": "string",
@@ -10226,13 +10228,15 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10,
-                  "default": 5
+                  "default": 5,
+                  "description": "Results per page."
                 },
                 "page": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 25,
-                  "default": 1
+                  "default": 1,
+                  "description": "Page number. Keep the same words and limit."
                 },
                 "language": {
                   "type": "string",
@@ -10352,13 +10356,15 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10,
-                  "default": 5
+                  "default": 5,
+                  "description": "Results per page."
                 },
                 "page": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 25,
-                  "default": 1
+                  "default": 1,
+                  "description": "Page number. Keep the same words and limit."
                 },
                 "language": {
                   "type": "string",
