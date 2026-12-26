@@ -27,13 +27,13 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "", providerG
   let id = null;
   const error = (code, message, data) => ({ jsonrpc: "2.0", id, error: { code, message, ...(data ? {data} : {}) } });
   if (!validObject(req) || req.jsonrpc !== "2.0" || typeof req.method !== "string")
-    return error(-32600, "Invalid request");
+    return error(-32600, 'Invalid request. POST a JSON-RPC object such as {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}.');
   if (!Object.hasOwn(req, "id")) return null;
   if (!Number.isSafeInteger(req.id) && typeof req.id !== "string")
-    return error(-32600, "Invalid request ID");
+    return error(-32600, "Use a string or safe integer for the request ID. Omit id for notifications.");
   id = req.id;
   const { method, params = {} } = req;
-  if (!validObject(params)) return error(-32602, "Invalid parameters");
+  if (!validObject(params)) return error(-32602, "Supply params as an object. For tools/call include name and an arguments object matching tools/list.");
   let result;
   switch (method) {
     case "server/discover":
@@ -94,8 +94,12 @@ async function dispatch(req, allowShortRetry = true, wireVersion = "", providerG
       }
       break;
     }
+    case "notifications/initialized":
+    case "notifications/cancelled":
+    case "notifications/roots/list_changed":
+      return error(-32600, "Send notifications without an id. Use ping for a request that needs a response.");
     default:
-      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call for the advertised read-only tools.");
+      return error(-32601, "Unsupported method. Use initialize, tools/list, or tools/call. Supply the advertised tool name in params.name, never as the RPC method.");
   }
   const revision = params._meta?.["io.modelcontextprotocol/protocolVersion"] ?? wireVersion;
   if (revision === "2026-07-28" && ["tools/list","tools/call","resources/list","resources/templates/list","prompts/list"].includes(method))
@@ -383,11 +387,13 @@ export default {
         return new Response(env.OPENAI_CHALLENGE, { headers });
     }
     if (pathname !== "/mcp") return new Response(null, { status: 404, headers });
-    if (request.method !== "POST")
-      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."}, { status: 405, headers: { ...headers, Allow: "POST" } });
     const origin = request.headers.get("Origin");
-    if (origin && origin !== new URL(request.url).origin)
+    if (origin !== null && origin !== new URL(request.url).origin)
       return new Response(null, { status: 403, headers });
+    if (request.method === "HEAD" || request.method === "OPTIONS")
+      return new Response(null, {status: 204, headers: {...headers, Allow: "POST, HEAD, OPTIONS", "Accept-Post": "application/json"}});
+    if (request.method !== "POST")
+      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."}, { status: 405, headers: { ...headers, Allow: "POST", "Accept-Post": "application/json" } });
     if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json")
       return new Response(null, { status: 415, headers });
     if (Number(request.headers.get("Content-Length")) > messageLimit)

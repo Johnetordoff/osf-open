@@ -1,3 +1,5 @@
+import {providerGate} from "../study-ledger/chatgpt/provider-gate.mjs";
+
 // Fixed read-only checks. Never accept a destination, identifier or headers from a caller.
 export const frameworkCron = "4,9,14,20 * * * *";
 const probeMinutes = [4, 9, 14, 20];
@@ -33,6 +35,18 @@ async function smallReply(response) {
   } finally { reader.releaseLock(); }
 }
 
+// Both scheduled jobs read the same OSF API. A tool error may arrive inside
+// HTTP 200. Stop the current group only for a shared provider failure, never for
+// an individual missing record, a bad fixture, or an unrelated page failure.
+export function probeInterruption(meta) {
+  if (meta?.rateLimited === true || meta?.upstreamStatus === 429 ||
+      meta?.diagnosticReason === "tool_rate_limit") return "throttle";
+  if (meta?.providerCooldown === true || meta?.upstreamStatus === 503 ||
+      ["provider_cooldown","upstream_503","upstream_http","upstream_network","upstream_timeout"]
+        .includes(meta?.diagnosticReason)) return "unavailable";
+  return null;
+}
+
 // A route is usable only after successful discovery and a matching public record.
 export async function checkIntegration(name, handle, env, external = fetch) {
   let status = 0, phase = "page";
@@ -53,6 +67,10 @@ export async function checkIntegration(name, handle, env, external = fetch) {
     for (const method of ["tools/list","tools/call"]) {
       phase = method === "tools/list" ? "discovery" : "record";
       status = 0;
+      // Discovery is independent of OSF. Check immediately before dispatch,
+      // including for Pages, so a held request never becomes a synthetic error.
+      if (phase === "record" && await providerGate(env?.DB).current())
+        return outcome("unverified");
       const id = "framework-" + phase;
       const params = phase === "record" ?
         {name:"osf_fetch",arguments:{kind:"project",identifier:"4827u"}} : {};
@@ -69,7 +87,9 @@ export async function checkIntegration(name, handle, env, external = fetch) {
       const obj = JSON.parse(await smallReply(response));
       if (obj?.jsonrpc !== "2.0" || obj.id !== id || "error" in obj || !obj.result) return outcome("protocol");
       const meta = obj.result._meta;
-      if (meta?.rateLimited === true || meta?.diagnosticReason === "tool_rate_limit") {
+      const interruption = probeInterruption(meta);
+      if (interruption === "unavailable") return {...outcome("content"), unavailable:true};
+      if (interruption === "throttle") {
         const retry = meta.retryAfterSeconds;
         return {...outcome("content"), throttled:true,
           ...(Number.isSafeInteger(retry) && retry >= 0 ? {retryAfterSeconds:retry} : {})};
@@ -106,8 +126,15 @@ export async function runFrameworkGroup(handle,env,clients,scheduledTime) {
   const time = new Date(scheduledTime);
   const names = frameworkGroup(clients,time.getUTCMinutes());
   const slot = Math.floor(scheduledTime/3600000) % 168;
+  let deferRecords = false;
   for (const name of names) {
-    const row = await checkIntegration(name,handle,env);
+    const page = pagesToCheck.some(([label]) => label === name);
+    const row = deferRecords && !page
+      ? {name,phase:"record",status:0,reason:"unverified"}
+      : await checkIntegration(name,handle,env);
+    if (!page && (row.throttled || row.unavailable || row.status === 429 ||
+        row.status === 408 || row.status >= 500 || row.reason === "network" ||
+        row.reason === "unverified")) deferRecords = true;
     await env.DB.prepare(`
       INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
       VALUES (?,?,?,?,?,?)

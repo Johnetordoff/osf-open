@@ -14,22 +14,30 @@ function check(ok, message = "Unexpected OSF response.",reason="invalid_response
   if (!ok) throw new OSFError(message,reason);
 }
 
-export async function readBounded(stream, cap) {
+export async function readBounded(stream, cap, providerResponse = false) {
   check(stream);
   const reader = stream.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
+  const decode = (value, options) => {
+    try { return decoder.decode(value, options); }
+    catch (e) {
+      if (!providerResponse) throw e;
+      throw new OSFError("OSF returned invalid UTF-8.");
+    }
+  };
   let text = "";
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) return text + decoder.decode();
+      if (done) return text + decode();
       cap -= value.length;
-      if (cap < 0) {
-        await reader.cancel();
+      if (cap < 0)
         throw new OSFError("Response too large. Try fewer results.","response_too_large");
-      }
-      text += decoder.decode(value, { stream: true });
+      text += decode(value, { stream: true });
     }
+  } catch (e) {
+    try { await reader.cancel(); } catch {} // Preserve the original failure.
+    throw e;
   } finally {
     reader.releaseLock();
   }
@@ -60,7 +68,11 @@ function providerError(status, wait, source, deferred = false) {
   return err;
 }
 
-async function read(path, allowShortRetry, providerGate) {
+const unavailableRecord = "Public OSF record unavailable. The record may be private, missing or under embargo. Do not repeat this ID or try its files. Search by title with osf_search and copy the intended result's lookup object, including kind and version. Stop if there is no public match.";
+async function discardResponse(res) {
+  try { await res.body?.cancel(); } catch {} // Keep the provider verdict even if cleanup fails.
+}
+async function read(path, allowShortRetry, providerGate, collection = false) {
   try {
     const held = providerGate && await providerGate.current();
     if (held && held.until > Date.now())
@@ -78,12 +90,11 @@ async function read(path, allowShortRetry, providerGate) {
     if (res.status === 429) {
       const delay = retrySeconds(res.headers.get("Retry-After"));
       if (!providerGate && allowShortRetry && delay !== null && delay <= 2 && Date.now() + delay * 1000 < deadline) {
-        await res.body?.cancel();
+        await discardResponse(res);
         await new Promise(resolve => setTimeout(resolve, delay * 1000));
         res = await fetch(api + path, options);
       }
     }
-    if ([401, 403, 404, 410].includes(res.status)) throw new OSFError("Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
     if (res.status === 429 || res.status === 503) {
       const status = res.status;
       const delay = retrySeconds(res.headers.get("Retry-After"));
@@ -93,11 +104,19 @@ async function read(path, allowShortRetry, providerGate) {
       const source = delay !== null ? "provider" : wait !== null ? "fallback" : undefined;
       if (providerGate && wait !== null)
         await providerGate.hold({until: Date.now() + wait * 1000, status, source});
-      try { await res.body?.cancel(); } catch {} // Discard private upstream body.
+      await discardResponse(res);
       throw providerError(status, wait, source);
     }
-    check(res.ok, "OSF request failed. Please try again later.","upstream_http");
-    const doc = JSON.parse(await readBounded(res.body, 4 * 1024 * 1024));
+    if (!res.ok) {
+      await discardResponse(res);
+      if (!collection && [401, 403, 404, 410].includes(res.status))
+        throw new OSFError(unavailableRecord, "record_unavailable");
+      throw new OSFError("OSF request failed. Please try again later.", "upstream_http");
+    }
+    const text = await readBounded(res.body, 4 * 1024 * 1024, true);
+    let doc;
+    try { doc = JSON.parse(text); }
+    catch { throw new OSFError("OSF returned invalid JSON."); }
     check(object(doc) && Object.hasOwn(doc, "data"));
     return doc;
   } catch (e) {
@@ -110,8 +129,10 @@ function valid(kind, id) {
   return plain(id) && (kind === "preprint" ? versioned : guid).test(id);
 }
 function recordId(kind, input) {
-  const message = "Invalid OSF identifier. Use a public ID or clean https://osf.io/ record link returned by osf_search; omit private keys.";
+  const message = "Invalid OSF identifier. Use osf_search with the public title and kind. Copy the matching lookup object or a clean https://osf.io/ record link. Omit private keys.";
   check(plain(input) && input.length <= 512, message,"invalid_identifier");
+  // The collection names themselves fit the bare ID pattern.
+  check(!/^https:\/\/osf\.io\/(?:preprints|registries|registrations)\/?$/i.test(input), message, "invalid_identifier");
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
     registration:
@@ -167,7 +188,7 @@ function record(item, kind, detail) {
     a = item?.attributes,
     links = item?.links ?? {};
   check(valid(kind, id) && item.type === collections[kind] && object(a));
-  check(a.public === true && !a.embargoed, "Public OSF record unavailable. Search by title with osf_search and use the intended result's lookup arguments. Avoid guessing IDs.","record_unavailable");
+  check(a.public === true && !a.embargoed, unavailableRecord, "record_unavailable");
   const data = {
     id,
     kind,
@@ -302,7 +323,7 @@ export async function execute(name, args, allowShortRetry = true, providerGate =
       try { return await execute("osf_fetch", {kind, identifier}, allowShortRetry, providerGate); }
       catch (e) {
         if (e instanceof OSFError && e.reason === "record_unavailable")
-          throw new OSFError("Could not read the public " + kind + " for comparison. Search by title for its exact public ID and kind, then retry the pair.", e.reason);
+          throw new OSFError("Could not read the public " + kind + " for comparison. Use osf_search with that kind and title. Only retry with a confirmed public lookup identifier.", e.reason);
         throw e;
       }
     };
@@ -340,7 +361,7 @@ export async function execute(name, args, allowShortRetry = true, providerGate =
   params.set("page[size]", String(limit));
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
-    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate);
+    const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate, true);
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -376,8 +397,10 @@ export async function execute(name, args, allowShortRetry = true, providerGate =
   catch (e) {
     if (e instanceof OSFError && e.reason === "record_unavailable")
       throw new OSFError(files
-        ? "The public record was readable, but this OSF Storage directory is unavailable. Retry the root listing, then use a returned folder ID; not every record exposes storage."
-        : "The public record was readable, but its contributor listing is unavailable. Retry the exact public record and kind; not every record exposes this relationship.", e.reason);
+        ? "The public record was readable, but this OSF Storage directory is unavailable. " + (folder_id
+          ? "Omit folder_id to list the root, then use only a returned folder ID."
+          : "No public root listing is available. Use the record page and do not guess folder IDs.")
+        : "The public record was readable, but its contributor listing is unavailable. Check the record page for attribution before citing.", e.reason);
     throw e;
   }
   return {

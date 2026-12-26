@@ -311,7 +311,8 @@ test("scheduled gateway fetch content failures remain QA failures and later exac
     const before=calls;
     const result=await checkIntegration("chatgpt",gateway.fetch.bind(gateway),env);
     assert.equal(calls,before+1);
-    assert.deepEqual(result,{name:"chatgpt",phase:"record",status:200,reason:kind==="recovered"?"pass":"content"});
+    assert.deepEqual(result,{name:"chatgpt",phase:"record",status:200,
+      ...(kind==="recovered"?{reason:"pass"}:{reason:"content",unavailable:true})});
     assert.deepEqual(writes[0].params.slice(-4),[0,0,0,1]);
     assert.equal(qualityWrites[0].params[4],kind==="recovered"?"success":"tool_error");
     if(kind==="recovered")assert.equal(errorWrites.length,0);

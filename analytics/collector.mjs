@@ -53,7 +53,7 @@ function searchIssue(msg){
   if(Object.keys(a).some(k=>!["kind","query","limit","page"].includes(k)))return "unexpected_argument";
   return "invalid_params";
 }
-const searchHints={unknown_tool:"Unknown tool. Refresh tools/list and use the exact advertised name and schema: osf_search, osf_fetch, osf_files, osf_contributors or osf_compare. Generic search/fetch/lookup names are not aliases.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind with the public title query. Choose project, registration or preprint. See tools/list for examples.",invalid_kind:"kind must be project, registration or preprint. For OSF nodes use project. See tools/list for examples.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
+const searchHints={unknown_tool:"Unknown tool. Refresh tools/list and use the exact advertised name and schema: osf_search, osf_fetch, osf_files, osf_contributors or osf_compare. Generic search/fetch/lookup names are not aliases.",arguments_not_object:"Supply an arguments object.",missing_kind:"Supply kind and query. Choose project, registration or preprint. Example arguments {\"kind\":\"project\",\"query\":\"reproducibility\"}. See tools/list.",invalid_kind:"kind must be project, registration or preprint. For OSF nodes use project. See tools/list for examples.",missing_query:"Supply query as a non-empty string.",invalid_query:"query must contain 1 to 200 characters.",invalid_limit:"limit must be an integer from 1 to 10.",invalid_page:"page must be an integer from 1 to 1000.",unexpected_argument:"Use only kind, query, limit and page.",invalid_params:"Check the input schema from tools/list."};
 // This gateway serves Study Ledger. Its tool results contain text blocks and
 // optionally structured output. Transport success alone is insufficient.
 function validToolResult(result) {
@@ -391,13 +391,18 @@ export function makeHandler(upstream=fetch) {
       return record(env,{...context,kind:"protocol_request",success:false,quality,diagnostic:transportDiagnostic(reason,status,code)});
     };
     const failure=(...args)=>ctx.waitUntil(protocolFailure(...args).catch(()=>{}));
-    const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return json({error:message},status);};
+    const reject=(reason,status,message,code=0)=>{failure(reason,status,code);return Response.json({error:message},{status,headers:{...base,"accept-post":"application/json"}});};
+    // Only message POSTs reach dispatch. Metadata requests do not use the
+    // research budget, credit adoption, or authorize a cross-origin POST.
+    if(req.headers.has("origin")&&req.headers.get("origin")!==u.origin)
+      return reject("origin_not_allowed",403,"Origin not allowed. Use a same-origin client or a trusted server connection.");
+    if(req.method==="HEAD"||req.method==="OPTIONS")
+      return new Response(null,{status:204,headers:{...base,allow:"POST, HEAD, OPTIONS","accept-post":"application/json"}});
     if(req.method!=="POST"){
       const sseProbe=req.method==="GET"&&(req.headers.get("accept")||"").split(",").some(t=>t.trim().split(";")[0].trim().toLowerCase()==="text/event-stream");
       failure(sseProbe?"sse_not_supported":"method_not_allowed",405);
-      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."},{status:405,headers:{...base,allow:"POST"}});
+      return Response.json({error:"This stateless MCP endpoint accepts POST JSON-RPC only. Start with initialize or server/discover, then tools/list. Server-initiated SSE is not supported."},{status:405,headers:{...base,allow:"POST","accept-post":"application/json"}});
     }
-    if(req.headers.get("origin")&&req.headers.get("origin")!==u.origin)return reject("origin_not_allowed",403,"Origin not allowed");
     if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return reject("unsupported_media_type",415,"Expected JSON");
     let msg;try{msg=await body(req);}catch(e){return e?.message==="too large"?reject("oversized_message",413,"Oversized JSON"):reject("invalid_json",400,"Invalid JSON",-32700);}
     if(!object(msg))return reject("invalid_message",400,"Invalid message",-32600);
@@ -442,7 +447,7 @@ export function makeHandler(upstream=fetch) {
         if (!finder&&diagnostic?.code===-32602&&Object.hasOwn(searchHints,diagnostic.reason)) {
           const h=new Headers(base);h.set("content-type","application/json");for(const k of ["mcp-session-id","mcp-protocol-version","retry-after"])if(response.headers.has(k))h.set(k,response.headers.get(k));
           return new Response(JSON.stringify({jsonrpc:"2.0",id:reply.result.id,error:{code:-32602,message:diagnostic.reason==="invalid_params"&&publicTools.has(msg.params?.name)&&msg.params.name!=="osf_search"?
-            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason,...(diagnostic.reason==="unknown_tool"?{availableTools:[...publicTools]}:{})}}}),{status:response.status,headers:h});
+            (msg.params.name==="osf_compare"?"Supply registration and preprint as public IDs or clean links; check tools/list.":"Supply kind and identifier from the chosen osf_search result’s lookup object. For listings, use an integer limit of 1 to 10. Omit folder_id at the root and use only a returned folder ID for osf_files. See tools/list for examples."):searchHints[diagnostic.reason],data:{reason:diagnostic.reason,...(diagnostic.reason==="unknown_tool"?{availableTools:[...publicTools]}:{})}}}),{status:response.status,headers:h});
         }
       }
     }

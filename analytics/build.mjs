@@ -21,8 +21,8 @@ if(collector.split(routesImport).length!==2)throw Error("Finder route table inse
 const routes=await read("analytics/finder-routes.mjs");
 const c=collector.replace(marker,"export default makeHandler(localDispatch);")
   .replace(routesImport,()=>routes.replace(/^export /gm,""))
-  .replace(frameworkImport,()=>framework.replace(/^export /gm,""))
-  .replace(checksImport,()=>checks.replace(/^export /gm,""));
+  .replace(frameworkImport,()=>framework.replace(/^import .*$/gm,"").replace(/^export /gm,""))
+  .replace(checksImport,()=>checks.replace(/^import .*$/gm,"").replace(/^export /gm,""));
 const bundle=`${gate.replace(/^export /gm,"")}
 const rpcDispatch=(()=>{
 const tools=${tools.trim()};

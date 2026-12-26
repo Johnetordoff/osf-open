@@ -1,3 +1,6 @@
+import {providerGate} from "../study-ledger/chatgpt/provider-gate.mjs";
+import {probeInterruption} from "./framework.mjs";
+
 // Fixed, public fixtures only. Each tool gets its own verdict, independent of search order.
 const registryProject = {kind: "project", identifier: "4827u"};
 const registryListing = {...registryProject, limit: 2};
@@ -25,9 +28,10 @@ const registryCases = [
     data.link_status === "explicit" && data.publication_minus_registration_days === 18],
 ];
 
-async function checkRegistryTool(handle, env, [name, args, accepts]) {
+async function checkRegistryTool(handle, env, [name, args, accepts], scheduled) {
   const id = "registry-check-" + name;
   const jobs = [];
+  let received = false;
   try {
     // Invoke the same handler in-process, including rate limits and healthcheck exclusion.
     const request = new Request("https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/registry", {
@@ -36,20 +40,26 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
       body: JSON.stringify({jsonrpc: "2.0", id, method: "tools/call", params: {name, arguments: args}}),
     });
     const response = await handle(request, env, {waitUntil: job => jobs.push(job)});
-    if (response.status === 429) return {throttle: 429};
-    if (response.status === 503) return {unavailable: 503};
-    if (response.status !== 200) return false;
+    received = true;
+    if (response.status !== 200) {
+      try { await response.body?.cancel(); } catch {}
+      // A bare 500 may be specific to this tool. A gateway outage or a
+      // provider throttle is shared by the remaining tests.
+      if ([408,429,502,503,504].includes(response.status))
+        return {stop:response.status === 429 ? "throttle" : "unavailable",status:response.status,reason:"http"};
+      return false;
+    }
     const reply = await response.json();
     const result = reply?.result;
-    if (result?._meta?.upstreamStatus === 503 || (result?._meta?.providerCooldown === true && result?._meta?.rateLimited !== true)) return {unavailable: 200};
-    if (result?._meta?.rateLimited === true || result?._meta?.diagnosticReason === "tool_rate_limit")
-      return {throttle: 200};
+    const stop = probeInterruption(result?._meta);
+    if (stop) return {stop,status:200,reason:"content"};
     return reply?.jsonrpc === "2.0" && reply.id === id && !Object.hasOwn(reply, "error") &&
       result?.isError === false && Array.isArray(result.content) && result.content.length === 1 &&
       result.content[0]?.type === "text" &&
       result.content[0].text === JSON.stringify(result.structuredContent) &&
       accepts(result.structuredContent);
   } catch {
+    if (scheduled && !received) return {stop:"unavailable",status:0,reason:"network"};
     return false;
   } finally {
     await Promise.allSettled(jobs);
@@ -59,11 +69,14 @@ async function checkRegistryTool(handle, env, [name, args, accepts]) {
 export async function runRegistryChecks(handle, env, scheduledTime) {
   const time = new Date().toISOString();
   const flags = [];
+  const gate = providerGate(env?.DB);
   for (const check of registryCases) {
-    const result = await checkRegistryTool(handle, env, check);
-    if (result?.throttle || result?.unavailable) {
-      // A partial run cannot fill a five-boolean snapshot. Preserve the actual
-      // throttle privately and leave the missing scheduled slot visible.
+    const result = await gate.current()
+      ? {stop:"deferred", status:0, reason:"unverified"}
+      : await checkRegistryTool(handle, env, check, scheduledTime !== undefined);
+    if (result?.stop) {
+      // A partial run cannot fill a five-boolean snapshot. Preserve a single
+      // interruption receipt and leave the incomplete hourly slot empty.
       const at = scheduledTime ?? Date.parse(time);
       await env.DB.prepare(`
         INSERT INTO framework_check_history(integration,slot,checked_at,phase,http_status,reason)
@@ -71,8 +84,8 @@ export async function runRegistryChecks(handle, env, scheduledTime) {
         ON CONFLICT(integration,slot) DO UPDATE SET checked_at=excluded.checked_at,
           phase=excluded.phase,http_status=excluded.http_status,reason=excluded.reason
         WHERE substr(excluded.checked_at,1,13)>substr(framework_check_history.checked_at,1,13)
-      `).bind("native-registry-"+check[0]+(result.unavailable?"-unavailable":"-throttle"),Math.floor(at/3600000)%168,
-        new Date(at).toISOString(),"adapter",(result.throttle||result.unavailable),(result.throttle||result.unavailable)===200?"content":"http").run();
+      `).bind("native-registry-"+check[0]+"-"+result.stop,Math.floor(at/3600000)%168,
+        new Date(at).toISOString(),"adapter",result.status,result.reason).run();
       return;
     }
     flags.push(result ? 1 : 0);
