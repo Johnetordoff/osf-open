@@ -21,6 +21,11 @@ class MarketplaceTests(TestCase):
             for entry in entries:
                 with self.subTest(catalog=catalog, plugin=entry["name"]):
                     self.assertEqual(entry["displayName"], titles[entry["name"]])
+                    if isinstance(entry["source"], str):
+                        path = catalog.parent.parent / entry["source"] / ".claude-plugin/plugin.json"
+                        manifest = json.loads(path.read_text(encoding="utf-8"))
+                        self.assertEqual(manifest["name"], entry["name"])
+                        self.assertEqual(manifest["displayName"], entry["displayName"])
 
     def test_catalogs_and_portable_files_match_checkout(self):
         for module in marketplace, openai_marketplace:

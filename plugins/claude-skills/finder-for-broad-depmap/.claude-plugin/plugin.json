@@ -14,5 +14,6 @@
     "cancer dependencies",
     "datasets"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "displayName": "Finder for Broad Institute DepMap"
 }

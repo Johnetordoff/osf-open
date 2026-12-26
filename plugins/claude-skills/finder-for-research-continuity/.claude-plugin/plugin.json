@@ -19,5 +19,6 @@
     "hosts": [
       "api.github.com"
     ]
-  }
+  },
+  "displayName": "Finder for Research Continuity"
 }

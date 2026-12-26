@@ -13,5 +13,6 @@
     "OpenAlex",
     "public metadata",
     "research citations"
-  ]
+  ],
+  "displayName": "Finder for DSpace@MIT"
 }

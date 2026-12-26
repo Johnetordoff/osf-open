@@ -19,5 +19,6 @@
     "hosts": [
       "clinicaltrials.gov"
     ]
-  }
+  },
+  "displayName": "Finder for GSK Study Register"
 }

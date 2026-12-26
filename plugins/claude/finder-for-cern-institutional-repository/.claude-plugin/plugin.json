@@ -13,5 +13,6 @@
     "hosts": [
       "api.datacite.org"
     ]
-  }
+  },
+  "displayName": "Finder for CERN Repository"
 }

@@ -14,5 +14,6 @@
     "pediatrics",
     "gene expression"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "displayName": "Finder for Boston Children's Hospital GEO"
 }

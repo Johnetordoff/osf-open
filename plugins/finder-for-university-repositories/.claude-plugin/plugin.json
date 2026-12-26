@@ -23,5 +23,6 @@
       "api.openaire.eu",
       "dataverse.lib.virginia.edu"
     ]
-  }
+  },
+  "displayName": "Finder for University Repositories"
 }

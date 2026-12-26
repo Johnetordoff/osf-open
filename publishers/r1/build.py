@@ -93,6 +93,7 @@ def build(base, row):
                      logoDark="./assets/icon-dark.png", composerIconDark="./assets/icon-dark.png")
     write(root / "plugin.json", {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", **meta,
                                  "extensions": {"com.openai": {"interface": interface, "requires_local_executor": True}}})
+    meta["displayName"] = title
     write(root / ".claude-plugin/plugin.json", meta)
     write(root / "skills" / name / "SKILL.md", f"""---
 name: {name}
@@ -145,7 +146,8 @@ def generate(out, wanted=None):
         for m in plugins:
             src = "./plugins/" + m["name"]
             index["plugins"].append(
-                dict(name=m["name"], source=src, version=VERSION, description=m["description"]) if claude else
+                dict(name=m["name"], source=src, version=VERSION, description=m["description"],
+                     displayName=m["displayName"]) if claude else
                 dict(name=m["name"], source=dict(source="local", path=src), category="Scientific Research",
                      policy=dict(installation="AVAILABLE", authentication="ON_INSTALL")))
         write(out / path, index)

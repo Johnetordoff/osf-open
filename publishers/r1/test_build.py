@@ -29,6 +29,19 @@ class Packages(unittest.TestCase):
         finders = {r["slug"].removeprefix("finder-for-") for r in build.finder_rows()}
         self.assertEqual({n.removeprefix("publisher-for-") for n in names}, finders)
 
+    def test_claude_and_openai_use_the_same_publisher_titles(self):
+        catalog = json.loads((self.out / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        self.assertCountEqual([p["name"] for p in catalog["plugins"]], [p["name"] for p in self.plugins])
+        for entry in catalog["plugins"]:
+            with self.subTest(plugin=entry["name"]):
+                root = self.out / entry["source"]
+                claude = json.loads((root / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+                portable = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+                title = portable["extensions"]["com.openai"]["interface"]["displayName"]
+                self.assertTrue(title.startswith("Publisher for "))
+                self.assertEqual(claude["displayName"], title)
+                self.assertEqual(entry["displayName"], title)
+
     def test_published_counts_match_the_data(self):
         campuses = [r["campus"] for r in build.rows()]
         classes = [[d["class"] for d in c["destinations"]] for c in campuses]

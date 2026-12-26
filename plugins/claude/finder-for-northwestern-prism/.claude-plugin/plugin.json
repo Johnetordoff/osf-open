@@ -13,5 +13,6 @@
     "hosts": [
       "prism.northwestern.edu"
     ]
-  }
+  },
+  "displayName": "Finder for Northwestern Prism"
 }

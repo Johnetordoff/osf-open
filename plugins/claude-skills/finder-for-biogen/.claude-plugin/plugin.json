@@ -14,5 +14,6 @@
     "NCT number",
     "neurology"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "displayName": "Finder for Biogen Clinical Research"
 }

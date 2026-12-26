@@ -96,6 +96,7 @@ Use university_search with that source and public keywords. Use university_recor
         print(f"DRAFT ONLY: {name} needs reviewed 50/50 owl art before release")
     write(root/"plugin.json",{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",**meta,
           "extensions":{"com.openai":{"interface":interface,"requires_local_executor":True}}})
+    meta["displayName"] = title
     write(root/".claude-plugin/plugin.json",meta)
     write(root/"mcp.json",{"$schema":"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json","mcpServers":{
         name:dict(type="stdio",command="python3",args=["${PLUGIN_ROOT}/runtime.py"],cwd="${PLUGIN_ROOT}")}})
@@ -149,7 +150,8 @@ def generate(out, wanted=None):
         for m in plugins:
             name=m["name"]
             src="./plugins/"+name
-            entry=dict(name=name,source=src,version=VERSION,description=m["description"]) if claude else dict(
+            entry=dict(name=name,source=src,version=VERSION,description=m["description"],
+                       displayName=m["displayName"]) if claude else dict(
                 name=name,source=dict(source="local",path=src),category="Scientific Research",
                 policy=dict(installation="AVAILABLE",authentication="ON_INSTALL"))
             index["plugins"].append(entry)

@@ -26,5 +26,6 @@
     "hosts": [
       "dataverse.harvard.edu"
     ]
-  }
+  },
+  "displayName": "Finder for Harvard Dataverse"
 }

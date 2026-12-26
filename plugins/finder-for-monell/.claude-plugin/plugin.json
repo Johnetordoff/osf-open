@@ -20,5 +20,6 @@
     "hosts": [
       "www.ebi.ac.uk"
     ]
-  }
+  },
+  "displayName": "Finder for Monell Chemical Senses Center"
 }

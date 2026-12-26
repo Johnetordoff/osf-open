@@ -72,6 +72,9 @@ def generate():
     titles = product_titles(catalog["plugins"])
     for entry in catalog["plugins"]:
         entry["displayName"] = titles[entry["name"]]
+    # Label the direct checkout without changing the historical OSF Open ZIP builder.
+    manifest = ".claude-plugin/plugin.json"
+    files[manifest] = encode({**json.loads(files[manifest]), "displayName": titles[plugin["name"]]})
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 

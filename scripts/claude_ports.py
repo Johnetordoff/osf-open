@@ -121,7 +121,7 @@ def package(item, notice):
         server_files, service, host = repository(item)
         manifest["network"] = {"hosts": [host]}
         files.update(server_files, **{"README.md": readme(item, notice, f"{service} (`{host}`)")})
-    files[".claude-plugin/plugin.json"] = encode(manifest)
+    files[".claude-plugin/plugin.json"] = encode(dict(manifest, displayName=item["title"]))
     return files
 
 

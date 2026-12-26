@@ -20,5 +20,6 @@
     "hosts": [
       "datadryad.org"
     ]
-  }
+  },
+  "displayName": "Finder for UC Berkeley Research Data"
 }

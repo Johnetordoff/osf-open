@@ -13,5 +13,6 @@
     "hosts": [
       "dataverse.yale.edu"
     ]
-  }
+  },
+  "displayName": "Finder for Yale Dataverse"
 }
