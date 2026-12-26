@@ -279,7 +279,10 @@ def checked_live():
 
 def waiting(plugin, live):
     """What a person still has to do before a release of this plugin."""
-    approved = read(ROOT / "marketing/finder-logos/approved.json")["approved"].get(plugin.name, {}).values()
+    if not plugin.home.startswith("plugins/") and any(entry["name"] == plugin.name for entry in CATALOGS[CLAUDE]):
+        return  # A test build. The plugin of that name is released from plugins/.
+    registry = read(ROOT / "marketing/finder-logos/approved.json")
+    approved = {sha for kind in ("approved", "approved_in_plugins") for sha in registry[kind].get(plugin.name, {}).values()}
     icons = {plugin.claude.get("icon"), plugin.listing.get("logo"), plugin.listing.get("logoDark")} - {None}
     icons = [p.read_bytes() for p in (plugin.folder / icon for icon in icons) if p.is_file()]
     if not icons or any(hashlib.sha256(data).hexdigest() not in approved for data in icons):

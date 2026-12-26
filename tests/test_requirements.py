@@ -126,9 +126,20 @@ class Requirements(TestCase):
 
     def test_what_waits_for_a_person_is_listed_and_not_called_missing(self):
         folder = ROOT / "plugins/finder-for-gsk"
-        self.assertEqual(set(check.waiting(check.Plugin(folder, "plugins/finder-for-gsk"), set())),
-                         {"icon is not approved", "no live check that can be repeated"})
+        self.assertEqual(list(check.waiting(check.Plugin(folder, "plugins/finder-for-gsk"), set())),
+                         ["no live check that can be repeated"])
+        # A test build does not hold up the released plugin of the same name.
+        self.assertEqual(list(check.waiting(check.Plugin(folder, "institutional-finders"), set())), [])
         self.assertIn("finder-for-gsk", check.checked_live())
         for name, measured in ("r1-universities", False), ("study-ledger-claude", True):
             plugin = check.Plugin(ROOT / "plugins" / name, "plugins/" + name)
             self.assertEqual(any("no measured route" in item for item in check.waiting(plugin, set())), not measured)
+
+    def test_an_icon_is_approved_for_one_product_and_one_exact_image(self):
+        with TemporaryDirectory() as tmp:
+            folder = shutil.copytree(ROOT / "plugins/finder-for-gsk", Path(tmp) / "plugin")
+            plugin = check.Plugin(folder, "plugins/finder-for-gsk")
+            self.assertNotIn("icon is not approved", list(check.waiting(plugin, set())))
+            # Monell's icon is approved too, but only for Monell.
+            shutil.copy(ROOT / "plugins/finder-for-monell/.claude-plugin/icon.png", folder / ".claude-plugin/icon.png")
+            self.assertIn("icon is not approved", list(check.waiting(plugin, set())))
