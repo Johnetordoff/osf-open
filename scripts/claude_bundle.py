@@ -213,12 +213,7 @@ def generate():
     version = json.loads((ROOT / "study-ledger/plugin.json").read_text(encoding="utf-8"))["version"]
     files[OSF + "scripts/plugin.json"] = encode({"name": "study-ledger", "version": version})
     batch = ROOT / "plugins/study-ledger-review-claude-code"
-    files |= {f"{OSF}scripts/{path.relative_to(batch).as_posix()}": path.read_bytes()
-              for path in (batch / "cases.json", batch / "chatgpt/osf.mjs", *sorted((batch / "review").glob("*.mjs")))}
-    files[OSF + "scripts/chatgpt/osf.mjs"] = changed(
-        "plugins/study-ledger-review-claude-code/chatgpt/osf.mjs",
-        ('    data.review_url = "https://study-ledger-research.pages.dev/review";\n', ""),
-        ("compare the full manuscript locally in Study Ledger Review", "compare the full manuscript in this conversation"))
+    files |= {f"{OSF}scripts/{path.name}": path.read_bytes() for path in (batch / "cases.json", *(batch / "review").glob("*.py"))}
     for item in config["skills"]:
         files.update(skill(item))
     for name in WRITTEN:

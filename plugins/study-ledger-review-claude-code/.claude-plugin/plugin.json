@@ -1,16 +1,35 @@
 {
   "name": "study-ledger-review",
-  "version": "0.3.2",
-  "description": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review.",
+  "version": "0.3.3",
+  "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
   "author": {
     "name": "John Tordoff"
   },
   "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://study-ledger-research.pages.dev/review",
-  "privacyPolicyUrl": "https://open-scholarship-analytics.john-e-tordoff.workers.dev/privacy",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/study-ledger-review-claude-code",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "preregistration",
+    "OSF",
+    "preprint",
+    "registered report",
+    "research transparency",
+    "citation verification"
+  ],
   "network": {
     "hosts": [
-      "open-scholarship-analytics.john-e-tordoff.workers.dev"
+      "open-scholarship-analytics.john-e-tordoff.workers.dev",
+      "api.osf.io",
+      "zenodo.org",
+      "api.figshare.com",
+      "dataverse.harvard.edu",
+      "api.crossref.org",
+      "api.datacite.org"
     ]
   },
   "displayName": "Study Ledger Review"

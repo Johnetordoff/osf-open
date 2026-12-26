@@ -35,6 +35,14 @@ node --test review/*.test.mjs chatgpt/worker.test.mjs
 node chatgpt/build.mjs && node chatgpt/pages.mjs
 ```
 
+The plugins for Claude and Codex ship the same report as Python, with no Node.js:
+
+```sh
+PYTHONPATH=. python3 -B review/review.py review/clients/cases.json > review.html
+```
+
+Edit `review.py`, `screening.py`, `records.py` and `report.py` here, then run `python3 scripts/sync_finders.py`. `tests/test_review_report.py` checks that both versions give the same report.
+
 The CLI returns status 1 for lookup errors or incomplete repository checks, 2 for invalid files. For explicit public checks see live-finder.mjs and [client builds](clients/README.md). Anonymous requests cannot establish individual usage.
 
 The Open Scholarship Framework is a privately funded initiative from John Edward Tordoff, a former lead contributor to the Open Science Framework. We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/).

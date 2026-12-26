@@ -19,7 +19,7 @@ The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enume
 | [OSF Open](../plugins/osf-open/) | 0.3.1 | Other | Local package | portable stdio candidate | not generated / unverified | not generated / unverified | unverified |
 | [Open Scholarship Finders](../plugins/open-scholarship-finders/) | 0.3.5 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Study Ledger](../study-ledger/README.md) | 0.3.2 | Study Ledger | Pinned archive | unavailable | released candidate / connected | released candidate / strict install pass | unverified |
-| [Study Ledger Review](../plugins/study-ledger-review-claude-code/) | 0.3.2 | Study Ledger | Local package | remote or mixed | not generated / unverified | not generated / unverified | unverified |
+| [Study Ledger Review](../plugins/study-ledger-review-claude-code/) | 0.3.3 | Study Ledger | Local package | remote or mixed | not generated / unverified | not generated / unverified | unverified |
 | [Finder for Harvard Dataverse](../plugins/finder-for-harvard-dataverse/) | 1.1.2 | Finder | Local package | portable stdio candidate | staged / pass | staged / partial native install pass | installed runtime search and exact lookup pass |
 | [Finder for Figshare](../plugins/finder-for-figshare/) | 1.1.2 | Finder | Local package | portable stdio candidate | staged / pass | staged / partial native install pass | installed runtime search and exact lookup pass |
 | [Finder for Dryad](../plugins/finder-for-dryad/) | 1.1.2 | Finder | Local package | portable stdio candidate | staged / pass | staged / partial native install pass | blocked |

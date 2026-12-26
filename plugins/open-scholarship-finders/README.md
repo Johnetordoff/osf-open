@@ -11,7 +11,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
-Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
+Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. No account or API key is needed.
 
 In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
 
@@ -118,7 +118,6 @@ The scripts send a request only to the site that holds the records you ask for.
 | --- | --- |
 | The site could not be reached | In Claude chat or Cowork, allow that site under Settings > Capabilities, then ask again |
 | Python 3.10 or newer is needed | Update Python on your computer |
-| Node.js 22 or newer is needed | Update Node.js, or ask for the comparison without a report file |
 | Requests are limited | Wait for the time that Claude gives, or use another source |
 | A source key is not known | Ask Claude to look up the repository by the name of its university |
 

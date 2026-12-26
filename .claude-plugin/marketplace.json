@@ -33,7 +33,7 @@
     {
       "name": "study-ledger-review",
       "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "source": "./plugins/study-ledger-review-claude-code",
       "displayName": "Study Ledger Review"
     },

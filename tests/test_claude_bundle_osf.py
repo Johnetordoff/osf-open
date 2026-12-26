@@ -3,12 +3,11 @@ import importlib
 import io
 import json
 import re
-import shutil
 import subprocess
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest import TestCase, main, skipUnless
+from unittest import TestCase, main
 from unittest.mock import patch
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugins/open-scholarship-finders"
@@ -57,11 +56,11 @@ class Report(TestCase):
     """The commands in SKILL.md, run from the skill's folder."""
 
     def make(self, *options):
-        return subprocess.run(["node", "scripts/review/cli.mjs", *options], cwd=SKILL, capture_output=True, encoding="utf-8", timeout=30)
+        return subprocess.run([sys.executable, "-B", "scripts/review.py", *options], cwd=SKILL, capture_output=True, encoding="utf-8",
+                              timeout=30)
 
-    @skipUnless(shutil.which("node"), "needs Node.js")
     def test_the_invented_example_makes_both_reports(self):
-        self.assertIn("node scripts/review/cli.mjs scripts/cases.json > review.html", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("python3 -B scripts/review.py scripts/cases.json > review.html", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
         page = self.make("scripts/cases.json")
         self.assertEqual((page.returncode, page.stderr), (0, ""))
         self.assertIn("Synthetic protocol A", page.stdout)
@@ -71,7 +70,6 @@ class Report(TestCase):
         self.assertEqual({row["key"]: row["status"] for row in second["comparisons"]},
                          {"primary": "match", "secondary": "missing", "sample": "match", "analysis": "missing"})
 
-    @skipUnless(shutil.which("node"), "needs Node.js")
     def test_a_missing_file_is_explained(self):
         done = self.make("no-such-file.json")
         self.assertEqual(done.returncode, 2)
@@ -79,8 +77,8 @@ class Report(TestCase):
 
     def test_it_names_only_known_sites(self):
         allowed = set(re.findall(r"^\| `([^`]+)` \|", (PLUGIN / "README.md").read_text(encoding="utf-8"), re.MULTILINE))
-        links = {"osf.io", "doi.org", "figshare.com", "github.com", "study-ledger-research.pages.dev", "openscholarshipframework.org"}
-        for path in (SKILL / "scripts").rglob("*.mjs"):
+        links = {"osf.io", "developer.osf.io", "doi.org", "figshare.com", "github.com", "openscholarshipframework.org"}
+        for path in (SKILL / "scripts").rglob("*.py"):
             with self.subTest(path.name):
                 named = {h.replace("\\", "") for h in re.findall(r"https:(?:\\?/){2}((?:[a-z0-9-]+\\?\.)+[a-z]+)", path.read_text(encoding="utf-8"))}
                 self.assertLessEqual(named, allowed | links)

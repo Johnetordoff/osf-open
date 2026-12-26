@@ -18,7 +18,7 @@ On 23 December 2026 the hosted R1 directory listed the repository collection of 
 | 067 | Princeton University | `finder-for-princeton-data-commons` | DataCite `pu.dataspace` | plasma | `10.34770/p8qc-vr18` |
 | 171 | University of Virginia | `finder-for-uva-libradata` | DataCite `uva.libra` | climate | `10.18130/v3/va6cm8` |
 
-Packages are in [`plugins/r1-repositories`](../plugins/r1-repositories/README.md). Each has a portable `plugin.json` and `mcp.json`, a skill and a Node.js 22 server with no dependencies. They are generated from [`r1_profiles.tsv`](r1_profiles.tsv).
+Packages are in [`plugins/r1-repositories`](../plugins/r1-repositories/README.md). Each has a portable `plugin.json` and `mcp.json`, a skill and a Python 3.12 server with no dependencies. They are generated from [`r1_profiles.tsv`](r1_profiles.tsv).
 
 ## What is left
 

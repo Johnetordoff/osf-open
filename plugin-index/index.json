@@ -128,12 +128,12 @@
         "status": "unreconciled"
       },
       "code": {
-        "files": 68,
-        "loc": 14384,
-        "uniqueFiles": 18,
-        "uniqueLoc": 4805,
+        "files": 66,
+        "loc": 14215,
+        "uniqueFiles": 16,
+        "uniqueLoc": 3914,
         "sharedFiles": 50,
-        "sharedLoc": 9579,
+        "sharedLoc": 10301,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -253,7 +253,7 @@
     {
       "id": "osf-open/study-ledger-review",
       "name": "study-ledger-review",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "sourcePath": "plugins/study-ledger-review-claude-code",
       "sourceKind": "local",
       "scope": "study-ledger",
@@ -275,12 +275,12 @@
         "status": "unreconciled"
       },
       "code": {
-        "files": 6,
-        "loc": 977,
-        "uniqueFiles": 1,
-        "uniqueLoc": 421,
+        "files": 5,
+        "loc": 1278,
+        "uniqueFiles": 0,
+        "uniqueLoc": 0,
         "sharedFiles": 5,
-        "sharedLoc": 556,
+        "sharedLoc": 1278,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
