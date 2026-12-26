@@ -14,6 +14,8 @@ The GitHub marketplace `osf-open-plugins` does not install this edition. It inst
 
 Start a new session after installing. Lookups need Claude's web fetch or web search turned on. Claude may ask before it opens a site. The sites are listed below. They need no account or API key.
 
+Some apps, such as [Cowork](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely), open only search results and links that you sent. There, Claude shows you the addresses it needs. Send them back in a message, and it can open them.
+
 These tasks also work offline, with what you give Claude: planning a handover, comparing lists of organizations, checking a translation, finding a court's official source, looking up a U.S. agency or data repository, preparing a deposit package and previewing an OSF edit.
 
 ## Try it
@@ -104,7 +106,7 @@ Claude also opens a paper's or record's own page, such as a doi.org link or a pu
 ## Limits
 
 - Claude reads the answers itself. No program checks them, so open the source link before you rely on a number, date or ID.
-- A page reader can shorten a long answer, and some hosts refuse an address that Claude put together. Claude then says what it could not check, or asks you to open the link.
+- A page reader can shorten a long answer, and some apps refuse an address that Claude put together. Claude then asks you to send it the address, or says what it could not check.
 - Grants.gov offers its search only as a form, so `find-grants` finds less than the site itself. Figshare is searched through DataCite.
 - The lists in the plugin name 715 repositories. Claude looks others up by name.
 - Results are public metadata. The plugin does not download datasets or prove what a paper found.
@@ -120,7 +122,7 @@ Claude also opens a paper's or record's own page, such as a doi.org link or a pu
 | What you see | What to do |
 | --- | --- |
 | The site could not be reached | Turn on web fetch or web search, allow the site if Claude asks, then ask again |
-| Claude cannot open an address | Open the link yourself and paste the answer into the conversation |
+| Claude cannot open an address | Send Claude the address in a message, or open it yourself and paste the answer |
 | A long answer was cut off | Ask for fewer results or for one record |
 | Requests are limited | Wait for the time that Claude gives, or use another source |
 | A repository is not in the list | Give Claude its name or its web address |
