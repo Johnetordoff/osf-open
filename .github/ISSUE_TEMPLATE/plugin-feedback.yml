@@ -1,0 +1,54 @@
+name: Plugin feedback or defect
+description: Report a public issue or suggest an improvement for a Finder, Publisher or Study Ledger.
+title: "[Plugin feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not include private research, prompts, emails, credentials,
+        screenshots containing personal data, raw logs, unpublished links or account information.
+        For a quick optional rating use the [feedback form](https://osf-open-research.johnetordoff.chatgpt.site/feedback).
+  - type: dropdown
+    id: family
+    attributes:
+      label: Product family
+      options:
+        - Finder
+        - Publisher
+        - Study Ledger
+        - Other / unsure
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Exact plugin name or listing
+      description: Use its published name or public directory link. Do not include access tokens.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version and client/platform
+      placeholder: Plugin 1.2 on Claude Code / macOS (or unknown)
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feedback category
+      options:
+        - Installation or connection
+        - Incorrect results or citations
+        - Missing results or capability
+        - Speed or reliability
+        - Usability or accessibility
+        - Feature request
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Public example and expected behavior
+      description: Describe what happened and what you expected. Use only a public or synthetic example.
+    validations:
+      required: true
