@@ -11,6 +11,7 @@ from unittest import TestCase
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
+from openosf.policy import CONTENT_STOP
 from scripts import repository_finders
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -281,6 +282,12 @@ class LocalTools(TestCase):
             self.assertEqual(run("osf-open-editor", "edit_draft.py", "undo", draft)[1]["undo_steps_left"], 0)
             self.assertEqual(json.loads(draft.read_text()), {"title": "Old", "tags": ["a"]})
             self.assertEqual(run("osf-open-editor", "edit_draft.py", "undo", draft)[0], 1)
+
+    def test_osf_editor_names_the_day_projects_become_read_only(self):
+        day = f"February {CONTENT_STOP.day}, {CONTENT_STOP.year}"
+        self.assertEqual(CONTENT_STOP.month, 2)
+        for text in (skill("osf-open-editor") / "SKILL.md", SKILLS / "osf-open-editor/README.md"):
+            self.assertIn(day, text.read_text(encoding="utf-8"))
 
     def test_archive_package_has_a_manifest_and_never_overwrites(self):
         name = "editor-publisher-for-internet-archive"

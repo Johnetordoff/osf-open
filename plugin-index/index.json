@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "sourcePath": "plugins/open-scholarship-finders",
       "sourceKind": "local",
       "scope": "finder",
@@ -19424,7 +19424,7 @@
     {
       "id": "osf-open/osf-open-editor",
       "name": "osf-open-editor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "sourcePath": "plugins/claude-skills/osf-open-editor",
       "sourceKind": "local",
       "scope": "publisher-or-editor",

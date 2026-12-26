@@ -110,6 +110,7 @@ The scripts send a request only to the site that holds the records you ask for.
 - A missing license is not permission to reuse. License evidence is not legal advice, and trial listings are not medical advice.
 - Some sites limit how many lookups they accept in a day. The plugin then stops and says when to try again.
 - It never signs in, uploads, or changes a record.
+- OSF projects become read-only on [February 19, 2027](https://www.cos.io/osf-changes). If you preview a change to a project here, make it on OSF before then.
 
 ## If something does not work
 
