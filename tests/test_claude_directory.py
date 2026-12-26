@@ -10,6 +10,8 @@ PREPARED = ("plugins/open-scholarship-finders",
             *("plugins/finder-for-" + name for name in ("zenodo", "figshare", "dryad", "mendeley-data", "pangaea")),
             *("plugins/claude-skills/finder-for-" + name for name in (
                 "retractions", "reuse-rights", "replications", "study-families", "missing-data-code")))
+# The directory refused this one over images that it cannot check, so it has none.
+NO_ICON = "plugins/open-scholarship-finders"
 
 
 class DirectoryListings(TestCase):
@@ -20,7 +22,11 @@ class DirectoryListings(TestCase):
                 meta = json.loads((folder / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
                 readme = (folder / "README.md").read_text(encoding="utf-8")
                 self.assertTrue(readme.startswith(f"# {meta['displayName']}"))
-                self.assertTrue((folder / meta["icon"]).is_file())
+                if name == NO_ICON:
+                    self.assertNotIn("icon", meta)
+                    self.assertFalse((folder / ".claude-plugin/icon.png").exists())
+                else:
+                    self.assertTrue((folder / meta["icon"]).is_file())
                 self.assertEqual(meta["documentationUrl"], f"{REPO}/tree/main/{name}")
                 self.assertEqual(meta["supportUrl"], REPO + "/issues")
                 for field, page in ("privacyPolicyUrl", "PRIVACY.md"), ("termsOfServiceUrl", "TERMS.md"):

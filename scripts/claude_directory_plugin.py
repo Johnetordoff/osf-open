@@ -1,6 +1,7 @@
 """Build Open Scholarship Finders for Anthropic's plugin directory: skills and lists, without any script.
 
-The directory takes only Markdown, text, JSON, YAML and images from a personal account, 500 KiB of text in all.
+The directory takes no scripts from a personal account, and 500 KiB of text in all. It refused version 0.4.0 over
+images that it cannot check, so this edition has no image or font, no icon, and no text that names an image or font file.
 So the skills here use Claude's own page reading and web search. The scripts stay in the edition that the GitHub
 marketplace installs, which scripts/claude_bundle.py builds. This edition has no marketplace entry. This script writes the manifest, the license, the lists and the language guides,
 and refuses files that the directory does not take. The other files are written by hand in the plugin itself.
@@ -9,6 +10,7 @@ Run it after scripts/claude_bundle.py. Nothing here uses the network.
 """
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,7 +20,10 @@ from repository_finders import marketplace_main  # noqa: E402
 
 OUTPUT = ROOT / "plugins/open-scholarship-finders"
 SCRIPTED = claude_bundle.OUTPUT
-SUFFIXES = {".md", ".json", ".png"}
+SUFFIXES = {".md", ".json"}
+# An image or font file name, or an image inside the text. Words such as "image" or "figure" are fine.
+ASSET = re.compile(r"\.(?:png|apng|jpe?g|gif|webp|avif|bmp|ico|icns|tiff?|heic|svgz?|woff2?|ttf|otf|ttc|eot)\b"
+                   r"|data:(?:image|font)/|<(?:img|svg|picture)\b|!\[|@font-face", re.I)
 TEXT_LIMIT = 480 * 1024  # The directory stops at 500 KiB. This leaves some room.
 # The same sentence is in every language guide of the script edition. Nothing here needs Python.
 PYTHON = (" These tools require local Python 3.10 or later.", " تتطلّب هذه الأدوات تثبيت Python 3.10 أو إصدار أحدث على جهازك.",
@@ -90,7 +95,8 @@ def courts():
 
 def manifest(config):
     page = f"{claude_bundle.REPO}/tree/main/{OUTPUT.relative_to(ROOT).as_posix()}"
-    return dict(claude_bundle.manifest(config), version=config["directoryVersion"], homepage=page, documentationUrl=page)
+    kept = {key: value for key, value in claude_bundle.manifest(config).items() if key != "icon"}
+    return dict(kept, version=config["directoryVersion"], homepage=page, documentationUrl=page)
 
 
 def problems(files):
@@ -99,25 +105,28 @@ def problems(files):
     for name, data in files.items():
         path = Path(name)
         if path.suffix not in SUFFIXES and name != "LICENSE":
-            yield f"{name} is not Markdown, JSON or an image."
-        if path.suffix == ".png":
-            if data[:8] != b"\x89PNG\r\n\x1a\n":
-                yield f"{name} is not a PNG image."
-            continue
+            yield f"{name} is not Markdown or JSON."
         size += len(data)
         if data.startswith(b"#!") or b"\0" in data:
             yield f"{name} looks like a program."
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            yield f"{name} is not text."
+            continue
+        if found := ASSET.search(text):
+            yield f"{name} has an image or font, or names one: {found[0]}"
         if path.suffix == ".json":
-            json.loads(data)
-        data.decode("utf-8")
+            value = json.loads(text)
+            if name == ".claude-plugin/plugin.json" and "icon" in value:
+                yield f"{name} names an icon."
     if size > TEXT_LIMIT:
         yield f"The text files hold {size:,} bytes. The limit here is {TEXT_LIMIT:,}."
 
 
 def generate():
     config, known = claude_bundle.load(), json.loads(scripted("find-research/data/sources.json"))
-    files = {".claude-plugin/plugin.json": claude_bundle.encode(manifest(config)), "LICENSE": (ROOT / "LICENSE").read_bytes(),
-             ".claude-plugin/icon.png": (SCRIPTED / ".claude-plugin/icon.png").read_bytes()}
+    files = {".claude-plugin/plugin.json": claude_bundle.encode(manifest(config)), "LICENSE": (ROOT / "LICENSE").read_bytes()}
     lists = {"find-research/data/universities.json": universities(known), "find-research/data/repositories.json": repositories(known),
              "trace-us-funding/data/agencies.json": agencies(), "trace-us-funding/data/repositories.json": funded_repositories(),
              "trace-us-funding/data/portals.json": json.loads(scripted("trace-us-funding/data/portals.json")),

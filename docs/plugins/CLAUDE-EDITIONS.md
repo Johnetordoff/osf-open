@@ -24,7 +24,7 @@ This is the edition with scripts. There is a second one, with the same name, so 
 | | Edition with scripts | Edition without scripts |
 | --- | --- | --- |
 | Folder | [`claude/open-scholarship-finders-scripts`](../../claude/open-scholarship-finders-scripts/README.md) | [`plugins/open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) |
-| Version | 0.3.4 | 0.4.0 |
+| Version | 0.3.4 | 0.4.1 |
 | Install | From this GitHub marketplace, with the command above | From Anthropic's plugin directory, when it is listed there |
 | Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude's own page reading sends them to the listed sites, and web search sends words to the app's search service |
 | Repositories in the plugin | More than 13,000 | 715. The name of any other one goes to OpenAlex |
@@ -263,9 +263,9 @@ The plugins from “Institutions and archives” on are edited in place, in `plu
 
 The marketplace edition of Open Scholarship Finders, in `claude/open-scholarship-finders-scripts`, is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. People who installed it get an update only after `version` is raised there.
 
-The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. Its skills are written by hand. Its lists, language guides, icon and manifest come from the edition with scripts. After a change to either, run `python3 scripts/claude_directory_plugin.py`. That folder takes only Markdown, JSON and images, with less than 500 KiB of text, because Anthropic's directory accepts nothing else from a personal account. The script and `tests/test_claude_directory_plugin.py` check this. Its version is `directoryVersion` in the same file, and the directory shows an update only after it is raised.
+The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. Its skills are written by hand. Its lists, language guides and manifest come from the edition with scripts. After a change to either, run `python3 scripts/claude_directory_plugin.py`. That folder takes only Markdown and JSON, next to the license, with less than 500 KiB of text. Anthropic's directory takes no scripts from a personal account, and it refused version 0.4.0 over images that it cannot check. So this edition has no icon, image or font, and no text that names such a file. The script and `tests/test_claude_directory_plugin.py` check this. Its version is `directoryVersion` in the same file, and the directory shows an update only after it is raised.
 
-These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
+Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
 ---
 

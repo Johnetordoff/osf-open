@@ -18,7 +18,7 @@ PLUGIN = edition.OUTPUT
 SKILLS = sorted(path.name for path in (edition.SCRIPTED / "skills").iterdir())
 LANGUAGES = ("check-data-and-code", "check-retractions", "check-reuse-rights", "compare-funders-and-disclosures", "find-grants",
              "find-null-results", "find-replications", "link-related-studies", "plan-research-handover")
-SHIPPED = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", "LICENSE", "README.md",
+SHIPPED = {".claude-plugin/plugin.json", "LICENSE", "README.md",
            *(f"skills/{name}/SKILL.md" for name in SKILLS),
            *(f"skills/{name}/references/six-languages.md" for name in LANGUAGES),
            "skills/find-research/references/sources.md", "skills/find-research/data/universities.json",
@@ -49,6 +49,7 @@ class Files(TestCase):
 
     def test_only_these_files_ship(self):
         self.assertEqual(set(shipped()), SHIPPED)
+        self.assertEqual({path.relative_to(PLUGIN).as_posix() for path in edition.generate()}, SHIPPED)
         self.assertEqual(len(SKILLS), 19)
 
     def test_files_have_types_and_sizes_that_the_directory_takes(self):
@@ -58,9 +59,6 @@ class Files(TestCase):
                 self.assertFalse(path.is_symlink())
                 self.assertEqual(path.stat().st_mode & 0o111, 0)
                 data = path.read_bytes()
-                if name.endswith(".png"):
-                    self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
-                    continue
                 self.assertTrue(name.endswith((".md", ".json")) or name == "LICENSE")
                 size += len(data)
                 self.assertFalse(data.startswith(b"#!"))
@@ -72,10 +70,32 @@ class Files(TestCase):
 
     def test_the_builder_refuses_what_the_directory_refuses(self):
         for name, data in (("skills/a/run.py", b"x"), ("Makefile", b"x"), ("a.md", b"#!/bin/sh"), ("a.md", b"a\0b"),
-                           ("icon.png", b"text"), ("a.md", b"x" * (edition.TEXT_LIMIT + 1))):
+                           ("a.md", b"\xff\xfe"), ("a.md", b"x" * (edition.TEXT_LIMIT + 1))):
             with self.subTest(name):
                 self.assertTrue(list(edition.problems({name: data})))
         self.assertEqual(list(edition.problems({"a.md": b"# Text\n", "b.json": b"[]"})), [])
+
+    def test_the_builder_refuses_images_and_fonts(self):
+        icon = (edition.SCRIPTED / ".claude-plugin/icon.png").read_bytes()
+        names = [f"assets/a.{kind}" for kind in ("png", "PNG", "jpg", "jpeg", "gif", "webp", "svg", "ico", "woff", "woff2", "ttf", "otf")]
+        cases = [(".claude-plugin/icon.png", icon), ("a.md", icon), *((name, b"text") for name in names),
+                 *(("a.md", f"See {name}.".encode()) for name in names), ("a.json", b'["https://example.org/a.png?x=1"]'),
+                 ("a.md", b"![Chart](https://example.org/chart)"), ("a.md", b'<img src="x">'), ("a.md", b"<svg></svg>"),
+                 ("a.md", b"data:image/png;base64,AAAA"), (".claude-plugin/plugin.json", b'{"icon": "owl"}')]
+        for name, data in cases:
+            with self.subTest(name=name, data=data[:40]):
+                self.assertTrue(list(edition.problems({name: data})))
+        words = b"Check the original image. Search the Cell Image Library at https://images.nasa.gov/ for figures, icons and fonts."
+        self.assertEqual(list(edition.problems({"a.md": words})), [])
+
+    def test_only_the_edition_with_scripts_has_an_icon(self):
+        self.assertNotIn("icon", rows(".claude-plugin/plugin.json"))
+        self.assertNotIn("icon", edition.manifest(CONFIG))
+        for name, path in shipped().items():
+            self.assertNotRegex(path.read_text(encoding="utf-8"), edition.ASSET, name)
+        meta = json.loads((edition.SCRIPTED / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["icon"], "./.claude-plugin/icon.png")
+        self.assertTrue((edition.SCRIPTED / meta["icon"]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
 
     def test_no_text_holds_or_fetches_a_program(self):
         for name, path in shipped().items():
@@ -92,9 +112,9 @@ class Files(TestCase):
     def test_the_manifest_adds_nothing_that_runs(self):
         meta = rows(".claude-plugin/plugin.json")
         self.assertEqual((meta["name"], meta["displayName"]), ("open-scholarship-finders", "Open Scholarship Finders"))
-        self.assertGreater(tuple(map(int, meta["version"].split("."))), (0, 3, 5))
+        self.assertGreater(tuple(map(int, meta["version"].split("."))), (0, 4, 0))
         self.assertEqual(set(meta), {"name", "displayName", "version", "description", "author", "license", "repository", "homepage",
-                                     "keywords", "privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl", "icon"})
+                                     "keywords", "privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl"})
         for name in shipped():
             if "/data/" in name:  # Lists of facts, not settings.
                 self.assertTrue(all(isinstance(cell, str) for row in rows(name) for cell in row), name)
