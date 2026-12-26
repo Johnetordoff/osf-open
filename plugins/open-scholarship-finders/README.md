@@ -2,7 +2,9 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-This plugin holds the work of all 344 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
+The plugin is a set of guides and lists for Claude. It has no scripts, server or hooks, and installs nothing else. Claude reads the public addresses in the guides with its own page reading and web search, and shows you the source of each answer.
+
+It covers the subjects of all 344 single plugins in the [osf-open repository](https://github.com/Johnetordoff/osf-open), apart from the 7 newer Finders in `plugins/r1-direct`.
 
 ## Install
 
@@ -11,9 +13,9 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
-Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. The report on a list of studies also needs Node.js 22 or newer. No account or API key is needed.
+Start a new session after installing. Lookups need Claude's web fetch or web search turned on. Claude may ask before it opens a site. The sites are listed below. They need no account or API key.
 
-In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
+These tasks also work offline, with what you give Claude: planning a handover, comparing lists of organizations, checking a translation, finding a court's official source, looking up a U.S. agency or data repository, preparing a deposit package and previewing an OSF edit.
 
 ## Try it
 
@@ -37,8 +39,8 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 | Skill | Use it to |
 | --- | --- |
-| `find-research` | Search 53 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
-| `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and make a report on up to 50 studies |
+| `find-research` | Search 53 named sources, 187 U.S. research universities and hundreds of repositories. Check, cite or compare a record |
+| `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and compare up to 50 studies |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
 | `check-data-and-code` | Check whether the data and code promised in a paper can be found |
@@ -49,32 +51,30 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 | `review-published-paper` | Review the methods, statistics and claims of a published paper |
 | `trace-us-funding` | See who funded a paper, what an award produced and which U.S. agencies fund a topic |
 | `translate-paper` | Read an open paper, translate it if its license allows that, and check the numbers in a translation |
-| `find-grants` | Search open U.S. federal grants by topic and closing date |
+| `find-grants` | Find open U.S. federal grants by topic and closing date |
 | `plan-research-handover` | List the research files that need a backup or a new owner |
-| `prepare-archive-deposit` | Prepare files and metadata for the Internet Archive. You upload them |
+| `prepare-archive-deposit` | Prepare files and metadata for the Internet Archive on your computer. You upload them |
 | `preview-osf-edits` | Preview a change to an OSF record. You make the change |
 | `find-institute-data` | Find records from Biogen, the Broad Institute, Dana-Farber and four more institutes |
 | `find-court-sources` | Find the official source for a U.S. court's opinions |
 | `find-slavery-records` | Compare public records of slavery in the United States |
 
-The plan comparison and the report come from [Study Ledger](https://study-ledger-research.pages.dev/), which is also an app of its own.
-
 ## Sites it contacts
 
-The scripts send a request only to the site that holds the records you ask for.
+Claude opens only the sites that hold the records you ask for. These 34 are the sources in the guides:
 
 | Site | For |
 | --- | --- |
 | `zenodo.org` | Zenodo |
-| `api.figshare.com` | Figshare |
+| `api.figshare.com` | Figshare records |
 | `datadryad.org` | Dryad, and the datasets there by UC Berkeley authors |
-| `api.datacite.org` | arXiv, Mendeley Data, PANGAEA, U.S. universities, Smithsonian, USDA, the Francis Crick Institute, Janelia, and dataset checks |
-| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet, U.S. research, thousands of university repositories, funders, awards and papers to translate |
-| `api.openaire.eu` | Thousands more repositories, most of them in Europe |
+| `api.datacite.org` | arXiv, Figshare searches, Mendeley Data, PANGAEA, U.S. universities, Smithsonian, USDA, the Francis Crick Institute, Janelia, and dataset checks |
+| `api.openalex.org` | bioRxiv, medRxiv, PubMed Central, DANDI, PhysioNet, U.S. research, university repositories, funders, awards and papers to translate |
+| `api.openaire.eu` | More repositories, most of them in Europe |
 | `api.osf.io` | OSF projects, registrations and preprints |
 | `api.crossref.org` | Retractions, licenses, replications, null results, related studies and funders |
 | `api.github.com` | Whether a public code repository exists and has a license |
-| `api.grants.gov` | U.S. federal grants |
+| `www.grants.gov` | U.S. federal grants, through web search |
 | `archive.org` | Internet Archive |
 | `dataverse.harvard.edu` | Harvard Dataverse and the Children's Hospital of Philadelphia |
 | `dataverse.yale.edu` | Yale Dataverse |
@@ -100,15 +100,19 @@ The scripts send a request only to the site that holds the records you ask for.
 | `api.gbif.org` | Specimens at Harvard, the New York Botanical Garden and the Academy of Natural Sciences |
 | `gnomad.broadinstitute.org` | gnomAD genes |
 
-`find-institute-data` and `find-slavery-records` have no script. Claude uses its own web search there.
+Claude also opens a paper's or record's own page, such as a doi.org link or a publisher's site, when a task needs it. `find-institute-data`, `find-slavery-records` and `find-grants` use web search and the official pages named in their guides. The court guide opens a court's site only if you ask whether it works.
 
 ## Limits
 
+- Claude reads the answers itself. No program checks them, so open the source link before you rely on a number, date or ID.
+- A page reader can shorten a long answer, and some hosts refuse an address that Claude put together. Claude then says what it could not check, or asks you to open the link.
+- Grants.gov offers its search only as a form, so `find-grants` finds less than the site itself. Figshare is searched through DataCite.
+- The lists in the plugin name 715 repositories. Claude looks others up by name.
 - Results are public metadata. The plugin does not download datasets or prove what a paper found.
 - Funding comes from what papers and award lists say. If they name no funder, the funding is unknown.
 - The indexes hold part of each repository, so an empty result does not mean that nothing exists. University results include only records that name the university by its ROR ID, and many do not.
 - A missing license is not permission to reuse. License evidence is not legal advice, and trial listings are not medical advice.
-- Some sites limit how many lookups they accept in a day. The plugin then stops and says when to try again.
+- Some sites limit how many lookups they accept in a day. Claude is told to stop then and say when to try again.
 - It never signs in, uploads, or changes a record.
 - OSF projects become read-only on [February 19, 2027](https://www.cos.io/osf-changes). If you preview a change to a project here, make it on OSF before then.
 
@@ -116,11 +120,11 @@ The scripts send a request only to the site that holds the records you ask for.
 
 | What you see | What to do |
 | --- | --- |
-| The site could not be reached | In Claude chat or Cowork, allow that site under Settings > Capabilities, then ask again |
-| Python 3.10 or newer is needed | Update Python on your computer |
-| Node.js 22 or newer is needed | Update Node.js, or ask for the comparison without a report file |
+| The site could not be reached | Turn on web fetch or web search, allow the site if Claude asks, then ask again |
+| Claude cannot open an address | Open the link yourself and paste the answer into the conversation |
+| A long answer was cut off | Ask for fewer results or for one record |
 | Requests are limited | Wait for the time that Claude gives, or use another source |
-| A source key is not known | Ask Claude to look up the repository by the name of its university |
+| A repository is not in the list | Give Claude its name or its web address |
 
 If that does not help, [open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details. To report a security problem, follow the [security policy](https://github.com/Johnetordoff/osf-open/blob/main/SECURITY.md).
 
@@ -135,11 +139,18 @@ The lists of repositories and funders were compiled in December 2026 from these 
 - [re3data.org](https://www.re3data.org/), CC0, for the data repositories with a U.S. funder.
 - The public lists of [Dataverse](https://dataverse.org/installations/), [DSpace](https://dspace.org/registry/) and [APIs.io](https://apis.io/), and pages of the institutions.
 
-The MIT license covers the code. Each source's own terms still apply to its data.
+The MIT license covers the guides. Each source's own terms still apply to its data.
 
 ## Privacy
 
-Your search words and record IDs go to the site you search. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+The plugin sends nothing by itself and has no usage measurement. Nothing goes to its author.
+
+- **Lookups:** Claude's page reading sends your search words and record IDs to the site it opens. Web search sends the search words to the search service of the app you use. Both follow that app's settings and privacy terms.
+- **Lists:** looking up a name in the plugin's own lists sends nothing to a source. The name of a repository that is not in the lists goes to OpenAlex.
+- **Your text:** the guides tell Claude to keep manuscripts, translations, disclosures and handover answers in the conversation, and never to send them to a source. The conversation itself is handled by the app you use.
+- **Files:** Claude saves files only when you ask, with its own file tools, where you choose: a study report, a handover plan, an archive package with copies of the files you pick, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere.
+
+Do not send private or unpublished material to a source. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 

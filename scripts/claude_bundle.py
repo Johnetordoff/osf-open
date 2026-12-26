@@ -1,8 +1,11 @@
-"""Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
+"""Build the script edition of Open Scholarship Finders, which does the work of all the single Claude plugins.
 
-It ships skills and no server: a local server does not run in Claude chat, and 344 plugins would load too
-many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
-run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
+It ships skills with scripts and no server: a local server does not run in Claude chat, and 344 plugins would
+load too many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json,
+then run this script and scripts/claude_directory_plugin.py. The files in WRITTEN are edited in the plugin itself.
+
+Anthropic's directory takes no scripts from a personal account, so scripts/claude_directory_plugin.py builds the
+edition without scripts that is submitted there and listed in the marketplace.
 """
 import gzip
 import json
@@ -18,7 +21,7 @@ from repository_finders import marketplace_main  # noqa: E402
 # University Finders have a build module of the same name, so this one is not imported.
 CAMPUSES = runpy.run_path(str(ROOT / "r1/build.py"))["campuses"]
 CONFIG = ROOT / "scripts/claude_bundle.json"
-OUTPUT = ROOT / "plugins/open-scholarship-finders"
+OUTPUT = ROOT / "claude/open-scholarship-finders-scripts"
 RESEARCH = "skills/find-research/"
 OSF = "skills/review-osf-study/"
 FUNDING = "skills/trace-us-funding/"
@@ -193,7 +196,7 @@ def hosts(config):
 
 def manifest(config):
     page = f"{REPO}/tree/main/{OUTPUT.relative_to(ROOT).as_posix()}"
-    return dict({k: config[k] for k in ("name", "displayName", "version", "description")},
+    return dict({k: config[k] for k in ("name", "displayName", "version", "description")}, version=config["scriptsVersion"],
                 author={"name": "John Tordoff"}, license="MIT", repository=REPO, homepage=page,
                 keywords=config["keywords"], privacyPolicyUrl=REPO + "/blob/main/docs/finders/PRIVACY.md",
                 termsOfServiceUrl=REPO + "/blob/main/docs/finders/TERMS.md", supportUrl=REPO + "/issues",
@@ -243,12 +246,6 @@ def generate():
             files[name] = (OUTPUT / name).read_bytes()
     files["skills/translate-paper/scripts/web.py"] = files[FUNDING + "scripts/web.py"]
     return {OUTPUT / name: data for name, data in files.items()}
-
-
-def catalog_entries():
-    config = load()
-    yield dict(name=config["name"], source="./" + OUTPUT.relative_to(ROOT).as_posix(),
-               description=config["description"], version=config["version"], displayName=config["displayName"])
 
 
 if __name__ == "__main__":

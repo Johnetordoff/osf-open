@@ -57,10 +57,10 @@
       "code": {
         "files": 3,
         "loc": 578,
-        "uniqueFiles": 2,
-        "uniqueLoc": 546,
-        "sharedFiles": 1,
-        "sharedLoc": 32,
+        "uniqueFiles": 3,
+        "uniqueLoc": 578,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.4",
+      "version": "0.4.0",
       "sourcePath": "plugins/open-scholarship-finders",
       "sourceKind": "local",
       "scope": "finder",
@@ -128,12 +128,12 @@
         "status": "unreconciled"
       },
       "code": {
-        "files": 68,
-        "loc": 14267,
-        "uniqueFiles": 18,
-        "uniqueLoc": 4801,
-        "sharedFiles": 50,
-        "sharedLoc": 9466,
+        "files": 0,
+        "loc": 0,
+        "uniqueFiles": 0,
+        "uniqueLoc": 0,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -277,10 +277,10 @@
       "code": {
         "files": 6,
         "loc": 977,
-        "uniqueFiles": 1,
-        "uniqueLoc": 421,
-        "sharedFiles": 5,
-        "sharedLoc": 556,
+        "uniqueFiles": 6,
+        "uniqueLoc": 977,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -355,10 +355,10 @@
       "code": {
         "files": 3,
         "loc": 1664,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 1664,
+        "uniqueFiles": 1,
+        "uniqueLoc": 116,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -435,10 +435,10 @@
       "code": {
         "files": 3,
         "loc": 1697,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 1697,
+        "uniqueFiles": 1,
+        "uniqueLoc": 149,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -515,10 +515,10 @@
       "code": {
         "files": 3,
         "loc": 1644,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 1644,
+        "uniqueFiles": 1,
+        "uniqueLoc": 96,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -596,10 +596,10 @@
       "code": {
         "files": 4,
         "loc": 2487,
-        "uniqueFiles": 1,
-        "uniqueLoc": 713,
-        "sharedFiles": 3,
-        "sharedLoc": 1774,
+        "uniqueFiles": 2,
+        "uniqueLoc": 939,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -676,10 +676,10 @@
       "code": {
         "files": 3,
         "loc": 1572,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 1572,
+        "uniqueFiles": 1,
+        "uniqueLoc": 24,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -756,10 +756,10 @@
       "code": {
         "files": 3,
         "loc": 1573,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 1573,
+        "uniqueFiles": 1,
+        "uniqueLoc": 25,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17013,10 +17013,10 @@
       "code": {
         "files": 4,
         "loc": 1667,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1667,
+        "uniqueFiles": 1,
+        "uniqueLoc": 93,
+        "sharedFiles": 3,
+        "sharedLoc": 1574,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17086,10 +17086,10 @@
       "code": {
         "files": 5,
         "loc": 1675,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 5,
-        "sharedLoc": 1675,
+        "uniqueFiles": 1,
+        "uniqueLoc": 23,
+        "sharedFiles": 4,
+        "sharedLoc": 1652,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17159,10 +17159,10 @@
       "code": {
         "files": 4,
         "loc": 1995,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1995,
+        "uniqueFiles": 2,
+        "uniqueLoc": 447,
+        "sharedFiles": 2,
+        "sharedLoc": 1548,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17232,10 +17232,10 @@
       "code": {
         "files": 4,
         "loc": 1666,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1666,
+        "uniqueFiles": 1,
+        "uniqueLoc": 92,
+        "sharedFiles": 3,
+        "sharedLoc": 1574,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17305,10 +17305,10 @@
       "code": {
         "files": 4,
         "loc": 1651,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1651,
+        "uniqueFiles": 1,
+        "uniqueLoc": 77,
+        "sharedFiles": 3,
+        "sharedLoc": 1574,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17378,10 +17378,10 @@
       "code": {
         "files": 5,
         "loc": 1676,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 5,
-        "sharedLoc": 1676,
+        "uniqueFiles": 1,
+        "uniqueLoc": 24,
+        "sharedFiles": 4,
+        "sharedLoc": 1652,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17456,10 +17456,10 @@
       "code": {
         "files": 4,
         "loc": 1679,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1679,
+        "uniqueFiles": 1,
+        "uniqueLoc": 105,
+        "sharedFiles": 3,
+        "sharedLoc": 1574,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17529,10 +17529,10 @@
       "code": {
         "files": 4,
         "loc": 1679,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 1679,
+        "uniqueFiles": 1,
+        "uniqueLoc": 105,
+        "sharedFiles": 3,
+        "sharedLoc": 1574,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -17673,10 +17673,10 @@
       "code": {
         "files": 1,
         "loc": 41,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 41,
+        "uniqueFiles": 1,
+        "uniqueLoc": 41,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18170,10 +18170,10 @@
       "code": {
         "files": 4,
         "loc": 290,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 4,
-        "sharedLoc": 290,
+        "uniqueFiles": 2,
+        "uniqueLoc": 72,
+        "sharedFiles": 2,
+        "sharedLoc": 218,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18241,10 +18241,10 @@
       "code": {
         "files": 1,
         "loc": 186,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 186,
+        "uniqueFiles": 1,
+        "uniqueLoc": 186,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18383,10 +18383,10 @@
       "code": {
         "files": 1,
         "loc": 178,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 178,
+        "uniqueFiles": 1,
+        "uniqueLoc": 178,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18454,10 +18454,10 @@
       "code": {
         "files": 1,
         "loc": 154,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 154,
+        "uniqueFiles": 1,
+        "uniqueLoc": 154,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18525,10 +18525,10 @@
       "code": {
         "files": 1,
         "loc": 150,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 150,
+        "uniqueFiles": 1,
+        "uniqueLoc": 150,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18596,10 +18596,10 @@
       "code": {
         "files": 1,
         "loc": 151,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 151,
+        "uniqueFiles": 1,
+        "uniqueLoc": 151,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18738,10 +18738,10 @@
       "code": {
         "files": 3,
         "loc": 284,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 284,
+        "uniqueFiles": 1,
+        "uniqueLoc": 66,
+        "sharedFiles": 2,
+        "sharedLoc": 218,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -18880,10 +18880,10 @@
       "code": {
         "files": 3,
         "loc": 266,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 3,
-        "sharedLoc": 266,
+        "uniqueFiles": 1,
+        "uniqueLoc": 48,
+        "sharedFiles": 2,
+        "sharedLoc": 218,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19377,10 +19377,10 @@
       "code": {
         "files": 2,
         "loc": 234,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 2,
-        "sharedLoc": 234,
+        "uniqueFiles": 1,
+        "uniqueLoc": 35,
+        "sharedFiles": 1,
+        "sharedLoc": 199,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -19448,10 +19448,10 @@
       "code": {
         "files": 1,
         "loc": 37,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 37,
+        "uniqueFiles": 1,
+        "uniqueLoc": 37,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24617,10 +24617,10 @@
       "code": {
         "files": 1,
         "loc": 754,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 754,
+        "uniqueFiles": 1,
+        "uniqueLoc": 754,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24690,10 +24690,10 @@
       "code": {
         "files": 1,
         "loc": 754,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 754,
+        "uniqueFiles": 1,
+        "uniqueLoc": 754,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -24763,10 +24763,10 @@
       "code": {
         "files": 1,
         "loc": 723,
-        "uniqueFiles": 0,
-        "uniqueLoc": 0,
-        "sharedFiles": 1,
-        "sharedLoc": 723,
+        "uniqueFiles": 1,
+        "uniqueLoc": 723,
+        "sharedFiles": 0,
+        "sharedLoc": 0,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
