@@ -1,6 +1,6 @@
 import json, re, subprocess, sys, tempfile, unittest
 from pathlib import Path
-from build import ROOT, PROFILES, build
+from build import ROOT, PROFILES, VERSION, build
 
 def rpc(i,method,**params):
     return json.dumps(dict(jsonrpc="2.0",id=i,method=method,params=params))+"\n"
@@ -28,7 +28,7 @@ class Candidates(unittest.TestCase):
                         args+=rpc(i,"tools/call",name=name,arguments=a)
                     out=subprocess.run([sys.executable,"-I","-B",str(ROOT/"fixture.py"),"runtime.py"],cwd=root,input=args,text=True,capture_output=True,check=True,timeout=15)
                     rows={r["id"]:r for r in map(json.loads,out.stdout.splitlines())}
-                    self.assertEqual(rows[1]["result"]["serverInfo"]["version"],"0.1.0")
+                    self.assertEqual(rows[1]["result"]["serverInfo"]["version"],VERSION)
                     self.assertEqual({t["name"] for t in rows[2]["result"]["tools"]},{search,fetch})
                     self.assertTrue(all(t["annotations"]["readOnlyHint"] and not t["annotations"]["destructiveHint"] for t in rows[2]["result"]["tools"]))
                     self.assertEqual(rows[3]["result"]["structuredContent"]["records"][0]["title"],"Synthetic institutional citation")

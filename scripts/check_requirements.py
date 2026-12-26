@@ -175,7 +175,7 @@ def manifest(plugin):
 def listing(plugin):
     """The ChatGPT and Codex listing. Many Claude plugins are not offered there and only keep their server's name in that file."""
     ui = plugin.listing
-    if plugin.packaged and "./" + plugin.home not in {e["source"]["path"] for e in CATALOGS[PORTABLE]}:
+    if plugin.home.startswith("plugins/") and "./" + plugin.home not in {e["source"]["path"] for e in CATALOGS[PORTABLE]}:
         return
     if not 0 < len(ui.get("shortDescription", "")) <= 30:
         yield "subtitle is missing or longer than 30 characters"

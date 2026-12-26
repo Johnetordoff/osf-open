@@ -250,6 +250,8 @@ The plugins from “Institutions and archives” on are edited in place, in `plu
 
 Open Scholarship Finders is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. Anthropic's directory shows an update only after the version is raised.
 
+Study Ledger is packaged by `scripts/study_ledger.py`, and the standalone campus plugins by `scripts/r1_campuses.py`. Links, setup steps and troubleshooting that every guide shares are in `scripts/listing.py`. At the end, run `python3 -B scripts/check_requirements.py`. It names every plugin that misses a requirement or changed without a new version.
+
 These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
 ---

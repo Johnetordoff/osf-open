@@ -78,3 +78,6 @@ python3 -B -m unittest discover -s r1
 python3 -B european-finders/test_runtime.py
 python3 -B european-finders/build.py "$tmp/european-candidates"
 test "$(find "$tmp/european-candidates" -name plugin.json -type f | wc -l)" -eq 10
+
+# Every plugin and Publisher against its written requirements. Versions are compared with main, where main is here.
+python3 -B scripts/check_requirements.py
