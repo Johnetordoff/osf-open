@@ -10,6 +10,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 from scripts import claude_ports
+from scripts.listing import MAX_TOOL_NAME, tool_name
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTICE = json.loads((ROOT / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
@@ -39,7 +40,10 @@ class ClaudePorts(TestCase):
             with self.subTest(item["name"]):
                 folder = claude_ports.OUTPUT / item["name"]
                 config = json.loads((folder / ".mcp.json").read_text())["mcpServers"]
-                self.assertEqual(list(config), [item["name"]])
+                self.assertEqual(list(config), [claude_ports.key(item)])
+                for tool in (item[k] for k in ("search", "lookup") if k in item):
+                    # Claude leaves out a tool with a longer name, so the plugin would do nothing.
+                    self.assertLessEqual(len(tool_name(item["name"], *config, tool)), MAX_TOOL_NAME)
                 self.assertTrue((folder / "README.md").read_text(encoding="utf-8").endswith("\n\n---\n\n" + NOTICE + "\n"))
                 if "url" in item:
                     url = urlsplit(item["url"])

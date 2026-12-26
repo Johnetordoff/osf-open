@@ -1,123 +1,75 @@
 # Finder for Zenodo
 
-*Compare and cite releases.*
+Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.
 
-Discover public research outputs, inspect a specific deposit, distinguish version DOIs from concept DOIs, and compare two published releases. Export an APA-style, BibTeX or RIS reference from the available metadata.
+## Install
 
-[Research plugin field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md) · [Installation and troubleshooting](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-zenodo@osf-open-plugins
+```
 
-**Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
-**Source:** Zenodo public records API · **Access:** public metadata, read-only · **Cost:** free independent software
+In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex plugin add finder-for-zenodo@osf-open-plugins`. For another local MCP client, run `python3` with the full path to [runtime.py](runtime.py).
 
-## Start with a research question
+## Try it
+
+> Compare Zenodo records 8347255 and 10916799. Are they in the same version family, and which files changed?
 
 > Find three public Zenodo datasets about coastal erosion. Show their dates, licenses and DOI links.
 
-> Compare Zenodo records 8347255 and 10916799. Are they in the same version family? Which file changes can be established from reported checksums?
+> Give me BibTeX for 10.5281/zenodo.10916799. Tell me which release the DOI identifies.
 
-> Give me BibTeX for 10.5281/zenodo.10916799. Distinguish the release DOI from the concept DOI.
+## How it works
 
-These are example prompts, not saved search results. If a record is unavailable, report that rather than inventing an answer.
+1. **Search** with a few public words. You can ask for only datasets, software or publications, and for the newest first. The answer says how many matches it left out because it could not verify them.
+2. **Check** the release you use. A record number, a Zenodo link or a DOI such as `10.5281/zenodo.10916799` works.
+3. **Compare** two releases. The answer says whether they belong to the same family and which files were added, removed or changed, going by the checksums that Zenodo reports.
+4. **Cite** the exact release. Zenodo also gives each family one DOI that always leads to the newest release. The answer tells the two apart.
 
-## A research workflow
+## Tools
 
-1. **Discover:** search by public topic, author or title; optionally filter by resource type.
-2. **Inspect:** check the exact record ID or version DOI, access, citation metadata and reported public file list.
-3. **Compare:** use two exact record identifiers in the requested order. Confirm whether the records share a version family. Treat unavailable lists or checksums as unknown, not unchanged.
-4. **Cite:** export the requested citation format for the particular release. A concept DOI represents a release family, not necessarily the exact artifact used.
-
-## Reading search results
-
-Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
-
-## Tool reference
-
-| Tool | Required inputs | Useful result |
+| Tool | Input | What it does |
 | --- | --- | --- |
-| `search_zenodo` | `query` | Public search results with record links |
-| `inspect_zenodo_record` | `record` | Version, access, citation warnings and reported public file manifest |
-| `compare_zenodo_records` | `first`, `second` | Version relationship, metadata changes and reported file differences |
-| `cite_zenodo_record` | `record`, `format` (`apa`, `bibtex`, `ris`) | Citation and completeness warnings |
-| `research_brief_zenodo` | `record` | Compact citation-ready evidence packet with reported access, missing fields and version checks |
-| `edit_draft_zenodo` | `record`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
+| `search_zenodo` | `query`, optional `type`, `sort`, `limit` (1–10), `page` (1–100) and `all_versions` | Searches public records by topic, author or title |
+| `inspect_zenodo_record` | `record` | Checks one release: version, access, license and the public file list |
+| `compare_zenodo_records` | `first`, `second` | Shows whether two releases belong together and what changed |
+| `cite_zenodo_record` | `record`, `format`: `apa`, `bibtex` or `ris` | Prepares a citation for that release and says what is missing |
+| `research_brief_zenodo` | `record` | Sums up the citation, access, missing details and version checks |
+| `edit_draft_zenodo` | `record`, `changes` | Shows proposed changes to a citation beside the source |
 
-Search options include `type`, `sort` (`bestmatch` or `mostrecent`), `limit` (1–10), `page` (1–100) and `all_versions` (default false). Keep the same search parameters for later pages.
+For example, compare with `{"first": "8347255", "second": "10916799"}`, cite with `{"record": "10.5281/zenodo.10916799", "format": "bibtex"}` and draft with `{"record": "10.5281/zenodo.10916799", "changes": {"title": "Proposed title"}}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
 
-Example comparison arguments:
+## Citations and drafts
 
-```json
-{
-  "first": "8347255",
-  "second": "10916799"
-}
-```
+You can get an APA-style citation, BibTeX or RIS. If the title or part of the author list is missing, BibTeX and RIS are held back and the answer says why.
 
-Example citation arguments:
+To try a correction, ask for a draft with a new title, author list, date, version, publisher or note. The draft shows each change beside the source's value. The DOI, link, access and license always stay the source's own. Nothing is saved or sent to the repository, and exported drafts are marked as unverified.
 
-```json
-{
-  "record": "10.5281/zenodo.10916799",
-  "format": "bibtex"
-}
-```
+## Limits
 
-## Build a research evidence brief
+- It never opens or downloads a file. A checksum is what Zenodo reports, not something this plugin measured.
+- If a file list or a checksum is missing, the comparison says unknown, not unchanged.
+- Two releases in one family do not show that a result can be reproduced.
+- Checked records stay in memory for up to five minutes. Ask Claude to refresh one if you need the current source data.
+- Zenodo and CERN do not run or endorse this plugin.
 
-Ask for a compact evidence brief for an exact release. Include the citation metadata, license and access fields, missing metadata, release versus concept DOI, and any warnings. Keep the brief in a research notebook and verify those facts on the original record before using the data.
+## If something goes wrong
 
-## Preview a correction
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
 
-Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
-The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
+## Privacy
 
-Example preview arguments:
-
-```json
-{
-  "record": "10.5281/zenodo.10916799",
-  "changes": {
-    "title": "Proposed citation title",
-    "notes": "Verify this title against the source before citing."
-  }
-}
-```
-
-To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
-
-## Faster repeated record workflows
-
-Successful normalized public record metadata may be reused for up to five minutes in the process-local cache, with a maximum of 64 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, or the evidence brief, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
-
-## What the record can—and cannot—tell you
-
-A reported checksum is repository metadata, not a claim that this tool downloaded or independently hashed a file. File comparisons may be incomplete for inaccessible or truncated manifests. A shared version family does not establish reproducibility of a scientific result. Verify the exact record and license at the source.
-
-Use public keywords and record IDs only. Do not include passwords, private projects, view-only links or unpublished material. If a lookup is rate limited, stop and wait for the provider cooldown. Do not work around access controls.
-
-## Install the local plugin
-
-Python 3.12 or newer is required for the local Finder. It uses only the standard library.
-
-```sh
-codex plugin marketplace add Johnetordoff/osf-open
-codex plugin add finder-for-zenodo@osf-open-plugins
-```
-
-In Claude Code, install it in one step:
-
-```
-/plugin install finder-for-zenodo --marketplace Johnetordoff/osf-open
-```
-
-Other local MCP hosts may launch `python3` with the absolute path to [runtime.py](runtime.py). The source catalog is not public ChatGPT directory approval; use the exact connected plugin name if it is already available in ChatGPT.
-
-## About this tool
-
-Maintained independently by John Tordoff; not an official Zenodo or CERN product. It reads public Zenodo metadata without a repository account. It sends public queries to zenodo.org and does not store searches in the local tool. No uploads, changes to deposits, private drafts or file downloads. Your AI client and provider may log activity. The [MIT software license](LICENSE) does not license source records.
-
-[All open-science plugins](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md)
+Your search words and record IDs go straight to `zenodo.org`. The plugin keeps no search history. Your AI app and Zenodo may keep logs. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

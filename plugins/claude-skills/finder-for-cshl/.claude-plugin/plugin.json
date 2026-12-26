@@ -1,6 +1,6 @@
 {
   "name": "finder-for-cshl",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Find items in the Cold Spring Harbor Laboratory repository and check an exact record. Works through Claude's own web search.",
   "author": {
     "name": "John Tordoff"
@@ -8,12 +8,16 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-cshl",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-cshl",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "Cold Spring Harbor Laboratory",
     "genetics",
     "repository",
     "theses"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Finder for Cold Spring Harbor Laboratory"
 }

@@ -14,7 +14,8 @@ PROVIDER = datacite_provider(
     idHelp="A PANGAEA DOI or doi.org link. Only public DataCite metadata is available.",
     client="pangaea.repository", prefix="10.1594",
     pattern=r"10\.1594/pangaea\.[0-9]{1,12}",
-    canonical=str.upper, title_only=True)
+    canonical=str.upper, title_only=True,
+    page=r"https?://doi\.pangaea\.de/10\.1594/(pangaea\.[0-9]{1,12})/?")
 
 def serve():
     serve_options(repository_options(PROVIDER))

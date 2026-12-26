@@ -42,10 +42,10 @@ JSON
 
 ## Compare several studies, or make a report
 
-For a list of studies, or when the user wants a file to keep, write the cases to a JSON file and run the batch report. It needs Node.js 22 or newer.
+For a list of studies, or when the user wants a file to keep, write the cases to a JSON file and run the batch report. It needs Python 3.10 or newer.
 
 ```sh
-node scripts/review/cli.mjs scripts/cases.json > review.html
+python3 -B scripts/review.py scripts/cases.json > review.html
 ```
 
 `scripts/cases.json` is an invented example. A file holds a list of 1 to 50 cases, and each case can have:

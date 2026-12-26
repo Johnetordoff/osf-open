@@ -1,4 +1,4 @@
-# বাংলা গবেষণা অনুবাদক for Claude
+# বাংলা গবেষণা অনুবাদক
 
 Find scientific papers and translate permitted text, abstracts and summaries into Bengali, keeping citations, numbers and terms intact.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install scientific-paper-translator-bn@osf-open-plugins
 ```
 
-It is a set of instructions with no server. Claude finds and translates the text itself. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a set of instructions with no server. Claude finds and translates the text itself. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,16 @@ Claude finds the paper, checks its version and license, translates it section by
 ## Limits
 
 Translations are drafts. Have an expert check anything clinical, legal or for publication. When the license or access does not allow a full translation, you get a labelled summary and a link.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The paper can't be opened | Attach the file, or paste text that you may share. |
+| You get a summary instead of a translation | The license or the access does not allow a full translation. The answer links to the original. |
+| A number or citation looks wrong | Ask Claude to compare that passage with the original again. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

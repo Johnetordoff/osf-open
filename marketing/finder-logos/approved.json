@@ -110,5 +110,992 @@
       "icon.png": "f8e59cd6afafda8cbe7d09ee9955a01200ecb71544d31989981fcce27cd920a1",
       "icon-dark.png": "f8e59cd6afafda8cbe7d09ee9955a01200ecb71544d31989981fcce27cd920a1"
     }
+  },
+  "approved_in_plugins": {
+    "american-research": {
+      ".claude-plugin/icon.png": "b8c9161863ef8f22aaec6089f7fd452b07a952ed80046dc9046d16fd7c3e6be5"
+    },
+    "court-atlas": {
+      ".claude-plugin/icon.png": "a65116937d535209ebc27e5a4a1602f593ea84141e2592b80296b85ebef485f1"
+    },
+    "editor-publisher-for-internet-archive": {
+      ".claude-plugin/icon.png": "9f35a52c390044d526cb40b8557d4c31714c91d6cccbdc4f004b3ad43ca53f83"
+    },
+    "finder-for-acu-honors": {
+      ".claude-plugin/icon.png": "10d0c901819d73331a263b9633773acaeb9fbe92c212f2800101704d160a094a"
+    },
+    "finder-for-amsterdam": {
+      ".claude-plugin/icon.png": "1169a19510d22531c21551e80ad0e34e6679620ecd814ebdfaae673a1a9a736d"
+    },
+    "finder-for-analyze-boston": {
+      ".claude-plugin/icon.png": "0fb2c2305cfd2b4916c4b6e39166cf76d7fbbdac375622c94d714b0b3168417f"
+    },
+    "finder-for-ans-malacology": {
+      ".claude-plugin/icon.png": "9f5809e31c866321624531a54897d004f08f6ca8d9f7e8e4b0e8afb2191115f6"
+    },
+    "finder-for-auckland-researchspace": {
+      ".claude-plugin/icon.png": "07ccfca59330d0f5554a93e60c48e339b3665e293d4a901d27fb1da041ecdfd8"
+    },
+    "finder-for-barcelona": {
+      ".claude-plugin/icon.png": "bfbd481ce22c417f25df4e5819d006bb715b925fb659fc4b989adf7c61be43d2"
+    },
+    "finder-for-biogen": {
+      ".claude-plugin/icon.png": "4ce35e1978a033b0a6edc4536d7f30e7e24bbd1a850c22d631b2804f2f36cd7c"
+    },
+    "finder-for-biorxiv": {
+      ".claude-plugin/icon.png": "83f88fb2fb207568322372027e211143ba91879a24f44d1e08ece49b207b2048"
+    },
+    "finder-for-blm": {
+      ".claude-plugin/icon.png": "af614cd8d40b6c0aafc090d04d6e701b8f063fae33ffe552cb7957278461f056"
+    },
+    "finder-for-bls": {
+      ".claude-plugin/icon.png": "2944f38f13292388d100ef76d45d242a7ed9994c72d5c2c6733fdeb51cafb3d6"
+    },
+    "finder-for-boston-childrens-geo": {
+      ".claude-plugin/icon.png": "491324f9d06419730a81fb639282b4242372701030c29b450c7753b98a4fe3ca"
+    },
+    "finder-for-broad-depmap": {
+      ".claude-plugin/icon.png": "fe41f7dd817bf78f14b1be5efca865b2859fd059eefa1fea52eb3530987b9ee5"
+    },
+    "finder-for-broad-single-cell": {
+      ".claude-plugin/icon.png": "470ad1c66c034d998ad25129db8ec5561fb4177e12e64bc26b233ceec0166959"
+    },
+    "finder-for-caltechdata": {
+      ".claude-plugin/icon.png": "743b903186da668979e929ab9d19bc19add60336ecb941962e6250fcacf5d94d"
+    },
+    "finder-for-cambridge-apollo": {
+      ".claude-plugin/icon.png": "f410f65655b83f9df296df84e513a4cd9945663280a6696fa6936c0162060aa9"
+    },
+    "finder-for-cambridge-open-data": {
+      ".claude-plugin/icon.png": "51d6c2a7a0116e92608cd9f5b12ff06f6c861712e2eda25ba9e168f0791423bb"
+    },
+    "finder-for-cape-town-zivahub": {
+      ".claude-plugin/icon.png": "63861c4a426b92294cb6c92a7cdc41e5f11fcc1f3d6291d5fef4e78c07000850"
+    },
+    "finder-for-cern-institutional-repository": {
+      ".claude-plugin/icon.png": "1e080c5fd77858173e95d07d91de1521e85c2148e3edcce34e5a696cac3a641a"
+    },
+    "finder-for-chop-dataverse": {
+      ".claude-plugin/icon.png": "836317b0949e9efa540bf0cf8c17d8aab854459c6aa29f488bebaf68132f8a85"
+    },
+    "finder-for-connecticut-open-data": {
+      ".claude-plugin/icon.png": "ebf51ec3d45906136ee5db50b0148e24da64f8cd2154b06f0b5f556788c10adb"
+    },
+    "finder-for-cornell-ecommons": {
+      ".claude-plugin/icon.png": "599598efdfef7a5f0a5225a5d2bb52b3e42639e0b7bb3d3ec2c276213c647485"
+    },
+    "finder-for-crick": {
+      ".claude-plugin/icon.png": "09386707ac8a8fc2078cc677afc0851a9f6304da6bf3592e62bd8c5e17e1a4e3"
+    },
+    "finder-for-cshl": {
+      ".claude-plugin/icon.png": "fa21c6925e6c9455d6dd0c476d15ad35d0fbeade6e017f4140cdc81a611d1256"
+    },
+    "finder-for-dana-farber-geo": {
+      ".claude-plugin/icon.png": "758110c1e85773141a8dab6fa228682bbecc6fc6a6a741c8d40ddc05d82d3e8d"
+    },
+    "finder-for-dandi": {
+      ".claude-plugin/icon.png": "b4da109512a7fa39598f5db117229e319a4208c0d8d51f3dbde273516e159c29"
+    },
+    "finder-for-delaware-open-data": {
+      ".claude-plugin/icon.png": "80949723e714c56f634ed94354d31822c13bbb4a6d5c32c35b046652c8ea888b"
+    },
+    "finder-for-des-moines-pa": {
+      ".claude-plugin/icon.png": "2944c2781440b0ef021f88d660f77f2e6ecbba492c51affc2ae5af3a614c60f4"
+    },
+    "finder-for-dryad": {
+      ".claude-plugin/icon.png": "288cba04e9b8aa9c786e728c69bc17c1b2820e4fc415c777f8d5ca2961cb22d6",
+      "assets/icon.png": "6b18eb681c6f6e281f547eb6426088bc06785bed1765ff0ee69099e563824cdd"
+    },
+    "finder-for-dvrpc": {
+      ".claude-plugin/icon.png": "f802bca21d7e0915f5edadd043da9eb10d009146d1e4192dec3c707dda61dd38"
+    },
+    "finder-for-earthdata": {
+      ".claude-plugin/icon.png": "5fe4657b5a6369e6139cc1e84118516b73ed4d50e6a2beca59a0bb2c932f9bdf"
+    },
+    "finder-for-edinburgh-datashare": {
+      ".claude-plugin/icon.png": "45a80c5cc6ca232d1bfe3e361017b9dd949c9872abbe78fd73fc54fad8045fc7"
+    },
+    "finder-for-epa": {
+      ".claude-plugin/icon.png": "2f104f61eafd517927d8fdf5416bc5fdceac86f37b3d87699843fc458a741d38"
+    },
+    "finder-for-epfl-infoscience": {
+      ".claude-plugin/icon.png": "2fa048c69b589e645990b4555f393353e6f0457d19cd3298403f856ed486688a"
+    },
+    "finder-for-eth-zurich-research-collection": {
+      ".claude-plugin/icon.png": "9c6826e2aef10bc28ee866e7026cc982afa9763ce2a5e3498c6450e4aac0f3e1"
+    },
+    "finder-for-figshare": {
+      ".claude-plugin/icon.png": "5b03699ef9e53d8c99a023f57d5b438b1e2c146ed93d3d07c9f11b400e54ac79",
+      "assets/icon.png": "c027fd3961802b837c0e02008af78d78b7a22d68228355d9ec0ba8878de20b05"
+    },
+    "finder-for-freiburg": {
+      ".claude-plugin/icon.png": "b4792a5476c6856d329b9b0e52e1d3bc3b4fc5da78feb9eb395dcd866a3fc865"
+    },
+    "finder-for-genie": {
+      ".claude-plugin/icon.png": "9a1511b74875a73932012871bbb65046d86bcb36f1a006ad19010708ce8a38fb"
+    },
+    "finder-for-gnomad": {
+      ".claude-plugin/icon.png": "c6f26d399763ffe253ad465e328d4727b86c3fd2925ab0ee20a2db0fcda43103"
+    },
+    "finder-for-gsk": {
+      ".claude-plugin/icon.png": "7e487592e67583dfe261ba87f576fd8db186bda14b28dcce36678a1c8b24b1f2"
+    },
+    "finder-for-harvard-dash": {
+      ".claude-plugin/icon.png": "aea6e98a1e825accf2e155aec0a76a10e6c0085d07558fbe2ace2dac45b93d28"
+    },
+    "finder-for-harvard-dataverse": {
+      ".claude-plugin/icon.png": "63f8b6f527425d3e67987ef1c4a8185f02b973f58dfa5a230a8cbe244937d649",
+      "assets/icon.png": "a3520d994d756ac6f564a2de9436b88d395b53b3b968c4fbc8f821a57f6cdcb0"
+    },
+    "finder-for-harvard-herbaria": {
+      ".claude-plugin/icon.png": "29bf8ac5ac44d912a53bff964bf596cd82c37b92ce9bedef64ae69877fa00ae2"
+    },
+    "finder-for-harvard-mcz": {
+      ".claude-plugin/icon.png": "753196b27bddbebf4c9e7867313d6b1a259f06611d117cfadc53b07e00a00b87"
+    },
+    "finder-for-heidelberg": {
+      ".claude-plugin/icon.png": "da95c451098f9a978a1b58e1aab6e12d1f45cc342444e55322b93fc56c4557cb"
+    },
+    "finder-for-helsinki": {
+      ".claude-plugin/icon.png": "c81ed54e09b8eefc30764563c5c7b44fc834bf3e590fd06fc07be8533245a08b"
+    },
+    "finder-for-internet-archive": {
+      ".claude-plugin/icon.png": "d14e19037775197ba981036184a3a26361ce5261a1a151dce519d357c38e8b99"
+    },
+    "finder-for-janelia": {
+      ".claude-plugin/icon.png": "37e9866dfcfb2df09468376a3ec1c33c14e61a65c501a52d91acb283ef6c1ebb"
+    },
+    "finder-for-jpal-dataverse": {
+      ".claude-plugin/icon.png": "a59b540f34ad7273b5b5f7961a784942a84748323bd54f143d41071f6780f6bf"
+    },
+    "finder-for-kyoto-kurenai": {
+      ".claude-plugin/icon.png": "2714eb9c595080a65f1724c8e3718b9aaf446ae010a3dcea34da0128b292f16a"
+    },
+    "finder-for-leiden": {
+      ".claude-plugin/icon.png": "815c60c3af81b0d03ed9b63807bde7d4dd681394548e8779f12dd41d69ef8ce7"
+    },
+    "finder-for-leuven": {
+      ".claude-plugin/icon.png": "1c2723b0933dcec388535d1bf82bc88729ed231ae769930e39b536e1f99ed9a3"
+    },
+    "finder-for-lund": {
+      ".claude-plugin/icon.png": "ba2daef8aa914064db4e81a0ee6f381b14aaa206cbfb301ae9746419aca0de30"
+    },
+    "finder-for-massgis": {
+      ".claude-plugin/icon.png": "106c3e479a97bf1eee7fc1590f77e61ec412b70a0b942819a1acb494ab40038b"
+    },
+    "finder-for-medrxiv": {
+      ".claude-plugin/icon.png": "25e98b63f981d1a216604928a022aecbab8e191c7c34ecf218f6b49be5f77a30"
+    },
+    "finder-for-melbourne-minerva-access": {
+      ".claude-plugin/icon.png": "9549f1862b85bd7a3debf5fbaae1ffcff1d18ff096e9fa37c91a029ef381a155"
+    },
+    "finder-for-mendeley-data": {
+      ".claude-plugin/icon.png": "d528dc455a3ecb72fc7289454fcb754d5027c21c5b252063d7789f704535924c",
+      "assets/icon.png": "379772d543b32bd621406fbc4dbec1fb6fa23734ba0996e406ddc5cd00bf5b62"
+    },
+    "finder-for-michigan-deep-blue": {
+      ".claude-plugin/icon.png": "7672788f6a24ddf637cd6d331455abb5a184f276e5c58280596fe0ba3ebeefc9"
+    },
+    "finder-for-milan": {
+      ".claude-plugin/icon.png": "c64453eb0875188fe2c6ccf563268e913b951a99e634f37a777e9fe23f09367d"
+    },
+    "finder-for-missing-data-code": {
+      ".claude-plugin/icon.png": "faf6d362e456c0a7b391ac342248beb811b6882956f1b41b92d0dee3368bbe5d"
+    },
+    "finder-for-monash-bridges": {
+      ".claude-plugin/icon.png": "921e6fe0821a341249437f4578d72cd2e8ff9d5d51b85875e4a8d78fccb70ed3"
+    },
+    "finder-for-monell": {
+      ".claude-plugin/icon.png": "21ca9cf6b3574875851b9689c3f04730c16fbca6c35ba97d8233230105154741"
+    },
+    "finder-for-msk-cbioportal": {
+      ".claude-plugin/icon.png": "c0a5bc8f06796efbdaf5bd56fea51f1ffcfc8f75e1028a446075678f32c32394"
+    },
+    "finder-for-mtsu-jewlscholar": {
+      ".claude-plugin/icon.png": "18d0a788909b94aaf75ad0fa9444723acec6254c9c1d2f25478841e76669b9b1"
+    },
+    "finder-for-nairobi-research-archive": {
+      ".claude-plugin/icon.png": "c1a2ce33dbbc8eca215714091906baa8dcbc71016a993792badc449b979a7fb5"
+    },
+    "finder-for-negative-results": {
+      ".claude-plugin/icon.png": "661bb7bdd0c02090b59cf79d4dd9e8a411ca3cf004a71b3d4cfe5fb27c8ce08c"
+    },
+    "finder-for-new-jersey-open-data": {
+      ".claude-plugin/icon.png": "0b24635f2599e44b68591fba7de7e5dd33ccda7bb1539af7162d0f4ba7cc9bd7"
+    },
+    "finder-for-noaa": {
+      ".claude-plugin/icon.png": "e99b2649ad03201fef6a1711603fd39670acb7c167b12760dfc0e33f866c7710"
+    },
+    "finder-for-northwestern-prism": {
+      ".claude-plugin/icon.png": "c2ebebead20173bc6957047ff23ad98c16dbe4ed58b17ef213e4c2ecb1196f4d"
+    },
+    "finder-for-nus-scholarbank": {
+      ".claude-plugin/icon.png": "f551ac3c164aa83a2140cf3a30ab455a1f67104b7977a5a7316e52f624f36e22"
+    },
+    "finder-for-nybg-herbarium": {
+      ".claude-plugin/icon.png": "7afbd1804373b282ec9bd46ae1b962c4925db2fabd4d4166fa8ca814abe76405"
+    },
+    "finder-for-nyc-open-data": {
+      ".claude-plugin/icon.png": "59aa5fe1829ca5da5fccb472dfcca9b3797c7a25268946177aa644022f27682e"
+    },
+    "finder-for-nygc": {
+      ".claude-plugin/icon.png": "7f5eb4b099e9fdd0cd4fc49abc2b4869e1feda3dafc7d9ad22f352b79739f68d"
+    },
+    "finder-for-oakland-university-repository": {
+      ".claude-plugin/icon.png": "765f6a88cce7b8468fab9fcd57f707fa32d7482ee0c4a124f8411de1d1154ac1"
+    },
+    "finder-for-open-data-philly": {
+      ".claude-plugin/icon.png": "8255432f992e2a7540aef35d613e9aa9b4531a081a5edbf514111aa20a511175"
+    },
+    "finder-for-open-new-york": {
+      ".claude-plugin/icon.png": "883360b0d93cbdf827c49732111a169fc5a4be1f60b8fade61fe7ea4834a5333"
+    },
+    "finder-for-osf-preprints": {
+      ".claude-plugin/icon.png": "b96e8c8403f11600f1d921642fa88734f8c5d043f3294b0092580fbf3973607b"
+    },
+    "finder-for-osf-registrations": {
+      ".claude-plugin/icon.png": "79dbfcd316bae3a3993070a093dd615a34d6f845699702c9ad1490a229e31d68"
+    },
+    "finder-for-osti": {
+      ".claude-plugin/icon.png": "18479b5b56f8f208adff71d2ca6986255706cd913873feb0734b3b619df91e50"
+    },
+    "finder-for-oxford-ora": {
+      ".claude-plugin/icon.png": "c196ed98cdb669fa15be5c5d77e8883fde3be963328d10063d3ff6017b7c33dd"
+    },
+    "finder-for-pangaea": {
+      ".claude-plugin/icon.png": "0f1ee6f45e61c4d658a321f8524b2e3ef7857fcbfa8981e828972ee692106609",
+      "assets/icon.png": "0c54f9c969cb88858c7a1a422529d52dd66a21aec998d83018d707173178cf65"
+    },
+    "finder-for-penn-scholarlycommons": {
+      ".claude-plugin/icon.png": "4af5e037150d9099d932311450f347016b218f639646ecadd843fc1142ee9434"
+    },
+    "finder-for-penn-state-scholarsphere": {
+      ".claude-plugin/icon.png": "2841fb32c76ba3fb74525e669f286660bcc9c0e2eb53858f46cbb5d1c295e9ea"
+    },
+    "finder-for-physionet": {
+      ".claude-plugin/icon.png": "2b0afae57ceeea9f0264c0523578b6afeb77e5bb3e49424f363a45e0307aace4"
+    },
+    "finder-for-pretoria-upspace": {
+      ".claude-plugin/icon.png": "3da3ed97ab4974f4e2f7277bd3bccb824602fe3d2a471362ce83e9ef87533b4b"
+    },
+    "finder-for-r1-baylor-medicine": {
+      ".claude-plugin/icon.png": "88edbbf376010f1d263e2cf4449cae71684e4edd233e31784ec6b7679effd0e5"
+    },
+    "finder-for-r1-baylor-university": {
+      ".claude-plugin/icon.png": "0938164960669e395580bfc2c1000d5caaa166ab1d298dabdded23043120ad9f"
+    },
+    "finder-for-r1-boston-college": {
+      ".claude-plugin/icon.png": "0a782a0ada1c5a5d8adac155b9973a00712ebae54aa2da0b3186ac3c8ccf6263"
+    },
+    "finder-for-r1-carnegie-mellon": {
+      ".claude-plugin/icon.png": "75db7ab1bee39fbe19cd8ce6e47b09cd2db0473f4fb89a8242444f5ff4407514"
+    },
+    "finder-for-r1-cornell": {
+      ".claude-plugin/icon.png": "46a3eff5c1a374903d1b427f50e062f092479bb7b19e1eb3a7ca4380d978fd7e"
+    },
+    "finder-for-r1-drexel": {
+      ".claude-plugin/icon.png": "f29ce1fcad216ace5c2b6bc37c11b81dfa73585c1f165a0243b57489e5ee839f"
+    },
+    "finder-for-r1-east-carolina": {
+      ".claude-plugin/icon.png": "f1363b51df6feae21b17e6d4c12095592947742c32125ba5841382469151562f"
+    },
+    "finder-for-r1-emory": {
+      ".claude-plugin/icon.png": "c4e8f30e1b829549905106d584b65dc5270313f562a843057ced933c52e1f6b1"
+    },
+    "finder-for-r1-florida-state": {
+      ".claude-plugin/icon.png": "11ddf04332f31a2b87af9896d40eb29d2abc3e396002e53ed3054793027cc42b"
+    },
+    "finder-for-r1-george-washington": {
+      ".claude-plugin/icon.png": "668f75916c160234375427d414cefbc351c59a3d32293824e98a294df0c0f85f"
+    },
+    "finder-for-r1-georgetown": {
+      ".claude-plugin/icon.png": "1a697bff7c6fa8f046df2dd028c61bb9085c421b6e88e685d219c0581dc63601"
+    },
+    "finder-for-r1-iu-indianapolis": {
+      ".claude-plugin/icon.png": "92218c5ba0d44dc816b434be8004646786ddf8ba631c75cb1980431f9968af56"
+    },
+    "finder-for-r1-johns-hopkins": {
+      ".claude-plugin/icon.png": "14ec4defde67135dfb95ddda4eeb0537b0c34f0ad94c74a05d42372cbd0fb52a"
+    },
+    "finder-for-r1-kent-state": {
+      ".claude-plugin/icon.png": "3e2caa222ecd0beeb936627c4d7ba675eb6b87f8ff0ccc63ebe15bde64801e00"
+    },
+    "finder-for-r1-lehigh": {
+      ".claude-plugin/icon.png": "c8c5e0b08f5a32bf70f41c84fb82f180f38149471332d587815a3378c173e443"
+    },
+    "finder-for-r1-missouri-s-and-t": {
+      ".claude-plugin/icon.png": "5bd2b50040b65617b74c88c0c812b7ce923a1d58c46fabde2d826983e1b77241"
+    },
+    "finder-for-r1-mizzou": {
+      ".claude-plugin/icon.png": "d67a003aec1df75584a3363005e1143ab4669226d66dd23e8ce860db702249c7"
+    },
+    "finder-for-r1-montana-state": {
+      ".claude-plugin/icon.png": "26ea7e37b695f6e9fa2f993b1ccc14b37fb58bf86e728a7f59e87227d39ab3b0"
+    },
+    "finder-for-r1-nc-state": {
+      ".claude-plugin/icon.png": "ce8c83c9482ec386ff0dd24a81a5951ad83af5181a28ab7edacb06dd95fd9457"
+    },
+    "finder-for-r1-northeastern": {
+      ".claude-plugin/icon.png": "48d1ebc40a1ae99859182d805f7d94ad2d8510cc0f639e4fcbd12df41eeab488"
+    },
+    "finder-for-r1-ohio-state": {
+      ".claude-plugin/icon.png": "a17008ce8b475949352bc7f2938cdf9891a591bc0e2581aaef0ea095c12e86d4"
+    },
+    "finder-for-r1-penn-state": {
+      ".claude-plugin/icon.png": "330bb35a9decfe5e666e4a1d02104c379e1905a6f76575e378c0fb77eddec7ad"
+    },
+    "finder-for-r1-princeton": {
+      ".claude-plugin/icon.png": "ad0941823257ec58da7ee778ca84b3e997639cc891edd694e63c9d93e2c0c232"
+    },
+    "finder-for-r1-rutgers": {
+      ".claude-plugin/icon.png": "21fe166b4e28bc53969d661cf4b9ea462987919c608d6bc063c3cdc982a0559d"
+    },
+    "finder-for-r1-texas-a-and-m": {
+      ".claude-plugin/icon.png": "6b1fb5730c4d3aa7cc3f50331d02b37838c6756f988b752a6a43fee4a3f2c8de"
+    },
+    "finder-for-r1-texas-tech": {
+      ".claude-plugin/icon.png": "b30cd6b6df57a7e9b8fe360ccb69415b676b0eeae3ebcd315d8a84605c861a80"
+    },
+    "finder-for-r1-tufts": {
+      ".claude-plugin/icon.png": "bbe31a098c92d9c555038f3c2b7b34bf4686bbc667fc81b3addb55eb20795ae9"
+    },
+    "finder-for-r1-tulane": {
+      ".claude-plugin/icon.png": "26c73720f2ae340fd83c0398e70be4a1773f66c973c5b32c5636f0ddb77fbb0e"
+    },
+    "finder-for-r1-u-florida": {
+      ".claude-plugin/icon.png": "02e990b743eb0ff17ad30c239cdca4b35d2942ab31c1ca5c133289e27f7ff541"
+    },
+    "finder-for-r1-u-georgia": {
+      ".claude-plugin/icon.png": "fbdcba9cdcc07cd1b280e42cf76e089330457eba415ea6c5074ef085866d83e3"
+    },
+    "finder-for-r1-u-houston": {
+      ".claude-plugin/icon.png": "cbb5db1bc729dc223c6c84840b9955a1aaa9c6ab52c00b72a80647c313bb2f55"
+    },
+    "finder-for-r1-u-maine": {
+      ".claude-plugin/icon.png": "7d215d295ac443cf79e0ef419dd46b7a4b93d7fa238f65b676f4e7ac55687456"
+    },
+    "finder-for-r1-u-michigan": {
+      ".claude-plugin/icon.png": "aadba3766ae98d3e0d1a18175f02865a693066c97d9ec1d742f44589eb2782cb"
+    },
+    "finder-for-r1-u-minnesota": {
+      ".claude-plugin/icon.png": "dce399c741d41497ca3f1e6cef9514c6572a6c5a25053ee4d2bc025553152b7e"
+    },
+    "finder-for-r1-u-north-dakota": {
+      ".claude-plugin/icon.png": "a0f529b9c2b39899920cc228872d4ad3223e448934160db6cc707e0f23acc719"
+    },
+    "finder-for-r1-u-oklahoma": {
+      ".claude-plugin/icon.png": "8b74e260487edc18331254f3cd207de08804227fe51a1893c896f975bdaffe00"
+    },
+    "finder-for-r1-u-rhode-island": {
+      ".claude-plugin/icon.png": "8e7a0728b77327977d5ad335c8b4b88647cab33a8121ad81cb2365eb23b9f15d"
+    },
+    "finder-for-r1-u-south-florida": {
+      ".claude-plugin/icon.png": "684d236d49a5abb901ee8c0a9977faf22a13fa623a18a0affe2e97745c7b801e"
+    },
+    "finder-for-r1-u-virginia": {
+      ".claude-plugin/icon.png": "4a9a168dad6388c54782c6368ca435baaae9983ec1b74fbfb3e56b2e8524c6ef"
+    },
+    "finder-for-r1-uc-berkeley": {
+      ".claude-plugin/icon.png": "81bf2254533ec67057a225a8d6b07860d80529ed4ac334afd0b96ed36328eebb"
+    },
+    "finder-for-r1-uc-san-francisco": {
+      ".claude-plugin/icon.png": "d02aef7822c6c21b75e2549633cd99cad92f67f7517067f6c42ab0a7c4e730e1"
+    },
+    "finder-for-r1-uc-santa-barbara": {
+      ".claude-plugin/icon.png": "7b8334790224f9c42c3be1b36031c9873727b7cff4d1902d5cc5115e5b08d044"
+    },
+    "finder-for-r1-uc-santa-cruz": {
+      ".claude-plugin/icon.png": "3fcd87933a678168dbc01d0db9c50bcfd0b0500912d4e1e596fe105265925911"
+    },
+    "finder-for-r1-umass-lowell": {
+      ".claude-plugin/icon.png": "1bc0602d7f4f6426609ab95cba13920b63d9d84025e11eed06bcbd7a8df6d1c3"
+    },
+    "finder-for-r1-umbc": {
+      ".claude-plugin/icon.png": "0296a69a364d306751c41ac7cd8d0292bff2755af672a633c0835022d4ea0b7f"
+    },
+    "finder-for-r1-umkc": {
+      ".claude-plugin/icon.png": "066c03dd74baf1586c8d4b83ca49c015befb40fba3f2e21ba21a42504c67de71"
+    },
+    "finder-for-r1-universities": {
+      ".claude-plugin/icon.png": "a6f59a9fa79326ef6c5f5f97369b5081be8bdbb16727a8d5a7cb7447a89d96b8"
+    },
+    "finder-for-r1-university-at-buffalo": {
+      ".claude-plugin/icon.png": "f063c61fac50cb98b09a41c1da9faf813f6e639bc61398f1c94a19466f66407f"
+    },
+    "finder-for-r1-unmc": {
+      ".claude-plugin/icon.png": "4dc96176be4291ef3abeb1dfb99317382b147142910b4a1505a27982cac46a8e"
+    },
+    "finder-for-r1-upenn": {
+      ".claude-plugin/icon.png": "67994efac17e5ca12f8d1636e131b327816cb849e7ce1172f6924cb1f6ebb3c6"
+    },
+    "finder-for-r1-ut-dallas": {
+      ".claude-plugin/icon.png": "92df9253acaa6e96874695ecefe65945f2bfb8a8311390daf7b982a763822ba3"
+    },
+    "finder-for-r1-ut-health-san-antonio": {
+      ".claude-plugin/icon.png": "5f71331e6b0e15ae2131caff99fbce6958922fc4abbfefeec5bb65e4eb170415"
+    },
+    "finder-for-r1-ut-san-antonio": {
+      ".claude-plugin/icon.png": "91711b50c954c8e35589749c442db7b27c3ff02c6f64bfe2704fc8adda25d578"
+    },
+    "finder-for-r1-ut-southwestern": {
+      ".claude-plugin/icon.png": "723d467ef5b8fb55c247c945f9275dedbfea2c49589fafa32574ab68b8b0629f"
+    },
+    "finder-for-r1-uthealth-houston": {
+      ".claude-plugin/icon.png": "63dde914ac4a49b70687809cde0167350863b0c71908e56faa7d015778185f53"
+    },
+    "finder-for-r1-washu-st-louis": {
+      ".claude-plugin/icon.png": "58b9d4b24c3dcc737084d5874c8a1da585c9b812df54ccc7818d0744104b75cd"
+    },
+    "finder-for-r1-wayne-state": {
+      ".claude-plugin/icon.png": "81fac2b3ac5f6bd65eab1400dc4cee540b46179dd36aadced7d1e72c8138accf"
+    },
+    "finder-for-r1-weill-cornell": {
+      ".claude-plugin/icon.png": "0e8edb455cc8a8b3cce354d51bb4e6091fa9ba6793f8183ab04457b2956f29ef"
+    },
+    "finder-for-regeneron": {
+      ".claude-plugin/icon.png": "6fc25c8b511804c3fb95065925814467b724edd5da2dc84b95a63983ba2b1ee6"
+    },
+    "finder-for-replications": {
+      ".claude-plugin/icon.png": "a17c23e28329213073719e17680e4c844d1de209ca4ee38e0618ef5676e30ce8"
+    },
+    "finder-for-research-conflicts": {
+      ".claude-plugin/icon.png": "bde042bf5dd02da5b2d5ab0c88b279fabc706f9477065eade48bf1eec1e0ee3f"
+    },
+    "finder-for-research-continuity": {
+      ".claude-plugin/icon.png": "0f50ab302ad10db6b7b9bd1b45355c1e15a3a5fc6afb82c7de8b26cc8a3d81b5"
+    },
+    "finder-for-research-funding": {
+      ".claude-plugin/icon.png": "947d904b317bb4c8a2bbb91108289aa8d151a637358c4533b7523c120340e595"
+    },
+    "finder-for-retractions": {
+      ".claude-plugin/icon.png": "eff59700f05be0e826de9a80ed4bab6dd2ed82fa96b259309bcf70a041ee0d60"
+    },
+    "finder-for-reuse-rights": {
+      ".claude-plugin/icon.png": "9e36581ba4e7a52de93492f6b12ac3ee2dfaa65bf685880b9791aa06ba11a89b"
+    },
+    "finder-for-rockefeller": {
+      ".claude-plugin/icon.png": "dc4da1b6ec51ae617747b9629dec06220246aedda43851aa7125c592b94c231f"
+    },
+    "finder-for-sciencebase": {
+      ".claude-plugin/icon.png": "b13ffd945363be56737d06cbb9cb826f960d308f64a7263c433839e8be0028dd"
+    },
+    "finder-for-smithsonian": {
+      ".claude-plugin/icon.png": "85d82107a56dc08bacedf41cef9457c63b23443d00d09b272d13bdcf0ff6f986"
+    },
+    "finder-for-stanford-digital-repository": {
+      ".claude-plugin/icon.png": "bbbed52624c176bd0983357489882c74a0f305b9c5721b91096f7a64acf5a4cf"
+    },
+    "finder-for-study-families": {
+      ".claude-plugin/icon.png": "65f268299efeb9a1d3d29368dca6a758af792a74d45d7ea72578ea42711f1c33"
+    },
+    "finder-for-tec-de-monterrey": {
+      ".claude-plugin/icon.png": "247595c01392488c8eccc42e1f2b69a65706be59265b74d07475d873093288fb"
+    },
+    "finder-for-toronto-tspace": {
+      ".claude-plugin/icon.png": "da4455b6aa8ee7422e2f922ad56460b9f4974bb335b50143ffc0e9e1f362fea4"
+    },
+    "finder-for-trinity": {
+      ".claude-plugin/icon.png": "04a7aff372e35ca428cfded69a534cb573c0b61a00a97f54a0647f619fee26da"
+    },
+    "finder-for-tufts-dataverse": {
+      ".claude-plugin/icon.png": "0abb3e00b2b09bd518272c68ceaceebdf6bfaab2fcc621e8ac028cf3960d4bcb"
+    },
+    "finder-for-uba-repositorio-digital": {
+      ".claude-plugin/icon.png": "6429b2f16c9282a30159908712d57b0142b074acbf222a4452e9607430cd5884"
+    },
+    "finder-for-ubc-circle": {
+      ".claude-plugin/icon.png": "32fe19e8a0139d805ccc4918fadb29205e3eacfdce8f649e4da692d205ed6d12"
+    },
+    "finder-for-uc-berkeley-research-data": {
+      ".claude-plugin/icon.png": "cee1b8aacb158595229f9e6688a0931f1507e37007aab8ee300463a749979873"
+    },
+    "finder-for-ucl-research-data-repository": {
+      ".claude-plugin/icon.png": "a76aaa75f4e41d400225aa7cfa0920917adf6116fd94fdaea1aafcf96e734e9e"
+    },
+    "finder-for-ucla-dataverse": {
+      ".claude-plugin/icon.png": "50ef62b2845d70d49c96559bb5b43d2c4ff7fe50af1547b5805bfeac2de5fd1b"
+    },
+    "finder-for-unam-tesis-digitales": {
+      ".claude-plugin/icon.png": "b2d5e70b412d21f30810d4904a31ab6251d0aafc75162d99fe6bf574566b341d"
+    },
+    "finder-for-unk-art-papers": {
+      ".claude-plugin/icon.png": "7be91a4c5de98f4c6f5a7ac3762b8b4a7356fb1def3b6157504bbdfa6f3c192c"
+    },
+    "finder-for-unsworks": {
+      ".claude-plugin/icon.png": "c3103492be03f01a71d432eaac8c1402ae2330af8e1ba90212584530e770b8d0"
+    },
+    "finder-for-us-court-federal-scotus": {
+      ".claude-plugin/icon.png": "3c6cb93bb8667195a3c370d992ffb7c1bbf6879cd1b3fa1093b6df3eaaeaefe7"
+    },
+    "finder-for-us-court-govinfo-ca2": {
+      ".claude-plugin/icon.png": "187f35cba3141051be502f1ab1cca6f3a4ec29678c867bf7684a59215b54b6ee"
+    },
+    "finder-for-us-federal-courts": {
+      ".claude-plugin/icon.png": "45adf2bcea8e5c2f72e3fda4b28ddbf0d783ef7e1a21cdd228dc0bfce02f8a8f"
+    },
+    "finder-for-us-specialty-courts": {
+      ".claude-plugin/icon.png": "292da4b314d78fa532f5538573f849f67567ebb7469294c11d1770fe5aec5332"
+    },
+    "finder-for-us-state-courts": {
+      ".claude-plugin/icon.png": "00c677ba06f6c2450a1e1854f18e42be1beb47010ac8326e67e8d678d76aa72d"
+    },
+    "finder-for-usda": {
+      ".claude-plugin/icon.png": "72ff6a3575fe849028bc6d576b12634774cab4f1ae768973874f65cb2a343c39"
+    },
+    "finder-for-utokyo-repository": {
+      ".claude-plugin/icon.png": "2c9a8401bcd5d5781cc46ce4fa73857bb2e74916fc78a6edfe22f6371eb81bce"
+    },
+    "finder-for-whitehead-geo": {
+      ".claude-plugin/icon.png": "83c0b1a93c4047cc8fb637590556b74fe1c877a391eb684f3389d89168f801ce"
+    },
+    "finder-for-wistar": {
+      ".claude-plugin/icon.png": "92fbd9d731da309738320f200ae6e2aa64718242e2e2e69125bab6f28cc0f00f"
+    },
+    "finder-for-yale-dataverse": {
+      ".claude-plugin/icon.png": "d3623118202ce9814868a199a9fa23da0e3828818b628c56d71ee1bc8f340c48"
+    },
+    "finder-for-zenodo": {
+      ".claude-plugin/icon.png": "e9cd3561badf3b63902a81fe404da6ec0ff159cc8022fd9e9e8e5eef0ef57e0a",
+      "assets/icon.png": "b48b9736ac568197096950d63800815898f51be0dbbb797ff28101cc7d4c7ead"
+    },
+    "finder-for-zurich-zora": {
+      ".claude-plugin/icon.png": "d79574b55609cc0d0c29747d05d0e7a4a399b8d15442793ed6d329e369b6699f"
+    },
+    "methodical-paper-review": {
+      ".claude-plugin/icon.png": "c1fdf905d7ce360e5758d823f353fa7e57cc91fe33bc29b582d4cdcb2a591c0a"
+    },
+    "open-scholarship-finders": {
+      ".claude-plugin/icon.png": "ac71b57d2dd25bb06b8e1fe245cb4025c6ea2d13abed65a11f1428557f50f227"
+    },
+    "osf-open": {
+      ".claude-plugin/icon.png": "b85249dd0a6ac932d6440a56b31c56372318161354fb98864e6beab160832d5d",
+      "assets/icon.png": "b85249dd0a6ac932d6440a56b31c56372318161354fb98864e6beab160832d5d"
+    },
+    "osf-open-editor": {
+      ".claude-plugin/icon.png": "39ffb029b05caebcaafcabb0df2dd6ca2cd6f7239c8d99ec1b380149f6d361aa"
+    },
+    "r1-affiliation-american-u": {
+      ".claude-plugin/icon.png": "01bc5046337d36ec0e50208697af94b3e2f8ddc23abd6008bec74840344662b8"
+    },
+    "r1-affiliation-arizona-state": {
+      ".claude-plugin/icon.png": "a42759acfb72a90ae38bb2d9783080737efa38bfd81d001165ce2512d34a8808"
+    },
+    "r1-affiliation-auburn": {
+      ".claude-plugin/icon.png": "97d64fd23ba3340b3091a8a7e96bbb56d1072e13743f7ebcc47000025c813469"
+    },
+    "r1-affiliation-binghamton": {
+      ".claude-plugin/icon.png": "4e242e290c977e452492033cf07972c8ef8aef0e232fa2c6a410bf4c0641fa0e"
+    },
+    "r1-affiliation-boston-u": {
+      ".claude-plugin/icon.png": "839c924ed4ffde91ac9a3a78aabf2622f0048fabdb080155af096c6c8f42f48a"
+    },
+    "r1-affiliation-brandeis": {
+      ".claude-plugin/icon.png": "5602cebe4e1746aca1cda66762291d6da0566b57e69be5fc22e6494bfb3161c2"
+    },
+    "r1-affiliation-brown": {
+      ".claude-plugin/icon.png": "bead01eee1da3b0e5d686ac3d51c24c3db9dcf5fff998eebb753a3c5a32ec1af"
+    },
+    "r1-affiliation-byu": {
+      ".claude-plugin/icon.png": "1bada2247909b35d4ae7fef1c3dae41cc9c273d27eaa59f936d9f5f03137aa36"
+    },
+    "r1-affiliation-caltech": {
+      ".claude-plugin/icon.png": "859a9d517ea7f92657f547394a7d10d379246278ddb8f906c87f350530524377"
+    },
+    "r1-affiliation-case-western": {
+      ".claude-plugin/icon.png": "d54642010159b20e3ec19bd308020b5c302c5414b39c417201ad6f1e54ef3aa3"
+    },
+    "r1-affiliation-catholic-u": {
+      ".claude-plugin/icon.png": "236fa39fcd162532a22ba1716e294090d056f8656aae7574f04aad5f7c971bf7"
+    },
+    "r1-affiliation-clemson": {
+      ".claude-plugin/icon.png": "2e9c753d3cc649c435747722db61cff15de31cf184d2e7e9d6db18d536c89301"
+    },
+    "r1-affiliation-colorado-mines": {
+      ".claude-plugin/icon.png": "c89fc88c2f631c3a8604dddf9d7d5ee2d20889434a1fa32d2834da7a3eb07a23"
+    },
+    "r1-affiliation-colorado-state": {
+      ".claude-plugin/icon.png": "1129835e520a5aaa42c49da3fd03ac20d49eafd18e53e41448261942eba45a7c"
+    },
+    "r1-affiliation-columbia": {
+      ".claude-plugin/icon.png": "87cd72b015d0a5620737b92b0121b3cdd31ca8c468acbc03d9776bbafbdc1e72"
+    },
+    "r1-affiliation-cu-boulder": {
+      ".claude-plugin/icon.png": "9b7d749a72077ee479b336d60dbddde009801a2aec9242c390d47d0524d48c55"
+    },
+    "r1-affiliation-cu-denver-amc": {
+      ".claude-plugin/icon.png": "851e2fcda134b613080f7fdf40a4c5b60f0e0fcdf1432bc0f602f4fe869e216b"
+    },
+    "r1-affiliation-cuny-gc": {
+      ".claude-plugin/icon.png": "9d111682ac55c15e825bf53338c397c09b4937c5bd27a12114cd2525841a06d6"
+    },
+    "r1-affiliation-dartmouth": {
+      ".claude-plugin/icon.png": "f5a9d10f75edc2772b8d2b19a64bec493d9e71ecdefd6cf2b413c7ddb118d86d"
+    },
+    "r1-affiliation-duke": {
+      ".claude-plugin/icon.png": "2f0c050bb806a83bcf8406ce052963aea6403a78cfe6b4cb4c4d94f85ad494ae"
+    },
+    "r1-affiliation-fau": {
+      ".claude-plugin/icon.png": "eee840c53951252f3e150f4d317ab41f096248f3a66a29f8243a90da54bbfe79"
+    },
+    "r1-affiliation-fiu": {
+      ".claude-plugin/icon.png": "2bc93a5b2322068626df8eebbf62f7d0943e18b824e030bb9e5bb9130f2bcc6c"
+    },
+    "r1-affiliation-george-mason": {
+      ".claude-plugin/icon.png": "7ba8f250522b26daf224b9f821821d5eab4cff445fc28df5ea86b06c58038ed3"
+    },
+    "r1-affiliation-georgia-state": {
+      ".claude-plugin/icon.png": "1cff4d38666e0ee0bdef3e7a9d4ed5745b28ffcd730d861dccc25a3eb995821f"
+    },
+    "r1-affiliation-georgia-tech": {
+      ".claude-plugin/icon.png": "fef391b6c7195ec5e0d7b8121859faec8cd6342b521538c848e7810dc99f2e85"
+    },
+    "r1-affiliation-harvard": {
+      ".claude-plugin/icon.png": "f85fa2211320eeaa0915e102dac8446b40f5a7f2bc9b5a709c3373c0f4346126"
+    },
+    "r1-affiliation-howard": {
+      ".claude-plugin/icon.png": "856fdeeb978f56214b74eee982dae4fe971fb399bbd0990d28b1b22a78d48e79"
+    },
+    "r1-affiliation-iowa-state": {
+      ".claude-plugin/icon.png": "1e2214da571b89492a6bccba7fe72150bb2e7ce871c8399f0382b9d8cb012e78"
+    },
+    "r1-affiliation-iu-bloomington": {
+      ".claude-plugin/icon.png": "68d536e2fce30a85dce77ad96033a3e0bf305ce55999d7f9cf1d1ad48561c224"
+    },
+    "r1-affiliation-kansas-state": {
+      ".claude-plugin/icon.png": "5f8009f609f749e3efdef226dd1885181e33355c85e78d4c3b73ff804a6a2151"
+    },
+    "r1-affiliation-loyola-chicago": {
+      ".claude-plugin/icon.png": "1e24d6778380190f7a61c1900af868932e7fd2c444e25f82f1450021201a77f6"
+    },
+    "r1-affiliation-lsu": {
+      ".claude-plugin/icon.png": "b8a54a6132c960cf3222ac009642df8a15d3d223d66f3cb243eb6f9524aedd96"
+    },
+    "r1-affiliation-michigan-state": {
+      ".claude-plugin/icon.png": "2c13b016efad486c81195b6ee9d95d36c2cc15a23e45866d550461e6f3d88f03"
+    },
+    "r1-affiliation-michigan-tech": {
+      ".claude-plugin/icon.png": "318731b8f49871b2850a774165751467f3597b06496b738fbebc30587ad1d2da"
+    },
+    "r1-affiliation-miss-state": {
+      ".claude-plugin/icon.png": "2d6d1971cc1c393dd4709bfebf8f5983c98de85fdd810062f0b84ba2796f1bf6"
+    },
+    "r1-affiliation-mit": {
+      ".claude-plugin/icon.png": "2c91911f8a87d2dd41c9973d52ac497fc65f82ebdf3305dbbfc721c21131ed57"
+    },
+    "r1-affiliation-musc": {
+      ".claude-plugin/icon.png": "26fb769c9ef1ffaac2bda038e046ce37ddd8cb84d3a1a589878905fb817aab52"
+    },
+    "r1-affiliation-nau": {
+      ".claude-plugin/icon.png": "c49ecb3467374b310da296cefc76be89a88f7f33d80a6fe5587c3d64832d41e8"
+    },
+    "r1-affiliation-ndsu": {
+      ".claude-plugin/icon.png": "d49e3347a5b0876be66e16bba902c85a3740bba2860939d720a0169c8dc64420"
+    },
+    "r1-affiliation-njit": {
+      ".claude-plugin/icon.png": "9c712b965b3dee2b41b58674a9011d54c487a48f797d823705d67932232315cb"
+    },
+    "r1-affiliation-nmsu": {
+      ".claude-plugin/icon.png": "7dfff2b7bf64657909c796450d2efd45c7c75faf545f775838d879385964431d"
+    },
+    "r1-affiliation-northwestern": {
+      ".claude-plugin/icon.png": "279ded7d180f3651d3c2edb9f35ae66d7d14f83169d9cbff7a5c5b82dfd65b5e"
+    },
+    "r1-affiliation-notre-dame": {
+      ".claude-plugin/icon.png": "2e622f22d95c2f2dffc2104aef9126c9de79721d16e34b84b2a8a6494e67eefb"
+    },
+    "r1-affiliation-nova-se": {
+      ".claude-plugin/icon.png": "5979e296344bccf9746392335d7781394b0619eca9e2332a2cfd1a2df670407a"
+    },
+    "r1-affiliation-nyu": {
+      ".claude-plugin/icon.png": "513981ae1eccd042de2792eeddeb7ddd90a6fdf767c2c3d759d0a1798018824a"
+    },
+    "r1-affiliation-ohio-u": {
+      ".claude-plugin/icon.png": "49e3660125052d31e500fe64200b8af3ee3e04b9af6d73ab85dd88e87faca435"
+    },
+    "r1-affiliation-oklahoma-state": {
+      ".claude-plugin/icon.png": "eaff839e21085a1044c6a7c6452ff88ea2bea25b62486e975b85b93e2b0c65bb"
+    },
+    "r1-affiliation-old-dominion": {
+      ".claude-plugin/icon.png": "dc163bbc22737dbbfb8b8a0edff409173c3721041be32e5724ab587caa62364b"
+    },
+    "r1-affiliation-ole-miss": {
+      ".claude-plugin/icon.png": "ab2b07ad16d168880a6b967eb4f600d0606bd52147b75c0543f01f854d59c00a"
+    },
+    "r1-affiliation-oregon-state": {
+      ".claude-plugin/icon.png": "f51be5fb42451705650ab4884d55ae1087502118510c2732ed77fd3949d1c24e"
+    },
+    "r1-affiliation-pitt": {
+      ".claude-plugin/icon.png": "063974d91c952088083602af1c0317f7f372028758f11488eced14a34e3f3013"
+    },
+    "r1-affiliation-purdue": {
+      ".claude-plugin/icon.png": "156e92596d9ad397014b3e5d5d17d5edfe70eaaeef3c1bba27880abbc4f9d9de"
+    },
+    "r1-affiliation-rice": {
+      ".claude-plugin/icon.png": "78642c663657fa114b1f8b3128654e321c18592e1910c079cadfaba1cb3201ac"
+    },
+    "r1-affiliation-rpi": {
+      ".claude-plugin/icon.png": "64aface9d89275811c4cfee3aa6f80a5e59fcad03d4f11447f1ebcdf5c831b08"
+    },
+    "r1-affiliation-saint-louis-u": {
+      ".claude-plugin/icon.png": "addf359d2ae1fa55faf1fe3a3226242785ebccff0e4568fe6da102ec172aa8d0"
+    },
+    "r1-affiliation-sdsu": {
+      ".claude-plugin/icon.png": "b6342a68ea7c72b6de04c3a1c24762a0fb421c3539e4f114216ed91bc05613e1"
+    },
+    "r1-affiliation-siu-carbondale": {
+      ".claude-plugin/icon.png": "8b7e94337b94ee43ce11b16537e30a0e176b6ef7a2d551ae23ec804336e3d3d0"
+    },
+    "r1-affiliation-smu": {
+      ".claude-plugin/icon.png": "2181100f07e15c33db4e9d55c854a1eee70cd3a4c6ed362d1800ee170ae0f9ae"
+    },
+    "r1-affiliation-southern-miss": {
+      ".claude-plugin/icon.png": "2d0ad5d445ec2c94e607879c8d5f60d9243176d1baaf97ae2f59d7c708ee1800"
+    },
+    "r1-affiliation-stanford": {
+      ".claude-plugin/icon.png": "755cd4e09eff2e6d72129cf1e871dcd45817ee02f6a40aef82862ccb367b44f7"
+    },
+    "r1-affiliation-stony-brook": {
+      ".claude-plugin/icon.png": "53a9dc8706a1ff6437f6709f7bfda3fecb28d8a4a48ec2c82bd78f1274e17847"
+    },
+    "r1-affiliation-syracuse": {
+      ".claude-plugin/icon.png": "7b56f3e4153b694ccace9fc7c820aaeddf82bf52cda4b551cce782e8e50e3652"
+    },
+    "r1-affiliation-temple": {
+      ".claude-plugin/icon.png": "50ce255ad9900e503394f186fd7ab8185e90dc267ae99bbb980dbf515f89bb19"
+    },
+    "r1-affiliation-u-alabama": {
+      ".claude-plugin/icon.png": "9d692ef7a4b4ff1b385bd5e647324ad3985f4caed24e029575ad3436d3bc564a"
+    },
+    "r1-affiliation-u-arizona": {
+      ".claude-plugin/icon.png": "35a0d7ab1916dcb1219f23a8a9852ffe587d293b4b3f0ffbcd36d02eb37931fe"
+    },
+    "r1-affiliation-u-arkansas": {
+      ".claude-plugin/icon.png": "1dd27a7f71d8a439826fa47db213fc2d08daac2578e120444b30e36d76e66b3a"
+    },
+    "r1-affiliation-u-cincinnati": {
+      ".claude-plugin/icon.png": "99b1cc025dc51ebc95a0a961bce0624b5ce702b9aca2a8b5879132148532d217"
+    },
+    "r1-affiliation-u-dayton": {
+      ".claude-plugin/icon.png": "ebdc6b25bf385ba190e560a19d899020d4f985e98ca8cc37122af7df531998f4"
+    },
+    "r1-affiliation-u-delaware": {
+      ".claude-plugin/icon.png": "62dca4a0f11d76795675cd5b7b77c9a065aab7e27692744bb5fe9e798f3d4373"
+    },
+    "r1-affiliation-u-denver": {
+      ".claude-plugin/icon.png": "d10476e68c53e48a2eac7c6ab0034e16f86618f84e267b63ed5f8dc463961be1"
+    },
+    "r1-affiliation-u-idaho": {
+      ".claude-plugin/icon.png": "bcf8be14051080091dbbbd79f8a758d1e914561d7b9d9819644fef3cc9d7eb36"
+    },
+    "r1-affiliation-u-iowa": {
+      ".claude-plugin/icon.png": "ffee1edaca40a99c72cda94bb22490dc35d237db9e96cb0a76a8d28daa12a741"
+    },
+    "r1-affiliation-u-kansas": {
+      ".claude-plugin/icon.png": "20a68b417f6be92dcc608ea7a482184933389637e0eb4ccf2f864dac79abc635"
+    },
+    "r1-affiliation-u-kentucky": {
+      ".claude-plugin/icon.png": "78a4779f120c476d923b062110f1244b25930a4ce7fa216e11fd557846a46ef0"
+    },
+    "r1-affiliation-u-louisville": {
+      ".claude-plugin/icon.png": "b976687c5c1ec8aa90b8015b7b8d4b256dbf3808f821e6d6698aeafe84eba96b"
+    },
+    "r1-affiliation-u-memphis": {
+      ".claude-plugin/icon.png": "f93007dbcc915290b597b0b5cc09e42f5f734989c7081fc53cb8e090b4f18e44"
+    },
+    "r1-affiliation-u-miami": {
+      ".claude-plugin/icon.png": "d8d014e57709f5885fe1d261297106a324a12dd257926ddd0623c33081f06052"
+    },
+    "r1-affiliation-u-montana": {
+      ".claude-plugin/icon.png": "80df2a396f83d3f35fa9534aa3c5bd4063ad3f7ee35f7a99f716e32b0a5e977b"
+    },
+    "r1-affiliation-u-oregon": {
+      ".claude-plugin/icon.png": "d07331b9663ee0adcff56180b11e025ba7f4a621d19e8506290c785e29d4aed4"
+    },
+    "r1-affiliation-u-rochester": {
+      ".claude-plugin/icon.png": "50fc8893b65c9555a437e244ffd5feda2f2b721ba6e91a948f943dc7976f9d4a"
+    },
+    "r1-affiliation-u-toledo": {
+      ".claude-plugin/icon.png": "79d82afa55f5e3c2dea3e974d570a095853d2e9f2f161927047e80923cfe5def"
+    },
+    "r1-affiliation-u-utah": {
+      ".claude-plugin/icon.png": "5bcb5176fc5eecba04a5a1127c956816ab63ae651d8e65c50fad8caf921afda6"
+    },
+    "r1-affiliation-u-vermont": {
+      ".claude-plugin/icon.png": "f6cd828f531dee4a2dff89858090e409d16b9ce91516eef4b8bf91fbd6d60cb5"
+    },
+    "r1-affiliation-u-wyoming": {
+      ".claude-plugin/icon.png": "e8dae5024a43a76f9d6b6d2f55b5553288240d0ca564bf0b4e5fe7c83ecc5096"
+    },
+    "r1-affiliation-uab": {
+      ".claude-plugin/icon.png": "9622adbb911164e517d0e0b8e5093ecace7c263e5c72fed8d61eb34c561c7ed6"
+    },
+    "r1-affiliation-ualbany": {
+      ".claude-plugin/icon.png": "2079d893ba486ed105146c677d0669d27390bf196da48655220f94e1b899346c"
+    },
+    "r1-affiliation-uc-davis": {
+      ".claude-plugin/icon.png": "066969c113a8a679a19292bad216ceba5f65ef9b9a70d771e21a9330359abd07"
+    },
+    "r1-affiliation-uc-irvine": {
+      ".claude-plugin/icon.png": "9e730f3c77446ca5230bd8c132091307175ea3e403171f0e4ebfe122b3b69cca"
+    },
+    "r1-affiliation-uc-merced": {
+      ".claude-plugin/icon.png": "97fd6ecd87b180ee5e8ccba3450e5291eb77c7ed4ff018cdc3be19a45874e0aa"
+    },
+    "r1-affiliation-uc-riverside": {
+      ".claude-plugin/icon.png": "d595ec50f5a4263f3e311ee0bc3ee0520cbaac17866d69c2575079fdf3e86633"
+    },
+    "r1-affiliation-uc-san-diego": {
+      ".claude-plugin/icon.png": "d986ed8d59bf7f783ca7b9732f983f04d48270776b055d7f3ea28c239ae0f5b5"
+    },
+    "r1-affiliation-ucf": {
+      ".claude-plugin/icon.png": "0679c555db0c9be2f21e1f9835c0481d15980a9f762a4cab98fc8d7307177187"
+    },
+    "r1-affiliation-uchicago": {
+      ".claude-plugin/icon.png": "7bb25f46bc813bab280e09ea284d4bfa3c8baa9ef0bf95f826c7d4224ebf1b35"
+    },
+    "r1-affiliation-ucla": {
+      ".claude-plugin/icon.png": "a699aede27f1eeee2b371da2498a68234a5f8565230e88661f0c1c5d421954f5"
+    },
+    "r1-affiliation-uconn": {
+      ".claude-plugin/icon.png": "6663de362fddb8ee15c280e9d247ae5c6668443c08fcfe42c2ee771d20761b18"
+    },
+    "r1-affiliation-uh-manoa": {
+      ".claude-plugin/icon.png": "0b46b4b84bc866358583067730a02684d521e27dd089d9f5f05d145e22ba98aa"
+    },
+    "r1-affiliation-uic": {
+      ".claude-plugin/icon.png": "691cf0ea4a7a3ba48778000820a5eb7ec10728f2c4989fb80ebfcd3dbdf8c44c"
+    },
+    "r1-affiliation-uiuc": {
+      ".claude-plugin/icon.png": "bcb96c7f3c2ea4b249be28fcaa21c9575cb43726293c62210a044a016d50a2eb"
+    },
+    "r1-affiliation-ul-lafayette": {
+      ".claude-plugin/icon.png": "28c31c4488a00a68de47b2c536fdcfac16ec0a5eb8fd60d38081dcf205a8eb98"
+    },
+    "r1-affiliation-umass-amherst": {
+      ".claude-plugin/icon.png": "dbe5ef057289ea9cdc49efe19aa951eea845e9f7e033898bd8460f270aa1c1c9"
+    },
+    "r1-affiliation-umass-boston": {
+      ".claude-plugin/icon.png": "02cf14e79ec00e707fd45b4c035e76208171d49df03e0c9e02be82e4e3f07c7d"
+    },
+    "r1-affiliation-umb": {
+      ".claude-plugin/icon.png": "4cc4c9ec456eb4679049c84575865d1752a6bd541c7d5c3d2183283f50de092f"
+    },
+    "r1-affiliation-umd": {
+      ".claude-plugin/icon.png": "854c7ebca932c757e10635e7fb05ffe8247c64e80c72df00d2502baee2a5c691"
+    },
+    "r1-affiliation-unc-chapel-hill": {
+      ".claude-plugin/icon.png": "b98d54a15132fdc3e4e39948c0df572b51d1270817f6d4bbc631726006edea45"
+    },
+    "r1-affiliation-unc-charlotte": {
+      ".claude-plugin/icon.png": "78ec12d8fe8c9029d60df5e46874926feec40cb37552aa83a18b66fb9d5dfd9a"
+    },
+    "r1-affiliation-unh": {
+      ".claude-plugin/icon.png": "6e3131c905a01b09c8ed1d17b0acf5a6d6d453ad118843294578c47ac85a6629"
+    },
+    "r1-affiliation-unl": {
+      ".claude-plugin/icon.png": "7cb4e62d600940981e331ad7fe9a6cbcbd7b0ec546227fee9352c60dd7834160"
+    },
+    "r1-affiliation-unlv": {
+      ".claude-plugin/icon.png": "4770b90db3ded0fc6474c8975fdc2642d3003ed001f69b09fb3f7c4d1c9dccdd"
+    },
+    "r1-affiliation-unm": {
+      ".claude-plugin/icon.png": "262127f9671afbf55bf5ac05825a0743887b1f0954a8c9f965918211c37d6b45"
+    },
+    "r1-affiliation-unr": {
+      ".claude-plugin/icon.png": "54e64c11764edb6ca8ed8687a423daecbd2eff76914ac9842c3bfc235aef4cc8"
+    },
+    "r1-affiliation-unt": {
+      ".claude-plugin/icon.png": "884723d72563fff683a11df4d6ef369820d6c6c06d947f2d89b6987acf4b8690"
+    },
+    "r1-affiliation-uofsc": {
+      ".claude-plugin/icon.png": "53b9568cac945b2d6834b5d4c6adf19d724b2ecadee35c9a6da48f756ea73f03"
+    },
+    "r1-affiliation-usc": {
+      ".claude-plugin/icon.png": "5ff8184f7c651d836ad8277847b320f6c7bc78b74bf13bda983434ed530e5a36"
+    },
+    "r1-affiliation-ut-arlington": {
+      ".claude-plugin/icon.png": "520de2ca9f60b198d76ff47fd89def32c08819c34f8f2556de7d3506589002ed"
+    },
+    "r1-affiliation-ut-austin": {
+      ".claude-plugin/icon.png": "08cd3d0034b70de9d0d29bdf2b310f161474b80feea230f4488ac94f8ee738a4"
+    },
+    "r1-affiliation-ut-knoxville": {
+      ".claude-plugin/icon.png": "8eaa7059b60637c9c2763855be27236768b6b668e2b4696b1b46404ecc9fb953"
+    },
+    "r1-affiliation-utah-state": {
+      ".claude-plugin/icon.png": "871d5b44f2df7ae00d897a9de8c6b1ed9773d87095de0af4a69b6ae12c8334db"
+    },
+    "r1-affiliation-utep": {
+      ".claude-plugin/icon.png": "f7009cddc40cc16e5361c64028694eb798d7059fa6ddbba3d363d347ddb93f5f"
+    },
+    "r1-affiliation-uthsc": {
+      ".claude-plugin/icon.png": "3b4dcf26e075e7e0d44ab65c31f372a00892c0436fc2225bf20de5e5aad63de2"
+    },
+    "r1-affiliation-uw-madison": {
+      ".claude-plugin/icon.png": "0c554982a9d087aa7fc30b7d1f4c8da86e884b7c9d36d922e767b3028c2aa047"
+    },
+    "r1-affiliation-uw-milwaukee": {
+      ".claude-plugin/icon.png": "1bae2cd8cda6b470d3859fb64800f297818b9cd079d35837df8e3bc5dab7d951"
+    },
+    "r1-affiliation-uw-seattle": {
+      ".claude-plugin/icon.png": "c52664a942989a02a2ff18400aeb63a27737a5d1387ea2c182d32e0116f3c858"
+    },
+    "r1-affiliation-vanderbilt": {
+      ".claude-plugin/icon.png": "ff226b18844da1e430136d9cf4529b5b4c2b7e8c51d76ba52892764096ca6f9f"
+    },
+    "r1-affiliation-vcu": {
+      ".claude-plugin/icon.png": "7cdc77b73eac0597a19454025d8a2937410ac1e988a57f6d0400b8329030cc71"
+    },
+    "r1-affiliation-virginia-tech": {
+      ".claude-plugin/icon.png": "3703f5579064e0a030892fcc813ec77b74cac5ddd23c36e8c551ec968535e991"
+    },
+    "r1-affiliation-wash-state": {
+      ".claude-plugin/icon.png": "ebd907ad548b628138896e2729a929b53746fa7a3d928cdf5dcbd4b7c0ac76dc"
+    },
+    "r1-affiliation-william-and-mary": {
+      ".claude-plugin/icon.png": "29e9655297a59f904111dddbe0a9f7cc27837c20df8df8410d2bc0d048ec2537"
+    },
+    "r1-affiliation-wpi": {
+      ".claude-plugin/icon.png": "a0c5ba10977423ac9ac02d0cda6db8ea8f35f821d332c1d0bb070450839c1837"
+    },
+    "r1-affiliation-wvu": {
+      ".claude-plugin/icon.png": "e9b70f0792bcf36c38bcb6ce38b1b85504fce4d36b3b4819aa3f3b859b934316"
+    },
+    "r1-affiliation-yale": {
+      ".claude-plugin/icon.png": "3fe27245d2e725f7336c01f549d365fb07c7d112ec48f73f0473d721d6e27ef1"
+    },
+    "scientific-paper-translator": {
+      ".claude-plugin/icon.png": "13b21f68047967b84432b9b3d9ff4d3087dfe89641bc459b7bdc7ae671f61972"
+    },
+    "scientific-paper-translator-bn": {
+      ".claude-plugin/icon.png": "3eaf4f1e91d6810c10f5dfbed4c7ae3a4ef4b84dc4eae67e2963b450740de9b9"
+    },
+    "scientific-paper-translator-es": {
+      ".claude-plugin/icon.png": "03c8abe626a0f65217c4a26b6a6c3646790c83df2584a606f2c15b29e32799ce"
+    },
+    "scientific-paper-translator-sw": {
+      ".claude-plugin/icon.png": "ff743ece36d953b72fb2f4cf8510957828f80403f096c80ead718ae816787383"
+    },
+    "slaveholder-records": {
+      ".claude-plugin/icon.png": "9728f0e6925702a492c34d1d2db6969a719e75c5e18036ab615f58d49b740220"
+    },
+    "slaveholder-records-maryland": {
+      ".claude-plugin/icon.png": "7fee92b8570d3cf526cf8c9de325e77d89f2ad06c03d0325363aea816eabf5d3"
+    },
+    "slaveholder-records-south": {
+      ".claude-plugin/icon.png": "8e9dc3dccca3af7b2dd90e526ea98fd77e6a6f817573a23769ef9323f29f0d25"
+    },
+    "study-ledger": {
+      ".claude-plugin/icon.png": "f7841eab34863ca7089806ea1a735d26a8072cb984d723d6494467abd2b614d7",
+      "assets/icon.png": "f7841eab34863ca7089806ea1a735d26a8072cb984d723d6494467abd2b614d7"
+    },
+    "study-ledger-review": {
+      ".claude-plugin/icon.png": "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0",
+      "assets/icon-dark.png": "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0",
+      "assets/icon.png": "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0"
+    },
+    "us-government-funded-research": {
+      ".claude-plugin/icon.png": "62ce412dfd69021c57e2312ee920580b0584de918fbf730f7f494a98b4852189"
+    }
   }
 }

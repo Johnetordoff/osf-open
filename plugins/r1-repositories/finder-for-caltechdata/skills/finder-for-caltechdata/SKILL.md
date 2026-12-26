@@ -1,6 +1,6 @@
 ---
 name: finder-for-caltechdata
-description: "Use for this workflow. Search CaltechDATA at California Institute of Technology via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about CaltechDATA public records. Search CaltechDATA at California Institute of Technology via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for CaltechDATA

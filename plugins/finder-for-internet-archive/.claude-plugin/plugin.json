@@ -1,6 +1,6 @@
 {
   "name": "finder-for-internet-archive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search the Internet Archive for research items, read an item's metadata and file list, and check a backup against your own checksums. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,11 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-internet-archive",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-internet-archive",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "Internet Archive",
     "archive.org",
@@ -15,7 +20,6 @@
     "digital preservation",
     "open science"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "network": {
     "hosts": [
       "archive.org",

@@ -1,6 +1,6 @@
 {
   "name": "finder-for-monash-bridges",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search public datasets, theses and other outputs in Bridges, the Monash University repository, through DataCite and check an exact record. Metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,7 +8,11 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-monash-bridges",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-monash-bridges",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.datacite.org"

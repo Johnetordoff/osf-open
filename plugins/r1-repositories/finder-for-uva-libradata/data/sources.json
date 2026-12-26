@@ -1,0 +1,12 @@
+[
+  {
+    "id": "uva.libra",
+    "slug": "finder-for-uva-libradata",
+    "name": "LibraData",
+    "institution": "University of Virginia",
+    "country": "US",
+    "term": "climate",
+    "scope": "University likely",
+    "route": "DataCite"
+  }
+]

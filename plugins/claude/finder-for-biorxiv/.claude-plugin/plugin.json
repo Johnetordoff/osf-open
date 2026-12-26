@@ -1,6 +1,6 @@
 {
   "name": "finder-for-biorxiv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search bioRxiv biology preprints or check a preprint DOI. Public citation metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,10 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-biorxiv",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-biorxiv",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Finder for bioRxiv"
 }

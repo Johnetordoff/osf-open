@@ -1,6 +1,6 @@
 ---
 name: finder-for-ttu-thinktech
-description: "Use for this workflow. Search ThinkTech at Texas Tech University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about ThinkTech public records. Search ThinkTech at Texas Tech University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for ThinkTech

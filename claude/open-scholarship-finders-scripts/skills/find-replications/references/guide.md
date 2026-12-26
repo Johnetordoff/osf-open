@@ -12,7 +12,7 @@ Search up to eight Crossref title matches or inspect an exact DOI for replicatio
 
 ## Inputs and results
 
-Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication.
+Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication. In biology, replication can mean a virus or DNA copying itself. `screen_as` marks those titles and lists them last.
 
 ## Local command
 

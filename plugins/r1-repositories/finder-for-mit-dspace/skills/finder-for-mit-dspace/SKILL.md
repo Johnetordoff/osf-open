@@ -1,6 +1,6 @@
 ---
 name: finder-for-mit-dspace
-description: "Use for this workflow. Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about DSpace@MIT public records. Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for DSpace@MIT

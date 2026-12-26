@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import claude_icons, marketplace, openai_marketplace, r1_direct, r1_repositories, repository_finders
+from scripts import (claude_icons, marketplace, openai_marketplace, r1_campuses, r1_direct, r1_repositories,
+                     repository_finders, study_ledger)
 
 
 class MarketplaceTests(TestCase):
@@ -28,7 +29,7 @@ class MarketplaceTests(TestCase):
                         self.assertEqual(manifest["displayName"], entry["displayName"])
 
     def test_catalogs_and_portable_files_match_checkout(self):
-        for module in marketplace, openai_marketplace:
+        for module in marketplace, openai_marketplace, study_ledger:
             with self.subTest(module=module.__name__), patch("sys.argv", [module.__file__, "--check"]):
                 module.main()
 
@@ -58,6 +59,27 @@ class MarketplaceTests(TestCase):
         names = [entry["name"] for entry in repository_finders.catalog_entries(claude=True)]
         self.assertEqual(len(names), len(set(names)))
 
+    def test_campus_guides_and_manifests_match_the_builder(self):
+        with patch("sys.argv", ["r1_campuses.py", "--check"]):
+            r1_campuses.main()
+
+    def test_the_directory_names_every_finder_made_for_one_repository(self):
+        root = repository_finders.ROOT / "plugins"
+        rows = [row for part in sorted((root / "finder-for-university-repositories/data").glob("*.json"))
+                for row in json.loads(part.read_text(encoding="utf-8"))]
+        named = {row["slug"]: row for row in rows if row["slug"]}
+        for path in [*root.glob("r1-repositories/*/data/sources.json"), *root.glob("claude/*/data/sources.json")]:
+            finder, = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(finder["slug"]):
+                self.assertEqual(finder["slug"], path.parent.parent.name)
+                self.assertIn(finder["slug"], named)
+                if finder["id"] != "uva.libra":  # The directory asks LibraData's own server. Its plugin asks DataCite.
+                    self.assertEqual([named[finder["slug"]][k] for k in ("id", "route")], [finder[k] for k in ("id", "route")])
+        guide = (root / "finder-for-university-repositories/README.md").read_text(encoding="utf-8")
+        likely = sum(row["scope"] == "University likely" for row in rows)
+        self.assertIn(f"has {len(rows):,} entries. Of these, {likely:,} are likely linked to a university", guide)
+        self.assertEqual(len({row["id"] for row in rows}), len(rows))
+
     def test_r1_repository_finders_match_the_builder(self):
         with patch("builtins.print"):
             self.assertEqual(r1_repositories.stale(), [])
@@ -66,7 +88,7 @@ class MarketplaceTests(TestCase):
         self.assertEqual(listed, {f"./plugins/r1-repositories/finder-for-{s}" for s in r1_repositories.slugs()})
         for guide in root.glob("*/README.md"):
             # The builder once named a local artwork path as the metadata provider.
-            self.assertRegex(guide.read_text(), "record IDs go to (OpenAlex|DataCite), which")
+            self.assertRegex(guide.read_text(encoding="utf-8"), "record IDs go to (OpenAlex|DataCite), which")
 
     def test_openai_catalog_waits_for_icon_approval(self):
         def listed():

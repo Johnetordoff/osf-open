@@ -190,7 +190,6 @@ def compare(expected, listed):
 
 ITEM = {"type": "string", "minLength": 1, "maxLength": 160,
         "description": "An item identifier or its archive.org/details link."}
-YEAR = {"type": "integer", "minimum": 1000, "maximum": 2100}
 TOOLS = [
     make_tool("archive_search", "Search Internet Archive",
               "Find public Internet Archive items. Every word or \"quoted phrase\" must match. "
@@ -199,11 +198,13 @@ TOOLS = [
                             "description": "Public topic, author or quoted title. Never send private text, secrets or URLs."},
                   "collection": {"type": "string", "minLength": 1, "maxLength": 100,
                                  "description": "Only items in this collection identifier."},
-                  "mediatype": {"type": "string", "enum": ["texts", "data", "software", "audio", "movies", "image",
-                                                           "web", "collection"]},
-                  "year_from": YEAR, "year_to": YEAR,
-                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10},
-                  "page": {"type": "integer", "minimum": 1, "maximum": 200, "default": 1}}, ["query"]),
+                  "mediatype": {"type": "string", "description": "Only items of this type.", "enum": [
+                      "texts", "data", "software", "audio", "movies", "image", "web", "collection"]},
+                  "year_from": {"type": "integer", "minimum": 1000, "maximum": 2100, "description": "Earliest year."},
+                  "year_to": {"type": "integer", "minimum": 1000, "maximum": 2100, "description": "Latest year."},
+                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10, "description": "Results per page."},
+                  "page": {"type": "integer", "minimum": 1, "maximum": 200, "default": 1,
+                           "description": "Page number. Keep the same words and limit."}}, ["query"]),
     make_tool("archive_inspect", "Read an Internet Archive item",
               "Read the public metadata of one item. Name the fields you need, or leave them out for all of them.", {
                   "identifier": ITEM, "refresh": REFRESH_OPTION,
@@ -212,13 +213,16 @@ TOOLS = [
     make_tool("archive_files", "List the files of an Internet Archive item",
               "List file names, sizes, checksums and download links. No file is downloaded.", {
                   "identifier": ITEM, "refresh": REFRESH_OPTION,
-                  "source": {"type": "string", "enum": list(SOURCES), "default": "all"},
-                  "offset": {"type": "integer", "minimum": 0, "maximum": 100000, "default": 0},
-                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 50}}, ["identifier"]),
+                  "source": {"type": "string", "enum": list(SOURCES), "default": "all",
+                             "description": "Which files to list, such as only the originals."},
+                  "offset": {"type": "integer", "minimum": 0, "maximum": 100000, "default": 0,
+                             "description": "Number of files to skip."},
+                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 50,
+                            "description": "Files per page."}}, ["identifier"]),
     make_tool("archive_compare", "Compare a file manifest with an Internet Archive item",
               "Compare your own list of file names, sizes and checksums with the ones the item lists.", {
                   "identifier": ITEM, "refresh": REFRESH_OPTION,
-                  "expected": {"type": "array", "minItems": 1, "maxItems": 100, "items": {
+                  "expected": {"type": "array", "minItems": 1, "maxItems": 100, "description": "Your own list of files.", "items": {
                       "type": "object", "additionalProperties": False, "required": ["name"], "properties": {
                           "name": {"type": "string", "maxLength": 500}, "size": {"type": "integer", "minimum": 0},
                           "md5": {"type": "string"}, "sha1": {"type": "string"}}}}}, ["identifier", "expected"]),
@@ -346,7 +350,7 @@ def error_message(error):
 
 
 OPTIONS = {"serverInfo": {"name": "internet-archive-finder", "title": "Finder for Internet Archive",
-                          "version": "0.1.0"},
+                          "version": "0.1.1"},
            "tools": TOOLS, "invoke": invoke, "errorMessage": error_message}
 
 

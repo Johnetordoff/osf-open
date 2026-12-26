@@ -1,21 +1,3 @@
 [
-  {
-    "id": "govinfo:ca2",
-    "group": "federal",
-    "kind": "appeals",
-    "name": "United States Court of Appeals for the Second Circuit",
-    "region": "N/A",
-    "circuit": "2nd",
-    "source_url": "https://www.govinfo.gov/feeds",
-    "evidence_url": "https://www.govinfo.gov/help/uscourts",
-    "access": "Public opinions; production PACER disabled",
-    "technical_route": "GovInfo POST /search with courtname/courttype and exact granule lookup; free API.data.gov key needed. Official feed directory lists this court; review direct RSS URL and perform one bounded retrieval.",
-    "lookup_key": "GovInfo case package ID + opinion granule ID",
-    "priority": "first",
-    "govinfo_code": "ca2",
-    "rss_index_listed": "listed",
-    "status": "documentation_only",
-    "live_qa": "not_run",
-    "notes": "Published opinions only; court code exists in GovInfo documentation but actual date range and completeness need verification."
-  }
+{"id":"govinfo:ca2","group":"federal","kind":"appeals","name":"United States Court of Appeals for the Second Circuit","region":"N/A","circuit":"2nd","source_url":"https://www.govinfo.gov/app/collection/uscourts/appellate/ca2","evidence_url":"https://www.govinfo.gov/help/uscourts","access":"Free to read on GovInfo, without an account. PACER holds the rest of the case file, needs an account and charges fees.","technical_route":"Open the GovInfo page and choose a year, or search GovInfo by party or case number. The court's own site may have newer opinions.","lookup_key":"GovInfo case package ID + opinion granule ID","priority":"first","govinfo_code":"ca2","rss_index_listed":"listed","status":"documentation_only","live_qa":"not_run","notes":"GovInfo listed this court on 26 December 2026. Years and completeness vary by court.","court_url":"https://www.ca2.uscourts.gov"}
 ]

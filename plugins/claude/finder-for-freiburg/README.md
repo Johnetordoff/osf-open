@@ -1,4 +1,4 @@
-# Finder for University of Freiburg for Claude
+# Finder for University of Freiburg
 
 Search public University of Freiburg research records in FreiDok Plus and check an exact record. Metadata with source links.
 
@@ -9,17 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-freiburg@osf-open-plugins
 ```
 
-It connects to the same hosted service as the ChatGPT edition. No account or API key is needed. Start a new session after installing.
+It uses a hosted service, so there is nothing else to install and no account or API key. In Claude Code, start a new session after installing. In Claude chat or Cowork, connect it on the plugin's Connectors tab first.
 
 ## Try it
 
 > Use Finder for University of Freiburg to search for “Klima”. Check the first result and cite it.
 
-Set locale to one of de, en and use the same value for the record check. It sets the interface language. Keep original titles; do not present your own translation as the source title.
+> Check 71443 at University of Freiburg and cite it.
+
+> Search University of Freiburg for “Klima” and explain the results in English. Keep the original titles.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Searches by public keywords |
+| `lookup` | Checks one record by its exact ID |
+
+## Limits
+
+Titles stay in the language they were published in. Messages can be in German or English.
+
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | In Claude chat or Cowork, connect the plugin on its Connectors tab. In Claude Code, start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go to the hosted service and the source it queries. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the hosted service and the source it queries. The service may count calls and failures. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

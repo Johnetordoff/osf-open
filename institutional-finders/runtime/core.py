@@ -414,8 +414,9 @@ tools = [dict(t, **ANNOTATIONS) for t in [
      "description": "Find published " + provider["name"] + " records by public keywords. Returns metadata, source links and a warning for skipped entries. Keep the same limit for successive pages.",
      "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
          "query": {"type": "string", "description": "Public keywords only. Never send private text, secrets or URLs.", "minLength": 1, "maxLength": 160},
-         "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
-         "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1},
+         "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5, "description": "Results per page."},
+         "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1,
+                  "description": "Page number. Keep the same words and limit."},
          "language": LANGUAGE}, "required": ["query"]}},
     {"name": provider["key"] + "_record", "title": "Read a " + provider["name"] + " record",
      "description": "Read one published record. " + provider["idHelp"] + " Cite only returned metadata. No file downloads.",
@@ -494,7 +495,7 @@ def dispatch(message):
         return err(-32600, "Supply a request identifier.")
     if not plain(params):
         return err(-32602, "Use an object for params.")
-    server = {"name": provider["slug"], "title": provider["title"], "version": "0.1.0"}
+    server = {"name": provider["slug"], "title": provider["title"], "version": provider["version"]}
     if method == "server/discover":
         result = {"supportedVersions": [PROTOCOL], "capabilities": {"tools": {}}, "serverInfo": server}
     elif method == "initialize":

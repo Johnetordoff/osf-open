@@ -416,7 +416,8 @@ class RepositoryProfiles(unittest.TestCase):
                 self.assertEqual(x.returncode, 0, x.stderr)
                 tools = json.loads(x.stdout)["result"]["tools"]
                 self.assertEqual([t["name"] for t in tools], [key + "_search", key + "_record"])
-                self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools))
+                self.assertTrue(all(t["annotations"]["readOnlyHint"] and t["title"] for t in tools))
+                self.assertTrue(all(p["description"] for t in tools for p in t["inputSchema"]["properties"].values()))
 
     def test_blm_exact_folder_lists_only_scoped_services(self):
         kit = next_kit("blm", [{"services": [{"name": "Elsewhere/Example", "type": "MapServer"}]}])
@@ -448,6 +449,32 @@ class RepositoryProfiles(unittest.TestCase):
         kit = next_kit("epa", [])
         self.assertTrue(kit.call("epa_search", {"query": "name/equals/other"})["isError"])
         self.assertEqual(kit.calls, [])
+
+    def test_epa_names_that_its_service_cannot_read_are_explained_and_not_sent(self):
+        kit = next_kit("epa", [EPA])
+        for name in ("Johnson & Johnson", "St. Louis", "O'Reilly"):
+            for language in finder.LANGUAGES:
+                said = kit.call("epa_search", {"query": name, "language": language})
+                self.assertTrue(said["isError"])
+                self.assertEqual(said["content"][0]["text"], finder.say(finder.ERROR_TEXT["facility_name"], language))
+        self.assertEqual(kit.calls, [])
+        self.assertNotIn("isError", kit.call("epa_search", {"query": "Dow, Inc"}))
+        self.assertIn("/facility_name/contains/DOW%2C%20INC/", kit.calls[0]["url"].path)
+
+    def test_a_pasted_record_page_reads_as_its_id(self):
+        for key, link, rid in (("noaa", "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290", "9414290"),
+                               ("blm", "https://gis.blm.gov/natl/rest/services/Cadastral/", "Cadastral"),
+                               ("smithsonian", "https://doi.org/10.25573/DATA.9922148", "10.25573/data.9922148"),
+                               ("usda", "doi:10.15482/usda.adc/35043409.v1", "10.15482/usda.adc/35043409.v1")):
+            with self.subTest(key=key):
+                kit = next_kit(key, [FIXTURES[key]["exact"]])
+                self.assertEqual(kit.call(key + "_record", {"id": link})["structuredContent"]["record"]["id"], rid)
+        read = finder.PROFILES["osti"]["normalizeID"]
+        for link in ("https://www.osti.gov/biblio/1846021", "https://www.osti.gov/biblio/1846021-photovoltaic-data",
+                     "https://www.osti.gov/servlets/purl/1846021"):
+            self.assertEqual(read(link), "1846021")
+        for other in ("https://example.org/biblio/1846021", "https://www.osti.gov/biblio/1846021/../1"):
+            self.assertEqual(read(other), other)
 
     def test_datacite_rejects_other_hosts_unfindable_records_and_mismatched_dois(self):
         for key in DATACITE:

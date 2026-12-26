@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "study-ledger-review",
-  "version": "0.3.2",
-  "description": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review.",
+  "version": "0.3.3",
+  "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "author": {
@@ -15,12 +15,16 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "shortDescription": "Compare study plans and papers",
-        "longDescription": "Compare public OSF plans and preprints, check cited evidence and screen studies with Study Ledger Review. The companion browser and local tools screen outcomes, sample sizes and analyses, check Finder identifiers and export cited batch reports.",
-        "defaultPrompt": "Check whether preprint kqxy8_v1 links to registration h79ws and compare their dates.",
+        "longDescription": "Compare a public OSF registration with the preprint that reports it: outcomes, sample size and analysis, with the wording and the source on both sides. Check public dataset records by their exact ID. Make a cited report for up to 50 studies with a small Python script. It reads public records only and compares wording, not meaning.",
+        "defaultPrompt": [
+          "Does preprint kqxy8_v1 link to registration h79ws? Cite both and compare their dates.",
+          "Compare the outcomes, sample size and analysis in registration h79ws with preprint kqxy8_v1. Show the wording on both sides.",
+          "Make a report for the studies in my cases file. Which rows should I check by hand?"
+        ],
         "websiteURL": "https://study-ledger-research.pages.dev/review",
-        "privacyPolicyURL": "https://study-ledger-research.pages.dev/privacy",
-        "termsOfServiceURL": "https://study-ledger-research.pages.dev/terms",
-        "supportURL": "https://study-ledger-research.pages.dev/support",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+        "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

@@ -1,6 +1,6 @@
 {
   "name": "finder-for-harvard-herbaria",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search plant specimen records from the Harvard University Herbaria in GBIF and check an exact record. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,10 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-harvard-herbaria",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude/finder-for-harvard-herbaria",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
   "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Finder for Harvard University Herbaria"
 }

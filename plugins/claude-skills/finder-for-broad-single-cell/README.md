@@ -1,4 +1,4 @@
-# Finder for Broad Institute Single Cell Portal for Claude
+# Finder for Broad Institute Single Cell Portal
 
 Find studies in the Broad Institute Single Cell Portal and check an exact SCP accession. Works through Claude's own web search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-broad-single-cell@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Find public Single Cell Portal studies on the human brain.
 
 > Check the study SCP101 and cite it.
+
+> Which Single Cell Portal studies cover the lung? Give the accession and link of each.
 
 ## How it works
 
@@ -24,6 +26,16 @@ Claude searches the source's own pages, opens each record and checks its ID and 
 ## Limits
 
 Public study descriptions only. The portal also hosts work from other institutions, so check who did the study.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

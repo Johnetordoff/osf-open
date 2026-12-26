@@ -10,6 +10,7 @@
     "within": "alma.mms_memberOfDeep=\"81432617840006326\"",
     "pages": "https://library.search.tulane.edu/discovery/fulldisplay?context=L&vid=01TUL_INST:Tulane&docid=alma",
     "interval": 10000,
-    "note": "This covers the library's collection \"Tulane Theses and Dissertations Archive\". Tulane's senior theses and other digital collections are not in it."
+    "note": "This covers the library's collection \"Tulane Theses and Dissertations Archive\". Tulane's senior theses and other digital collections are not in it.",
+    "version": "0.1.2"
   }
 ]

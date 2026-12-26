@@ -1,4 +1,12 @@
 [
+["opendoar____::6be93f7a96fed60c477d30ae1de032fd","OPUS - Hochschulschriftenserver der Hochschule Aalen","Hochschule Aalen","DE","https://opus-htw-aalen.bsz-bw.de/home","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S4377196814","OPUS - Open Portal to University Scholarship (Governors State University)","Governors State University","US","","","OpenAlex ROR","University likely","OpenAlex",""],
+["S4377196279","OPUS - Open Publications of UTS Scholars (University of Technology Sydney)","University of Technology Sydney","AU","","","OpenAlex ROR","University likely","OpenAlex",""],
+["opendoar____::335f5352088d7d9bf74191e006d8e24c","OPUS - Volltextserver Universität Passau","University of Passau","DE","https://opus4.kobv.de/opus4-uni-passau/home","OPUS Passau","OpenAIRE ROR","University likely","OpenAIRE",""],
+["opendoar____::acf06cdd9c744f969958e1f085554c8b","OPUS Augsburg","Universität Augsburg","DE","https://opus.bibliothek.uni-augsburg.de/opus4/home","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S7407050521","OPUS der Technischen Hochschule Augsburg","Technische Hochschule Augsburg","DE","https://opus4.kobv.de/opus4-hs-augsburg/home","","OpenAlex ROR","University likely","OpenAlex",""],
+["opendoar____::0b1ec366924b26fc98fa7b71a9c249cf","OPUS FAU - Online-Publikationssystem der Friedrich-Alexander-Universität Erlangen-Nürnberg","University of Erlangen-Nuremberg","DE","https://opus4.kobv.de/opus4-fau/home","OPUS FAU - Online publication system of Friedrich-Alexander-Universität Erlangen-Nürnberg","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S7407051185","OPUS HfM Detmold","University of Music Detmold","DE","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["opendoar____::ac1dd209cbcc5e5d1c6e28598e8cbbe8","OPUS Online Publikationsserver der Katholischen Universität Eichstätt-Ingolstadt","Catholic University of Eichstätt-Ingolstadt","DE","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["S4306401556","OPUS Publication Server of the University of Stuttgart (University of Stuttgart)","University of Stuttgart","DE","https://opus.hs-osnabrueck.de/home","","OpenAlex ROR","University likely","OpenAlex",""],
 ["opendoar____::e9c8064bc8dac39bed69dd1d0158c1cd","OPUS THD","Deggendorf Institute of Technology","DE","https://opus4.kobv.de/opus4-thd/home","","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -276,6 +284,7 @@
 ["S4306400954","PRESSto. (UaM)","Adam Mickiewicz University in Poznań","PL","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["S4306400917","PRESSto. (Uniwersytet im. Adama Mickiewicza w Poznaniu)","Adam Mickiewicz University in Poznań","PL","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["fairsharing_::eb21cc0143d96dbc8e3a58f1a81e4dd2","Princeton Data Commons","Princeton University","US","https://datacommons.princeton.edu","PDC","OpenAIRE ROR","University likely","OpenAIRE",""],
+["pu.dataspace","Princeton Data Commons","Princeton University","US","https://datacommons.princeton.edu","","DataCite","University likely","DataCite","finder-for-princeton-data-commons"],
 ["fairsharing_::ec0bfd000f253eff3acb1043e1c06979","Princeton University MicroArray database","Princeton University","US","","PUMAdb","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["fairsharing_::978d76676f5e7918f81d28e7d092ca0d","PRINTS","Manchester Center for Integrative Systems Biology, Manchester, UK | European Bioinformatics Institute | University of Manchester","GB","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["re3data_____::3fc9a184c0aba5003150790d001e3b23","PRISM Data","Scholars Portal Dataverse | Ontario Council of University Libraries | University of Calgary","CA","https://borealisdata.ca/dataverse/calgary","University of Calgary's Data Repository","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -1109,14 +1118,5 @@
 ["opendoar____::5383c7318a3158b9bc261d0b6996f7c2","Repository of the Shiseikan University","Shiseikan University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::1138d90ef0a0848a542e57d1595f58ea","Repository of the Sri Lankan Institute of Information Technology","Sri Lanka Institute of Information Technology","LK","","SLIIT","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["S7407155087","Repository of the State Biotechnological University","State Biotechnological University","UA","https://repo.btu.kharkiv.ua","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::7470dce917e7c4b279db989a4b9208d1","Repository of the Tokuyama University","Tokuyama University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::668560ec159ebc2ef751b5ca819d520b","Repository of the Ube Frontier University","Ube Frontier University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::587524833eaf98eb779a387e33768c6a","Repository of the University Department of Health Studies, University of Split","University of Split","HR","https://repo.ozs.unist.hr","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::31b91e3a8737fd8dd3d4b0c8c679049b","Repository of the University of Dubrovnik","University of Dubrovnik","HR","https://repozitorij.unidu.hr","Repository of University of Dubrovnik","OpenAIRE ROR","University likely","OpenAIRE",""],
-["fairsharing_::5ad742cd15633b26fdce1b80f7b39f7c","Repository of the University of Life Sciences in Lublin, Poland","University of Life Sciences","PL","https://repozytorium.up.lublin.pl/en","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::2a3d6d6cc4b5e77238c1fc1bb6cdd681","Repository of the University of Ljubljana","University of Ljubljana","SI","https://repozitorij.uni-lj.si","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4377196268","Repository of the University of Ljubljana (University of Ljubljana)","University of Ljubljana","SI","","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::5103c3584b063c431bd1268e9b5e76fb","Repository of the University of Nagasaki","University of Nagasaki","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::148d411aeffed8a6f6ad4ecd77d1f904","Repository of the University of Namur","University of Namur","BE","https://researchportal.unamur.be","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4377196486","Repository of the University of Primorsk (University of Primorska)","University of Primorska","SI","","","OpenAlex ROR","University likely","OpenAlex",""]
+["opendoar____::7470dce917e7c4b279db989a4b9208d1","Repository of the Tokuyama University","Tokuyama University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""]
 ]

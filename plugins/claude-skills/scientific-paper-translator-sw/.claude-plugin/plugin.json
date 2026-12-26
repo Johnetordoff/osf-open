@@ -1,6 +1,6 @@
 {
   "name": "scientific-paper-translator-sw",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Find scientific papers and translate permitted text, abstracts and summaries into Swahili, keeping citations, numbers and terms intact.",
   "author": {
     "name": "John Tordoff"
@@ -8,6 +8,11 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/scientific-paper-translator-sw",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/scientific-paper-translator-sw",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "translation",
     "scientific papers",
@@ -15,6 +20,5 @@
     "Swahili",
     "Kiswahili"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Mtafsiri wa Tafiti Kiswahili"
 }

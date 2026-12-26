@@ -1,4 +1,4 @@
-# Finder for Broad Institute DepMap for Claude
+# Finder for Broad Institute DepMap
 
 Find Broad Institute DepMap releases and datasets and check an exact version. Works through Claude's own web search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-broad-depmap@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Find the DepMap 22Q2 public release and cite it with its DOI.
 
 > Which DepMap release should I cite for CRISPR gene effect data, and how?
+
+> Give me BibTeX for the DepMap 22Q2 public release.
 
 ## How it works
 
@@ -24,6 +26,16 @@ Claude searches the source's own pages, opens each record and checks its ID and 
 ## Limits
 
 It finds and cites releases. It does not analyze DepMap data, and a dependency score is not clinical evidence.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

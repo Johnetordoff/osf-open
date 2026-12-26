@@ -1,13 +1,18 @@
 {
   "name": "finder-for-dryad",
-  "displayName": "Finder for Dryad",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
   "author": {
     "name": "John Tordoff"
   },
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-dryad",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-dryad",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "dryad",
     "public research",
@@ -21,14 +26,10 @@
     "dataset citation",
     "research data repository"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
-  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
-  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-dryad",
-  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "datadryad.org"
     ]
-  }
+  },
+  "displayName": "Finder for Dryad"
 }

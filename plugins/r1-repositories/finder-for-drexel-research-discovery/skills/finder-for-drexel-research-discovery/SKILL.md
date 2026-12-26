@@ -1,6 +1,6 @@
 ---
 name: finder-for-drexel-research-discovery
-description: "Use for this workflow. Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Drexel Research Discovery public records. Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Drexel Research Discovery

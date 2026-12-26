@@ -20,7 +20,7 @@ import urllib.request
 
 from finder_text import LANGUAGES, choose, say, spoken
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_FRAME = 24576
 MAX_ACTIVE = 6
@@ -520,7 +520,8 @@ def _date_okay(date):
     return day <= [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
 
 
-DRAFT_CHANGES = {"type": "object", "additionalProperties": False, "properties": {
+DRAFT_CHANGES = {"type": "object", "additionalProperties": False,
+                 "description": "Only the fields to change. Leave a field out to keep the source's value.", "properties": {
     "title": {"type": ["string", "null"], "maxLength": 500},
     "creators": {"type": "array", "maxItems": 40, "items": {"type": "string", "maxLength": 160}},
     "publicationDate": {"type": ["string", "null"], "maxLength": 10},
@@ -795,14 +796,16 @@ class Client:
 
 def repository_tools(key, name, id_help, search_by="by public keywords"):
     ident = {"type": "string", "minLength": 1, "maxLength": 320, "description": id_help}
-    fmt = {"type": "string", "enum": ["json", "apa", "bibtex", "ris"], "default": "json"}
+    fmt = {"type": "string", "enum": ["json", "apa", "bibtex", "ris"], "default": "json",
+           "description": "json for separate fields, or an APA-style, BibTeX or RIS citation."}
     refresh = REFRESH_OPTION
     tools = [
         make_tool(key + "_search", "Search " + name,
                   "Find published " + name + " records " + search_by + ". Returns citation metadata and links. Keep the same limit for successive pages.", {
                       "query": {"type": "string", "description": "Public keywords only. Never send private text, secrets or URLs.", "minLength": 1, "maxLength": 160},
-                      "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
-                      "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1}}, ["query"]),
+                      "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5, "description": "Results per page."},
+                      "page": {"type": "integer", "minimum": 1, "maximum": 25, "default": 1,
+                               "description": "Page number. Keep the same words and limit."}}, ["query"]),
         make_tool(key + "_record", "Read a " + name + " record",
                   "Read one published record. " + id_help + " Cite only returned metadata. No file downloads.",
                   {"id": ident, "refresh": refresh}, ["id"]),
@@ -899,7 +902,8 @@ def repository_options(provider):
             return dict(draft(value, name), lookup=lookup)
         raise FinderError("invalid")
 
-    return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name, "version": VERSION},
+    return {"serverInfo": {"name": key.replace("_", "-") + "-finder", "title": "Finder for " + name,
+                           "version": provider.get("version", VERSION)},
             "tools": repository_tools(key, name, id_help(provider), provider.get("searchBy", "by public keywords")),
             "invoke": invoke, "errorMessage": error_handler(provider["idHelp"], name, **provider.get("idHelpValues", {}))}
 
@@ -930,12 +934,17 @@ def query_words(query, slashes=True):
     return " ".join(found)
 
 
-def datacite_provider(client, prefix, pattern, canonical, title_only=False, **provider):
-    """https://support.datacite.org/docs/api-queries"""
+def datacite_provider(client, prefix, pattern, canonical, title_only=False, page=None, **provider):
+    """https://support.datacite.org/docs/api-queries
+
+    page matches the address of a record's own web page. Its groups, joined by dots, follow the DOI prefix."""
     def normalize(rid):
         if not isinstance(rid, str) or length(rid) > 320:
             raise FinderError("invalid")
         doi = re.sub(r"^(?:doi:[" + WS + r"]*|https?://(?:dx\.)?doi\.org/)", "", trim(rid), count=1, flags=I)
+        shown = page and re.fullmatch(page, doi, I)
+        if shown:
+            doi = prefix + "/" + ".".join(part for part in shown.groups() if part)
         if not re.fullmatch(pattern, doi, I):
             raise FinderError("invalid")
         return canonical(doi)

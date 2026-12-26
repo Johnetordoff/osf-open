@@ -1,6 +1,6 @@
 ---
 name: finder-for-montana-state-scholarworks
-description: "Use for this workflow. Search Montana State ScholarWorks at Montana State University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Montana State ScholarWorks public records. Search Montana State ScholarWorks at Montana State University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Montana State ScholarWorks

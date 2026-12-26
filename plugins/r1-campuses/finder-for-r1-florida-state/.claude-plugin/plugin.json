@@ -1,14 +1,18 @@
 {
   "name": "finder-for-r1-florida-state",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find DataCite records linked to Florida State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
   "author": {
     "name": "John Tordoff"
   },
-  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/028",
-  "repository": "https://github.com/Johnetordoff/osf-open",
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/campus/028",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-campuses/finder-for-r1-florida-state",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "research",
     "DataCite",

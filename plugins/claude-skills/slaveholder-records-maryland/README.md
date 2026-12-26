@@ -1,4 +1,4 @@
-# Slaveholder Records for Maryland for Claude
+# Slaveholder Records for Maryland
 
 Search Maryland slave schedules, manumissions and freedom certificates, and read each person's role with care. Works through Claude's own web search.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install slaveholder-records-maryland@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,16 @@ Claude searches the archives' own sites, opens each record, and reports the pers
 ## Limits
 
 These collections are partial and spellings vary. No match never proves that a person or family held nobody in slavery, and a shared surname proves nothing about living people.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

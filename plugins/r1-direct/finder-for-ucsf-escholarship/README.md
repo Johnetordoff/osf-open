@@ -2,20 +2,53 @@
 
 Search eScholarship, UC San Francisco (UC San Francisco) and check one exact public record. Asks the source directly.
 
+## Install
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-ucsf-escholarship@osf-open-plugins
+```
+
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
+
+## Try it
+
 > Use Finder for UCSF eScholarship to search for “social determinants of health, nursing students”. Check one result by its ID and cite the source.
+
+> Check 9g6346d8 in UCSF eScholarship and cite it.
+
+> List five UCSF eScholarship records for “social determinants of health, nursing students”, then the next five.
+
+## Tools
 
 | Tool | What it does |
 | --- | --- |
-| `ucsf_escholarship_search` | Search looks only at an item's own keywords. Separate several with commas. Up to 10 results a page. |
-| `ucsf_escholarship_record` | Reads one exact record by its ID and confirms that it belongs here. |
+| `ucsf_escholarship_search` | Search looks only at an item's own keywords. Separate several with commas. Up to 10 results a page |
+| `ucsf_escholarship_record` | Reads one record by its exact ID and confirms that it belongs here |
 
-**Checked on 24 December 2026:** search, exact lookup and page 2 worked, and a person confirmed one record's title on its public page. [See the check](https://github.com/Johnetordoff/osf-open/blob/main/r1-recovery/incidents/108-uc-san-francisco.md).
+## Limits
 
 eScholarship stores no keywords for some items. This search cannot find those, so look them up by their address.
 
-It runs on your computer with Python 3.12 or later and needs no account or key. Your keywords and record IDs go straight to eScholarship itself. If the source refuses, the tool stops asking for at least an hour. To keep that pause after a restart, it saves host names and times in a small file in your cache folder, and no searches.
+Checked on 24 December 2026: search, exact lookup and page 2 worked, and a person confirmed one record's title on its public page. [See the check](https://github.com/Johnetordoff/osf-open/blob/main/r1-recovery/incidents/108-uc-san-francisco.md).
 
-[Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE). The university does not run or endorse this plugin.
+The university does not run or endorse this plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+
+## Privacy
+
+Your search words and record IDs go straight to eScholarship itself. If the source refuses, the plugin stops asking for at least an hour. To keep that pause after a restart, it saves host names and times in a small file in your cache folder, and no searches. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

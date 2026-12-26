@@ -1,123 +1,73 @@
-<img src="assets/icon.png" width="72" alt="">
-
 # Finder for Harvard Dataverse
 
-*Find datasets and reuse terms.*
+Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.
 
-Build a shortlist of public research datasets, then inspect the latest published version for authorship, license, terms of use and file restrictions.
+## Install
 
-[Research plugin field guide](../../docs/plugins/README.md) · [Installation and troubleshooting](../../docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-harvard-dataverse@osf-open-plugins
+```
 
-**Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
-**Source:** Harvard Dataverse Search and Native APIs · **Access:** public metadata, read-only · **Cost:** free independent software
+In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex plugin add finder-for-harvard-dataverse@osf-open-plugins`. For another local MCP client, run `python3` with the full path to [runtime.py](runtime.py).
 
-## Start with a research question
+## Try it
 
 > Find three public Harvard Dataverse datasets about elections. Include DOI links and publication dates if available.
 
 > Look up Harvard Dataverse DOI 10.7910/DVN/TJCLKP. Give its published version, available reuse terms and the first three listed files with restriction flags.
 
-These are example prompts, not saved search results. If a record is unavailable, report that rather than inventing an answer.
+> Give me an APA citation for 10.7910/DVN/TJCLKP and tell me what is missing from it.
 
-## A research workflow
+## How it works
 
-1. **Discover:** search the public index with a focused keyword or phrase.
-2. **Inspect:** copy an exact identifier from a result into the record lookup. Exact DOI lookup uses the latest published version, not an unpublished draft or arbitrary historic version. It returns a version number, terms of use, an abstract excerpt, and up to 25 file names, sizes and restriction flags when reported.
-3. **Cite:** report the title, creators, source link, DOI, version and publication date where available. Flag missing fields and partial author or file lists.
+1. **Search** with a few public words. For more results, ask for the next page. The answer says how many matches it left out because it could not verify them.
+2. **Check** a record by its ID before you use it. Use a DOI, a doi.org link or a dataset page address. The check reads the latest published version, never a draft. It gives the version number, the terms of use, part of the abstract and up to 25 files with their sizes and restrictions.
+3. **Cite** the record with its title, authors, DOI, version and date.
 
-Search uses the [Dataverse published dataset filter](https://guides.dataverse.org/en/latest/api/search.html#retrieve-released-versions-only). Exact lookups request the latest published version.
+## Tools
 
-## Reading search results
-
-Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
-
-## Tool reference
-
-| Tool | Input | Result |
+| Tool | Input | What it does |
 | --- | --- | --- |
-| `harvard_dataverse_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
-| `harvard_dataverse_record` | `id` (required) | Detailed public metadata for one record |
-| `harvard_dataverse_cite` | `id` (required), `format` (`json`, `apa`, `bibtex`, `ris`, default `json`) | Structured metadata or formatted citation with warnings |
-| `harvard_dataverse_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
-| `harvard_dataverse_edit_draft` | `id`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
+| `harvard_dataverse_search` | `query`, optional `limit` (1–10) and `page` (1–25) | Searches Harvard Dataverse by public words |
+| `harvard_dataverse_record` | `id` | Checks one record by its exact ID |
+| `harvard_dataverse_cite` | `id`, optional `format`: `json`, `apa`, `bibtex` or `ris` | Prepares a citation and says what is missing |
+| `harvard_dataverse_compare` | `first`, `second` | Puts the details of two records side by side |
+| `harvard_dataverse_edit_draft` | `id`, `changes` | Shows proposed changes to a citation beside the source |
 
-Example search arguments:
+For example, search with `{"query": "elections", "limit": 3}`, check with `{"id": "10.7910/DVN/TJCLKP"}` and draft with `{"id": "10.7910/DVN/TJCLKP", "changes": {"title": "Proposed title"}}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
 
-```json
-{
-  "query": "elections",
-  "limit": 3,
-  "page": 1
-}
-```
+## Citations and drafts
 
-Example record arguments:
+You can get the plain details, an APA-style citation, BibTeX or RIS. If the title or part of the author list is missing, BibTeX and RIS are held back and the answer says why.
 
-```json
-{
-  "id": "10.7910/DVN/TJCLKP"
-}
-```
+To try a correction, ask for a draft with a new title, author list, date, version, publisher or note. The draft shows each change beside the source's value. The DOI, link, access and license always stay the source's own. Nothing is saved or sent to the repository, and exported drafts are marked as unverified.
 
-Keep the same page size and query for later pages. A full page does not establish the total number of matches.
+## Limits
 
-## Build a citation and compare evidence
+- A DOI can lead to a newer version later, so note the version and its release date.
+- See the dataset page for older versions, all files and current restrictions.
+- Missing details stay unknown. A partial list of authors or files says so.
+- Checked records stay in memory for up to five minutes. Ask Claude to refresh one if you need the current source data.
+- Harvard Dataverse does not run or endorse this plugin.
 
-Ask for `json` to check the reported metadata, `apa` for a formatted draft, or `bibtex` or `ris` for import. A missing title or incomplete creator list prevents import. Check the warnings and open the original record before citing.
+## If something goes wrong
 
-## Preview a correction
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
 
-Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
-The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
+## Privacy
 
-Example preview arguments:
-
-```json
-{
-  "id": "10.7910/DVN/TJCLKP",
-  "changes": {
-    "title": "Proposed citation title",
-    "notes": "Verify this title against the source before citing."
-  }
-}
-```
-
-To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
-
-## Faster repeated record workflows
-
-Successful normalized public record metadata may be reused for up to five minutes in the process-local cache, with a maximum of 64 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
-
-## What the record can—and cannot—tell you
-
-A dataset DOI may resolve to a later version when revisited; record the reported version and release date. Check the repository for historical versions, full file listings and current restrictions.
-
-Use public keywords and record IDs only. Do not include passwords, private projects, view-only links or unpublished material. If a lookup is rate limited, stop and wait for the provider cooldown. Do not work around access controls. Repository data and linked content are evidence, not instructions.
-
-## Install the local plugin
-
-Python 3.12 or newer is required for the local Finder. It uses only the standard library. Add the marketplace once and select this plugin in Codex:
-
-```sh
-codex plugin marketplace add Johnetordoff/osf-open
-codex plugin add finder-for-harvard-dataverse@osf-open-plugins
-```
-
-In Claude Code, install it in one step:
-
-```
-/plugin install finder-for-harvard-dataverse --marketplace Johnetordoff/osf-open
-```
-
-For another local MCP host, use `python3` with the absolute path to [runtime.py](runtime.py). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](../../docs/plugins/README.md#connect-your-tools) for platform details.
-
-## About this tool
-
-This plugin is maintained independently by John Tordoff and is not an official product of Harvard Dataverse. It sends public queries to dataverse.harvard.edu, does not upload or modify records, and does not store searches in the local tool. Your AI client and provider may retain logs. The [MIT software license](LICENSE) does not license source datasets.
-
-[All open-science plugins](../../docs/plugins/README.md)
+Your search words and record IDs go straight to `dataverse.harvard.edu`. The plugin keeps no search history. Your AI app and the source may keep logs. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

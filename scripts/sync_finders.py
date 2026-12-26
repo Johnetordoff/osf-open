@@ -25,10 +25,15 @@ SKILL_SCRIPTS = (
     ("finder-for-retractions/skills/check-notices/scripts", ("check.py",), (
         "methodical-paper-review/skills/review-published-paper/scripts",)),
 )
+# The batch report of Study Ledger Review and the OSF client that it uses.
+REPORT = ("review/review.py", "review/screening.py", "review/records.py", "review/report.py", "osf_api.py")
 
 
 def copies():
     """Yield every shared file with one place that ships an identical copy."""
+    for edition in ("claude-code", "codex"):
+        for name in REPORT:
+            yield ROOT / "study-ledger" / name, ROOT / f"plugins/study-ledger-review-{edition}/review" / name.split("/")[-1]
     shipped = {**{p: CORE for p in EVIDENCE_FINDERS}, **SOURCE_MODULES}
     for provider, names in shipped.items():
         for name in names:

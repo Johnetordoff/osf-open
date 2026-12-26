@@ -20,7 +20,6 @@ Provide the DOIs for the publications you want to compare.
 
 Use public data only. These tools require local Python 3.10 or later. Selected search terms and public identifiers may be sent to data providers. Review the sources before drawing conclusions.
 
-
 [Help desk](https://openscholarshipframework.org/help/) · [About](https://openscholarshipframework.org/about/)
 
 The Open Scholarship Framework is a privately funded initiative from John Edward Tordoff, a former lead contributor to the Open Science Framework.
@@ -44,7 +43,6 @@ We are independent of the Center for Open Science (COS). COS does not operate or
 - قبل دمج النتائج، حدّد المقالات التي تحمل رقم تسجيل التجربة نفسه.
 
 استخدم البيانات العامة فقط. تتطلّب هذه الأدوات تثبيت Python 3.10 أو إصدار أحدث على جهازك. قد تُرسَل كلمات البحث والمعرّفات العامة التي تختارها إلى مزوّدي البيانات. راجع المصادر قبل استخلاص النتائج.
-
 
 [الدعم](https://openscholarshipframework.org/help/) · [عن المبادرة](https://openscholarshipframework.org/about/)
 
@@ -70,7 +68,6 @@ Open Scholarship Framework مبادرة بتمويل خاص أطلقها John Ed
 
 仅使用公开数据。请在本地安装 Python 3.10 或更高版本。所选检索词和公开标识符可能会发送给数据提供方。得出结论前请核查原始来源。
 
-
 [帮助中心](https://openscholarshipframework.org/help/) · [关于本计划](https://openscholarshipframework.org/about/)
 
 Open Scholarship Framework 是一项由私人出资的计划，由曾是 Open Science Framework 主要贡献者之一的 John Edward Tordoff 发起。
@@ -94,7 +91,6 @@ Indiquez les DOI des publications à comparer.
 - Repère les articles qui partagent un numéro d’essai avant que je regroupe les résultats.
 
 Utilisez uniquement des données publiques. Ces outils nécessitent Python 3.10 ou une version ultérieure installée localement. Les termes de recherche et les identifiants publics sélectionnés peuvent être transmis aux fournisseurs de données. Vérifiez les sources avant de tirer des conclusions.
-
 
 [Assistance](https://openscholarshipframework.org/help/) · [À propos](https://openscholarshipframework.org/about/)
 
@@ -120,7 +116,6 @@ Nous sommes indépendants du Center for Open Science (COS). Le COS ne dirige pas
 
 Используйте только общедоступные данные. Для работы нужен установленный на устройстве Python версии 3.10 или новее. Поисковые слова и выбранные открытые идентификаторы могут передаваться поставщикам данных. Проверяйте источники, прежде чем делать выводы.
 
-
 [Поддержка](https://openscholarshipframework.org/help/) · [Об инициативе](https://openscholarshipframework.org/about/)
 
 Open Scholarship Framework — инициатива с частным финансированием. Её основал Джон Эдвард Тордофф (John Edward Tordoff), ранее входивший в число ведущих участников разработки Open Science Framework.
@@ -144,7 +139,6 @@ Indica los DOI de las publicaciones que quieras comparar.
 - Antes de combinar los resultados, señala los artículos que comparten un número de ensayo.
 
 Utiliza solo datos públicos. Estas herramientas requieren una instalación local de Python 3.10 o posterior. Los términos de búsqueda y los identificadores públicos seleccionados pueden enviarse a los proveedores de datos. Verifica las fuentes antes de sacar conclusiones.
-
 
 [Ayuda](https://openscholarshipframework.org/help/) · [Acerca de la iniciativa](https://openscholarshipframework.org/about/)
 

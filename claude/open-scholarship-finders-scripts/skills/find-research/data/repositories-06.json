@@ -1,4 +1,13 @@
 [
+["opendoar____::668560ec159ebc2ef751b5ca819d520b","Repository of the Ube Frontier University","Ube Frontier University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["opendoar____::587524833eaf98eb779a387e33768c6a","Repository of the University Department of Health Studies, University of Split","University of Split","HR","https://repo.ozs.unist.hr","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["opendoar____::31b91e3a8737fd8dd3d4b0c8c679049b","Repository of the University of Dubrovnik","University of Dubrovnik","HR","https://repozitorij.unidu.hr","Repository of University of Dubrovnik","OpenAIRE ROR","University likely","OpenAIRE",""],
+["fairsharing_::5ad742cd15633b26fdce1b80f7b39f7c","Repository of the University of Life Sciences in Lublin, Poland","University of Life Sciences","PL","https://repozytorium.up.lublin.pl/en","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["opendoar____::2a3d6d6cc4b5e77238c1fc1bb6cdd681","Repository of the University of Ljubljana","University of Ljubljana","SI","https://repozitorij.uni-lj.si","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S4377196268","Repository of the University of Ljubljana (University of Ljubljana)","University of Ljubljana","SI","","","OpenAlex ROR","University likely","OpenAlex",""],
+["opendoar____::5103c3584b063c431bd1268e9b5e76fb","Repository of the University of Nagasaki","University of Nagasaki","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["opendoar____::148d411aeffed8a6f6ad4ecd77d1f904","Repository of the University of Namur","University of Namur","BE","https://researchportal.unamur.be","","OpenAIRE ROR","University likely","OpenAIRE",""],
+["S4377196486","Repository of the University of Primorsk (University of Primorska)","University of Primorska","SI","","","OpenAlex ROR","University likely","OpenAlex",""],
 ["opendoar____::f04cd7399b2b0128970efb6d20b5c551","Repository of the University of Rijeka","University of Rijeka","HR","https://www.unirepository.svkri.uniri.hr","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::ea9f6bbe0b86ae4c80610e31aacb8358","Repository of the University of Rijeka Academy of Applied Arts","University of Rijeka, Academy of Applied Arts","HR","https://repository.apuri.uniri.hr","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::77143919d1234297079f075357988f3b","Repository of the University of Rijeka Library - SVKRI Repository","University of Rijeka","HR","https://repository.svkri.uniri.hr/en","Repository of the University of Rijeka Library","OpenAIRE ROR","University likely","OpenAIRE",""],
@@ -1161,14 +1170,5 @@
 ["S7407064128","Teikyo University of Science Academic Repository","Teikyo University of Science","JP","https://tust.repo.nii.ac.jp","","OpenAlex ROR","University likely","OpenAlex",""],
 ["opendoar____::4625d8e31dad7d1c4c83399a6eb62f0c","Teikyo University of Science Academic Repository","Teikyo University of Science","JP","https://tust.repo.nii.ac.jp","","OpenAIRE ROR","University likely","OpenAIRE",""],
 ["opendoar____::d5e39323dd0a7b8534af8a5043a05da2","Teikyo University Research and Education Repository","Teikyo University","JP","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S7407053029","Teknisk Kulturarv","Technical University of Denmark","DK","https://tekniskkulturarv.dk","","OpenAlex ROR","University likely","OpenAlex",""],
-["S7407052862","Telkom University","Telkom University","ID","https://dataverse.telkomuniversity.ac.id","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::e41990b122b864f164d2ab96e8322690","Telkom university Open Library","Telkom University","ID","https://openlibrary.telkomuniversity.ac.id","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["fairsharing_::b43a6403c17870707ca3c44984a2da22","TeloBase","Central European Institute of Technology – Masaryk University","CZ","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["fairsharing_::b3bbccd6c008e727785cb81b1aa08ac5","Telomerase Database","Arizona State University","US","","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["fairsharing_::7aa7b77461bd44a3f9da9984da1346fb","TemplateFlow","Stanford University | UNIVERSITAET BERN","","https://templateflow.org","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::4f1f29888cabf5d45f866fe457737a23","Temple University Libraries: Digital Collections","Temple University","US","https://digital.library.temple.edu","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["opendoar____::6d9c547cf146054a5a720606a7694467","Temple University Theses and Dissertations","Temple University","US","https://scholarshare.temple.edu/handle/20.500.12613/11","","OpenAIRE ROR","University likely","OpenAIRE",""],
-["S4306400042","TEMPUS Revista en Historia General (Universidad de Antioquia)","Universidad de Antioquia","CO","","","OpenAlex ROR","University likely","OpenAlex",""],
-["opendoar____::f471223d1a1614b58a7dc45c9d01df19","Tennessee Historical and Regional Collections","University Of Tennessee System","US","","","OpenAIRE ROR","University likely","OpenAIRE",""]
+["S7407053029","Teknisk Kulturarv","Technical University of Denmark","DK","https://tekniskkulturarv.dk","","OpenAlex ROR","University likely","OpenAlex",""]
 ]

@@ -18,7 +18,6 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-import zlib
 from pathlib import Path
 
 WS = "\t\n\x0b\x0c\r \xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
@@ -911,14 +910,8 @@ def fold(s):
 # --- Tools ---------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 META = json.loads((HERE / "plugin.json").read_text(encoding="utf-8"))
-_PLAIN = HERE / "data/sources.json"
-if _PLAIN.is_file():  # Claude's plugin directory holds packages with compressed files for review.
-    ROWS = json.loads(_PLAIN.read_text(encoding="utf-8"))
-else:
-    _INFLATE = zlib.decompressobj(16 + zlib.MAX_WBITS)
-    ROWS = json.loads(_INFLATE.decompress((HERE / "data/sources.json.gz").read_bytes(), 24 * 1024 * 1024))
-    if _INFLATE.unconsumed_tail:
-        raise ValueError("Repository index exceeds its size limit")
+# Plain files in parts: Claude's plugin directory holds a package with compressed or large files for review.
+ROWS = [row for part in sorted((HERE / "data").glob("*.json")) for row in json.loads(part.read_text(encoding="utf-8"))]
 SOURCES = {r["id"]: r for r in ROWS}
 DIRECTORY = META["name"] == "finder-for-university-repositories"
 if not ROWS or len(SOURCES) != len(ROWS) or (not DIRECTORY and (len(ROWS) != 1 or ROWS[0].get("slug") != META["name"])):
@@ -929,7 +922,7 @@ DIRECTORY_QUERY = {"type": "string", "minLength": 1, "maxLength": 300,
                    "description": "Public repository or institution name, bare hostname, source ID or local Finder name. "
                                   "Omit schemes, paths and private information."}
 HOSTNAME = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", I)
-LIMIT = {"type": "integer", "minimum": 1, "maximum": 3, "default": 3}
+LIMIT = {"type": "integer", "minimum": 1, "maximum": 3, "default": 3, "description": "Number of results."}
 SCOPE = {"source": {"type": "string", "minLength": 1, "maxLength": 200,
                     "description": "Exact source ID returned by find_repositories."}} if DIRECTORY else {}
 # Explicit Google-only mode for individual profiles; preserve canonical MCP names elsewhere.
@@ -952,15 +945,18 @@ def tool(name, title, description, properties, required, remote=True):
 TOOLS = ([tool("find_repositories", "Find a repository",
                "Look up a repository by university, name, hostname, source ID or local Finder name in the offline directory. "
                "Check institution, country and coverage before choosing.",
-               {"query": DIRECTORY_QUERY, "country": {"type": "string", "pattern": "^[a-zA-Z]{2}$"},
-                "page": {"type": "integer", "minimum": 1, "maximum": 5000, "default": 1}}, ["query"], False)]
+               {"query": DIRECTORY_QUERY,
+                "country": {"type": "string", "pattern": "^[a-zA-Z]{2}$", "description": "Two-letter country code, such as US."},
+                "page": {"type": "integer", "minimum": 1, "maximum": 5000, "default": 1,
+                         "description": "Page number. Each page lists up to ten repositories."}}, ["query"], False)]
          if DIRECTORY else []) + [
     tool(PREFIX + "_search", "Search a repository",
          "Find up to three research citations for this repository. Index coverage is partial. Public terms only.",
          dict(SCOPE, query=QUERY, limit=LIMIT), [*SCOPE, "query"]),
     tool(PREFIX + "_record", "Check a repository record",
          "Check one exact ID from a search against the same repository. Cite the returned record link.",
-         dict(SCOPE, id={"type": "string", "minLength": 1, "maxLength": 240}), [*SCOPE, "id"]),
+         dict(SCOPE, id={"type": "string", "minLength": 1, "maxLength": 240,
+                         "description": "The exact record ID that a search returned."}), [*SCOPE, "id"]),
 ]
 FAILURE = {
     "invalid": "Check the tool schema and source ID. Supply public keywords or the exact returned record ID.",

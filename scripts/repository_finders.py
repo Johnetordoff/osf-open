@@ -49,9 +49,8 @@ def catalog_entries(claude=False):
     claude_path = "./plugins/study-ledger-review-claude-code"
     meta = _metadata(name, path, claude_path)
     if claude:
-        yield dict(name=name, description="Compare study outcomes, sample sizes and analysis plans. "
-                   "Check dataset citations and export a single review or a batch.",
-                   version=meta["version"], source=claude_path, displayName=_titles()[name])
+        yield dict(name=name, description=meta["description"], version=meta["version"], source=claude_path,
+                   displayName=_titles()[name])
     else:
         yield local_entry(name, path)
     yield from repository_entries(claude)

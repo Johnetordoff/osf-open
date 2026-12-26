@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-university-repositories",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find university repositories by institution or name and check public research citations within one selected source.",
   "author": {
     "name": "John Tordoff"
@@ -26,9 +26,14 @@
         "developerName": "John Tordoff",
         "category": "Scientific Research",
         "defaultPrompt": [
-          "Find Temple University’s TUScholarShare, search for climate, then verify and cite the first record."
+          "Find Temple University’s TUScholarShare, search for climate, then verify and cite the first record.",
+          "Which repositories does Yale University have? Say which of them you can search.",
+          "Find the repository at www.aiddata.org and tell me who runs it."
         ],
+        "websiteURL": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-university-repositories",
         "supportURL": "https://github.com/Johnetordoff/osf-open/issues",
+        "privacyPolicyURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
         "brandColor": "#244F45",
         "brandColorDark": "#8FD3BA",
         "logo": "./assets/icon.png",

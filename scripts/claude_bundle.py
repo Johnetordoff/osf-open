@@ -7,7 +7,6 @@ run this script and scripts/marketplace.py. The files in WRITTEN are edited in t
 This is the edition in the GitHub marketplace. Anthropic's directory takes no scripts from a personal account, so
 scripts/claude_directory_plugin.py builds a second edition for it, in plugins/open-scholarship-finders.
 """
-import gzip
 import json
 import re
 import runpy
@@ -44,7 +43,7 @@ FINDERS |= {name.replace("-", "_"): ROOT / f"plugins/claude/finder-for-{name}/ru
 FINDERS["agencies"] = ROOT / "addons/science-finders/finder.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 COLUMNS = ("id", "name", "institution", "country", "url", "aliases", "registries", "scope", "route", "slug")
-# The directory Finder reads one compressed file. The plugin holds plain text in parts instead.
+# The directory Finder reads its parts as objects. The plugin holds shorter rows.
 LOADER = re.compile(r"META = json\.loads\(.*?(?=SOURCES = \{r\[)", re.S)
 PARTS = '''META = %s
 ROWS = [dict(zip(%s, row)) for part in sorted((HERE.parents[1] / "data").glob("repositories-*.json"))
@@ -52,17 +51,6 @@ ROWS = [dict(zip(%s, row)) for part in sorted((HERE.parents[1] / "data").glob("r
 for row in ROWS:
     row["registries"] = row["registries"].split()
 '''
-
-
-# The single skills suggest Study Ledger, an app of its own. This plugin gives its results in the conversation.
-WORDING = (("Offer a copyable summary for Study Ledger.", "Offer a summary that the user can copy."),
-           ("Optionally provide a short note to copy into Study Ledger.", "Offer a short note that the user can copy."),
-           ("A user may copy the report into Study Ledger.", "The user may copy the report."),
-           ("It is suitable for manual transfer to Study Ledger; no live Study Ledger integration or write is present.",
-            "Nothing is sent anywhere."),
-           (" Transfer selected public evidence manually to Study Ledger if desired.", ""),
-           (" This optional Finder does not automatically connect to Study Ledger.", ""),
-           ("| Carry findings into Study Ledger |", "| Keep the findings |"))
 
 
 def load():
@@ -83,15 +71,14 @@ def singles():
     folders = [*(ROOT / "plugins/r1-repositories").glob("*/data"), *(ROOT / "plugins/claude").glob("*/data")]
     found = {}
     for folder in sorted(folders):
-        plain = folder / "sources.json"
-        text = plain.read_bytes() if plain.is_file() else gzip.decompress((folder / "sources.json.gz").read_bytes())
-        found[folder.parent.name], = json.loads(text)
+        found[folder.parent.name], = json.loads((folder / "sources.json").read_text(encoding="utf-8"))
     return found
 
 
 def repositories():
     """Every directory row, with the reviewed names of the repositories that have their own plugin."""
-    rows = {r["id"]: r for r in json.loads(gzip.decompress((DIRECTORY / "data/sources.json.gz").read_bytes()))}
+    parts = sorted((DIRECTORY / "data").glob("*.json"))
+    rows = {r["id"]: r for part in parts for r in json.loads(part.read_text(encoding="utf-8"))}
     reviewed = {r["id"]: r for r in singles().values()}
     # LibraData is listed with its own server and with DataCite. Its plugin uses DataCite.
     rows = {k: r for k, r in rows.items() if r["route"] != "Dataverse"}
@@ -142,7 +129,7 @@ def directory_finder():
     meta = dict(name=meta["name"], version=meta["version"], extensions={"com.openai": {"interface": {
         "displayName": meta["extensions"]["com.openai"]["interface"]["displayName"]}}})
     source, changed = LOADER.subn(lambda _: PARTS % (meta, COLUMNS), (DIRECTORY / "runtime.py").read_text(encoding="utf-8"))
-    for before in ('"maximum": 3, "default": 3}', "1 <= limit <= 3 "):
+    for before in ('"maximum": 3, "default": 3,', "1 <= limit <= 3 "):
         changed += source.count(before)
         source = source.replace(before, before.replace("maximum\": 3", "maximum\": 10").replace("<= 3", "<= 10"))
     # LibraData is searched through DataCite here, so nothing asks its own server.
@@ -170,10 +157,6 @@ def skill(item):
             else:  # The version is the single plugin's.
                 text = re.sub(r"Beta [0-9.]+ · | · Beta [0-9.]+| · [0-9]+\.[0-9]+\.[0-9]+(?=\n)", "", text)
                 text = text.replace(f"the {old} directory", f"the {new} directory")
-            for before, after in WORDING:
-                text = text.replace(before, after)
-            if name.endswith("six-languages.md"):
-                text = "".join(line for line in text.splitlines(True) if "Study Ledger" not in line)
             for before, after in item.get("replace", ()):
                 if name == "SKILL.md" and text.count(before) != 1:
                     raise SystemExit(f"{item['from']} no longer says: {before}")
@@ -233,12 +216,7 @@ def generate():
     version = json.loads((ROOT / "study-ledger/plugin.json").read_text(encoding="utf-8"))["version"]
     files[OSF + "scripts/plugin.json"] = encode({"name": "study-ledger", "version": version})
     batch = ROOT / "plugins/study-ledger-review-claude-code"
-    files |= {f"{OSF}scripts/{path.relative_to(batch).as_posix()}": path.read_bytes()
-              for path in (batch / "cases.json", batch / "chatgpt/osf.mjs", *sorted((batch / "review").glob("*.mjs")))}
-    files[OSF + "scripts/chatgpt/osf.mjs"] = changed(
-        "plugins/study-ledger-review-claude-code/chatgpt/osf.mjs",
-        ('    data.review_url = "https://study-ledger-research.pages.dev/review";\n', ""),
-        ("compare the full manuscript locally in Study Ledger Review", "compare the full manuscript in this conversation"))
+    files |= {f"{OSF}scripts/{path.name}": path.read_bytes() for path in (batch / "cases.json", *(batch / "review").glob("*.py"))}
     for item in config["skills"]:
         files.update(skill(item))
     for name in WRITTEN:

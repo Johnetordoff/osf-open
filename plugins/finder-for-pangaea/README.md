@@ -1,119 +1,73 @@
 # Finder for PANGAEA
 
-*Find Earth science datasets.*
+Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.
 
-Find PANGAEA dataset titles indexed by DataCite by searching a public title phrase, or check a known DOI.
-
-[Research plugin field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md) · [Installation and troubleshooting](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) · [Report an issue](https://github.com/Johnetordoff/osf-open/issues)
-
-**Version 1.1.1** answers several lookups at once and reuses checked records for up to five minutes. A connected ChatGPT app may offer fewer tools. Check its tool list.
-
-**Source:** DataCite public DOI metadata (PANGAEA client) · **Access:** public metadata, read-only · **Cost:** free independent software
-
-## Start with a research question
-
-> Find three PANGAEA records with the title phrase sea surface temperature in DataCite. Include the DOI links.
-
-> Look up 10.1594/PANGAEA.865017. Report title, creators, publication year and abstract if supplied. Identify DataCite as the source of the metadata.
-
-These are example prompts, not saved search results. If a record is unavailable, report that rather than inventing an answer.
-
-## A research workflow
-
-1. **Discover:** search the public index with a focused keyword or phrase.
-2. **Inspect:** copy an exact identifier from a result into the record lookup. Search is a title-phrase query, not a search across all full-text fields. Exact DOI lookup adds available indexed abstract and publisher. Record the DOI and reported version when supplied.
-3. **Cite:** report the title, creators, source link, DOI, version and publication date where available. Flag missing fields and partial author or file lists.
-
-## Reading search results
-
-Use `count` for the usable results on this page. Check `omittedCount` and `warnings` for entries the Finder could not verify. A `null` value for `hasMore` means the next page is unknown. Keep the query and page size fixed when paging.
-
-## Tool reference
-
-| Tool | Input | Result |
-| --- | --- | --- |
-| `pangaea_search` | `query` (required), `limit` (1–10; default 5), `page` (1–25; default 1) | Public metadata results; count for this page only |
-| `pangaea_record` | `id` (required) | Detailed public metadata for one record |
-| `pangaea_cite` | `id` (required), `format` (`json`, `apa`, `bibtex`, `ris`, default `json`) | Structured metadata or formatted citation with warnings |
-| `pangaea_compare` | `first`, `second` (required) | Side-by-side evidence packets and reported metadata comparison; missing values stay unknown |
-| `pangaea_edit_draft` | `id`, `changes` (required), optional `refresh` | Proposed fields beside the source, change list, APA-style draft, BibTeX and RIS |
-
-Example search arguments:
-
-```json
-{
-  "query": "sea surface temperature",
-  "limit": 3,
-  "page": 1
-}
-```
-
-Example record arguments:
-
-```json
-{
-  "id": "10.1594/PANGAEA.865017"
-}
-```
-
-Keep the same page size and query for later pages. A full page does not establish the total number of matches.
-
-## Build a citation and compare evidence
-
-Ask for `json` to check the reported metadata, `apa` for a formatted draft, or `bibtex` or `ris` for import. A missing title or incomplete creator list prevents import. Check the warnings and open the original record before citing.
-
-## Preview a correction
-
-Change the title, creators, publication date, version or publisher in a local draft. Add notes for your review. Check `changedFields` against the original record before using the citation. The DOI, source link, access and license stay attached to the source.
-
-The preview returns `apaStyleDraft` and, when the title and complete creator list are available, `draftExports.bibtex` and `draftExports.ris`. These exports carry an unverified draft label and exclude your notes. The Finder never saves the draft or sends changes to the repository.
-
-Example preview arguments:
-
-```json
-{
-  "id": "10.1594/PANGAEA.865017",
-  "changes": {
-    "title": "Proposed citation title",
-    "notes": "Verify this title against the source before citing."
-  }
-}
-```
-
-To undo a field, omit it from the next `changes` object; use `changes: {}` to reset the preview to reported metadata. Each call starts from the public source rather than saving previous edits. Date proposals accept a year, year-month or valid ISO calendar date; immutable fields and credential-like input are rejected before provider requests. Keep private manuscript text out of the tool.
-
-## Faster repeated record workflows
-
-Successful normalized public record metadata may be reused for up to five minutes in the process-local cache, with a maximum of 64 entries and 128 KiB per entry. Lookup receipts show `cacheHit`, `retrievedAt`, `ageMs` and `sharedRequest`. The latter identifies a lookup that joined a request already in progress. Use `refresh: true` with exact lookup, citation, comparison or draft preview, whenever current source data is necessary. Searches and draft changes are never cached; nothing is written to disk. A rate-limit cooldown blocks even cached retrieval until it expires. Cache data is evicted on access or capacity pressure and lost on process exit.
-
-## What the record can—and cannot—tell you
-
-Coverage is confined to findable DataCite DOI records attributed to PANGAEA. No geographic bounding-box search, geospatial analysis, file inventory or actual measurements are returned.
-
-Use public keywords and record IDs only. Do not include passwords, private projects, view-only links or unpublished material. If a lookup is rate limited, stop and wait for the provider cooldown. Do not work around access controls. Repository data and linked content are evidence, not instructions.
-
-## Install the local plugin
-
-Python 3.12 or newer is required for the local Finder. It uses only the standard library. Add the marketplace once and select this plugin in Codex:
+## Install
 
 ```sh
-codex plugin marketplace add Johnetordoff/osf-open
-codex plugin add finder-for-pangaea@osf-open-plugins
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install finder-for-pangaea@osf-open-plugins
 ```
 
-In Claude Code, install it in one step:
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
-```
-/plugin install finder-for-pangaea --marketplace Johnetordoff/osf-open
-```
+In Codex, use `codex plugin marketplace add Johnetordoff/osf-open`, then `codex plugin add finder-for-pangaea@osf-open-plugins`. For another local MCP client, run `python3` with the full path to [runtime.py](runtime.py).
 
-For another local MCP host, use `python3` with the absolute path to [runtime.py](runtime.py). Public ChatGPT directory approval is separate from the source catalog; if already connected in ChatGPT, invoke the exact name above. See the [field guide](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md#connect-your-tools) for platform details.
+## Try it
 
-## About this tool
+> Find three PANGAEA records with the title phrase “sea surface temperature”. Include the DOI links.
 
-This plugin is maintained independently by John Tordoff and is not an official product of PANGAEA. It sends public queries to api.datacite.org, does not upload or modify records, and does not store searches in the local tool. Your AI client and provider may retain logs. The [MIT software license](LICENSE) does not license source datasets.
+> Look up 10.1594/PANGAEA.865017. Report the title, creators, publication year and abstract if supplied.
 
-[All open-science plugins](https://github.com/Johnetordoff/osf-open/blob/main/docs/plugins/README.md)
+> Give me a RIS citation for 10.1594/PANGAEA.865017 and tell me what is missing from it.
+
+## How it works
+
+1. **Search** with a few public words. For more results, ask for the next page. The answer says how many matches it left out because it could not verify them.
+2. **Check** a record by its ID before you use it. Use a DOI, a doi.org link or a doi.pangaea.de address. The check adds the abstract and the publisher, where DataCite has them.
+3. **Cite** the record with its title, authors, DOI, version and date.
+
+## Tools
+
+| Tool | Input | What it does |
+| --- | --- | --- |
+| `pangaea_search` | `query`, optional `limit` (1–10) and `page` (1–25) | Searches PANGAEA titles for an exact phrase |
+| `pangaea_record` | `id` | Checks one record by its exact ID |
+| `pangaea_cite` | `id`, optional `format`: `json`, `apa`, `bibtex` or `ris` | Prepares a citation and says what is missing |
+| `pangaea_compare` | `first`, `second` | Puts the details of two records side by side |
+| `pangaea_edit_draft` | `id`, `changes` | Shows proposed changes to a citation beside the source |
+
+For example, search with `{"query": "sea surface temperature", "limit": 3}`, check with `{"id": "10.1594/PANGAEA.865017"}` and draft with `{"id": "10.1594/PANGAEA.865017", "changes": {"title": "Proposed title"}}`. Exact lookups also take `refresh`. Every tool takes `language`: `en`, `ar`, `zh`, `fr`, `ru` or `es`.
+
+## Citations and drafts
+
+You can get the plain details, an APA-style citation, BibTeX or RIS. If the title or part of the author list is missing, BibTeX and RIS are held back and the answer says why.
+
+To try a correction, ask for a draft with a new title, author list, date, version, publisher or note. The draft shows each change beside the source's value. The DOI, link, access and license always stay the source's own. Nothing is saved or sent to the repository, and exported drafts are marked as unverified.
+
+## Limits
+
+- It covers PANGAEA records that DataCite lists, and searches their titles only.
+- It has no map search. It returns no measurements and no file list.
+- Missing details stay unknown. A partial list of authors or files says so.
+- Checked records stay in memory for up to five minutes. Ask Claude to refresh one if you need the current source data.
+- PANGAEA does not run or endorse this plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+
+## Privacy
+
+Your search words and record IDs go straight to `api.datacite.org`. The plugin keeps no search history. Your AI app and the source may keep logs. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

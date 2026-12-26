@@ -1,6 +1,7 @@
 {
   "name": "finder-for-cornell-ecommons",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Search public research records in eCommons, the Cornell University repository, through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

@@ -75,7 +75,7 @@ def make_configs(root):
     native_args = [validate_relative(a,root,"${PLUGIN_ROOT}") for a in args]
     university_runtime = root / "runtime.py"
     if (name != "finder-for-university-repositories" and
-            (root / "data/sources.json.gz").is_file() and
+            (root / "data/sources.json").is_file() and
             university_runtime.is_file() and
             "--antigravity-tool-aliases" in university_runtime.read_text(encoding="utf-8")):
         native_args.append("--antigravity-tool-aliases")

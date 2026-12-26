@@ -15,7 +15,7 @@ Compare selected DOI and GitHub records with a research availability statement. 
 
 ## Reading the results
 
-Use `python3 -I -B scripts/extract.py < passage.txt` to suggest DOI and GitHub candidates locally. It recognizes identifiers separated by spaces or common Chinese, Arabic and typographic punctuation in selected UTF-8 text. Check punctuation, registry, exact spelling and public status before sending selected identifiers. Use a separate role for data, code or supplement. Add a slot with just the role for each missing ID. Inspect checklist, counts_by_position and related_materials. A hasPart relationship is a lead only. Separate metadata existence, access labels and actual file availability. Check versions, dependencies and instructions manually. Never execute downloaded code or claim reproducibility.
+Use `python3 -I -B scripts/extract.py < passage.txt` to suggest DOI and GitHub candidates locally. It finds DOIs and GitHub addresses in selected UTF-8 text, including ones inside brackets, quotes or links. `other_links` counts web links it cannot read, such as a Zenodo record page. Open those yourself. Check punctuation, registry, exact spelling and public status before sending selected identifiers. Use a separate role for data, code or supplement. Add a slot with just the role for each missing ID. Inspect checklist, counts_by_position and related_materials. A hasPart relationship is a lead only. Separate metadata existence, access labels and actual file availability. Check versions, dependencies and instructions manually. Never execute downloaded code or claim reproducibility.
 
 ## Run locally
 

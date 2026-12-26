@@ -1,6 +1,6 @@
 ---
 name: finder-for-tamu-oaktrust
-description: "Use for this workflow. Search OAKTrust at Texas A&M University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about OAKTrust public records. Search OAKTrust at Texas A&M University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for OAKTrust

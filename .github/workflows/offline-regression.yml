@@ -27,6 +27,8 @@ jobs:
           git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # The requirements check compares each plugin's version with main.
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" main:refs/remotes/origin/main
       - name: Verify artifacts, routes, worker bundle and offline suites
         shell: bash
         run: |

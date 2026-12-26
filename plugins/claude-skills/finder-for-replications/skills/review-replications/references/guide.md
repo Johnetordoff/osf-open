@@ -12,7 +12,7 @@ Search up to eight Crossref title matches or inspect an exact DOI for replicatio
 
 ## Inputs and results
 
-Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication.
+Supply either a public topic or one Crossref doi. Optional original is a DOI for comparison. Search sends the topic with a replication term and excludes the original from results. In exact mode only the selected candidate DOI goes to Crossref. Check the reference match locally. A missing citation can reflect incomplete metadata. Check design, independence, study sample and outcomes manually. Never equate a title match with a successful replication. In biology, replication can mean a virus or DNA copying itself. `screen_as` marks those titles and lists them last.
 
 ## Local command
 
@@ -30,7 +30,7 @@ Use one UTF-8 JSON object up to 32 KiB. Topic values accept 3–75 characters an
 
 ## Privacy and help
 
-Only the described public fields go to the provider over HTTPS. Providers can observe network metadata. Keep result files private. Chat and file handling depend on your host. No built-in telemetry, credential storage or external writes. This optional Finder does not automatically connect to Study Ledger.
+Only the described public fields go to the provider over HTTPS. Providers can observe network metadata. Keep result files private. Chat and file handling depend on your host. No built-in telemetry, credential storage or external writes.
 
 [Provider documentation](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) · [Help desk](https://openscholarshipframework.org/help/)
 

@@ -1,4 +1,4 @@
-# Finder for Rockefeller University Digital Commons for Claude
+# Finder for Rockefeller University Digital Commons
 
 Find theses, articles and data in Rockefeller University's Digital Commons and check an exact record. Works through Claude's own web search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-rockefeller@osf-open-plugins
 ```
 
-It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It is a guide with no server. Claude uses its own web search and page reading, so keep those on. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Find Rockefeller theses on inflammation. Give the link and DOI for each.
 
 > Check 10.48496/2rj2-0r60 and cite it.
+
+> Which Rockefeller theses are about neuroscience? Give the year and link of each.
 
 ## How it works
 
@@ -24,6 +26,16 @@ Claude searches the source's own pages, opens each record and checks its ID and 
 ## Limits
 
 It covers the repository, not everything Rockefeller publishes. A record does not mean the full text is open.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude does not open the source | Keep web search on and ask again. Some sites refuse automated visits. Then open the link yourself. |
+| A record can't be confirmed | Give the exact ID or link. Claude does not cite a record that it could not open. |
+| No matches | Try fewer or simpler words. No match does not prove that nothing exists. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

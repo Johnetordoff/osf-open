@@ -1,4 +1,4 @@
-# Finder for Cambridge Apollo for Claude
+# Finder for Cambridge Apollo
 
 Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links.
 
@@ -9,19 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-cambridge-apollo@osf-open-plugins
 ```
 
-It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed. Start a new session after installing.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
 ## Try it
 
 > Use Finder for Cambridge Apollo to search for “climate”. Check the first result and cite it.
 
+> Find “Do carbon footprint labels promote climatarian diets? Evidence from a large-scale field experiment” in Cambridge Apollo and cite it.
+
+> Find three Cambridge Apollo records about “climate”, with their authors, dates and links.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `cambridge_apollo_search` | Searches by public keywords |
+| `cambridge_apollo_record` | Checks one record by its exact ID |
+
+## Limits
+
 A search returns up to three records that OpenAlex lists for this repository. OpenAlex can miss records and limits how many anonymous requests you can make each day. Metadata does not establish that files are open to download.
 
-This plugin is independent. The institution behind the repository does not run or endorse it.
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go straight to OpenAlex (`api.openalex.org`). Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go straight to OpenAlex (`api.openalex.org`). Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

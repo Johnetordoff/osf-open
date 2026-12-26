@@ -1,6 +1,6 @@
 ---
 name: finder-for-ncsu-repository
-description: "Use for this workflow. Search NC State Repository at North Carolina State University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about NC State Repository public records. Search NC State Repository at North Carolina State University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for NC State Repository

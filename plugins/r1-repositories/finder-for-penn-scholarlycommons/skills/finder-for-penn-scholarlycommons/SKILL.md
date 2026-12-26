@@ -1,6 +1,6 @@
 ---
 name: finder-for-penn-scholarlycommons
-description: "Use for this workflow. Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about ScholarlyCommons public records. Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for ScholarlyCommons

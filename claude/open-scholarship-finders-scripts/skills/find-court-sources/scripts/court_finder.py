@@ -18,30 +18,39 @@ MESSAGES = {
 'zh': {'directory':'法院来源目录（不提供实时案件检索）','feed':'本地订阅源快照；来源及最新状态未经核实','missing':'无匹配条目','guide':'请查阅官方来源核实结果。','error':'输入无效或范围不受支持'},
 'ru': {'directory':'Каталог судебных источников (без поиска дел в реальном времени)','feed':'Локальная копия ленты; источник и актуальность не проверены','missing':'Совпадений нет','guide':'Откройте официальный источник для проверки результата.','error':'Недопустимый ввод или неподдерживаемая область'},
 }
+# How legal citations shorten a state's name. The two-letter postal code and the full name work as well.
+CITED = {
+    'Alabama':'ala','Arizona':'ariz','Arkansas':'ark','California':'cal','Colorado':'colo','Connecticut':'conn','Delaware':'del',
+    'Florida':'fla','Hawaii':'haw','Illinois':'ill','Indiana':'ind','Kansas':'kan','Massachusetts':'mass','Michigan':'mich',
+    'Minnesota':'minn','Mississippi':'miss','Montana':'mont','Nebraska':'neb','Nevada':'nev','Northern Mariana Islands':'nmari',
+    'Oklahoma':'okla','Oregon':'or','Tennessee':'tenn','Texas':'tex','Washington':'wash','West Virginia':'wva','Wisconsin':'wis',
+    'Wyoming':'wyo','Pennsylvania':'penn',
+}
 def normalize(s):
     return ' '.join(unicodedata.normalize('NFKC',s).casefold().split())
+def words(s):
+    """The words to match: without periods, and with U.S., 2d and 3d as the directory writes them."""
+    same={'us':'united states','2d':'2nd','3d':'3rd','ct':'court','bankr':'bankruptcy'}
+    return ' '.join(same.get(w,w) for w in re.sub(r'[.,]','',normalize(s)).split())
+def short_names(r):
+    """How people write a federal trial court: SDNY, N.D. Cal. or D. Mass."""
+    if r['kind'] not in ('district','bankruptcy_scope'):return set()
+    side=re.search(r'\b(Northern|Southern|Eastern|Western|Middle|Central) District',r['name'])
+    code=r['govinfo_code'][:-1]
+    state={code[:-1] if side else code,CITED.get(r['region'],''),re.sub('[^a-z]','',r['region'].lower())}-{''}
+    return {(side[1][0].lower() if side else '')+'d'+name for name in state}
 def load_catalog():
     return json.loads((ROOT/'court-catalog.json').read_text(encoding='utf-8'))
 def directory_search(rows, query, kind=None, offset=0, limit=20):
     if not 1<=limit<=50 or offset<0 or offset>10000 or len(query)>200:
         raise ValueError()
-    q=normalize(query)
-    # Only resolve full aliases. The catalog and kind filter still control scope.
-    aliases={
-        'us court of appeals for the second circuit':'govinfo:ca2',
-        'united states court of appeals for the second circuit':'govinfo:ca2',
-        'second circuit court of appeals':'govinfo:ca2',
-        '2nd circuit court of appeals':'govinfo:ca2',
-        'us supreme court':'federal:scotus',
-        'supreme court of the us':'federal:scotus',
-        'scotus':'federal:scotus',
-        'sdny':'govinfo:nysd',
-    }
-    target=aliases.get(q.replace('.', ''))
-    if target:
-        items=[r for r in rows if r['id']==target and (not kind or r['kind']==kind)]
-        return {'total':len(items),'offset':offset,'next_offset':None,'records':items[offset:offset+limit]}
-    items=[r for r in rows if (not kind or r['kind']==kind) and all(t in normalize(' '.join(r[k] for k in ('id','name','region','circuit','kind','govinfo_code'))) for t in q.split())]
+    rows=[r for r in rows if not kind or r['kind']==kind]
+    # A short name for one court, such as EDNY or Bankr. D. Del., comes before a search for its letters.
+    brief=re.sub('[^a-z0-9]','',normalize(query))
+    plain=re.sub('bankruptcycourt|bankruptcy|bankr|^us(?=[nsewmc]?d)','',brief)
+    items=[r for r in rows if plain in short_names(r) and r['kind']==('bankruptcy_scope' if 'bankr' in brief else 'district')]
+    if not items:
+        items=[r for r in rows if all(t in words(' '.join(r[k] for k in ('id','name','region','circuit','kind','govinfo_code'))) for t in words(query).split())]
     return {'total':len(items),'offset':offset,'next_offset':offset+limit if offset+limit<len(items) else None,'records':items[offset:offset+limit]}
 def directory_lookup(rows, key):
     result=[r for r in rows if normalize(r['id'])==normalize(key)]
@@ -97,6 +106,7 @@ def main():
             else:
                 result={'evidence_type':'directory_source_lead','scope_id':r['id'],
                     'court':r['name'],'official_source':r['source_url'],
+                    'court_site':r.get('court_url'),'govinfo_page':r.get('govinfo_url'),
                     'documentation':r['evidence_url'],'access':r['access'],
                     'access_status':r['status'],'live_qa':r['live_qa'],
                     'next_step':r['technical_route'],'identifier_scheme':r['lookup_key'],

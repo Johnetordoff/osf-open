@@ -7,9 +7,17 @@ Edit claude_ports.json, then run this script and scripts/marketplace.py.
 """
 import argparse
 import json
+import re
 import runpy
 import sys
 from pathlib import Path
+
+if __package__:
+    from .listing import (HOSTED, HOSTED_ROWS, LOCAL, LOCAL_ROWS, REPO, claude_links, exact_prompt, guide, server_key, table,
+                          tested)
+else:
+    from listing import (HOSTED, HOSTED_ROWS, LOCAL, LOCAL_ROWS, REPO, claude_links, exact_prompt, guide, server_key, table,
+                         tested)
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "scripts/claude_ports.json"
@@ -17,12 +25,28 @@ OUTPUT = ROOT / "plugins/claude"
 SCIENCE = ROOT / "addons/science-finders"
 RUNTIME = SCIENCE / "finder.py"
 UNIVERSITY = ROOT / "plugins/finder-for-university-repositories/runtime.py"
+SOURCES = runpy.run_path(str(RUNTIME))["PROFILES"]
 INSTITUTIONS = runpy.run_path(str(ROOT / "institutional-finders/build.py"))
 sys.path.insert(0, str(ROOT / "university"))
 from build import profiles  # noqa: E402
 
-REPO = "https://github.com/Johnetordoff/osf-open"
-PRIVACY = REPO + "/blob/main/docs/finders/PRIVACY.md"
+LANGUAGES = {"ca": "Catalan", "de": "German", "en": "English", "es": "Spanish", "fi": "Finnish", "fr": "French",
+             "ga": "Irish", "it": "Italian", "nl": "Dutch", "sv": "Swedish"}
+# What a reader should know about each kind of source. The note in claude_ports.json is written for Claude.
+LIMITS = {
+    "regional": "It searches this one source and returns descriptions with links, not the files themselves.",
+    "campus": ("It covers one repository or collection, not the whole university. A search reads one page of titles at a time, "
+               "so ask for the next page to see more."),
+}
+# A third example for each kind of source, next to a search and an exact lookup.
+MORE = {
+    "core": "Find three {source} records about “{example}” and list their authors and links.",
+    "regional": "What does {source} hold on “{example}”? List the titles and links, and say what each record leaves out.",
+    "europe": "Search {source} for “{example}” and explain the results in English. Keep the original titles.",
+    "campus": "Show me the next page of {source} results for “{example}”.",
+    "science": "List five {source} records for “{example}”, then the next five.",
+    "university": "Find three {source} records about “{example}”, with their authors, dates and links.",
+}
 # Hosted editions default to their own Claude Code route on the measurement gateway.
 # The gateway forwards to the Finder's Site, listed in analytics/finder-routes.mjs.
 GATEWAY = "https://open-scholarship-analytics.john-e-tordoff.workers.dev"
@@ -60,11 +84,11 @@ def repository(item):
     """The server files of a repository Finder, then the name and host of the only service it calls."""
     if item["builder"] == "institutional-finders":
         profile = INSTITUTIONS["PROFILES"][item["name"].removeprefix("finder-for-")]
-        return ({"runtime.py": INSTITUTIONS["runtime"](profile).encode()},
+        return ({"runtime.py": INSTITUTIONS["runtime"](profile, item["version"]).encode()},
                 profile["name"], profile["origin"].removeprefix("https://"))
     row, = (r for table in ("profiles.tsv", "queue_profiles.tsv") for r in profiles(table) if r["slug"] == item["name"])
     # The university runtime reads its name, version and title from plugin.json.
-    identity = dict(name=item["name"], version=item["version"],
+    identity = dict(name=item["name"], version=item["version"], description=item["description"],
                     extensions={"com.openai": {"interface": {"displayName": item["title"]}}})
     return ({"plugin.json": encode(identity), "runtime.py": UNIVERSITY.read_bytes(), "data/sources.json": encode([row])},
             row["route"], f"api.{row['route'].lower()}.org")
@@ -84,51 +108,77 @@ def skill(item):
             "Do not switch to another route to get around a limit.\n").encode()
 
 
-def readme(item, notice, service="the source API"):
+def prompts(item, cases):
+    """Three requests that work: a search, one record from the live checks, and one that suits the source."""
+    if "prompts" in item:
+        return item["prompts"]
+    source, slug = item["title"].removeprefix("Finder for "), item["name"].removeprefix("finder-for-")
+    case = next((cases[k] for k in (item.get("url"), "local-" + slug, "connected-" + slug) if k in cases), {})
+    place = "at" if item["family"] == "europe" or item.get("profile") in ("crick", "janelia") else "in"
+    check = exact_prompt(case, source, place) or (
+        f"What does {source} have on “{item['example']}”? Give the title, date and link of each record.")
+    return [f"Use {item['title']} to search for “{item['example']}”. Check the first result and cite it.", check,
+            MORE["campus" if item.get("builder") == "institutional-finders" else item["family"]].format(
+                source=source, example=item["example"])]
+
+
+def limits(item):
+    if "limits" in item:
+        return item["limits"]
+    if item["family"] == "europe":
+        codes = re.search(r"one of ([a-z, ]+?) and use", item["note"])[1].split(", ")
+        names = [LANGUAGES[code] for code in codes]
+        coverage = item["note"].partition("as the source title.")[2].strip()
+        return (f"Titles stay in the language they were published in. Messages can be in {', '.join(names[:-1])} or {names[-1]}. "
+                + coverage).strip()
+    return LIMITS.get(item["family"], item["note"])
+
+
+def readme(item, cases, service=""):
     hosted = "url" in item
-    needs = ("It connects to the same hosted service as the ChatGPT edition. No account or API key is needed." if hosted else
-             "It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed.")
-    flow = ("Your search terms and record IDs go to the hosted service and the source it queries." if hosted else
-            f"Your search terms and record IDs go straight to {service}.")
-    independent = ("\n\nThis plugin is independent. The institution behind the repository does not run or endorse it."
-                   if "builder" in item else "")
-    return (f"# {item['title']} for Claude\n\n{item['description']}\n\n## Install\n\n```sh\n"
-            "claude plugin marketplace add Johnetordoff/osf-open\n"
-            f"claude plugin install {item['name']}@osf-open-plugins\n```\n\n{needs} Start a new session after installing.\n\n"
-            f"## Try it\n\n> {item['prompt']}\n\n{item['note']}{independent}\n\n## Privacy\n\n{flow} Do not send private or unpublished material. "
-            f"[Privacy notice]({PRIVACY}) · [Support]({REPO}/issues) · [MIT license](LICENSE)\n\n---\n\n{notice}\n").encode()
+    tools = [] if item["family"] == "service" else [[item["search"], "Searches by public keywords"],
+                                                    [item["lookup"], "Checks one record by its exact ID"]]
+    tools = table(("Tool", "What it does"), [(f"`{name}`", use) for name, use in tools + item.get("tools", [])])
+    flow = ("Your search words and record IDs go to the hosted service and the source it queries. The service may count calls "
+            "and failures." if hosted else f"Your search words and record IDs go straight to {service}.")
+    independent = "\n\nThe institution behind this source does not run or endorse the plugin." if item["family"] != "service" else ""
+    return guide(item["title"], item["description"], item["name"], HOSTED if hosted else LOCAL, prompts(item, cases),
+                 (("Tools", tools), ("Limits", limits(item) + independent)), HOSTED_ROWS if hosted else LOCAL_ROWS, flow).encode()
 
 
-def package(item, notice):
+def key(item):
+    return server_key(item["name"], [item["search"], item["lookup"]]) if "search" in item else item["name"]
+
+
+def package(item, cases):
     item = dict(item)
     if item["family"] != "service":
         source = item["title"].removeprefix("Finder for ")
         item["when"] = f"Use when the user asks about {source} public records. {item['description']}"
-        item["prompt"] = f"Use {item['title']} to search for “{item['example']}”. Check the first result and cite it."
     manifest = dict(
         name=item["name"], version=item["version"], description=item["description"],
-        author={"name": "John Tordoff"}, license="MIT", repository=REPO,
-        homepage=f"{REPO}/tree/main/plugins/claude/{item['name']}", privacyPolicyUrl=PRIVACY)
+        author={"name": "John Tordoff"}, license="MIT", repository=REPO, **claude_links("plugins/claude/" + item["name"]))
     files = {
-        ".mcp.json": encode({"mcpServers": {item["name"]: server(item)}}),
+        ".mcp.json": encode({"mcpServers": {key(item): server(item)}}),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
-        "README.md": readme(item, notice),
+        "README.md": readme(item, cases),
         f"skills/{item['name']}/SKILL.md": skill(item),
     }
     if "profile" in item:
-        files["runtime.py"] = RUNTIME.read_bytes()
+        host = SOURCES[item["profile"]]["origin"].removeprefix("https://")
+        files.update({"runtime.py": RUNTIME.read_bytes(), "README.md": readme(item, cases, f"`{host}`")})
     if "builder" in item:
         server_files, service, host = repository(item)
         manifest["network"] = {"hosts": [host]}
-        files.update(server_files, **{"README.md": readme(item, notice, f"{service} (`{host}`)")})
+        files.update(server_files, **{"README.md": readme(item, cases, f"{service} (`{host}`)")})
     files[".claude-plugin/plugin.json"] = encode(dict(manifest, displayName=item["title"]))
     return files
 
 
 def generate():
-    notice = json.loads((ROOT / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
+    cases = tested()
     return {OUTPUT / item["name"] / name: data
-            for item in load() for name, data in package(item, notice).items()}
+            for item in load() for name, data in package(item, cases).items()}
 
 
 def main():

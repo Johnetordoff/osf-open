@@ -412,7 +412,7 @@ def catalog():
             if group == "local":
                 entry, *args = c["stdio"]
                 require((not args and re.fullmatch(
-                    "(plugins(/claude)?|institutional-finders)/finder-for-[a-z0-9-]+/runtime.py", entry))
+                    "(plugins(/claude|/r1-repositories)?|institutional-finders)/finder-for-[a-z0-9-]+/runtime.py", entry))
                     or (entry in ("addons/science-finders/finder.py", "analytics/bundle_source.py")
                         and args == [key.removeprefix("local-")]),
                     "bad_stdio")

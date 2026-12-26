@@ -1,6 +1,7 @@
 {
   "name": "finder-for-cambridge-apollo",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

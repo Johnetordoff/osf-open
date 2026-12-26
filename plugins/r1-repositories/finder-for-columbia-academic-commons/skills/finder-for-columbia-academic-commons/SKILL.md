@@ -1,6 +1,6 @@
 ---
 name: finder-for-columbia-academic-commons
-description: "Use for this workflow. Search Columbia Academic Commons at Columbia University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about Columbia Academic Commons public records. Search Columbia Academic Commons at Columbia University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for Columbia Academic Commons

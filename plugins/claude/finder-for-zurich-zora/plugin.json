@@ -1,6 +1,7 @@
 {
   "name": "finder-for-zurich-zora",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Search public research records in the Zurich Open Repository and Archive (ZORA) of the University of Zurich through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

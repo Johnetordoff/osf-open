@@ -1,13 +1,18 @@
 {
   "name": "finder-for-r1-universities",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find DataCite records linked to the 187 universities on the 2025 R1 roster by a creator or contributor affiliation. Verify citations and prepare research translations.",
   "author": {
     "name": "John Tordoff"
   },
-  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "license": "MIT",
+  "homepage": "https://r1-research-finder.johnetordoff.chatgpt.site/",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-universities",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "research",
     "DataCite",
@@ -15,6 +20,5 @@
     "translation",
     "R1 Universities"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "displayName": "Finder for R1 Universities"
 }

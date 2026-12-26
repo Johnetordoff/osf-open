@@ -1,0 +1,12 @@
+[
+  {
+    "id": "pu.dataspace",
+    "slug": "finder-for-princeton-data-commons",
+    "name": "Princeton Data Commons",
+    "institution": "Princeton University",
+    "country": "US",
+    "term": "plasma",
+    "scope": "University likely",
+    "route": "DataCite"
+  }
+]

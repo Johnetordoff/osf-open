@@ -1,6 +1,7 @@
 {
   "name": "finder-for-ubc-circle",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Search public research records in cIRcle, the University of British Columbia repository, through the OpenAlex index and check an exact record. Metadata with source links.",
   "extensions": {
     "com.openai": {
       "interface": {

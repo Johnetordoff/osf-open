@@ -1,12 +1,18 @@
 {
   "name": "finder-for-harvard-dataverse",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
   "author": {
     "name": "John Tordoff"
   },
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-harvard-dataverse",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-harvard-dataverse",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "harvard dataverse",
     "public research",
@@ -21,7 +27,6 @@
     "data access",
     "terms of use"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "network": {
     "hosts": [
       "dataverse.harvard.edu"

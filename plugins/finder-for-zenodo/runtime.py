@@ -27,7 +27,7 @@ from zenodo_text import TEXT as ZENODO_TEXT  # noqa: E402
 
 TEXT.update(ZENODO_TEXT)
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 SERVER_INFO = {"name": "finder-for-zenodo", "version": VERSION, "title": "Finder for Zenodo"}
 BASE = "https://zenodo-finder.johnetordoff.chatgpt.site"
 ZENODO = "https://zenodo.org/api/records"
@@ -311,20 +311,22 @@ REF = {"type": "string", "maxLength": 140, "minLength": 1,
        "description": "Production Zenodo record number, Zenodo record URL or 10.5281/zenodo.N DOI. Use a specific release for reproducible citations."}
 
 
-def choose(values):
-    return {"type": "string", "enum": values}
+def choose(values, description):
+    return {"type": "string", "enum": values, "description": description}
 
 
 TOOLS = [
     make_tool("search_zenodo", "Search Zenodo", "Find public Zenodo research by topic, author or title. Returns compact metadata and links. Use public search terms only, without confidential information.", {
         "query": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Plain keywords, author name or title. Search phrases may use double quotes."},
-        "type": choose(["dataset", "software", "publication", "poster", "presentation", "image", "video", "other"]),
-        "sort": choose(["bestmatch", "mostrecent"]),
-        "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}, "page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 1},
+        "type": choose(["dataset", "software", "publication", "poster", "presentation", "image", "video", "other"],
+                       "Only this kind of record."),
+        "sort": choose(["bestmatch", "mostrecent"], "Best match first, or newest first."),
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5, "description": "Results per page."},
+        "page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 1, "description": "Page number. Keep the same words and limit."},
         "all_versions": {"type": "boolean", "default": False, "description": "Include earlier releases alongside the latest."},
     }, ["query"]),
     make_tool("inspect_zenodo_record", "Check a Zenodo record", "Check an exact record’s version, DOI, license, access, citation completeness, and public file manifest with reported checksums. No file contents are read.", {"record": REF, "refresh": REFRESH_OPTION}, ["record"]),
-    make_tool("cite_zenodo_record", "Cite a Zenodo release", "Create a version-specific APA-style, BibTeX or RIS citation from published metadata, with a warning if the DOI or authors are absent.", {"record": REF, "format": choose(["apa", "bibtex", "ris"]), "refresh": REFRESH_OPTION}, ["record", "format"]),
+    make_tool("cite_zenodo_record", "Cite a Zenodo release", "Create a version-specific APA-style, BibTeX or RIS citation from published metadata, with a warning if the DOI or authors are absent.", {"record": REF, "format": choose(["apa", "bibtex", "ris"], "Citation format."), "refresh": REFRESH_OPTION}, ["record", "format"]),
     make_tool("research_brief_zenodo", "Prepare a Zenodo evidence brief", "Return a citation-ready summary, reported access, missing metadata and version checks for a public release. No files are read.", {"record": REF, "refresh": REFRESH_OPTION}, ["record"]),
     make_tool("compare_zenodo_records", "Compare two Zenodo releases", "Compare two public records in the supplied order. Identify a shared version family, changed metadata, and files added, removed or changed based on reported checksums. Does not download the files.", {"first": REF, "second": REF, "refresh": REFRESH_OPTION}, ["first", "second"]),
     make_tool("edit_draft_zenodo", "Edit a local Zenodo research draft", "Preview citation or note edits without writing to the repository. Return APA-style, BibTeX and RIS drafts when attribution is complete. Preserve the source record and DOI.", {"record": REF, "changes": DRAFT_CHANGES, "refresh": REFRESH_OPTION}, ["record", "changes"]),
@@ -333,7 +335,7 @@ for _tool in TOOLS:
     _tool["inputSchema"]["properties"]["language"] = LANGUAGE_OPTION
 TOOLS_BY_NAME = {t["name"]: t for t in TOOLS}
 
-_RECORD = re.compile(r"(?:(?:https?://(?:www\.)?zenodo\.org/(?:api/)?records?/)|(?:(?:https?://(?:dx\.)?doi\.org/|doi:["
+_RECORD = re.compile(r"(?:(?:https?://(?:www\.)?zenodo\.org/(?:api/)?records?/)|(?:(?:https?://(?:(?:dx\.)?doi\.org|(?:www\.)?zenodo\.org/doi)/|doi:["
                      + WS + r"]*)?10\.5281/zenodo\.))?([1-9][0-9]{0,14})/?", I)
 
 

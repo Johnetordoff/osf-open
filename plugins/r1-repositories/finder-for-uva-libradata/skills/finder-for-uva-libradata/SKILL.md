@@ -1,6 +1,6 @@
 ---
 name: finder-for-uva-libradata
-description: "Use for this workflow. Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository."
+description: "Use when the user asks about LibraData public records. Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository."
 ---
 
 # Finder for LibraData

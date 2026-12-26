@@ -1,13 +1,18 @@
 {
   "name": "finder-for-pangaea",
-  "displayName": "Finder for PANGAEA",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
   "author": {
     "name": "John Tordoff"
   },
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-pangaea",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-pangaea",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "pangaea",
     "public research",
@@ -22,14 +27,10 @@
     "climate data",
     "geoscience datasets"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
-  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
-  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-pangaea",
-  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.datacite.org"
     ]
-  }
+  },
+  "displayName": "Finder for PANGAEA"
 }

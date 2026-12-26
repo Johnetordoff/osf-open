@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-chop-dataverse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"

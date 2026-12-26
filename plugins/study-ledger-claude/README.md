@@ -1,35 +1,58 @@
-# Study Ledger for Claude
+# Study Ledger
 
-Compare a public preprint with a registration before drawing conclusions about the study. Study Ledger checks whether the preprint explicitly links to the selected registration, compares the dates and returns the two sources. It can also find public projects, registrations and preprints by title, retrieve record details, list contributors and browse file metadata.
+Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.
 
 ## Install
-
-In Claude's plugin manager, upload [the Claude ZIP](https://raw.githubusercontent.com/Johnetordoff/osf-open/main/study-ledger/downloads/0.3.2/study-ledger-claude-code.zip) if your account allows custom plugins. In Claude Code, use the publisher's marketplace instead.
 
 ```sh
 claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install study-ledger@osf-open-plugins
 ```
 
-Start a new session and approve the public Study Ledger connection if prompted. No Python installation, API key or OSF account is required. If your client imports only the skill, add `https://open-scholarship-analytics.john-e-tordoff.workers.dev/mcp/claude-code` as a custom connector without authentication. Use a single connection. To remove the plugin, uninstall it in the plugin manager and remove any connector you added manually.
+It uses a hosted service, so there is nothing else to install and no account or API key. In Claude Code, start a new session after installing. In Claude chat or Cowork, connect it on the plugin's Connectors tab first.
 
 ## Try it
 
-- Does preprint kqxy8_v1 link to registration h79ws? Compare the dates and cite both records.
-- Find two public OSF registrations with coastal in the title. Show their links.
-- List the public files on OSF project ywsdm. Which files have a size available?
+> Does preprint kqxy8_v1 link to registration h79ws? Compare the dates and cite both records.
 
-A link and a date interval cannot establish adherence to a study plan. Review the original documents before interpreting the evidence. The tools cannot read private records, download file contents or change OSF.
+> Find two public OSF registrations with coastal in the title. Show their links.
 
-## Privacy Policy
+> List the public files on OSF project ywsdm. Which files have a size available?
 
-Send only public search terms and record or folder IDs. The plugin uses a read-only service hosted on Cloudflare that queries the Open Science Framework API. Study Ledger does not save queries. Your assistant, Cloudflare and OSF have separate policies. Keep personal information, unpublished work, tokens and private links out of requests and public issues.
+## Tools
 
-[Privacy](https://study-ledger-research.pages.dev/privacy) · [Terms](https://study-ledger-research.pages.dev/terms) · [Support](https://study-ledger-research.pages.dev/support) · [Source](https://github.com/Johnetordoff/osf-open/tree/main/study-ledger)
+| Tool | What it does |
+| --- | --- |
+| `osf_search` | Finds public projects, registrations and preprints by words from the title |
+| `osf_fetch` | Reads one public record, with its dates, DOI, study links and registration answers |
+| `osf_contributors` | Lists the people credited on a record, in order |
+| `osf_files` | Lists public files and folders, without opening them |
+| `osf_compare` | Checks whether a preprint links to a registration, compares the dates and screens the wording |
 
-Free MIT software by John Tordoff. Independent of the Center for Open Science. Your assistant provider may charge for its services.
+## Limits
 
+- A link and a date do not show that the authors followed their plan. Read the original documents.
+- Dates show when records were posted, not when data collection began.
+- It reads public OSF records only. It never signs in, opens a file or changes a record.
+- Search matches titles, so try other title words if a study is missing.
+- Your AI app may charge for its own use. The plugin is free.
 
-## Optional installation measurement
-When your client supports custom headers, explicitly opt in with `X-Analytics-Opt-In: 1` and `X-Analytics-Installation` set to a locally generated persistent random 32-hex identifier (not an account/device ID). Without consent or header support, the named route measures aggregate calls only. Do not share credentials or IDs publicly. See https://open-scholarship-analytics.john-e-tordoff.workers.dev/privacy.
+## If something goes wrong
 
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | In Claude chat or Cowork, connect the plugin on its Connectors tab. In Claude Code, start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
+
+## Privacy
+
+Your search words and record IDs go to the hosted service on Cloudflare, which asks OSF. The service counts calls and failures and does not save your searches. No tracking ID is included. [Usage counts are optional](https://github.com/Johnetordoff/osf-open/blob/main/study-ledger/clients/MEASURED_REMOTE.md). Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+
+---
+
+We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. [About the Open Scholarship Framework](https://openscholarshipframework.org/about/)

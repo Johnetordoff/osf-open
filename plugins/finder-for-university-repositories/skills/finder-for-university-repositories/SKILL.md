@@ -1,6 +1,6 @@
 ---
 name: finder-for-university-repositories
-description: "Use for this workflow. Find university repositories by institution or name and check public research citations within one selected source."
+description: "Use when the user asks which repository a university has, or wants to search one. Find university repositories by institution or name and check public research citations within one selected source."
 ---
 
 # Finder for University Repositories

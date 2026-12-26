@@ -1,7 +1,6 @@
 {
   "name": "finder-for-study-families",
-  "displayName": "Finder for Study Families",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Trace links between preprints, articles and registrations, and flag shared trial numbers or repeated DOIs before you pool results.",
   "author": {
     "name": "John Tordoff"
@@ -9,21 +8,22 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-study-families",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-study-families",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "systematic review",
     "preprint",
     "trial registration",
     "deduplication"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
-  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
-  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-study-families",
-  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "api.crossref.org",
       "api.datacite.org"
     ]
-  }
+  },
+  "displayName": "Finder for Study Families"
 }

@@ -1,6 +1,6 @@
 ---
 name: finder-for-nyu-ultraviolet
-description: "Use for this workflow. Search NYU UltraViolet at New York University via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about NYU UltraViolet public records. Search NYU UltraViolet at New York University via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for NYU UltraViolet

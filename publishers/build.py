@@ -2,15 +2,18 @@
 import argparse
 import hashlib
 import json
+import sys
 import zipfile
 from pathlib import Path
 from publisher_core import PROVIDERS
 
 ROOT = Path(__file__).resolve().parent
-OWL_SHA256 = "052928257b6d02b97af1711ab7a6f64dc9320c4adbbd5bf498d293649f81d93c"
-VERSION = "0.1.1"
-AUTHOR = {"name": "John Tordoff", "email": "john.e.tordoff@gmail.com"}
-URL = "https://github.com/Johnetordoff/osf-open"
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from listing import REPO as URL, guide, openai_links  # noqa: E402
+
+OWL_SHA256 = "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0"  # The approved owl, master.png, at the size of a listing icon.
+VERSION = "0.1.2"
+AUTHOR = {"name": "John Tordoff"}
 DETAILS = {
     "osf-preprints": ("Prepare a community preprint submission draft", "https://help.osf.io/article/691-preprint-moderation-policies"),
     "osf-registrations": ("Prepare a registration or preregistration draft", "https://help.osf.io/article/330-create-a-preregistration"),
@@ -18,6 +21,37 @@ DETAILS = {
     "figshare": ("Prepare a Figshare research output draft", "https://docs.figshare.com/v2/"),
     "zenodo": ("Prepare a research output deposit draft", "https://developers.zenodo.org/"),
 }
+
+
+# What a depositor may see, and what to do about it.
+ROWS = (
+    ("The script does not start", "Run `python3 --version`. It needs Python 3.12 or newer. Without it, ask for the checklist in the chat."),
+    ("“Unexpected field”", "Take out anything that is not in the list of fields. Never add a token, a password or a file's contents."),
+    ("“Supply file names only”", "Give the name of each file without its folder."),
+    ("A field is listed as missing", "Add it, or say that it does not apply. The plugin never fills it in for you."),
+    ("The repository refuses the deposit", "Read its message and its current guide. This plugin can't see your account there."))
+
+
+def readme(label, description, name, title, record):
+    fields = ", ".join(f.replace("_", " ") for f in record["required"])
+    how = (f"1. Say what you want to deposit. Claude or ChatGPT asks only for details that are missing: {fields}.\n"
+           "2. Confirm that you hold the rights, that every contributor agrees and that this is the right destination. The plugin "
+           "never assumes a yes.\n"
+           "3. You get a checked draft and a list of what is still open.\n"
+           f"4. You submit it yourself on {title}, following its [official guide]({record['docs']}).")
+    limits = ("- It prepares a draft. It never signs in, uploads, submits or publishes.\n"
+              f"- A complete checklist does not mean that {title} accepts the work.\n"
+              + "".join(f"- {note}\n" for note in record["notes"])
+              + f"- {title} does not run or endorse this plugin.")
+    setup = ("This is a private beta, so it is in no marketplace yet. Unzip the package and add the folder as a plugin in an app that "
+             "reads `plugin.json`, such as Codex. The check is one Python script. It needs Python 3.12 or newer and works offline.")
+    return guide(label, description, name, setup, [
+        f"Help me prepare a draft for {title} without submitting anything.",
+        f"Which details does {title} need before I can deposit my work?",
+        "Check this draft and list what is missing or not confirmed yet."],
+        (("How it works", how), ("Limits", limits)), ROWS,
+        "Your draft stays in the chat and on your computer. The plugin sends nothing to the repository or to its author. What you type "
+        "in a chat is also handled by your AI app.", commands="", warning="Never paste a password, a token or a private link.")
 
 
 def dump(obj):
@@ -30,20 +64,25 @@ def files(provider, owl):
     label = "Publisher for " + record["title"] + " (Draft Beta)"
     short, supplementary = DETAILS[provider]
     description = short + ". Local checklist and official handoff only; no live submission or account connection."
+    links = openai_links("publishers")
+    about = (f"{description} You get a list of what {record['title']} needs, a checked draft and what is still open. You then submit it "
+             "yourself. The plugin never signs in, uploads or publishes, and it is independent of the repository.")
     interface = {
         "category": "Scientific Research", "displayName": label, "developerName": AUTHOR["name"],
-        "defaultPrompt": "Help me prepare a draft for " + record["title"] + " without submitting anything.",
-        "shortDescription": "Prepare publication drafts", "longDescription": description,
+        "defaultPrompt": ["Help me prepare a draft for " + record["title"] + " without submitting anything.",
+                          "Which details does " + record["title"] + " need before I can deposit my work?",
+                          "Check this draft and list what is missing or not confirmed yet."],
+        "shortDescription": "Prepare publication drafts", "longDescription": about,
         "brandColor": "#175C43", "brandColorDark": "#BFC8CB",
         "logo": "./assets/icon.png", "logoDark": "./assets/icon.png",
         "composerIcon": "./assets/icon.png", "composerIconDark": "./assets/icon.png",
-        "supportURL": URL + "/issues",
+        **links,
     }
     common = {"name": name, "version": VERSION, "description": description, "author": AUTHOR,
               "repository": URL, "license": "MIT", "keywords": ["research", "publisher", "draft", provider]}
     skill = f"""---
 name: prepare-publication
-description: {short}; check user-supplied metadata, permissions and official submission workflow without making any provider request.
+description: Use when the user wants to deposit or submit their own work to {record["title"]}. {short}, check the details, permissions and official workflow, and never contact the repository.
 ---
 # {label}
 
@@ -65,17 +104,16 @@ The Open Scholarship Framework is a privately funded initiative from John Edward
                              **common, "extensions": {"com.openai": {"interface": interface}}}),
         ".codex-plugin/plugin.json": dump({**common, "interface": {**interface, "capabilities": []}, "skills": "./skills"}),
         "skills/prepare-publication/SKILL.md": skill,
-        "scripts/publisher_core.py": (ROOT / "publisher_core.py").read_text(),
-        "README.md": f"# {label}\n\n{description}\n\nOfficial guide: {record['docs']}\n\n"
-                     "The Finder is independent and stays read-only. This private beta has no network or mutation tool. "
-                     "Study Ledger connection and combined full edition await authenticated workflow qualification.\n",
+        "scripts/publisher_core.py": (ROOT / "publisher_core.py").read_text(encoding="utf-8"),
+        "README.md": readme(label, description, name, record["title"], record),
+        "LICENSE": (ROOT.parent / "LICENSE").read_text(encoding="utf-8"),
         "assets/icon.png": owl,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--owl", type=Path, default=ROOT.parent / "marketing/finder-logos/master.png")
+    parser.add_argument("--owl", type=Path, default=ROOT.parent / "marketing/finder-logos/owl-512.png")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     owl = args.owl.read_bytes()

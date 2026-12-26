@@ -1,6 +1,6 @@
 {
   "name": "finder-for-ttu-thinktech",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Search ThinkTech at Texas Tech University via OpenAlex. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"
@@ -14,5 +14,11 @@
     "public metadata",
     "research citations"
   ],
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ttu-thinktech",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-repositories/finder-for-ttu-thinktech",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Finder for ThinkTech"
 }

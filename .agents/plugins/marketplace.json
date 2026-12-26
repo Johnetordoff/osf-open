@@ -20,7 +20,7 @@
       "name": "study-ledger",
       "source": {
         "source": "local",
-        "path": "./study-ledger"
+        "path": "./plugins/study-ledger-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

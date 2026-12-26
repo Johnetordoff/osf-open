@@ -1,6 +1,6 @@
 {
   "name": "finder-for-research-continuity",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Rank research data, code and documents that need a backup or a new owner before access ends. Works offline, with an optional check of a public GitHub repository.",
   "author": {
     "name": "John Tordoff"
@@ -8,13 +8,17 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-research-continuity",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/claude-skills/finder-for-research-continuity",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "data stewardship",
     "handoff",
     "backup",
     "research data"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "network": {
     "hosts": [
       "api.github.com"

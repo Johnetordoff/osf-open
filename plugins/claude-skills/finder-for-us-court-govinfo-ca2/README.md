@@ -1,4 +1,4 @@
-# Finder for United States Court of Appeals for the Second Circuit for Claude
+# Finder for United States Court of Appeals for the Second Circuit
 
 Find the official source for opinions of the U.S. Court of Appeals for the Second Circuit, with access notes. An offline directory entry, not a case search.
 
@@ -9,13 +9,15 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-us-court-govinfo-ca2@osf-open-plugins
 ```
 
-The directory is included and works offline with Python 3.10 or newer. No account or API key is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. The directory is included and works offline with Python 3.10 or newer. No account or API key is needed. Start a new session after installing.
 
 ## Try it
 
 > Where does the Second Circuit publish its opinions?
 
 > What identifies one opinion in GovInfo?
+
+> Can I read Second Circuit opinions without paying?
 
 ## How it works
 
@@ -24,6 +26,15 @@ Claude reads the included directory entry and gives the official link, the acces
 ## Limits
 
 It lists where courts publish. It does not search cases, read opinions, open dockets or give legal advice. Check every authority at the official source. PACER charges fees and is never used.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Python 3.10 or newer is needed | In Claude Code, update Python on your computer. In Claude chat or Cowork, turn on code execution under Settings > Capabilities. |
+| The site has moved or changed | Start from the court's home page, then open an issue so that the entry can be fixed. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

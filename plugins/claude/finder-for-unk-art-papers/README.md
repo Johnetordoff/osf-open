@@ -1,4 +1,4 @@
-# Finder for University of Nebraska at Kearney Art 895 Research Papers for Claude
+# Finder for University of Nebraska at Kearney Art 895 Research Papers
 
 Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links.
 
@@ -9,17 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-unk-art-papers@osf-open-plugins
 ```
 
-It connects to the same hosted service as the ChatGPT edition. No account or API key is needed. Start a new session after installing.
+It uses a hosted service, so there is nothing else to install and no account or API key. In Claude Code, start a new session after installing. In Claude chat or Cowork, connect it on the plugin's Connectors tab first.
 
 ## Try it
 
 > Use Finder for University of Nebraska at Kearney Art 895 Research Papers to search for “art”. Check the first result and cite it.
 
-This covers one repository or collection, not the whole university. A search scans one bounded page of titles at a time. To see more, repeat it with the returned continuation and offset values.
+> What does University of Nebraska at Kearney Art 895 Research Papers have on “art”? Give the title, date and link of each record.
+
+> Show me the next page of University of Nebraska at Kearney Art 895 Research Papers results for “art”.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Searches by public keywords |
+| `lookup` | Checks one record by its exact ID |
+
+## Limits
+
+It covers one repository or collection, not the whole university. A search reads one page of titles at a time, so ask for the next page to see more.
+
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | In Claude chat or Cowork, connect the plugin on its Connectors tab. In Claude Code, start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go to the hosted service and the source it queries. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go to the hosted service and the source it queries. The service may count calls and failures. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-gsk@osf-open-plugins
 ```
 
-It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed. Start a new session after installing.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
 For another local MCP client, run `python3` with the full path to [runtime.py](runtime.py). The included `mcp.json` holds the same command.
 
@@ -18,6 +18,8 @@ For another local MCP client, run `python3` with the full path to [runtime.py](r
 > Find five GSK asthma trials. Show the status, dates and link for each.
 
 > Check NCT04276233. Is GSK the lead sponsor, and are results posted?
+
+> Which GSK vaccine trials have posted results? Link to each one.
 
 ## What it covers
 
@@ -59,10 +61,14 @@ Trials led by another sponsor are left out. A registration does not show that a 
 
 | What you see | What to do |
 | --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
 | No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
-| “Could not be confirmed” | The ID is wrong, not public or outside this source. Check the source page. |
-| “Temporarily limited” | Wait for the pause to end before another lookup. |
-| “Could not be verified” | The source answered in an unexpected way. Open the record there before citing it. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+| A result could not be verified | The source answered in an unexpected way. Open the record there before you cite it. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

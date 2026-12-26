@@ -1,4 +1,4 @@
-# OSF Open Editor for Claude
+# OSF Open Editor
 
 Preview, apply and undo edits to a local copy of OSF project, registration or preprint metadata before you make them on OSF. Never changes OSF itself.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install osf-open-editor@osf-open-plugins
 ```
 
-It uses one small Python script, needs Python 3.10 or newer and works offline. No OSF account is needed. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. It uses one small Python script, needs Python 3.10 or newer and works offline. No OSF account is needed. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,17 @@ Claude keeps your metadata in a file, shows every before and after value, applie
 ## Limits
 
 It edits a practice copy only. You make the final change on OSF yourself. Registrations are mostly frozen there, and projects become read-only on [February 19, 2027](https://www.cos.io/osf-changes).
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Python 3.10 or newer is needed | In Claude Code, update Python on your computer. In Claude chat or Cowork, turn on code execution under Settings > Capabilities. |
+| A draft can't be opened | Put the file in the folder where Claude is working, or attach it again. |
+| A change is not applied | Claude applies only the changes that you approve. Ask it to show the draft again. |
+| The change is not on OSF | It never is: the plugin edits a practice copy. Make the change on OSF yourself. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

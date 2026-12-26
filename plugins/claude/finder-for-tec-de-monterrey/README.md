@@ -1,4 +1,4 @@
-# Finder for Tecnológico de Monterrey for Claude
+# Finder for Tecnológico de Monterrey
 
 Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links.
 
@@ -9,19 +9,44 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-tec-de-monterrey@osf-open-plugins
 ```
 
-It runs on your computer and needs Python 3.12 or newer, with only the standard library. No account or API key is needed. Start a new session after installing.
+It runs on your computer, in Claude Code or in Cowork in the Claude desktop app. Claude chat and phones can't run it. It needs Python 3.12 or newer, with no other packages, and no account or API key. Start a new session after installing.
 
 ## Try it
 
 > Use Finder for Tecnológico de Monterrey to search for “educación”. Check the first result and cite it.
 
+> Find “Faculty Best Practices Using Blended Learning in E-Learning and Face-to-Face Instruction” in Tecnológico de Monterrey and cite it.
+
+> Find three Tecnológico de Monterrey records about “educación”, with their authors, dates and links.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `tec_de_monterrey_search` | Searches by public keywords |
+| `tec_de_monterrey_record` | Checks one record by its exact ID |
+
+## Limits
+
 A search returns up to three records that OpenAlex lists for this repository. OpenAlex can miss records and limits how many anonymous requests you can make each day. Metadata does not establish that files are open to download.
 
-This plugin is independent. The institution behind the repository does not run or endorse it.
+The institution behind this source does not run or endorse the plugin.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The tools are missing | Run `python3 --version`. If it shows less than 3.12, update Python. Then start a new session. |
+| No matches | Try fewer or simpler words, or an exact ID. No match does not prove that nothing exists. |
+| A record can't be confirmed | Copy its ID unchanged from a search. It may also be private or outside this source. |
+| Requests are limited or paused | Wait for the time that the message gives before you ask again. |
+| The source can't be reached | Try again later. If it lasts, open the record on the source's own site. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 
-Your search terms and record IDs go straight to OpenAlex (`api.openalex.org`). Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+Your search words and record IDs go straight to OpenAlex (`api.openalex.org`). Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 ---
 

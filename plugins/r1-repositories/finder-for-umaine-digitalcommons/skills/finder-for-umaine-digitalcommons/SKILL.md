@@ -1,6 +1,6 @@
 ---
 name: finder-for-umaine-digitalcommons
-description: "Use for this workflow. Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository."
+description: "Use when the user asks about DigitalCommons@UMaine public records. Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository."
 ---
 
 # Finder for DigitalCommons@UMaine

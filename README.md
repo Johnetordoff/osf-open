@@ -36,7 +36,7 @@ codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add finder-for-harvard-dataverse@osf-open-plugins
 ```
 
-In Claude Code, use `/plugin marketplace add Johnetordoff/osf-open` and then `/plugin install finder-for-figshare@osf-open-plugins`. Zenodo, Figshare, PANGAEA and Mendeley Data were tested in Claude Code against the live services on 23 December 2026. Other local MCP clients can launch `node` with the absolute path of the chosen Finder’s `scripts/server.mjs`.
+In Claude Code, use `/plugin marketplace add Johnetordoff/osf-open` and then `/plugin install finder-for-figshare@osf-open-plugins`. Zenodo, Figshare, PANGAEA and Mendeley Data were tested in Claude Code against the live services on 23 December 2026. Other local MCP clients can launch `python3` with the full path to the chosen Finder’s `runtime.py`.
 
 Ask “Which published version of Harvard Dataverse DOI 10.7910/DVN/TJCLKP is available? Link to the record and list its first three files.” Check the original before reusing data. No Finder downloads files or changes deposits. The independent tools in this repository have no institutional endorsement. An entry here is separate from approval in the public ChatGPT directory.
 

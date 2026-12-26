@@ -1,4 +1,4 @@
-# Finder for Research Conflicts for Claude
+# Finder for Research Conflicts
 
 Compare the funders and affiliations on a published paper with organizations named in public disclosures. Flags shared names. Makes no misconduct findings.
 
@@ -9,7 +9,7 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-research-conflicts@osf-open-plugins
 ```
 
-The checks are small Python scripts. They need Python 3.10 or newer and access to api.crossref.org. No account or API key is needed. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
+It works in Claude chat, Cowork and Claude Code. The checks are small Python scripts. They need Python 3.10 or newer and access to api.crossref.org. No account or API key is needed. In Claude chat or Cowork, first allow that site under Settings > Capabilities. If Claude cannot run Python or reach the site, it says which check was not done. Start a new session after installing.
 
 ## Try it
 
@@ -26,6 +26,17 @@ Claude reads the funders and affiliations for one DOI from Crossref, adds the pu
 ## Limits
 
 It compares names, not people. A shared name does not prove a conflict, and no match does not rule one out. Abbreviations need a check by hand.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Claude can't reach the site | In Claude chat or Cowork, allow `api.crossref.org` under Settings > Capabilities, then ask again. |
+| Python 3.10 or newer is needed | In Claude Code, update Python on your computer. In Claude chat or Cowork, turn on code execution under Settings > Capabilities. |
+| Requests are limited | Wait for the time that Claude gives. It does not try another way around the limit. |
+| A DOI shows no funder | The publisher may not have reported it to Crossref. Check the paper's funding statement. |
+
+Still stuck? [Open an issue](https://github.com/Johnetordoff/osf-open/issues). Leave out private details.
 
 ## Privacy
 

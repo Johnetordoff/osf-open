@@ -24,12 +24,14 @@ def norm(v):
     return " ".join(unicodedata.normalize("NFKC",v).casefold().split())
 def ident(x):
     if type(x)!=str or not x.isascii() or len(x)>250: return ""
-    x=x.strip().lower().removeprefix("https://doi.org/")
+    x=re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)","",x.strip().lower())
     if not re.fullmatch(r"10\.[0-9]{4,9}/[a-z0-9_./;()+:-]+",x) or any(s in ("",".","..") for s in x.split("/")): return ""
     return x
 def topic(x):
-    require(type(x)==str and len(x)<=75 and len(x.strip())>=3 and re.fullmatch(r"[\w][\w \-']+",x) and len(x.split())<=8)
-    return x.strip()
+    require(type(x)==str)
+    x=x.replace("\u2019","'").strip()  # Phones and word processors type a curly apostrophe.
+    require(3<=len(x)<=75 and re.fullmatch(r"[\w][\w \-',&()+]+",x) and len(x.split())<=8)
+    return x
 def names(v):
     require(type(v)==list and len(v)<=15 and all(type(n)==str and 1<=len(n)<=140 and text(n) for n in v))
     return sorted({norm(n) for n in v})
@@ -104,9 +106,15 @@ TERMS = {
     "es": ("resultados nulos", "sin asociación", "sin diferencias significativas"),
 }
 SIGNAL = re.compile(
-    r"\b(?:null (?:results?|findings?|effects?)|negative (?:results?|findings?)|no (?:significant )?(?:association|difference|effect)"
-    r"|failed to (?:find|detect)|non[- ]?significant|lack of (?:an? )?association|no evidence (?:of|for)|not associated"
-    r"|no relationship|no statistically significant differences?|no significant differences|absence of (?:an? )?effect"
+    r"\b(?:null (?:results?|findings?|effects?)|(?:results?|findings?|effects?) (?:(?:was|were|is|are) )?null"
+    r"|(?<!-)negative (?:results?|findings?)"
+    r"|no (?:(?:statistically )?significant |clear |overall |clinical |added )?(?:associations?|differences?|effects?|benefits?|improvements?"
+    r"|impact|influence|changes?|reductions?|advantages?|relationships?|correlations?)"
+    r"|(?:fails?|failed|failure) to (?:find|detect|show|reduce|improve|prevent|increase|affect|support|confirm|demonstrate)"
+    r"|(?:does|do|did) not (?:significantly )?(?:affect|alter|change|reduce|increase|improve|prevent|predict|influence|enhance|protect|lower|differ|modify)"
+    r"|not (?:significantly )?(?:associated|related|effective|superior|beneficial)|ineffective(?:ness)?|unrelated to"
+    r"|non[- ]?significant|lack of (?:an? )?(?:association|effect|efficacy|benefit)|no evidence (?:of|for)"
+    r"|absence of (?:an? )?(?:effect|association|benefit)"
     r"|résultats? (?:nuls?|négatifs?)|absence d['’](?:association|effet)|aucune (?:association|différence significative)"
     r"|resultados? (?:nulos?|negativos?)|(?:sin|no hay) (?:asociación|diferencias? significativas?)|ausencia de asociación"
     r"|(?:нулевые|отрицательные) результаты|отсутствие (?:связи|эффекта)|нет значимых различий|значимых различий не (?:выявлено|обнаружено)"
@@ -148,11 +156,14 @@ def main():
     r=execute(obj,language=language)
     print(json.dumps(r,indent=2,ensure_ascii=True))
     return 0 if r["status"]=="processed" else 2
-def flag(w):
-    s=w["title"]
+def flag(w,q=""):
+    s=re.sub(r'["\u201c\u201d\u00ab\u00bb]',"",w["title"])  # Titles often put a word such as null in quotes.
     hit=SIGNAL.search(s)
     background=bool(COMMENTARY.search(s))
-    return dict(**w,title_signal=hit.group() if hit else None,screen_as="possible discussion or methods" if background else "needs outcome review",cites_selected_doi=None,
+    # Crossref also returns papers about null results in general. Say when no topic word is in the title.
+    words=[t for t in norm(q).split() if len(t)>2 or not t.isascii()]
+    return dict(**w,title_signal=hit.group() if hit else None,
+                topic_in_title=any(t in norm(s) for t in words) if words else None,screen_as="possible discussion or methods" if background else "needs outcome review",cites_selected_doi=None,
                 review="Read methods and outcomes before classification. A title or reference alone is insufficient.")
 def evaluate(o,r,get,language="en"):
     fields(o,"topic doi original phrase")
@@ -175,11 +186,13 @@ def evaluate(o,r,get,language="en"):
     for m in items:
         try: w=work(m)
         except (ValueError,KeyError,AttributeError): skipped+=1; continue
-        f=flag(w)
+        f=flag(w,q)
         if f["title_signal"] and w["doi"]!=original:
             leads[w["doi"]]=f
     require(not items or skipped<len(items))
-    return {"examined":len(items),"invalid_metadata":skipped,"candidates":list(leads.values()),
+    # On-topic titles first. Relevance order is kept within each group.
+    found=sorted(leads.values(),key=lambda f:f["topic_in_title"] is False)
+    return {"examined":len(items),"invalid_metadata":skipped,"candidates":found,
             "next":"Select a candidate DOI for an exact check. Review samples, procedures and independence." if MODE=="replications" else "Check estimates, intervals, power and outcome definitions. A null result does not establish no effect.",
             "limits":"One relevance-ranked page. Title clues can describe methods or commentary. References, if deposited, are checked only in exact mode."}
 

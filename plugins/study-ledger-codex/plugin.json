@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "study-ledger",
+  "version": "0.3.3",
+  "description": "Compare a public registration and preprint, check study links and dates, and find research materials through the Open Science Framework API.",
+  "license": "MIT",
+  "repository": "https://github.com/Johnetordoff/osf-open",
+  "author": {
+    "name": "John Tordoff"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Study Ledger",
+        "developerName": "John Tordoff",
+        "category": "Scientific Research",
+        "shortDescription": "Compare study plans and papers",
+        "longDescription": "Look up public projects, registrations and preprints by title or identifier. Check whether a preprint explicitly cites the selected registration, compare calendar dates, and inspect evidence gaps before interpreting an outcome. Follow source links, find contributor credits and browse public file metadata. Independent of the Center for Open Science. No OSF login, private records, file contents or write access.",
+        "defaultPrompt": [
+          "Does preprint kqxy8_v1 link to registration h79ws? Compare the dates and cite both records.",
+          "Find two public OSF registrations with coastal in the title. Show their links.",
+          "List the public files on OSF project ywsdm. Which files have a size available?"
+        ],
+        "websiteURL": "https://study-ledger-research.pages.dev/",
+        "privacyPolicyURL": "https://study-ledger-research.pages.dev/privacy",
+        "termsOfServiceURL": "https://study-ledger-research.pages.dev/terms",
+        "supportURL": "https://study-ledger-research.pages.dev/support",
+        "brandColor": "#244F45",
+        "brandColorDark": "#8FD3BA",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      }
+    }
+  },
+  "keywords": [
+    "preregistration",
+    "Open Science Framework",
+    "preprint",
+    "registered report",
+    "research transparency",
+    "evidence gaps",
+    "citation verification"
+  ]
+}

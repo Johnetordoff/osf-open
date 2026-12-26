@@ -1,6 +1,5 @@
 """Package live-checked R1 repository Finders for Claude from the university builder."""
 import argparse
-import gzip
 import json
 import sys
 from pathlib import Path
@@ -9,7 +8,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "plugins/r1-repositories"
 sys.path.insert(0, str(ROOT / "university"))
-from build import build, profiles  # noqa: E402
+from build import build, profiles, tested  # noqa: E402
 
 # Each returned a public record and confirmed it by exact lookup on 23 December 2026.
 QUALIFIED = ("caltechdata", "columbia-academic-commons", "harvard-dash", "mit-dspace", "nyu-ultraviolet",
@@ -43,11 +42,11 @@ def slugs():
 
 def generate():
     rows = {row["slug"]: row for row in [*profiles(), *completed()]}
-    files = {}
+    files, cases = {}, tested()
     with TemporaryDirectory() as tmp:
         for slug in slugs():
             name = "finder-for-" + slug
-            build(Path(tmp), rows[name])
+            build(Path(tmp), rows[name], "plugins/r1-repositories/" + name, cases)
             source = Path(tmp) / name
             extra = slug in portable()
             paths = [source / f for f in (*FILES, *["mcp.json"] * extra)]
@@ -56,17 +55,12 @@ def generate():
     return files
 
 
-def content(path, data):
-    # Compressed bytes can differ between zlib versions.
-    return gzip.decompress(data) if path.suffix == ".gz" else data
-
-
 def stale():
     files = generate()
     found = {p.relative_to(OUTPUT) for p in OUTPUT.glob("*/**/*") if p.is_file() and p.parts[-2:] != (".claude-plugin", "icon.png")}
     return sorted(str(p) for p in found ^ files.keys()) + sorted(
         str(p) for p in found & files.keys()
-        if content(p, files[p]) != content(p, (OUTPUT / p).read_bytes()))
+        if files[p] != (OUTPUT / p).read_bytes())
 
 
 def main():
@@ -79,8 +73,7 @@ def main():
     for path, data in generate().items():
         target = OUTPUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not target.exists() or content(path, target.read_bytes()) != content(path, data):
-            target.write_bytes(data)
+        target.write_bytes(data)
 
 
 if __name__ == "__main__":
