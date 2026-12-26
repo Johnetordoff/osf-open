@@ -55,7 +55,7 @@ claude plugin install finder-for-zenodo@osf-open-plugins
 
 To install another plugin, choose its title in the table above and follow the installation instructions in its guide. Copy the exact package ID from the [Codex catalog](../../.agents/plugins/marketplace.json) or [Claude catalog](../../.claude-plugin/marketplace.json).
 
-For Claude, [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) puts all 344 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`.
+For Claude, [Open Scholarship Finders](../../claude/open-scholarship-finders-scripts/README.md) puts all 344 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`. A second [edition without scripts](../../plugins/open-scholarship-finders/README.md) is prepared for Anthropic's plugin directory and is not in this marketplace.
 
 The [Claude edition list](CLAUDE-EDITIONS.md) has 123 more, including preprint servers, city and state open data, European universities, repositories from Oxford to Cape Town, science agencies, retraction and replication checks, U.S. court sources and paper translation.
 

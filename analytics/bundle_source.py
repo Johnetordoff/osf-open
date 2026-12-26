@@ -1,4 +1,4 @@
-"""Answer MCP lines for one named source of Open Scholarship Finders, so that the live checks can reach it.
+"""Answer MCP lines for one named source of the script edition of Open Scholarship Finders, so that the live checks can reach it.
 
 The plugin has scripts and no server. This file is for testing only and is not part of the plugin.
 The key osf-study stands for the skill that reads OSF.
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sys
 
-SKILLS = Path(__file__).resolve().parent.parent / "plugins/open-scholarship-finders/skills"
+SKILLS = Path(__file__).resolve().parent.parent / "claude/open-scholarship-finders-scripts/skills"
 KEY = sys.argv[1]
 sys.path.insert(0, str(SKILLS / ("review-osf-study" if KEY == "osf-study" else "find-research") / "scripts"))
 

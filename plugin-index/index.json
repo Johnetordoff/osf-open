@@ -107,7 +107,7 @@
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
       "version": "0.3.4",
-      "sourcePath": "plugins/open-scholarship-finders",
+      "sourcePath": "claude/open-scholarship-finders-scripts",
       "sourceKind": "local",
       "scope": "finder",
       "publicationState": "tracked-claude-marketplace-entry",
