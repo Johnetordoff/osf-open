@@ -3,8 +3,8 @@
     python3 -B scripts/check_requirements.py            every plugin here and every one that a build script makes
     python3 -B scripts/check_requirements.py NAME ...   before a release: also stops on what still waits for a person
 
-The requirements are docs/finders/RELEASE-GATE.md, the rules of Anthropic's plugin directory and Claude's limits. Each function
-below holds one group of them. Hosted servers can't be started here, so analytics/finder_smoke.py checks those live.
+The requirements are docs/finders/RELEASE-GATE.md, analytics/RELEASE_GATE.md, the rules of Anthropic's plugin directory and
+Claude's limits. Each function below holds one group of them. Hosted servers can't be started here, so analytics/finder_smoke.py checks those live.
 """
 import argparse
 import hashlib
@@ -38,6 +38,8 @@ IMAGES, TEXTS = (".png", ".svg"), (".md", ".json", ".py", ".txt", ".csv", ".tsv"
 MANIFEST = ("displayName", "version", "description", "author", "license", "repository", "homepage", "documentationUrl",
             "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "icon")
 LINKS = {"supportURL": "support", "privacyPolicyURL": "privacy", "termsOfServiceURL": "terms", "websiteURL": "website"}
+# Hosted plugins connect through this service, which counts calls for each AI app.
+GATEWAY = "https://open-scholarship-analytics.john-e-tordoff.workers.dev/"
 # Where a plugin works depends on what it is made of. The guide has to say so.
 PLACE = {"local": "Claude chat and phones can't run", "hosted": "Connectors tab", "skill": "Claude chat"}
 CALLS = "".join(json.dumps({"jsonrpc": "2.0", **call}) + "\n" for call in (
@@ -284,10 +286,13 @@ def waiting(plugin, live):
         yield "icon is not approved"
     if any(struct.unpack(">II", data[16:24]) != (512, 512) for data in icons if data.startswith(b"\x89PNG")):
         yield "icon is not 512 × 512"
+    addresses = {config["url"] for config in plugin.servers.values() if "url" in config}
+    if not all(address.startswith(GATEWAY) for address in addresses):
+        yield "no measured route, until the gateway with /finder/ routes is deployed"
     if plugin.publisher:
         yield "no live deposit has been tried and approved"
     elif plugin.name.startswith("finder-for-") and plugin.servers:
-        if not live & {plugin.name, *(config.get("url", "") for config in plugin.servers.values())}:
+        if not live & {plugin.name, *addresses}:
             yield "no live check that can be repeated"
 
 

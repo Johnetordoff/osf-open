@@ -129,3 +129,6 @@ class Requirements(TestCase):
         self.assertEqual(set(check.waiting(check.Plugin(folder, "plugins/finder-for-gsk"), set())),
                          {"icon is not approved", "no live check that can be repeated"})
         self.assertIn("finder-for-gsk", check.checked_live())
+        for name, measured in ("r1-universities", False), ("study-ledger-claude", True):
+            plugin = check.Plugin(ROOT / "plugins" / name, "plugins/" + name)
+            self.assertEqual(any("no measured route" in item for item in check.waiting(plugin, set())), not measured)
