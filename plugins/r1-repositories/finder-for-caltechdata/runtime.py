@@ -18,7 +18,6 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-import zlib
 from pathlib import Path
 
 WS = "\t\n\x0b\x0c\r \xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
@@ -911,14 +910,8 @@ def fold(s):
 # --- Tools ---------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 META = json.loads((HERE / "plugin.json").read_text(encoding="utf-8"))
-_PLAIN = HERE / "data/sources.json"
-if _PLAIN.is_file():  # Claude's plugin directory holds packages with compressed files for review.
-    ROWS = json.loads(_PLAIN.read_text(encoding="utf-8"))
-else:
-    _INFLATE = zlib.decompressobj(16 + zlib.MAX_WBITS)
-    ROWS = json.loads(_INFLATE.decompress((HERE / "data/sources.json.gz").read_bytes(), 24 * 1024 * 1024))
-    if _INFLATE.unconsumed_tail:
-        raise ValueError("Repository index exceeds its size limit")
+# Plain files in parts: Claude's plugin directory holds a package with compressed or large files for review.
+ROWS = [row for part in sorted((HERE / "data").glob("*.json")) for row in json.loads(part.read_text(encoding="utf-8"))]
 SOURCES = {r["id"]: r for r in ROWS}
 DIRECTORY = META["name"] == "finder-for-university-repositories"
 if not ROWS or len(SOURCES) != len(ROWS) or (not DIRECTORY and (len(ROWS) != 1 or ROWS[0].get("slug") != META["name"])):

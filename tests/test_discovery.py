@@ -81,7 +81,8 @@ class DiscoveryTests(unittest.TestCase):
         for path, item in [(ROOT / "study-ledger", p), (ROOT, self.doc["legacy"])]:
             self.assertEqual([t["name"] for t in read(path / "tools.json")], item["tools"])
             self.assertEqual(read(path / "plugin.json")["name"], item["name"])
-        self.assertEqual(read(ROOT / "plugin.json")["version"], self.doc["legacy"]["version"])
+        # The kit points to the registered download. The checkout can be ahead of it.
+        self.assertEqual(read(ROOT / "server.json")["version"], self.doc["legacy"]["version"])
         current = read(ROOT / "study-ledger/plugin.json")
         mirror = read(ROOT / "plugins/study-ledger-claude/.claude-plugin/plugin.json")
         self.assertEqual(mirror["name"], current["name"])

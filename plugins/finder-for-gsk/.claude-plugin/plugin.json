@@ -1,6 +1,6 @@
 {
   "name": "finder-for-gsk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search trial registrations with GSK as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
   "author": {
     "name": "John Tordoff"
@@ -8,13 +8,17 @@
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-gsk",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/finder-for-gsk",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "GSK",
     "clinical trials",
     "NCT number",
     "trial registration"
   ],
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
   "network": {
     "hosts": [
       "clinicaltrials.gov"

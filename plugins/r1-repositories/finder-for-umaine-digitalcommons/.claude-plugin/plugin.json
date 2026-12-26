@@ -1,6 +1,6 @@
 {
   "name": "finder-for-umaine-digitalcommons",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"

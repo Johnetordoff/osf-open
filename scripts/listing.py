@@ -89,17 +89,23 @@ def trouble(rows):
             + f"\n\nStill stuck? [Open an issue]({SUPPORT}). Leave out private details.")
 
 
-def privacy(flow):
-    return (f"## Privacy\n\n{flow} Do not send private or unpublished material. "
+def privacy(flow, warning):
+    return (f"## Privacy\n\n{flow} {warning} "
             f"[Privacy notice]({PRIVACY}) · [Terms]({TERMS}) · [Support]({SUPPORT}) · [MIT license](LICENSE)")
 
 
-def guide(title, description, name, setup, prompts, sections, rows, flow):
-    """A plugin's README. Claude's directory shows it on its own, so it holds everything a reader needs."""
+def install(name, source="Johnetordoff/osf-open", market="osf-open-plugins"):
+    return f"```sh\nclaude plugin marketplace add {source}\nclaude plugin install {name}@{market}\n```"
+
+
+def guide(title, description, name, setup, prompts, sections, rows, flow, commands=None,
+          warning="Do not send private or unpublished material."):
+    """A plugin's README. Claude's directory shows it on its own, so it holds everything a reader needs.
+
+    commands replaces the install commands of the shared marketplace."""
     if len(prompts) < 3:
         raise ValueError(f"{name} needs three example prompts")
-    install = ("```sh\nclaude plugin marketplace add Johnetordoff/osf-open\n"
-               f"claude plugin install {name}@osf-open-plugins\n```")
-    parts = [f"# {title}", description, "## Install", install, setup, "## Try it", *("> " + p for p in prompts)]
+    parts = [f"# {title}", description, "## Install", *filter(None, (install(name) if commands is None else commands, setup)),
+             "## Try it", *("> " + p for p in prompts)]
     parts += [f"## {heading}\n\n{text}" for heading, text in sections if text]
-    return "\n\n".join([*parts, trouble(rows), privacy(flow), "---", FOOTER]) + "\n"
+    return "\n\n".join([*parts, trouble(rows), privacy(flow, warning), "---", FOOTER]) + "\n"

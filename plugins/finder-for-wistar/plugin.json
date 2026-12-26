@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-wistar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links.",
   "author": {
     "name": "John Tordoff"

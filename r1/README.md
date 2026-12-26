@@ -32,7 +32,7 @@ To check again, run the [live check](../analytics/finder_cases/README.md) from `
 
 ## Not yet verified
 
-- **Release gate:** packages use the shared draft artwork, have no install line in their README and have not passed [analytics/RELEASE_GATE.md](../analytics/RELEASE_GATE.md). A candidate is not a release.
+- **Release gate:** packages use the shared draft artwork and have not passed [analytics/RELEASE_GATE.md](../analytics/RELEASE_GATE.md). A candidate is not a release.
 - **Coverage:** many records carry no ROR ID, so an empty result does not mean a university has no research on a topic.
 
 ---

@@ -1,6 +1,6 @@
 {
   "name": "finder-for-johns-hopkins-research-data",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"

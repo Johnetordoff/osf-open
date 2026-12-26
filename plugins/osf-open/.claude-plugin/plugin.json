@@ -1,6 +1,6 @@
 {
   "name": "osf-open",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "John Tordoff"
   },
@@ -12,5 +12,11 @@
       "api.osf.io"
     ]
   },
+  "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/osf-open",
+  "documentationUrl": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/osf-open",
+  "supportUrl": "https://github.com/Johnetordoff/osf-open/issues",
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "OSF Open"
 }

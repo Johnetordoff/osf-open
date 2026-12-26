@@ -1,6 +1,6 @@
 {
   "name": "finder-for-penn-scholarlycommons",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository.",
   "author": {
     "name": "John Tordoff"

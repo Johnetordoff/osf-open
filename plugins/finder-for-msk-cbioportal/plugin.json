@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "finder-for-msk-cbioportal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links.",
   "author": {
     "name": "John Tordoff"

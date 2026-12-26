@@ -8,7 +8,7 @@
     {
       "name": "osf-open",
       "description": "Explore public OSF research and trace a study to its source.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./plugins/osf-open",
       "displayName": "OSF Open"
     },
@@ -41,1624 +41,1624 @@
       "name": "finder-for-harvard-dataverse",
       "source": "./plugins/finder-for-harvard-dataverse",
       "description": "Search Harvard Dataverse datasets by topic or look up a public DOI. Check the published version, authors, license and file metadata.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for Harvard Dataverse"
     },
     {
       "name": "finder-for-figshare",
       "source": "./plugins/finder-for-figshare",
       "description": "Search public Figshare articles and datasets. Check a record’s DOI, authors, version, license and file metadata.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for Figshare"
     },
     {
       "name": "finder-for-dryad",
       "source": "./plugins/finder-for-dryad",
       "description": "Search public Dryad datasets and look up a DOI. Check authors, publication dates and reuse information, with links to the source.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for Dryad"
     },
     {
       "name": "finder-for-zenodo",
       "source": "./plugins/finder-for-zenodo",
       "description": "Compare software and dataset releases on Zenodo, inspect public file metadata and cite the version you used.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for Zenodo"
     },
     {
       "name": "finder-for-pangaea",
       "source": "./plugins/finder-for-pangaea",
       "description": "Search PANGAEA titles indexed by DataCite or check a DOI. Results cover public DataCite metadata only, with links to the source.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for PANGAEA"
     },
     {
       "name": "finder-for-mendeley-data",
       "source": "./plugins/finder-for-mendeley-data",
       "description": "Search Mendeley Data records indexed by DataCite or check a dataset DOI. Results cover public DataCite metadata only, with links to the source.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "displayName": "Finder for Mendeley Data"
     },
     {
       "name": "finder-for-university-repositories",
       "source": "./plugins/finder-for-university-repositories",
       "description": "Find university repositories by institution or name and check public research citations within one selected source.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for University Repositories"
     },
     {
       "name": "finder-for-r1-universities",
       "source": "./plugins/r1-universities",
       "description": "Find DataCite records linked to the 187 universities on the 2025 R1 roster by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "displayName": "Finder for R1 Universities"
     },
     {
       "name": "finder-for-caltechdata",
       "source": "./plugins/r1-repositories/finder-for-caltechdata",
       "description": "Search CaltechDATA at California Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for CaltechDATA"
     },
     {
       "name": "finder-for-carnegie-mellon-kilthub",
       "source": "./plugins/r1-repositories/finder-for-carnegie-mellon-kilthub",
       "description": "Search KiltHub at Carnegie Mellon University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for KiltHub"
     },
     {
       "name": "finder-for-columbia-academic-commons",
       "source": "./plugins/r1-repositories/finder-for-columbia-academic-commons",
       "description": "Search Columbia Academic Commons at Columbia University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Columbia Academic Commons"
     },
     {
       "name": "finder-for-drexel-research-discovery",
       "source": "./plugins/r1-repositories/finder-for-drexel-research-discovery",
       "description": "Search Drexel Research Discovery at Drexel University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Drexel Research Discovery"
     },
     {
       "name": "finder-for-ecu-scholarship",
       "source": "./plugins/r1-repositories/finder-for-ecu-scholarship",
       "description": "Search The ScholarShip at East Carolina University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for The ScholarShip"
     },
     {
       "name": "finder-for-harvard-dash",
       "source": "./plugins/r1-repositories/finder-for-harvard-dash",
       "description": "Search Digital Access to Scholarship at Harvard (DASH) at Harvard University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Digital Access to Scholarship at Harvard (DASH)"
     },
     {
       "name": "finder-for-johns-hopkins-research-data",
       "source": "./plugins/r1-repositories/finder-for-johns-hopkins-research-data",
       "description": "Search Johns Hopkins Research Data Repository at Johns Hopkins University via DataCite. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Johns Hopkins Research Data Repository"
     },
     {
       "name": "finder-for-lehigh-preserve",
       "source": "./plugins/r1-repositories/finder-for-lehigh-preserve",
       "description": "Search Lehigh Preserve at Lehigh University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Lehigh Preserve"
     },
     {
       "name": "finder-for-mit-dspace",
       "source": "./plugins/r1-repositories/finder-for-mit-dspace",
       "description": "Search DSpace@MIT at Massachusetts Institute of Technology via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for DSpace@MIT"
     },
     {
       "name": "finder-for-montana-state-scholarworks",
       "source": "./plugins/r1-repositories/finder-for-montana-state-scholarworks",
       "description": "Search Montana State ScholarWorks at Montana State University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Montana State ScholarWorks"
     },
     {
       "name": "finder-for-ncsu-repository",
       "source": "./plugins/r1-repositories/finder-for-ncsu-repository",
       "description": "Search NC State Repository at North Carolina State University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for NC State Repository"
     },
     {
       "name": "finder-for-northeastern-drs",
       "source": "./plugins/r1-repositories/finder-for-northeastern-drs",
       "description": "Search Digital Repository Service at Northeastern University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Digital Repository Service"
     },
     {
       "name": "finder-for-nyu-ultraviolet",
       "source": "./plugins/r1-repositories/finder-for-nyu-ultraviolet",
       "description": "Search NYU UltraViolet at New York University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for NYU UltraViolet"
     },
     {
       "name": "finder-for-penn-scholarlycommons",
       "source": "./plugins/r1-repositories/finder-for-penn-scholarlycommons",
       "description": "Search ScholarlyCommons at University of Pennsylvania via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for ScholarlyCommons"
     },
     {
       "name": "finder-for-penn-state-scholarsphere",
       "source": "./plugins/r1-repositories/finder-for-penn-state-scholarsphere",
       "description": "Search ScholarSphere at Pennsylvania State University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for ScholarSphere"
     },
     {
       "name": "finder-for-princeton-data-commons",
       "source": "./plugins/r1-repositories/finder-for-princeton-data-commons",
       "description": "Search Princeton Data Commons at Princeton University via DataCite. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Princeton Data Commons"
     },
     {
       "name": "finder-for-stanford-digital-repository",
       "source": "./plugins/r1-repositories/finder-for-stanford-digital-repository",
       "description": "Search Stanford Digital Repository at Stanford University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Stanford Digital Repository"
     },
     {
       "name": "finder-for-tamu-oaktrust",
       "source": "./plugins/r1-repositories/finder-for-tamu-oaktrust",
       "description": "Search OAKTrust at Texas A&M University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for OAKTrust"
     },
     {
       "name": "finder-for-temple-scholarshare",
       "source": "./plugins/r1-repositories/finder-for-temple-scholarshare",
       "description": "Search TUScholarShare at Temple University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for TUScholarShare"
     },
     {
       "name": "finder-for-ttu-thinktech",
       "source": "./plugins/r1-repositories/finder-for-ttu-thinktech",
       "description": "Search ThinkTech at Texas Tech University via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for ThinkTech"
     },
     {
       "name": "finder-for-umaine-digitalcommons",
       "source": "./plugins/r1-repositories/finder-for-umaine-digitalcommons",
       "description": "Search DigitalCommons@UMaine at University of Maine via OpenAlex. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for DigitalCommons@UMaine"
     },
     {
       "name": "finder-for-uva-libradata",
       "source": "./plugins/r1-repositories/finder-for-uva-libradata",
       "description": "Search LibraData at University of Virginia via DataCite. Check public citation metadata against that repository.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for LibraData"
     },
     {
       "name": "finder-for-r1-baylor-medicine",
       "source": "./plugins/r1-campuses/finder-for-r1-baylor-medicine",
       "description": "Find DataCite records linked to Baylor College of Medicine by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Baylor College of Medicine"
     },
     {
       "name": "finder-for-r1-baylor-university",
       "source": "./plugins/r1-campuses/finder-for-r1-baylor-university",
       "description": "Find DataCite records linked to Baylor University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Baylor University"
     },
     {
       "name": "finder-for-r1-boston-college",
       "source": "./plugins/r1-campuses/finder-for-r1-boston-college",
       "description": "Find DataCite records linked to Boston College by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Boston College"
     },
     {
       "name": "finder-for-r1-carnegie-mellon",
       "source": "./plugins/r1-campuses/finder-for-r1-carnegie-mellon",
       "description": "Find DataCite records linked to Carnegie Mellon University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Carnegie Mellon University"
     },
     {
       "name": "finder-for-r1-cornell",
       "source": "./plugins/r1-campuses/finder-for-r1-cornell",
       "description": "Find DataCite records linked to Cornell University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Cornell University"
     },
     {
       "name": "finder-for-r1-drexel",
       "source": "./plugins/r1-campuses/finder-for-r1-drexel",
       "description": "Find DataCite records linked to Drexel University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Drexel University"
     },
     {
       "name": "finder-for-r1-east-carolina",
       "source": "./plugins/r1-campuses/finder-for-r1-east-carolina",
       "description": "Find DataCite records linked to East Carolina University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for East Carolina University"
     },
     {
       "name": "finder-for-r1-emory",
       "source": "./plugins/r1-campuses/finder-for-r1-emory",
       "description": "Find DataCite records linked to Emory University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Emory University"
     },
     {
       "name": "finder-for-r1-florida-state",
       "source": "./plugins/r1-campuses/finder-for-r1-florida-state",
       "description": "Find DataCite records linked to Florida State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Florida State University"
     },
     {
       "name": "finder-for-r1-george-washington",
       "source": "./plugins/r1-campuses/finder-for-r1-george-washington",
       "description": "Find DataCite records linked to George Washington University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for George Washington University"
     },
     {
       "name": "finder-for-r1-georgetown",
       "source": "./plugins/r1-campuses/finder-for-r1-georgetown",
       "description": "Find DataCite records linked to Georgetown University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Georgetown University"
     },
     {
       "name": "finder-for-r1-iu-indianapolis",
       "source": "./plugins/r1-campuses/finder-for-r1-iu-indianapolis",
       "description": "Find DataCite records linked to Indiana University-Purdue University-Indianapolis by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Indiana University–Purdue University–Indianapolis"
     },
     {
       "name": "finder-for-r1-johns-hopkins",
       "source": "./plugins/r1-campuses/finder-for-r1-johns-hopkins",
       "description": "Find DataCite records linked to Johns Hopkins University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Johns Hopkins University"
     },
     {
       "name": "finder-for-r1-kent-state",
       "source": "./plugins/r1-campuses/finder-for-r1-kent-state",
       "description": "Find DataCite records linked to Kent State University at Kent by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Kent State University at Kent"
     },
     {
       "name": "finder-for-r1-lehigh",
       "source": "./plugins/r1-campuses/finder-for-r1-lehigh",
       "description": "Find DataCite records linked to Lehigh University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Lehigh University"
     },
     {
       "name": "finder-for-r1-missouri-s-and-t",
       "source": "./plugins/r1-campuses/finder-for-r1-missouri-s-and-t",
       "description": "Find DataCite records linked to Missouri University of Science and Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Missouri University of Science and Technology"
     },
     {
       "name": "finder-for-r1-mizzou",
       "source": "./plugins/r1-campuses/finder-for-r1-mizzou",
       "description": "Find DataCite records linked to University of Missouri-Columbia by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Missouri–Columbia"
     },
     {
       "name": "finder-for-r1-montana-state",
       "source": "./plugins/r1-campuses/finder-for-r1-montana-state",
       "description": "Find DataCite records linked to Montana State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Montana State University"
     },
     {
       "name": "finder-for-r1-nc-state",
       "source": "./plugins/r1-campuses/finder-for-r1-nc-state",
       "description": "Find DataCite records linked to North Carolina State University at Raleigh by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for North Carolina State University at Raleigh"
     },
     {
       "name": "finder-for-r1-northeastern",
       "source": "./plugins/r1-campuses/finder-for-r1-northeastern",
       "description": "Find DataCite records linked to Northeastern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Northeastern University"
     },
     {
       "name": "finder-for-r1-ohio-state",
       "source": "./plugins/r1-campuses/finder-for-r1-ohio-state",
       "description": "Find DataCite records linked to Ohio State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Ohio State University–Main Campus"
     },
     {
       "name": "finder-for-r1-penn-state",
       "source": "./plugins/r1-campuses/finder-for-r1-penn-state",
       "description": "Find DataCite records linked to Pennsylvania State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Pennsylvania State University–Main Campus"
     },
     {
       "name": "finder-for-r1-princeton",
       "source": "./plugins/r1-campuses/finder-for-r1-princeton",
       "description": "Find DataCite records linked to Princeton University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Princeton University"
     },
     {
       "name": "finder-for-r1-rutgers",
       "source": "./plugins/r1-campuses/finder-for-r1-rutgers",
       "description": "Find DataCite records linked to Rutgers University-New Brunswick by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Rutgers University–New Brunswick"
     },
     {
       "name": "finder-for-r1-texas-a-and-m",
       "source": "./plugins/r1-campuses/finder-for-r1-texas-a-and-m",
       "description": "Find DataCite records linked to Texas A&M University-College Station by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Texas A&M University–College Station"
     },
     {
       "name": "finder-for-r1-texas-tech",
       "source": "./plugins/r1-campuses/finder-for-r1-texas-tech",
       "description": "Find DataCite records linked to Texas Tech University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Texas Tech University"
     },
     {
       "name": "finder-for-r1-tufts",
       "source": "./plugins/r1-campuses/finder-for-r1-tufts",
       "description": "Find DataCite records linked to Tufts University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Tufts University"
     },
     {
       "name": "finder-for-r1-tulane",
       "source": "./plugins/r1-campuses/finder-for-r1-tulane",
       "description": "Find DataCite records linked to Tulane University of Louisiana by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Tulane University of Louisiana"
     },
     {
       "name": "finder-for-r1-u-florida",
       "source": "./plugins/r1-campuses/finder-for-r1-u-florida",
       "description": "Find DataCite records linked to University of Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Florida"
     },
     {
       "name": "finder-for-r1-u-georgia",
       "source": "./plugins/r1-campuses/finder-for-r1-u-georgia",
       "description": "Find DataCite records linked to University of Georgia by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Georgia"
     },
     {
       "name": "finder-for-r1-u-houston",
       "source": "./plugins/r1-campuses/finder-for-r1-u-houston",
       "description": "Find DataCite records linked to University of Houston by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Houston"
     },
     {
       "name": "finder-for-r1-u-maine",
       "source": "./plugins/r1-campuses/finder-for-r1-u-maine",
       "description": "Find DataCite records linked to University of Maine by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Maine"
     },
     {
       "name": "finder-for-r1-u-michigan",
       "source": "./plugins/r1-campuses/finder-for-r1-u-michigan",
       "description": "Find DataCite records linked to University of Michigan-Ann Arbor by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Michigan–Ann Arbor"
     },
     {
       "name": "finder-for-r1-u-minnesota",
       "source": "./plugins/r1-campuses/finder-for-r1-u-minnesota",
       "description": "Find DataCite records linked to University of Minnesota-Twin Cities by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Minnesota–Twin Cities"
     },
     {
       "name": "finder-for-r1-u-north-dakota",
       "source": "./plugins/r1-campuses/finder-for-r1-u-north-dakota",
       "description": "Find DataCite records linked to University of North Dakota by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of North Dakota"
     },
     {
       "name": "finder-for-r1-u-oklahoma",
       "source": "./plugins/r1-campuses/finder-for-r1-u-oklahoma",
       "description": "Find DataCite records linked to University of Oklahoma-Norman Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Oklahoma–Norman Campus"
     },
     {
       "name": "finder-for-r1-u-rhode-island",
       "source": "./plugins/r1-campuses/finder-for-r1-u-rhode-island",
       "description": "Find DataCite records linked to University of Rhode Island by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Rhode Island"
     },
     {
       "name": "finder-for-r1-u-south-florida",
       "source": "./plugins/r1-campuses/finder-for-r1-u-south-florida",
       "description": "Find DataCite records linked to University of South Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of South Florida"
     },
     {
       "name": "finder-for-r1-u-virginia",
       "source": "./plugins/r1-campuses/finder-for-r1-u-virginia",
       "description": "Find DataCite records linked to University of Virginia-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Virginia–Main Campus"
     },
     {
       "name": "finder-for-r1-uc-berkeley",
       "source": "./plugins/r1-campuses/finder-for-r1-uc-berkeley",
       "description": "Find DataCite records linked to University of California-Berkeley by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Berkeley"
     },
     {
       "name": "finder-for-r1-uc-san-francisco",
       "source": "./plugins/r1-campuses/finder-for-r1-uc-san-francisco",
       "description": "Find DataCite records linked to University of California-San Francisco by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, San Francisco"
     },
     {
       "name": "finder-for-r1-uc-santa-barbara",
       "source": "./plugins/r1-campuses/finder-for-r1-uc-santa-barbara",
       "description": "Find DataCite records linked to University of California-Santa Barbara by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Santa Barbara"
     },
     {
       "name": "finder-for-r1-uc-santa-cruz",
       "source": "./plugins/r1-campuses/finder-for-r1-uc-santa-cruz",
       "description": "Find DataCite records linked to University of California-Santa Cruz by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Santa Cruz"
     },
     {
       "name": "finder-for-r1-umass-lowell",
       "source": "./plugins/r1-campuses/finder-for-r1-umass-lowell",
       "description": "Find DataCite records linked to University of Massachusetts-Lowell by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Massachusetts–Lowell"
     },
     {
       "name": "finder-for-r1-umbc",
       "source": "./plugins/r1-campuses/finder-for-r1-umbc",
       "description": "Find DataCite records linked to University of Maryland-Baltimore County by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Maryland, Baltimore County"
     },
     {
       "name": "finder-for-r1-umkc",
       "source": "./plugins/r1-campuses/finder-for-r1-umkc",
       "description": "Find DataCite records linked to University of Missouri-Kansas City by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Missouri–Kansas City"
     },
     {
       "name": "finder-for-r1-university-at-buffalo",
       "source": "./plugins/r1-campuses/finder-for-r1-university-at-buffalo",
       "description": "Find DataCite records linked to University at Buffalo by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University at Buffalo"
     },
     {
       "name": "finder-for-r1-unmc",
       "source": "./plugins/r1-campuses/finder-for-r1-unmc",
       "description": "Find DataCite records linked to University of Nebraska Medical Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Nebraska Medical Center"
     },
     {
       "name": "finder-for-r1-upenn",
       "source": "./plugins/r1-campuses/finder-for-r1-upenn",
       "description": "Find DataCite records linked to University of Pennsylvania by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Pennsylvania"
     },
     {
       "name": "finder-for-r1-ut-dallas",
       "source": "./plugins/r1-campuses/finder-for-r1-ut-dallas",
       "description": "Find DataCite records linked to The University of Texas at Dallas by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas at Dallas"
     },
     {
       "name": "finder-for-r1-ut-health-san-antonio",
       "source": "./plugins/r1-campuses/finder-for-r1-ut-health-san-antonio",
       "description": "Find DataCite records linked to The University of Texas Health Science Center at San Antonio by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas Health Science Center at San Antonio"
     },
     {
       "name": "finder-for-r1-ut-san-antonio",
       "source": "./plugins/r1-campuses/finder-for-r1-ut-san-antonio",
       "description": "Find DataCite records linked to The University of Texas at San Antonio by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas at San Antonio"
     },
     {
       "name": "finder-for-r1-ut-southwestern",
       "source": "./plugins/r1-campuses/finder-for-r1-ut-southwestern",
       "description": "Find DataCite records linked to University of Texas Southwestern Medical Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Texas Southwestern Medical Center"
     },
     {
       "name": "finder-for-r1-uthealth-houston",
       "source": "./plugins/r1-campuses/finder-for-r1-uthealth-houston",
       "description": "Find DataCite records linked to The University of Texas Health Science Center at Houston by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas Health Science Center at Houston"
     },
     {
       "name": "finder-for-r1-washu-st-louis",
       "source": "./plugins/r1-campuses/finder-for-r1-washu-st-louis",
       "description": "Find DataCite records linked to Washington University in St Louis by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Washington University in St. Louis"
     },
     {
       "name": "finder-for-r1-wayne-state",
       "source": "./plugins/r1-campuses/finder-for-r1-wayne-state",
       "description": "Find DataCite records linked to Wayne State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Wayne State University"
     },
     {
       "name": "finder-for-r1-weill-cornell",
       "source": "./plugins/r1-campuses/finder-for-r1-weill-cornell",
       "description": "Find DataCite records linked to Weill Medical College of Cornell University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Weill Medical College of Cornell University"
     },
     {
       "name": "r1-affiliation-american-u",
       "source": "./plugins/r1-campuses/r1-affiliation-american-u",
       "description": "Find DataCite records linked to American University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for American University"
     },
     {
       "name": "r1-affiliation-arizona-state",
       "source": "./plugins/r1-campuses/r1-affiliation-arizona-state",
       "description": "Find DataCite records linked to Arizona State University Campus Immersion by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Arizona State University Campus Immersion"
     },
     {
       "name": "r1-affiliation-auburn",
       "source": "./plugins/r1-campuses/r1-affiliation-auburn",
       "description": "Find DataCite records linked to Auburn University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Auburn University"
     },
     {
       "name": "r1-affiliation-binghamton",
       "source": "./plugins/r1-campuses/r1-affiliation-binghamton",
       "description": "Find DataCite records linked to Binghamton University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Binghamton University"
     },
     {
       "name": "r1-affiliation-boston-u",
       "source": "./plugins/r1-campuses/r1-affiliation-boston-u",
       "description": "Find DataCite records linked to Boston University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Boston University"
     },
     {
       "name": "r1-affiliation-brandeis",
       "source": "./plugins/r1-campuses/r1-affiliation-brandeis",
       "description": "Find DataCite records linked to Brandeis University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Brandeis University"
     },
     {
       "name": "r1-affiliation-brown",
       "source": "./plugins/r1-campuses/r1-affiliation-brown",
       "description": "Find DataCite records linked to Brown University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Brown University"
     },
     {
       "name": "r1-affiliation-byu",
       "source": "./plugins/r1-campuses/r1-affiliation-byu",
       "description": "Find DataCite records linked to Brigham Young University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Brigham Young University"
     },
     {
       "name": "r1-affiliation-caltech",
       "source": "./plugins/r1-campuses/r1-affiliation-caltech",
       "description": "Find DataCite records linked to California Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for California Institute of Technology"
     },
     {
       "name": "r1-affiliation-case-western",
       "source": "./plugins/r1-campuses/r1-affiliation-case-western",
       "description": "Find DataCite records linked to Case Western Reserve University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Case Western Reserve University"
     },
     {
       "name": "r1-affiliation-catholic-u",
       "source": "./plugins/r1-campuses/r1-affiliation-catholic-u",
       "description": "Find DataCite records linked to The Catholic University of America by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The Catholic University of America"
     },
     {
       "name": "r1-affiliation-clemson",
       "source": "./plugins/r1-campuses/r1-affiliation-clemson",
       "description": "Find DataCite records linked to Clemson University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Clemson University"
     },
     {
       "name": "r1-affiliation-colorado-mines",
       "source": "./plugins/r1-campuses/r1-affiliation-colorado-mines",
       "description": "Find DataCite records linked to Colorado School of Mines by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Colorado School of Mines"
     },
     {
       "name": "r1-affiliation-colorado-state",
       "source": "./plugins/r1-campuses/r1-affiliation-colorado-state",
       "description": "Find DataCite records linked to Colorado State University-Fort Collins by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Colorado State University–Fort Collins"
     },
     {
       "name": "r1-affiliation-columbia",
       "source": "./plugins/r1-campuses/r1-affiliation-columbia",
       "description": "Find DataCite records linked to Columbia University in the City of New York by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Columbia University in the City of New York"
     },
     {
       "name": "r1-affiliation-cu-boulder",
       "source": "./plugins/r1-campuses/r1-affiliation-cu-boulder",
       "description": "Find DataCite records linked to University of Colorado Boulder by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Colorado Boulder"
     },
     {
       "name": "r1-affiliation-cu-denver-amc",
       "source": "./plugins/r1-campuses/r1-affiliation-cu-denver-amc",
       "description": "Find DataCite records linked to University of Colorado Denver/Anschutz Medical Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Colorado Denver/Anschutz Medical Campus"
     },
     {
       "name": "r1-affiliation-cuny-gc",
       "source": "./plugins/r1-campuses/r1-affiliation-cuny-gc",
       "description": "Find DataCite records linked to CUNY Graduate School and University Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for CUNY Graduate School and University Center"
     },
     {
       "name": "r1-affiliation-dartmouth",
       "source": "./plugins/r1-campuses/r1-affiliation-dartmouth",
       "description": "Find DataCite records linked to Dartmouth College by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Dartmouth College"
     },
     {
       "name": "r1-affiliation-duke",
       "source": "./plugins/r1-campuses/r1-affiliation-duke",
       "description": "Find DataCite records linked to Duke University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Duke University"
     },
     {
       "name": "r1-affiliation-fau",
       "source": "./plugins/r1-campuses/r1-affiliation-fau",
       "description": "Find DataCite records linked to Florida Atlantic University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Florida Atlantic University"
     },
     {
       "name": "r1-affiliation-fiu",
       "source": "./plugins/r1-campuses/r1-affiliation-fiu",
       "description": "Find DataCite records linked to Florida International University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Florida International University"
     },
     {
       "name": "r1-affiliation-george-mason",
       "source": "./plugins/r1-campuses/r1-affiliation-george-mason",
       "description": "Find DataCite records linked to George Mason University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for George Mason University"
     },
     {
       "name": "r1-affiliation-georgia-state",
       "source": "./plugins/r1-campuses/r1-affiliation-georgia-state",
       "description": "Find DataCite records linked to Georgia State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Georgia State University"
     },
     {
       "name": "r1-affiliation-georgia-tech",
       "source": "./plugins/r1-campuses/r1-affiliation-georgia-tech",
       "description": "Find DataCite records linked to Georgia Institute of Technology-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Georgia Institute of Technology–Main Campus"
     },
     {
       "name": "r1-affiliation-harvard",
       "source": "./plugins/r1-campuses/r1-affiliation-harvard",
       "description": "Find DataCite records linked to Harvard University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Harvard University"
     },
     {
       "name": "r1-affiliation-howard",
       "source": "./plugins/r1-campuses/r1-affiliation-howard",
       "description": "Find DataCite records linked to Howard University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Howard University"
     },
     {
       "name": "r1-affiliation-iowa-state",
       "source": "./plugins/r1-campuses/r1-affiliation-iowa-state",
       "description": "Find DataCite records linked to Iowa State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Iowa State University"
     },
     {
       "name": "r1-affiliation-iu-bloomington",
       "source": "./plugins/r1-campuses/r1-affiliation-iu-bloomington",
       "description": "Find DataCite records linked to Indiana University-Bloomington by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Indiana University–Bloomington"
     },
     {
       "name": "r1-affiliation-kansas-state",
       "source": "./plugins/r1-campuses/r1-affiliation-kansas-state",
       "description": "Find DataCite records linked to Kansas State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Kansas State University"
     },
     {
       "name": "r1-affiliation-loyola-chicago",
       "source": "./plugins/r1-campuses/r1-affiliation-loyola-chicago",
       "description": "Find DataCite records linked to Loyola University Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Loyola University Chicago"
     },
     {
       "name": "r1-affiliation-lsu",
       "source": "./plugins/r1-campuses/r1-affiliation-lsu",
       "description": "Find DataCite records linked to Louisiana State University and Agricultural & Mechanical College by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Louisiana State University and Agricultural & Mechanical College"
     },
     {
       "name": "r1-affiliation-michigan-state",
       "source": "./plugins/r1-campuses/r1-affiliation-michigan-state",
       "description": "Find DataCite records linked to Michigan State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Michigan State University"
     },
     {
       "name": "r1-affiliation-michigan-tech",
       "source": "./plugins/r1-campuses/r1-affiliation-michigan-tech",
       "description": "Find DataCite records linked to Michigan Technological University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Michigan Technological University"
     },
     {
       "name": "r1-affiliation-miss-state",
       "source": "./plugins/r1-campuses/r1-affiliation-miss-state",
       "description": "Find DataCite records linked to Mississippi State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Mississippi State University"
     },
     {
       "name": "r1-affiliation-mit",
       "source": "./plugins/r1-campuses/r1-affiliation-mit",
       "description": "Find DataCite records linked to Massachusetts Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Massachusetts Institute of Technology"
     },
     {
       "name": "r1-affiliation-musc",
       "source": "./plugins/r1-campuses/r1-affiliation-musc",
       "description": "Find DataCite records linked to Medical University of South Carolina by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Medical University of South Carolina"
     },
     {
       "name": "r1-affiliation-nau",
       "source": "./plugins/r1-campuses/r1-affiliation-nau",
       "description": "Find DataCite records linked to Northern Arizona University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Northern Arizona University"
     },
     {
       "name": "r1-affiliation-ndsu",
       "source": "./plugins/r1-campuses/r1-affiliation-ndsu",
       "description": "Find DataCite records linked to North Dakota State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for North Dakota State University–Main Campus"
     },
     {
       "name": "r1-affiliation-njit",
       "source": "./plugins/r1-campuses/r1-affiliation-njit",
       "description": "Find DataCite records linked to New Jersey Institute of Technology by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for New Jersey Institute of Technology"
     },
     {
       "name": "r1-affiliation-nmsu",
       "source": "./plugins/r1-campuses/r1-affiliation-nmsu",
       "description": "Find DataCite records linked to New Mexico State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for New Mexico State University–Main Campus"
     },
     {
       "name": "r1-affiliation-northwestern",
       "source": "./plugins/r1-campuses/r1-affiliation-northwestern",
       "description": "Find DataCite records linked to Northwestern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Northwestern University"
     },
     {
       "name": "r1-affiliation-notre-dame",
       "source": "./plugins/r1-campuses/r1-affiliation-notre-dame",
       "description": "Find DataCite records linked to University of Notre Dame by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Notre Dame"
     },
     {
       "name": "r1-affiliation-nova-se",
       "source": "./plugins/r1-campuses/r1-affiliation-nova-se",
       "description": "Find DataCite records linked to Nova Southeastern University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Nova Southeastern University"
     },
     {
       "name": "r1-affiliation-nyu",
       "source": "./plugins/r1-campuses/r1-affiliation-nyu",
       "description": "Find DataCite records linked to New York University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for New York University"
     },
     {
       "name": "r1-affiliation-ohio-u",
       "source": "./plugins/r1-campuses/r1-affiliation-ohio-u",
       "description": "Find DataCite records linked to Ohio University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Ohio University–Main Campus"
     },
     {
       "name": "r1-affiliation-oklahoma-state",
       "source": "./plugins/r1-campuses/r1-affiliation-oklahoma-state",
       "description": "Find DataCite records linked to Oklahoma State University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Oklahoma State University–Main Campus"
     },
     {
       "name": "r1-affiliation-old-dominion",
       "source": "./plugins/r1-campuses/r1-affiliation-old-dominion",
       "description": "Find DataCite records linked to Old Dominion University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Old Dominion University"
     },
     {
       "name": "r1-affiliation-ole-miss",
       "source": "./plugins/r1-campuses/r1-affiliation-ole-miss",
       "description": "Find DataCite records linked to University of Mississippi by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Mississippi"
     },
     {
       "name": "r1-affiliation-oregon-state",
       "source": "./plugins/r1-campuses/r1-affiliation-oregon-state",
       "description": "Find DataCite records linked to Oregon State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Oregon State University"
     },
     {
       "name": "r1-affiliation-pitt",
       "source": "./plugins/r1-campuses/r1-affiliation-pitt",
       "description": "Find DataCite records linked to University of Pittsburgh-Pittsburgh Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Pittsburgh–Pittsburgh Campus"
     },
     {
       "name": "r1-affiliation-purdue",
       "source": "./plugins/r1-campuses/r1-affiliation-purdue",
       "description": "Find DataCite records linked to Purdue University-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Purdue University–Main Campus"
     },
     {
       "name": "r1-affiliation-rice",
       "source": "./plugins/r1-campuses/r1-affiliation-rice",
       "description": "Find DataCite records linked to Rice University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Rice University"
     },
     {
       "name": "r1-affiliation-rpi",
       "source": "./plugins/r1-campuses/r1-affiliation-rpi",
       "description": "Find DataCite records linked to Rensselaer Polytechnic Institute by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Rensselaer Polytechnic Institute"
     },
     {
       "name": "r1-affiliation-saint-louis-u",
       "source": "./plugins/r1-campuses/r1-affiliation-saint-louis-u",
       "description": "Find DataCite records linked to Saint Louis University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Saint Louis University"
     },
     {
       "name": "r1-affiliation-sdsu",
       "source": "./plugins/r1-campuses/r1-affiliation-sdsu",
       "description": "Find DataCite records linked to San Diego State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for San Diego State University"
     },
     {
       "name": "r1-affiliation-siu-carbondale",
       "source": "./plugins/r1-campuses/r1-affiliation-siu-carbondale",
       "description": "Find DataCite records linked to Southern Illinois University-Carbondale by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Southern Illinois University–Carbondale"
     },
     {
       "name": "r1-affiliation-smu",
       "source": "./plugins/r1-campuses/r1-affiliation-smu",
       "description": "Find DataCite records linked to Southern Methodist University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Southern Methodist University"
     },
     {
       "name": "r1-affiliation-southern-miss",
       "source": "./plugins/r1-campuses/r1-affiliation-southern-miss",
       "description": "Find DataCite records linked to University of Southern Mississippi by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Southern Mississippi"
     },
     {
       "name": "r1-affiliation-stanford",
       "source": "./plugins/r1-campuses/r1-affiliation-stanford",
       "description": "Find DataCite records linked to Stanford University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Stanford University"
     },
     {
       "name": "r1-affiliation-stony-brook",
       "source": "./plugins/r1-campuses/r1-affiliation-stony-brook",
       "description": "Find DataCite records linked to Stony Brook University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Stony Brook University"
     },
     {
       "name": "r1-affiliation-syracuse",
       "source": "./plugins/r1-campuses/r1-affiliation-syracuse",
       "description": "Find DataCite records linked to Syracuse University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Syracuse University"
     },
     {
       "name": "r1-affiliation-temple",
       "source": "./plugins/r1-campuses/r1-affiliation-temple",
       "description": "Find DataCite records linked to Temple University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Temple University"
     },
     {
       "name": "r1-affiliation-u-alabama",
       "source": "./plugins/r1-campuses/r1-affiliation-u-alabama",
       "description": "Find DataCite records linked to The University of Alabama by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Alabama"
     },
     {
       "name": "r1-affiliation-u-arizona",
       "source": "./plugins/r1-campuses/r1-affiliation-u-arizona",
       "description": "Find DataCite records linked to University of Arizona by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Arizona"
     },
     {
       "name": "r1-affiliation-u-arkansas",
       "source": "./plugins/r1-campuses/r1-affiliation-u-arkansas",
       "description": "Find DataCite records linked to University of Arkansas by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Arkansas"
     },
     {
       "name": "r1-affiliation-u-cincinnati",
       "source": "./plugins/r1-campuses/r1-affiliation-u-cincinnati",
       "description": "Find DataCite records linked to University of Cincinnati-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Cincinnati–Main Campus"
     },
     {
       "name": "r1-affiliation-u-dayton",
       "source": "./plugins/r1-campuses/r1-affiliation-u-dayton",
       "description": "Find DataCite records linked to University of Dayton by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Dayton"
     },
     {
       "name": "r1-affiliation-u-delaware",
       "source": "./plugins/r1-campuses/r1-affiliation-u-delaware",
       "description": "Find DataCite records linked to University of Delaware by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Delaware"
     },
     {
       "name": "r1-affiliation-u-denver",
       "source": "./plugins/r1-campuses/r1-affiliation-u-denver",
       "description": "Find DataCite records linked to University of Denver by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Denver"
     },
     {
       "name": "r1-affiliation-u-idaho",
       "source": "./plugins/r1-campuses/r1-affiliation-u-idaho",
       "description": "Find DataCite records linked to University of Idaho by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Idaho"
     },
     {
       "name": "r1-affiliation-u-iowa",
       "source": "./plugins/r1-campuses/r1-affiliation-u-iowa",
       "description": "Find DataCite records linked to University of Iowa by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Iowa"
     },
     {
       "name": "r1-affiliation-u-kansas",
       "source": "./plugins/r1-campuses/r1-affiliation-u-kansas",
       "description": "Find DataCite records linked to University of Kansas by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Kansas"
     },
     {
       "name": "r1-affiliation-u-kentucky",
       "source": "./plugins/r1-campuses/r1-affiliation-u-kentucky",
       "description": "Find DataCite records linked to University of Kentucky by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Kentucky"
     },
     {
       "name": "r1-affiliation-u-louisville",
       "source": "./plugins/r1-campuses/r1-affiliation-u-louisville",
       "description": "Find DataCite records linked to University of Louisville by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Louisville"
     },
     {
       "name": "r1-affiliation-u-memphis",
       "source": "./plugins/r1-campuses/r1-affiliation-u-memphis",
       "description": "Find DataCite records linked to University of Memphis by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Memphis"
     },
     {
       "name": "r1-affiliation-u-miami",
       "source": "./plugins/r1-campuses/r1-affiliation-u-miami",
       "description": "Find DataCite records linked to University of Miami by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Miami"
     },
     {
       "name": "r1-affiliation-u-montana",
       "source": "./plugins/r1-campuses/r1-affiliation-u-montana",
       "description": "Find DataCite records linked to The University of Montana by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Montana"
     },
     {
       "name": "r1-affiliation-u-oregon",
       "source": "./plugins/r1-campuses/r1-affiliation-u-oregon",
       "description": "Find DataCite records linked to University of Oregon by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Oregon"
     },
     {
       "name": "r1-affiliation-u-rochester",
       "source": "./plugins/r1-campuses/r1-affiliation-u-rochester",
       "description": "Find DataCite records linked to University of Rochester by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Rochester"
     },
     {
       "name": "r1-affiliation-u-toledo",
       "source": "./plugins/r1-campuses/r1-affiliation-u-toledo",
       "description": "Find DataCite records linked to University of Toledo by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Toledo"
     },
     {
       "name": "r1-affiliation-u-utah",
       "source": "./plugins/r1-campuses/r1-affiliation-u-utah",
       "description": "Find DataCite records linked to University of Utah by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Utah"
     },
     {
       "name": "r1-affiliation-u-vermont",
       "source": "./plugins/r1-campuses/r1-affiliation-u-vermont",
       "description": "Find DataCite records linked to University of Vermont by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Vermont"
     },
     {
       "name": "r1-affiliation-u-wyoming",
       "source": "./plugins/r1-campuses/r1-affiliation-u-wyoming",
       "description": "Find DataCite records linked to University of Wyoming by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Wyoming"
     },
     {
       "name": "r1-affiliation-uab",
       "source": "./plugins/r1-campuses/r1-affiliation-uab",
       "description": "Find DataCite records linked to University of Alabama at Birmingham by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Alabama at Birmingham"
     },
     {
       "name": "r1-affiliation-ualbany",
       "source": "./plugins/r1-campuses/r1-affiliation-ualbany",
       "description": "Find DataCite records linked to University at Albany by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University at Albany"
     },
     {
       "name": "r1-affiliation-uc-davis",
       "source": "./plugins/r1-campuses/r1-affiliation-uc-davis",
       "description": "Find DataCite records linked to University of California-Davis by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Davis"
     },
     {
       "name": "r1-affiliation-uc-irvine",
       "source": "./plugins/r1-campuses/r1-affiliation-uc-irvine",
       "description": "Find DataCite records linked to University of California-Irvine by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Irvine"
     },
     {
       "name": "r1-affiliation-uc-merced",
       "source": "./plugins/r1-campuses/r1-affiliation-uc-merced",
       "description": "Find DataCite records linked to University of California-Merced by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Merced"
     },
     {
       "name": "r1-affiliation-uc-riverside",
       "source": "./plugins/r1-campuses/r1-affiliation-uc-riverside",
       "description": "Find DataCite records linked to University of California-Riverside by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Riverside"
     },
     {
       "name": "r1-affiliation-uc-san-diego",
       "source": "./plugins/r1-campuses/r1-affiliation-uc-san-diego",
       "description": "Find DataCite records linked to University of California-San Diego by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, San Diego"
     },
     {
       "name": "r1-affiliation-ucf",
       "source": "./plugins/r1-campuses/r1-affiliation-ucf",
       "description": "Find DataCite records linked to University of Central Florida by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Central Florida"
     },
     {
       "name": "r1-affiliation-uchicago",
       "source": "./plugins/r1-campuses/r1-affiliation-uchicago",
       "description": "Find DataCite records linked to University of Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Chicago"
     },
     {
       "name": "r1-affiliation-ucla",
       "source": "./plugins/r1-campuses/r1-affiliation-ucla",
       "description": "Find DataCite records linked to University of California-Los Angeles by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of California, Los Angeles"
     },
     {
       "name": "r1-affiliation-uconn",
       "source": "./plugins/r1-campuses/r1-affiliation-uconn",
       "description": "Find DataCite records linked to University of Connecticut by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Connecticut"
     },
     {
       "name": "r1-affiliation-uh-manoa",
       "source": "./plugins/r1-campuses/r1-affiliation-uh-manoa",
       "description": "Find DataCite records linked to University of Hawaii at Manoa by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Hawaiʻi at Mānoa"
     },
     {
       "name": "r1-affiliation-uic",
       "source": "./plugins/r1-campuses/r1-affiliation-uic",
       "description": "Find DataCite records linked to University of Illinois Chicago by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Illinois Chicago"
     },
     {
       "name": "r1-affiliation-uiuc",
       "source": "./plugins/r1-campuses/r1-affiliation-uiuc",
       "description": "Find DataCite records linked to University of Illinois Urbana-Champaign by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Illinois Urbana–Champaign"
     },
     {
       "name": "r1-affiliation-ul-lafayette",
       "source": "./plugins/r1-campuses/r1-affiliation-ul-lafayette",
       "description": "Find DataCite records linked to University of Louisiana at Lafayette by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Louisiana at Lafayette"
     },
     {
       "name": "r1-affiliation-umass-amherst",
       "source": "./plugins/r1-campuses/r1-affiliation-umass-amherst",
       "description": "Find DataCite records linked to University of Massachusetts-Amherst by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Massachusetts–Amherst"
     },
     {
       "name": "r1-affiliation-umass-boston",
       "source": "./plugins/r1-campuses/r1-affiliation-umass-boston",
       "description": "Find DataCite records linked to University of Massachusetts-Boston by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Massachusetts–Boston"
     },
     {
       "name": "r1-affiliation-umb",
       "source": "./plugins/r1-campuses/r1-affiliation-umb",
       "description": "Find DataCite records linked to University of Maryland, Baltimore by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Maryland, Baltimore"
     },
     {
       "name": "r1-affiliation-umd",
       "source": "./plugins/r1-campuses/r1-affiliation-umd",
       "description": "Find DataCite records linked to University of Maryland-College Park by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Maryland, College Park"
     },
     {
       "name": "r1-affiliation-unc-chapel-hill",
       "source": "./plugins/r1-campuses/r1-affiliation-unc-chapel-hill",
       "description": "Find DataCite records linked to University of North Carolina at Chapel Hill by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of North Carolina at Chapel Hill"
     },
     {
       "name": "r1-affiliation-unc-charlotte",
       "source": "./plugins/r1-campuses/r1-affiliation-unc-charlotte",
       "description": "Find DataCite records linked to University of North Carolina at Charlotte by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of North Carolina at Charlotte"
     },
     {
       "name": "r1-affiliation-unh",
       "source": "./plugins/r1-campuses/r1-affiliation-unh",
       "description": "Find DataCite records linked to University of New Hampshire-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of New Hampshire–Main Campus"
     },
     {
       "name": "r1-affiliation-unl",
       "source": "./plugins/r1-campuses/r1-affiliation-unl",
       "description": "Find DataCite records linked to University of Nebraska-Lincoln by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Nebraska–Lincoln"
     },
     {
       "name": "r1-affiliation-unlv",
       "source": "./plugins/r1-campuses/r1-affiliation-unlv",
       "description": "Find DataCite records linked to University of Nevada-Las Vegas by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Nevada–Las Vegas"
     },
     {
       "name": "r1-affiliation-unm",
       "source": "./plugins/r1-campuses/r1-affiliation-unm",
       "description": "Find DataCite records linked to University of New Mexico-Main Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of New Mexico–Main Campus"
     },
     {
       "name": "r1-affiliation-unr",
       "source": "./plugins/r1-campuses/r1-affiliation-unr",
       "description": "Find DataCite records linked to University of Nevada-Reno by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Nevada–Reno"
     },
     {
       "name": "r1-affiliation-unt",
       "source": "./plugins/r1-campuses/r1-affiliation-unt",
       "description": "Find DataCite records linked to University of North Texas by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of North Texas"
     },
     {
       "name": "r1-affiliation-uofsc",
       "source": "./plugins/r1-campuses/r1-affiliation-uofsc",
       "description": "Find DataCite records linked to University of South Carolina-Columbia by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of South Carolina–Columbia"
     },
     {
       "name": "r1-affiliation-usc",
       "source": "./plugins/r1-campuses/r1-affiliation-usc",
       "description": "Find DataCite records linked to University of Southern California by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Southern California"
     },
     {
       "name": "r1-affiliation-ut-arlington",
       "source": "./plugins/r1-campuses/r1-affiliation-ut-arlington",
       "description": "Find DataCite records linked to The University of Texas at Arlington by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas at Arlington"
     },
     {
       "name": "r1-affiliation-ut-austin",
       "source": "./plugins/r1-campuses/r1-affiliation-ut-austin",
       "description": "Find DataCite records linked to The University of Texas at Austin by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas at Austin"
     },
     {
       "name": "r1-affiliation-ut-knoxville",
       "source": "./plugins/r1-campuses/r1-affiliation-ut-knoxville",
       "description": "Find DataCite records linked to The University of Tennessee-Knoxville by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Tennessee–Knoxville"
     },
     {
       "name": "r1-affiliation-utah-state",
       "source": "./plugins/r1-campuses/r1-affiliation-utah-state",
       "description": "Find DataCite records linked to Utah State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Utah State University"
     },
     {
       "name": "r1-affiliation-utep",
       "source": "./plugins/r1-campuses/r1-affiliation-utep",
       "description": "Find DataCite records linked to The University of Texas at El Paso by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Texas at El Paso"
     },
     {
       "name": "r1-affiliation-uthsc",
       "source": "./plugins/r1-campuses/r1-affiliation-uthsc",
       "description": "Find DataCite records linked to The University of Tennessee Health Science Center by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for The University of Tennessee Health Science Center"
     },
     {
       "name": "r1-affiliation-uw-madison",
       "source": "./plugins/r1-campuses/r1-affiliation-uw-madison",
       "description": "Find DataCite records linked to University of Wisconsin-Madison by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Wisconsin–Madison"
     },
     {
       "name": "r1-affiliation-uw-milwaukee",
       "source": "./plugins/r1-campuses/r1-affiliation-uw-milwaukee",
       "description": "Find DataCite records linked to University of Wisconsin-Milwaukee by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Wisconsin–Milwaukee"
     },
     {
       "name": "r1-affiliation-uw-seattle",
       "source": "./plugins/r1-campuses/r1-affiliation-uw-seattle",
       "description": "Find DataCite records linked to University of Washington-Seattle Campus by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for University of Washington–Seattle Campus"
     },
     {
       "name": "r1-affiliation-vanderbilt",
       "source": "./plugins/r1-campuses/r1-affiliation-vanderbilt",
       "description": "Find DataCite records linked to Vanderbilt University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Vanderbilt University"
     },
     {
       "name": "r1-affiliation-vcu",
       "source": "./plugins/r1-campuses/r1-affiliation-vcu",
       "description": "Find DataCite records linked to Virginia Commonwealth University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Virginia Commonwealth University"
     },
     {
       "name": "r1-affiliation-virginia-tech",
       "source": "./plugins/r1-campuses/r1-affiliation-virginia-tech",
       "description": "Find DataCite records linked to Virginia Polytechnic Institute and State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Virginia Polytechnic Institute and State University"
     },
     {
       "name": "r1-affiliation-wash-state",
       "source": "./plugins/r1-campuses/r1-affiliation-wash-state",
       "description": "Find DataCite records linked to Washington State University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Washington State University"
     },
     {
       "name": "r1-affiliation-william-and-mary",
       "source": "./plugins/r1-campuses/r1-affiliation-william-and-mary",
       "description": "Find DataCite records linked to William & Mary by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for William & Mary"
     },
     {
       "name": "r1-affiliation-wpi",
       "source": "./plugins/r1-campuses/r1-affiliation-wpi",
       "description": "Find DataCite records linked to Worcester Polytechnic Institute by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Worcester Polytechnic Institute"
     },
     {
       "name": "r1-affiliation-wvu",
       "source": "./plugins/r1-campuses/r1-affiliation-wvu",
       "description": "Find DataCite records linked to West Virginia University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for West Virginia University"
     },
     {
       "name": "r1-affiliation-yale",
       "source": "./plugins/r1-campuses/r1-affiliation-yale",
       "description": "Find DataCite records linked to Yale University by a creator or contributor affiliation. Verify citations and prepare research translations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Yale University"
     },
     {
       "name": "finder-for-tulane-theses",
       "source": "./plugins/r1-direct/finder-for-tulane-theses",
       "description": "Search Tulane Theses and Dissertations Archive (Tulane University) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for Tulane Theses"
     },
     {
       "name": "finder-for-uc-berkeley-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-berkeley-escholarship",
       "description": "Search eScholarship, UC Berkeley (UC Berkeley) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for UC Berkeley eScholarship"
     },
     {
       "name": "finder-for-uc-santa-barbara-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-santa-barbara-escholarship",
       "description": "Search eScholarship, UC Santa Barbara (UC Santa Barbara) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for UC Santa Barbara eScholarship"
     },
     {
       "name": "finder-for-uc-santa-cruz-escholarship",
       "source": "./plugins/r1-direct/finder-for-uc-santa-cruz-escholarship",
       "description": "Search eScholarship, UC Santa Cruz (UC Santa Cruz) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for UC Santa Cruz eScholarship"
     },
     {
       "name": "finder-for-ucsf-escholarship",
       "source": "./plugins/r1-direct/finder-for-ucsf-escholarship",
       "description": "Search eScholarship, UC San Francisco (UC San Francisco) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for UCSF eScholarship"
     },
     {
       "name": "finder-for-umbc-scholarworks",
       "source": "./plugins/r1-direct/finder-for-umbc-scholarworks",
       "description": "Search ScholarWorks@UMBC (University of Maryland, Baltimore County) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for ScholarWorks@UMBC"
     },
     {
       "name": "finder-for-ut-dallas-theses",
       "source": "./plugins/r1-direct/finder-for-ut-dallas-theses",
       "description": "Search UT Dallas Theses and Dissertations (UT Dallas) and check one exact public record. Asks the source directly.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for UT Dallas Theses"
     },
     {
       "name": "finder-for-chop-dataverse",
       "source": "./plugins/finder-for-chop-dataverse",
       "description": "Search the Children's Hospital of Philadelphia collection in Harvard Dataverse and check an exact dataset DOI. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for CHOP Dataverse"
     },
     {
       "name": "finder-for-gsk",
       "source": "./plugins/finder-for-gsk",
       "description": "Search trial registrations with GSK as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for GSK Study Register"
     },
     {
       "name": "finder-for-internet-archive",
       "source": "./plugins/finder-for-internet-archive",
       "description": "Search the Internet Archive for research items, read an item's metadata and file list, and check a backup against your own checksums. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Internet Archive"
     },
     {
       "name": "finder-for-monell",
       "source": "./plugins/finder-for-monell",
       "description": "Search PubMed articles by Monell Chemical Senses Center authors on taste and smell, and check an exact PubMed ID. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Monell Chemical Senses Center"
     },
     {
       "name": "finder-for-msk-cbioportal",
       "source": "./plugins/finder-for-msk-cbioportal",
       "description": "Search public cancer genomics studies on the cBioPortal site that Memorial Sloan Kettering hosts, and check an exact study ID. Study metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Memorial Sloan Kettering cBioPortal"
     },
     {
       "name": "finder-for-regeneron",
       "source": "./plugins/finder-for-regeneron",
       "description": "Search trial registrations with Regeneron as the lead sponsor and check an exact NCT number. ClinicalTrials.gov metadata with source links.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for Regeneron Clinical Research"
     },
     {
       "name": "finder-for-uc-berkeley-research-data",
       "source": "./plugins/finder-for-uc-berkeley-research-data",
       "description": "Search datasets in Dryad by UC Berkeley authors and check an exact dataset DOI. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UC Berkeley Research Data"
     },
     {
       "name": "finder-for-wistar",
       "source": "./plugins/finder-for-wistar",
       "description": "Search GEO datasets submitted by The Wistar Institute and check an exact GSE accession. Public metadata with source links.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for The Wistar Institute"
     },
     {
@@ -1896,581 +1896,581 @@
       "name": "finder-for-arxiv",
       "source": "./plugins/claude/finder-for-arxiv",
       "description": "Search arXiv preprints indexed by DataCite or check an arXiv ID or DOI. Public citation metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for arXiv"
     },
     {
       "name": "finder-for-biorxiv",
       "source": "./plugins/claude/finder-for-biorxiv",
       "description": "Search bioRxiv biology preprints or check a preprint DOI. Public citation metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for bioRxiv"
     },
     {
       "name": "finder-for-medrxiv",
       "source": "./plugins/claude/finder-for-medrxiv",
       "description": "Search medRxiv health-science preprints or check a preprint DOI. Public citation metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for medRxiv"
     },
     {
       "name": "finder-for-pubmed-central",
       "source": "./plugins/claude/finder-for-pubmed-central",
       "description": "Search PubMed Central articles or check a PMCID. Public citation metadata with source links, not full text.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for PubMed Central"
     },
     {
       "name": "finder-for-osf-preprints",
       "source": "./plugins/claude/finder-for-osf-preprints",
       "description": "Search public OSF preprints and check an exact preprint version. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for OSF Preprints"
     },
     {
       "name": "finder-for-osf-registrations",
       "source": "./plugins/claude/finder-for-osf-registrations",
       "description": "Search public OSF registrations and check a registered study plan. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for OSF Registrations"
     },
     {
       "name": "finder-for-analyze-boston",
       "source": "./plugins/claude/finder-for-analyze-boston",
       "description": "Search City of Boston open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Analyze Boston"
     },
     {
       "name": "finder-for-ans-malacology",
       "source": "./plugins/claude/finder-for-ans-malacology",
       "description": "Search mollusk specimen records from the Academy of Natural Sciences in GBIF and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Academy of Natural Sciences Malacology"
     },
     {
       "name": "finder-for-cambridge-open-data",
       "source": "./plugins/claude/finder-for-cambridge-open-data",
       "description": "Search City of Cambridge, Massachusetts open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Cambridge Open Data"
     },
     {
       "name": "finder-for-connecticut-open-data",
       "source": "./plugins/claude/finder-for-connecticut-open-data",
       "description": "Search State of Connecticut open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Connecticut Open Data"
     },
     {
       "name": "finder-for-dandi",
       "source": "./plugins/claude/finder-for-dandi",
       "description": "Search published neuroscience datasets in the DANDI Archive and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for DANDI Archive"
     },
     {
       "name": "finder-for-delaware-open-data",
       "source": "./plugins/claude/finder-for-delaware-open-data",
       "description": "Search State of Delaware open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Delaware Open Data"
     },
     {
       "name": "finder-for-dvrpc",
       "source": "./plugins/claude/finder-for-dvrpc",
       "description": "Search Philadelphia-region traffic count layers from DVRPC and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for DVRPC Traffic Data"
     },
     {
       "name": "finder-for-genie",
       "source": "./plugins/claude/finder-for-genie",
       "description": "Search AACR Project GENIE release documentation and public literature citations and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for AACR Project GENIE"
     },
     {
       "name": "finder-for-gnomad",
       "source": "./plugins/claude/finder-for-gnomad",
       "description": "Search gnomAD gene reference metadata by exact symbol and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Broad gnomAD"
     },
     {
       "name": "finder-for-harvard-herbaria",
       "source": "./plugins/claude/finder-for-harvard-herbaria",
       "description": "Search plant specimen records from the Harvard University Herbaria in GBIF and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Harvard University Herbaria"
     },
     {
       "name": "finder-for-harvard-mcz",
       "source": "./plugins/claude/finder-for-harvard-mcz",
       "description": "Search animal specimen records from the Harvard Museum of Comparative Zoology in GBIF and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Harvard Museum of Comparative Zoology"
     },
     {
       "name": "finder-for-jpal-dataverse",
       "source": "./plugins/claude/finder-for-jpal-dataverse",
       "description": "Search the MIT J-PAL collection in Harvard Dataverse and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for MIT J-PAL Dataverse"
     },
     {
       "name": "finder-for-massgis",
       "source": "./plugins/claude/finder-for-massgis",
       "description": "Search Massachusetts geospatial datasets in the MassGIS Data Hub and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for MassGIS Data Hub"
     },
     {
       "name": "finder-for-new-jersey-open-data",
       "source": "./plugins/claude/finder-for-new-jersey-open-data",
       "description": "Search State of New Jersey open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for New Jersey Open Data"
     },
     {
       "name": "finder-for-nybg-herbarium",
       "source": "./plugins/claude/finder-for-nybg-herbarium",
       "description": "Search plant specimen records from the New York Botanical Garden in GBIF and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for New York Botanical Garden Herbarium"
     },
     {
       "name": "finder-for-nyc-open-data",
       "source": "./plugins/claude/finder-for-nyc-open-data",
       "description": "Search New York City open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for NYC Open Data"
     },
     {
       "name": "finder-for-open-data-philly",
       "source": "./plugins/claude/finder-for-open-data-philly",
       "description": "Search Philadelphia-region open datasets in OpenDataPhilly and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for OpenDataPhilly"
     },
     {
       "name": "finder-for-open-new-york",
       "source": "./plugins/claude/finder-for-open-new-york",
       "description": "Search New York State open datasets and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Open New York State"
     },
     {
       "name": "finder-for-physionet",
       "source": "./plugins/claude/finder-for-physionet",
       "description": "Search PhysioNet datasets by DataCite DOI and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for PhysioNet DOI Catalog"
     },
     {
       "name": "finder-for-tufts-dataverse",
       "source": "./plugins/claude/finder-for-tufts-dataverse",
       "description": "Search the Tufts collection in Harvard Dataverse and check an exact record. Public metadata with source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "displayName": "Finder for Tufts Dataverse"
     },
     {
       "name": "finder-for-amsterdam",
       "source": "./plugins/claude/finder-for-amsterdam",
       "description": "Search public University of Amsterdam research records in UvA-DARE through the OpenAIRE index and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for University of Amsterdam"
     },
     {
       "name": "finder-for-barcelona",
       "source": "./plugins/claude/finder-for-barcelona",
       "description": "Search public University of Barcelona research records in Dipòsit Digital and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for University of Barcelona"
     },
     {
       "name": "finder-for-freiburg",
       "source": "./plugins/claude/finder-for-freiburg",
       "description": "Search public University of Freiburg research records in FreiDok Plus and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for University of Freiburg"
     },
     {
       "name": "finder-for-heidelberg",
       "source": "./plugins/claude/finder-for-heidelberg",
       "description": "Search public Heidelberg University research records in heiDOK through the OpenAIRE index and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Heidelberg University"
     },
     {
       "name": "finder-for-helsinki",
       "source": "./plugins/claude/finder-for-helsinki",
       "description": "Search public research records in Helda from the University of Helsinki and partner organisations and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for University of Helsinki and Helda Client Organisations"
     },
     {
       "name": "finder-for-leiden",
       "source": "./plugins/claude/finder-for-leiden",
       "description": "Search public Leiden University and LUMC research records in Leiden Repository through the OpenAIRE index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Leiden University and LUMC Collections"
     },
     {
       "name": "finder-for-leuven",
       "source": "./plugins/claude/finder-for-leuven",
       "description": "Search public KU Leuven Association research records in Lirias and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for KU Leuven Association"
     },
     {
       "name": "finder-for-lund",
       "source": "./plugins/claude/finder-for-lund",
       "description": "Search public Lund University research records in LUP and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Lund University"
     },
     {
       "name": "finder-for-milan",
       "source": "./plugins/claude/finder-for-milan",
       "description": "Search public University of Milan research records in AIR through the OpenAIRE index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for University of Milan"
     },
     {
       "name": "finder-for-trinity",
       "source": "./plugins/claude/finder-for-trinity",
       "description": "Search public Trinity College Dublin research records in TARA through the OpenAIRE index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Trinity College Dublin"
     },
     {
       "name": "finder-for-acu-honors",
       "source": "./plugins/claude/finder-for-acu-honors",
       "description": "Search public Abilene Christian University honors works and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Abilene Christian University Honors Works"
     },
     {
       "name": "finder-for-des-moines-pa",
       "source": "./plugins/claude/finder-for-des-moines-pa",
       "description": "Search public Des Moines University Physician Associate student works and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Des Moines University Physician Associate Student Works"
     },
     {
       "name": "finder-for-mtsu-jewlscholar",
       "source": "./plugins/claude/finder-for-mtsu-jewlscholar",
       "description": "Search public Middle Tennessee State University records in JEWLScholar and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Middle Tennessee State University Records in JEWLScholar"
     },
     {
       "name": "finder-for-oakland-university-repository",
       "source": "./plugins/claude/finder-for-oakland-university-repository",
       "description": "Search public Oakland University repository records and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for Oakland University Repository Records"
     },
     {
       "name": "finder-for-unk-art-papers",
       "source": "./plugins/claude/finder-for-unk-art-papers",
       "description": "Search public University of Nebraska at Kearney Art 895 research papers and check an exact record. Metadata with source links.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "displayName": "Finder for University of Nebraska at Kearney Art 895 Research Papers"
     },
     {
       "name": "finder-for-earthdata",
       "source": "./plugins/claude/finder-for-earthdata",
       "description": "Search Earth observation collections and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for NASA Earthdata"
     },
     {
       "name": "finder-for-sciencebase",
       "source": "./plugins/claude/finder-for-sciencebase",
       "description": "Search USGS research items and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for USGS ScienceBase"
     },
     {
       "name": "finder-for-osti",
       "source": "./plugins/claude/finder-for-osti",
       "description": "Search Department of Energy research records and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for DOE OSTI"
     },
     {
       "name": "finder-for-smithsonian",
       "source": "./plugins/claude/finder-for-smithsonian",
       "description": "Search Smithsonian datasets in DataCite and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Smithsonian Research Data"
     },
     {
       "name": "finder-for-crick",
       "source": "./plugins/claude/finder-for-crick",
       "description": "Search Francis Crick Institute datasets in DataCite and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Francis Crick Institute"
     },
     {
       "name": "finder-for-janelia",
       "source": "./plugins/claude/finder-for-janelia",
       "description": "Search Janelia datasets in DataCite and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for Janelia Research Campus"
     },
     {
       "name": "finder-for-usda",
       "source": "./plugins/claude/finder-for-usda",
       "description": "Search agricultural datasets in DataCite and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for USDA Ag Data Commons"
     },
     {
       "name": "finder-for-epa",
       "source": "./plugins/claude/finder-for-epa",
       "description": "Search facilities in the EPA TRI directory and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for EPA Toxics Release Inventory"
     },
     {
       "name": "finder-for-noaa",
       "source": "./plugins/claude/finder-for-noaa",
       "description": "Search water-level station metadata and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for NOAA CO-OPS"
     },
     {
       "name": "finder-for-blm",
       "source": "./plugins/claude/finder-for-blm",
       "description": "Search Bureau of Land Management map service metadata and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "Finder for BLM National GIS"
     },
     {
       "name": "finder-for-bls",
       "source": "./plugins/claude/finder-for-bls",
       "description": "Search Bureau of Labor Statistics surveys and series and check an exact record. Public metadata with source links.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "displayName": "Finder for BLS Surveys and Series"
     },
     {
       "name": "finder-for-oxford-ora",
       "source": "./plugins/claude/finder-for-oxford-ora",
       "description": "Search public research records in the Oxford University Research Archive (ORA) through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Oxford University Research Archive"
     },
     {
       "name": "finder-for-cambridge-apollo",
       "source": "./plugins/claude/finder-for-cambridge-apollo",
       "description": "Search public research records in Apollo, the University of Cambridge repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Cambridge Apollo"
     },
     {
       "name": "finder-for-ucl-research-data-repository",
       "source": "./plugins/claude/finder-for-ucl-research-data-repository",
       "description": "Search public datasets and other outputs in the University College London Research Data Repository through DataCite and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UCL Research Data Repository"
     },
     {
       "name": "finder-for-edinburgh-datashare",
       "source": "./plugins/claude/finder-for-edinburgh-datashare",
       "description": "Search public datasets in Edinburgh DataShare, the University of Edinburgh data repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Edinburgh DataShare"
     },
     {
       "name": "finder-for-zurich-zora",
       "source": "./plugins/claude/finder-for-zurich-zora",
       "description": "Search public research records in the Zurich Open Repository and Archive (ZORA) of the University of Zurich through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Zurich ZORA"
     },
     {
       "name": "finder-for-eth-zurich-research-collection",
       "source": "./plugins/claude/finder-for-eth-zurich-research-collection",
       "description": "Search public research records in the ETH Zurich Research Collection through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for ETH Zurich Research Collection"
     },
     {
       "name": "finder-for-epfl-infoscience",
       "source": "./plugins/claude/finder-for-epfl-infoscience",
       "description": "Search public research records in Infoscience, the EPFL repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for EPFL Infoscience"
     },
     {
       "name": "finder-for-cern-institutional-repository",
       "source": "./plugins/claude/finder-for-cern-institutional-repository",
       "description": "Search public research records in the CERN Repository through DataCite and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for CERN Repository"
     },
     {
       "name": "finder-for-toronto-tspace",
       "source": "./plugins/claude/finder-for-toronto-tspace",
       "description": "Search public research records in TSpace, the University of Toronto repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Toronto TSpace"
     },
     {
       "name": "finder-for-ubc-circle",
       "source": "./plugins/claude/finder-for-ubc-circle",
       "description": "Search public research records in cIRcle, the University of British Columbia repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UBC cIRcle"
     },
     {
       "name": "finder-for-cornell-ecommons",
       "source": "./plugins/claude/finder-for-cornell-ecommons",
       "description": "Search public research records in eCommons, the Cornell University repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Cornell eCommons"
     },
     {
       "name": "finder-for-michigan-deep-blue",
       "source": "./plugins/claude/finder-for-michigan-deep-blue",
       "description": "Search public research records in Deep Blue, the University of Michigan repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Michigan Deep Blue"
     },
     {
       "name": "finder-for-yale-dataverse",
       "source": "./plugins/claude/finder-for-yale-dataverse",
       "description": "Search published datasets in Yale Dataverse and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Yale Dataverse"
     },
     {
       "name": "finder-for-ucla-dataverse",
       "source": "./plugins/claude/finder-for-ucla-dataverse",
       "description": "Search published datasets in UCLA Dataverse and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UCLA Dataverse"
     },
     {
       "name": "finder-for-northwestern-prism",
       "source": "./plugins/claude/finder-for-northwestern-prism",
       "description": "Search published records in Prism, the Northwestern University repository for health sciences, and check an exact record. Public metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Northwestern Prism"
     },
     {
       "name": "finder-for-tec-de-monterrey",
       "source": "./plugins/claude/finder-for-tec-de-monterrey",
       "description": "Search public research records in the institutional repository of Tecnológico de Monterrey through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Tecnológico de Monterrey"
     },
     {
       "name": "finder-for-unam-tesis-digitales",
       "source": "./plugins/claude/finder-for-unam-tesis-digitales",
       "description": "Search public theses in Tesis Digitales, the thesis collection of Universidad Nacional Autónoma de México, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UNAM Tesis Digitales"
     },
     {
       "name": "finder-for-uba-repositorio-digital",
       "source": "./plugins/claude/finder-for-uba-repositorio-digital",
       "description": "Search public research records in the Repositorio Digital Institucional of Universidad de Buenos Aires through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Universidad de Buenos Aires"
     },
     {
       "name": "finder-for-kyoto-kurenai",
       "source": "./plugins/claude/finder-for-kyoto-kurenai",
       "description": "Search public research records in KURENAI, the Kyoto University repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Kyoto University KURENAI"
     },
     {
       "name": "finder-for-utokyo-repository",
       "source": "./plugins/claude/finder-for-utokyo-repository",
       "description": "Search public research records in the University of Tokyo repository through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UTokyo Repository"
     },
     {
       "name": "finder-for-nus-scholarbank",
       "source": "./plugins/claude/finder-for-nus-scholarbank",
       "description": "Search public research records in ScholarBank@NUS, the National University of Singapore repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for ScholarBank@NUS"
     },
     {
       "name": "finder-for-melbourne-minerva-access",
       "source": "./plugins/claude/finder-for-melbourne-minerva-access",
       "description": "Search public research records in Minerva Access, the University of Melbourne repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Melbourne Minerva Access"
     },
     {
       "name": "finder-for-monash-bridges",
       "source": "./plugins/claude/finder-for-monash-bridges",
       "description": "Search public datasets, theses and other outputs in Bridges, the Monash University repository, through DataCite and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Monash Bridges"
     },
     {
       "name": "finder-for-unsworks",
       "source": "./plugins/claude/finder-for-unsworks",
       "description": "Search public research records in UNSWorks, the UNSW Sydney repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for UNSWorks"
     },
     {
       "name": "finder-for-auckland-researchspace",
       "source": "./plugins/claude/finder-for-auckland-researchspace",
       "description": "Search public research records in ResearchSpace, the University of Auckland repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Auckland ResearchSpace"
     },
     {
       "name": "finder-for-nairobi-research-archive",
       "source": "./plugins/claude/finder-for-nairobi-research-archive",
       "description": "Search public research records in the University of Nairobi Research Archive through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for University of Nairobi Research Archive"
     },
     {
       "name": "finder-for-pretoria-upspace",
       "source": "./plugins/claude/finder-for-pretoria-upspace",
       "description": "Search public research records in UPSpace, the University of Pretoria repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Pretoria UPSpace"
     },
     {
       "name": "finder-for-cape-town-zivahub",
       "source": "./plugins/claude/finder-for-cape-town-zivahub",
       "description": "Search public datasets and other outputs in ZivaHub, the University of Cape Town data repository, through the OpenAlex index and check an exact record. Metadata with source links.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "displayName": "Finder for Cape Town ZivaHub"
     },
     {
       "name": "scientific-paper-translator",
       "source": "./plugins/claude/scientific-paper-translator",
       "description": "Translate public scientific papers between Arabic, Chinese, English, French, Russian and Spanish, then check numbers, units and citations.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "displayName": "Scientific Paper Translator"
     },
     {
       "name": "american-research",
       "source": "./plugins/claude/american-research",
       "description": "Find U.S. research repositories, papers and datasets in six languages.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "displayName": "American Research Plugin"
     },
     {
       "name": "us-government-funded-research",
       "source": "./plugins/claude/us-government-funded-research",
       "description": "Trace U.S. public research funding, awards and repository sponsors in six languages.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "displayName": "U.S. Government-Funded Research"
     }
   ]

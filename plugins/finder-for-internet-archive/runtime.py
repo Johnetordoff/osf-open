@@ -350,7 +350,7 @@ def error_message(error):
 
 
 OPTIONS = {"serverInfo": {"name": "internet-archive-finder", "title": "Finder for Internet Archive",
-                          "version": "0.1.0"},
+                          "version": "0.1.1"},
            "tools": TOOLS, "invoke": invoke, "errorMessage": error_message}
 
 

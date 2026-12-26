@@ -8,12 +8,14 @@ if __package__:
     from .build_master_plugin_index import product_titles
     from .claude_bundle import catalog_entries as claude_bundle_entries
     from .claude_ports import catalog_entries as claude_port_entries
+    from .listing import claude_links
     from .repository_finders import catalog_entries, marketplace_main
     from .package import ROOT, claude_plugin, encode, read
 else:
     from build_master_plugin_index import product_titles
     from claude_bundle import catalog_entries as claude_bundle_entries
     from claude_ports import catalog_entries as claude_port_entries
+    from listing import claude_links
     from repository_finders import catalog_entries, marketplace_main
     from package import ROOT, claude_plugin, encode, read
 
@@ -74,7 +76,8 @@ def generate():
         entry["displayName"] = titles[entry["name"]]
     # Label the direct checkout without changing the historical OSF Open ZIP builder.
     manifest = ".claude-plugin/plugin.json"
-    files[manifest] = encode({**json.loads(files[manifest]), "displayName": titles[plugin["name"]]})
+    files[manifest] = encode({**json.loads(files[manifest]), **claude_links(catalog["plugins"][0]["source"][2:]),
+                              "displayName": titles[plugin["name"]]})
     return {CATALOG: encode(catalog), **{DIRECTORY / name: data for name, data in files.items()}}
 
 
