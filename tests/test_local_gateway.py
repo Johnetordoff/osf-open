@@ -67,8 +67,20 @@ class LocalGatewayServerTests(unittest.TestCase):
         initialized = server.handle({"id": 1, "method": "initialize", "params": {
             "protocolVersion": "2025-06-18"}}, self.value, self.tools)
         self.assertEqual(initialized["result"]["serverInfo"]["name"], "open-scholarship-local-gateway")
+        self.assertEqual(initialized["result"]["serverInfo"]["title"], "Open Scholarship Local Gateway")
         listing = server.handle({"id": 2, "method": "tools/list", "params": {}}, self.value, self.tools)
         self.assertEqual(len(listing["result"]["tools"]), 193)
+        titles = json.loads((ROOT / "plugin-index/titles.json").read_text(encoding="utf-8"))
+        for tool in listing["result"]["tools"]:
+            entry, original = self.tools[tool["name"]]
+            title = titles[entry["name"]]
+            self.assertTrue(tool["description"].startswith(f"[{title}]"))
+            self.assertTrue(tool["title"])
+            self.assertNotIn(entry["name"], tool["title"])
+            if "title" in original["definition"]:
+                self.assertEqual(tool["title"], original["definition"]["title"])
+            else:
+                self.assertTrue(tool["title"].startswith(title + " · "))
         self.assertEqual(server.handle({"id": 3, "method": "ping"}, self.value, self.tools)["result"], {})
         unknown = server.handle({"id": 4, "method": "tools/call", "params": {
             "name": "not_a_tool", "arguments": {}}}, self.value, self.tools)
@@ -111,7 +123,7 @@ class LocalModelHarnessTests(unittest.TestCase):
         value = server.registry()
         definitions = model_harness.selected_tools(value, {"finder-for-zenodo"})
         self.assertTrue(definitions)
-        self.assertTrue(all(tool["description"].startswith("[finder-for-zenodo]") for tool in definitions))
+        self.assertTrue(all(tool["description"].startswith("[Finder for Zenodo]") for tool in definitions))
         with mock.patch.object(model_harness, "post", return_value={
             "choices": [{"message": {"role": "assistant", "content": "done"}}]
         }) as post:

@@ -4,6 +4,7 @@
   "plugins": [
     {
       "name": "study-ledger",
+      "displayName": "Study Ledger",
       "source": "./",
       "description": "Study Ledger finds public OSF research and compares registered plans with preprint evidence."
     }
