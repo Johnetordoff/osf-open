@@ -114,6 +114,20 @@ class Requirements(TestCase):
         with patch.dict(check.CATALOGS, {check.CLAUDE: []}):
             self.assertIn("the catalog does not list it once", check.faults(plugin))
 
+    def test_only_the_scripted_edition_is_in_the_marketplace(self):
+        editions = {p.home: p for p in check.packaged() if p.name == "open-scholarship-finders"}
+        self.assertEqual(set(editions), {check.DIRECTORY, check.SCRIPTED})
+        for plugin in editions.values():
+            self.assertEqual(check.faults(plugin), [])
+        self.assertNotIn("icon is not approved", list(check.waiting(editions[check.DIRECTORY], set())))
+        def add_artwork(folder):
+            shutil.copy(ROOT / check.SCRIPTED / ".claude-plugin/icon.png", folder / ".claude-plugin/icon.png")
+        self.assertTrue(any("icon.png" in fault for fault in self.faults(check.DIRECTORY, add_artwork)))
+        entry = next(e for e in check.CATALOGS[check.CLAUDE] if e["name"] == "open-scholarship-finders")
+        with patch.dict(entry, source="./" + check.DIRECTORY):
+            self.assertIn("the directory edition is listed in a marketplace", check.faults(editions[check.DIRECTORY]))
+            self.assertIn("the catalog leads to another folder", check.faults(editions[check.SCRIPTED]))
+
     def test_a_change_needs_a_new_version(self):
         plugin = check.Plugin(ROOT / "plugins/finder-for-gsk", "plugins/finder-for-gsk")
         for version, expected in ((plugin.meta["version"], [plugin]), ("0.0.1", [])):

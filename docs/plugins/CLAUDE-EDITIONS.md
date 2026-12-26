@@ -17,7 +17,20 @@ claude plugin install open-scholarship-finders@osf-open-plugins
 
 | Plugin | What it does |
 | --- | --- |
-| [Open Scholarship Finders](../../plugins/open-scholarship-finders/README.md) | Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only. |
+| [Open Scholarship Finders](../../claude/open-scholarship-finders-scripts/README.md) | Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only. |
+
+This is the edition with scripts. There is a second one, with the same name, so install only one:
+
+| | Edition with scripts | Edition without scripts |
+| --- | --- | --- |
+| Folder | [`claude/open-scholarship-finders-scripts`](../../claude/open-scholarship-finders-scripts/README.md) | [`plugins/open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) |
+| Version | 0.3.5 | 0.4.2 |
+| Install | From this GitHub marketplace, with the command above | From Anthropic's plugin directory, when it is listed there |
+| Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude's own page reading sends them to the listed sites, and web search sends words to the app's search service |
+| Repositories in the plugin | More than 13,000 | 715. The name of any other one goes to OpenAlex |
+| Checks | The scripts check each answer | Claude reads the answers itself |
+
+A higher version number does not make the second edition an update of the first. To try it from a copy of this repository, run `claude --plugin-dir plugins/open-scholarship-finders`.
 
 ## Preprints, articles and registrations
 
@@ -248,11 +261,13 @@ An entry with a `builder` gets its source from that folder: `profiles.tsv` or `q
 
 The plugins from “Institutions and archives” on are edited in place, in `plugins/finder-for-*` and `plugins/claude-skills`. Shared code lives in `scripts/finders` and in the first skill that `scripts/sync_finders.py` lists. After a change, run `python3 -B scripts/sync_finders.py` and `python3 scripts/marketplace.py`.
 
-Open Scholarship Finders is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. Anthropic's directory shows an update only after the version is raised.
+The marketplace edition of Open Scholarship Finders, in `claude/open-scholarship-finders-scripts`, is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version, and says why each missing plugin is left out. People who installed it get an update only after `version` is raised there.
+
+The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. Its skills are written by hand. Its lists, language guides and manifest come from the edition with scripts. After a change to either, run `python3 scripts/claude_directory_plugin.py`. That folder takes only Markdown and JSON, next to the license, with less than 500 KiB of text. Anthropic's directory takes no scripts from a personal account, and it refused version 0.4.0 over images that it cannot check. So this edition has no icon, image or font, and no text that names such a file. The script and `tests/test_claude_directory_plugin.py` check this. Its version is `directoryVersion` in the same file, and the directory shows an update only after it is raised.
 
 Study Ledger is packaged by `scripts/study_ledger.py`, and the standalone campus plugins by `scripts/r1_campuses.py`. Links, setup steps and troubleshooting that every guide shares are in `scripts/listing.py`. At the end, run `python3 -B scripts/check_requirements.py`. It names every plugin that misses a requirement or changed without a new version.
 
-These editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
+Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
 
 ---
 

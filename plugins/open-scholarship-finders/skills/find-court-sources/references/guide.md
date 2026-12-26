@@ -1,6 +1,6 @@
 # What the court directory covers
 
-The directory was compiled from public documentation on December 20, 2026. The federal courts were checked again on December 26, 2026 against the judiciary's [list of court websites](https://www.uscourts.gov/about-federal-courts/court-role-and-structure/court-website-links) and GovInfo's [list of courts](https://www.govinfo.gov/app/collection/uscourts). Each entry has a fixed ID, a jurisdiction, an official source link, the page that documents it and a note on access.
+The directory was compiled from public documentation on December 20, 2026. Each entry has a fixed ID, a jurisdiction, an official source link, the page that documents it and a note on access.
 
 | Group | Entries | What an entry means |
 | --- | ---: | --- |
@@ -16,8 +16,7 @@ Entries are not a count of courts. State trial divisions, tribal courts and immi
 
 - `documentation_only` means the source is documented, but nobody has tested automated access.
 - `access_review` means the link is a lead. Confirm that it is the official site and what it allows.
-- `rss_index_listed: listed` means that GovInfo lists the court and `source_url` opens its opinions by year. `not_matched` means that GovInfo did not list it, as with the Southern District of New York. `source_url` is then the court's own site. It does not mean that the court publishes nothing.
-- `court_url` is the court's own website.
+- `rss_index_listed: listed` means GovInfo listed a feed for that court code when the directory was made. `not_matched` does not mean the court publishes nothing.
 - `live_qa: not_run` means no live lookup has been made through this directory.
 
 ## Where official sources publish
@@ -25,7 +24,7 @@ Entries are not a count of courts. State trial divisions, tribal courts and immi
 | Source | What to know |
 | --- | --- |
 | [Supreme Court opinions](https://www.supremecourt.gov/opinions/slipopinion) | A slip opinion can be corrected before the bound U.S. Reports. |
-| [GovInfo court opinions](https://www.govinfo.gov/app/collection/uscourts) | Opinions of 168 federal courts, by court and year. One case can hold several opinions. [About the collection](https://www.govinfo.gov/help/uscourts). |
+| [GovInfo court opinions](https://www.govinfo.gov/help/uscourts) | One case can hold several opinions. Coverage and updates vary by court. |
 | [Federal Circuit opinions](https://www.cafc.uscourts.gov/home/case-information/opinions-orders/) | Opinions and orders for one appeals court. |
 | [PACER](https://www.pacer.uscourts.gov/pacer-pricing-how-fees-work) | Needs an account and charges fees. This plugin never uses it. |
 | [Tax Court opinions](https://www.ustaxcourt.gov/find-an-opinion/) | Search by keyword, docket, judge or date on the court's site. |

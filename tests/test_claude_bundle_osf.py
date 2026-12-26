@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import TestCase, main
 from unittest.mock import patch
 
-PLUGIN = Path(__file__).resolve().parent.parent / "plugins/open-scholarship-finders"
+PLUGIN = Path(__file__).resolve().parent.parent / "claude/open-scholarship-finders-scripts"
 SKILL = PLUGIN / "skills/review-osf-study"
 PLAN = {"id": "abcde", "kind": "registration", "title": "Plan", "url": "https://osf.io/abcde/", "withdrawn": False, "truncated": False,
         "date_registered": "2024-03-01T10:00:00", "registration_responses": {"q1": "Reading accuracy"}}

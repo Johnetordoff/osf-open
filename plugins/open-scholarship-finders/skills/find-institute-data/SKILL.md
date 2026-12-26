@@ -5,7 +5,7 @@ description: "Use when the user wants Biogen clinical trials, DepMap releases, S
 
 # Find institute data
 
-These catalogs have no script here. Use web search and page reading on the official pages below, and open every record before you cite it. If neither is available, say so and give the catalog's link. Never fill the gap from memory.
+Use web search and page reading on the official pages below, and open every record before you cite it. If neither is available, say so and give the catalog's link. Never fill the gap from memory.
 
 | Catalog | Start at | Count a record only if |
 | --- | --- | --- |

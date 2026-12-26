@@ -18,13 +18,7 @@ Choose a broad public topic and, optionally, an earliest closing date.
 - Sort the results by closing date and flag unknown deadlines.
 - List the eligibility checks a university should make before applying.
 
-Use public data only. These tools require local Python 3.10 or later. Selected search terms and public identifiers may be sent to data providers. Review the sources before drawing conclusions.
-
-[Help desk](https://openscholarshipframework.org/help/) · [About](https://openscholarshipframework.org/about/)
-
-The Open Scholarship Framework is a privately funded initiative from John Edward Tordoff, a former lead contributor to the Open Science Framework.
-
-We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative.
+Use public data only. Selected search terms and public identifiers may be sent to data providers. Review the sources before drawing conclusions.
 
 ## العربية · ar
 
@@ -42,13 +36,7 @@ We are independent of the Center for Open Science (COS). COS does not operate or
 - رتّب النتائج حسب آخر موعد للتقديم وميّز الفرص التي لا يُعرف موعد إغلاقها.
 - ما شروط الأهلية التي ينبغي للجامعة التحقّق منها قبل تقديم الطلب؟
 
-استخدم البيانات العامة فقط. تتطلّب هذه الأدوات تثبيت Python 3.10 أو إصدار أحدث على جهازك. قد تُرسَل كلمات البحث والمعرّفات العامة التي تختارها إلى مزوّدي البيانات. راجع المصادر قبل استخلاص النتائج.
-
-[الدعم](https://openscholarshipframework.org/help/) · [عن المبادرة](https://openscholarshipframework.org/about/)
-
-Open Scholarship Framework مبادرة بتمويل خاص أطلقها John Edward Tordoff، الذي كان من أبرز المساهمين في Open Science Framework.
-
-نحن مستقلون عن Center for Open Science (COS). لا يدير المركز هذه المبادرة ولا يتبنّاها.
+استخدم البيانات العامة فقط. قد تُرسَل كلمات البحث والمعرّفات العامة التي تختارها إلى مزوّدي البيانات. راجع المصادر قبل استخلاص النتائج.
 
 ## 简体中文 · zh
 
@@ -66,13 +54,7 @@ Open Scholarship Framework مبادرة بتمويل خاص أطلقها John Ed
 - 请按截止日期排序，并标出截止日期不明的项目。
 - 大学提交申请前应核实哪些资格条件？
 
-仅使用公开数据。请在本地安装 Python 3.10 或更高版本。所选检索词和公开标识符可能会发送给数据提供方。得出结论前请核查原始来源。
-
-[帮助中心](https://openscholarshipframework.org/help/) · [关于本计划](https://openscholarshipframework.org/about/)
-
-Open Scholarship Framework 是一项由私人出资的计划，由曾是 Open Science Framework 主要贡献者之一的 John Edward Tordoff 发起。
-
-本计划独立于 Center for Open Science（COS），不由该中心运营，也未获得该中心背书。
+仅使用公开数据。所选检索词和公开标识符可能会发送给数据提供方。得出结论前请核查原始来源。
 
 ## Français · fr
 
@@ -90,13 +72,7 @@ Choisissez un thème général non confidentiel et, si nécessaire, la première
 - Classe les résultats par date limite et signale les échéances inconnues.
 - Quels critères d’admissibilité une université doit-elle vérifier avant de déposer sa demande ?
 
-Utilisez uniquement des données publiques. Ces outils nécessitent Python 3.10 ou une version ultérieure installée localement. Les termes de recherche et les identifiants publics sélectionnés peuvent être transmis aux fournisseurs de données. Vérifiez les sources avant de tirer des conclusions.
-
-[Assistance](https://openscholarshipframework.org/help/) · [À propos](https://openscholarshipframework.org/about/)
-
-Open Scholarship Framework est une initiative financée par des fonds privés et lancée par John Edward Tordoff, l’un des anciens principaux contributeurs à Open Science Framework.
-
-Nous sommes indépendants du Center for Open Science (COS). Le COS ne dirige pas cette initiative et ne lui accorde pas son aval.
+Utilisez uniquement des données publiques. Les termes de recherche et les identifiants publics sélectionnés peuvent être transmis aux fournisseurs de données. Vérifiez les sources avant de tirer des conclusions.
 
 ## Русский · ru
 
@@ -114,13 +90,7 @@ Nous sommes indépendants du Center for Open Science (COS). Le COS ne dirige pas
 - Отсортируй результаты по сроку подачи заявок и отметь неизвестные сроки.
 - Какие требования к участникам нужно проверить университету перед подачей заявки?
 
-Используйте только общедоступные данные. Для работы нужен установленный на устройстве Python версии 3.10 или новее. Поисковые слова и выбранные открытые идентификаторы могут передаваться поставщикам данных. Проверяйте источники, прежде чем делать выводы.
-
-[Поддержка](https://openscholarshipframework.org/help/) · [Об инициативе](https://openscholarshipframework.org/about/)
-
-Open Scholarship Framework — инициатива с частным финансированием. Её основал Джон Эдвард Тордофф (John Edward Tordoff), ранее входивший в число ведущих участников разработки Open Science Framework.
-
-Мы независимы от Center for Open Science (COS). Центр не управляет этой инициативой и не выступает в её поддержку.
+Используйте только общедоступные данные. Поисковые слова и выбранные открытые идентификаторы могут передаваться поставщикам данных. Проверяйте источники, прежде чем делать выводы.
 
 ## Español · es
 
@@ -138,10 +108,15 @@ Elige un tema general que no sea confidencial y, si lo deseas, la fecha de cierr
 - Ordena los resultados por fecha de cierre y señala los plazos desconocidos.
 - ¿Qué requisitos debe comprobar una universidad antes de solicitar la ayuda?
 
-Utiliza solo datos públicos. Estas herramientas requieren una instalación local de Python 3.10 o posterior. Los términos de búsqueda y los identificadores públicos seleccionados pueden enviarse a los proveedores de datos. Verifica las fuentes antes de sacar conclusiones.
+Utiliza solo datos públicos. Los términos de búsqueda y los identificadores públicos seleccionados pueden enviarse a los proveedores de datos. Verifica las fuentes antes de sacar conclusiones.
 
-[Ayuda](https://openscholarshipframework.org/help/) · [Acerca de la iniciativa](https://openscholarshipframework.org/about/)
+## Short phrases
 
-Open Scholarship Framework es una iniciativa de financiación privada impulsada por John Edward Tordoff, quien fue uno de los principales colaboradores de Open Science Framework.
-
-Somos independientes del Center for Open Science (COS). El COS no gestiona ni avala esta iniciativa.
+| Language | Evidence / limits / verification / next step | Failure / rate limit | Example |
+|---|---|---|---|
+| ar · العربية | الأدلة / القيود / يلزم التحقق / الخطوة التالية | تعذّر إكمال الطلب. / تم بلوغ حدّ الطلبات. يُرجى الانتظار. | ما الذي تؤكده الأدلة وما الذي يحتاج إلى تحقق؟ |
+| zh · 中文 | 证据 / 局限性 / 有待核实 / 下一步 | 无法完成请求。 / 已达到请求上限，请稍后再试。 | 哪些结论有证据支持？哪些还需核实？ |
+| en · English | Evidence / Limitations / Needs verification / Next step | The request could not be completed. / Request limit reached. Please wait. | What does the evidence support and what still needs checking? |
+| fr · Français | Éléments probants / Limites / À vérifier / Étape suivante | La demande n’a pas pu aboutir. / Limite de requêtes atteinte. Veuillez patienter. | Que montrent les données et que reste-t-il à vérifier ? |
+| ru · Русский | Данные / Ограничения / Требуется проверка / Следующий шаг | Не удалось выполнить запрос. / Достигнут лимит запросов. Пожалуйста, подождите. | Что подтверждают данные и что ещё нужно проверить? |
+| es · Español | Evidencia / Limitaciones / Pendiente de verificación / Siguiente paso | No se pudo completar la solicitud. / Se alcanzó el límite de solicitudes. Espera un momento. | ¿Qué respalda la evidencia y qué falta por verificar? |

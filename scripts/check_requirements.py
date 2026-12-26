@@ -28,6 +28,8 @@ else:
     from r1_direct import names as direct_names
 
 CLAUDE, PORTABLE = ".claude-plugin/plugin.json", "plugin.json"
+DIRECTORY = "plugins/open-scholarship-finders"
+SCRIPTED = "claude/open-scholarship-finders-scripts"
 CATALOGS = {manifest: json.loads((ROOT / path).read_text(encoding="utf-8"))["plugins"] for manifest, path in (
     (CLAUDE, ".claude-plugin/marketplace.json"), (PORTABLE, ".agents/plugins/marketplace.json"))}
 # Plugins that a script builds on request: the script, with its option for the output folder. university/build.py is not here,
@@ -64,6 +66,7 @@ class Plugin:
         self.title = self.claude.get("displayName") or self.listing.get("displayName", "")
         self.publisher = self.name.startswith("publisher-for-")
         self.packaged = folder.is_relative_to(ROOT)
+        self.built_on_request = not (home.startswith("plugins/") or home == SCRIPTED)
         self.servers = read(folder / ".mcp.json") or read(folder / "mcp.json")
         self.servers = self.servers.get("mcpServers", self.servers)
 
@@ -107,8 +110,10 @@ def guide(plugin):
         yield "guide is shorter than 40 words"
     if "\n## Install\n" not in text:
         yield "guide does not say how to install the plugin"
-    listed = plugin.packaged or plugin.claude  # Only a plugin in a marketplace has an install command.
-    if listed and not re.search(rf"(?:claude plugin install|codex plugin add) {re.escape(plugin.name)}(?:@|\s)", text):
+    if plugin.home == DIRECTORY:
+        if "Anthropic's plugin directory" not in text.partition("\n## Install\n")[2].partition("\n## ")[0]:
+            yield "guide has no directory install instructions"
+    elif (plugin.packaged or plugin.claude) and not re.search(rf"(?:claude plugin install|codex plugin add) {re.escape(plugin.name)}(?:@|\s)", text):
         yield "guide has no install command for this plugin"
     if len(set(re.findall(r"(?m)^> (.+)", text))) < 3:
         yield "guide has fewer than three examples to try"
@@ -117,7 +122,8 @@ def guide(plugin):
     if plugin.claude:
         kind = "local" if plugin.tools else "hosted" if plugin.servers else "skill"
         # A plugin whose skill works without its server is not limited to the computer.
-        if PLACE[kind] not in text and not (kind == "local" and "It works in Claude chat" in text):
+        place = "Claude's web fetch or web search" if plugin.home == DIRECTORY else PLACE[kind]
+        if place not in text and not (kind == "local" and "It works in Claude chat" in text):
             yield "guide does not say where the plugin works"
     for link, name in (PRIVACY, "privacy"), (TERMS, "terms"), (SUPPORT, "support"):
         if f"]({link})" not in text:
@@ -142,6 +148,8 @@ def manifest(plugin):
     """Claude's manifest is complete, its links lead to this plugin, and every copy of a detail agrees."""
     if plugin.claude:
         for field in MANIFEST:
+            if field == "icon" and plugin.home == DIRECTORY:
+                continue
             if not plugin.claude.get(field):
                 yield f"manifest has no {field}"
         for field, link in ("privacyPolicyUrl", PRIVACY), ("termsOfServiceUrl", TERMS), ("supportUrl", SUPPORT):
@@ -150,7 +158,10 @@ def manifest(plugin):
         page = plugin.claude.get("documentationUrl", "").removeprefix(f"{REPO}/tree/main/")
         if page != plugin.home:
             yield "manifest's documentationUrl does not lead to this plugin"
-        if not plugin.claude.get("icon") or not (plugin.folder / plugin.claude["icon"]).is_file():
+        if plugin.home == DIRECTORY:
+            if "icon" in plugin.claude:
+                yield "the directory edition must not name an icon"
+        elif not plugin.claude.get("icon") or not (plugin.folder / plugin.claude["icon"]).is_file():
             yield "manifest names no icon that exists"
     for other in (plugin.portable, read(plugin.folder / ".codex-plugin/plugin.json")):
         for field in ("name", "version", "description"):
@@ -162,6 +173,14 @@ def manifest(plugin):
     if not plugin.packaged:
         return
     path = "./" + plugin.folder.relative_to(ROOT).as_posix()
+    if plugin.home == DIRECTORY:
+        # Both editions share a name. Only the edition with scripts belongs in a marketplace.
+        for catalog in CATALOGS.values():
+            for entry in catalog:
+                source = entry["source"]
+                if path == (source if isinstance(source, str) else source.get("path")):
+                    yield "the directory edition is listed in a marketplace"
+        return
     listed = [e for e in CATALOGS[CLAUDE if plugin.claude else PORTABLE] if e["name"] == plugin.name]
     if len(listed) != 1:
         yield "the catalog does not list it once"
@@ -177,7 +196,7 @@ def manifest(plugin):
 def listing(plugin):
     """The ChatGPT and Codex listing. Many Claude plugins are not offered there and only keep their server's name in that file."""
     ui = plugin.listing
-    if plugin.home.startswith("plugins/") and "./" + plugin.home not in {e["source"]["path"] for e in CATALOGS[PORTABLE]}:
+    if not plugin.built_on_request and "./" + plugin.home not in {e["source"]["path"] for e in CATALOGS[PORTABLE]}:
         return
     if not 0 < len(ui.get("shortDescription", "")) <= 30:
         yield "subtitle is missing or longer than 30 characters"
@@ -237,6 +256,12 @@ def skills(plugin):
 
 def contents(plugin):
     """Only what people need, in a form that the directory can review by itself."""
+    if plugin.home == DIRECTORY:
+        if __package__:
+            from .claude_directory_plugin import problems
+        else:
+            from claude_directory_plugin import problems
+        yield from problems({p.relative_to(plugin.folder).as_posix(): p.read_bytes() for p in plugin.files if not p.is_symlink()})
     if not (plugin.folder / "LICENSE").is_file():
         yield "no LICENSE"
     if len(plugin.files) > 512:
@@ -279,13 +304,13 @@ def checked_live():
 
 def waiting(plugin, live):
     """What a person still has to do before a release of this plugin."""
-    if not plugin.home.startswith("plugins/") and any(entry["name"] == plugin.name for entry in CATALOGS[CLAUDE]):
-        return  # A test build. The plugin of that name is released from plugins/.
+    if plugin.built_on_request and any(entry["name"] == plugin.name for entry in CATALOGS[CLAUDE]):
+        return  # A test build of a plugin that is also packaged in the repository.
     registry = read(ROOT / "marketing/finder-logos/approved.json")
     approved = {sha for kind in ("approved", "approved_in_plugins") for sha in registry[kind].get(plugin.name, {}).values()}
     icons = {plugin.claude.get("icon"), plugin.listing.get("logo"), plugin.listing.get("logoDark")} - {None}
     icons = [p.read_bytes() for p in (plugin.folder / icon for icon in icons) if p.is_file()]
-    if not icons or any(hashlib.sha256(data).hexdigest() not in approved for data in icons):
+    if (not icons and plugin.home != DIRECTORY) or any(hashlib.sha256(data).hexdigest() not in approved for data in icons):
         yield "icon is not approved"
     if any(struct.unpack(">II", data[16:24]) != (512, 512) for data in icons if data.startswith(b"\x89PNG")):
         yield "icon is not 512 × 512"
@@ -322,7 +347,7 @@ def folders(root):
 
 def packaged():
     """The plugins in this repository."""
-    return [Plugin(p, p.relative_to(ROOT).as_posix()) for p in folders(ROOT / "plugins")]
+    return [Plugin(p, p.relative_to(ROOT).as_posix()) for p in (*folders(ROOT / "plugins"), ROOT / SCRIPTED)]
 
 
 def built(output):

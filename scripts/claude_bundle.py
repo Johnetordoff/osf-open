@@ -3,6 +3,9 @@
 It ships skills and no server: a local server does not run in Claude chat, and 344 plugins would load too
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
 run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
+
+This is the edition in the GitHub marketplace. Anthropic's directory takes no scripts from a personal account, so
+scripts/claude_directory_plugin.py builds a second edition for it, in plugins/open-scholarship-finders.
 """
 import json
 import re
@@ -17,7 +20,7 @@ from repository_finders import marketplace_main  # noqa: E402
 # University Finders have a build module of the same name, so this one is not imported.
 CAMPUSES = runpy.run_path(str(ROOT / "r1/build.py"))["campuses"]
 CONFIG = ROOT / "scripts/claude_bundle.json"
-OUTPUT = ROOT / "plugins/open-scholarship-finders"
+OUTPUT = ROOT / "claude/open-scholarship-finders-scripts"
 RESEARCH = "skills/find-research/"
 OSF = "skills/review-osf-study/"
 FUNDING = "skills/trace-us-funding/"
