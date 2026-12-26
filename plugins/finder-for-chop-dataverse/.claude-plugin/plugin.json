@@ -20,5 +20,6 @@
     "hosts": [
       "dataverse.harvard.edu"
     ]
-  }
+  },
+  "displayName": "Finder for CHOP Dataverse"
 }

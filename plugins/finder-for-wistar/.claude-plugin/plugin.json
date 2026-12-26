@@ -20,5 +20,6 @@
     "hosts": [
       "eutils.ncbi.nlm.nih.gov"
     ]
-  }
+  },
+  "displayName": "Finder for The Wistar Institute"
 }

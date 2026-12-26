@@ -19,5 +19,6 @@
     "hosts": [
       "www.cbioportal.org"
     ]
-  }
+  },
+  "displayName": "Finder for Memorial Sloan Kettering cBioPortal"
 }

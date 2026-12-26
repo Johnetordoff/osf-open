@@ -14,5 +14,6 @@
     "research citations"
   ],
   "homepage": "https://github.com/Johnetordoff/osf-open/tree/main/plugins/r1-direct/finder-for-tulane-theses",
-  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
+  "displayName": "Finder for Tulane Theses"
 }

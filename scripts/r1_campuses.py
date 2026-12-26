@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "plugins/r1-campuses"
+TITLES = json.loads((ROOT / "plugin-index/titles.json").read_text(encoding="utf-8"))
 SITE = "https://r1-research-finder.johnetordoff.chatgpt.site"
 KEYS = [f"{n:03}" for n in range(1, 188)]
 SKILLS = ("open-scholarship-scientific-translation", "r1-campus-research")
@@ -46,6 +47,7 @@ def convert(archive, key):
         "privacyPolicyUrl": "https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md",
         "license": "MIT",
         "keywords": source["keywords"],
+        "displayName": TITLES[name],
     })
     files[".mcp.json"] = encode({"mcpServers": {server: {"type": "http", "url": url}}})
     return name, files

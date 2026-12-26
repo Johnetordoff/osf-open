@@ -19,5 +19,6 @@
     "hosts": [
       "api.grants.gov"
     ]
-  }
+  },
+  "displayName": "Finder for Research Funding"
 }

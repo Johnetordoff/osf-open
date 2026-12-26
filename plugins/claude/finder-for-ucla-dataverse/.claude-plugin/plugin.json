@@ -13,5 +13,6 @@
     "hosts": [
       "dataverse.ucla.edu"
     ]
-  }
+  },
+  "displayName": "Finder for UCLA Dataverse"
 }

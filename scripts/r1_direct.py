@@ -72,7 +72,7 @@ def package(campus, name, title, footer):
         "supportURL": REPO + "/issues", "brandColor": "#244F45", "brandColorDark": "#8FD3BA"}
     files = {
         ".claude-plugin/plugin.json": encode(dict(manifest, homepage=f"{REPO}/tree/main/plugins/r1-direct/{name}",
-                                                  privacyPolicyUrl=PRIVACY)),
+                                                  privacyPolicyUrl=PRIVACY, displayName=interface["displayName"])),
         ".mcp.json": encode({"mcpServers": {name: server}}),
         "mcp.json": encode({"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
                             "mcpServers": {name: portable}}),

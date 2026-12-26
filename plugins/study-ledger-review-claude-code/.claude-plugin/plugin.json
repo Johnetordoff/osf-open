@@ -12,5 +12,6 @@
     "hosts": [
       "open-scholarship-analytics.john-e-tordoff.workers.dev"
     ]
-  }
+  },
+  "displayName": "Study Ledger Review"
 }

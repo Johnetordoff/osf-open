@@ -59,7 +59,8 @@ def manifests(platform):
     if platform in ("claude", "claude-code"):
         return {".claude-plugin/plugin.json": {**common, "author": {"name": "John Tordoff"},
                     "license": "MIT", "homepage": HOME,
-                    "privacyPolicyUrl": ORIGIN + "/privacy", "network": {"hosts": [ORIGIN.split("//")[1]]}},
+                    "privacyPolicyUrl": ORIGIN + "/privacy", "network": {"hosts": [ORIGIN.split("//")[1]]},
+                    "displayName": "Study Ledger Review"},
                 ".mcp.json": {"mcpServers": {"study-ledger": {"type": "http", "url": url}}}}
     if platform == "deepseek":
         return {"harness/package.json": {**common, "name": "dsh-study-ledger-review",

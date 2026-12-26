@@ -20,5 +20,6 @@
     "hosts": [
       "api.crossref.org"
     ]
-  }
+  },
+  "displayName": "Methodical Paper Review"
 }
