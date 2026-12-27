@@ -18,11 +18,11 @@ John Tordoff requested this set on 23 December 2026. On 24 December 2026 he appr
 
 On 26 December 2026 he approved the other 331 icons that the plugins carried, from a page that showed each one. They are under `approved_in_plugins`, by product and by path in the plugin's folder. Each approval is for one exact image, so a changed icon needs a new approval.
 
-Eight of the 331 had the earlier arch and book, without the owl: the ChatGPT icons of the Dryad, Figshare, Harvard Dataverse, Mendeley Data, PANGAEA and Zenodo Finders, and the icons of OSF Open and Study Ledger. Later on 26 December 2026 John chose the owl for them, so their approvals of the arch are gone from `approved.json`.
+Eight of the 331 had the earlier arch and book, without the owl: the ChatGPT icons of the Dryad, Figshare, Harvard Dataverse, Mendeley Data, PANGAEA and Zenodo Finders, and the icons of OSF Open and Study Ledger. Later on 26 December 2026 John chose the owl for them, so their approvals of the arch are gone from `approved.json`. On 27 December 2026 he approved the owl icons of all eight, from a picture that showed each one on light and dark.
 
 - The six Finders now use their approved Claude icon in ChatGPT too, byte for byte.
-- OSF Open and Study Ledger have new drawings, which still need his approval.
-- The light and dark files are the same image, as in every other Finder. He has not yet approved that for these eight.
+- OSF Open and Study Ledger have new drawings.
+- The light and dark files are the same image, as in every other Finder.
 
 `claude_icons.py` writes `assets/icon.png` and `assets/icon-dark.png` for these eight. It copies an icon that is still current instead of drawing it again, so its approval stays valid.
 
