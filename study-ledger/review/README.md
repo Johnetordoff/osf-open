@@ -12,7 +12,7 @@ The independent six-language page is at `/review/publish` after deployment. A fr
 
 **Save destination file** exports a portable JSON record with only `format` and `gateway`. Load it in a different study or use the [local command](clients/USAGE.md). **Preview draft** displays metadata and the chosen destination after the author confirms their review. **Download private draft** saves those details as local JSON. The draft is for manual entry and review. Saving a project, closing a page or resetting a review clears unsaved drafts. No file or draft upload, account grant, fee payment or status verification is performed.
 
-From `study-ledger` run `node review/build-gateway.mjs > Publishing-Gateway.html` to create a self-contained page. The [directory and attribution](INSTITUTIONS.md) and offline page also ship in new companion builds. Prior releases and the five read-only tools remain unchanged.
+From `study-ledger` run `python3 review/build_gateway.py > Publishing-Gateway.html` to create a self-contained page. The [directory and attribution](INSTITUTIONS.md) and offline page also ship in new companion builds. Prior releases and the five read-only tools remain unchanged.
 
 ## Evidence rules
 
@@ -32,7 +32,7 @@ From the study-ledger directory with Node.js 24, run
 node review/cli.mjs review/clients/cases.json > review.html
 node review/cli.mjs review/clients/cases.json --json > review.json
 node --test review/*.test.mjs chatgpt/worker.test.mjs
-node chatgpt/build.mjs && node chatgpt/pages.mjs
+python3 ../scripts/build_worker.py --study-ledger && node chatgpt/pages.mjs
 ```
 
 The plugins for Claude and Codex ship the same report as Python, with no Node.js:

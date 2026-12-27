@@ -4,14 +4,14 @@ This directory implements a stateless MCP endpoint for a private ChatGPT Site. I
 
 ## Check and build
 
-Use Node.js 24 from the repository root. No npm installation is needed.
+Use Python 3.12+ and Node.js 24 from the repository root. The Python builder uses Node to verify the emitted Worker offline. No npm installation is needed.
 
 ```sh
 node --test chatgpt/worker.test.mjs
-node chatgpt/build.mjs
+python3 scripts/build_worker.py
 ```
 
-The first command uses offline fixtures. The second bundles the definitions and code into `dist/server/index.js`, imports the bundle, and verifies the advertised tools. Supply an output directory to `build.mjs` to put `index.js` directly in a Site's `worker/` folder.
+The first command uses offline fixtures. The second bundles the definitions and code into `dist/server/index.js`, imports the bundle, and verifies the advertised tools. Supply an output directory to the Python build command to put `index.js` directly in a Site's `worker/` folder.
 
 ## Connect a private deployment
 

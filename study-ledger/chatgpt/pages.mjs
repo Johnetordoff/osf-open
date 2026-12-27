@@ -1,6 +1,6 @@
 import {bundleReview} from "../review/bundle.mjs";
 // Package a Cloudflare Pages advanced-mode entry point, with no private Site metadata.
-// Run build.mjs first. Only the public worker bundle and a static fallback are copied.
+// Run the Python Worker builder first. Only the public worker bundle and a static fallback are copied.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -70,7 +71,7 @@ def claude_plugin(plugin):
 
 def desktop(plugin):
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["node", str(ROOT / "chatgpt/build.mjs"), tmp], check=True)
+        subprocess.run([sys.executable, str(ROOT / "scripts/build_worker.py"), tmp], check=True)
         worker = (Path(tmp) / "index.js").read_bytes()
     tools = json.loads(read("tools.json"))
     manifest = {
