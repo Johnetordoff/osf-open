@@ -33,7 +33,7 @@
     {
       "id": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "sourcePath": "plugins/osf-open",
       "sourceKind": "local",
       "scope": "other",
@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "sourcePath": "claude/open-scholarship-finders-scripts",
       "sourceKind": "local",
       "scope": "finder",
@@ -252,7 +252,7 @@
     {
       "id": "osf-open/study-ledger-review",
       "name": "study-ledger-review",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "sourcePath": "plugins/study-ledger-review-claude-code",
       "sourceKind": "local",
       "scope": "study-ledger",
