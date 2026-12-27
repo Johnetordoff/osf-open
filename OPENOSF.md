@@ -38,6 +38,34 @@ with OSF() as client:
 
 Use `storage.files` to walk files and `storage.resolve(path)` for a direct lookup. Use `file.write_to(binary_stream)` for a stream you own. For resumable transfers, `file.resume_to(partial_stream, etag=strong_validator)` needs a separately held partial file and a verifiable response. For ordinary downloads, `fetch` stages bytes before replacing a local file. The standard-library transport does not emulate Requests internals. Avoid private model fields or reusing signed download links.
 
+## Look up several view links
+
+In a checkout containing this change, pass several paths to `geturl` to read
+each directory once during the command. Use one project and storage provider
+per batch. The example uses placeholder paths.
+
+```sh
+python3 -m openosf -p ID geturl data/a.csv data/b.csv images/map.png
+python3 -m openosf -p ID --json geturl data/a.csv data/b.csv
+```
+
+The command prints one link or one JSON record per input, preserving order
+and duplicates. It checks the whole batch before printing. If a path is missing
+or a link fails validation, the command exits with an error and prints no links.
+Use `--provider` before `geturl` to treat provider-like folder names literally.
+
+For a Python script with an existing project, use storage-relative paths.
+
+```python
+store = project.storage()
+links = store.view_links(["data/a.csv", "data/b.csv", "images/map.png"])
+```
+
+This reads metadata without downloading file bodies. Each call opens its own
+short batch and discards its directory indexes on success or failure. Avoid
+nesting it inside `store.bulk()`. For a fresh view after changes, start a new
+call. Use smaller batches if the directory listings are large.
+
 ## Migrate a script
 
 | Workflow | Invocation after installation |
