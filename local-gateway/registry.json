@@ -27,7 +27,7 @@
     {
       "pluginId": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "sourcePath": "plugins/osf-open",
       "configPath": "plugins/osf-open/.mcp.json",
       "serverName": "osf-open",
