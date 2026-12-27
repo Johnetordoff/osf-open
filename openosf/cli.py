@@ -23,6 +23,7 @@ from .api import OSF
 from .exceptions import IntegrityError, OSFException, RateLimitError, UnauthorizedException
 from .utils import KNOWN_PROVIDERS, checksum, norm_remote_path, safe_local, safe_remote, split_storage
 
+_URL_WHITESPACE = re.compile(r"\s")
 _CONFIG = Path(".osfcli.config")
 _MANIFEST = ".openosf-manifest.jsonl"
 _RECORD = ".openosf-record"
@@ -265,7 +266,7 @@ def _remote(args, raw, *, directory=False):
 
 
 def _safe_url(value):
-    if not isinstance(value, str) or not value or any(ch.isspace() for ch in value):
+    if not isinstance(value, str) or not value or _URL_WHITESPACE.search(value):
         return None
     url = urlsplit(value)
     if (url.scheme == "https" and url.hostname and url.username is None
@@ -303,14 +304,23 @@ def list_(args):
 
 @might_need_auth
 def geturl(args):
-    """Print a file's HTML view URL."""
+    """Print one HTML view URL per path, in input order, for one storage provider."""
     provider, remote = _remote(args, args.remote)
+    paths = [remote]
+    for raw in getattr(args, "more_remotes", ()):
+        other, path = _remote(args, raw)
+        if other != provider:
+            raise ValueError("Use a separate geturl command for each storage provider.")
+        paths.append(path)
     with _project(args) as project:
-        url = _safe_url(project.storage(provider).resolve(remote).html_url)
-        if not url:
+        store = project.storage(provider)
+        urls = [store.resolve(remote).html_url] if len(paths) == 1 else store.view_links(paths)
+        # Validate the entire batch before writing any output to a pipeline.
+        if not all(_safe_url(url) for url in urls):
             raise ValueError("No unsigned HTTPS view link was supplied.")
-        if not _json(args, action="view", url=url):
-            print(url)
+        for url in urls:
+            if not _json(args, action="view", url=url):
+                print(url)
 
 
 def _download(entry, dest, *, replace, update):
@@ -712,7 +722,9 @@ def _parser(prog):
     take = verb("fetch", fetch)
     take.add_argument("remote")
     take.add_argument("local", nargs="?")
-    verb("geturl", geturl).add_argument("remote")
+    view = verb("geturl", geturl)
+    view.add_argument("remote", help="File path in the selected project")
+    view.add_argument("more_remotes", nargs="*", metavar="extra_path", help="More files in the same storage")
     push = verb("upload", upload)
     push.add_argument("source")
     push.add_argument("destination")

@@ -2,6 +2,7 @@
 import contextlib
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -41,6 +42,34 @@ class Workflows(unittest.TestCase):
                 else:
                     self.assertEqual(out, WEB + "view/d000/\n")
                     self.assertFalse(Path("item.bin").exists())
+
+    def test_batch_geturl_preserves_order_and_shares_directory_reads(self):
+        paths = ["d001/item.bin", "osfstorage/d000/item.bin", "d001/item.bin"]
+        urls = [WEB + "view/" + d + "/" for d in ("d001", "d000", "d001")]
+        for flags in ([], ["--json"]):
+            session = TreeSession(2)
+            out = self.invoke(session, *flags, "geturl", *paths)
+            if flags:
+                self.assertEqual([json.loads(line) for line in out.splitlines()],
+                                 [dict(schema=1, action="view", url=url) for url in urls])
+            else:
+                self.assertEqual(out, "".join(url + "\n" for url in urls))
+            self.assertEqual(len(session.calls), 6)
+            self.assertEqual(session.body_gets, 0)
+
+    def test_batch_geturl_rejects_mixed_providers_and_bad_paths_before_io(self):
+        for other in ("github/d000/item.bin", "../item.bin", "d000/"):
+            session = TreeSession(1)
+            out = self.invoke(session, "geturl", "d000/item.bin", other, success=False)
+            self.assertEqual(out, "")
+            self.assertFalse(session.calls)
+
+    def test_batch_geturl_never_prints_partial_results(self):
+        for flags in ([], ["--json"]):
+            session = TreeSession(2)
+            self.assertEqual(self.invoke(session, *flags, "geturl", "d000/item.bin",
+                                         "d001/missing.bin", success=False), "")
+            self.assertFalse(session.body_gets)
 
     def test_R10_missing_target_fails(self):
         session = TreeSession()

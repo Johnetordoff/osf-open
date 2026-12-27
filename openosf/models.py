@@ -16,6 +16,10 @@ from .session import OSFSession
 from .utils import norm_remote_path
 
 
+_UNSAFE_VIEW_URL = re.compile(r"[\x00-\x20\\\x7f]")
+_UNSAFE_SEGMENT = re.compile(r"[/\\\x00-\x1f\x7f]")
+
+
 class IndeterminateWrite(OSFException):
     """The server may have changed. Never retry automatically."""
 
@@ -47,7 +51,7 @@ def _related(row, name="files"):
 
 def _segment(value):
     if (not isinstance(value, str) or value in ("", ".", "..")
-            or re.search(r"[/\\\x00-\x1f\x7f]", value)):
+            or _UNSAFE_SEGMENT.search(value)):
         raise ValueError("Unsafe or ambiguous path segment.")
     return value
 
@@ -111,9 +115,10 @@ class OSFCore:
         collection = urlsplit(url)
         while url:
             self._check_session()
-            segment = urlsplit(url)
-            if collection.scheme and segment[:3] != collection[:3]:
-                raise IntegrityError("Pagination link points to another collection.")
+            if seen:
+                segment = urlsplit(url)
+                if collection.scheme and segment[:3] != collection[:3]:
+                    raise IntegrityError("Pagination link points to another collection.")
             if url in seen or len(seen) >= 10000:
                 raise IntegrityError("Pagination cycle or excessive page count.")
             seen.add(url)
@@ -129,7 +134,9 @@ class OSFCore:
                     raise IntegrityError("Collection count changed during traversal.")
                 total = count
             for row in doc["data"]:
-                item_id = _mapping(row).get("id")
+                if not isinstance(row, dict):
+                    raise IntegrityError("Expected a JSON object.")
+                item_id = row.get("id")
                 if not isinstance(item_id, str) or not item_id or item_id in ids:
                     raise IntegrityError("Missing or repeated item ID in collection.")
                 ids.add(item_id)
@@ -415,7 +422,7 @@ class File(_Entry):
     def html_url(self):
         self._check_session()
         url = self._html_url
-        if not url or any(ord(c) < 33 or c in "\\\x7f" for c in url):
+        if not url or _UNSAFE_VIEW_URL.search(url):
             raise IntegrityError("Missing or invalid view URL.")
         parsed = urlsplit(url)
         origin = getattr(getattr(self.session, "profile", None), "web", None)
@@ -671,7 +678,9 @@ class ContainerMixin:
             return self._cache[self._files_url]
         rows = {}
         for row in self._pages(self._files_url):
-            attrs = _mapping(row.get("attributes"))
+            attrs = row.get("attributes")
+            if not isinstance(attrs, dict):
+                raise IntegrityError("Expected a JSON object.")
             name = _segment(attrs.get("name"))
             if attrs.get("kind") not in ("folder", "file"):
                 raise IntegrityError("Unknown directory entry type.")
@@ -818,6 +827,19 @@ class Storage(_Entry, ContainerMixin):
         finally:
             self._cache.clear()
             self._cache = None
+
+    def view_links(self, paths):
+        """Resolve storage-relative paths in order without downloading file bodies.
+
+        Directory metadata is shared only for this call. A failure discards
+        the whole result. As with bulk(), use one batch at a time per storage.
+        """
+        if isinstance(paths, (str, bytes)):
+            raise TypeError("Pass an iterable of paths, not a single path.")
+        with self.bulk():
+            links = [self.resolve(path).html_url for path in paths]
+            self._check_session()
+            return links
 
     def create_file(self, path, fp, force=False, update=False):
         self.last_action = None

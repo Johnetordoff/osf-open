@@ -110,6 +110,15 @@ class CLI(unittest.TestCase):
         self.assertEqual(obj['url'],self.file.html_url)
         self.assertEqual(obj['schema'],1)
 
+    def test_batch_geturl_checks_all_links_and_respects_explicit_provider(self):
+        self.store.view_links = Mock(return_value=[self.file.html_url, "https://osf.io/b?private"])
+        out, err = self.invoke("-p", "abc12", "--provider", "osfstorage", "geturl",
+                               "github/data.csv", "d/a.bin", expect=1)
+        self.assertEqual(out, "")
+        self.assertNotIn("private", err)
+        self.project.storage.assert_called_once_with("osfstorage")
+        self.store.view_links.assert_called_once_with(["github/data.csv", "d/a.bin"])
+
     def test_listing_only_reads_fields_needed_for_the_output(self):
         self.project.storages.insert(0, SimpleNamespace(name=None, files=[]))
         self.file.path = "/résultats/./雪.csv"
