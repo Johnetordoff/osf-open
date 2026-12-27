@@ -123,6 +123,9 @@ def _identifier(kind, value):
     """Extract a GUID from a public OSF reference. Never request a supplied URL."""
     if isinstance(value, str) and len(value) <= 512:
         flags = re.ASCII | re.I
+        # These collections also match the bare record ID syntax.
+        if re.fullmatch(r"https://osf\.io/(?:preprints|registries|registrations)/?", value, flags):
+            raise OSFError("Use a record URL or the lookup returned by osf_search.")
         match = re.fullmatch(r"https://osf\.io/" + _RECORD_PATHS[kind] + "/?", value, flags)
         if not match:
             match = re.fullmatch(re.escape(_BASE) + _ENDPOINTS[kind] + r"/([a-z0-9_]+)/?", value, flags)
@@ -256,9 +259,8 @@ def _count(value):
     return value if type(value) is int and 0 <= value < 2**53 else None
 
 
-def _list(path, page, limit, convert):
+def _list(payload, page, limit, convert):
     """Use OSF pagination metadata as a hint, never follow its next-page URL."""
-    payload = _read(path)
     data = payload["data"]
     if not isinstance(data, list):
         raise OSFError("Expected a list of OSF records.")
@@ -290,6 +292,8 @@ def search(kind, query, limit=5, page=1):
         raise OSFError("Use public title keywords only. Omit URLs, email addresses and credentials.")
     params = urlencode({"filter[title][icontains]": query, **_page_params(limit, page)})
 
+    payload = _read(f"{endpoint}/?{params}")
+    seen = set()
     malformed = False
 
     def summary(row):
@@ -301,9 +305,29 @@ def search(kind, query, limit=5, page=1):
         if row.get("type") != endpoint or not _valid_id(kind, row.get("id")):
             malformed = True
             return None
-        return _record(row, kind, detail=False)
+        key = row["id"].lower()
+        if key in seen:
+            return None
+        seen.add(key)
+        # Check the full bounded response for the same typed ID and version.
+        # A later tombstone or conflicting citation must suppress the hit too.
+        hit = _record(row, kind, detail=False)
+        for other in payload["data"]:
+            if (other is row or not isinstance(other, dict) or other.get("type") != endpoint
+                    or not _valid_id(kind, other.get("id")) or other["id"].lower() != key):
+                continue
+            attrs = _mapping(other.get("attributes"))
+            if attrs.get("public") is not True or attrs.get("embargoed"):
+                malformed = True
+                return None
+            copy = _record(other, kind, detail=False)
+            fields = ("withdrawn", "title", "doi", "article_doi", "preprint_doi", "date_published", "date_registered")
+            if any(hit.get(field) != copy.get(field) for field in fields):
+                malformed = True
+                return None
+        return hit
 
-    result = _list(f"{endpoint}/?{params}", page, limit, summary)
+    result = _list(payload, page, limit, summary)
     if malformed and not result["results"]:
         raise OSFError("Malformed OSF search results.")
     return result
@@ -330,7 +354,7 @@ def _related(kind, identifier, relation, params, page, limit, convert):
     path = f"{_endpoint(kind)}/{parent['id']}/{relation}/?{urlencode(params)}"
     return {
         "id": parent["id"], "kind": kind, "url": parent["url"], "api_url": _BASE + path,
-        **_list(path, page, limit, lambda row: convert(row, parent["id"])),
+        **_list(_read(path), page, limit, lambda row: convert(row, parent["id"])),
     }
 
 

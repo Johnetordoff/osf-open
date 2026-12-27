@@ -1,6 +1,6 @@
 {
   "name": "study-ledger-review",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
   "author": {
     "name": "John Tordoff"

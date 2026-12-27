@@ -362,6 +362,7 @@ export async function execute(name, args, allowShortRetry = true, providerGate =
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
     const doc = await read(collections[kind] + "/?" + params, allowShortRetry, providerGate, true);
+    const seen = new Set();
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -369,7 +370,25 @@ export async function execute(name, args, allowShortRetry = true, providerGate =
         malformed = true;
         return null;
       }
-      return record(row, kind, false);
+      const key = row.id.toLowerCase();
+      if (seen.has(key)) return null;
+      seen.add(key);
+      // Check all copies in this bounded response, even when a provider ignores
+      // page size. Keep versions separate and never choose a winner by order.
+      const hit = record(row, kind, false);
+      const conflict = doc.data.some(other => {
+        if (other === row || other?.type !== row.type || !valid(kind, other.id) ||
+            other.id.toLowerCase() !== key) return false;
+        if (other.attributes?.public !== true || other.attributes.embargoed) return true;
+        const copy = record(other, kind, false);
+        return ["withdrawn","title","doi","article_doi","preprint_doi","date_published","date_registered"]
+          .some(field => hit[field] !== copy[field]);
+      });
+      if (conflict) {
+        malformed = true;
+        return null;
+      }
+      return hit;
     });
     // Preserve usable hits with a visible omission count. A broken response
     // without usable hits must not look like a successful empty search.

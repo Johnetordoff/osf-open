@@ -8,7 +8,7 @@
     {
       "name": "osf-open",
       "description": "Explore public OSF research and trace a study to its source.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "source": "./plugins/osf-open",
       "displayName": "OSF Open"
     },
@@ -16,7 +16,7 @@
       "name": "open-scholarship-finders",
       "source": "./claude/open-scholarship-finders-scripts",
       "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "displayName": "Open Scholarship Finders"
     },
     {
@@ -29,7 +29,7 @@
     {
       "name": "study-ledger-review",
       "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "source": "./plugins/study-ledger-review-claude-code",
       "displayName": "Study Ledger Review"
     },

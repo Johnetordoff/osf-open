@@ -134,3 +134,67 @@ test("Registry healthcheck: all five tools recover with exact public links and z
   assert.equal(comparison.link_status, "explicit");
   assert.equal(comparison.publication_minus_registration_days, 18);
 });
+
+// The same public hit must be safe to reuse on all three HTTP surfaces.
+for (const [surface, module, route] of [
+  ["legacy", "../chatgpt/worker.mjs", "/mcp"],
+  ["Study Ledger", "../study-ledger/chatgpt/worker.mjs", "/mcp"],
+  ["Registry", "./bundle.mjs?conflicting-hits", "/mcp/registry"],
+]) {
+  test(surface + ": reject collection URLs before any upstream call", async t => {
+    const {default: adapter} = await import(module);
+    const reads = t.mock.method(globalThis, "fetch", async () => new Response(null, {status:404}));
+    for (const path of ["preprints", "registries/", "registrations/"]) {
+      const reply = await invoke(adapter, route, "osf_fetch", {kind:"project", identifier:"https://osf.io/" + path});
+      assert.ok(reply.result?.isError || reply.error?.code === -32602);
+    }
+    assert.equal(reads.mock.callCount(), 0);
+  });
+
+  test(surface + ": quarantine conflicting hits and preserve exact-version citations and files", async t => {
+    const {default: adapter} = await import(module);
+    const good = {type:"preprints", id:"paper_v2", attributes:{public:true, title:"Fixture", doi:"10.1234/test"}};
+    const other = {...good, id:"paper_v1"};
+    const file = {id:"abc123".repeat(4), type:"files", attributes:{provider:"osfstorage", name:"data.csv", kind:"file"}};
+    let response;
+    const reads = t.mock.method(globalThis, "fetch", async url =>
+      Response.json({data:url.includes("/files/") ? [file] : response}));
+    const search = limit => invoke(adapter, route, "osf_search", {kind:"preprint", query:"Fixture", limit});
+    for (const patch of [{public:false}, {embargoed:true}, {withdrawn:true}, {date_withdrawn:"2026-01-01"},
+                         {doi:"10.1234/other"}, {title:"Wrong title"}]) {
+      const conflict = {...other, id:"PAPER_V1", attributes:{...other.attributes, ...patch}};
+      response = [other, conflict, good, good];
+      const page = (await search(4)).result.structuredContent;
+      assert.deepEqual(page.results.map(r => r.id), ["paper_v2"]);
+      assert.equal(page.omitted, 3);
+    }
+    response = [{...other, attributes:{withdrawn:true}}, other];
+    assert.equal((await search(2)).result.isError, true);
+    response = [other, {...other, attributes:{public:false}}];
+    assert.equal((await search(1)).result.isError, true);
+    response = [good, other];
+    const [hit, previous] = (await search(2)).result.structuredContent.results;
+    assert.equal(previous.id, "paper_v1");
+    response = good;
+    const detail = (await invoke(adapter, route, "osf_fetch", hit.lookup)).result.structuredContent;
+    assert.deepEqual([detail.id, detail.doi, detail.url], ["paper_v2", "10.1234/test", "https://osf.io/paper_v2/"]);
+    const files = (await invoke(adapter, route, "osf_files", hit.lookup)).result.structuredContent;
+    assert.equal(files.id, hit.id);
+    assert.equal(files.results[0].name, "data.csv");
+    assert.equal(reads.mock.callCount(), 12);
+    assert.match(reads.mock.calls.at(-1).arguments[0], /\/preprints\/paper_v2\/files\/osfstorage\//);
+  });
+}
+
+async function invoke(adapter, route, name, args) {
+  const pending = [];
+  const request = new Request("https://example.org" + route, {
+    method:"POST", headers:{"content-type":"application/json", "user-agent":"OSF-regression-healthcheck/1.0"},
+    body:JSON.stringify({jsonrpc:"2.0", id:1, method:"tools/call", params:{name, arguments:args}}),
+  });
+  const db = {prepare:sql => ({bind:(...params) => ({sql,params})}), batch:async () => {}};
+  const reply = await adapter.fetch(request, {DB:db}, {waitUntil:job => pending.push(job)});
+  await Promise.all(pending);
+  assert.equal(reply.status, 200);
+  return reply.json();
+}

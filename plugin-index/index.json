@@ -33,7 +33,7 @@
     {
       "id": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "sourcePath": "plugins/osf-open",
       "sourceKind": "local",
       "scope": "other",
@@ -56,9 +56,9 @@
       },
       "code": {
         "files": 3,
-        "loc": 578,
+        "loc": 602,
         "uniqueFiles": 2,
-        "uniqueLoc": 546,
+        "uniqueLoc": 570,
         "sharedFiles": 1,
         "sharedLoc": 32,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "sourcePath": "claude/open-scholarship-finders-scripts",
       "sourceKind": "local",
       "scope": "finder",
@@ -129,11 +129,11 @@
       },
       "code": {
         "files": 66,
-        "loc": 14218,
+        "loc": 14242,
         "uniqueFiles": 16,
         "uniqueLoc": 3914,
         "sharedFiles": 50,
-        "sharedLoc": 10304,
+        "sharedLoc": 10328,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {
@@ -252,7 +252,7 @@
     {
       "id": "osf-open/study-ledger-review",
       "name": "study-ledger-review",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "sourcePath": "plugins/study-ledger-review-claude-code",
       "sourceKind": "local",
       "scope": "study-ledger",
@@ -275,11 +275,11 @@
       },
       "code": {
         "files": 5,
-        "loc": 1278,
+        "loc": 1302,
         "uniqueFiles": 0,
         "uniqueLoc": 0,
         "sharedFiles": 5,
-        "sharedLoc": 1278,
+        "sharedLoc": 1302,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."
       },
       "runtime": {

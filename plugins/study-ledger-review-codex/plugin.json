@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "study-ledger-review",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Compare study outcomes, sample sizes and analysis plans. Check dataset citations and export a single review or a batch.",
   "license": "MIT",
   "repository": "https://github.com/Johnetordoff/osf-open",

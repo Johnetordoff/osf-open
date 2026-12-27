@@ -4,7 +4,7 @@ const collections = { project: "nodes", registration: "registrations", preprint:
 const guid = /^[a-z0-9]{5,12}$/i;
 const versioned = /^[a-z0-9]{5,12}(?:_v[1-9][0-9]{0,5})?$/i;
 const fileId = /^[a-f0-9]{24}$/;
-const version = "0.3.2";
+const version = "0.3.3";
 const plain = (value) => typeof value === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(value);
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
 
@@ -63,6 +63,8 @@ function recordId(kind, input) {
   const message = "Use a public OSF ID, matching OSF record or API link, or OSF registration DOI. " +
     "Omit credentials, queries and fragments.";
   check(plain(input) && input.length <= 512, message);
+  // These collections also match the bare record ID syntax.
+  check(!/^https:\/\/osf\.io\/(?:preprints|registries|registrations)\/?$/i.test(input), message);
   const paths = {
     project: /^https:\/\/osf\.io\/([a-z0-9]+)(?:\/overview)?\/?$/i,
     registration:
@@ -260,6 +262,7 @@ export async function execute(name, args) {
   if (page !== 1) params.set("page", String(page));
   if (name === "osf_search") {
     const doc = await read(collections[kind] + "/?" + params);
+    const seen = new Set();
     let malformed = false;
     const result = pageResult(doc, page, limit, row => {
       if (row?.attributes?.public !== true || row.attributes.embargoed) return null;
@@ -267,7 +270,25 @@ export async function execute(name, args) {
         malformed = true;
         return null;
       }
-      return record(row, kind, false);
+      const key = row.id.toLowerCase();
+      if (seen.has(key)) return null;
+      seen.add(key);
+      // Check all copies in this bounded response, even when a provider ignores
+      // page size. Keep versions separate and never choose a winner by order.
+      const hit = record(row, kind, false);
+      const conflict = doc.data.some(other => {
+        if (other === row || other?.type !== row.type || !valid(kind, other.id) ||
+            other.id.toLowerCase() !== key) return false;
+        if (other.attributes?.public !== true || other.attributes.embargoed) return true;
+        const copy = record(other, kind, false);
+        return ["withdrawn","title","doi","article_doi","preprint_doi","date_published","date_registered"]
+          .some(field => hit[field] !== copy[field]);
+      });
+      if (conflict) {
+        malformed = true;
+        return null;
+      }
+      return hit;
     });
     // Preserve usable hits with a visible omission count. A broken response
     // without usable hits must not look like a successful empty search.
