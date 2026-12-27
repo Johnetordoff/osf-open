@@ -22,24 +22,39 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out this public commit without credentials
+        env:
+          SITE: ${{ inputs.site }}
         shell: bash
         run: |
           set -euo pipefail
+          case "$SITE" in
+            dataverse|zenodo) ;;
+            *) echo "::error::Choose Dataverse or Zenodo." >&2; exit 1 ;;
+          esac
           git init .
           git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Create, interrupt, resume and read back one private draft of made-up data
+      # Bind only the token for the selected sandbox, even when it is unset.
+      - name: Run the Dataverse demo trial
+        if: inputs.site == 'dataverse'
         env:
-          SITE: ${{ inputs.site }}
+          OSF_PUBLISHER_TOKEN: ${{ secrets.DATAVERSE_DEMO_TOKEN }}
           COLLECTION: ${{ inputs.collection }}
-          # Tokens of test-site accounts only. Neither works at a live repository.
-          OSF_PUBLISHER_TOKEN: ${{ inputs.site == 'dataverse' && secrets.DATAVERSE_DEMO_TOKEN || secrets.ZENODO_SANDBOX_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$OSF_PUBLISHER_TOKEN" || { echo "::error::Add the test-site token to this repository's Actions secrets first."; exit 1; }
-          args=("$SITE")
-          if [[ "$SITE" == dataverse ]]; then args+=(--collection "$COLLECTION"); fi
+          [[ -n "${OSF_PUBLISHER_TOKEN//[[:space:]]/}" ]] || { echo "::error::Missing Dataverse demo token."; exit 1; }
+          [[ -n "${COLLECTION//[[:space:]]/}" ]] || { echo "::error::Missing Dataverse demo collection."; exit 1; }
           echo "Commit $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 -B publishers/trial.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -B publishers/trial.py dataverse --collection="$COLLECTION" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the Zenodo sandbox trial
+        if: inputs.site == 'zenodo'
+        env:
+          OSF_PUBLISHER_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${OSF_PUBLISHER_TOKEN//[[:space:]]/}" ]] || { echo "::error::Missing Zenodo sandbox token."; exit 1; }
+          echo "Commit $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -B publishers/trial.py zenodo | tee -a "$GITHUB_STEP_SUMMARY"
