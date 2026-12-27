@@ -52,8 +52,8 @@ than raw child errors. Arguments and results are not logged.
 
 ## Optional local-model harness
 
-An already-running OpenAI-compatible local model can exercise a selected
-plugin without exposing a service publicly:
+An already-running OpenAI-compatible local model (including LM Studio's local
+server) can exercise a selected plugin without exposing a service publicly:
 
 ```sh
 python3 -B -m local_gateway.model_harness \
@@ -63,13 +63,24 @@ python3 -B -m local_gateway.model_harness \
   "YOUR REQUEST"
 ```
 
+For an already-running Ollama instance, use its native local chat API:
+
+```sh
+python3 -B -m local_gateway.model_harness \
+  --api ollama \
+  --endpoint http://127.0.0.1:11434 \
+  --model LOCAL_TOOL_CAPABLE_MODEL \
+  --plugin finder-for-zenodo \
+  "YOUR REQUEST"
+```
+
 Only plain HTTP loopback endpoints are accepted. The harness does not install,
-upgrade or start a model and requires explicit plugin selection so a small
-model is not given every schema at once. No local model executable was present
-in the qualification environment, so this harness has deterministic protocol
-tests but no native model pass. A real no-cost local run, followed separately
-by an eligible bounded public lookup, is still required before changing those
-statuses.
+upgrade, pull or start a model and requires explicit plugin selection so a
+small model is not given every schema at once. No local model executable was
+present in the qualification environment, so both API paths have deterministic
+protocol tests but no native model pass. A real no-cost local run, followed
+separately by an eligible bounded public lookup, is still required before
+changing those statuses.
 
 Entries without a portable stdio configuration remain outside this candidate;
 they are preserved in the Master Plugin Index for later reconciliation.

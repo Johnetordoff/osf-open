@@ -133,6 +133,62 @@ class LocalModelHarnessTests(unittest.TestCase):
         self.assertTrue(payload["tools"])
         self.assertFalse(payload["stream"])
 
+    def test_ollama_native_no_tool_response(self):
+        value = server.registry()
+        definitions = model_harness.selected_tools(value, {"finder-for-zenodo"})
+        with mock.patch.object(model_harness, "post", return_value={
+            "message": {"role": "assistant", "content": "done"}
+        }) as post:
+            result = model_harness.run_ollama(
+                "http://127.0.0.1:11434", "fixture", "fixture", definitions, 1)
+        self.assertEqual(result, "done")
+        self.assertEqual(post.call_args.args[0], "http://127.0.0.1:11434/api/chat")
+        payload = post.call_args.args[1]
+        self.assertTrue(payload["tools"])
+        self.assertFalse(payload["stream"])
+        self.assertNotIn("tool_choice", payload)
+
+    def test_ollama_native_tool_result_round_trip(self):
+        value = server.registry()
+        definitions = model_harness.selected_tools(value, {"finder-for-zenodo"})
+        name = definitions[0]["name"]
+        responses = [
+            {"message": {"role": "assistant", "content": "", "tool_calls": [{
+                "type": "function", "function": {"name": name, "arguments": {}}}]}},
+            {"message": {"role": "assistant", "content": "finished"}},
+        ]
+        result_value = {"content": [{"type": "text", "text": "fixture"}]}
+        with mock.patch.object(model_harness, "post", side_effect=responses) as post, \
+                mock.patch.object(server, "call_child", return_value=result_value) as child:
+            result = model_harness.run_ollama(
+                "http://localhost:11434", "fixture", "fixture", definitions, 1)
+        self.assertEqual(result, "finished")
+        self.assertEqual(child.call_count, 1)
+        second_payload = post.call_args_list[1].args[1]
+        self.assertEqual(second_payload["messages"][-1]["role"], "tool")
+        self.assertEqual(second_payload["messages"][-1]["tool_name"], name)
+        self.assertEqual(json.loads(second_payload["messages"][-1]["content"]), result_value)
+
+    def test_model_cannot_call_a_tool_from_an_unselected_plugin(self):
+        value = server.registry()
+        definitions = model_harness.selected_tools(value, {"finder-for-zenodo"})
+        allowed = {definition["name"] for definition in definitions}
+        unselected = next(name for name in server.tool_map(value) if name not in allowed)
+        responses = [
+            {"message": {"role": "assistant", "content": "", "tool_calls": [{
+                "type": "function", "function": {"name": unselected, "arguments": {}}}]}},
+            {"message": {"role": "assistant", "content": "denied"}},
+        ]
+        with mock.patch.object(model_harness, "post", side_effect=responses) as post, \
+                mock.patch.object(server, "call_child") as child:
+            result = model_harness.run_ollama(
+                "http://localhost:11434", "fixture", "fixture", definitions, 1)
+        self.assertEqual(result, "denied")
+        child.assert_not_called()
+        tool_reply = post.call_args_list[1].args[1]["messages"][-1]
+        self.assertEqual(tool_reply["tool_name"], unselected)
+        self.assertTrue(json.loads(tool_reply["content"])["isError"])
+
 
 if __name__ == "__main__":
     unittest.main()
