@@ -12,15 +12,18 @@ Owner-approved 2026-12-20. Applies to every current and future Finder, across na
 
 ## Claude plugin icons
 
-`icons.tsv` gives each Claude plugin a symbol, two colors and a short name. `python3 scripts/claude_icons.py` combines them with a vector owl traced from `master.png`, writes the SVG to `svg/`, and renders the 512×512 PNG that Claude's plugin directory accepts to the plugin's `.claude-plugin/icon.png`. Icons under `approved` in `approved.json` are reused unchanged and have no row in `icons.tsv`. Symbols are independent subject or place motifs, never university seals, logos or mascots.
+`icons.tsv` gives each Claude plugin a symbol, two colors and a short name. `python3 scripts/claude_icons.py` combines them with a vector owl traced from `master.png`, writes the SVG to `svg/`, and renders the 512×512 PNG that Claude's plugin directory accepts to the plugin's `.claude-plugin/icon.png`. OSF Open and Study Ledger keep theirs in `assets/` and `study-ledger/assets/`, and their build scripts copy it into each package. Icons under `approved` in `approved.json` are reused unchanged and have no row in `icons.tsv`. Symbols are independent subject or place motifs, never university seals, logos or mascots.
 
 John Tordoff requested this set on 23 December 2026. On 24 December 2026 he approved the 13 for the Finders in the [OpenAI handoff](../../university/OPENAI-HANDOFF.md), which are now in `approved.json`. Later that day he approved the 7 for the [direct R1 Finders](../../plugins/r1-direct/README.md), which are there too. That list still governs the ChatGPT and portable packages.
 
 On 26 December 2026 he approved the other 331 icons that the plugins carried, from a page that showed each one. They are under `approved_in_plugins`, by product and by path in the plugin's folder. Each approval is for one exact image, so a changed icon needs a new approval.
 
-Two points are still open for eight of the 331: the ChatGPT icons of the Dryad, Figshare, Harvard Dataverse, Mendeley Data, PANGAEA and Zenodo Finders, and the icons of OSF Open and Study Ledger.
+Eight of the 331 had the earlier arch and book, without the owl: the ChatGPT icons of the Dryad, Figshare, Harvard Dataverse, Mendeley Data, PANGAEA and Zenodo Finders, and the icons of OSF Open and Study Ledger. Later on 26 December 2026 John chose the owl for them, so their approvals of the arch are gone from `approved.json`.
 
-- They have the earlier arch and book, without the owl. He approved them as shown, but the [brand catalog](../BRAND-CATALOG.md) calls that design draft-only, and `check.py` still refuses it for Finders.
-- The page did not show their dark versions, so those are not approved.
+- The six Finders now use their approved Claude icon in ChatGPT too, byte for byte.
+- OSF Open and Study Ledger have new drawings, which still need his approval.
+- The light and dark files are the same image, as in every other Finder. He has not yet approved that for these eight.
+
+`claude_icons.py` writes `assets/icon.png` and `assets/icon-dark.png` for these eight. It copies an icon that is still current instead of drawing it again, so its approval stays valid.
 
 Letter outlines in `letters.json` come from Inter Bold ([SIL Open Font License 1.1](https://openfontlicense.org)).

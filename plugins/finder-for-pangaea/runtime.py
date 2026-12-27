@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scr
 from finder_core import datacite_provider, repository_options, serve as serve_options  # noqa: E402
 
 PROVIDER = datacite_provider(
-    key="pangaea", name="PANGAEA",
+    key="pangaea", name="PANGAEA", version="1.1.3",
     idHelp="A PANGAEA DOI or doi.org link. Only public DataCite metadata is available.",
     client="pangaea.repository", prefix="10.1594",
     pattern=r"10\.1594/pangaea\.[0-9]{1,12}",

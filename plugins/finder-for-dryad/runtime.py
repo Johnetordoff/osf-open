@@ -82,7 +82,7 @@ async def record(request_json, doi):
 
 
 PROVIDER = {
-    "key": "dryad", "name": "Dryad",
+    "key": "dryad", "name": "Dryad", "version": "1.1.3",
     "idHelp": "A Dryad dataset DOI, with or without a doi: or https://doi.org/ prefix.",
     "origin": "https://datadryad.org",
     "interval": 2200,  # Dryad allows 30 anonymous requests a minute, including the initial pair.

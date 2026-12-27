@@ -77,10 +77,14 @@ class TestRelease(unittest.TestCase):
             root = self.roots[name]
             interface = json.loads((root / "plugin.json").read_text())["extensions"]["com.openai"]["interface"]
             self.assertLessEqual(len(interface["shortDescription"]), 30)
-            for key in ("logo", "logoDark", "composerIcon", "composerIconDark"):
-                self.assertTrue((root / interface[key]).read_bytes().startswith(b"\x89PNG"))
-            self.assertNotEqual((root / interface["logo"]).read_bytes(),
-                                (root / interface["logoDark"]).read_bytes())
+            # The owl's ivory tile serves both themes, so the two files hold the same image.
+            for key, icon in (("logo", "icon.png"), ("composerIcon", "icon.png"),
+                              ("logoDark", "icon-dark.png"), ("composerIconDark", "icon-dark.png")):
+                self.assertEqual(interface[key], "./assets/" + icon)
+                data = (root / interface[key]).read_bytes()
+                self.assertTrue(data.startswith(b"\x89PNG"))
+                self.assertEqual(data, (ROOT / "assets" / icon).read_bytes())
+
     def test_desktop_manifest(self):
         root = self.roots[DESKTOP]
         manifest = json.loads((root / "manifest.json").read_text())

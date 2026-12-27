@@ -135,7 +135,7 @@ async def record(request_json, requested):
 
 
 PROVIDER = {
-    "key": "figshare", "name": "Figshare",
+    "key": "figshare", "name": "Figshare", "version": "1.1.3",
     "idHelp": "Use an article ID, a .v version suffix, a Figshare DOI or an unambiguous article link.",
     "origin": "https://api.figshare.com",
     "normalize": normalize, "search": search, "record": record,

@@ -143,9 +143,22 @@ class MarketplaceTests(TestCase):
         self.assertEqual(claude_icons.stale(), [])
         catalog = json.loads((repository_finders.ROOT / ".claude-plugin/marketplace.json").read_text())
         drawn = {name for name, _, _ in claude_icons.icons()}
-        # Study Ledger and OSF Open keep their own release artwork.
-        self.assertEqual({p["name"] for p in catalog["plugins"]} - drawn,
-                         {"osf-open", "study-ledger", "study-ledger-review"})
+        # Study Ledger Review has the owl alone.
+        self.assertEqual({p["name"] for p in catalog["plugins"]} - drawn, {"study-ledger-review"})
+
+    def test_an_icon_is_the_same_everywhere_it_is_shown(self):
+        root = repository_finders.ROOT
+        for name, folder, svg in claude_icons.icons():
+            if svg is None or not (folder / "assets").is_dir():
+                continue
+            with self.subTest(name):
+                places = claude_icons.places(name, folder, svg)
+                self.assertEqual(places[-2:], [folder / "assets/icon.png", folder / "assets/icon-dark.png"])
+                self.assertEqual(len({path.read_bytes() for path in places}), 1)
+        for source, copies in (("assets", ("osf-open/.claude-plugin", "osf-open-chat/assets")),
+                               ("study-ledger/assets", ("study-ledger-claude/.claude-plugin", "study-ledger-codex/assets"))):
+            for copy in copies:
+                self.assertEqual((root / source / "icon.png").read_bytes(), (root / "plugins" / copy / "icon.png").read_bytes())
 
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
