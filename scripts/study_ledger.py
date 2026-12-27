@@ -14,7 +14,7 @@ else:
     from package import ROOT, encode, read
     from repository_finders import marketplace_main
 
-VERSION = "0.3.3"  # Raise it with every change to a guide, a manifest or the skill. The server has its own version.
+VERSION = "0.3.4"  # Raise it with every change to a guide, a manifest or the skill. The server has its own version.
 CLAUDE, CODEX = ROOT / "plugins/study-ledger-claude", ROOT / "plugins/study-ledger-codex"
 HOST = "open-scholarship-analytics.john-e-tordoff.workers.dev"
 SITE = "https://study-ledger-research.pages.dev/"

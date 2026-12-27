@@ -23,6 +23,8 @@ from repository_finders import catalog_entries  # noqa: E402
 
 # Owner-approved artwork that already existed is reused byte for byte.
 APPROVED = json.loads((BRAND / "approved.json").read_text())["approved"]
+# The build scripts copy these two products' artwork from their source folders into each package.
+SOURCES = {"osf-open": ROOT, "study-ledger": ROOT / "study-ledger"}
 LETTERS = json.loads((BRAND / "letters.json").read_text())
 HASH = b"SVG-SHA256"
 RENDER = """
@@ -66,7 +68,7 @@ def draw(row):
 def icons():
     """Yield each plugin's name, folder and SVG. The SVG is None where approved artwork is reused."""
     entries = [*claude_bundle.catalog_entries(), *catalog_entries(claude=True), *claude_ports.catalog_entries()]
-    folders = {e["name"]: ROOT / e["source"] for e in entries if isinstance(e["source"], str)}
+    folders = {**SOURCES, **{e["name"]: ROOT / e["source"] for e in entries if isinstance(e["source"], str)}}
     with (BRAND / "icons.tsv").open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source, delimiter="\t"):
             name = row["plugin"]
@@ -75,6 +77,15 @@ def icons():
             yield name, folders.pop(name), draw(row)
     for name in APPROVED.keys() & folders.keys():
         yield name, folders.pop(name), None
+
+
+def places(name, folder, svg):
+    """Every PNG that shows this icon. One ivory tile serves both themes, so the dark copy is the same image."""
+    found = [] if name in SOURCES else [folder / ".claude-plugin/icon.png"]
+    # Other scripts copy the reused artwork to assets/.
+    if svg is not None and (folder / "assets").is_dir():
+        found += [folder / "assets/icon.png", folder / "assets/icon-dark.png"]
+    return found
 
 
 def png_info(data):
@@ -91,18 +102,21 @@ def png_info(data):
     return (*struct.unpack(">II", data[16:24]), digest)
 
 
+def current(data, svg):
+    return bool(data) and png_info(data) == (512, 512, hashlib.sha256(svg).hexdigest())
+
+
 def stale():
     problems, drawn = [], set()
     for name, folder, svg in icons():
-        png = folder / ".claude-plugin/icon.png"
-        data = png.read_bytes() if png.is_file() else b""
+        images = {png.read_bytes() if png.is_file() else b"" for png in places(name, folder, svg)}
+        data = min(images)
         if svg is None:
             good = hashlib.sha256(data).hexdigest() == APPROVED[name]["icon.png"]
         else:
             source = BRAND / f"svg/{name}.svg"
             drawn.add(source)
-            good = (source.is_file() and source.read_bytes() == svg and bool(data)
-                    and png_info(data) == (512, 512, hashlib.sha256(svg).hexdigest()))
+            good = (source.is_file() and source.read_bytes() == svg and len(images) == 1 and current(data, svg))
         if not good:
             problems.append(name)
     return problems + [p.name for p in (BRAND / "svg").glob("*") if p not in drawn]
@@ -113,22 +127,30 @@ def render():
     with TemporaryDirectory() as tmp:
         jobs = []
         for name, folder, svg in icons():
-            target = folder / ".claude-plugin/icon.png"
+            targets = places(name, folder, svg)
             if svg is None:
-                target.write_bytes((BRAND / name / "icon.png").read_bytes())
+                targets[0].write_bytes((BRAND / name / "icon.png").read_bytes())
                 continue
             source = BRAND / f"svg/{name}.svg"
             source.parent.mkdir(exist_ok=True)
             source.write_bytes(svg)
-            jobs.append((source, Path(tmp) / f"{name}.png", target, svg))
+            # Approval is for exact bytes, so an image that is still current is copied and not drawn again.
+            kept = next((data for data in (p.read_bytes() for p in targets if p.is_file()) if current(data, svg)), None)
+            if kept:
+                for target in targets:
+                    target.write_bytes(kept)
+                continue
+            jobs.append((source, Path(tmp) / f"{name}.png", targets, svg))
         script, listing = Path(tmp) / "render.cjs", Path(tmp) / "jobs.json"
         script.write_text(RENDER)
         listing.write_text(json.dumps([[str(a), str(b)] for a, b, *_ in jobs]))
-        subprocess.run(["node", script, listing], check=True)
-        for _, shot, target, svg in jobs:
+        if jobs:
+            subprocess.run(["node", script, listing], check=True)
+        for _, shot, targets, svg in jobs:
             info = PngImagePlugin.PngInfo()
             info.add_text(HASH.decode(), hashlib.sha256(svg).hexdigest())
-            Image.open(shot).convert("RGB").quantize(64).save(target, optimize=True, pnginfo=info)
+            for target in targets:
+                Image.open(shot).convert("RGB").quantize(64).save(target, optimize=True, pnginfo=info)
     print(f"Drew {len(jobs)} icons.")
 
 

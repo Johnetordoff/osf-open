@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scr
 from finder_core import datacite_provider, repository_options, serve as serve_options  # noqa: E402
 
 PROVIDER = datacite_provider(
-    key="mendeley_data", name="Mendeley Data",
+    key="mendeley_data", name="Mendeley Data", version="1.1.3",
     idHelp="A Mendeley Data DOI or doi.org link, including its version suffix when present. "
            "Only public DataCite metadata is available.",
     client="bl.mendeley", prefix="10.17632",

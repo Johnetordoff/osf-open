@@ -102,7 +102,7 @@ async def record(request_json, pid):
 
 
 PROVIDER = {
-    "key": "harvard_dataverse", "name": "Harvard Dataverse",
+    "key": "harvard_dataverse", "name": "Harvard Dataverse", "version": "1.1.3",
     "idHelp": "A public Harvard Dataverse dataset DOI, with or without a doi: or https://doi.org/ prefix.",
     "origin": "https://dataverse.harvard.edu",
     "normalize": normalize, "search": search, "record": record,

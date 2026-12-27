@@ -27,7 +27,7 @@
     {
       "pluginId": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "sourcePath": "plugins/osf-open",
       "configPath": "plugins/osf-open/.mcp.json",
       "serverName": "osf-open",
@@ -272,7 +272,7 @@
     {
       "pluginId": "osf-open/finder-for-harvard-dataverse",
       "name": "finder-for-harvard-dataverse",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-harvard-dataverse",
       "configPath": "plugins/finder-for-harvard-dataverse/mcp.json",
       "serverName": "finder-for-harvard-dataverse",
@@ -633,7 +633,7 @@
     {
       "pluginId": "osf-open/finder-for-figshare",
       "name": "finder-for-figshare",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-figshare",
       "configPath": "plugins/finder-for-figshare/mcp.json",
       "serverName": "finder-for-figshare",
@@ -994,7 +994,7 @@
     {
       "pluginId": "osf-open/finder-for-dryad",
       "name": "finder-for-dryad",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-dryad",
       "configPath": "plugins/finder-for-dryad/mcp.json",
       "serverName": "finder-for-dryad",
@@ -1355,7 +1355,7 @@
     {
       "pluginId": "osf-open/finder-for-zenodo",
       "name": "finder-for-zenodo",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-zenodo",
       "configPath": "plugins/finder-for-zenodo/mcp.json",
       "serverName": "finder-for-zenodo",
@@ -1795,7 +1795,7 @@
     {
       "pluginId": "osf-open/finder-for-pangaea",
       "name": "finder-for-pangaea",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-pangaea",
       "configPath": "plugins/finder-for-pangaea/mcp.json",
       "serverName": "finder-for-pangaea",
@@ -2156,7 +2156,7 @@
     {
       "pluginId": "osf-open/finder-for-mendeley-data",
       "name": "finder-for-mendeley-data",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-mendeley-data",
       "configPath": "plugins/finder-for-mendeley-data/mcp.json",
       "serverName": "finder-for-mendeley-data",

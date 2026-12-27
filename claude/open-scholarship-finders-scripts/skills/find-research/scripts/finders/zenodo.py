@@ -27,7 +27,7 @@ from zenodo_text import TEXT as ZENODO_TEXT  # noqa: E402
 
 TEXT.update(ZENODO_TEXT)
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 SERVER_INFO = {"name": "finder-for-zenodo", "version": VERSION, "title": "Finder for Zenodo"}
 BASE = "https://github.com/Johnetordoff/osf-open"
 ZENODO = "https://zenodo.org/api/records"

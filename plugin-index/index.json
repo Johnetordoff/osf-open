@@ -33,7 +33,7 @@
     {
       "id": "osf-open/osf-open",
       "name": "osf-open",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "sourcePath": "plugins/osf-open",
       "sourceKind": "local",
       "scope": "other",
@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "sourcePath": "claude/open-scholarship-finders-scripts",
       "sourceKind": "local",
       "scope": "finder",
@@ -177,7 +177,7 @@
     {
       "id": "osf-open/study-ledger",
       "name": "study-ledger",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "sourcePath": "plugins/study-ledger-claude",
       "sourceKind": "local",
       "scope": "study-ledger",
@@ -325,7 +325,7 @@
     {
       "id": "osf-open/finder-for-harvard-dataverse",
       "name": "finder-for-harvard-dataverse",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-harvard-dataverse",
       "sourceKind": "local",
       "scope": "finder",
@@ -405,7 +405,7 @@
     {
       "id": "osf-open/finder-for-figshare",
       "name": "finder-for-figshare",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-figshare",
       "sourceKind": "local",
       "scope": "finder",
@@ -485,7 +485,7 @@
     {
       "id": "osf-open/finder-for-dryad",
       "name": "finder-for-dryad",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-dryad",
       "sourceKind": "local",
       "scope": "finder",
@@ -566,7 +566,7 @@
     {
       "id": "osf-open/finder-for-zenodo",
       "name": "finder-for-zenodo",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-zenodo",
       "sourceKind": "local",
       "scope": "finder",
@@ -646,7 +646,7 @@
     {
       "id": "osf-open/finder-for-pangaea",
       "name": "finder-for-pangaea",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-pangaea",
       "sourceKind": "local",
       "scope": "finder",
@@ -726,7 +726,7 @@
     {
       "id": "osf-open/finder-for-mendeley-data",
       "name": "finder-for-mendeley-data",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "sourcePath": "plugins/finder-for-mendeley-data",
       "sourceKind": "local",
       "scope": "finder",

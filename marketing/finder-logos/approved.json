@@ -203,8 +203,7 @@
       ".claude-plugin/icon.png": "2944c2781440b0ef021f88d660f77f2e6ecbba492c51affc2ae5af3a614c60f4"
     },
     "finder-for-dryad": {
-      ".claude-plugin/icon.png": "288cba04e9b8aa9c786e728c69bc17c1b2820e4fc415c777f8d5ca2961cb22d6",
-      "assets/icon.png": "6b18eb681c6f6e281f547eb6426088bc06785bed1765ff0ee69099e563824cdd"
+      ".claude-plugin/icon.png": "288cba04e9b8aa9c786e728c69bc17c1b2820e4fc415c777f8d5ca2961cb22d6"
     },
     "finder-for-dvrpc": {
       ".claude-plugin/icon.png": "f802bca21d7e0915f5edadd043da9eb10d009146d1e4192dec3c707dda61dd38"
@@ -225,8 +224,7 @@
       ".claude-plugin/icon.png": "9c6826e2aef10bc28ee866e7026cc982afa9763ce2a5e3498c6450e4aac0f3e1"
     },
     "finder-for-figshare": {
-      ".claude-plugin/icon.png": "5b03699ef9e53d8c99a023f57d5b438b1e2c146ed93d3d07c9f11b400e54ac79",
-      "assets/icon.png": "c027fd3961802b837c0e02008af78d78b7a22d68228355d9ec0ba8878de20b05"
+      ".claude-plugin/icon.png": "5b03699ef9e53d8c99a023f57d5b438b1e2c146ed93d3d07c9f11b400e54ac79"
     },
     "finder-for-freiburg": {
       ".claude-plugin/icon.png": "b4792a5476c6856d329b9b0e52e1d3bc3b4fc5da78feb9eb395dcd866a3fc865"
@@ -244,8 +242,7 @@
       ".claude-plugin/icon.png": "aea6e98a1e825accf2e155aec0a76a10e6c0085d07558fbe2ace2dac45b93d28"
     },
     "finder-for-harvard-dataverse": {
-      ".claude-plugin/icon.png": "63f8b6f527425d3e67987ef1c4a8185f02b973f58dfa5a230a8cbe244937d649",
-      "assets/icon.png": "a3520d994d756ac6f564a2de9436b88d395b53b3b968c4fbc8f821a57f6cdcb0"
+      ".claude-plugin/icon.png": "63f8b6f527425d3e67987ef1c4a8185f02b973f58dfa5a230a8cbe244937d649"
     },
     "finder-for-harvard-herbaria": {
       ".claude-plugin/icon.png": "29bf8ac5ac44d912a53bff964bf596cd82c37b92ce9bedef64ae69877fa00ae2"
@@ -290,8 +287,7 @@
       ".claude-plugin/icon.png": "9549f1862b85bd7a3debf5fbaae1ffcff1d18ff096e9fa37c91a029ef381a155"
     },
     "finder-for-mendeley-data": {
-      ".claude-plugin/icon.png": "d528dc455a3ecb72fc7289454fcb754d5027c21c5b252063d7789f704535924c",
-      "assets/icon.png": "379772d543b32bd621406fbc4dbec1fb6fa23734ba0996e406ddc5cd00bf5b62"
+      ".claude-plugin/icon.png": "d528dc455a3ecb72fc7289454fcb754d5027c21c5b252063d7789f704535924c"
     },
     "finder-for-michigan-deep-blue": {
       ".claude-plugin/icon.png": "7672788f6a24ddf637cd6d331455abb5a184f276e5c58280596fe0ba3ebeefc9"
@@ -363,8 +359,7 @@
       ".claude-plugin/icon.png": "c196ed98cdb669fa15be5c5d77e8883fde3be963328d10063d3ff6017b7c33dd"
     },
     "finder-for-pangaea": {
-      ".claude-plugin/icon.png": "0f1ee6f45e61c4d658a321f8524b2e3ef7857fcbfa8981e828972ee692106609",
-      "assets/icon.png": "0c54f9c969cb88858c7a1a422529d52dd66a21aec998d83018d707173178cf65"
+      ".claude-plugin/icon.png": "0f1ee6f45e61c4d658a321f8524b2e3ef7857fcbfa8981e828972ee692106609"
     },
     "finder-for-penn-scholarlycommons": {
       ".claude-plugin/icon.png": "4af5e037150d9099d932311450f347016b218f639646ecadd843fc1142ee9434"
@@ -655,8 +650,7 @@
       ".claude-plugin/icon.png": "d3623118202ce9814868a199a9fa23da0e3828818b628c56d71ee1bc8f340c48"
     },
     "finder-for-zenodo": {
-      ".claude-plugin/icon.png": "e9cd3561badf3b63902a81fe404da6ec0ff159cc8022fd9e9e8e5eef0ef57e0a",
-      "assets/icon.png": "b48b9736ac568197096950d63800815898f51be0dbbb797ff28101cc7d4c7ead"
+      ".claude-plugin/icon.png": "e9cd3561badf3b63902a81fe404da6ec0ff159cc8022fd9e9e8e5eef0ef57e0a"
     },
     "finder-for-zurich-zora": {
       ".claude-plugin/icon.png": "d79574b55609cc0d0c29747d05d0e7a4a399b8d15442793ed6d329e369b6699f"
@@ -666,10 +660,6 @@
     },
     "open-scholarship-finders": {
       ".claude-plugin/icon.png": "ac71b57d2dd25bb06b8e1fe245cb4025c6ea2d13abed65a11f1428557f50f227"
-    },
-    "osf-open": {
-      ".claude-plugin/icon.png": "b85249dd0a6ac932d6440a56b31c56372318161354fb98864e6beab160832d5d",
-      "assets/icon.png": "b85249dd0a6ac932d6440a56b31c56372318161354fb98864e6beab160832d5d"
     },
     "osf-open-editor": {
       ".claude-plugin/icon.png": "39ffb029b05caebcaafcabb0df2dd6ca2cd6f7239c8d99ec1b380149f6d361aa"
@@ -1084,10 +1074,6 @@
     },
     "slaveholder-records-south": {
       ".claude-plugin/icon.png": "8e9dc3dccca3af7b2dd90e526ea98fd77e6a6f817573a23769ef9323f29f0d25"
-    },
-    "study-ledger": {
-      ".claude-plugin/icon.png": "f7841eab34863ca7089806ea1a735d26a8072cb984d723d6494467abd2b614d7",
-      "assets/icon.png": "f7841eab34863ca7089806ea1a735d26a8072cb984d723d6494467abd2b614d7"
     },
     "study-ledger-review": {
       ".claude-plugin/icon.png": "5ac9d67146e3a5ef302b7185bb31048b58d65bc911e8bdf0dba0c2476d5ea0e0",
