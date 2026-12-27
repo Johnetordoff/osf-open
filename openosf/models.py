@@ -701,9 +701,22 @@ class ContainerMixin:
         cls = Folder if attrs["kind"] == "folder" else File
         return cls(row, self.session, project_id=self.node, parent=self)
 
-    def _find(self, name, *, refresh=False):
-        row = self._index(refresh=refresh).get(_segment(name))
-        return self._make(row) if row is not None else None
+    def _find(self, name, *, refresh=False, folders=None):
+        name = _segment(name)
+        row = self._index(refresh=refresh).get(name)
+        if row is None:
+            return None
+        if folders:
+            # A folder holds its source row. A fresh row or different parent
+            # must go through the full model checks again.
+            folder = folders.get(id(row))
+            if folder is not None and folder._parent is self:
+                return folder
+        item = self._make(row)
+        # Retain a model only after a previous lookup read this directory.
+        if folders is not None and isinstance(item, Folder) and item._files_url in self._cache:
+            folders[id(row)] = item
+        return item
 
     def _walk(self, kind, recurse=False):
         # Match the original LIFO traversal while retaining one sibling list
@@ -769,11 +782,11 @@ class ContainerMixin:
                 raise FolderExistsException(name) from exc
             return confirm()
 
-    def _descend(self, segments, create=False):
+    def _descend(self, segments, create=False, *, folders=None):
         parent = self
         visited = {self._files_url}
         for name in segments:
-            item = parent._find(name)
+            item = parent._find(name, folders=folders)
             if item is None:
                 if not create:
                     raise FileNotFoundError(name)
@@ -791,8 +804,11 @@ class ContainerMixin:
         return self._descend(path.split("/") if path else [])
 
     def resolve(self, path):
+        return self._resolve(path, folders=None)
+
+    def _resolve(self, path, folders):
         *segments, name = norm_remote_path(path).split("/")
-        child = self._descend(segments)._find(_segment(name))
+        child = self._descend(segments, folders=folders)._find(name)
         if child is None:
             raise FileNotFoundError(path)
         if not isinstance(child, File):
@@ -837,7 +853,8 @@ class Storage(_Entry, ContainerMixin):
         if isinstance(paths, (str, bytes)):
             raise TypeError("Pass an iterable of paths, not a single path.")
         with self.bulk():
-            links = [self.resolve(path).html_url for path in paths]
+            folders = {}
+            links = [self._resolve(path, folders).html_url for path in paths]
             self._check_session()
             return links
 
