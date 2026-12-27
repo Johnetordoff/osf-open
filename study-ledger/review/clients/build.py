@@ -4,6 +4,7 @@ from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -110,7 +111,7 @@ def build(out):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("Use a fresh output directory")
-    gateway = subprocess.check_output(["node", str(ROOT / "review/build-gateway.mjs")])
+    gateway = subprocess.check_output([sys.executable, str(ROOT / "review/build_gateway.py")])
     rows = []
     with TemporaryDirectory(dir=out) as folder:
         for platform, member in CONFIG.items():
