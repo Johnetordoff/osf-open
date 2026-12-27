@@ -12,7 +12,7 @@ Independent research tooling for the Open Science Framework (OSF), maintained by
 
 [Run the Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml) on demand, or run `python3 -I -B analytics/finder_smoke.py` from the checkout. Each check searches for a known public work and looks up that same record. [Choose one Finder, inspect the examples or interpret the results](analytics/finder_cases/README.md).
 
-Each Finder is a separate local plugin. Install the one you need. The local Finders run on Python 3.12 or later with only the standard library. They read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.
+Each Finder is a separate local plugin. Install the one you need. In Claude, [one plugin](#install-in-claude) holds most of them. The local Finders run on Python 3.12 or later with only the standard library. They read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.
 
 | Repository | Plugin in this marketplace | What it checks |
 | --- | --- | --- |
@@ -27,6 +27,19 @@ Each Finder is a separate local plugin. Install the one you need. The local Find
 
 [University Finder candidates](university/README.md) include separate local builds for individual repositories. Index coverage varies. Directory entries and unverified candidates do not imply a public listing or live access.
 
+### Install in Claude
+
+In Claude Code, start with [Open Scholarship Finders](claude/open-scholarship-finders-scripts/README.md). It holds most of the Finders in one plugin.
+
+```shell
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install open-scholarship-finders@osf-open-plugins
+```
+
+To search a single source, install its own plugin instead, such as `finder-for-figshare@osf-open-plugins`. The [list of Claude plugins](docs/plugins/CLAUDE-EDITIONS.md) names them. Zenodo, Figshare, PANGAEA and Mendeley Data were tested in Claude Code against the live services on 23 December 2026.
+
+The public [product directory](https://openscholarshipframework.org/products/) lists the Finders and shows which ones have a Claude version, a Codex version or an online tool.
+
 ### Install in Codex
 
 Add the marketplace once. Follow the link for your plugin above to copy its installation command, or look up the exact package ID in the [Codex catalog](.agents/plugins/marketplace.json). If you already added this marketplace, refresh it in your client.
@@ -36,7 +49,7 @@ codex plugin marketplace add Johnetordoff/osf-open
 codex plugin add finder-for-harvard-dataverse@osf-open-plugins
 ```
 
-In Claude Code, use `/plugin marketplace add Johnetordoff/osf-open` and then `/plugin install finder-for-figshare@osf-open-plugins`. Zenodo, Figshare, PANGAEA and Mendeley Data were tested in Claude Code against the live services on 23 December 2026. Other local MCP clients can launch `python3` with the full path to the chosen Finder’s `runtime.py`.
+Other local MCP clients can launch `python3` with the full path to the chosen Finder’s `runtime.py`.
 
 Ask “Which published version of Harvard Dataverse DOI 10.7910/DVN/TJCLKP is available? Link to the record and list its first three files.” Check the original before reusing data. No Finder downloads files or changes deposits. The independent tools in this repository have no institutional endorsement. An entry here is separate from approval in the public ChatGPT directory.
 

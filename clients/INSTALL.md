@@ -1,6 +1,6 @@
 # Install OSF Open
 
-> **Find the record. Verify the source. Cite with care.** For the six independent repository Finders and OSF Open, use the [Open Scholarship research plugin field guide](../docs/plugins/README.md), with installation steps, example questions, exact tool references and troubleshooting.
+> **Find the record. Verify the source. Cite with care.** For example questions, exact tool references and troubleshooting, use the [Open Scholarship research plugin field guide](../docs/plugins/README.md).
 
 ## Study Ledger · public research comparison
 
@@ -18,6 +18,27 @@ Try “Does preprint kqxy8_v1 explicitly link to registration h79ws? Cite both r
 
 To install the five-tool version from GitHub, add the marketplace `Johnetordoff/osf-open` and choose `study-ledger@osf-open-plugins` in Claude Code or Codex. The original OSF Open packages below remain available.
 
+## Finders · search research repositories
+
+In Claude Code, [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/README.md) holds most of the Finders in one plugin.
+
+```sh
+claude plugin marketplace add Johnetordoff/osf-open
+claude plugin install open-scholarship-finders@osf-open-plugins
+```
+
+Start a new session after installing. The lookups need Python 3.10 or newer, and no account or API key. To search a single source, install its own plugin from the [list of Claude plugins](../docs/plugins/CLAUDE-EDITIONS.md) instead.
+
+In Codex, each Finder is a plugin of its own. Copy its package ID from the [Codex catalog](../.agents/plugins/marketplace.json).
+
+```sh
+codex plugin marketplace add Johnetordoff/osf-open
+codex plugin add finder-for-zenodo@osf-open-plugins
+```
+
+Some Finders also open as online tools. The [product directory](https://openscholarshipframework.org/products/) links to them.
+
+## OSF Open · public OSF records
 
 Choose one option for the app you use. The **read-only** release searches public Open Science Framework records and returns source links. It never edits projects, registrations, preprints, permissions or files. No OSF token is needed. Keep private material, credentials and view-only links out of prompts.
 

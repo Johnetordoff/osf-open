@@ -22,8 +22,8 @@ Independent, repository-specific AI research tools maintained by John Tordoff. S
 | University repositories | Finding the public repository of a university | [Finder for University Repositories](../../plugins/finder-for-university-repositories/README.md) |
 | 187 R1 universities | DataCite records by university affiliation, across all campuses or a selection (hosted server, Claude package) | [Finder for R1 Universities](../../plugins/r1-universities/README.md) |
 | One R1 university | DataCite records for a single campus, with one Claude plugin per university | [R1 Campus Finders](../../plugins/r1-campuses/README.md) |
-| 22 R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex or DataCite (local, Claude packages) | [R1 Repository Finders](../../plugins/r1-repositories/README.md) |
-| 7 R1 repositories, direct | Records asked from the university's own repository or library catalog, such as ScholarWorks@UMBC (local, Claude packages) | [Direct R1 Finders](../../plugins/r1-direct/README.md) |
+| 22 R1 repositories | Records listed for one repository, such as DSpace@MIT, through OpenAlex or DataCite (local, Claude packages, 13 of them also for Codex) | [R1 Repository Finders](../../plugins/r1-repositories/README.md) |
+| 7 R1 repositories, direct | Records asked from the university's own repository or library catalog, such as ScholarWorks@UMBC (local, Claude and Codex packages) | [Direct R1 Finders](../../plugins/r1-direct/README.md) |
 
 Each source has different coverage and metadata fields. PANGAEA and Mendeley Data use public DataCite DOI metadata, not their entire repository filesystem. None of these plugins edits a source repository.
 
@@ -36,7 +36,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
-| Claude Code | Add the same source marketplace and install a plugin by its package ID, as shown below. Checked in Claude Code 2.1.356 on 2026-12-22: all ten plugins install, and the seven Finders and OSF Open connect. Live provider lookups and the hosted Study Ledger connection were not checked in that run. |
+| Claude Code | Add the same source marketplace and install a plugin by its package ID, as shown below. The marketplace had ten plugins on 2026-12-22. All ten installed in Claude Code 2.1.356 that day, and the seven Finders and OSF Open connected. Live provider lookups and the hosted Study Ledger connection were not checked in that run. On 2026-12-27, Open Scholarship Finders 0.3.6 installed from this GitHub marketplace in Claude Code 2.1.358. |
 | Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The Finders and the OSF Open server require Python 3.12 or newer and use only its standard library. |
 
 Example for Codex:
@@ -57,7 +57,7 @@ To install another plugin, choose its title in the table above and follow the in
 
 For Claude, [Open Scholarship Finders](../../claude/open-scholarship-finders-scripts/README.md) puts all 344 single plugins into one, apart from the 7 newer direct R1 Finders: `claude plugin install open-scholarship-finders@osf-open-plugins`. A second [edition without scripts](../../plugins/open-scholarship-finders/README.md) is prepared for Anthropic's plugin directory and is not in this marketplace.
 
-The [Claude edition list](CLAUDE-EDITIONS.md) has 123 more, including preprint servers, city and state open data, European universities, repositories from Oxford to Cape Town, science agencies, retraction and replication checks, U.S. court sources and paper translation.
+The [Claude edition list](CLAUDE-EDITIONS.md) names the other single plugins, including preprint servers, city and state open data, European universities, repositories from Oxford to Cape Town, science agencies, retraction and replication checks, U.S. court sources and paper translation.
 
 A source listing or available package is **not** proof of public ChatGPT directory approval, individual installation, or live endpoint health.
 
