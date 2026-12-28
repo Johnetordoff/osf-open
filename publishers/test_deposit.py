@@ -140,7 +140,7 @@ class Roundtrip(Base):
 
 class TestSiteTrial(Base):
     def test_trial_interrupts_resumes_and_never_submits(self):
-        for site, maker in (("dataverse", fake.FakeDataverse), ("zenodo", fake.FakeInvenio)):
+        for site, maker in (("dataverse", fake.FakeDataverse), ("zenodo", fake.FakeInvenio), ("dryad", fake.FakeDryad)):
             with self.subTest(site):
                 provider, lines = maker(self), []
                 self.assertTrue(trial.run(site, Secret(fake.TOKEN), "sandbox", provider.opener, lines.append), lines)
@@ -148,10 +148,12 @@ class TestSiteTrial(Base):
                 self.assertIn("needs_reconciliation", text)
                 self.assertNotIn(fake.TOKEN, text)
                 self.assertEqual(len(provider.records), 1)
-                self.assertEqual(text.count("match"), 6, text)
+                # Dryad's two files have no checksum to match, and the report must say so.
+                self.assertEqual(text.count(": match"), 4 if site == "dryad" else 6, text)
+                self.assertEqual("reported no checksum" in text, site == "dryad")
                 self.assertFalse([w for w in provider.writes() if re.search("publish|submit|review", w[1])])
                 self.assertEqual({r[1] for r in provider.requests}, {provider.host})
-                self.assertIn(provider.host, ("demo.dataverse.org", "sandbox.zenodo.org"))
+                self.assertIn(provider.host, ("demo.dataverse.org", "sandbox.zenodo.org", "sandbox.datadryad.org"))
 
     def test_trial_creates_nothing_with_a_bad_token_or_collection(self):
         for token, collection in (("synthetic-token-0002", "sandbox"), (fake.TOKEN, "missing"), (fake.TOKEN, "../x")):
@@ -159,6 +161,21 @@ class TestSiteTrial(Base):
             with self.assertRaises(DepositError):
                 trial.run("dataverse", Secret(token), collection, provider.opener, lambda _: None)
             self.assertEqual(provider.writes(), [])
+
+    def test_dryad_trial_fails_when_a_file_or_field_differs(self):
+        def longer(record):
+            record["files"]["trial-notes.txt"] += b"x"
+        for change in (longer, lambda record: record.update(title="Other"), lambda record: record.update(license=None)):
+            provider, lines, reads = fake.FakeDryad(self), [], []
+            view = provider.view
+
+            def changed(ident):
+                if len(provider.records[ident]["files"]) == 2 and not reads:
+                    reads.append(change(provider.records[ident]))
+                return view(ident)
+            provider.view = changed
+            self.assertFalse(trial.run("dryad", Secret(fake.TOKEN), None, provider.opener, lines.append), lines)
+            self.assertTrue(reads)
 
 
 class Failures(Base):

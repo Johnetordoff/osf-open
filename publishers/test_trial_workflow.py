@@ -1,4 +1,4 @@
-"""Offline checks for the two manual test-site bindings. Never fetch a secret."""
+"""Offline checks for the three manual test-site bindings. Never fetch a secret."""
 from pathlib import Path
 import unittest
 
@@ -15,9 +15,10 @@ class TrialWorkflow(unittest.TestCase):
         self.assertIn("if: github.repository == 'Johnetordoff/osf-open' && github.ref == 'refs/heads/main'", WORKFLOW)
 
     def test_one_fixed_binding_per_site(self):
-        self.assertEqual(WORKFLOW.count("secrets."), 2)
+        self.assertEqual(WORKFLOW.count("secrets."), 3)
         steps = WORKFLOW.split("\n      - name: ")[1:]
-        for site, key in (("dataverse", "DATAVERSE_DEMO_TOKEN"), ("zenodo", "ZENODO_SANDBOX_TOKEN")):
+        for site, key in (("dataverse", "DATAVERSE_DEMO_TOKEN"), ("zenodo", "ZENODO_SANDBOX_TOKEN"),
+                          ("dryad", "DRYAD_SANDBOX_TOKEN")):
             with self.subTest(site=site):
                 step, = (part for part in steps if f"if: inputs.site == '{site}'\n" in part)
                 self.assertIn("OSF_PUBLISHER_TOKEN: $" + "{{ secrets." + key + " }}\n", step)
