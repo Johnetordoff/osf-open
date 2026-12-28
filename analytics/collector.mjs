@@ -1,6 +1,7 @@
 import {frameworkCron, runFrameworkGroup} from "./framework.mjs";
 import {runRegistryChecks, readRegistryChecks} from "./checks.mjs";
 import {finderRoutes} from "./finder-routes.mjs";
+import {feedbackPlugin} from "./feedback-plugins.mjs";
 const accountClients=["chatgpt","chatgpt-live","claude","claude-duet","claude-code","claude-desktop","codex","gemini-cli","deepseek","copilot","cursor","vscode","registry","antigravity","unattributed"];
 const accountHex=x=>typeof x==="string" && /^[a-f0-9]{64}$/.test(x);
 async function accountHmac(secret,text){
@@ -298,7 +299,31 @@ async function stats(env,days) {
   } catch {}
   return {plugin_metrics:pluginMetrics,plugin_metrics_source:"finder_gateway_only",version:"1.3.0",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. Optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic. Finder routes at /finder/<plugin>/mcp/<platform> forward requests unchanged to that Finder's hosted service and record the same daily aggregates, quality categories and optional opt-in installation pseudonyms, under the Finder's domain and the requested platform route. The gateway additionally records allowlisted Finder plugin IDs with fixed traffic, outcome and latency categories; no prompts or user identifiers. Direct and offline routes are not attributed by this measure.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. The optional plugin form records only selected answers about task completion, accuracy and relevance, improvements, plugin, optional platform and a keyed daily account code for up to 35 days. It uses Cloudflare Turnstile and excludes owner, QA and identified automated traffic. Earlier optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic. Finder routes at /finder/<plugin>/mcp/<platform> forward requests unchanged to that Finder's hosted service and record the same daily aggregates, quality categories and optional opt-in installation pseudonyms, under the Finder's domain and the requested platform route. The gateway additionally records allowlisted Finder plugin IDs with fixed traffic, outcome and latency categories; no prompts or user identifiers. Direct and offline routes are not attributed by this measure.";
+// Separate signed-in product survey. Only the trusted Site submits the fixed choices.
+// Per-account daily hashes are specific to one plugin and never used for usage metrics.
+const surveyKeys="accurate,bot,client,day,digest,found,improve,plugin,proof,qa";
+const surveyFound=["","yes","partly","no"];
+const surveyAccurate=["","yes","partly","no","unsure"];
+const surveyImprove=["","accuracy","missing_results","relevance","speed","usability","access","language","other"];
+async function surveyIngest(req,env){
+  if(!auth(req,env.INGEST_TOKEN)||auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN))return json({error:"Unauthorized"},401);
+  if(!env.FEEDBACK_TURNSTILE)return json({error:"Unavailable"},503);
+  let x;
+  try{x=await body(req,3200);}catch{return json({error:"Invalid response"},400);}
+  if(!object(x)||Object.keys(x).sort().join(",")!==surveyKeys||x.qa!==false||x.bot!==false||
+    !feedbackPlugin(x.plugin,env)||!accountHex(x.digest)||x.day!==now()||![...clients,"chatgpt-editor-beta"].includes(x.client)||
+    !surveyFound.includes(x.found)||!surveyAccurate.includes(x.accurate)||!surveyImprove.includes(x.improve)||
+    !(x.found||x.accurate||x.improve)||typeof x.proof!=="string"||!x.proof||x.proof.length>2048)return json({error:"Invalid response"},400);
+  try{
+    const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({secret:env.FEEDBACK_TURNSTILE,response:x.proof}),signal:AbortSignal.timeout(5000)});
+    if(!r.ok)throw Error();
+    const v=await r.json();
+    if(v.success!==true||v.hostname!=="osf-open-research.johnetordoff.chatgpt.site"||v.action!=="plugin_feedback"||v.cdata!==x.plugin||v.metadata?.ephemeral_id==="test"||v["testing-metadata"])return json({error:"Verification failed"},403);
+    await env.DB.prepare("INSERT INTO plugin_feedback_v2(day,plugin,digest,client,found,accurate,improve,traffic) VALUES(?,?,?,?,?,?,?,'verified') ON CONFLICT(day,plugin,digest) DO UPDATE SET client=excluded.client,found=excluded.found,accurate=excluded.accurate,improve=excluded.improve WHERE plugin_feedback_v2.traffic='verified'").bind(x.day,x.plugin,x.digest,x.client,x.found,x.accurate,x.improve).run();
+    return json({ok:true},202);
+  }catch{return json({error:"Feedback unavailable"},503);}
+}
 const bots=/\b(?:googlebot|bingbot|duckduckbot|yandexbot|baiduspider|uptimerobot|healthcheck)\b/i;
 export function makeHandler(upstream=fetch) {
  // Only our own scheduler can supply this in-process marker. Never send QA
@@ -330,6 +355,7 @@ export function makeHandler(upstream=fetch) {
         return json({ok:true},200);
       }catch{return json({error:"Preference unavailable"},400);}
     }
+    if(p==="/plugin-feedback"&&req.method==="POST")return surveyIngest(req,env);
     if(p==="/feedback"&&req.method==="POST"){
       if(!auth(req,env.INGEST_TOKEN)&&!auth(req,env.QUALITY_TEST_TOKEN))return json({error:"Unauthorized"},401);
       try{
@@ -470,12 +496,16 @@ export function makeHandler(upstream=fetch) {
     ctx.waitUntil(runRegistryChecks(probe,env,scheduledTime));
     if (!retention) return;
     const cutoff=new Date(scheduledTime-35*86400000).toISOString().slice(0,10);
-    ctx.waitUntil(env.DB.batch([
+    ctx.waitUntil(Promise.all([env.DB.batch([
       env.DB.prepare("DELETE FROM installations WHERE day<?").bind(cutoff),
       env.DB.prepare("DELETE FROM account_daily WHERE day<?").bind(cutoff),
       env.DB.prepare("DELETE FROM feedback_vote WHERE day<?").bind(cutoff),
       // Daily cleanup keeps at most 35 days, including the interval to the next run.
       env.DB.prepare("DELETE FROM failure_hourly WHERE hour<?").bind(new Date(scheduledTime-34*86400000).toISOString()),
+    ]),
+    // Kept out of the batch so a missing migration cannot stop the other cleanup.
+    env.DB.prepare("DELETE FROM plugin_feedback_v2 WHERE day<?")
+      .bind(new Date(scheduledTime-34*86400000).toISOString().slice(0,10)).run().catch(()=>{}),
     ]));
   }
  };
