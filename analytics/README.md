@@ -81,6 +81,14 @@ A gateway call earns success when the matching JSON-RPC reply contains Study Led
 The gateway forwards server-sent events immediately. A separate observer reads through progress notifications and unrelated IDs until the first complete matching reply. The observer stops after 1 MiB or five seconds on either transport. It records an unverified attempt with a fixed diagnostic at either limit, leaves delivery intact, and never saves event data. Successful discovery is excluded from adoption. Only JSON error replies can receive corrective hints.
 
 
+## Plugin feedback form
+
+`POST /plugin-feedback` stores answers from the signed-in product form. Only the trusted Site can submit, and each answer needs a Cloudflare Turnstile proof. The table holds fixed choices and a daily code for each plugin. Rows expire within 35 days. Survey answers never count as usage.
+
+Apply `plugin-feedback.sql` before deploying a collector with this route. Set the `FEEDBACK_TURNSTILE` secret, or the route answers 503. The products it accepts are listed in `feedback-plugins.mjs`. Put any product that is not in this public repository in the `FEEDBACK_PLUGINS` Worker variable, separated by commas. Without that variable the form rejects those products.
+
+This route ran in production as version 1.2.11 before it was added here. Before every deploy, compare the live Worker with the last released bundle so a deploy cannot remove a route that exists only in production.
+
 ## Hourly public tool checks (1.2.5)
 
 Apply `analytics/checks.sql` and the additive `analytics/checks-history.sql` once per D1 database. Deploy the Worker before replacing the daily trigger with a `17 * * * *` trigger. All five tools run at minute 17 of each UTC hour. Only the 03:17 UTC tick runs the existing 35-day cleanup. The Worker accepts the original `17 3 * * *` trigger during rollout. Restore that daily trigger before rolling back to a version without hourly routing.

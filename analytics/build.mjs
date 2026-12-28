@@ -19,8 +19,12 @@ if(collector.split(checksImport).length!==2)throw Error("Collector status module
 const routesImport='import {finderRoutes} from "./finder-routes.mjs";';
 if(collector.split(routesImport).length!==2)throw Error("Finder route table insertion point missing");
 const routes=await read("analytics/finder-routes.mjs");
+const feedbackImport='import {feedbackPlugin} from "./feedback-plugins.mjs";';
+if(collector.split(feedbackImport).length!==2)throw Error("Feedback plugin list insertion point missing");
+const feedback=await read("analytics/feedback-plugins.mjs");
 const c=collector.replace(marker,"export default makeHandler(localDispatch);")
   .replace(routesImport,()=>routes.replace(/^export /gm,""))
+  .replace(feedbackImport,()=>feedback.replace(/^export /gm,""))
   .replace(frameworkImport,()=>framework.replace(/^import .*$/gm,"").replace(/^export /gm,""))
   .replace(checksImport,()=>checks.replace(/^import .*$/gm,"").replace(/^export /gm,""));
 const bundle=`${gate.replace(/^export /gm,"")}

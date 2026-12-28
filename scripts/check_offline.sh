@@ -29,7 +29,7 @@ check_route deepseek "$release/study-ledger-deepseek.zip::study-ledger-deepseek/
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/analytics" "$tmp/study-ledger/chatgpt"
-cp analytics/{build,checks,collector,framework,finder-routes}.mjs "$tmp/analytics/"
+cp analytics/{build,checks,collector,framework,finder-routes,feedback-plugins}.mjs "$tmp/analytics/"
 cp study-ledger/chatgpt/{worker,osf,provider-gate}.mjs "$tmp/study-ledger/chatgpt/"
 mkdir -p "$tmp/study-ledger/review"
 cp study-ledger/review/engine.mjs "$tmp/study-ledger/review/"
@@ -47,7 +47,8 @@ for provider in zenodo international openaire; do
     (cd "addons/$provider" && python3 -B -m unittest discover)
 done
 node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
-    analytics/collector.test.mjs analytics/bundle.test.mjs analytics/plugin-metrics.test.mjs
+    analytics/collector.test.mjs analytics/bundle.test.mjs analytics/plugin-metrics.test.mjs \
+    analytics/plugin-feedback.test.mjs
 
 # Include locally generated institutional profiles and every science adapter.
 python3 -B -m unittest discover -s institutional-finders -p test_candidates.py
