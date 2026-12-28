@@ -6,7 +6,7 @@ on:
         description: Official test site
         required: true
         type: choice
-        options: [dataverse, zenodo]
+        options: [dataverse, zenodo, dryad]
       collection:
         description: 'Dataverse only: the last part of your collection address on demo.dataverse.org'
         required: false
@@ -28,8 +28,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$SITE" in
-            dataverse|zenodo) ;;
-            *) echo "::error::Choose Dataverse or Zenodo." >&2; exit 1 ;;
+            dataverse|zenodo|dryad) ;;
+            *) echo "::error::Choose Dataverse, Zenodo or Dryad." >&2; exit 1 ;;
           esac
           git init .
           git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
@@ -58,3 +58,14 @@ jobs:
           [[ -n "${OSF_PUBLISHER_TOKEN//[[:space:]]/}" ]] || { echo "::error::Missing Zenodo sandbox token."; exit 1; }
           echo "Commit $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -B publishers/trial.py zenodo | tee -a "$GITHUB_STEP_SUMMARY"
+      # A Dryad token lasts 10 hours, so save a new one before each run.
+      - name: Run the Dryad sandbox trial
+        if: inputs.site == 'dryad'
+        env:
+          OSF_PUBLISHER_TOKEN: ${{ secrets.DRYAD_SANDBOX_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${OSF_PUBLISHER_TOKEN//[[:space:]]/}" ]] || { echo "::error::Missing Dryad sandbox token."; exit 1; }
+          echo "Commit $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -B publishers/trial.py dryad | tee -a "$GITHUB_STEP_SUMMARY"

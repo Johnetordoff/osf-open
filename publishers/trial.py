@@ -2,6 +2,7 @@
 
 python3 publishers/trial.py dataverse --collection my-trial
 python3 publishers/trial.py zenodo
+python3 publishers/trial.py dryad
 
 One run creates one private draft, stops before the second file, resumes from the receipt and reads everything back.
 The token is typed at a hidden prompt or taken once from OSF_PUBLISHER_TOKEN. The report holds no token or draft address.
@@ -19,23 +20,27 @@ from deposit.adapters import ADAPTERS
 from deposit.session import Receipt, Session
 from deposit.transport import DepositError, Rejected, Uncertain
 
-SITES = {"dataverse": "dataverse", "zenodo": "inveniordm"}
+SITES = {"dataverse": "dataverse", "zenodo": "inveniordm", "dryad": "dryad"}
+# Dryad needs a complete author. This is ORCID's own fictitious example person.
+CARBERRY = {"family": "Carberry", "given": "Josiah", "orcid": "0000-0002-1825-0097", "affiliation": "Example Lab",
+            "email": "trial@example.org"}
 
 
 def packet(site, dest, collection=None):
     today = datetime.now(timezone.utc).date().isoformat()
-    options = {"collection": collection} if site == "dataverse" else {"publisher": "Open Scholarship Framework trial"}
+    options = {"dataverse": {"collection": collection}, "zenodo": {"publisher": "Open Scholarship Framework trial"},
+               "dryad": {"field_of_science": "Computer and information sciences", "funders": ["N/A"]}}[site]
     return {"format": pk.FORMAT, "destination": dest["id"], "kind": "dataset", "license": "CC0-1.0", "visibility": "public",
             "title": f"Open Scholarship Framework Publisher trial {today} (synthetic, not research)",
-            "creators": [{"family": "Example", "given": "Trial"}], "publication_date": today,
+            "creators": [CARBERRY if site == "dryad" else {"family": "Example", "given": "Trial"}], "publication_date": today,
             "description": "Synthetic record made to check the Publisher tool on an official test site. It holds no research data.",
-            "keywords": ["software test"], "subjects": ["Other"], "options": options,
+            "keywords": ["software test", "synthetic", "not research"], "subjects": ["Other"], "options": options,
             "contact": {"name": "Trial Example", "email": "trial@example.org"},
             "confirm": {name: True for name in pk.CONFIRM}}
 
 
 def run(site, token, collection=None, opener=None, out=print):
-    """Return True only if the draft was interrupted, resumed and then matched on every reported field."""
+    """Return True only if the draft was interrupted, resumed and then matched. Only a Dryad file may lack a checksum."""
     kind = SITES[site]
     # Any surveyed destination on the platform works here. The origin is always the platform's test site.
     dest = next(d for _, d in destinations.search(kind="api") if d["adapter"] == kind)
@@ -78,7 +83,11 @@ def run(site, token, collection=None, opener=None, out=print):
             for row in result["checks"]:
                 out(f"  {row.get('name') or row['field']}: {row['result']}")
             out(f"Read back again: {result['state']}")
-            return result["state"] == "draft_verified" and all(r["result"] == "match" for r in result["checks"])
+            # Dryad gives no checksum for a draft. Its file rows then stand for name and size only.
+            unread = [r for r in result["checks"] if r["result"] == "not_reported" and r["field"] == "file"] if site == "dryad" else []
+            if unread:
+                out("Dryad reported no checksum, so only the name and size of each file were compared.")
+            return result["state"] == "draft_verified" and all(r["result"] == "match" or r in unread for r in result["checks"])
 
 
 def main():
