@@ -2,6 +2,8 @@
 
 Usage: FIXTURE_SOURCE=<source ID> python3 -I -B university/fixture.py PLUGIN/runtime.py
 The Python counterpart of the earlier fixture.mjs. There is no network fallback.
+Time is simulated: only the runtime's own pauses move the clock, and a request that comes
+less than PAUSE_MS after the last one to the same host fails.
 """
 import atexit
 import importlib.util
@@ -10,12 +12,21 @@ import os
 import sys
 import urllib.parse
 
+PAUSE_MS = 1100
+
 
 def main(path):
     spec = importlib.util.spec_from_file_location("finder_runtime", path)
     runtime = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runtime)
     requests = [0]
+    clock = [1767225600000]  # 2026-01-01T00:00:00Z
+    last_request = {}
+
+    def sleep(ms):
+        clock[0] += ms
+    runtime.now_ms = lambda: clock[0]
+    runtime.sleep = sleep
     atexit.register(lambda: print("fixture_requests=" + str(requests[0]), file=sys.stderr))
     source = os.environ.get("FIXTURE_SOURCE")
 
@@ -27,6 +38,9 @@ def main(path):
         if any(k.lower() in ("authorization", "cookie") for k in headers or {}):
             raise ValueError("unsafe")
         u = urllib.parse.urlsplit(href)
+        if clock[0] - last_request.get(u.hostname, -PAUSE_MS) < PAUSE_MS:
+            raise ValueError("request without the pause")
+        last_request[u.hostname] = clock[0]
         params = {k: v[0] for k, v in urllib.parse.parse_qs(u.query, keep_blank_values=True).items()}
         if u.hostname == "dataverse.lib.virginia.edu":
             if source != "uva":

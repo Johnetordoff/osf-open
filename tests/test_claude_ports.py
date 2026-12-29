@@ -81,7 +81,7 @@ class ClaudePorts(TestCase):
             return folder, row, [json.loads(line)["result"]["structuredContent"] for line in reply.stdout.splitlines()]
 
         items = [item for item in claude_ports.load() if item.get("builder") == "university"]
-        # Each server waits a second between its two calls.
+        # Each server is a process of its own. The fixture simulates the pause between its two calls.
         with ThreadPoolExecutor(8) as pool:
             for item, (folder, row, (found, checked)) in zip(items, pool.map(simulate, items), strict=True):
                 with self.subTest(item["name"]):
