@@ -7,6 +7,8 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-arxiv@osf-open-plugins
 ```
 
+In the Claude app or on claude.ai, you can add the marketplace and the plugins [without a terminal](../../clients/INSTALL.md#finders--search-research-repositories).
+
 ## Open Scholarship Finders
 
 Open Scholarship Finders holds the work of all 351 single plugins, the R1 university Finders and Study Ledger included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below.
@@ -24,7 +26,7 @@ This is the edition with scripts. There is a second one, with the same name, so 
 | | Edition with scripts | Edition without scripts |
 | --- | --- | --- |
 | Folder | [`claude/open-scholarship-finders-scripts`](../../claude/open-scholarship-finders-scripts/README.md) | [`plugins/open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) |
-| Version | 0.3.9 | 0.4.3 |
+| Version | 0.3.10 | 0.4.3 |
 | Install | From this GitHub marketplace, with the command above | From Anthropic's plugin directory, when it is listed there |
 | Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude's own page reading sends them to the listed sites, and web search sends words to the app's search service |
 | Repositories in the plugin | More than 13,000 | 715. The name of any other one goes to OpenAlex |
@@ -268,7 +270,7 @@ The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. 
 
 Study Ledger is packaged by `scripts/study_ledger.py`, and the standalone campus plugins by `scripts/r1_campuses.py`. Links, setup steps and troubleshooting that every guide shares are in `scripts/listing.py`. At the end, run `python3 -B scripts/check_requirements.py`. It names every plugin that misses a requirement or changed without a new version.
 
-Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
+Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings. On 30 December 2026 the directory listed one of our plugins, the hosted [Finder for Zenodo](../../claude-directory/finder-for-zenodo/README.md). It is not in this marketplace.
 
 ---
 
