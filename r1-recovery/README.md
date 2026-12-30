@@ -42,7 +42,7 @@ The second command prints nothing and waits for the app. To let your app start i
 
 Each server has two read-only tools: search, and lookup of one record. Citation, comparison and draft tools, licenses and lists of files are still left out, also for the seven that passed. General messages and warnings come in the project's six languages, if the app asks for one. What a tool says about its own repository is in English only, and so are two general messages: that a university is on hold, and that results are counted but none could be shown.
 
-When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The four servers that use eScholarship (101, 108, 109 and 110) share its limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only.
+When a repository refuses, throttles or shows a check for robots, the tools on your computer stop asking it for at least an hour, also after a restart. The four servers that use eScholarship (101, 108, 109 and 110) share its limit of two requests a minute. Both counts are kept in one small file in your cache folder, with host names and times only. The copies of the seven released tools in [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/README.md) use the same file.
 
 ## Test
 

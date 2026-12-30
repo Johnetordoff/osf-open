@@ -55,6 +55,9 @@ It needs Python 3.10 or newer and access to the source's site. If either is miss
 | `cshl`, `rockefeller` | Repositories of Cold Spring Harbor Laboratory and Rockefeller University | DOI |
 | `chop-dataverse`, `wistar` | Datasets from the Children's Hospital of Philadelphia and The Wistar Institute | DOI, GSE accession |
 | `uc-berkeley-research-data` | Datasets in Dryad with an author at UC Berkeley | DOI |
+| `uc-berkeley-escholarship`, `ucsf-escholarship`, `uc-santa-barbara-escholarship`, `uc-santa-cruz-escholarship` | Articles and theses from four campuses of the University of California. Search an item's own keywords | eScholarship link or `qt` number |
+| `ut-dallas-theses`, `tulane-theses` | Theses and dissertations of UT Dallas and Tulane University | Catalog number (MMS ID) |
+| `umbc-scholarworks` | Articles, theses and other works from the University of Maryland, Baltimore County | Item ID or handle |
 | `gsk`, `regeneron` | Clinical trials that GSK or Regeneron leads | NCT number |
 | `monell` | PubMed articles on taste and smell by Monell authors | PubMed ID |
 | `msk-cbioportal` | Cancer genomics studies at Memorial Sloan Kettering's cBioPortal | Study ID |
@@ -75,6 +78,12 @@ A long key such as `S4306400425` is one repository in a public index, OpenAlex o
 For repositories in one country, add `"country"` to a `sources` lookup, such as `{"action": "sources", "query": "ocean", "country": "US"}`.
 
 OSF projects, registrations and preprints have their own skill, `review-osf-study`.
+
+Seven sources ask a university's own repository or library catalog, and these sites set strict limits:
+
+- The four `-escholarship` sources share two requests a minute, so ask for one campus at a time. Separate several keywords with commas. An item must have them all. To search titles and abstracts, use `S4306400115`, an index of all of eScholarship.
+- `ut-dallas-theses` and `tulane-theses` leave ten seconds between requests. The script waits by itself.
+- When one of the seven refuses a request, the script asks that site nothing for at least an hour, also in later runs.
 
 ## Actions
 

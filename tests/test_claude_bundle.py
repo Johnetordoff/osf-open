@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import URLError
@@ -24,6 +25,7 @@ PLUGIN = claude_bundle.OUTPUT
 SCRIPTS = PLUGIN / "skills/find-research/scripts"
 NOTICE = json.loads((ROOT / "docs/finders/footer.json").read_text(encoding="utf-8"))["en"]
 CONFIG = claude_bundle.load()
+NAMED = claude_bundle.named(CONFIG)
 # An ID in the form each source uses. Sources not listed here take a DOI.
 IDS = {"zenodo": "7029064", "figshare": "35472640", "dryad": "10.5061/dryad.x1", "harvard-dataverse": "10.7910/DVN/ABC123",
        "mendeley-data": "10.17632/mp83gpv84b.1", "pangaea": "10.1594/PANGAEA.943818", "internet-archive": "demo-item",
@@ -36,6 +38,8 @@ IDS = {"zenodo": "7029064", "figshare": "35472640", "dryad": "10.5061/dryad.x1",
        "wistar": "GSE12345", "crick": "10.25418/crick.35367037.v1", "janelia": "10.25378/janelia.23712957.v1",
        "us-research": "W2302501749", "genie": "12345678", "gnomad": "ENSG00000012048", "analyze-boston": "demo-dataset",
        "massgis": "d61fe64bd5824eb3a678294e419a2597", "open-data-philly": "demo-dataset", "dvrpc": "187163",
+       "ut-dallas-theses": "9912345678", "tulane-theses": "9912345678", "umbc-scholarworks": "abcdef11-2222-3333-4444-555555555555",
+       **{s["key"]: "ab12cd34" for s in NAMED if s.get("host") == "escholarship.org"},
        **dict.fromkeys(("ans-malacology", "harvard-mcz", "harvard-herbaria", "nybg-herbarium"), "865016301"),
        **dict.fromkeys(("nyc-open-data", "open-new-york", "new-jersey-open-data", "connecticut-open-data", "delaware-open-data",
                         "cambridge-open-data"), "abcd-1234")}
@@ -87,8 +91,8 @@ class Package(TestCase):
         for item in CONFIG["skills"]:
             places += [Path(item["from"]).parts[2], *item.get("covers", ())]
         known = claude_bundle.sources(CONFIG)
-        places += [s.get("plugin", "finder-for-" + s["key"]) for s in CONFIG["sources"]]
-        places += [name for s in CONFIG["sources"] for name in s.get("wider", ())]
+        places += [s.get("plugin", "finder-for-" + s["key"]) for s in NAMED]
+        places += [name for s in NAMED for name in s.get("wider", ())]
         places += known["aliases"]
         homepages = {path.parts[-3]: json.loads(path.read_text(encoding="utf-8"))["homepage"]
                      for path in (ROOT / "plugins/r1-campuses").glob("*/.claude-plugin/plugin.json")}
@@ -133,7 +137,7 @@ class Package(TestCase):
         rows = [json.loads(line.rstrip(",")) for path in (PLUGIN / "skills/find-research/data").glob("repositories-*.json")
                 for line in path.read_text(encoding="utf-8").splitlines()[1:-1]]
         searchable = sum(row[claude_bundle.COLUMNS.index("route")] != "Directory only" for row in rows)
-        claim = (f"{len(CONFIG['sources'])} named sources, {len(claude_bundle.CAMPUSES())} U.S. research universities "
+        claim = (f"{len(NAMED)} named sources, {len(claude_bundle.CAMPUSES())} U.S. research universities "
                  f"and more than {searchable // 1000},000 repositories")
         self.assertIn(claim, readme)
 
@@ -155,7 +159,7 @@ class Package(TestCase):
         text = (PLUGIN / "skills/find-research/SKILL.md").read_text(encoding="utf-8")
         table = text.split("## Named sources", 1)[1].split("## Actions", 1)[0]
         named = [key for row in re.findall(r"^\| (`.*?) \|", table, re.M) for key in re.findall(r"`([^`]+)`", row)]
-        self.assertEqual(sorted(named), sorted(s["key"] for s in CONFIG["sources"]))
+        self.assertEqual(sorted(named), sorted(s["key"] for s in NAMED))
 
 
 class Python(TestCase):
@@ -176,7 +180,7 @@ class Python(TestCase):
         code = ("import sys; sys.path.insert(0, sys.argv[1]); import find; "
                 "print(len([find.dispatcher(k) for k in [*find.SOURCES, 'r1/duke-university']]))")
         done = subprocess.run([found[0], "-I", "-B", "-c", code, str(SCRIPTS)], capture_output=True, text=True, timeout=30)
-        self.assertEqual((done.stdout.strip(), done.stderr), (str(len(CONFIG["sources"]) + 1), ""))
+        self.assertEqual((done.stdout.strip(), done.stderr), (str(len(NAMED) + 1), ""))
         self.assertEqual(run({"action": "sources", "query": "cape town"}, found[0])[0], 0)
 
 
@@ -185,7 +189,7 @@ class CommandLine(TestCase):
         code, (named, school, city) = run([{"action": "sources"}, {"action": "sources", "query": "Michigan State"},
                                            {"action": "sources", "query": "University of Cape Town", "country": "ZA"}])
         self.assertEqual(code, 0)
-        self.assertEqual([s["source"] for s in named["result"]["sources"]], [s["key"] for s in CONFIG["sources"]])
+        self.assertEqual([s["source"] for s in named["result"]["sources"]], [s["key"] for s in NAMED])
         self.assertIn("r1/michigan-state-university", {u["source"] for u in school["result"]["universities"]})
         self.assertIn("S4306402101", {r["source"] for r in city["result"]["repositories"]})
         self.assertEqual(run({"action": "sources", "query": "MIT"})[1][0]["result"]["sources"], [])  # Not Smithsonian.
@@ -210,11 +214,10 @@ class Offline(TestCase):
     def setUp(self):
         self.enterContext(patch.dict(sys.modules))
         self.enterContext(patch.object(sys, "path", [str(SCRIPTS), *sys.path]))
-        for path in SCRIPTS.glob("*.py"):
-            sys.modules.pop(path.stem, None)
-        spec = importlib.util.spec_from_file_location("find", SCRIPTS / "find.py")
-        self.find = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.find)
+        # Some university sites are counted in a file. Each test starts without one.
+        self.cache = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.dict(os.environ, {"XDG_CACHE_HOME": str(self.cache)}))
+        self.load()
         self.log, self.reply, self.waited = [], lambda url: None, 0
 
         def answer(_opener, request, *_args, **_kwargs):
@@ -234,6 +237,14 @@ class Offline(TestCase):
         self.enterContext(patch("time.monotonic", lambda: 1000 + self.waited))
         self.enterContext(patch("time.sleep", wait))
         self.enterContext(patch("asyncio.sleep", wait_async))
+
+    def load(self):
+        """Start a new run of the script, which knows nothing of the last one."""
+        for path in SCRIPTS.glob("*.py"):
+            sys.modules.pop(path.stem, None)
+        spec = importlib.util.spec_from_file_location("find", SCRIPTS / "find.py")
+        self.find = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.find)
 
     @property
     def sent(self):
@@ -256,6 +267,7 @@ class Requests(Offline):
             source = self.find.resolve(key)
             for action in self.find.actions(source):
                 with self.subTest(source=key, action=action):
+                    self.waited += 61  # eScholarship takes two requests a minute.
                     target = IDS.get(key, "10.5281/zenodo.1")
                     given = {"search": {"query": "coral"}, "compare": {"first": target, "second": target[:-1] + "9"}}
                     if key == "internet-archive" and action == "compare":
@@ -270,9 +282,10 @@ class Requests(Offline):
         # Zenodo is left out. Its Finder goes by the limit that the site states in each answer.
         for key in [*(name for name in self.find.SOURCES if name != "zenodo"), "r1/duke-university", "finder-for-leiden", "bl.ucld"]:
             with self.subTest(source=key):
+                self.waited += 61  # eScholarship takes two requests a minute.
                 self.ask(*({"action": "search", "source": key, "query": query} for query in ("coral", "kelp", "algae")))
                 times = [time for _, _, time in self.log]
-                self.assertEqual(len(times), 3)
+                self.assertEqual(len(times), 2 if key.endswith("-escholarship") else 3)
                 # Some Finders let two requests start together. The third then waits.
                 gap = min(later - earlier for earlier, later in pairwise(times)) or times[2] - times[0]
                 self.assertGreaterEqual(round(gap, 2), 1.1, times)
@@ -281,7 +294,7 @@ class Requests(Offline):
         sites = {}
         for key in [*self.find.SOURCES, "r1/duke-university", "r1/michigan-state-university"]:
             sites.setdefault(self.find.resolve(key)["host"], []).append(key)
-        shared = {host: keys for host, keys in sites.items() if len(keys) > 1}
+        shared = {host: keys for host, keys in sites.items() if len(keys) > 1 and host != "escholarship.org"}  # It has its own limit.
         self.assertLessEqual({"api.datacite.org", "api.openalex.org", "api.us.socrata.com"}, set(shared))
         for host, keys in shared.items():
             with self.subTest(site=host):

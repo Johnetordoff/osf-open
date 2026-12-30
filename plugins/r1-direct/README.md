@@ -7,6 +7,8 @@ These ask the university's own repository or library catalog, never an index of 
 /plugin install finder-for-umbc-scholarworks@osf-open-plugins
 ```
 
+For Claude, [Open Scholarship Finders](../../claude/open-scholarship-finders-scripts/README.md) also has all seven.
+
 | University | Source | Plugin |
 | --- | --- | --- |
 | UT Dallas | UT Dallas Theses and Dissertations | [Finder for UT Dallas Theses](finder-for-ut-dallas-theses/README.md) |
@@ -21,7 +23,7 @@ These ask the university's own repository or library catalog, never an index of 
 
 The packages also hold a `plugin.json` and `mcp.json` for Codex. John Tordoff approved their icons on 24 December 2026, so they are in the [OpenAI catalog](../../.agents/plugins/marketplace.json).
 
-Do not edit the packages. Change `r1-recovery/` or `scripts/r1_direct.py`, then run `python3 scripts/r1_direct.py`, `python3 scripts/marketplace.py` and `python3 scripts/claude_icons.py`.
+Do not edit the packages. Change `r1-recovery/` or `scripts/r1_direct.py`, then run `python3 scripts/r1_direct.py`, `python3 scripts/claude_bundle.py`, `python3 scripts/marketplace.py` and `python3 scripts/claude_icons.py`.
 
 ---
 

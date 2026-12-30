@@ -1,6 +1,6 @@
 """Build Open Scholarship Finders, one Claude plugin that does the work of all the single ones.
 
-It ships skills and no server: a local server does not run in Claude chat, and 344 plugins would load too
+It ships skills and no server: a local server does not run in Claude chat, and 351 plugins would load too
 many tools. The code and data are copies. Edit them where they are maintained, edit claude_bundle.json, then
 run this script and scripts/marketplace.py. The files in WRITTEN are edited in the plugin itself.
 
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import r1_direct  # noqa: E402
 from repository_finders import marketplace_main  # noqa: E402
 
 # University Finders have a build module of the same name, so this one is not imported.
@@ -41,6 +42,7 @@ FINDERS = {name.replace("-", "_"): ROOT / f"plugins/finder-for-{name}/runtime.py
 FINDERS |= {name.replace("-", "_"): ROOT / f"plugins/claude/finder-for-{name}/runtime.py" for name in (
     "yale-dataverse", "ucla-dataverse", "northwestern-prism")}
 FINDERS["agencies"] = ROOT / "addons/science-finders/finder.py"
+FINDERS["campus"] = r1_direct.RECOVERY / "finders.py"
 DIRECTORY = ROOT / "plugins/finder-for-university-repositories"
 COLUMNS = ("id", "name", "institution", "country", "url", "aliases", "registries", "scope", "route", "slug")
 # The directory Finder reads its parts as objects. The plugin holds shorter rows.
@@ -64,6 +66,17 @@ def encode(value):
 def lines(rows):
     """One compact JSON value per line, so that a change to one row shows as one line."""
     return ("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n").encode()
+
+
+def named(config):
+    """Every source with a name of its own. The edition without scripts has only the first group."""
+    return [*config["sources"], *config["scriptsOnly"]]
+
+
+def campus_settings():
+    """What the released direct R1 Finders read, for all of them in one file."""
+    return [row for name in r1_direct.names()
+            for row in json.loads((r1_direct.OUTPUT / name / "campuses.json").read_text(encoding="utf-8"))]
 
 
 def singles():
@@ -169,12 +182,12 @@ def skill(item):
 
 def hosts(config):
     """Every site the scripts contact. The README lists them."""
-    named = {s["host"] for s in config["sources"] if "host" in s}
+    listed = {s["host"] for s in named(config) if "host" in s}
     checks = {h for item in config["skills"]
               for h in json.loads((ROOT / item["from"]).parents[1].joinpath(".claude-plugin/plugin.json").read_text())
               .get("network", {}).get("hosts", ())}
-    return sorted(named | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io",
-                                   "pmc-oa-opendata.s3.amazonaws.com"})
+    return sorted(listed | checks | {"api.openalex.org", "api.openaire.eu", "api.datacite.org", "api.osf.io",
+                                    "pmc-oa-opendata.s3.amazonaws.com"})
 
 
 def manifest(config):
@@ -188,10 +201,10 @@ def manifest(config):
 
 def sources(config):
     """What find.py reads: named sources, the universities, and the single plugins' names for a repository."""
-    named = [{k: v for k, v in s.items() if k not in ("wider", "plugin")} for s in config["sources"]]
+    listed = [{k: v for k, v in s.items() if k not in ("wider", "plugin")} for s in named(config)]
     universities = [[r["slug"].removeprefix("finder-for-"), r["name"], r["rors"]] for r in CAMPUSES()]
     aliases = {**{name: row["id"] for name, row in singles().items()}, **config["repositories"]}
-    return {"sources": named, "aliases": dict(sorted(aliases.items())), "universities": universities}
+    return {"sources": listed, "aliases": dict(sorted(aliases.items())), "universities": universities}
 
 
 def generate():
@@ -202,6 +215,7 @@ def generate():
     files[scripts + "zenodo_text.py"] = (ROOT / "plugins/finder-for-zenodo/scripts/zenodo_text.py").read_bytes()
     files[scripts + "archive_text.py"] = (ROOT / "plugins/finder-for-internet-archive/scripts/archive_text.py").read_bytes()
     files |= {f"{scripts}finders/{name}.py": path.read_bytes() for name, path in FINDERS.items()}
+    files[scripts + "finders/campuses.json"] = encode(campus_settings())
     files[scripts + "finders/directory.py"] = directory_finder()
     files[scripts + "finders/zenodo.py"] = changed(
         FINDERS["zenodo"].relative_to(ROOT),

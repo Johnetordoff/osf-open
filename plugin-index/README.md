@@ -17,7 +17,7 @@ The owner's Dec. 22 baseline was 288 personal-registry entries. That exact enume
 | Product | Version | Scope | Source | Local gateway | Gemini CLI | Antigravity | Live use case |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [OSF Open](../plugins/osf-open/) | 0.3.3 | Other | Local package | portable stdio candidate | not generated / unverified | not generated / unverified | unverified |
-| [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/) | 0.3.8 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
+| [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/) | 0.3.9 | Finder | Local package | skill only or unindexed | not generated / unverified | not generated / unverified | unverified |
 | [Study Ledger](../plugins/study-ledger-claude/) | 0.3.4 | Study Ledger | Local package | remote or mixed | released candidate / connected | released candidate / strict install pass | unverified |
 | [Study Ledger Review](../plugins/study-ledger-review-claude-code/) | 0.3.4 | Study Ledger | Local package | remote or mixed | not generated / unverified | not generated / unverified | unverified |
 | [Finder for Harvard Dataverse](../plugins/finder-for-harvard-dataverse/) | 1.1.3 | Finder | Local package | portable stdio candidate | staged / pass | staged / partial native install pass | installed runtime search and exact lookup pass |

@@ -144,7 +144,7 @@ class Guides(TestCase):
 
     def test_readme_names_every_site_and_skill(self):
         readme = read("README.md")
-        hosts = {PUBLIC_SITE.get(host, host) for host in claude_bundle.hosts(CONFIG)}
+        hosts = {PUBLIC_SITE.get(host, host) for host in claude_bundle.hosts(dict(CONFIG, scriptsOnly=[]))}
         self.assertEqual(len(hosts), 34)
         self.assertIn("These 34 are", readme)
         table = readme.split("## Sites it contacts", 1)[1].split("\n## ", 1)[0]
@@ -159,8 +159,9 @@ class Guides(TestCase):
         self.assertTrue(readme.endswith("\n\n---\n\n" + NOTICE + "\n"))
 
     def single_plugins(self):
+        """How many this edition covers. The other one has some more, which need a script."""
         text = (edition.SCRIPTED / "README.md").read_text(encoding="utf-8")
-        return re.search(r"holds the work of all (\d+) single plugins", text)[1]
+        return int(re.search(r"holds the work of all (\d+) single plugins", text)[1]) - len(CONFIG["scriptsOnly"])
 
     def test_counts_match_the_lists(self):
         readme, research = read("README.md"), read("skills/find-research/SKILL.md")
