@@ -3,7 +3,7 @@
 
 Reads one JSON request, or a list of up to ten, on standard input and prints JSON. Python standard library
 only. Every request goes to one Finder in finders/, which checks it and contacts only its own fixed site.
-Nothing is saved.
+Nothing is saved, except when some university sites were last asked, so that their limits hold in the next run too.
 """
 import json
 import sys
@@ -13,6 +13,7 @@ if sys.version_info < (3, 10):
     sys.exit(2)
 
 import asyncio  # noqa: E402
+import contextlib  # noqa: E402
 import importlib.util  # noqa: E402
 import inspect  # noqa: E402
 import re  # noqa: E402
@@ -33,6 +34,7 @@ from lookup import lookup_options  # noqa: E402
 MAX_INPUT, MAX_REQUESTS = 65536, 10
 PAUSE = 1.1  # Seconds between requests of two Finders to one site. Each Finder spaces its own.
 TIME_LIMIT = 80  # Seconds. No lookup starts after this, because Claude's shell stops a command after 120.
+MINUTE = 60000  # Milliseconds.
 KNOWN = json.loads((HERE.parent / "data/sources.json").read_text(encoding="utf-8"))
 SOURCES = {s["key"]: {"finder": "directory", "id": "DOI, or the id that a search returned", **s} for s in KNOWN["sources"]}
 UNIVERSITIES = {"r1/" + slug: dict(key="r1/" + slug, name=name, rors=rors, finder="affiliation", host="api.datacite.org",
@@ -95,7 +97,7 @@ def actions(source):
     kind = source["finder"]
     if kind in TOOLS:
         return TOOLS[kind]
-    prefix = "r1" if kind == "affiliation" else source["key"].replace("-", "_")
+    prefix = "r1" if kind == "affiliation" else source.get("tool", source["key"].replace("-", "_"))
     supported = {"search": "search", "record": "record"}
     if kind in CITING:
         supported.update(cite="cite", compare="compare", draft="edit_draft")
@@ -164,6 +166,44 @@ def prepare(request):
     return source, supported[action], given
 
 
+def next_turn(file, host, pause):
+    """How long to wait for a site that asks for a long pause between requests, in milliseconds.
+    A run can end before the pause does, so a file tells the next one. Without the file, wait the whole pause."""
+    import sqlite3  # Only these sites need it, and a small Python may lack it.
+    try:
+        with contextlib.closing(sqlite3.connect(file, timeout=5)) as db, db:
+            db.execute("CREATE TABLE IF NOT EXISTS pauses(host TEXT PRIMARY KEY, free INTEGER)")
+            db.execute("BEGIN IMMEDIATE")
+            now = finder_core.now_ms()
+            free = db.execute("SELECT max(free) FROM pauses WHERE host = ?", (host,)).fetchone()[0] or 0
+            start = max(now, min(free, now + MINUTE))  # The clock may have been set back.
+            db.execute("REPLACE INTO pauses VALUES(?, ?)", (host, start + pause))
+        return start - now
+    except (OSError, sqlite3.Error):
+        return pause
+
+
+@lru_cache(maxsize=None)
+def campus(tool):
+    """The Finder that asks one university's own repository or library catalog, and its dispatcher.
+    It gives the shared core another client name and fetch, so each of these gets a copy of the core."""
+    shared = sys.modules.pop("finder_core")
+    try:
+        module = finder.__wrapped__("campus")
+    finally:
+        sys.modules["finder_core"] = shared
+    settings = next(c for c in module.campuses() if c["id"] == tool)
+    server, take = module.options(settings), module.take_turn
+
+    def take_turn(host, limited=0, rest_until=None):
+        """The Finder counts turns in a file where a site limits them. Other pauses it only remembers while it runs."""
+        wait = take(host, limited, rest_until)
+        return wait if limited or rest_until or "interval" not in settings else next_turn(module.TURNS, host, settings["interval"])
+    module.take_turn = take_turn
+    module.core.fetch = module.watched(module.core.fetch, server["client"])
+    return module, module.core.dispatcher(server)
+
+
 @lru_cache(maxsize=None)
 def dispatcher(key):
     """The function of the source's Finder that answers one tool call."""
@@ -174,6 +214,8 @@ def dispatcher(key):
         return finder_core.dispatcher(finder_core.repository_options(affiliation_provider(
             key="r1", name=school, institution=school, rors=source["rors"], idHelpValues={"school": school},
             idHelp="A DOI or doi.org link for a record that lists {school}'s ROR ID.")))
+    if kind == "campus":
+        return campus(source["tool"])[1]
     module = finder(kind)
     if kind == "agencies":
         return module.Finder(source["key"]).dispatch
@@ -229,6 +271,8 @@ def openalex_id(doi, pmc):
 
 async def ask(source, tool, arguments, turns):
     dispatch, given = dispatcher(source["key"]), arguments.get("id")
+    if source["finder"] == "campus":
+        turns.watch(campus(source["tool"])[0].core)
     published = PUBLISHED_ID.fullmatch(given) if source["host"] == ROUTES["OpenAlex"] and isinstance(given, str) else None
     if published:
         directory = finder("directory")
@@ -267,7 +311,7 @@ async def answer(requests):
             result["error"] = str(problem)
     turns.watch(finder_core)
     for source, _, _ in (work for queue in queues.values() for _, work in queue):
-        if source["finder"] != "affiliation":  # Zenodo's fetch calls the shared one. Noting it twice does no harm.
+        if source["finder"] not in ("affiliation", "campus"):  # Zenodo's fetch calls the shared one. Noting it twice does no harm.
             turns.watch(finder(source["finder"]))
 
     async def work_through(host, queue):

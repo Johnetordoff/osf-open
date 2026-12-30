@@ -2,7 +2,7 @@
 
 Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.
 
-This plugin holds the work of all 344 single plugins. If you install it, you do not need those as well. The 7 newer Finders that ask a university's own repository, in `plugins/r1-direct`, are separate.
+This plugin holds the work of all 351 single plugins. If you install it, you do not need those as well.
 
 This is the edition with scripts. The GitHub marketplace `osf-open-plugins` installs it. A [second edition without scripts](https://github.com/Johnetordoff/osf-open/tree/main/plugins/open-scholarship-finders) is prepared for Anthropic's plugin directory. It has shorter lists and looks everything up with Claude's own page reading and web search. Both have the same name, so install only one.
 
@@ -27,6 +27,8 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 > Search the University of Cape Town's data repository for rainfall records.
 
+> Find UC Santa Cruz papers in eScholarship with the keyword climate change.
+
 > May I reuse a figure from this paper? Show me the license evidence.
 
 > Which U.S. agencies funded this paper, and what else came from the same grant?
@@ -39,7 +41,7 @@ In Claude chat and Cowork, allow the sites you want to search under Settings > C
 
 | Skill | Use it to |
 | --- | --- |
-| `find-research` | Search 53 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
+| `find-research` | Search 60 named sources, 187 U.S. research universities and more than 13,000 repositories. Check, cite or compare a record |
 | `review-osf-study` | Search the Open Science Framework (OSF), compare a registered plan with the paper, and make a report on up to 50 studies |
 | `check-retractions` | Check DOIs for retractions, corrections and expressions of concern |
 | `check-reuse-rights` | Find the license evidence for a paper, dataset or code, and draft a credit line |
@@ -82,6 +84,10 @@ The scripts send a request only to the site that holds the records you ask for.
 | `dataverse.yale.edu` | Yale Dataverse |
 | `dataverse.ucla.edu` | UCLA Dataverse |
 | `prism.northwestern.edu` | Northwestern's Prism |
+| `escholarship.org` | Articles and theses from UC Berkeley, UC San Francisco, UC Santa Barbara and UC Santa Cruz |
+| `utdallas.alma.exlibrisgroup.com` | Theses in UT Dallas's library catalog |
+| `tulane.alma.exlibrisgroup.com` | Theses in Tulane University's library catalog |
+| `api.mdsoar.org` | ScholarWorks@UMBC |
 | `cmr.earthdata.nasa.gov` | NASA Earthdata |
 | `www.sciencebase.gov` | USGS ScienceBase |
 | `www.osti.gov` | Department of Energy reports |
@@ -111,6 +117,9 @@ The scripts send a request only to the site that holds the records you ask for.
 - The indexes hold part of each repository, so an empty result does not mean that nothing exists. University results include only records that name the university by its ROR ID, and many do not.
 - A missing license is not permission to reuse. License evidence is not legal advice, and trial listings are not medical advice.
 - Some sites limit how many lookups they accept in a day. The plugin then stops and says when to try again.
+- eScholarship takes two requests a minute, counted for its four campuses together. Its search looks only at an item's own keywords, and some items have none.
+- The library catalogs of UT Dallas and Tulane get one request every ten seconds.
+- If eScholarship, one of these two catalogs or ScholarWorks@UMBC refuses a request, the plugin does not ask that site again for at least an hour.
 - It never signs in, uploads, or changes a record.
 - OSF projects become read-only on [February 19, 2027](https://www.cos.io/osf-changes). If you preview a change to a project here, make it on OSF before then.
 
@@ -140,7 +149,7 @@ The MIT license covers the code. Each source's own terms still apply to its data
 
 ## Privacy
 
-In this edition, scripts send your search words and record IDs straight to the site you search. `find-institute-data` and `find-slavery-records` have no scripts, and `translate-paper` can look for a paper without one. There Claude's own web search and page reading send the words to the search service of your app and to the pages it opens. The full lists of repositories are in the plugin, so looking up a name in them sends nothing. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
+In this edition, scripts send your search words and record IDs straight to the site you search. `find-institute-data` and `find-slavery-records` have no scripts, and `translate-paper` can look for a paper without one. There Claude's own web search and page reading send the words to the search service of your app and to the pages it opens. The full lists of repositories are in the plugin, so looking up a name in them sends nothing. The scripts send nothing to the plugin's author. They save files only when you ask, and only on the computer where Claude runs them: a study report, an archive package with copies of the files you choose, or an OSF practice draft with its edit history. The plugin does not delete them or send them anywhere. One small file is saved without asking, in your cache folder. It holds the names of a few university sites and the times of requests to them, so that their limits also hold in the next lookup. It holds no search words. Do not send private or unpublished material. [Privacy notice](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/PRIVACY.md) · [Terms](https://github.com/Johnetordoff/osf-open/blob/main/docs/finders/TERMS.md) · [Support](https://github.com/Johnetordoff/osf-open/issues) · [MIT license](LICENSE)
 
 The repositories, universities, agencies and companies named here do not run or endorse this plugin.
 

@@ -1,7 +1,7 @@
 {
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "directoryVersion": "0.4.3",
   "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
   "keywords": [
@@ -439,6 +439,71 @@
       "host": "arcgis.dvrpc.org"
     }
   ],
+  "scriptsOnly": [
+    {
+      "key": "uc-berkeley-escholarship",
+      "name": "eScholarship, UC Berkeley",
+      "holds": "Articles and theses from the University of California, Berkeley, searched by an item's own keywords",
+      "id": "eScholarship link, ARK or qt number",
+      "finder": "campus",
+      "tool": "ucb_escholarship",
+      "host": "escholarship.org"
+    },
+    {
+      "key": "ucsf-escholarship",
+      "name": "eScholarship, UC San Francisco",
+      "holds": "Articles and theses from the University of California, San Francisco, searched by an item's own keywords",
+      "id": "eScholarship link, ARK or qt number",
+      "finder": "campus",
+      "tool": "ucsf_escholarship",
+      "host": "escholarship.org"
+    },
+    {
+      "key": "uc-santa-barbara-escholarship",
+      "name": "eScholarship, UC Santa Barbara",
+      "holds": "Articles and theses from the University of California, Santa Barbara, searched by an item's own keywords",
+      "id": "eScholarship link, ARK or qt number",
+      "finder": "campus",
+      "tool": "ucsb_escholarship",
+      "host": "escholarship.org"
+    },
+    {
+      "key": "uc-santa-cruz-escholarship",
+      "name": "eScholarship, UC Santa Cruz",
+      "holds": "Articles and theses from the University of California, Santa Cruz, searched by an item's own keywords",
+      "id": "eScholarship link, ARK or qt number",
+      "finder": "campus",
+      "tool": "ucsc_escholarship",
+      "host": "escholarship.org"
+    },
+    {
+      "key": "ut-dallas-theses",
+      "name": "UT Dallas Theses and Dissertations",
+      "holds": "Theses and dissertations in the library catalog of the University of Texas at Dallas",
+      "id": "catalog number (MMS ID)",
+      "finder": "campus",
+      "tool": "utdallas_theses_direct",
+      "host": "utdallas.alma.exlibrisgroup.com"
+    },
+    {
+      "key": "tulane-theses",
+      "name": "Tulane Theses and Dissertations Archive",
+      "holds": "Theses and dissertations in the library catalog of Tulane University",
+      "id": "catalog number (MMS ID)",
+      "finder": "campus",
+      "tool": "tulane_theses_direct",
+      "host": "tulane.alma.exlibrisgroup.com"
+    },
+    {
+      "key": "umbc-scholarworks",
+      "name": "ScholarWorks@UMBC",
+      "holds": "Articles, theses and other works from the University of Maryland, Baltimore County",
+      "id": "item ID, handle or item link",
+      "finder": "campus",
+      "tool": "umbc_scholarworks",
+      "host": "api.mdsoar.org"
+    }
+  ],
   "repositories": {
     "finder-for-amsterdam": "opendoar____::bc6dc48b743dc5d013b1abaebd2faed2",
     "finder-for-barcelona": "opendoar____::1ce927f875864094e3906a4a0b5ece68",
@@ -582,18 +647,5 @@
       "us-government-funded-research"
     ]
   },
-  "leftOut": [
-  {
-   "plugins": [
-    "finder-for-ut-dallas-theses",
-    "finder-for-tulane-theses",
-    "finder-for-uc-berkeley-escholarship",
-    "finder-for-ucsf-escholarship",
-    "finder-for-uc-santa-barbara-escholarship",
-    "finder-for-uc-santa-cruz-escholarship",
-    "finder-for-umbc-scholarworks"
-   ],
-   "why": "Direct R1 Finders, newer than this plugin."
-  }
- ]
+  "leftOut": []
 }

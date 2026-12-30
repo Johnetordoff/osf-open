@@ -409,6 +409,69 @@
    "id": "record number",
    "finder": "open_data",
    "host": "arcgis.dvrpc.org"
+  },
+  {
+   "key": "uc-berkeley-escholarship",
+   "name": "eScholarship, UC Berkeley",
+   "holds": "Articles and theses from the University of California, Berkeley, searched by an item's own keywords",
+   "id": "eScholarship link, ARK or qt number",
+   "finder": "campus",
+   "tool": "ucb_escholarship",
+   "host": "escholarship.org"
+  },
+  {
+   "key": "ucsf-escholarship",
+   "name": "eScholarship, UC San Francisco",
+   "holds": "Articles and theses from the University of California, San Francisco, searched by an item's own keywords",
+   "id": "eScholarship link, ARK or qt number",
+   "finder": "campus",
+   "tool": "ucsf_escholarship",
+   "host": "escholarship.org"
+  },
+  {
+   "key": "uc-santa-barbara-escholarship",
+   "name": "eScholarship, UC Santa Barbara",
+   "holds": "Articles and theses from the University of California, Santa Barbara, searched by an item's own keywords",
+   "id": "eScholarship link, ARK or qt number",
+   "finder": "campus",
+   "tool": "ucsb_escholarship",
+   "host": "escholarship.org"
+  },
+  {
+   "key": "uc-santa-cruz-escholarship",
+   "name": "eScholarship, UC Santa Cruz",
+   "holds": "Articles and theses from the University of California, Santa Cruz, searched by an item's own keywords",
+   "id": "eScholarship link, ARK or qt number",
+   "finder": "campus",
+   "tool": "ucsc_escholarship",
+   "host": "escholarship.org"
+  },
+  {
+   "key": "ut-dallas-theses",
+   "name": "UT Dallas Theses and Dissertations",
+   "holds": "Theses and dissertations in the library catalog of the University of Texas at Dallas",
+   "id": "catalog number (MMS ID)",
+   "finder": "campus",
+   "tool": "utdallas_theses_direct",
+   "host": "utdallas.alma.exlibrisgroup.com"
+  },
+  {
+   "key": "tulane-theses",
+   "name": "Tulane Theses and Dissertations Archive",
+   "holds": "Theses and dissertations in the library catalog of Tulane University",
+   "id": "catalog number (MMS ID)",
+   "finder": "campus",
+   "tool": "tulane_theses_direct",
+   "host": "tulane.alma.exlibrisgroup.com"
+  },
+  {
+   "key": "umbc-scholarworks",
+   "name": "ScholarWorks@UMBC",
+   "holds": "Articles, theses and other works from the University of Maryland, Baltimore County",
+   "id": "item ID, handle or item link",
+   "finder": "campus",
+   "tool": "umbc_scholarworks",
+   "host": "api.mdsoar.org"
   }
  ],
  "aliases": {
