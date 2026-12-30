@@ -36,6 +36,7 @@ Each source has different coverage and metadata fields. PANGAEA and Mendeley Dat
 | ChatGPT | If the exact plugin is already connected, start a new chat and ask for it by name. Check the source link in the answer. |
 | ChatGPT workspace | Follow the existing [GitHub marketplace guide](../../clients/INSTALL.md#github-marketplace-for-chatgpt-workspaces-and-codex) with your workspace administrator. Source marketplace import and hosted app approval are separate. |
 | Codex | Add the source marketplace once, then install the plugin by its exact identifier. Each repository guide includes a command. |
+| Claude chat and Cowork | Under **Customize > Plugins**, add the marketplace `Johnetordoff/osf-open`, then add a plugin under **Discover** ([steps](../../clients/INSTALL.md#finders--search-research-repositories)). A hosted Finder for Zenodo is also in Anthropic's own directory there. |
 | Claude Code | Add the same source marketplace and install a plugin by its package ID, as shown below. The marketplace had ten plugins on 2026-12-22. All ten installed in Claude Code 2.1.356 that day, and the seven Finders and OSF Open connected. Live provider lookups and the hosted Study Ledger connection were not checked in that run. On 2026-12-27, Open Scholarship Finders 0.3.6 installed from this GitHub marketplace in Claude Code 2.1.358. |
 | Other local MCP clients | Use a trusted checkout and configure the local server command from the relevant guide. The Finders and the OSF Open server require Python 3.12 or newer and use only its standard library. |
 

@@ -20,7 +20,18 @@ To install the five-tool version from GitHub, add the marketplace `Johnetordoff/
 
 ## Finders · search research repositories
 
-In Claude Code, [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/README.md) holds most of the Finders in one plugin.
+For Claude, [Open Scholarship Finders](../claude/open-scholarship-finders-scripts/README.md) puts all of the Finders into one plugin.
+
+In the Claude app or on claude.ai:
+
+1. Open **Customize > Plugins**.
+2. Select **Add > Add marketplace > Add from a repository** and enter `Johnetordoff/osf-open`.
+3. Open **Discover**, select Open Scholarship Finders and then **Add**.
+4. For Claude chat and Cowork, allow the [sites you want to search](../claude/open-scholarship-finders-scripts/README.md) under Settings > Capabilities.
+
+Anthropic's guide to [plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) shows these menus.
+
+In Claude Code:
 
 ```sh
 claude plugin marketplace add Johnetordoff/osf-open
@@ -28,6 +39,8 @@ claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
 Start a new session after installing. The lookups need Python 3.10 or newer, and no account or API key. To search a single source, install its own plugin from the [list of Claude plugins](../docs/plugins/CLAUDE-EDITIONS.md) instead.
+
+A hosted Finder for Zenodo is also in Anthropic's own plugin directory. Look for its name under **Customize > Plugins > Discover**, or use `/plugin directory` in Claude Code.
 
 In Codex, each Finder is a plugin of its own. Copy its package ID from the [Codex catalog](../.agents/plugins/marketplace.json).
 

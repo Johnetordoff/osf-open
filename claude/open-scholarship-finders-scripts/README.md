@@ -8,14 +8,23 @@ This is the edition with scripts. The GitHub marketplace `osf-open-plugins` inst
 
 ## Install
 
+In the Claude app or on claude.ai:
+
+1. Open **Customize > Plugins**.
+2. Select **Add > Add marketplace > Add from a repository** and enter `Johnetordoff/osf-open`.
+3. Open **Discover**, select Open Scholarship Finders and then **Add**.
+4. For Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
+
+Anthropic's guide to [plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) shows these menus.
+
+In Claude Code:
+
 ```sh
 claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install open-scholarship-finders@osf-open-plugins
 ```
 
 Start a new session after installing. The lookups are small Python scripts. They need Python 3.10 or newer and access to the site that holds the records. No account or API key is needed.
-
-In Claude chat and Cowork, allow the sites you want to search under Settings > Capabilities. The list is below.
 
 ## Try it
 

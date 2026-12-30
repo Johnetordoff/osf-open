@@ -12,7 +12,7 @@ Independent research tooling for the Open Science Framework (OSF), maintained by
 
 [Run the Finder live checks](https://github.com/Johnetordoff/osf-open/actions/workflows/finder-live.yml) on demand, or run `python3 -I -B analytics/finder_smoke.py` from the checkout. Each check searches for a known public work and looks up that same record. [Choose one Finder, inspect the examples or interpret the results](analytics/finder_cases/README.md).
 
-Each Finder is a separate local plugin. Install the one you need. In Claude, [one plugin](#install-in-claude) holds most of them. The local Finders run on Python 3.12 or later with only the standard library. They read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.
+Each Finder is a separate local plugin. Install the one you need. In Claude, [one plugin](#install-in-claude) holds them all. The local Finders run on Python 3.12 or later with only the standard library. They read public metadata directly from the API shown below and do not require a repository account. They do not store searches or report installations. Your AI client and the API provider may retain logs. Use public identifiers and keywords only.
 
 | Repository | Plugin in this marketplace | What it checks |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Each Finder is a separate local plugin. Install the one you need. In Claude, [on
 
 ### Install in Claude
 
-In Claude Code, start with [Open Scholarship Finders](claude/open-scholarship-finders-scripts/README.md). It holds most of the Finders in one plugin.
+Start with [Open Scholarship Finders](claude/open-scholarship-finders-scripts/README.md). It holds all of the Finders in one plugin. In the Claude app or on claude.ai, add it [under Customize > Plugins](clients/INSTALL.md#finders--search-research-repositories). In Claude Code:
 
 ```shell
 claude plugin marketplace add Johnetordoff/osf-open

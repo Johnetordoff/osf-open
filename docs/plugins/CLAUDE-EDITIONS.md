@@ -7,6 +7,8 @@ claude plugin marketplace add Johnetordoff/osf-open
 claude plugin install finder-for-arxiv@osf-open-plugins
 ```
 
+In the Claude app or on claude.ai, you can add the marketplace and the plugins [without a terminal](../../clients/INSTALL.md#finders--search-research-repositories).
+
 ## Open Scholarship Finders
 
 Open Scholarship Finders holds the work of all 351 single plugins, the R1 university Finders and Study Ledger included. It adds skills and no tools, so it does not slow a session down, and it also works in Claude chat and Cowork. If you install it, you do not need the single plugins below.
@@ -268,7 +270,7 @@ The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. 
 
 Study Ledger is packaged by `scripts/study_ledger.py`, and the standalone campus plugins by `scripts/r1_campuses.py`. Links, setup steps and troubleshooting that every guide shares are in `scripts/listing.py`. At the end, run `python3 -B scripts/check_requirements.py`. It names every plugin that misses a requirement or changed without a new version.
 
-Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings.
+Apart from the directory edition of Open Scholarship Finders, these editions have owl icons from the [Claude icon set](../../marketing/finder-logos/README.md#claude-plugin-icons). The hosted ones do not yet have the Claude-specific measured routes that the [analytics release gate](../../analytics/RELEASE_GATE.md) asks for. The local ones send no usage data. None of them are Anthropic directory listings. On 30 December 2026 the directory listed one of our plugins, the hosted [Finder for Zenodo](../../claude-directory/finder-for-zenodo/README.md). It is not in this marketplace.
 
 ---
 
