@@ -1,17 +1,13 @@
 """Check the script-free edition of Open Scholarship Finders, as Anthropic's directory receives it. No network."""
-import asyncio
-import importlib.util
 import json
 from pathlib import Path
 import re
-import sys
 from unittest import TestCase
 from unittest.mock import patch
-from urllib.error import URLError
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from scripts import claude_bundle, claude_directory_plugin as edition
-from test_claude_bundle import CONFIG, IDS, NOTICE, SCRIPTS, Reply
+from test_claude_bundle import CONFIG, IDS, NOTICE, Offline, Reply
 
 ROOT = edition.ROOT
 PLUGIN = edition.OUTPUT
@@ -233,7 +229,7 @@ def expand(address, row, given):
     return address
 
 
-class Addresses(TestCase):
+class Addresses(Offline):
     """The preserved scripts say which address each source needs. The address list has to ask for the same."""
 
     @classmethod
@@ -241,30 +237,17 @@ class Addresses(TestCase):
         cls.rows = {key: (addresses, row) for key, addresses, row in tables(read("skills/find-research/references/sources.md"))}
 
     def setUp(self):
-        self.enterContext(patch.dict(sys.modules))
-        self.enterContext(patch.object(sys, "path", [str(SCRIPTS), *sys.path]))
-        for path in SCRIPTS.glob("*.py"):
-            sys.modules.pop(path.stem, None)
-        spec = importlib.util.spec_from_file_location("find", SCRIPTS / "find.py")
-        self.find = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.find)
-        self.sent = []
-
-        def answer(_opener, request, *_args, **_kwargs):
-            self.sent.append((request.get_method(), request.full_url))
-            if request.full_url.endswith("?select=id"):  # The scripts look up the OpenAlex ID of a DOI first.
-                return Reply({"id": "https://openalex.org/W42"})
-            raise URLError("offline")
-        self.enterContext(patch("urllib.request.OpenerDirector.open", answer))
-        self.enterContext(patch("time.sleep"))
+        super().setUp()
+        # The scripts look up the OpenAlex ID of a DOI first.
+        self.reply = lambda url: Reply({"id": "https://openalex.org/W42"}) if url.endswith("?select=id") else None
 
     def requests(self, action, key, **given):
-        self.sent.clear()
-        asyncio.run(self.find.answer([{"action": action, "source": key, **given}]))
-        self.assertTrue(self.sent, (action, key))
-        if len(self.sent) == 2 and self.sent[0][1].endswith("?select=id"):  # The guide asks for both at once.
-            return [("GET", self.sent[0][1].split("?")[0] + "?" + urlsplit(self.sent[1][1]).query)]
-        return list(self.sent)
+        self.ask({"action": action, "source": key, **given})
+        sent = [(method, url) for method, url, _ in self.log]
+        self.assertTrue(sent, (action, key))
+        if len(sent) == 2 and sent[0][1].endswith("?select=id"):  # The guide asks for both at once.
+            return [("GET", sent[0][1].split("?")[0] + "?" + urlsplit(sent[1][1]).query)]
+        return sent
 
     def assertSameRequest(self, address, sent):
         """Same site and path. The query may leave parts out, and may ask for fewer fields."""
