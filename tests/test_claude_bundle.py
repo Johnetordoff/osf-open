@@ -4,6 +4,7 @@ import asyncio
 import glob
 import importlib.util
 import io
+from itertools import pairwise
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,6 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import URLError
@@ -204,7 +204,8 @@ class CommandLine(TestCase):
 
 
 class Offline(TestCase):
-    """Load find.py afresh for each test. A substitute answers in place of every site."""
+    """Load find.py afresh for each test. A substitute answers in place of every site.
+    Time is simulated: only the scripts' own pauses move the clock."""
 
     def setUp(self):
         self.enterContext(patch.dict(sys.modules))
@@ -214,10 +215,10 @@ class Offline(TestCase):
         spec = importlib.util.spec_from_file_location("find", SCRIPTS / "find.py")
         self.find = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.find)
-        self.sent, self.reply, self.waited, clock = [], lambda url: None, 0, time.time
+        self.log, self.reply, self.waited = [], lambda url: None, 0
 
         def answer(_opener, request, *_args, **_kwargs):
-            self.sent.append(request.full_url)
+            self.log.append((request.get_method(), request.full_url, self.waited))
             reply = self.reply(request.full_url)
             if reply is None:
                 raise URLError("offline")
@@ -229,12 +230,16 @@ class Offline(TestCase):
         async def wait_async(seconds):
             wait(seconds)
         self.enterContext(patch("urllib.request.OpenerDirector.open", answer))
-        self.enterContext(patch("time.time", lambda: clock() + self.waited))
+        self.enterContext(patch("time.time", lambda: 1767225600 + self.waited))
         self.enterContext(patch("time.sleep", wait))
         self.enterContext(patch("asyncio.sleep", wait_async))
 
+    @property
+    def sent(self):
+        return [url for _, url, _ in self.log]
+
     def ask(self, *requests):
-        self.sent.clear()
+        self.log.clear()
         return asyncio.run(self.find.answer(list(requests)))
 
 
@@ -255,6 +260,17 @@ class Requests(Offline):
                     # A request goes out only after the Finder accepts the arguments.
                     self.assertEqual({urlsplit(url).netloc for url in self.sent}, {source["host"]}, result)
                     self.assertIn("error", result)
+
+    def test_each_source_pauses_between_requests(self):
+        # Zenodo is left out. Its Finder goes by the limit that the site states in each answer.
+        for key in [*(name for name in self.find.SOURCES if name != "zenodo"), "r1/duke-university", "finder-for-leiden", "bl.ucld"]:
+            with self.subTest(source=key):
+                self.ask(*({"action": "search", "source": key, "query": query} for query in ("coral", "kelp", "algae")))
+                times = [time for _, _, time in self.log]
+                self.assertEqual(len(times), 3)
+                # Some Finders let two requests start together. The third then waits.
+                gap = min(later - earlier for earlier, later in pairwise(times)) or times[2] - times[0]
+                self.assertGreaterEqual(round(gap, 2), 1.1, times)
 
     def test_science_and_campus_finders_explain_errors_in_the_chosen_language(self):
         for source in ("osti", "yale-dataverse", "ucla-dataverse", "northwestern-prism"):
