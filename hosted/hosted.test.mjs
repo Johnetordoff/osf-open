@@ -43,6 +43,13 @@ async function call(app, DB, key, name, args) {
     body: JSON.stringify({jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name, arguments: args}})}), {DB});
   return (await response.json()).result;
 }
+// Pauses take no real time: each turn of the event loop moves the clock on by a millisecond.
+function fastClock(t) {
+  let on = true;
+  t.mock.timers.enable({apis: ['Date', 'setTimeout'], now: Date.now()});
+  t.after(() => { on = false; });
+  setImmediate(function step() { if (on) { t.mock.timers.tick(1); setImmediate(step); } });
+}
 function source(t, reply) {
   const calls = [], original = globalThis.fetch;
   t.after(() => { globalThis.fetch = original; });
@@ -78,6 +85,7 @@ test('many searches of one collection share a single download', async t => {
 });
 
 test('an exact lookup still checks the source', async t => {
+  fastClock(t);
   const {db, DB} = database(), calls = source(t, oai);
   const found = await call(repositories, DB, 'mst', 'search', {query: 'water'});
   const r = await call(repositories, DB, 'mst', 'lookup', {id: found.structuredContent.records[0].id});
@@ -86,6 +94,7 @@ test('an exact lookup still checks the source', async t => {
 });
 
 test('different repositories asked at once wait their turn', async t => {
+  fastClock(t);
   const {db, DB} = database(), calls = source(t, oai);
   const all = await Promise.all(['mst', 'und', 'uri'].map(key => call(repositories, DB, key, 'search', {query: 'water'})));
   assert.ok(all.every(r => !r.isError), JSON.stringify(all));
@@ -93,6 +102,7 @@ test('different repositories asked at once wait their turn', async t => {
 });
 
 test('regional searches asked at once wait their turn', async t => {
+  fastClock(t);
   const {db, DB} = database(), calls = source(t, dandi);
   const all = await Promise.all([1, 2, 3, 4].map(() => call(regional, DB, 'dandi', 'search', {query: 'Neuropixels'})));
   assert.deepEqual(all.map(r => r.structuredContent.outcome), Array(4).fill('success'));
@@ -189,6 +199,7 @@ test('R1 routes refuse records from elsewhere, bad input and extra arguments', a
 });
 
 test('R1 searches asked at once wait, and a pause names its end', async t => {
+  fastClock(t);
   const {db, DB} = database(); let current = r1Reply(r1.cmu.cfg, r1Row(r1.cmu.cfg)); const calls = source(t, url => current(url));
   const all = await Promise.all([1, 2, 3].map(() => call(repositories, DB, 'cmu', 'search', {query: 'river'})));
   assert.ok(all.every(r => !r.isError));

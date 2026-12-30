@@ -233,7 +233,8 @@ RECORDS = {
 class Adapters(unittest.TestCase):
     maxDiff = None
 
-    def test_every_field_that_a_user_sees(self):
+    @mock.patch.object(finders, "take_turn", return_value=0)
+    def test_every_field_that_a_user_sees(self, _):
         self.assertEqual(set(RECORDS), set(finders.KINDS))
         for site, (found, one, rid, expected) in RECORDS.items():
             s, expected = Source(site, found, one), dict(expected, id=rid)

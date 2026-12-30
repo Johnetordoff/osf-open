@@ -13,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,30 +119,33 @@ def gateway_name(plugin: str, tool: str, used: set[str]):
 
 def build():
     index = load(INDEX)
-    entries = []
-    used = set()
+    servers = []
     for plugin in index["entries"]:
         if plugin["runtime"]["status"] != "portable-stdio-candidate":
             continue
         source = (ROOT / plugin["sourcePath"]).resolve()
-        config_path = ROOT / plugin["runtime"]["config"]
-        config = load(config_path)
-        for server_name, server in sorted(config["mcpServers"].items()):
-            command, args, cwd, tools = discover(server, source)
-            mapped = []
-            for definition in tools:
-                name = gateway_name(plugin["name"], definition["name"], used)
-                mapped.append({"gatewayName": name, "upstreamName": definition["name"],
-                               "definition": definition})
-            entries.append({
-                "pluginId": plugin["id"], "name": plugin["name"],
-                "version": plugin["version"], "sourcePath": plugin["sourcePath"],
-                "configPath": plugin["runtime"]["config"], "serverName": server_name,
-                "command": command, "args": args, "cwd": cwd,
-                "offlineDiscovery": "pass", "tools": mapped,
-                "localModelToolCalling": "unverified",
-                "liveRepositoryAccess": "unverified",
-            })
+        config = load(ROOT / plugin["runtime"]["config"])
+        servers += [(plugin, source, *item) for item in sorted(config["mcpServers"].items())]
+    # Each server is a process of its own, so a few start at the same time. The results keep the index order.
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        found = list(pool.map(lambda item: discover(item[3], item[1]), servers))
+    entries = []
+    used = set()
+    for (plugin, _, server_name, _), (command, args, cwd, tools) in zip(servers, found):
+        mapped = []
+        for definition in tools:
+            name = gateway_name(plugin["name"], definition["name"], used)
+            mapped.append({"gatewayName": name, "upstreamName": definition["name"],
+                           "definition": definition})
+        entries.append({
+            "pluginId": plugin["id"], "name": plugin["name"],
+            "version": plugin["version"], "sourcePath": plugin["sourcePath"],
+            "configPath": plugin["runtime"]["config"], "serverName": server_name,
+            "command": command, "args": args, "cwd": cwd,
+            "offlineDiscovery": "pass", "tools": mapped,
+            "localModelToolCalling": "unverified",
+            "liveRepositoryAccess": "unverified",
+        })
     return {
         "schemaVersion": 1,
         "generatedFrom": "plugin-index/index.json",
