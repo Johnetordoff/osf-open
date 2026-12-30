@@ -40,7 +40,7 @@ claude plugin install open-scholarship-finders@osf-open-plugins
 
 Start a new session after installing. The lookups need Python 3.10 or newer, and no account or API key. To search a single source, install its own plugin from the [list of Claude plugins](../docs/plugins/CLAUDE-EDITIONS.md) instead.
 
-A hosted Finder for Zenodo is also in Anthropic's own plugin directory. Look for its name under **Customize > Plugins > Discover**, or use `/plugin directory` in Claude Code.
+A hosted Finder for Zenodo is also in Anthropic's own plugin directory, which [paid Claude plans](https://claude.com/docs/plugins/overview#find-and-add-a-plugin) can use. Look for its name under **Customize > Plugins > Discover**, or use `/plugin directory` in Claude Code.
 
 In Codex, each Finder is a plugin of its own. Copy its package ID from the [Codex catalog](../.agents/plugins/marketplace.json).
 
