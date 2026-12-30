@@ -106,7 +106,7 @@
     {
       "id": "osf-open/open-scholarship-finders",
       "name": "open-scholarship-finders",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "sourcePath": "claude/open-scholarship-finders-scripts",
       "sourceKind": "local",
       "scope": "finder",
@@ -129,9 +129,9 @@
       },
       "code": {
         "files": 66,
-        "loc": 14242,
+        "loc": 14264,
         "uniqueFiles": 16,
-        "uniqueLoc": 3914,
+        "uniqueLoc": 3936,
         "sharedFiles": 50,
         "sharedLoc": 10328,
         "definition": "Physical lines in tracked code extensions; shared means identical SHA-256 content appears in another indexed source."

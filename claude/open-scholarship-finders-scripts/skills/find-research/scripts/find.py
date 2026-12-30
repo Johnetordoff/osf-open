@@ -31,7 +31,8 @@ from affiliation import affiliation_provider  # noqa: E402
 from lookup import lookup_options  # noqa: E402
 
 MAX_INPUT, MAX_REQUESTS = 65536, 10
-TIME_LIMIT = 80  # Seconds. No request starts after this, because Claude's shell stops a command after 120.
+PAUSE = 1.1  # Seconds between requests of two Finders to one site. Each Finder spaces its own.
+TIME_LIMIT = 80  # Seconds. No lookup starts after this, because Claude's shell stops a command after 120.
 KNOWN = json.loads((HERE.parent / "data/sources.json").read_text(encoding="utf-8"))
 SOURCES = {s["key"]: {"finder": "directory", "id": "DOI, or the id that a search returned", **s} for s in KNOWN["sources"]}
 UNIVERSITIES = {"r1/" + slug: dict(key="r1/" + slug, name=name, rors=rors, finder="affiliation", host="api.datacite.org",
@@ -184,24 +185,41 @@ def dispatcher(key):
     return finder_core.dispatcher(finder_core.repository_options(provider) if kind in CITING else lookup_options(provider, "1"))
 
 
-def note_limits(module, limited):
-    """Remember which site asked for a pause, so that no other request in this run goes there."""
-    original = module.fetch
+class Turns:
+    """What this run sent to each site. A Finder does not know what another Finder sent to the same site."""
 
-    def fetch(url, *args, **kwargs):
-        response = original(url, *args, **kwargs)
-        if response.status in (429, 503):
-            limited[urllib.parse.urlsplit(url).netloc] = response.headers.get("retry-after")
-        return response
-    module.fetch = fetch
+    def __init__(self):
+        self.watched, self.sent, self.last, self.limited = set(), {}, {}, {}
+
+    def watch(self, module):
+        """Note when each request leaves, and which site asked for a pause, so that no other request goes there."""
+        if module in self.watched or not hasattr(module, "fetch"):
+            return
+        self.watched.add(module)
+        original = module.fetch
+
+        def fetch(url, *args, **kwargs):
+            host = urllib.parse.urlsplit(url).netloc
+            self.sent.setdefault(host, []).append(time.monotonic())
+            response = original(url, *args, **kwargs)
+            if response.status in (429, 503):
+                self.limited[host] = response.headers.get("retry-after")
+            return response
+        module.fetch = fetch
+
+    async def take(self, host, dispatch):
+        """Wait until the site is free, if its last request came from another Finder."""
+        if self.last.get(host, dispatch) is not dispatch:
+            free = 0
+            for at in self.sent.get(host, ()):  # Two requests of one Finder may leave together, and both count.
+                free = max(free, at) + PAUSE
+            await asyncio.sleep(max(0, free - time.monotonic()))
+        self.last[host] = dispatch
 
 
-def openalex_id(value):
+def openalex_id(doi, pmc):
     """OpenAlex's own ID for a DOI or PMC number, so that a person can check a record without searching first."""
-    found = PUBLISHED_ID.fullmatch(value) if isinstance(value, str) else None
-    if not found:
-        return value
-    directory, (doi, pmc) = finder("directory"), found.groups()
+    directory = finder("directory")
     name = urllib.parse.quote("doi:" + doi if doi else "pmcid:" + pmc.upper(), safe=":/")
     try:
         return str(directory.READ.read("OpenAlex", directory.ALEX + "/" + name + "?select=id")["id"]).rsplit("/", 1)[-1]
@@ -209,10 +227,15 @@ def openalex_id(value):
         raise Problem(directory.FAILURE[problem.code]) from None
 
 
-async def ask(source, tool, arguments):
-    dispatch = dispatcher(source["key"])
-    if source["host"] == ROUTES["OpenAlex"] and "id" in arguments:
-        arguments = dict(arguments, id=await asyncio.to_thread(openalex_id, arguments["id"]))
+async def ask(source, tool, arguments, turns):
+    dispatch, given = dispatcher(source["key"]), arguments.get("id")
+    published = PUBLISHED_ID.fullmatch(given) if source["host"] == ROUTES["OpenAlex"] and isinstance(given, str) else None
+    if published:
+        directory = finder("directory")
+        turns.watch(directory)
+        await turns.take(source["host"], directory.dispatch)
+        arguments = dict(arguments, id=await asyncio.to_thread(openalex_id, *published.groups()))
+    await turns.take(source["host"], dispatch)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}
     reply = await (dispatch(message) if inspect.iscoroutinefunction(dispatch) else asyncio.to_thread(dispatch, message))
     if "error" in reply:
@@ -229,7 +252,7 @@ async def ask(source, tool, arguments):
 
 async def answer(requests):
     """Send requests to different sites together, and to one site one at a time."""
-    results, queues, limited, started = [], {}, {}, time.monotonic()
+    results, queues, turns, started = [], {}, Turns(), time.monotonic()
     for request in requests:
         result = {k: request.get(k) for k in ("action", "source")} if isinstance(request, dict) else {}
         results.append(result)
@@ -242,27 +265,26 @@ async def answer(requests):
                 queues.setdefault(work[0]["host"], []).append((result, work))
         except Problem as problem:
             result["error"] = str(problem)
-    watched = {id(m): m for m in [finder_core, *(finder(w[0]["finder"]) for q in queues.values() for _, w in q
-                                                 if w[0]["finder"] != "affiliation")] if hasattr(m, "fetch")}
-    for module in watched.values():
-        # Zenodo's fetch calls the shared one, so noting it twice does no harm.
-        note_limits(module, limited)
+    turns.watch(finder_core)
+    for source, _, _ in (work for queue in queues.values() for _, work in queue):
+        if source["finder"] != "affiliation":  # Zenodo's fetch calls the shared one. Noting it twice does no harm.
+            turns.watch(finder(source["finder"]))
 
     async def work_through(host, queue):
         for result, (source, tool, arguments) in queue:
-            if host in limited:
+            if host in turns.limited:
                 result["error"] = "Not sent. " + host + " asked for a pause earlier in this run."
             elif time.monotonic() - started > TIME_LIMIT:
                 result["error"] = "Not sent. This run took too long, so ask again for this one."
             else:
                 try:
-                    result["result"] = await ask(source, tool, arguments)
+                    result["result"] = await ask(source, tool, arguments, turns)
                 except Problem as problem:
                     result["error"] = str(problem)
                 except Exception as problem:  # One broken lookup must not lose the other results.
                     result["error"] = "This script could not finish the lookup (" + type(problem).__name__ + "). No record was confirmed."
-            if host in limited and "error" in result:
-                result["retryAfter"] = limited[host]  # As the site gave it, in seconds or as a date.
+            if host in turns.limited and "error" in result:
+                result["retryAfter"] = turns.limited[host]  # As the site gave it, in seconds or as a date.
     await asyncio.gather(*(work_through(*item) for item in queues.items()))
     return results
 
