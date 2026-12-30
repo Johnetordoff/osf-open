@@ -16,6 +16,8 @@ CASES = {
     "mendeley-data": ("wind speed", "10.17632/by74pydg42.1", "10.17632/scz6zzcwn3.2"),
     "zenodo": ("coastal erosion", "10916799", "8347255"),
 }
+# Milliseconds between two requests, where not 1100. Dryad allows fewer a minute. Finder for Zenodo keeps no interval.
+INTERVALS = {"dryad": 2200, "zenodo": 0}
 
 
 def check(name):
@@ -173,7 +175,9 @@ def check(name):
         assert any("metadata" in s.lower() for s in out["compare"]["limitations"])
     # Only the two searches, two exact identifiers, refresh and 429 may reach fetch.
     expected_requests = 6
-    assert "fixture_requests=" + str(expected_requests) in errors.splitlines(), (name, errors)
+    # After a quiet time two requests may start together. Each later one waits its turn.
+    pause = (expected_requests - 2) * INTERVALS.get(name, 1100)
+    assert errors.splitlines() == ["fixture_requests=" + str(expected_requests), "fixture_pause_ms=" + str(pause)], (name, errors)
     return name, len(calls), len(inventory), expected_requests
 
 

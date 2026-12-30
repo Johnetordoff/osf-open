@@ -4,13 +4,16 @@ from pathlib import Path
 import runpy
 import subprocess
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 recovery = runpy.run_path(str(Path(__file__).with_name("verify-recovery.py")))["call"]
 registry = runpy.run_path(str(Path(__file__).with_name("verify-registry.py")))["request"]
 
 
 class ProbeTransport(unittest.TestCase):
+    def setUp(self):
+        self.pause = self.enterContext(patch.dict(registry.__globals__, sleep=Mock()))["sleep"]
+
     def request(self, probe=recovery):
         args = ("tools/call", {"name":"fixture", "arguments":{"value":"private-test"}}, "opaque-test")
         return probe(*args) if probe is registry else probe("codex", *args)
@@ -48,6 +51,7 @@ class ProbeTransport(unittest.TestCase):
                     self.assertNotIn("private-test", str(cmd))
                     self.assertIn("OSF-regression-healthcheck/1.0", cmd)
                     self.assertIn("@-", cmd)
+        self.assertEqual(self.pause.mock_calls, [call(2)] * 3)  # One before each registry request.
 
     @patch("subprocess.run")
     def test_no_implicit_retry_and_explicit_recovery(self, run):

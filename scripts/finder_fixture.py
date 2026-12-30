@@ -2,6 +2,7 @@
 
 Usage: python3 -I -B scripts/finder_fixture.py [--offline] PLUGIN/runtime.py [PROFILE]
 --offline fails on any request.
+Time is simulated in scripts/finder_core.py: only the Finder's own pauses move the clock.
 """
 import atexit
 import importlib.util
@@ -164,9 +165,14 @@ def main(argv):
     spec.loader.exec_module(runtime)
     # Repository Finders share scripts/finder_core.py, which owns the transport.
     transport = sys.modules.get("finder_core", runtime)
-    requests, failed = [0], [False]
+    requests, failed, paused = [0], [False], [0]
     if os.environ.get("FINDER_RECEIPT") == "1":
-        atexit.register(lambda: print("fixture_requests=" + str(requests[0]), file=sys.stderr))
+        atexit.register(lambda: print("fixture_requests=%d\nfixture_pause_ms=%d" % (requests[0], paused[0]), file=sys.stderr))
+    if transport is not runtime:
+        async def sleep(seconds):
+            paused[0] += round(seconds * 1000)
+        transport.now_ms = lambda: 1767225600000 + paused[0]  # 2026-01-01T00:00:00Z
+        transport.sleep = sleep
 
     def reply(data, status=200, headers=None):
         return transport.Response(status, headers or {}, [json.dumps(data).encode()])
