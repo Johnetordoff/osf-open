@@ -231,12 +231,17 @@ class Offline(TestCase):
             wait(seconds)
         self.enterContext(patch("urllib.request.OpenerDirector.open", answer))
         self.enterContext(patch("time.time", lambda: 1767225600 + self.waited))
+        self.enterContext(patch("time.monotonic", lambda: 1000 + self.waited))
         self.enterContext(patch("time.sleep", wait))
         self.enterContext(patch("asyncio.sleep", wait_async))
 
     @property
     def sent(self):
         return [url for _, url, _ in self.log]
+
+    def gaps(self):
+        """The seconds between each request and the one before it."""
+        return [round(later - earlier, 2) for (_, _, earlier), (_, _, later) in pairwise(self.log)]
 
     def ask(self, *requests):
         self.log.clear()
@@ -272,6 +277,39 @@ class Requests(Offline):
                 gap = min(later - earlier for earlier, later in pairwise(times)) or times[2] - times[0]
                 self.assertGreaterEqual(round(gap, 2), 1.1, times)
 
+    def test_sources_on_one_site_take_turns(self):
+        sites = {}
+        for key in [*self.find.SOURCES, "r1/duke-university", "r1/michigan-state-university"]:
+            sites.setdefault(self.find.resolve(key)["host"], []).append(key)
+        shared = {host: keys for host, keys in sites.items() if len(keys) > 1}
+        self.assertLessEqual({"api.datacite.org", "api.openalex.org", "api.us.socrata.com"}, set(shared))
+        for host, keys in shared.items():
+            with self.subTest(site=host):
+                self.assertLessEqual(len(keys), self.find.MAX_REQUESTS)
+                self.ask(*({"action": "search", "source": key, "query": "coral"} for key in keys))
+                self.assertEqual({urlsplit(url).netloc for url in self.sent}, {host})
+                self.assertEqual(self.gaps(), [1.1] * (len(keys) - 1))
+
+    def test_a_finder_that_sent_two_requests_together_is_followed_after_both(self):
+        self.reply = lambda url: self.arxiv(unquote(url).split("/dois/", 1)[1].split("?")[0]) if "/dois/" in url else None
+        self.ask({"action": "compare", "source": "arxiv", "first": "1706.03762", "second": "1706.03763"},
+                 {"action": "search", "source": "pangaea", "query": "coral"},
+                 {"action": "search", "source": "arxiv", "query": "coral"})
+        self.assertEqual(self.gaps(), [0, 2.2, 1.1])
+
+    def test_an_id_lookup_and_its_record_take_turns(self):
+        # An OpenAlex ID needs no lookup, so its Finder goes at its own pace.
+        self.ask(*({"action": "record", "source": "us-research", "id": rid} for rid in ("W43", "W44")))
+        self.assertEqual(self.gaps(), [0])
+        self.reply = lambda url: Reply({"id": "https://openalex.org/W42"}) if url.endswith("?select=id") else None
+        self.ask(*[{"action": "record", "source": "us-research", "id": "10.1101/2020.02.07.937862"}] * 2)
+        self.assertEqual(len(self.sent), 4)
+        self.assertGreaterEqual(min(self.gaps()), 1.1)
+
+    def test_different_sites_do_not_wait_for_each_other(self):
+        self.ask(*({"action": "search", "source": key, "query": "coral"} for key in ("arxiv", "figshare", "osti", "dryad", "gsk")))
+        self.assertEqual(self.gaps(), [0] * 4)
+
     def test_science_and_campus_finders_explain_errors_in_the_chosen_language(self):
         for source in ("osti", "yale-dataverse", "ucla-dataverse", "northwestern-prism"):
             with self.subTest(source):
@@ -281,12 +319,16 @@ class Requests(Offline):
                 self.assertIn("mots-clés publics", french["error"])
         self.assertEqual(self.sent, [])
 
-    def test_arxiv_accepts_what_people_copy(self):
-        doi = "10.48550/arxiv.1706.03762"
-        self.reply = lambda url: Reply({"data": {"id": doi, "type": "dois", "attributes": {
+    @staticmethod
+    def arxiv(doi):
+        return Reply({"data": {"id": doi, "type": "dois", "attributes": {
             "doi": doi, "state": "findable", "titles": [{"title": "A paper"}], "creators": [{"name": "Lee, Kim"}],
             "publisher": "arXiv", "publicationYear": 2017, "types": {"resourceTypeGeneral": "Preprint"}, "version": "7"},
             "relationships": {"client": {"data": {"id": "arxiv.content", "type": "clients"}}}}})
+
+    def test_arxiv_accepts_what_people_copy(self):
+        doi = "10.48550/arxiv.1706.03762"
+        self.reply = lambda url: self.arxiv(doi)
         for given in "1706.03762", "arXiv:1706.03762v5", "https://arxiv.org/abs/1706.03762v2", "https://arxiv.org/pdf/1706.03762.pdf", doi:
             with self.subTest(given):
                 result, = self.ask({"action": "record", "source": "arxiv", "id": given, "refresh": True})
