@@ -208,3 +208,43 @@ test('R1 searches asked at once wait, and a pause names its end', async t => {
   const r = (await call(repositories, DB, 'cmu', 'search', {query: 'river'})).structuredContent;
   assert.equal(r.reason, 'provider_hold'); assert.ok(r.retryAfterSeconds > 7100);
 });
+
+test('all 13 R1 routes withhold conflicting citation copies in either order', async t => {
+  let rows; source(t, url => Response.json(url.host === 'api.openalex.org' ? {results: rows} : {data: rows}));
+  for (const [key, {cfg}] of Object.entries(r1)) {
+    const first = r1Row(cfg), other = structuredClone(first);
+    other.id = cfg.alex ? 'https://openalex.org/W20' : '10.1234/neighbor';
+    const mutations = cfg.alex ? [
+      r => {r.display_name = 'Wrong title';}, r => {r.authorships[0].author.display_name = 'Wrong author';},
+      r => {r.publication_date = '2021-01-02';}, r => {r.locations = [];}
+    ] : [
+      r => {r.attributes.titles[0].title = 'Wrong title';}, r => {r.attributes.creators[0].name = 'Wrong author';},
+      r => {r.attributes.publicationYear = 2021;}, r => {r.attributes.state = 'registered';},
+      r => {r.attributes.doi = '10.1234/wrong';}, r => {r.attributes.url = 'ftp://' + new URL(cfg.home).hostname + '/x';}
+    ];
+    for (const mutate of mutations) {
+      const second = structuredClone(first); mutate(second);
+      for (const pair of [[first, second], [second, first]]) {
+        rows = [...pair, other];
+        const {DB} = database();
+        const got = await call(repositories, DB, key, 'search', {query: 'river study'});
+        assert.equal(got.isError, false, key);
+        assert.deepEqual(got.structuredContent.records.map(r => r.id), [cfg.alex ? 'W20' : other.id], key);
+        assert.equal(got.structuredContent.omitted, 2);
+      }
+    }
+    rows = [first, {...first, id: [first.id]}, other];
+    {
+      const {DB} = database();
+      const got = await call(repositories, DB, key, 'search', {query: 'river study'});
+      assert.equal(got.isError, false, key);
+      assert.equal(got.structuredContent.records.length, 2, key);
+      assert.equal(got.structuredContent.omitted, 1);
+    }
+    rows = [first, structuredClone(first), other];
+    const {DB} = database();
+    const got = await call(repositories, DB, key, 'search', {query: 'river study'});
+    assert.equal(got.structuredContent.records.length, 2, key);
+    assert.equal(got.structuredContent.omitted, 1);
+  }
+});

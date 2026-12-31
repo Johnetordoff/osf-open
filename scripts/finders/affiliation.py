@@ -110,7 +110,45 @@ def affiliation_provider(rors, institution, **provider):
         response = await request_json(DATACITE + "/dois?" + params)
         if not isinstance(get(response, "data"), list):
             raise FinderError("schema")
-        return {"rows": response["data"], "parse": verified, "total": get(get(response, "meta"), "total")}
+        # A malformed or contradictory copy must not let its apparently valid
+        # neighbor through. Maintain the original page length for omission and
+        # pagination accounting; do not silently choose the first/last copy.
+        rows = response["data"]
+        accepted, disputed = {}, set()
+        for row in rows[:int(limit)]:
+            claims = set()
+            for value in (get(row, "id"), get(get(row, "attributes"), "doi")):
+                try:
+                    claims.add(normalize(value))
+                except FinderError:
+                    pass
+            try:
+                # Compare the fuller citation, not only the five displayed authors.
+                result = verified(row, next(iter(claims)) if len(claims) == 1 else None)
+            except FinderError:
+                disputed.update(claims)
+                continue
+            rid = result["id"]
+            if len(claims) != 1:
+                disputed.update(claims)
+                continue
+            # Compare all provider-reported creator names, including those beyond
+            # the display limit, without storing any of the raw records.
+            citation = (result, get(get(row, "attributes"), "creators"))
+            if rid in accepted:
+                if accepted[rid][1] != citation:
+                    disputed.add(rid)
+            else:
+                accepted[rid] = (row, citation)
+
+        def parse(row):
+            result = verified(row)
+            rid = result["id"]
+            if rid in disputed or rid not in accepted or accepted[rid][0] is not row:
+                raise FinderError("schema")
+            return result
+
+        return {"rows": rows, "parse": parse, "total": get(get(response, "meta"), "total")}
 
     async def record(request_json, doi):
         response = await request_json(DATACITE + "/dois/" + doi_path(doi) + "?affiliation=true")
