@@ -3,6 +3,7 @@
 Run from the repository root: python3 -B -m unittest discover -s r1
 """
 import asyncio
+import copy
 import json
 import subprocess
 import sys
@@ -171,6 +172,31 @@ class R1Finders(unittest.TestCase):
         self.assertEqual(empty["count"], 0)
         self.assertIs(empty["hasMore"], False)
 
+    def test_conflicting_duplicate_citations_are_withheld_for_every_campus(self):
+        response = {}
+        Stub(self, lambda _n: response["value"])
+        for c in CAMPUSES:
+            call = client(c)
+            doi = "10.1234/fixture"
+            first = item(doi, "Original title", c["ror"])
+            other = item("10.1234/neighbor", "Unrelated record", c["ror"])
+            for field, value in (("titles", [{"title": "Misleading title"}]),
+                                 ("creators", [{"name": "Different author", "affiliation": first["attributes"]["creators"][0]["affiliation"]}]),
+                                 ("publicationYear", 2023), ("doi", "10.1234/conflicting"),
+                                 ("state", "registered")):
+                second = copy.deepcopy(first)
+                second["attributes"][field] = value
+                for pair in ([first, second], [second, first]):
+                    with self.subTest(campus=c["campus"], field=field):
+                        response["value"] = {"data": [*pair, other], "meta": {"total": 3}}
+                        found = call("search", {"query": "water", "limit": 5})["structuredContent"]
+                        self.assertEqual([r["doi"] for r in found["records"]], [other["id"]])
+                        self.assertEqual(found["omittedCount"], 2)
+            response["value"] = {"data": [first, copy.deepcopy(first), other], "meta": {"total": 3}}
+            found = call("search", {"query": "water", "limit": 5})["structuredContent"]
+            self.assertEqual([r["doi"] for r in found["records"]], [doi, other["id"]])
+            self.assertEqual(found["omittedCount"], 1)
+
     def test_private_or_malformed_input_makes_no_request(self):
         stub = Stub(self, lambda _n: RuntimeError("unexpected request"))
         call = client(CAMPUSES[0])
@@ -189,6 +215,14 @@ class R1Finders(unittest.TestCase):
             catalog = json.loads((out / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
             self.assertEqual(len(catalog["plugins"]), 187)
             self.assertEqual(len({p["name"] for p in catalog["plugins"]}), 187)
+            for entry in catalog["plugins"]:
+                folder = out / "plugins" / entry["name"]
+                guide = (folder / "README.md").read_text(encoding="utf-8")
+                self.assertGreaterEqual(len(guide.split()), 500, entry["name"])
+                self.assertIn("https://openscholarshipframework.org/", guide)
+                self.assertIn("### Working offline", guide)
+                self.assertIn("https://github.com/Johnetordoff/osf-open/issues/205", guide)
+                self.assertEqual(entry["version"], json.loads((folder / "plugin.json").read_text())["version"])
             frames = "".join(json.dumps(m) + "\n" for m in [
                 {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25"}},
                 {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}])

@@ -54,16 +54,18 @@ function resolver(links){
 function record(c,x){
  let id,title,names,date,url;
  if(c.alex){
-  id=/^https:\/\/openalex\.org\/(W[1-9]\d{0,19})$/.exec(x?.id)?.[1];
-  const here=(x?.locations??[]).filter(l=>l?.source?.id==='https://openalex.org/'+c.alex&&l.source.type==='repository');
+  id=typeof x?.id==='string'?/^https:\/\/openalex\.org\/(W[1-9]\d{0,19})$/.exec(x.id)?.[1]:undefined;
+  const here=(Array.isArray(x?.locations)?x.locations:[]).filter(l=>l?.source?.id==='https://openalex.org/'+c.alex&&l.source.type==='repository');
   if(!id||!here.length)return null;
-  title=x.display_name;names=(x.authorships??[]).map(a=>a?.author?.display_name);date=x.publication_date;
+  title=x.display_name;names=(Array.isArray(x.authorships)?x.authorships:[]).map(a=>a?.author?.display_name);date=x.publication_date;
   url=resolver(here.map(l=>l.landing_page_url))??x.id;
  }else{
   const a=x?.attributes;id=x?.id;
-  if(!validID(c,id)||a?.state!=='findable'||x.relationships?.client?.data?.id!==c.client)return null;
-  if(!URL.canParse(a.url)||new URL(a.url).hostname!==new URL(c.home).hostname)return null;
-  title=a.titles?.[0]?.title;names=(a.creators??[]).map(p=>p?.name);date=a.publicationYear&&String(a.publicationYear);url='https://doi.org/'+id;
+  if(!validID(c,id)||(a?.doi!==undefined&&(!validID(c,a.doi)||a.doi.toLowerCase()!==id.toLowerCase()))||a?.state!=='findable'||x.relationships?.client?.data?.id!==c.client)return null;
+  if(typeof a.url!=='string'||!URL.canParse(a.url))return null;
+  const landing=new URL(a.url);
+  if(!['http:','https:'].includes(landing.protocol)||landing.username||landing.password||landing.hostname!==new URL(c.home).hostname)return null;
+  title=a.titles?.[0]?.title;names=(Array.isArray(a.creators)?a.creators:[]).map(p=>p?.name);date=a.publicationYear&&String(a.publicationYear);url='https://doi.org/'+id;
  }
  title=clean(title,600);if(!title)return null;
  return {id,title,url,authors:names.slice(0,12).map(n=>clean(n,150)).filter(Boolean),authorCount:names.length,date:clean(date,30)||null,
@@ -93,7 +95,24 @@ async function search(c,env,query){
   :{'client-id':c.client,'page[size]':'5','disable-facets':'true',query:query.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu).join(' AND ')+c.filter};
  const body=await get(c,env,'?'+new URLSearchParams(p)),rows=c.alex?body?.results:body?.data;
  if(!Array.isArray(rows)||rows.length>5)throw Error('provider_error');
- const records=rows.map(x=>record(c,x)).filter(Boolean);
+ // Treat every copy of an identifier as evidence. A conflicting or invalid
+ // copy invalidates that identifier, not the unrelated hits on the same page.
+ const accepted=new Map(),disputed=new Set();
+ for(const row of rows){
+  const raw=c.alex?(typeof row?.id==='string'?/^https:\/\/openalex\.org\/(W[1-9]\d{0,19})$/.exec(row.id)?.[1]:undefined):row?.id;
+  const claims=[raw,...(c.alex?[]:[row?.attributes?.doi])].filter(x=>validID(c,x)).map(x=>x.toLowerCase());
+  let r;try{r=record(c,row)}catch{r=null}
+  if(!r||new Set(claims).size!==1||claims[0]!==r.id.toLowerCase()){
+   for(const id of claims)disputed.add(id);continue;
+  }
+  const id=r.id.toLowerCase(),authors=c.alex?row.authorships:row.attributes.creators;
+  // The displayed list is bounded; compare source author names beyond that bound.
+  const signature=JSON.stringify([r,Array.isArray(authors)?authors.map(a=>c.alex?a?.author?.display_name:a?.name):null]);
+  if(accepted.has(id)){
+   if(accepted.get(id).signature!==signature)disputed.add(id);
+  }else accepted.set(id,{r,signature});
+ }
+ const records=[...accepted].filter(([id])=>!disputed.has(id)).map(([,v])=>v.r);
  if(rows.length&&!records.length)throw Error('filtered');
  return {records,omitted:rows.length-records.length};
 }
