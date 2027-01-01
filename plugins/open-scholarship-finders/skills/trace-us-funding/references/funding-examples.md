@@ -1,0 +1,788 @@
+# Public funding and repository use-case targets
+
+These names are inherited from 0.4.3. They are examples of publicly documented sources to investigate, not evidence of a current grant, funder relationship, access permission, or verified service availability. Check the actual official record. Do not infer affiliations or funding from the list.
+
+## Find public research associated with named repositories (635 prior entries)
+
+- 1000 Functional Connectomes Project
+- 1000 Genomes
+- ABCD Data Repository
+- Academic Seismic Portal at LDEO
+- Academic Torrents
+- AERONET
+- Ag Data Commons
+- Agency for Healthcare Research and Quality, Data & Surveys
+- AidData
+- Alaska Native Language Archive
+- Alaska Satellite Facility SAR Data Center
+- AlgaeBase
+- ALlele FREquency Database
+- Allen Brain Map
+- Alternative Fuels Data Center
+- Alvin Frame-Grabber System
+- Alzforum
+- Alzheimer's Disease Neuroimaging Initiative Image and Data Archive
+- American Mineralogist Crystal Structure Database
+- American National Election Studies
+- AmeriFlux
+- AmoebaDB
+- AmphibiaWeb
+- AMRDC Data Repository
+- Animal Genome Tracks on GBrowse
+- Animal QTLdb
+- AnimalGenome.ORG
+- Antarctic & Southern Ocean Data Portal
+- Antimicrobial Peptide Database
+- Argovis
+- Arizona State University Research Data Repository
+- ARM Data Center
+- Array Express
+- Association of Religion Data Archives
+- Astromaterials Data System
+- ATCC Genome Portal
+- Atlantic Oceanographic and Meteorological Laboratory
+- Atmospheric Infrared Sounder
+- Atmospheric Science Data Center
+- Atomic Data for Astrophysics
+- Bacterial and Viral Bioinformatics Resource Center
+- Barbara A. Mikulski Archive for Space Telescopes
+- Barrow Area Information Database
+- Basis Set Exchange
+- BEI Resource
+- Berkeley Drosophila Genome Project insitu
+- Berman Jewish Data Bank
+- BindingDB
+- Bioconductor
+- BioCyc Genome Database Collection
+- BioData Catalyst
+- BioGPS
+- BioGRID
+- BioGRID ORCS
+- Biological and Chemical Oceanography Data Management Office
+- Biological Magnetic Resonance Data Bank
+- BioPortal
+- BioSimulations
+- Brain Biodiversity Bank
+- Brain Image Library
+- brainlife
+- BrainMaps.org
+- Breast Cancer Surveillance Consortium
+- Broad GDAC Firehose
+- Brown Digital Repository
+- BsubCyc
+- Buckeye Speech Corpus
+- Bugwood Image Database System
+- CAIDA Data
+- CaltechDATA
+- CaltechLabNotes
+- Canada's Michael Smith Genome Sciences Centre
+- CancerModels.Org
+- Candida Genome Database
+- CaPSURE
+- Cardiovascular Research Grid
+- Cassavabase
+- Catena
+- CATH
+- CatLog
+- CCF
+- CCHDO
+- CCSS Data & Reproduction Repository
+- CDAWeb
+- CDC WONDER
+- Cell Image Library
+- Center for Demography of Health and Aging
+- Center for Engineering Strong Motion Data
+- Center for Remote Sensing and Integrated Systems
+- CESM Experiments
+- ChEMBL
+- Chemical Effects in Biological Systems
+- Chesapeake Bay Data Hub
+- Child Language Data Exchange System
+- cIRcle
+- Climate Data Online
+- Clinical data repository
+- Clinical Genomic Database
+- Clinical Proteomic Tumor Analysis Consortium Data Portal
+- ClinicalTrials.gov
+- Clouds and the Earth's Radiant Energy System
+- CMU Graphics Lab Motion Capture Database
+- Coastal Data Information Program
+- Coherent X-ray Imaging Data Bank
+- ColabFit Exchange
+- Collaborative Psychiatric Epidemiology Surveys 2001 - 2003
+- Collaborative Research in Computational Neuroscience
+- Community Coordinated Modeling Center
+- Comparative Agendas Project
+- Comparative Mammalian Brain Collections
+- Comparative RNA Web
+- Comparative Study of Electoral Systems
+- Comparative Toxicogenomics Database
+- COMPLETE Dataverse
+- Complete Genomics
+- Comprehensive Epidemiological Data Resource
+- Conserved Domain database
+- Consortium of Pacific Herbaria
+- Constituency-Level Elections Archive
+- Continental Scientific Drilling Facility
+- CoRIS
+- CorrDB
+- COSMIC Data Analysis and Archive Center
+- CottonGen
+- County-level measure of social capital
+- Coupled Model Intercomparison Project
+- Critical Zone Observatories data
+- Cross-national Equivalent File
+- Crustal Dynamics Data Information System
+- CryptoDB
+- Crystallography Open Database
+- CSISA Data Repository
+- CU Scholar
+- CUAHSI
+- D-PLACE
+- Dallas Heart Study
+- DANDI
+- Data and Specimen Hub
+- Data Observatory
+- Data Repository for the University of Minnesota
+- Data Sharing for Demographic Research
+- Data.gov
+- Database of Interacting Proteins
+- Database of Religious History
+- DataBasin
+- Databrary
+- datacommons@psu
+- DataHub
+- Datamap
+- DataONE
+- DataShare: the Open Data Repository of Iowa State University
+- dbSNP
+- Deep Blue Data
+- Demographic and Health Surveys
+- DesignSafe Data Depot Repository
+- DFO - Flood Observatory
+- DigiMorph
+- Digital Commons Data@Becker
+- Digital Porous Media Portal
+- Digital Repository NM EPSCoR
+- Digital South Asia Library
+- DNASU plasmid repository
+- DOE Data Explorer
+- DOE Joint Genome Institute Genome Portal
+- DRYAD
+- Duke Research Data Repository
+- Earth Resources Observation and Science Center
+- Earth System Grid Federation
+- EarthChem Library
+- Earthdata powered by EOSDIS
+- EarthEnv
+- EarthScope
+- eBird
+- EcoCyc Database
+- eHOMD
+- Electron Microscopy Data Bank
+- EM-DAT
+- EMDataResource
+- ENCODE
+- Encyclopedia of Life
+- Energy Data eXchange
+- English Lexicon Project
+- Ensembl
+- Ensembl Genomes
+- Environmental Data Initiative Repository
+- EOL
+- EPPO Global Database
+- ERDDAP
+- ESS-DIVE
+- EVIA Digital Archive Project
+- EyeGENE
+- FaceBase
+- Federal Interagency Traumatic Brain Injury Research Informatics System
+- Federal Land Manager Environmental database
+- Federal Reserve Economic Data
+- FILER: Functional genomics repository
+- Fishnet2
+- FlowRepository
+- FlyBase
+- Forestry Images
+- fossilworks
+- Fox Insight Date Exploration Network
+- Freedom on the Move
+- Frozen Zoo®
+- Fungal Genetics Stock Center
+- FungiDB
+- Future of Families and Child Wellbeing Study
+- Gateway to Astronaut Photography of earth
+- Gateway to Global Aging Data
+- GDP Drifter Data
+- GEISHA
+- Gemma
+- GenBank
+- GENCODE
+- Gene Ontology
+- General Social Survey
+- GeneWeaver.org
+- Genomes OnLine Database
+- Genomic Data Commons
+- Genomic Observatories MetaDatabase
+- Geochron
+- GeoPRISMS Data Portal
+- Geoscience Data Exchange at NSF NCAR
+- Geothermal Data Repository
+- GiardiaDB
+- GISTEMP
+- Global Health Data Exchange
+- Global Multi-Resolution Topography Data Portal
+- Global Terrorism Database
+- GOES Space Environment Monitor
+- GrainGenes
+- Gramene
+- Grand Challenge Data Collection
+- Greenland Climate Network
+- Greenland Environmental Observatory at Summit Station
+- Grouplens Datasets
+- Growing Up Today Study
+- GSA Data Repository
+- Gulf Coast Repository
+- GWAS Catalog
+- GWOSC
+- Hardwood Genomics Project
+- Harvard Dataverse
+- Harvard Medical School, Library of Integrated Network-Based Cellular Signatures Database
+- Health and Medical Care Archive
+- Health and Retirement Study
+- HealthData.gov
+- Henry A. Murray Research Archive at IQSS, Harvard University
+- High Energy Astrophysics Science Archive Research Center
+- HJ Andrews Experimental Forest
+- Host - Pathogen Interaction Database
+- HubbleSite
+- HUGO Gene Nomenclature Committee
+- Human Mortality Database
+- HydroShare
+- Hymenoptera Genome Database
+- IAU Minor Planet Center
+- ICARUS
+- Illinois Data Bank
+- Illinois State Water Survey
+- IMGT/HLA Database
+- ImmPort
+- Immune Epitope Database
+- Immuno Polymorphism Database
+- IMPACT
+- IncluSet
+- Incorporated Research Institutions for Seismology
+- INDEPTH Data Repository
+- India Biodiversity Portal
+- India Data Portal
+- Insect Images
+- IntAct
+- Integrated Digitized Biocollections
+- Integrated Public Use Microdata Series
+- Integrated Resource for Reproducibility in Macromolecular Crystallography
+- Inter-university Consortium for Political and Social Research
+- International Directory Network
+- International Forestry Resources and Institutions
+- International GNSS Service
+- International Laser Ranging Service
+- International Mouse Strain Resource
+- International Ocean Discovery Program
+- International Plant Names Index
+- Internet Archive
+- IOOS®
+- IPM Images
+- IUBio-Archive
+- Jason Virtual Van
+- JGI MycoCosm
+- Johns Hopkins Turbulence Databases
+- Kaggle
+- KBase
+- Keck Observatory Archive
+- Kinder Institute Urban Data Platform
+- KNB Data Repository
+- Knowledge Commons Works
+- LAADS DAAC
+- LabKey Open Research Portal
+- Laboratory of Neuroimaging Image & Data Archive
+- Lamont-Doherty Core Repository
+- Land Processes Distributed Active Archive Center
+- LDbase
+- Legacy Archive for Microwave Background Data Analysis
+- LEPR - Library of Experimental Phase Relations
+- LINCS Data Portal
+- LinkedEarth Wiki
+- LIPID MAPS
+- Macaulay Library
+- Magnetics Information Consortium
+- MaizeGDB
+- Malaria Atlas Project
+- MARGINS Data Collection
+- Marine Geoscience Data System
+- Martha's Vineyard Coastal Observatory
+- Mass Spectrometry Interactive Virtual Environment
+- Materials Data Facility
+- MCHF/MCDHF Database
+- MD-SOAR
+- Measures of Effective Teaching Longitudinal Database
+- MediaBank
+- Medical Imaging and Data Research Center
+- Merritt
+- MetaCyc
+- Metlin
+- Metropolitan Travel Survey Archive
+- Mexican Health and Aging Study
+- MHKDR
+- MicrosporidiaDB
+- Million Song Dataset
+- Minnesota Population Center
+- Mitelman Database of Chromosome Aberrations and Gene Fusions in Cancer
+- ModelDB
+- Moderate Resolution Imaging Spectroradiometer
+- MoNA
+- Morphbank
+- MorphoBank
+- MorphoSource
+- Mouse Genome Informatics
+- Mouse Models of Human Cancer database
+- Mouse Phenome Database
+- Mutant Mouse Resource & Research Centers
+- myExperiment
+- nanoHUB
+- NASA Data Portal
+- NASA Distributed Active Archive Center at National Snow & Ice Data Center
+- NASA Exoplanet Archive
+- NASA Image and Video Library
+- NASA Physical Science Informatics
+- NASA Space Science Data Coordinated Archive
+- NASA/IPAC Extragalactic Database
+- NASA/IPAC InfraRed Science Archive
+- National Addiction and Health Data Archive Program
+- National Archive of Computerized Data on Aging
+- National Archive of Criminal Justice Data
+- National Archives
+- National Cancer Data Base
+- National Center for Atmospheric Research
+- National Center for Earth-Surface Dynamics Data Repository
+- National Center for Ecological Analysis and Synthesis Data Repository
+- National Center for Education Statistics
+- National Centers for Environmental Information
+- National COVID Cohort Collaborative
+- National Data Archive on Child Abuse and Neglect
+- National Earthquake Information Center
+- National Ecological Observatory Network
+- National Eye Institute Data Commons
+- National Historical Geographic Information System
+- National Microbiome Data Collaborative
+- National Mine Map Repository
+- National Neighborhood Data Archive
+- National Science Digital Library
+- National Sleep Research Resource
+- National Snow and Ice Data Center
+- National Weather Service, Fairbanks, Alaska Region
+- Natural Resources Conservation Service Soils
+- NatureServe
+- NAVDAT
+- NAWI Water DAMS
+- NCAR Climate Analysis Section Data Catalog
+- NCAR UCAR Climate Data Guide
+- NCBI
+- NCBI Datasets
+- NCBI dbGaP
+- NCBI dbVar
+- NCBI Gene
+- NCBI Genome
+- NCBI Nucleotide
+- NCBI Protein
+- NCBI Protein Clusters
+- NCBI Reference Sequence Database
+- NCBI Structure
+- NCBI Taxonomy
+- NCBI Third Party Annotation
+- NCBI Virus
+- NCCOR
+- NCEP/NCAR Reanalysis Project
+- NCI Imaging Data Commons
+- NDSF Data Portal
+- NEMAR
+- Neotoma Paleoecology Database
+- Network Repository
+- NeuroMorpho.Org
+- Neuroscience Information Framework
+- NeuroVault
+- New Mexico Bureau of Geology & Mineral Resources Data Repository
+- New York Brain Bank
+- NF Data Portal
+- NGEE Arctic
+- NGEE Tropics
+- NIAID Data Ecosystem Discovery Portal
+- NIDDK Information Network
+- NIH 3D Print Exchange
+- NIST Atomic Spectra Database
+- NIST Atomic Spectral Line Broadening Bibliographic Database
+- NIST Atomic Transition Probability Bibliographic Database
+- NIST Digital Library of Mathematical Functions
+- NIST Physical reference data
+- NITRC
+- NLR Geospatial Data Science
+- NLR Transforming energy - grid modernization
+- NOAA Antarctic UV Monitoring Network
+- NOAA's climate data record program
+- North American Breeding Bird Survey
+- Northern California Earthquake Data Center
+- NSF Arctic Data Center
+- NSF GAGE Facility
+- NSF Ocean Observatories Initiative Data
+- Nucastrodata.org
+- Nuclear Data Portal
+- Nucleic Acid Knowledgebase
+- OAFlux
+- Oak Ridge Leadership Computing Facility Constellation Portal
+- OASIS
+- Ocean and Geosciences Data Center at Scripps Institution of Oceanography
+- Ocean Color Web
+- OEDI
+- OFA Records
+- OLAC
+- Online Mendelian Inheritance in Man
+- Open Context
+- Open Data Commons for Spinal Cord Injury
+- Open Data Commons for Traumatic Brain Injury
+- Open Tree of Life
+- OpenAltimetry
+- OpenEI
+- OpenHeritage 3D
+- OpenKIM
+- OpenNeuro
+- OpenTopography
+- OrtholugeDB
+- OrthoMCL
+- OsteoArthritis Initiative
+- Ozone Mapping and Profiler Suite
+- PAIN repository
+- Parkinson's Disease Biomarkers Program Data Management Resource
+- PathCards
+- Pathogen Portal
+- Patient-Centered Outcomes Data Repository
+- PDS
+- PeanutBase
+- Penn World Table
+- PeptideAtlas
+- PetDB 2.0
+- PharmGKB
+- PhenoCam
+- Physical Oceanography Distributed Active Archive Center
+- PhysioBank Archive
+- PhysioNet
+- PiroplasmaDB
+- Pitt Quantum Repository
+- PLANTS Database
+- PlasmoDB
+- PMN
+- POES Space Environment Monitor
+- Polar Geospatial Center
+- Polar Rock Repository Database
+- Post45 Data Collective
+- Precipitation Processing System
+- PRISM Climate Data
+- PRO-ACT
+- Prognostics Center of Excellence Data Set Repository
+- Project Data Sphere
+- Project on Human Development in Chicago Neighborhoods
+- Project Tycho: Data for Health
+- Prompt Assessment of Global Earthquakes for Response
+- PSD Climate and Weather Data
+- Pseudomonas Genome DB
+- PSLC DataShop
+- PubChem
+- QTL Archive
+- Qualitative Data Repository
+- Rat Genome Database
+- RAVE database
+- RCSB Protein Data Bank
+- Reactome
+- REasons for Geographic and Racial Differences in Stroke Study
+- REBASE
+- ReDATA
+- Remote Sensing Systems
+- Research Data Archive
+- RESID Database of Protein Modifications
+- Resource Center for Minority Data
+- Ridge 2000 Data Portal
+- Rodent Open Science Skeletal Archive
+- Rolling Deck to Repository
+- Romani Morpho-Syntax Database
+- Roper Center for Public Opinion Research: Elections and Presidents
+- RRUFF Project
+- Rutgers/New Jersey Geological and Water Survey Core Repository
+- Saccharomyces Genome Database
+- SAO/NASA Astrophysics Data System Dataverse
+- SARS-CoV-2 Data Hub
+- Scholar's Bank
+- ScholarsArchive@OSU
+- SDAC
+- Seafloor Sediments Data Collection
+- Seamount Catalog
+- Sequence Read Archive
+- Signaling Pathways Project
+- SimTK
+- SkyView
+- Sloan Digital Sky Survey
+- SOL Genomics Network
+- Solar and Heliospheric Observatory
+- Southern California Earthquake Center
+- Southern California Earthquake Data Center
+- SoyBase
+- Space Physics Data Facility
+- SPARC Portal
+- Spatial Data Repository
+- Spec Patterns
+- Stanford Digital Repository
+- Stanford Network Analysis Project
+- State of the Salmon
+- Strong Motion Virtual Data Center
+- studyforrest
+- Substance Abuse and Mental Health Data Archive
+- SuperDARN
+- Supreme Court Database
+- Synapse
+- System for Earth Sample Registration
+- Systema Dipterorum
+- Taiwan Forestry Research Institute Data Catalog
+- TalkBank
+- TCCON Data Archive
+- tDAR
+- TERRA
+- The ACE Science Center
+- The Adaptive Evolution Database
+- The Cancer Imaging Archive
+- The Cell Vision
+- The Data Hub
+- The Lafora Progressive Myoclonus Epilepsy Mutation and Polymorphism Database
+- The Lens
+- The Monarch Initiative
+- The National Map
+- The National Practitioner Data Bank
+- The On-Line Encyclopedia of Integer Sequences
+- The Paleobiology Database
+- The SuiteSparse Matrix Collection
+- The University of Pittsburgh English Language Institute Corpus
+- The USA National Phenology Network
+- The USGS Land Cover Institute
+- The whole brain Atlas
+- The Zebrafish Information Network
+- THREDDS Data Server
+- Top Down Proteomics Repository
+- ToxoDB
+- TreeBASE
+- TreeGenes
+- TrichDB
+- Trinity River Restoration Program DataPort
+- Triticeae Toolbox
+- TriTrypDB
+- Tropical Atmosphere Ocean Project
+- Tropical Cyclone Information System
+- Tropospheric Emission Spectrometer
+- U.S. Antarctic Program Data Center
+- U.S. Energy Information Administration
+- U.S. Geological Survey
+- U.S. GLOBal Ocean ECosystems Dynamics
+- UC Irvine Machine Learning Repository
+- UC San Diego Library Digital Collections
+- UCD Digital Library
+- UCSC Genome Browser
+- UCSD Metabolomics Workbench
+- Unidata Internet Data Distribution
+- Unidata's RAMADDA
+- UniParc
+- UniProt
+- UniProtKB
+- UniRef
+- United States Census Bureau
+- United States Transuranium & Uranium Registries
+- Upper Ocean Processes Group
+- US JGOFS Data System
+- USDA Economics, Statistics and Market Information System
+- USGS Alaska Science Center
+- USGS Earthquake Hazards Program Catalog
+- USGS Water Data for the Nation
+- VectorBase
+- VectorSurv
+- Vega
+- VegBank
+- VertNet
+- VEuPathDB
+- VIPERdb
+- Viral Bioinformatics Resource Center
+- Virginia Tech Data Repository
+- Visible earth
+- Visible Human Project
+- Vivli
+- Washington State University Data Center Dataverse
+- Western Regional Climate Center
+- WestNile.ca.gov
+- Wharton Research Data Services
+- Whitehall II Study
+- WHOI Argo Program
+- WikiPathways
+- Wittliff Collections - Digital Collections
+- Woods Hole Oceanographic Institution Data Library and Archives
+- World Ocean Atlas
+- World Ocean Database
+- World Radiation Data Centre
+- World Register of Marine Species
+- WorldClim - Global Climate Data
+- WorldWide Antimalarial Resistance Network
+- WormBase
+- WRMC-BSRN
+- X-Ray Database
+- Xenbase
+- XSEDE
+- Yale University Open Data Access Project
+- Yeast Resource Center Public Image Repository
+- ZINC
+
+## Find research portals and award sources (54 prior entries)
+
+- Science.gov
+- USAspending Award Search
+- SAM.gov Contract Awards
+- SBIR and STTR Awards
+- Data.gov Catalog
+- GovInfo
+- USAGov Federal Agency Index
+- NIH RePORTER
+- HHS TAGGS Advanced Search
+- PubMed
+- PubMed Central
+- CDC Stacks
+- VA Research Project and Publication Guide
+- NSF Award Search
+- NSF Public Access Repository
+- PAMS Public Abstract Search
+- OSTI.GOV
+- DOE PAGES
+- NASA TechPort
+- NASA Technical Reports Server
+- NASA Earthdata Search
+- NIFA Data Gateway
+- PubAg
+- Ag Data Commons
+- DoD Grant Awards on Dimensions for DTIC
+- Defense Technical Information Center
+- USDOT Research Hub
+- National Transportation Library ROSA P
+- IES-Funded Research
+- Education Resources Information Center
+- EPA Grantee Research Project Results
+- EPA Science Inventory
+- NOAA Institutional Repository
+- NOAA National Centers for Environmental Information
+- NIST Science Data Portal
+- USGS Publications Warehouse
+- USGS ScienceBase
+- NIJ Funded Projects
+- NCJRS Virtual Library
+- HUD USER Research Reports
+- NEH Award Search
+- NEA Grant Search
+- ForeignAssistance.gov
+- State and Territorial Governments
+- CIRM Grants
+- CPRIT Grants Funded
+- Open Book New York
+- CTHRU Statewide Spending
+- Puerto Rico Contract Registry
+- Local Governments
+- NYC Public Procurement Sites
+- Philadelphia Contracts Hub
+- Chicago Vendor, Contract and Payment Search
+- Tribal Government Directory Guide
+
+## Federal agency research examples
+
+- National Institutes of Health
+- National Science Foundation
+- U.S. Department of Energy
+- National Cancer Institute
+- National Institute of General Medical Sciences
+- National Heart, Lung, and Blood Institute
+- National Aeronautics and Space Administration
+- National Institute of Allergy and Infectious Diseases
+- National Institute of Diabetes and Digestive and Kidney Diseases
+- National Institute of Neurological Disorders and Stroke
+- National Institute of Mental Health
+- National Institute on Aging
+- Eunice Kennedy Shriver National Institute of Child Health and Human Development
+- U.S. Department of Agriculture
+- National Center for Research Resources (closed in 2011)
+- Office of Naval Research
+- U.S. Public Health Service
+- U.S. Department of Energy — Office of Science
+- National Institute on Drug Abuse
+- Directorate for Mathematical and Physical Sciences — Division of Materials Research
+- Office of Science — Biological and Environmental Research
+- National Center for Advancing Translational Sciences
+- U.S. Department of Defense
+- National Institute of Environmental Health Sciences
+- National Eye Institute
+- Office of Science — Basic Energy Sciences
+- Centers for Disease Control and Prevention
+- Air Force Office of Scientific Research
+- National Institute of Arthritis and Musculoskeletal and Skin Diseases
+- National Oceanic and Atmospheric Administration
+- U.S. Department of Veterans Affairs
+- U.S. Department of Health and Human Services
+- U.S. Army Research Office
+- Directorate for Mathematical and Physical Sciences — Division of Chemistry
+- National Institute of Food and Agriculture
+- National Institute of Biomedical Imaging and Bioengineering
+- Defense Advanced Research Projects Agency
+- National Science Foundation — Directorate for Biological Sciences
+- U.S. Geological Survey
+- National Institute on Alcohol Abuse and Alcoholism
+- National Nuclear Security Administration
+- National Institute of Dental and Craniofacial Research
+- U.S. Environmental Protection Agency
+- National Institute on Deafness and Other Communication Disorders
+- National Institute of Child Health and Human Development (older registry entry)
+
+## State agency research examples
+
+- Cancer Prevention and Research Institute of Texas
+- Louisiana Board of Regents
+- State of Florida
+- California Institute for Regenerative Medicine
+- California Department of Fish and Wildlife
+- California Department of Transportation
+- Pennsylvania Department of Health
+- California Department of Public Health
+- New York State Department of Health
+- California Energy Commission
+- Florida Department of Health
+- New York State Department of Environmental Conservation
+- Texas Department of Transportation
+- New York State Energy Research and Development Authority
+- Massachusetts Department of Fish and Game
+- Wisconsin Department of Natural Resources
+- California Air Resources Board
+- Florida Fish and Wildlife Conservation Commission
+- Florida Department of Transportation
+- Alaska Department of Fish and Game
+- Minnesota Department of Transportation
+- Illinois Department of Natural Resources
+- Texas Higher Education Coordinating Board
+- Iowa Department of Transportation
+- Minnesota Department of Natural Resources
+
+## Local agency research examples
+
+- New York City Department of Health and Mental Hygiene
+- South Florida Water Management District
+- District of Columbia Water and Sewer Authority
+- Los Angeles County Department of Public Health
+- District of Columbia Department of Health
+- City and County of San Francisco
+- District Department of Transportation
+- New York City Health and Hospitals Corporation
+- City of Phoenix
+- Montgomery County Government
+

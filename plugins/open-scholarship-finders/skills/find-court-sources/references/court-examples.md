@@ -1,0 +1,287 @@
+# Public court opinion source use-case targets
+
+Names of public court sources inherited from the 0.4.3 inventory. Use only for locating official public court opinions and public coverage documentation. Confirm current jurisdiction and access; no individual case investigation, personal profiling, or claim of exhaustive availability.
+
+## Find federal opinions via listed court collections (205 prior entries)
+
+- United States Court of Appeals for the First Circuit
+- United States Court of Appeals for the Tenth Circuit
+- United States Court of Appeals for the Eleventh Circuit
+- United States Court of Appeals for the Federal Circuit
+- United States Court of Appeals for the Second Circuit
+- United States Court of Appeals for the Third Circuit
+- United States Court of Appeals for the Fourth Circuit
+- United States Court of Appeals for the Fifth Circuit
+- United States Court of Appeals for the Sixth Circuit
+- United States Court of Appeals for the Seventh Circuit
+- United States Court of Appeals for the Eighth Circuit
+- United States Court of Appeals for the Ninth Circuit
+- United States Court of Appeals for the District of Columbia Circuit
+- United States Bankruptcy Court District of Alaska
+- United States Bankruptcy Court Middle District of Alabama
+- United States Bankruptcy Court Northern District of Alabama
+- United States Bankruptcy Court Southern District of Alabama
+- United States Bankruptcy Court Eastern District of Arkansas
+- United States Bankruptcy Court Western District of Arkansas
+- United States Bankruptcy Court District of Arizona
+- United States Bankruptcy Court Central District of California
+- United States Bankruptcy Court Eastern District of California
+- United States Bankruptcy Court Northern District of California
+- United States Bankruptcy Court Southern District of California
+- United States Bankruptcy Court District of Colorado
+- United States Bankruptcy Court District of Connecticut
+- United States Bankruptcy Court District of Columbia
+- United States Bankruptcy Court District of Delaware
+- United States Bankruptcy Court Middle District of Florida
+- United States Bankruptcy Court Northern District of Florida
+- United States Bankruptcy Court Southern District of Florida
+- United States Bankruptcy Court Middle District of Georgia
+- United States Bankruptcy Court Northern District of Georgia
+- United States Bankruptcy Court Southern District of Georgia
+- United States Bankruptcy Court District of Guam
+- United States Bankruptcy Court District of Hawaii
+- United States Bankruptcy Court Northern District of Iowa
+- United States Bankruptcy Court Southern District of Iowa
+- United States Bankruptcy Court District of Idaho
+- United States Bankruptcy Court Central District of Illinois
+- United States Bankruptcy Court Northern District of Illinois
+- United States Bankruptcy Court Southern District of Illinois
+- United States Bankruptcy Court Northern District of Indiana
+- United States Bankruptcy Court Southern District of Indiana
+- United States Bankruptcy Court District of Kansas
+- United States Bankruptcy Court Eastern District of Kentucky
+- United States Bankruptcy Court Western District of Kentucky
+- United States Bankruptcy Court Eastern District of Louisiana
+- United States Bankruptcy Court Middle District of Louisiana
+- United States Bankruptcy Court Western District of Louisiana
+- United States Bankruptcy Court District of Massachusetts
+- United States Bankruptcy Court District of Maryland
+- United States Bankruptcy Court District of Maine
+- United States Bankruptcy Court Eastern District of Michigan
+- United States Bankruptcy Court Western District of Michigan
+- United States Bankruptcy Court District of Minnesota
+- United States Bankruptcy Court Eastern District of Missouri
+- United States Bankruptcy Court Western District of Missouri
+- United States Bankruptcy Court Northern District of Mississippi
+- United States Bankruptcy Court Southern District of Mississippi
+- United States Bankruptcy Court District of Montana
+- United States Bankruptcy Court Eastern District of North Carolina
+- United States Bankruptcy Court Middle District of North Carolina
+- United States Bankruptcy Court Western District of North Carolina
+- United States Bankruptcy Court District of North Dakota
+- United States Bankruptcy Court District of Nebraska
+- United States Bankruptcy Court District of New Hampshire
+- United States Bankruptcy Court District of New Jersey
+- United States Bankruptcy Court District of New Mexico
+- United States Bankruptcy Court District of Northern Mariana Islands
+- United States Bankruptcy Court District of Nevada
+- United States Bankruptcy Court Eastern District of New York
+- United States Bankruptcy Court Northern District of New York
+- United States Bankruptcy Court Southern District of New York
+- United States Bankruptcy Court Western District of New York
+- United States Bankruptcy Court Northern District of Ohio
+- United States Bankruptcy Court Southern District of Ohio
+- United States Bankruptcy Court Eastern District of Oklahoma
+- United States Bankruptcy Court Northern District of Oklahoma
+- United States Bankruptcy Court Western District of Oklahoma
+- United States Bankruptcy Court District of Oregon
+- United States Bankruptcy Court Eastern District of Pennsylvania
+- United States Bankruptcy Court Middle District of Pennsylvania
+- United States Bankruptcy Court Western District of Pennsylvania
+- United States Bankruptcy Court District of Puerto Rico
+- United States Bankruptcy Court District of Rhode Island
+- United States Bankruptcy Court District of South Carolina
+- United States Bankruptcy Court District of South Dakota
+- United States Bankruptcy Court Eastern District of Tennessee
+- United States Bankruptcy Court Middle District of Tennessee
+- United States Bankruptcy Court Western District of Tennessee
+- United States Bankruptcy Court Eastern District of Texas
+- United States Bankruptcy Court Northern District of Texas
+- United States Bankruptcy Court Southern District of Texas
+- United States Bankruptcy Court Western District of Texas
+- United States Bankruptcy Court District of Utah
+- United States Bankruptcy Court Eastern District of Virginia
+- United States Bankruptcy Court Western District of Virginia
+- United States Bankruptcy Court District of the Virgin Islands
+- United States Bankruptcy Court District of Vermont
+- United States Bankruptcy Court Eastern District of Washington
+- United States Bankruptcy Court Western District of Washington
+- United States Bankruptcy Court Eastern District of Wisconsin
+- United States Bankruptcy Court Western District of Wisconsin
+- United States Bankruptcy Court Northern District of West Virginia
+- United States Bankruptcy Court Southern District of West Virginia
+- United States Bankruptcy Court District of Wyoming
+- United States District Court District of Alaska
+- United States District Court Middle District of Alabama
+- United States District Court Northern District of Alabama
+- United States District Court Southern District of Alabama
+- United States District Court Eastern District of Arkansas
+- United States District Court Western District of Arkansas
+- United States District Court District of Arizona
+- United States District Court Central District of California
+- United States District Court Eastern District of California
+- United States District Court Northern District of California
+- United States District Court Southern District of California
+- United States District Court District of Colorado
+- United States District Court District of Connecticut
+- United States District Court District of Columbia
+- United States District Court District of Delaware
+- United States District Court Middle District of Florida
+- United States District Court Northern District of Florida
+- United States District Court Southern District of Florida
+- United States District Court Middle District of Georgia
+- United States District Court Northern District of Georgia
+- United States District Court Southern District of Georgia
+- United States District Court District of Guam
+- United States District Court District of Hawaii
+- United States District Court Northern District of Iowa
+- United States District Court Southern District of Iowa
+- United States District Court District of Idaho
+- United States District Court Central District of Illinois
+- United States District Court Northern District of Illinois
+- United States District Court Southern District of Illinois
+- United States District Court Northern District of Indiana
+- United States District Court Southern District of Indiana
+- United States District Court District of Kansas
+- United States District Court Eastern District of Kentucky
+- United States District Court Western District of Kentucky
+- United States District Court Eastern District of Louisiana
+- United States District Court Middle District of Louisiana
+- United States District Court Western District of Louisiana
+- United States District Court District of Massachusetts
+- United States District Court District of Maryland
+- United States District Court District of Maine
+- United States District Court Eastern District of Michigan
+- United States District Court Western District of Michigan
+- United States District Court District of Minnesota
+- United States District Court Eastern District of Missouri
+- United States District Court Western District of Missouri
+- United States District Court Northern District of Mississippi
+- United States District Court Southern District of Mississippi
+- United States District Court District of Montana
+- United States District Court Eastern District of North Carolina
+- United States District Court Middle District of North Carolina
+- United States District Court Western District of North Carolina
+- United States District Court District of North Dakota
+- United States District Court District of Nebraska
+- United States District Court District of New Hampshire
+- United States District Court District of New Jersey
+- United States District Court District of New Mexico
+- United States District Court District of Northern Mariana Islands
+- United States District Court District of Nevada
+- United States District Court Eastern District of New York
+- United States District Court Northern District of New York
+- United States District Court Southern District of New York
+- United States District Court Western District of New York
+- United States District Court Northern District of Ohio
+- United States District Court Southern District of Ohio
+- United States District Court Eastern District of Oklahoma
+- United States District Court Northern District of Oklahoma
+- United States District Court Western District of Oklahoma
+- United States District Court District of Oregon
+- United States District Court Eastern District of Pennsylvania
+- United States District Court Middle District of Pennsylvania
+- United States District Court Western District of Pennsylvania
+- United States District Court District of Puerto Rico
+- United States District Court District of Rhode Island
+- United States District Court District of South Carolina
+- United States District Court District of South Dakota
+- United States District Court Eastern District of Tennessee
+- United States District Court Middle District of Tennessee
+- United States District Court Western District of Tennessee
+- United States District Court Eastern District of Texas
+- United States District Court Northern District of Texas
+- United States District Court Southern District of Texas
+- United States District Court Western District of Texas
+- United States District Court District of Utah
+- United States District Court Eastern District of Virginia
+- United States District Court Western District of Virginia
+- United States District Court of the Virgin Islands
+- United States District Court District of Vermont
+- United States District Court Eastern District of Washington
+- United States District Court Western District of Washington
+- United States District Court Eastern District of Wisconsin
+- United States District Court Western District of Wisconsin
+- United States District Court Northern District of West Virginia
+- United States District Court Southern District of West Virginia
+- United States District Court District of Wyoming
+- United States Court of International Trade
+- United States Court of Federal Claims
+- Judicial Panel on Multidistrict Litigation
+- United States Tax Court
+
+## Find other official court opinion sources (72 prior entries)
+
+- Supreme Court of the United States
+- Board of Immigration Appeals and Attorney General precedent decisions
+- EOIR Immigration Courts
+- Bankruptcy appellate panels
+- Air Force Court of Criminal Appeals
+- Army Court of Criminal Appeals
+- U.S. Court of Appeals for the Armed Forces
+- Coast Guard Court of Criminal Appeals
+- Navy-Marine Corps Court of Criminal Appeals
+- U.S. Court of Appeals for Veterans Claims
+- Court of Indian Offenses - Albuquerque
+- Court of Indian Offenses - Miami Agency
+- Court of Indian Offenses - Southern Plains
+- Court of Indian Offenses - Southwest Region
+- Court of Indian Offenses - Western Region
+- Independent tribal justice systems
+- Alaska judiciary
+- Alabama judiciary
+- Arkansas judiciary
+- Arizona judiciary
+- California judiciary
+- Colorado judiciary
+- Connecticut judiciary
+- District of Columbia judiciary
+- Delaware judiciary
+- Florida judiciary
+- Georgia judiciary
+- Hawaii judiciary
+- Iowa judiciary
+- Idaho judiciary
+- Illinois judiciary
+- Indiana judiciary
+- Kansas judiciary
+- Kentucky judiciary
+- Louisiana judiciary
+- Massachusetts judiciary
+- Maryland judiciary
+- Maine judiciary
+- Michigan judiciary
+- Minnesota judiciary
+- Missouri judiciary
+- Mississippi judiciary
+- Montana judiciary
+- North Carolina judiciary
+- North Dakota judiciary
+- Nebraska judiciary
+- New Hampshire judiciary
+- New Jersey judiciary
+- New Mexico judiciary
+- Nevada judiciary
+- New York judiciary
+- Ohio judiciary
+- Oklahoma judiciary
+- Oregon judiciary
+- Pennsylvania judiciary
+- Rhode Island judiciary
+- South Carolina judiciary
+- South Dakota judiciary
+- Tennessee judiciary
+- Texas judiciary
+- Utah judiciary
+- Virginia judiciary
+- Vermont judiciary
+- Washington judiciary
+- Wisconsin judiciary
+- West Virginia judiciary
+- Wyoming judiciary
+- American Samoa judiciary
+- Guam judiciary
+- Northern Mariana Islands judiciary
+- Puerto Rico judiciary
+- U.S. Virgin Islands judiciary
+
