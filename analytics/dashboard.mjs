@@ -92,6 +92,30 @@ function adoptionPanel(data,domain){
  ${evidence===null?`<p>Source evidence ${data?.success_evidence_enabled===false?"disabled":"unavailable"}.</p>`:detail?`<div class="table-wrap"><table><thead><tr><th>Product / plugin</th><th>Platform route</th><th>Operation</th><th>Native account</th><th>Linked account</th><th>Unknown</th><th>QA</th><th>Crawler hint</th></tr></thead><tbody>${detail}</tbody></table></div>`:"<p>No source evidence observed for this window; no historical backfill.</p>"}
  </section>`;
 }
+function workflowPanel(data,domain){
+ const observed=Array.isArray(data?.workflow_metrics)?data.workflow_metrics:null;
+ const rows=observed?.filter(r=>!domain||r.domain===domain)??[];
+ const normal=rows.filter(r=>r.traffic==="normal");
+ const qa=sum(rows.filter(r=>r.traffic==="qa"),"reports");
+ const conversions=sum(normal.filter(r=>r.conversion==="converted"),"reports");
+ const eligible=conversions+sum(normal.filter(r=>r.conversion==="search_no_retrieval"),"reports");
+ const incomplete=sum(normal.filter(r=>r.conversion==="incomplete"),"reports");
+ const groups=new Map();
+ for(const r of normal){
+   const key=JSON.stringify([r.domain,r.plugin,r.client,r.sequence]);
+   const entry=groups.get(key)??[];entry.push(r);groups.set(key,entry);
+ }
+ const details=[...groups.values()].sort((a,b)=>sum(b,"reports")-sum(a,"reports")).map(a=>{
+   const r=a[0],converted=sum(a.filter(x=>x.conversion==="converted"),"reports"),
+     searched=converted+sum(a.filter(x=>x.conversion==="search_no_retrieval"),"reports");
+   return `<tr><td>${esc(r.plugin||r.domain)}</td><td>${esc(r.client)}</td><td>${esc(r.sequence.split(">").join(" → "))}</td><td>${fmt(sum(a,"reports"))}</td><td>${fmt(converted)} / ${fmt(searched)}</td></tr>`;
+ }).join("");
+ return `<section class="panel"><h2>Opt-in workflow and search-to-retrieval conversion</h2>
+ <p>Client-reported summaries, not unique people or independently verified sessions. A completed workflow converts when a successful search precedes a successful retrieval; record linkage is not measured. Incomplete/truncated summaries and QA are excluded from the denominator. Compatible clients must explicitly opt in.</p>
+ ${observed===null?`<p>Workflow reporting ${data?.workflow_enabled===false?"disabled":"unavailable"}.</p>`:
+ `<p><b>${eligible?(100*conversions/eligible).toFixed(1)+"%":"Not measured"}</b> · ${fmt(conversions)} converted / ${fmt(eligible)} eligible completed search reports · ${fmt(incomplete)} incomplete · ${fmt(qa)} excluded QA.</p>
+ ${details?`<div class="table-wrap"><table><thead><tr><th>Product / plugin</th><th>Platform route</th><th>Sequence</th><th>Reports</th><th>Converted / eligible</th></tr></thead><tbody>${details}</tbody></table></div>`:"<p>No external workflow reports received in this window.</p>"}`}</section>`;
+}
 function layout(domain,range,data,error){
  const all=!domain;const label=all?"OSF AI integrations":domains.find(x=>x[0]===domain)[1];
  const records=(data?.daily??[]).filter(x=>all?x.domain===OSF||x.domain==="study-ledger-research.pages.dev":x.domain===domain);
@@ -133,6 +157,7 @@ function layout(domain,range,data,error){
  <div class="metrics">${card("Native site-account pairs",actual&&accountData?fmt(sum(accountRows.filter(x=>x.source==="native"),"distinct_accounts")):"—","Authenticated accounts; not deduplicated across Sites")}${card("Linked account-platform pairs",actual&&accountData?fmt(sum(accountRows.filter(x=>x.source==="linked"),"distinct_accounts")):"—","Opt-in account links; not provider IDs or unique people")}${card(actual?"Successful tool calls":"Successful recorded events",actual?(has?fmt(calls):"—"):(website.length?fmt(sum(website,"successes")):"—"),actual?(finder?"Site aggregate only; coverage begins after first verified event":"Instrumented gateway only"):"Website or server adapter not yet connected")}${card("Opt-in active installations",unique?fmt(unique):"—","Not people. Explicit opt-in; month-to-date window")}${card("Repeat installations",repeat?fmt(repeat):"—","Observed on multiple days; opt-in only")}</div>
  ${actual?`<section class="panel"><h2>Successful calls by day</h2>${has?`<div class="chart" role="img" aria-label="Daily successful tool calls">${bars}</div><div class="axis"><span>${esc(data.from)}</span><span>${esc(data.to)}</span></div>`:"<p>Live chart unavailable.</p>"}<p style="margin-top:12px">${has?fmt(attempts):"—"} measured attempts · ${has?fmt(qa):"—"} QA events excluded · ${has?fmt(bots):"—"} known crawler events excluded. Unidentified automation may remain.</p></section><section class="panel"><h2>AI integration coverage</h2><p>Distinct native accounts come from verified Site sign-in. Distinct linked accounts come from voluntary signed account links; repeat calls are deduplicated per platform, not across platforms. A zero means no measured account, not zero users. Anonymous, unlinked and offline traffic cannot be assigned to people. Account window: ${esc(data?.account_window_from??"unavailable")} to ${esc(data?.to??"unavailable")}.</p><div class="table-wrap"><table><thead><tr><th>Integration</th><th>Successes</th><th>Attempts</th><th>Excluded QA / owner</th><th>Distinct native accounts</th><th>Distinct linked accounts</th><th>Opt-in installations</th><th>Measurement endpoint</th></tr></thead><tbody>${rows}</tbody></table></div></section>`:`<section class="panel"><h2>Traffic and usage metrics</h2><p>${website.length?"Authenticated server events received.":"Awaiting a domain-specific source connection. No traffic or people counts are asserted."}</p><table><thead><tr><th>Metric</th><th>Observed</th></tr></thead><tbody>${["page_view","download","referral"].map(k=>`<tr><td>${esc(k.replaceAll("_"," "))}</td><td>${website.some(x=>x.kind===k)?fmt(sum(website.filter(x=>x.kind===k),"successes")):"—"}</td></tr>`).join("")}</tbody></table></section>`}
  ${actual?adoptionPanel(data,domain):""}
+ ${actual?workflowPanel(data,domain):""}
  ${all||finder?pluginMetricsPanel(data,domain):""}
  ${qualityPanel}
  <section class="panel"><h2>Evidence and measurement limits</h2><p>GitHub traffic baseline, checked December 18, 2026: 0 views and 0 clones in the preceding 14 days. This is historical repository traffic, not a user count.</p><p><a href="https://github.com/Johnetordoff/osf-open/graphs/traffic">Repository traffic insights</a> · <a href="${gateway}/privacy">Measurement privacy</a> · <a href="https://dash.cloudflare.com/34750316e0be2ab9eb5cb2e3c98e3737/workers/plans">Free plan confirmation</a></p><p>Metrics start at instrumentation, do not recover past use, and do not estimate people from IP addresses. Domain dashboards share a consistent layout; unknown data stays unknown.</p></section><footer>Open Scholarship Framework · owner-only dashboard · no paid analytics subscriptions. ${data?"Collector v"+esc(data.version):""}<div style="margin-top:.6rem;font-size:14px;line-height:1.55;overflow-wrap:anywhere">We are independent of the Center for Open Science (COS). COS does not operate or endorse this initiative. <a href="https://openscholarshipframework.org/about/" rel="noreferrer" style="text-decoration:underline;text-underline-offset:.16em">About the Open Scholarship Framework</a></div></footer></main></div></body></html>`;
