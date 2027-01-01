@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.3.1
+# Open Scholarship Analytics 1.3.2
 
 Health checks make no automatic second GET on an upstream throttle. A registry
 run stops on a transport 429 or a tool throttle inside HTTP 200. Keep its fixed
@@ -226,3 +226,36 @@ Future workflow/parameter instrumentation requires its own opt-in/disclosure,
 allowlist, retry/deduplication, source-specific schema oracle, disabled/unsupported
 coverage, low-cardinality/no-identifier tests, free-quota and independent native
 release gates. This candidate does not join historical traffic into workflows.
+
+
+## Consent-based workflow summaries (1.3.2)
+
+Apply `workflow-metrics.sql` to the existing D1 database before enabling
+`USAGE_WORKFLOW=1`. The private stats response provides `workflow_metrics`,
+`workflow_enabled`, and `workflow_window_from`; unavailable is null rather
+than zero. The owner dashboard shows completed search-to-retrieval conversion
+and exact plugin/platform sequence aggregates. The denominator is completed,
+non-truncated reports with a search; the numerator is those with a later
+successful retrieve. No inferred record linkage, native workflow coverage or
+user/session deduplication is claimed. Counts are client-reported.
+
+Compatible HTTP clients can use `workflow-client.mjs`:
+- Explicitly ask permission to submit coarse workflow summaries; do not default it on.
+- Use a signed, route-matched account measurement link obtained from the existing consent portal.
+- Construct a reporter for one user-initiated workflow with the corresponding
+  `/workflow-summary/<platform>` or `/finder/<exact-slug>/workflow-summary/<platform>` endpoint.
+- After an ID-correlated, successful MCP tool response, call `observe(category, reply, requestId)`
+  with one of search, retrieve, files, contributors, compare, edit, publish.
+  Do not include arguments, query, result text, IDs or filenames in the report.
+- Explicitly finish the workflow once. More than six distinct consecutive steps
+  are truncated and excluded from conversion, as are explicitly incomplete workflows.
+  Cancel on consent withdrawal; do not retry after an ambiguous send.
+- Linked QA claims are classified separately; crawlers are rejected and account
+  opt-outs suppress writes. Read-only collector stats and 35-day cleanup apply.
+  No session or account identifier is persisted in workflow aggregates.
+  Already aggregated reports cannot be individually removed or deduplicated.
+
+This is opt-in and requires compatible client integration. Existing remote MCP
+clients and direct native plugin routes do not automatically send summaries.
+Do not treat lack of reporting as lack of users. Do not add a provider request
+or a paid service to qualify this measurement.

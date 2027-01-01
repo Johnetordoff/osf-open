@@ -294,6 +294,38 @@ async function record(env,event) {
     } catch { /* Best effort; preserve research delivery and legacy measurement. */ }
   }
 }
+// Client-reported, opt-in workflow summaries; no session or account identifier
+// is written. A signed linked measurement claim is required for every report.
+const workflowSteps=new Set(["search","retrieve","files","contributors","compare","edit","publish"]);
+const workflowConversion=(steps,complete)=>{
+  if(!complete)return "incomplete";
+  const search=steps.indexOf("search");
+  if(search<0)return "no_search";
+  return steps.slice(search+1).includes("retrieve")?"converted":"search_no_retrieval";
+};
+async function workflowReport(req,env,client,plugin,domain){
+  if(env.USAGE_WORKFLOW!=="1")return json({error:"Workflow reporting unavailable"},503);
+  if(!clients.includes(client)||bots.test(req.headers.get("user-agent")||""))return json({error:"Not found"},404);
+  if(req.headers.has("origin")&&req.headers.get("origin")!==new URL(req.url).origin)return json({error:"Origin not allowed"},403);
+  if(req.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json")return json({error:"Expected JSON"},415);
+  const claim=await accountClaim(env.ACCOUNT_KEY,req.headers.get("x-osf-account-measurement"),client);
+  if(!claim)return json({error:"Signed measurement link required"},401);
+  let x;
+  try{
+    x=await body(req,512);
+    if(!object(x)||Object.keys(x).sort().join(",")!=="complete,consent,steps"||
+      x.consent!==true||typeof x.complete!=="boolean"||!Array.isArray(x.steps)||
+      x.steps.length<1||x.steps.length>6||x.steps.some((v,i)=>!workflowSteps.has(v)||v===x.steps[i-1]))throw Error();
+  }catch{return json({error:"Invalid workflow summary"},400);}
+  const qa=claim.qa||auth(req,env.QA_TOKEN)||auth(req,env.QUALITY_TEST_TOKEN);
+  try{
+    await env.DB.prepare(`INSERT INTO workflow_daily(day,domain,plugin,client,sequence,conversion,traffic,reports)
+      SELECT ?,?,?,?,?,?,?,1 WHERE NOT EXISTS (SELECT 1 FROM account_opt_out WHERE client=? AND digest=?)
+      ON CONFLICT DO UPDATE SET reports=reports+1`).bind(now(),domain,plugin,client,x.steps.join(">"),
+      workflowConversion(x.steps,x.complete),qa?"qa":"normal",client,claim.digest).run();
+    return json({ok:true},202);
+  }catch{return json({error:"Workflow reporting unavailable"},503);}
+}
 async function stats(env,days) {
   const from=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const month=now().slice(0,7)+"-01";const since=from>month?from:month;
@@ -320,9 +352,16 @@ async function stats(env,days) {
       if(Array.isArray(result.results))successEvidence=result.results;
     } catch {}
   }
-  return {success_evidence:successEvidence,success_evidence_window_from:accountFrom,success_evidence_enabled:env.USAGE_SUCCESS_EVIDENCE==="1",plugin_metrics:pluginMetrics,plugin_metrics_source:"finder_gateway_only",version:"1.3.1",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
+  let workflowMetrics=null;
+  if(env.USAGE_WORKFLOW==="1"){
+    try{
+      const result=await env.DB.prepare("SELECT domain,plugin,client,sequence,conversion,traffic,SUM(reports) AS reports FROM workflow_daily WHERE day>=? GROUP BY domain,plugin,client,sequence,conversion,traffic ORDER BY domain,plugin,client,sequence,conversion,traffic").bind(accountFrom).all();
+      if(Array.isArray(result.results))workflowMetrics=result.results;
+    }catch{}
+  }
+  return {workflow_metrics:workflowMetrics,workflow_enabled:env.USAGE_WORKFLOW==="1",workflow_window_from:accountFrom,workflow_source:"consented_client_report",success_evidence:successEvidence,success_evidence_window_from:accountFrom,success_evidence_enabled:env.USAGE_SUCCESS_EVIDENCE==="1",plugin_metrics:pluginMetrics,plugin_metrics_source:"finder_gateway_only",version:"1.3.2",window_days:days,from,to:now(),installation_window_from:since,daily:daily.results,active:active.results,accounts:accounts.results,quality:quality.results,feedback:feedback.results,errors:errors.results,failure_evidence:evidence.results,failure_window_from:accountFrom,account_window_from:accountFrom,coverage:"Since deployment; platform routes identify requested routing label, not verified provider identity. Native authenticated accounts and voluntarily linked accounts are distinct account counts, not people or provider account IDs; offline and unlinked users remain unmeasured."};
 }
-const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. When enabled, a separate 35-day aggregate counts successful tool calls by the same evidence categories, fixed operation, requested platform route and exact Finder route if known. It stores no identifiers or inputs. The private report also counts measured accounts active on more than one UTC day within its window; these are account-platform-domain pairs, not unique people. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. The optional plugin form records only selected answers about task completion, accuracy and relevance, improvements, plugin, optional platform and a keyed daily account code for up to 35 days. It uses Cloudflare Turnstile and excludes owner, QA and identified automated traffic. Earlier optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic. Finder routes at /finder/<plugin>/mcp/<platform> forward requests unchanged to that Finder's hosted service and record the same daily aggregates, quality categories and optional opt-in installation pseudonyms, under the Finder's domain and the requested platform route. The gateway additionally records allowlisted Finder plugin IDs with fixed traffic, outcome and latency categories; no prompts or user identifiers. Direct and offline routes are not attributed by this measure.";
+const privacy="Study Ledger measurement gateway: anonymous counts of MCP tool attempts, successful HTML page responses and rejected protocol requests by day and requested platform route. No query content, OSF records, IP address, user-agent string, email, raw account IDs, account credentials, or raw installation IDs are stored. Native signed-in OSF Open and Editor Beta calls measure distinct site-scoped accounts using a keyed pseudonym unless opted out in the Site account preferences. Other platforms can voluntarily link a signed-in ChatGPT account at https://osf-open-research.johnetordoff.chatgpt.site/account-link and use its scoped measurement header. Linked accounts are not provider-account identity or unique people. Account daily pseudonyms are retained for 35 days; opted-out pseudonyms are kept solely to honor that choice. If a client explicitly sends X-Analytics-Opt-In: 1 and a random 32-hex installation ID, a monthly HMAC pseudonym measures opt-in installations (not people), retained up to 35 days. Remove headers or use the original endpoint to opt out of installation measurement. Identified QA and known crawlers are excluded from adoption counts. Unidentified automation may remain. Quality metrics use fixed operation types, outcome labels, coarse duration buckets, standard JSON-RPC codes and reserved server-error codes, HTTP statuses and fixed diagnostic reasons; no argument values, research queries, request IDs, arbitrary error text or records. For up to 35 days, hourly failure counts include standard method categories and evidence of a signed-in or voluntarily linked account, verified QA, possible automation or unknown origin. No identifier is stored with failures. When enabled, a separate 35-day aggregate counts successful tool calls by the same evidence categories, fixed operation, requested platform route and exact Finder route if known. It stores no identifiers or inputs. The private report also counts measured accounts active on more than one UTC day within its window; these are account-platform-domain pairs, not unique people. Linking is optional and opted-out accounts remain unattributed. An account does not prove a human initiated a request. The optional plugin form records only selected answers about task completion, accuracy and relevance, improvements, plugin, optional platform and a keyed daily account code for up to 35 days. It uses Cloudflare Turnstile and excludes owner, QA and identified automated traffic. Earlier optional feedback is a signed-in visitor-selected purpose, helpfulness and issue category; a separate keyed daily pseudonym prevents duplicate votes and is retained up to 35 days. No feedback is required to use research tools. Cloudflare and OSF process network data separately. The scoped bioRxiv and medRxiv Finder event routes record only per-product ChatGPT-route aggregate tool outcomes and latency buckets; no identities or installations are measured by these routes. Signed QA events are excluded from adoption. Unclassified automation can remain in anonymous traffic. Finder routes at /finder/<plugin>/mcp/<platform> forward requests unchanged to that Finder's hosted service and record the same daily aggregates, quality categories and optional opt-in installation pseudonyms, under the Finder's domain and the requested platform route. The gateway additionally records allowlisted Finder plugin IDs with fixed traffic, outcome and latency categories; no prompts or user identifiers. Direct and offline routes are not attributed by this measure. Optional workflow summaries from compatible clients require explicit consent and a signed measurement link. They record only up to six successful operation categories and completion status, grouped by requested plugin/platform and UTC day for up to 35 days. No session ID, account digest, prompts, identifiers, results or argument values are stored with summaries. A completed workflow counts as converted when a successful search precedes successful retrieval; it does not prove the retrieved record was a search result. Incomplete or truncated reports are excluded from the conversion denominator. Reports are client-reported, not unique sessions or people. Removing consent stops further reports.";
 // Separate signed-in product survey. Only the trusted Site submits the fixed choices.
 // Per-account daily hashes are specific to one plugin and never used for usage metrics.
 const surveyKeys="accurate,bot,client,day,digest,found,improve,plugin,proof,qa";
@@ -363,7 +402,7 @@ export function makeHandler(upstream=fetch) {
       response.headers.set("access-control-allow-origin", "https://openscholarshipframework.org");
       return response;
     }
-    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.3.1"});
+    if(p==="/health"&&req.method==="GET") return json({ok:true,version:"1.3.2"});
     if(p==="/privacy"&&req.method==="GET") return new Response(privacy,{headers:{...base,"content-type":"text/plain; charset=utf-8"}});
     if(p==="/stats"&&req.method==="GET") {
       if(!auth(req,env.READ_TOKEN)) return json({error:"Unauthorized"},401);
@@ -411,6 +450,15 @@ export function makeHandler(upstream=fetch) {
       try{await record(env,event);return json({ok:true},202);}
       catch{return json({error:"Analytics temporarily unavailable"},503);}
     }
+    // Explicit consented summaries for an exact allowlisted route, independent of research calls.
+    const workflowRoute=/^\/finder\/([a-z0-9-]{1,80})\/workflow-summary\/([a-z-]{1,24})$/.exec(p);
+    if(req.method==="POST"&&workflowRoute){
+      const [,plugin,client]=workflowRoute;
+      if(!Object.hasOwn(finderRoutes,plugin))return json({error:"Not found"},404);
+      return workflowReport(req,env,client,plugin,new URL(finderRoutes[plugin]).hostname);
+    }
+    if(req.method==="POST"&&p.startsWith("/workflow-summary/"))
+      return workflowReport(req,env,p.slice("/workflow-summary/".length),"",OSF);
     if(p==="/record"&&req.method==="POST") {
       if(!auth(req,env.INGEST_TOKEN)) return json({error:"Unauthorized"},401);
       let x;try{x=await body(req,2048);if(!x||typeof x.success!=="boolean"||x.qa!==undefined&&typeof x.qa!=="boolean")throw Error();
@@ -528,6 +576,8 @@ export function makeHandler(upstream=fetch) {
     ]),
     // Kept out of the batch so a missing migration cannot stop the other cleanup.
     Promise.resolve().then(()=>env.DB.prepare("DELETE FROM success_evidence_daily WHERE day<?")
+      .bind(new Date(scheduledTime-34*86400000).toISOString().slice(0,10)).run()).catch(()=>{}),
+    Promise.resolve().then(()=>env.DB.prepare("DELETE FROM workflow_daily WHERE day<?")
       .bind(new Date(scheduledTime-34*86400000).toISOString().slice(0,10)).run()).catch(()=>{}),
     env.DB.prepare("DELETE FROM plugin_feedback_v2 WHERE day<?")
       .bind(new Date(scheduledTime-34*86400000).toISOString().slice(0,10)).run().catch(()=>{}),
