@@ -26,11 +26,11 @@ This is the edition with scripts. There is a second one, with the same name, so 
 | | Edition with scripts | Edition without scripts |
 | --- | --- | --- |
 | Folder | [`claude/open-scholarship-finders-scripts`](../../claude/open-scholarship-finders-scripts/README.md) | [`plugins/open-scholarship-finders`](../../plugins/open-scholarship-finders/README.md) |
-| Version | 0.3.11 | 0.4.3 |
+| Version | 0.3.11 | 0.4.4 |
 | Install | From this GitHub marketplace, with the command above | From Anthropic's plugin directory, when it is listed there |
-| Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude's own page reading sends them to the listed sites, and web search sends words to the app's search service |
-| Repositories in the plugin | More than 13,000 | 715. The name of any other one goes to OpenAlex |
-| The 7 [direct R1 Finders](../../plugins/r1-direct/README.md) | Included | Not included. Their sites set limits that only a script can keep |
+| Lookups | Its scripts send search words and record IDs straight to the listed sites. Three skills can also use Claude's own web search and page reading | Claude’s ordinary permitted web search and page reading, only for requested public lookups |
+| Repositories in the plugin | More than 13,000 | 715 illustrative repository names, not executable routing entries |
+| The 7 [direct R1 Finders](../../plugins/r1-direct/README.md) | Included | Not included as direct connectors. Respect all site access limits. |
 | Checks | The scripts check each answer | Claude reads the answers itself |
 
 A higher version number does not make the second edition an update of the first. To try it from a copy of this repository, run `claude --plugin-dir plugins/open-scholarship-finders`.
@@ -266,7 +266,7 @@ The plugins from “Institutions and archives” on are edited in place, in `plu
 
 The marketplace edition of Open Scholarship Finders, in `claude/open-scholarship-finders-scripts`, is a copy, so change the single plugins first. Then run `python3 scripts/claude_bundle.py` and `python3 scripts/marketplace.py`. `scripts/claude_bundle.json` holds its sources, skill descriptions and version. A source in `scriptsOnly` is not in the edition without scripts. A plugin that this one does not cover goes into `leftOut`, with the reason. People who installed it get an update only after `version` is raised there.
 
-The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. Its skills are written by hand. Its lists, language guides and manifest come from the edition with scripts. After a change to either, run `python3 scripts/claude_directory_plugin.py`. That folder takes only Markdown and JSON, next to the license, with less than 500 KiB of text. Anthropic's directory takes no scripts from a personal account, and it refused version 0.4.0 over images that it cannot check. So this edition has no icon, image or font, and no text that names such a file. The script and `tests/test_claude_directory_plugin.py` check this. Its version is `directoryVersion` in the same file, and the directory shows an update only after it is raised.
+The edition for Anthropic's directory is in `plugins/open-scholarship-finders`. Its 19 skills and named public source examples are checked-in Markdown guides; it does not regenerate the old executable routing catalogs. Run `python3 scripts/claude_directory_plugin.py --check` after edits. The directory edition has a local 122,740-byte budget (one quarter of 0.4.3), no scripts, no icon, image or font, no text naming image or font files, and no independent transport. Anthropic refused 0.4.0 over images and later editions over excessive text. The local checks are not an official review. Its version matches `directoryVersion` in the same configuration file; the marketplace version is unchanged.
 
 Study Ledger is packaged by `scripts/study_ledger.py`, and the standalone campus plugins by `scripts/r1_campuses.py`. Links, setup steps and troubleshooting that every guide shares are in `scripts/listing.py`. At the end, run `python3 -B scripts/check_requirements.py`. It names every plugin that misses a requirement or changed without a new version.
 

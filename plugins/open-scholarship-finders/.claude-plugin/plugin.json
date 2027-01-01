@@ -1,8 +1,8 @@
 {
   "name": "open-scholarship-finders",
   "displayName": "Open Scholarship Finders",
-  "version": "0.4.3",
-  "description": "Search research repositories, universities, science agencies and open data. Check and cite a record, trace U.S. funding, find retractions and reuse rights, and translate open papers. Read-only.",
+  "version": "0.4.4",
+  "description": "Read-only public research discovery and evidence review: find and cite records, check publication notices and licenses, compare study reports, trace funding and prepare research metadata drafts.",
   "author": {
     "name": "John Tordoff"
   },

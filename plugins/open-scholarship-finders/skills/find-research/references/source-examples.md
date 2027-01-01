@@ -1,0 +1,912 @@
+# Public research discovery use-case targets
+
+Examples inherited from the 0.4.3 public source inventory. Use these names only to help identify the collection the user requests; confirm the official source, actual coverage, permissions and current access. Do not treat the names as a live routing table or assert all records are indexed.
+
+## Find research in named public repositories (715 prior entries)
+
+- Digital Commons - ACU (Abilene Christian University)
+- Universiteit van Amsterdam (UvA) Institutional Repository UvA-DARE
+- ResearchSpace
+- Diposit Digital de la Universitat de Barcelona
+- CaltechDATA
+- Apollo
+- ZivaHub
+- KiltHub
+- CERN Repository
+- Columbia Academic Commons
+- eCommons
+- DigitalCommons@DMU
+- Drexel Research Discovery
+- The ScholarShip
+- Edinburgh DataShare
+- Infoscience
+- ETH Zurich Research Collection
+- FreiDok plus (Universitätsbibliothek Freiburg)
+- Digital Access to Scholarship at Harvard (DASH)
+- Heidelberger Dokumentenserver
+- HELDA - Digital Repository of the University of Helsinki
+- Johns Hopkins Research Data Repository
+- KURENAI
+- Lehigh Preserve
+- Leiden Repository (Leiden University)
+- Lirias
+- Lund University Publications
+- Minerva Access
+- Deep Blue
+- Archivio Istituzionale della Ricerca dell'Università degli Studi di Milano
+- DSpace@MIT
+- Bridges
+- Montana State ScholarWorks
+- JEWLScholar@MTSU
+- University of Nairobi Research Archive
+- NC State Repository
+- Digital Repository Service
+- ScholarBank@NUS
+- NYU UltraViolet
+- OUR@Oakland
+- Oxford University Research Archive
+- ScholarlyCommons
+- ScholarSphere
+- UPSpace
+- Princeton Data Commons
+- Stanford Digital Repository
+- OAKTrust
+- Repositorio Institucional del Tecnológico de Monterrey
+- TUScholarShare
+- TSpace
+- Trinity's Access to Research Output (TARA) (Trinity College Dublin)
+- ThinkTech
+- Repositorio Digital Institucional de la Universidad de Buenos Aires
+- cIRcle
+- UCL Research Data Repository
+- DigitalCommons@UMaine
+- Tesis Digitales
+- OpenSPACES@UNK
+- UNSWorks
+- UTokyo Repository
+- LibraData
+- Zurich Open Repository and Archive
+- Academic Commons (Stony Brook University)
+- AgEcon Search (University of Minnesota, USA)
+- AI-EDU Arxiv
+- Alfred University Research and Archives (AURA) (Alfred University)
+- American Review of Politics (University of Oklahoma)
+- Aquila Digital Community (University of Southern Mississippi)
+- Archive of European Integration (AEI) (University of Pittsburgh)
+- Arizona Christian University Repository
+- Arizona State University Library Digital Repository (Arizona State University)
+- Art Inquiries
+- AUL
+- BearWorks (Missouri State University)
+- Berkley Law Scholarship Repository (University of California, Berkeley)
+- BIA (Drake University)
+- Biosystems Engineering Digital Library
+- Blue Tiger Commons (Lincoln University - Missouri)
+- Bowdoin - Digital Commons (Bowdoin College)
+- Brigham Young University
+- Bryant Digital Repository (Bryant University)
+- Bucknell Digital Commons (Bucknell University)
+- BYU Law Library (Brigham Young University)
+- Calhoun: The Naval Postgraduate School Institutional Archive (Naval Postgraduate School)
+- Caltech High Throughput Experimentation
+- Caltech Library
+- Caltech Magazine (California Institute of Technology)
+- CaltechAUTHORS (California Institute of Technology)
+- CalTechCONF (Cal Tech)
+- CaltechTHESIS (California Institute of Technology)
+- Cardinal Scholar (Ball State University)
+- Carnegie Mellon University Library Publishing Service
+- Carolina Digital Repository (University of North Carolina at Chapel Hill)
+- Carroll Collected (John Carroll University)
+- Case Western Reserve University School of Law Scholarly Commons (Case Western Reserve University)
+- Chapman University Digital Commons (Chapman University)
+- CHRR CKAN Repository
+- CIIS Digital Commons (California Institute of Integral Studies)
+- CiteSeer X (The Pennsylvania State University)
+- Clark Digital Commons (Clark University)
+- Colorado Law Scholarly Commons (University of Colorado Colorado Springs)
+- CommonKnowledge Research Repository (Pacific University Oregon)
+- Computer Science Technical Reports (Virginia Tech)
+- CORE Scholar (Wright State University)
+- Cornell Peter and Stephanie Nolan School of Hotel Administration (Cornell University)
+- Cornerstone (Minnesota State University, Mankato)
+- Counseling And Psychological Services Dissertations (Georgia State University)
+- Creative Matter (Skidmore College)
+- Creighton Digital Repository (CDR)
+- CSU ePress (Columbus State University)
+- CSUN ScholarWorks (California State University, Northridge)
+- CSUSB ScholarWorks (California State University, San Bernardino)
+- CU Scholar (University of Colorado Boulder)
+- CUNY Academic Works (City University of New York)
+- D-Scholarship@Pitt (University of Pittsburgh)
+- Delaware Environmental Observing System
+- Dialogues in Social Justice: An Adult Education Journal (The University of North Carolina at Charlotte)
+- DigiNole (Florida State University)
+- Digital Archive @ University of South Florida (University of South Florida)
+- Digital Collections (East Carolina University)
+- Digital Collections - Ithaca College Library (Ithaca College)
+- Digital Collections at Western Theological Seminary (Western Theological Seminary)
+- Digital Collections of Colorado (Colorado State University)
+- Digital Commons (Liberty University)
+- Digital Commons (Providence College)
+- Digital Commons - Andrews University (Andrews University)
+- Digital Commons - Center for the Blue Economy (Middlebury Institute of International Studies at Monterey)
+- Digital Commons - Colby (Colby College)
+- Digital Commons - Columbia College Chicago (Columbia College Chicago)
+- Digital Commons - CSUMB (California State University, Monterey Bay)
+- Digital Commons - DU (University of Denver)
+- Digital Commons - East Tennessee State University (East Tennessee State University)
+- Digital Commons - Gardner-Webb University (Gardner–Webb University)
+- Digital Commons - George Fox University (George Fox University)
+- Digital Commons - Hamline (Hamline University)
+- Digital Commons - LIU Promoting Scholarship and Creative Work of LIU Students, Faculty, and Staff (Long Island University)
+- Digital Commons - Longwood (Longwood University)
+- Digital Commons - Michigan State University College of Law (Michigan State University)
+- Digital Commons - Michigan Tech (Michigan Technological University)
+- Digital Commons - Montana Tech (Montana Tech of the University of Montana)
+- Digital Commons - New Heaven (University of New Haven)
+- Digital Commons - NLU (National Louis University)
+- Digital Commons - Olivet Distinctive Heritage, Scholarship, & Creativity (Olivet Nazarene University)
+- Digital Commons - Otterbein (Otterbein University)
+- Digital Commons - OWU (Ohio Wesleyan University)
+- Digital Commons - PCOM (Philadelphia College of Osteopathic Medicine)
+- Digital Commons - RISD (Rhode Island School of Design)
+- Digital Commons - RU (Rockefeller University)
+- Digital Commons - Salve Regina (Salve Regina University)
+- Digital Commons - St. Norbert College (St. Norbert College)
+- Digital Commons - University of South Florida (University of South Florida)
+- Digital Commons - URI (University of Rhode Island)
+- Digital Commons - Ursinus (Ursinus College)
+- Digital Commons - USU (Utah State University)
+- Digital Commons - Winthrop University (Winthrop University)
+- Digital Commons - Wofford College (Wofford College)
+- Digital Commons @ Butler University (Butler University)
+- Digital Commons @ Connecticut College (Connecticut College)
+- Digital Commons @ Olivet (Olivet Nazarene University)
+- Digital Commons @ Oregon Tech
+- Digital Commons @ Texas A&M University-San Antonio (Texas A&M University-San Antonio)
+- Digital Commons @ The University of Maryland, Baltimore Carey Law (The University of Maryland, Baltimore)
+- Digital Commons at Illinois Wesleyan University (Illinois Wesleyan University)
+- Digital Commons at National Lewis University (National Lewis University)
+- Digital Commons at University of Maryland Carey Law (University of Maryland Francis King Carey School of Law)
+- Digital Commons-DePaul (DePaul University)
+- Digital Commons-Sarah Lawrence (Sarah Lawrence College)
+- Digital Commons@Becker (Washington University School of Medicine)
+- Digital Howard (Howard University)
+- Digital Kenyon (Kenyon College)
+- Digital Library Of The Commons Repository (Indiana University)
+- Digital Repository at the University of Maryland (University of Maryland College Park)
+- Digital Scholarship - Texas Southern University (Texas Southern University)
+- Digital Scholarship - UNLV (University of Nevada Reno)
+- Digital Showcase Research, Scholarship, & Creative Works (University of Lynchburg)
+- Digital USD (University of San Diego)
+- Digital Well (University of Minnesota Morris)
+- DigitalCommons - CalPoly (California State Polytechnic University)
+- DigitalCommons - Fairfield (Fairfield University)
+- DigitalCommons - Kennesaw State University (Kennesaw State University)
+- DigitalCommons - WayneState (Wayne State University)
+- DigitalCommons at College of DuPage (College of DuPage)
+- DigitalCommons-Cedarville (Cedarville University)
+- DigitalCommons-COD College of DuPage Research (College of DuPage)
+- DigitalCommons-IMSA (Illinois Mathematics and Science Academy)
+- DigitalCommons-Macalester (Macalester College)
+- DigitalCommons@Fayetteville State University (Fayetteville State University)
+- DigitalCommons@Linfield (Linfield College)
+- DigitalCommons@Pace (Pace University)
+- DigitalCommons@UNMC
+- DigitalCommons@UNO
+- DigitalCommons@UTEP (The University of Texas at El Paso)
+- DigitalGeorgetown (Georgetown University Library)
+- Discover Archive (Vanderbilt University)
+- DLynx (Rhodes College)
+- Dominican Scholar (Dominican University of California)
+- Dordt Digital Collections (Dordt College)
+- DSpace Repository (Smithsonian)
+- Duke Law Scholarship Repository (Duke University)
+- DukeSpace (Duke University)
+- Duquesne Scholarship Collection (Duquesne University)
+- e-Publications@Marquette (Marquette University)
+- Eastern Washington University Repository
+- EconPort (Georgia State University)
+- Elon Collect
+- EngagedScholarship - Cleveland State University Scholarly & Creative Work from CSU (Cleveland State University)
+- EngagedScholarship @ Cleveland State University (Cleveland State University)
+- ePlace - Preserving, Learning, and Creative Exchange (Asbury Theological Seminary)
+- ePublications at Regis University (Regis University)
+- eScholarship@UMassChan
+- ETC Press
+- eVols (University of Hawaii)
+- eYLS (Yale Law School)
+- FHSU Scholars Repository (Fort Hays State University)
+- Fisher Digital Publications (St. John Fisher College)
+- FIU - Digital Commons (Florida International University)
+- FIU Research Data Portal
+- FLASH - Fordham Law Archive of Scholarship & History (Fordham University)
+- Florida Gulf Coast University Library
+- Florida International University Digital Commons (Florida International University)
+- Fordham Research Commons (Fordham University)
+- Framingham State University Digital Repository (Framingham State University)
+- Furman University Scholar Exchange (Furman University)
+- GALILEO Open Learning Materials (University System of Georgia)
+- Georgia Tech Digital Repository
+- GRIIDC
+- Harvard Dataverse
+- Hollins Digital Commons (Hollins University)
+- Holmes Museum Of Anthropology (Wichita State University)
+- Hope College Digital Commons (Hope College)
+- HubZero
+- Human-Computer Interaction Institute
+- Huskie Commons (Northern Illinois University)
+- Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)
+- IN Harmony: Sheet Music from Indiana (Indiana University)
+- Indiana Magazine of History (Indiana University)
+- INDIGO (University of Illinois at Chicago)
+- Industry Studies Working Papers (University of Pittsburgh)
+- Information Technology and Libraries (Boston College)
+- InSPIRe@Redlands (University of Redlands)
+- Integritas: Advancing the Mission of Catholic Higher Education (Boston College)
+- International Higher Education (Boston College)
+- Iowa Research Online (The University of Iowa)
+- Iowa Research Online (University of Iowa)
+- Iowa State University Digital Repository (Iowa State University)
+- IPAC
+- IRL - University of Missouri, St. Louis (University of Missouri–St. Louis)
+- ISU Red - Research and eData (Illinois State University)
+- IU Indianapolis ScholarWorks
+- IUScholarWorks (Indiana University)
+- IUScholarWorks Open (Indiana University)
+- J. Willard Marriott Library
+- James Madison University
+- JMU Scholoraly Commons (James Madison University)
+- John Spoor Broome Library Institutional Repository (California State University)
+- Johns Hopkins Research Data Repository
+- Journal of Higher Education Athletics & Innovation (University of Oklahoma)
+- Journal of Law and Commerce (University of Pittsburgh)
+- K-State Research Exchange (Kansas State University)
+- Kettering University Digital Commons (Kettering University)
+- Kiva (The University of Tennessee, Knoxville)
+- Knowledge Commons Works (Michigan State University)
+- Knowledge@UChicago (University of Chicago)
+- KU ScholarWorks (The University of Kansas)
+- KU ScholarWorks (University of Kansas)
+- Latin American Theatre Review (The University of Kansas)
+- LawAtlas
+- Legal Information Institute (Cornell Law School)
+- Library, Museums and Press - UDSpace (University of Delaware)
+- Lincoln (University of Nebraska)
+- Loyola eCommons (Loyola University Chicago)
+- Loyola eCommons (Loyola University of Chicago)
+- LSU Scholarly Repository (Louisiana State University)
+- Lux Scholarship And Creativity At Lawrence University (Lawrence University)
+- Markus Library
+- MC Law Digital Commons (Mississippi College)
+- Mercer University Libraries (Mercer University)
+- microPublication
+- Minds at UW (University of Wisconsin)
+- Mitchell Hamline Open Access (Hamline University)
+- MolSSI
+- MOspace Institutional Repository (University of Missouri)
+- Murray State's Digital Commons (Murray State University)
+- Museum Anthropology Review (Indiana University)
+- National University System Repository (National University System)
+- NC Digital Online Collection of Knowledge and Scholarship (The University of North Carolina at Greensboro)
+- NDLScholarship
+- NDSU Repository (North Dakota State University)
+- New Prairie Press (Kansas State University)
+- New York Law School’s Digital Commons (New York Law School)
+- Newman University Repository (Newman University)
+- NJIT
+- NSUWorks (Nova Southeastern University)
+- NWCommons (Northwestern College - Iowa)
+- Occidental College Scholar (Occidental College)
+- ODU Digital Commons (Old Dominion University)
+- Ohio Digital Resource Commons (University of Cincinnati)
+- OhioFive Digital Collections
+- OHSU Digital Commons
+- Old Dominion University
+- Open Access Journals at BC (Boston College)
+- Open PRAIRIE (South Dakota State University)
+- Open Research Oklahoma
+- Open Scholarship Institutional Repository (Washington University in St. Louis)
+- Open SPACE - DMACC (Des Moines Area Community College)
+- OpenBU (Boston University)
+- OpenCommons - UConn (University of Connecticut)
+- OpenCommons at University of Connecticut (University of Connecticut)
+- OpenSIUC (Southern Illinois University Carbondale)
+- OPUS - Open Portal to University Scholarship (Governors State University)
+- Oregon State University
+- Owens Valley Radio Observatory
+- Pace Digital Repository (Pace University)
+- PDXScholar (Portland State University)
+- Penn Carey Law Legal Scholarship Repository (University of Pennsylvania)
+- Pennsylvania Libraries: Research & Practice (University of Pittsburgh)
+- Pepperdine Digital Commons (Pepperdine University)
+- PhilSci-Archive (University of Pittsburgh)
+- Pittsburg State University Digital Commons (Pittsburg State University)
+- Pittsburgh Journal of Technology Law & Policy (University of Pittsburgh)
+- Pittsburgh Tax Review (University of Pittsburgh)
+- Proceedings of the Catholic Theological Society of America (Catholic Theological Society of America)
+- Project Euclid (Cornell University)
+- Project Muse (Johns Hopkins University)
+- Providence College Digital Commons (Providence College)
+- Purdue e-Pubs (Purdue University System)
+- Purdue University Research Repository
+- RED - a Repository of Digital Collections (Minnesota State University Moorhead)
+- Reformed Review (Western Theological Seminary)
+- Registry of Research Repositories
+- Research Exchange (Washington State University)
+- ResearchWorks at the University of Washington (University of Washington)
+- Rice Research Repository (Rice University)
+- RIT Scholar Works (Rochester Institute of Technology)
+- Roger Williams University - Digital Commons (Roger Williams University)
+- Rose-Hulman Scholar (Rose–Hulman Institute of Technology)
+- Rowan Digitals Works (Rowan University)
+- Rutgers University Community Repository (Rutgers University)
+- RVU Elevate
+- San Jose State University Scholar Works (San Jose State University)
+- San José State University ScholarWorks (San Jose State University)
+- Santa Clara Law Digital Commons (Santa Clara University)
+- Scholar Commons (Santa Clara University)
+- Scholar Commons (University of South Carolina)
+- Scholar Commons (University of South Carolina)
+- Scholar Works (Boise State University)
+- Scholar Works at Harding (Harding University Main Campus)
+- Scholar Works at UT Tyler (The University of Texas at Tyler)
+- Scholarly and Creative Works from DePauw University (DePauw University)
+- Scholarly Commons (Embry–Riddle Aeronautical University)
+- Scholarly Commons (University of Pennsylvania)
+- Scholarly Commons - FAMU Law (Florida Agricultural and Mechanical University)
+- Scholarly Commons - George Washington University Law School (George Washington University)
+- Scholarly Commons - MU (Miami University)
+- Scholarly Commons - Ouachita Research, Creative Work, and Archives (Ouachita Baptist University)
+- Scholarly Commons - Susquehanna University Research (Susquehanna University)
+- Scholarly Commons - UNLV Boyd Law (University of Nevada, Las Vegas)
+- Scholarly Commons @Augusta University
+- Scholars Archive - University at Albany (University at Albany, State University of New York)
+- Scholars Crossing (Liberty University)
+- Scholars' Bank (University of Oregon)
+- Scholars' Mine
+- ScholarsArchive (Brigham Young University)
+- ScholarsArchive at Johnson & Wales University (Johnson & Wales University)
+- ScholarsArchive-JWU (Johnson & Wales University)
+- Scholarship & Creative Works - Digital UNC a service of University Libraries (University of Northern Colorado)
+- Scholarship - Claremont (Claremont Colleges)
+- Scholarship - GEORGETOWN LAW (Georgetown University)
+- Scholarship @ Claremont (The Claremont Colleges)
+- Scholarship @ Cornell Law (Cornell University)
+- Scholarship Archive (Columbia Law School)
+- Scholarship at Catholic Law (Catholic University of America)
+- Scholarship, Research, and Creative Work at Bryn Mawr College (Bryn Mawr College)
+- ScholarSpace (University of Hawaii at Manoa)
+- ScholarSpace - JCCC (Johnson County Community College)
+- ScholarWorks (Boise State University)
+- ScholarWorks (Central Washington University)
+- Scholarworks (University of Massachusetts Amherst)
+- ScholarWorks (Walden University)
+- ScholarWorks - GVSU (Grand Valley State University)
+- ScholarWorks - MoreheadState (Morehead State University)
+- ScholarWorks - UA (University of Alaska System)
+- ScholarWorks - UNO (University of New Orleans)
+- scholarworks - UTEP (The University of Texas at El Paso)
+- ScholarWorks - WMU (Western Michigan University)
+- ScholarWorks -A service of University of Vermont Libraries (University of Vermont)
+- ScholarWorks @ The University of New Orleans (The University of New Orleans)
+- ScholarWorks @ UTRGV (The University of Texas Rio Grande Valley)
+- ScholarWorks @UVM (University of Vermont)
+- ScholarWorks at University of Montana
+- ScholarWorks-UA (University of Alaska Fairbanks)
+- ScholarWorks@BGSU (Bowling Green State University)
+- ScholarWorks@UMassAmherst (University of Massachusetts Amherst)
+- Scholorship Repository - Florida State University College of Law (Florida State University)
+- School for International Training Digital Collections (School for International Training)
+- Science Publishing Corporation (Yale University)
+- Seton Hall University eRepository (Seton Hall University)
+- SEU FIRE Scholars (Southeastern University)
+- SMARTech Repository (Georgia Institute of Technology)
+- Smith ScholarWorks (Smith College)
+- SMU Scholar (Southern Methodist University)
+- SNHU Academic Archive (Southern New Hampshire University)
+- Software Engineering Institute
+- Sound Ideas (University of Puget Sound)
+- SPARK (Southern Illinois University Edwardsville)
+- SPARK Scholarship at Parkland (Parkland College)
+- St. Mary's Law Digital Repository (St. Mary's University)
+- STARS (University of Central Florida)
+- SUNY Digital Repository Support (State University of New York System)
+- SUNY Upstate Medical University
+- SURFACE: the Syracuse University Research Facility and Collaborative Environment (Syracuse University)
+- Swarthmore College Works (Swarthmore College Libraries)
+- SXS Collaboration
+- Sycamore Scholars (Indiana State University)
+- Syracuse University Libraries (Syracuse University)
+- TalkBank
+- Texas A&M Law Scholarship (Texas A&M University School of Law)
+- Texas A&M University-Corpus Christi
+- Texas Digital Library (University of Texas)
+- The Aphasiology Archive (University of Pittsburgh)
+- The Aquatic Commons (Florida Center for Library Automation)
+- The Booth Library Postcard Collection (Eastern Illinois University)
+- The Caltech Institute Archives (California Institute of Technology)
+- The Cupola: Scholarship at Gettysburg College (Gettysburg College)
+- The Faculty Digital Archive (New York University)
+- The Journal of Technology, Learning and Assessment (Boston College)
+- The Keep (Eastern Illinois University)
+- The Knowledge Bank (The Ohio State University)
+- The New School Archives & Special Collections (The New School)
+- The Open Repository - Binghamton (Binghamton University)
+- The Physics Video Demonstration Database (Cornell University)
+- The Portal to Texas History (University of North Texas)
+- The Research Repository @ WVU (West Virginia University)
+- The scholarly Commons (Georgetown)
+- The Scholars Repository - LLU (Loma Linda University)
+- The University of North Carolina at Chapel Hill Digital Collections (The University of North Carolina at Chapel Hill)
+- The University of North Carolina at Greensboro Digital Collections (The University of North Carolina at Greensboro)
+- The W&M Digital Archive (The College of William & Mary)
+- The William & Mary Law School Scholarship Repository (William & Mary)
+- ThinkIR: The University of Louisville's Institutional Repository (University of Louisville)
+- TigerPrints (Clemson University)
+- TopSCHOLAR (Western Kentucky University)
+- Touro Scholar (Touro College)
+- Tuskegee Scholarly Publications (Tuskegee University)
+- UA Campus Repository (The University of Arizona)
+- UC Berkeley
+- UC Davis
+- UC Irvine
+- UC Los Angeles
+- UC Merced
+- UC Riverside
+- UC San Diego
+- UC San Francisco
+- UC Santa Barbara
+- UC Santa Cruz
+- UDel Dataverse
+- UF Law Scholarship Repository (University of Florida)
+- UIC Law Open Access Repository (University of Illinois at Chicago)
+- UKnowledge (University of Kentucky)
+- UNCA RD 25-001
+- UNCA RD 25-002
+- UND Scholarly Commons (University of North Dakota)
+- UNI ScholarWorks (University of Northern Iowa)
+- Union College repository
+- Univ. of Maine System repository 1
+- University Libraries (University of Maryland)
+- University of Alabama repository
+- University of Bridgeport ScholarWorks (University of Bridgeport)
+- University of Colorado: Anschutz Medical Campus
+- University of Delaware
+- University of Florida Digital Collections (University of Florida)
+- University of Illinois Chicago
+- University of Miami School of Law Institutional Repository (University of Miami)
+- University of Minnesota Digital Conservancy (University of Minnesota)
+- University of Minnesota Law School Scholarship Repository (University of Minnesota)
+- University of Missouri School of Law Scholarship Repository (University of Missouri)
+- University of New Hampshire Scholars Repository (University of New Hampshire at Manchester)
+- University of North Florida Digital Commons (University of North Florida)
+- University of North Texas Digital Library (University of North Texas)
+- University of Oklahoma College of Law - Digital Commons (University of Oklahoma)
+- University of Oregon
+- University Of Pittsburgh Law Review (University of Pittsburgh)
+- University of Southern Indiana
+- University of Washington Tacoma Digital Commons (University of Washington Tacoma)
+- University of Wisconsin Digital Collections (University of Wisconsin)
+- UNM’s Digital Repository (University of New Mexico)
+- UR Research (University of Rochester)
+- UST Research Online (University of St. Thomas - Minnesota)
+- USUHS repository
+- UTA ResearchCommons (University of Texas Arlington)
+- UTC Scholar (University of Tennessee at Chattanooga)
+- UWM Digital Commons (University of Wisconsin–Milwaukee)
+- ValpoScholar (Valparaiso University)
+- Vassar Scholarship (Vassar College)
+- Vault (California College of the Arts)
+- VCULIBRARIES
+- Virginia Institute of Marine Science
+- Virginia Tech Data Repository
+- VTechWorks (Virginia Tech)
+- VTTIDATA
+- W&M Publish (College of William & Mary)
+- W. S. Hoole Special Collections Library Manuscript Collections
+- WakeSpace (Wake Forest University)
+- WakeSpace Scholarship (Wake Forest University)
+- Washington State University
+- Wellesley College Digital RepositoryWellesley (Wellesley College)
+- Wesleyan University Digital Collections (Wesleyan University)
+- WesScholar (Wesleyan University)
+- Western CEDAR (Western Washington University)
+- Western Washington University
+- WFU HPC
+- Wheaton College Digital Repository (Wheaton College (MA))
+- Whitworth Digital Commons (Whitworth University)
+- William & Mary School of Arts & Sciences
+- William & Mary School of Education
+- Works - Scholarship, Research, & Creative Expression (Swarthmore College)
+- AAAI Publications (The Association for the Advancement of Artificial Intelligence (AAAI))
+- ACHE Institutional Repository
+- AfricArXiv (OSF Preprints)
+- AgriXiv (OSF Preprints)
+- AIS Electronic Library (AISeL)
+- Allen Institute of Brain Science
+- AlzPED
+- AquaComm
+- Arabixiv (OSF Preprints)
+- ARC Study
+- Arcadia Science
+- ARCC Conference Repository (Architectural Research Centers Consortium)
+- Arcus
+- arXiv
+- Astromaterials Data Archive
+- ATE Central (National Science Foundation)
+- Atlanta University Center Robert W. Woodruff Library (Atlanta University Center Robert W. Woodruff Library)
+- authors@Fred Hutch (Fred Hutchinson Cancer Research Center)
+- Barbara A. Mikulski Archive for Space Telescopes
+- Biodiversity Heritage Library (Smithsonian Institution)
+- BioHackrXiv (OSF Preprints)
+- Biological and Chemical Oceanography Data Management Office
+- BioOne Complete (BioOne)
+- bioRxiv (Cold Spring Harbor Laboratory)
+- BodoArXiv (OSF Preprints)
+- Brain Image Library
+- Brandeis Institutional Repository
+- California Digital Library
+- CARLI Digital Collections (Consortium of Academic and Research Libraries in Illinois)
+- Cary Institute
+- Cellular Senescence Network (SenNet)
+- Center for Severe Weather Research
+- Colby College Digital Archives
+- Cold Spring Harbor Laboratory Institutional Repository (Cold Spring Harbor Laboratory)
+- Collection of Biostatistics Research Archive (COBRA)
+- CoMSES Computational Model Library
+- CUAHSI
+- D3B
+- Data Hub
+- Datasets: U.S. International Trade Commission
+- Dauphin Island Sea Lab Repository
+- Defense Technical Information Center (DTIC)
+- Department of Defense, Oak Ridge National Laboratory, Geospatial Science and Human Security Division (ORNL-GSHS) Repository
+- Dewey Data
+- Digital Archive @ GSU
+- Digital Commons (University of Georgia School of Law)
+- Digital Commons - Trinity University (Trinity University)
+- Digital Commons @ UNT Health Science Center
+- Digital Commons-TMC (Texas Medical Center)
+- Digital Loeb Classical Library
+- Digital Maryland
+- Documents & Reports (World Bank)
+- DRI
+- DUNE - DigitalUNE (University of New England)
+- Earth Observing Laboratory
+- EarthArXiv (California Digital Library)
+- EarthArXiv (OSF Preprints)
+- EarthChem Library
+- Earthmover PBC
+- EcoEvoRxiv
+- ECSarXiv (OSF Preprints)
+- EdArXiv (OSF Preprints)
+- EDRN
+- Environmental Data Initiative
+- Environmental influences on Child Health Outcomes (ECHO) Program – Data Analysis Center (DAC)
+- eScholar@Salve Regina
+- eScholarship (California Digital Library)
+- Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD) Data and Specimen Hub (DASH)
+- Eureka! Institutional Repository (Eureka!)
+- Exhibit - A Showcase of Scholarship, Creativity and Preservation Provided by Xavier University Library (Xavier University)
+- Faculty of Graphic Arts Repository (Graphic Arts Library)
+- FAIRhub
+- Florida Fish and Wildlife Research Institute Repository
+- FocUS Archive (OSF Preprints)
+- Frenxiv (OSF Preprints)
+- Future of Geothermal Reports
+- FWS DOI Tool Production Environment
+- Harvard Library (Harvard University)
+- Health Research Alliance
+- Hexagon
+- HHMI BioInteractive
+- HighWire Press Open Archive
+- Hugging Face
+- Human Immune System Explorer (HISE)
+- Hyku Commons
+- IBHS Research
+- ICPSR Data Holdings
+- IDB Open Data
+- IFPRI E-brary (International Food Policy Research Institute)
+- Ike Skelton Combined Arms Research Library (CARL) Digital Library (US Army Combined Arms Center)
+- ImmPort
+- INA-Rxiv (OSF Preprints)
+- INCLUDE Data Hub
+- Influenza Research Database
+- International AIDS Vaccine Initiative
+- International Food Policy Research Institute (International Food Policy Research Institute)
+- International Journal of Psychology (Research Center on Human Development and Society)
+- Internet Archive (Internet Archive)
+- Iowa Publications Online (State Library of Iowa)
+- ISIC Archive
+- Issue Lab (Candid)
+- Janelia Research Repository
+- Journal of International Commerce and Economics
+- JPL Data
+- JPL Library
+- La Salle University Digital Commons (La Salle University)
+- Lars O. Grobe (Lars O. Grobe)
+- LawArXiv (OSF Preprints)
+- Library (Trinity College)
+- Library of Congress (Library of Congress)
+- LISSA (OSF Preprints)
+- LSU Health Shreveport
+- LYRASIS Research
+- MarXiv (OSF Preprints)
+- MBF Bioscience
+- MediArXiv (OSF Preprints)
+- medRxiv
+- MetArXiv (OSF Preprints)
+- MindRxiv (OSF Preprints)
+- MorphoBank datasets
+- NASA STI Repository (National Aeronautics and Space Administration)
+- NASA Technical Reports Server (NASA)
+- National Bureau of Economic Research
+- National Ecological Observatory Network
+- National Heart Lung and Blood Institute Figshare
+- National Institutes of Health, National Institute on Aging Genetics of Alzheimer's Disease Data Storage Site
+- National Park Service
+- National Snow and Ice Data Center
+- Neuron Morphology Community Portal (Allen Institute for Neural Dynamics)
+- NHLBI BioData Catalyst
+- NIAID Data Ecosystem Discovery Portal
+- NIBIB Medical Imaging and Data Resource Center (MIDRC)
+- NIDDK Central Repository Resources for Research (NIDDK-CR R4R)
+- NIH 3D
+- Northwest Irrigation & Soils Research Laboratory Publications (United States Department of Agriculture)
+- NSF Geodetic Facility for the Advancement of Geoscience (GAGE)
+- NSF Seismological Facility for the Advancement of Geoscience (SAGE)
+- NutriXiv (OSF Preprints)
+- Ocean Observatories Initiative Data
+- Ohio Supercomputer Center
+- OhioLink ETD Center (Ohio Library and Information Network)
+- Open Science Framework
+- Open Society Foundations
+- Opus: Research & Creativity (Indiana University – Purdue University Fort Wayne)
+- OSF Preprints (OSF Preprints)
+- OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)
+- PaleoRxiv (OSF Preprints)
+- PEDSpace Knowledge Bank
+- Pew Research Center
+- PhenX Toolkit
+- Project Data Sphere Repository
+- PSC Anton Data Repository
+- PsyArXiv (OSF Preprints)
+- PubMed
+- PubMed Central
+- Reciprocalnet.org
+- Redivis
+- RePEc: Research Papers in Economics
+- Sage
+- Scholarly Commons (University of the Pacific)
+- Scholarly Commons - Baptist Health South Florida (Baptist Health South Florida)
+- SESAR_BGS
+- SESAR_ODP
+- SESAR_Smithsonian
+- SJOM (CROSSREF)
+- Smithsonian Digital Repository (Smithsonian Institution)
+- SocArXiv (OSF Preprints)
+- SOPHIA (St. Catherine University)
+- SportRxiv (OSF Preprints)
+- SSRN Electronic Journal
+- Staff Working Papers: U.S. International Trade Commission
+- State Elections Enforcement Commission (State of Connecticut)
+- State Library's electronic repository (State Library of Massachusetts)
+- Synapse
+- System for Earth Sample Registration (SESAR)
+- Texas ScholarWorks (Texas Digital Library)
+- The Broad Institute - Data Science Platform
+- The Commonwealth Fund Website
+- The Gateway to Oklahoma History
+- The Human BioMolecular Atlas Program (HuBMAP)
+- The Human BioMolecular Atlas Program (HuBMAP) Reference Repository
+- The Journal of the American Medical Association (JAMA) Network (American Medical Association)
+- The Michael J. Fox Foundation for Parkinson's Research
+- The Mouseion at the JAXlibrary (Jackson Laboratory)
+- The Navigation Fund Open Science Program
+- The South Carolina State Library Digital Collections (South Carolina State Library)
+- The World Bank Open Knowledge Repository (World Bank)
+- Thesis Commons (OSF Preprints)
+- Trinity College Digital Repository (Trinity College, Hartford CT)
+- UCAR/NCAR
+- UL Research Institutes
+- United States Naval Observatory
+- University of North Carolina School of Law Scholarship Repository (University of North Carolina Hospitals)
+- Upjohn Research (W.E. Upjohn Institute for Employment Research)
+- USF Scholarship Repository (University of San Francisco)
+- USRA Houston Repository (Lunar and Planetary Institute)
+- Virus Pathogen Resource
+- Vivli
+- Wood and Fiber Science (Society of Wood Science and Technology)
+
+## Find institutional research from named universities (187 prior entries)
+
+- American University
+- Arizona State University Campus Immersion
+- Auburn University
+- Baylor College of Medicine
+- Baylor University
+- Binghamton University
+- Boston College
+- Boston University
+- Brandeis University
+- Brigham Young University
+- Brown University
+- California Institute of Technology
+- Carnegie Mellon University
+- Case Western Reserve University
+- Clemson University
+- Colorado School of Mines
+- Colorado State University-Fort Collins
+- Columbia University in the City of New York
+- Cornell University
+- CUNY Graduate School and University Center
+- Dartmouth College
+- Drexel University
+- Duke University
+- East Carolina University
+- Emory University
+- Florida Atlantic University
+- Florida International University
+- Florida State University
+- George Mason University
+- George Washington University
+- Georgetown University
+- Georgia Institute of Technology-Main Campus
+- Georgia State University
+- Harvard University
+- Howard University
+- Indiana University-Bloomington
+- Indiana University-Purdue University-Indianapolis
+- Iowa State University
+- Johns Hopkins University
+- Kansas State University
+- Kent State University at Kent
+- Lehigh University
+- Louisiana State University and Agricultural & Mechanical College
+- Loyola University Chicago
+- Massachusetts Institute of Technology
+- Medical University of South Carolina
+- Michigan State University
+- Michigan Technological University
+- Mississippi State University
+- Missouri University of Science and Technology
+- Montana State University
+- New Jersey Institute of Technology
+- New Mexico State University-Main Campus
+- New York University
+- North Carolina State University at Raleigh
+- North Dakota State University-Main Campus
+- Northeastern University
+- Northern Arizona University
+- Northwestern University
+- Nova Southeastern University
+- Ohio State University-Main Campus
+- Ohio University-Main Campus
+- Oklahoma State University-Main Campus
+- Old Dominion University
+- Oregon State University
+- Pennsylvania State University-Main Campus
+- Princeton University
+- Purdue University-Main Campus
+- Rensselaer Polytechnic Institute
+- Rice University
+- Rutgers University-New Brunswick
+- Saint Louis University
+- San Diego State University
+- Southern Illinois University-Carbondale
+- Southern Methodist University
+- Stanford University
+- Stony Brook University
+- Syracuse University
+- Temple University
+- Texas A&M University-College Station
+- Texas Tech University
+- The Catholic University of America
+- The University of Alabama
+- The University of Montana
+- The University of Tennessee Health Science Center
+- The University of Tennessee-Knoxville
+- The University of Texas at Arlington
+- The University of Texas at Austin
+- The University of Texas at Dallas
+- The University of Texas at El Paso
+- The University of Texas at San Antonio
+- The University of Texas Health Science Center at Houston
+- The University of Texas Health Science Center at San Antonio
+- Tufts University
+- Tulane University of Louisiana
+- University at Albany
+- University at Buffalo
+- University of Alabama at Birmingham
+- University of Arizona
+- University of Arkansas
+- University of California-Berkeley
+- University of California-Davis
+- University of California-Irvine
+- University of California-Los Angeles
+- University of California-Merced
+- University of California-Riverside
+- University of California-San Diego
+- University of California-San Francisco
+- University of California-Santa Barbara
+- University of California-Santa Cruz
+- University of Central Florida
+- University of Chicago
+- University of Cincinnati-Main Campus
+- University of Colorado Boulder
+- University of Colorado Denver/Anschutz Medical Campus
+- University of Connecticut
+- University of Dayton
+- University of Delaware
+- University of Denver
+- University of Florida
+- University of Georgia
+- University of Hawaii at Manoa
+- University of Houston
+- University of Idaho
+- University of Illinois Chicago
+- University of Illinois Urbana-Champaign
+- University of Iowa
+- University of Kansas
+- University of Kentucky
+- University of Louisiana at Lafayette
+- University of Louisville
+- University of Maine
+- University of Maryland-Baltimore County
+- University of Maryland-College Park
+- University of Maryland, Baltimore
+- University of Massachusetts-Amherst
+- University of Massachusetts-Boston
+- University of Massachusetts-Lowell
+- University of Memphis
+- University of Miami
+- University of Michigan-Ann Arbor
+- University of Minnesota-Twin Cities
+- University of Mississippi
+- University of Missouri-Columbia
+- University of Missouri-Kansas City
+- University of Nebraska Medical Center
+- University of Nebraska-Lincoln
+- University of Nevada-Las Vegas
+- University of Nevada-Reno
+- University of New Hampshire-Main Campus
+- University of New Mexico-Main Campus
+- University of North Carolina at Chapel Hill
+- University of North Carolina at Charlotte
+- University of North Dakota
+- University of North Texas
+- University of Notre Dame
+- University of Oklahoma-Norman Campus
+- University of Oregon
+- University of Pennsylvania
+- University of Pittsburgh-Pittsburgh Campus
+- University of Rhode Island
+- University of Rochester
+- University of South Carolina-Columbia
+- University of South Florida
+- University of Southern California
+- University of Southern Mississippi
+- University of Texas Southwestern Medical Center
+- University of Toledo
+- University of Utah
+- University of Vermont
+- University of Virginia-Main Campus
+- University of Washington-Seattle Campus
+- University of Wisconsin-Madison
+- University of Wisconsin-Milwaukee
+- University of Wyoming
+- Utah State University
+- Vanderbilt University
+- Virginia Commonwealth University
+- Virginia Polytechnic Institute and State University
+- Washington State University
+- Washington University in St Louis
+- Wayne State University
+- Weill Medical College of Cornell University
+- West Virginia University
+- William & Mary
+- Worcester Polytechnic Institute
+- Yale University
+
