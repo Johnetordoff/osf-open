@@ -48,7 +48,7 @@ for provider in zenodo international openaire; do
 done
 node --test chatgpt/worker.test.mjs study-ledger/chatgpt/worker.test.mjs \
     analytics/collector.test.mjs analytics/bundle.test.mjs analytics/plugin-metrics.test.mjs \
-    analytics/plugin-feedback.test.mjs
+    analytics/plugin-feedback.test.mjs analytics/success-evidence.test.mjs
 
 # Include locally generated institutional profiles and every science adapter.
 python3 -B -m unittest discover -s institutional-finders -p test_candidates.py
