@@ -1,6 +1,6 @@
 ---
 name: check-reuse-rights
-description: "Locate license evidence for public papers, figures, datasets or software and explain what it appears to allow."
+description: "Use to locate license evidence for public papers, figures, datasets or software and explain what it appears to allow."
 ---
 
 # Check reuse rights

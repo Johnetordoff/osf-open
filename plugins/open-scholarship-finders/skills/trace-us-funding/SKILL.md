@@ -1,6 +1,6 @@
 ---
 name: trace-us-funding
-description: "Find public evidence of U.S. research awards, paper funding or repositories supported by public agencies."
+description: "Use to find public evidence of U.S. research awards, paper funding or repositories supported by public agencies."
 ---
 
 # Trace U.S. research funding

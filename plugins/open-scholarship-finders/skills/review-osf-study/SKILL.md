@@ -1,6 +1,6 @@
 ---
 name: review-osf-study
-description: "Compare a public Open Science Framework registration or project with its published report; identify documented differences."
+description: "Use to compare a public Open Science Framework registration or project with its published report; identify documented differences."
 ---
 
 # Review a study on OSF

@@ -1,6 +1,6 @@
 ---
 name: find-court-sources
-description: "Identify official U.S. court opinion sources and explain public access and coverage; not individualized legal advice."
+description: "Use to identify official U.S. court opinion sources and explain public access and coverage; not individualized legal advice."
 ---
 
 # Find official court sources

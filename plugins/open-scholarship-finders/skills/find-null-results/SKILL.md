@@ -1,6 +1,6 @@
 ---
 name: find-null-results
-description: "Find public papers reporting null, negative or inconclusive findings on a research question."
+description: "Use to find public papers reporting null, negative or inconclusive findings on a research question."
 ---
 
 # Find null-result studies

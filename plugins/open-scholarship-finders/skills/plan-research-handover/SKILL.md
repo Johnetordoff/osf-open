@@ -1,6 +1,6 @@
 ---
 name: plan-research-handover
-description: "Draft a research handover checklist from minimal facts the user explicitly types, without accessing or moving files."
+description: "Use to draft a research handover checklist from minimal facts the user explicitly types, without accessing or moving files."
 ---
 
 # Plan a research handover

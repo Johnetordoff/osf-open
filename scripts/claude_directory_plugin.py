@@ -86,7 +86,7 @@ def generate():
         raise SystemExit("Directory manifest does not match directory version and identity.")
     for name in SKILLS:
         text = files[f"skills/{name}/SKILL.md"].decode()
-        if not text.startswith(f"---\nname: {name}\ndescription: ") or "\n## Use cases\n" not in text:
+        if not text.startswith(f"---\nname: {name}\ndescription: ") or "\n## Use cases\n" not in text or not re.search(r"\bUse (?:when|only|if|for|to|with|this)\b", text.splitlines()[2]):
             raise SystemExit(f"Missing skill identity or use cases: {name}")
         if len(text.splitlines()) > 500:
             raise SystemExit(f"Skill too long: {name}")

@@ -1,6 +1,6 @@
 ---
 name: find-institute-data
-description: "Locate public research record metadata from specified institutes and portals; do not retrieve participant-level data."
+description: "Use to locate public research record metadata from specified institutes and portals; do not retrieve participant-level data."
 ---
 
 # Find institute research data

@@ -1,6 +1,6 @@
 ---
 name: compare-funders-and-disclosures
-description: "Compare funding and affiliation statements in public research documents without inferring undisclosed relationships."
+description: "Use to compare funding and affiliation statements in public research documents without inferring undisclosed relationships."
 ---
 
 # Compare funders and disclosures

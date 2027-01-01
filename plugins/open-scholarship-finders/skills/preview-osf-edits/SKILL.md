@@ -1,6 +1,6 @@
 ---
 name: preview-osf-edits
-description: "Produce an in-chat before-and-after draft for public OSF metadata; never change OSF or local files."
+description: "Use to produce an in-chat before-and-after draft for public OSF metadata; never change OSF or local files."
 ---
 
 # Preview OSF metadata changes

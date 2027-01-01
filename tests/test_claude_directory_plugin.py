@@ -42,6 +42,7 @@ class DirectoryEdition(TestCase):
         for skill in edition.SKILLS:
             text = (edition.OUTPUT / "skills" / skill / "SKILL.md").read_text()
             self.assertTrue(text.startswith(f"---\nname: {skill}\ndescription: "))
+            self.assertRegex(text.splitlines()[2], r"\bUse (?:when|only|if|for|to|with|this)\b")
             use_cases = text.split("## Use cases\n", 1)[1].split("\n## Evidence and scope", 1)[0]
             count = len(re.findall(r"(?m)^- ", use_cases))
             self.assertGreaterEqual(count, 5)

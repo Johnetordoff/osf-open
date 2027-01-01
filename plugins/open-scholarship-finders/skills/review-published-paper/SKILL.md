@@ -1,6 +1,6 @@
 ---
 name: review-published-paper
-description: "Critically assess a public completed journal publication: methods, sample, uncertainty and support for its claims."
+description: "Use to critically assess a public completed journal publication: methods, sample, uncertainty and support for its claims."
 ---
 
 # Review a published paper

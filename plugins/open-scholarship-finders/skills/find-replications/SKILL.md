@@ -1,6 +1,6 @@
 ---
 name: find-replications
-description: "Identify public published studies that may replicate a specific study or research result."
+description: "Use to identify public published studies that may replicate a specific study or research result."
 ---
 
 # Find replications

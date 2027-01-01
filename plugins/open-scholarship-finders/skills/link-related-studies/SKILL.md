@@ -1,6 +1,6 @@
 ---
 name: link-related-studies
-description: "Identify documented links between preprints, articles, datasets, protocols and registrations."
+description: "Use to identify documented links between preprints, articles, datasets, protocols and registrations."
 ---
 
 # Link related study reports

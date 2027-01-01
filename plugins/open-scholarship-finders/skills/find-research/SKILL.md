@@ -1,6 +1,6 @@
 ---
 name: find-research
-description: "Find or verify public scholarly records by topic, repository, institution, title or identifier; cite and compare the records."
+description: "Use to find or verify public scholarly records by topic, repository, institution, title or identifier; cite and compare the records."
 ---
 
 # Find research

@@ -1,6 +1,6 @@
 ---
 name: prepare-archive-deposit
-description: "Draft public research metadata and a deposit checklist for a user-managed Internet Archive deposit; no file handling or upload."
+description: "Use to draft public research metadata and a deposit checklist for a user-managed Internet Archive deposit; no file handling or upload."
 ---
 
 # Plan an archive deposit

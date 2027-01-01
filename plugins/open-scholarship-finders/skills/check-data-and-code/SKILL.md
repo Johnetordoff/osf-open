@@ -1,6 +1,6 @@
 ---
 name: check-data-and-code
-description: "Check the availability of public data, code and supplements promised by a published study."
+description: "Use to check the availability of public data, code and supplements promised by a published study."
 ---
 
 # Check research data and code

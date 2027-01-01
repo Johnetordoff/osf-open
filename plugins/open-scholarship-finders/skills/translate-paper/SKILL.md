@@ -1,6 +1,6 @@
 ---
 name: translate-paper
-description: "Translate a public scientific paper or an explicitly provided public excerpt when reuse rights permit, preserving technical meaning."
+description: "Use to translate a public scientific paper or an explicitly provided public excerpt when reuse rights permit, preserving technical meaning."
 ---
 
 # Translate public research

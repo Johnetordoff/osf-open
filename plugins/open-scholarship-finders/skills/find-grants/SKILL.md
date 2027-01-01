@@ -1,6 +1,6 @@
 ---
 name: find-grants
-description: "Identify publicly listed federal research grant opportunities and official eligibility and deadline information."
+description: "Use to identify publicly listed federal research grant opportunities and official eligibility and deadline information."
 ---
 
 # Find open grants

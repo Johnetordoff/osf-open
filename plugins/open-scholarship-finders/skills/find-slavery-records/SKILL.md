@@ -1,6 +1,6 @@
 ---
 name: find-slavery-records
-description: "Locate and interpret publicly available historical U.S. slavery records without profiling living individuals."
+description: "Use to locate and interpret publicly available historical U.S. slavery records without profiling living individuals."
 ---
 
 # Find historical slavery records

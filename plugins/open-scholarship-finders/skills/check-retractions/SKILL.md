@@ -1,6 +1,6 @@
 ---
 name: check-retractions
-description: "Check public DOI records for retractions, corrections, expressions of concern and other editorial updates."
+description: "Use to check public DOI records for retractions, corrections, expressions of concern and other editorial updates."
 ---
 
 # Check publication notices
