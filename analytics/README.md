@@ -1,4 +1,4 @@
-# Open Scholarship Analytics 1.3.0
+# Open Scholarship Analytics 1.3.1
 
 Health checks make no automatic second GET on an upstream throttle. A registry
 run stops on a transport 429 or a tool throttle inside HTTP 200. Keep its fixed
@@ -160,3 +160,69 @@ HEAD and OPTIONS on a known MCP route return 204 with the supported message type
 During a shared provider interruption, the current scheduled group stops further record requests. Unrelated page checks continue. A deferred integration is unverified. A partial registry run leaves an interruption receipt in framework_check_history and cannot replace a complete five-tool snapshot. Honor the shared deadline before another provider check. A malformed reply, inaccessible public record and failed connection remain distinct. Use the matching search result's lookup object and never treat a collection index URL as a record.
 
 Run the bundled tests to cover the metadata, input, interruption and recovery cases. Review actual recovery per client and operation before acknowledging counters. New occurrences on the same day must stay visible.
+
+## Candidate: adoption-first usage evidence
+
+The owner-private report can distinguish measured site/linked accounts, returning
+accounts (two or more UTC activity dates in the requested retained window),
+explicit opt-in installations, and unverified calls. Account-platform-domain pairs
+are reported separately; summing them does not deduplicate people. No account data
+is backfilled. Returning a successful call does not establish search intent,
+correctness, or a human operator.
+
+The existing account_daily table supplies the returning metric without additional
+identity writes. The exact Finder plugin counters remain gateway-only. Apply
+success-evidence.sql before enabling the additional optional aggregation, set
+USAGE_SUCCESS_EVIDENCE=1 only after privacy disclosure and free-plan quota checks,
+and keep the feature off if either gate fails. The candidate adds at most one
+best-effort aggregate write per successful dispatched tool response. Opt-out
+records suppress account evidence. No new identifiers, raw tool names, parameters,
+query text, record IDs, files, or messages are persisted. Unknown direct routes stay
+unattributed. Existing anonymous and offline workflows continue working. QA,
+crawler hints, native and linked accounts, and unknown evidence are separate.
+The extra table is retained 35 UTC days; turning off the flag does not stop cleanup.
+
+The new evidence counts overlap existing successful tool calls, not additional
+traffic. Missing/disabled collection is unavailable, not zero. No historical
+successes can acquire source evidence after the fact. A successful anonymous
+operation could still be a bot; a measured account could still use automation.
+Do not infer independent adoption from either alone.
+
+Rollout requirements: rebuild the exact bundle, run the full offline suite,
+review live collector and dashboard parity, test in isolated/signed QA, verify
+both migration and owner-only read access, review disclosure, logs and aggregate
+D1 quota, then enable with a reversible flag. No paid plan or upstream probes for
+analytics. If needed, disable the flag while retaining research delivery and
+existing counts. Do not drop tables or rewrite historical evidence.
+
+### Next product measurement priorities (not implemented by this candidate)
+
+1. Coverage: qualify exact product attribution on each gateway/native/direct
+   deployment; do not assign a shared host to a guessed plugin. Report missing
+   adapter support, not zero. Use authorized provider dashboard aggregate metrics
+   independently with known window/definitions; no scraping sign-in sessions.
+2. Result quality: classify search responses as nonempty/empty/unavailable using
+   verified per-tool structured response schemas; report counts and denominator.
+   For search-to-retrieval conversion, count eligible consented workflows with a
+   successful search and a subsequent successful retrieval; divide by eligible
+   workflows with a successful search; do not divide aggregate retrieval calls by
+   searches. Label no-return workflows and incomplete observations separately.
+3. Workflow sequences: on explicitly opted-in clients that can observe the user's
+   own workflow locally, emit a bounded summary of ordered step categories
+   (search, retrieve, list files, compare, cite, edit, publish); aggregate only,
+   no raw prompts, exact records, persisted session IDs or private payloads. Use a
+   locally defined session boundary and deduplicate transport retries before
+   emitting. Unsupported and direct clients stay unknown.
+4. Parameter insights: finite per-operation categories only, e.g. keyword/title/
+   identifier search mode (not the keyword/title/identifier itself), record kind
+   from a schema enum, date-filter present/absent, limit bucket, sort-mode enum,
+   result-count bucket and technical error category. Never persist literal
+   arguments, URLs, filenames, subject keywords, exact dates or identity.
+5. Real research usefulness: optionally collect fixed categories on the existing
+   feedback form. Show sample size and unknown coverage; never imply satisfaction
+   from technical success. No synthetic adoption or feedback.
+
+Future workflow/parameter instrumentation requires its own opt-in/disclosure,
+allowlist, retry/deduplication, source-specific schema oracle, disabled/unsupported
+coverage, low-cardinality/no-identifier tests, free-quota and independent native
+release gates. This candidate does not join historical traffic into workflows.
