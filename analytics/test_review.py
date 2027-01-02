@@ -121,3 +121,24 @@ class ReviewTests(unittest.TestCase):
         self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
         self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
         self.assertEqual(self.db.execute("SELECT count(*) FROM quality_daily").fetchone()[0], 18)
+
+    def test_daily_failure_cover_preserves_pending_rows(self):
+        for domain in ("openscholarshipframework.org", "api.openscholarshipframework.org", "vhsark.com"):
+            for day, kind, attempts, successes in (
+                ("2027-01-02", "tool_call", 10, 8),
+                ("2027-01-03", "tool_call", 10, 10),
+                ("2027-01-02", "protocol_request", 10, 0),
+            ):
+                self.db.execute("INSERT INTO daily VALUES(?,?, 'fixture', ?, ?, ?, 0, 0)",
+                                (day, domain, kind, attempts, successes))
+        query = "SELECT * FROM osf_framework_pending ORDER BY signal"
+        indexed = list(map(tuple, self.db.execute(query)))
+        self.assertEqual(len(indexed), 2)
+        self.assertEqual([r["new_events"] for r in self.db.execute(query)], [2, 2])
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_daily_unsuccessful_tool_calls", plan)
+        self.db.execute("DROP INDEX idx_daily_unsuccessful_tool_calls")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM daily").fetchone()[0], 9)
