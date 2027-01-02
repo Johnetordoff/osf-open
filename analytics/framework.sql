@@ -7,6 +7,10 @@ CREATE TABLE IF NOT EXISTS framework_check_history (
   PRIMARY KEY(integration,slot)
 ) WITHOUT ROWID;
 
+-- Support latest-check lookups without repeatedly scanning each integration's slots.
+CREATE INDEX IF NOT EXISTS idx_framework_check_integration_checked_at_desc
+  ON framework_check_history(integration, checked_at DESC);
+
 -- Preserve the existing review queue and every prior acknowledgment. Include
 -- failures for all registered subdomains, without counting unrelated sites.
 CREATE VIEW IF NOT EXISTS osf_framework_pending AS
