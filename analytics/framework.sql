@@ -11,6 +11,11 @@ CREATE TABLE IF NOT EXISTS framework_check_history (
 CREATE INDEX IF NOT EXISTS idx_framework_check_integration_checked_at_desc
   ON framework_check_history(integration, checked_at DESC);
 
+-- Review failures without scanning passing health-check entries.
+CREATE INDEX IF NOT EXISTS idx_framework_check_failures
+  ON framework_check_history(checked_at, integration, phase, reason, http_status)
+  WHERE reason!='pass';
+
 -- Preserve the existing review queue and every prior acknowledgment. Include
 -- failures for all registered subdomains, without counting unrelated sites.
 CREATE VIEW IF NOT EXISTS osf_framework_pending AS

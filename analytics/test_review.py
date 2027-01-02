@@ -90,3 +90,17 @@ class ReviewTests(unittest.TestCase):
         self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
         self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
         self.assertEqual(self.db.execute("SELECT count(*) FROM framework_check_history").fetchone()[0], 6)
+
+    def test_pending_failure_index_preserves_queue(self):
+        for slot, reason in enumerate(("pass", "schema", "pass", "http")):
+            self.db.execute("INSERT INTO framework_check_history VALUES('fixture',?,?,'page',200,?)",
+                            (slot, f"2027-01-01T0{slot}:00:00Z", reason))
+        query = "SELECT source,count(*) n FROM osf_framework_pending GROUP BY source"
+        indexed = list(map(tuple, self.db.execute(query)))
+        self.assertEqual(indexed, [("framework", 2)])
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_framework_check_failures", plan)
+        self.db.execute("DROP INDEX idx_framework_check_failures")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
