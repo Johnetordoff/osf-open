@@ -71,3 +71,53 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual((first["source"], first["reason"], first["http_status"]), ("framework", "content", 200))
         self.db.execute("INSERT INTO osf_reviewed(signal,reviewed,evidence) VALUES(?,1,'test')", (first["signal"],))
         self.assertEqual(self.pending(), [second])
+
+    def test_latest_check_index_preserves_records_and_plan(self):
+        for integration in ("example-a", "example-b"):
+            for slot in range(3):
+                self.db.execute("INSERT INTO framework_check_history VALUES(?,?,?,'page',200,'pass')",
+                                (integration, slot, f"2027-01-01T0{slot}:00:00Z"))
+        query = ("SELECT integration,checked_at,phase,http_status,reason FROM framework_check_history f "
+                 "WHERE checked_at=(SELECT MAX(checked_at) FROM framework_check_history "
+                 "WHERE integration=f.integration) ORDER BY integration")
+        indexed = list(map(tuple, self.db.execute(query)))
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_framework_check_integration_checked_at_desc", plan)
+        self.assertEqual(len(indexed), 2)
+        self.db.execute("DROP INDEX idx_framework_check_integration_checked_at_desc")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        # Reapplying the idempotent schema restores the index with no history loss.
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM framework_check_history").fetchone()[0], 6)
+
+    def test_pending_failure_index_preserves_queue(self):
+        for slot, reason in enumerate(("pass", "schema", "pass", "http")):
+            self.db.execute("INSERT INTO framework_check_history VALUES('fixture',?,?,'page',200,?)",
+                            (slot, f"2027-01-01T0{slot}:00:00Z", reason))
+        query = "SELECT source,count(*) n FROM osf_framework_pending GROUP BY source"
+        indexed = list(map(tuple, self.db.execute(query)))
+        self.assertEqual(indexed, [("framework", 2)])
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_framework_check_failures", plan)
+        self.db.execute("DROP INDEX idx_framework_check_failures")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+
+    def test_quality_partial_index_preserves_groups(self):
+        for domain in ("openscholarshipframework.org", "api.openscholarshipframework.org", "vhsark.com"):
+            for outcome in ("success", "tool_error", "rate_limited"):
+                for latency in ("lt250ms", "250-999ms"):
+                    self.db.execute("INSERT INTO quality_daily VALUES('2027-01-02',?,'fixture','osf_fetch',?,?,'normal',2)",
+                                    (domain, outcome, latency))
+        query = "SELECT source,count(*) n FROM osf_framework_pending GROUP BY source"
+        indexed = list(map(tuple, self.db.execute(query)))
+        self.assertEqual(indexed, [("tool", 4)])
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_quality_daily_failures_cover", plan)
+        self.db.execute("DROP INDEX idx_quality_daily_failures_cover")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM quality_daily").fetchone()[0], 18)

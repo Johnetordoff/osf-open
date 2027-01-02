@@ -7,6 +7,21 @@ CREATE TABLE IF NOT EXISTS framework_check_history (
   PRIMARY KEY(integration,slot)
 ) WITHOUT ROWID;
 
+-- Support latest-check lookups without repeatedly scanning each integration's slots.
+CREATE INDEX IF NOT EXISTS idx_framework_check_integration_checked_at_desc
+  ON framework_check_history(integration, checked_at DESC);
+
+-- Review failures without scanning passing health-check entries.
+CREATE INDEX IF NOT EXISTS idx_framework_check_failures
+  ON framework_check_history(checked_at, integration, phase, reason, http_status)
+  WHERE reason!='pass';
+
+-- A pending review only groups non-success outcomes. This partial covering index
+-- avoids reading successful outcomes twice while leaving all source rows intact.
+CREATE INDEX IF NOT EXISTS idx_quality_daily_failures_cover
+  ON quality_daily(day, domain, client, traffic, operation, outcome, events)
+  WHERE outcome!='success';
+
 -- Preserve the existing review queue and every prior acknowledgment. Include
 -- failures for all registered subdomains, without counting unrelated sites.
 CREATE VIEW IF NOT EXISTS osf_framework_pending AS
