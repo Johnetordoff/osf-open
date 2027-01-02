@@ -22,6 +22,11 @@ CREATE INDEX IF NOT EXISTS idx_quality_daily_failures_cover
   ON quality_daily(day, domain, client, traffic, operation, outcome, events)
   WHERE outcome!='success';
 
+-- Review only unsuccessful tool-call totals without scanning successful calls.
+CREATE INDEX IF NOT EXISTS idx_daily_unsuccessful_tool_calls
+  ON daily(day, domain, client, attempts, successes)
+  WHERE kind='tool_call' AND attempts>successes;
+
 -- Preserve the existing review queue and every prior acknowledgment. Include
 -- failures for all registered subdomains, without counting unrelated sites.
 CREATE VIEW IF NOT EXISTS osf_framework_pending AS
