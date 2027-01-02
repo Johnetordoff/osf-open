@@ -104,3 +104,20 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
         self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
         self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+
+    def test_quality_partial_index_preserves_groups(self):
+        for domain in ("openscholarshipframework.org", "api.openscholarshipframework.org", "vhsark.com"):
+            for outcome in ("success", "tool_error", "rate_limited"):
+                for latency in ("lt250ms", "250-999ms"):
+                    self.db.execute("INSERT INTO quality_daily VALUES('2027-01-02',?,'fixture','osf_fetch',?,?,'normal',2)",
+                                    (domain, outcome, latency))
+        query = "SELECT source,count(*) n FROM osf_framework_pending GROUP BY source"
+        indexed = list(map(tuple, self.db.execute(query)))
+        self.assertEqual(indexed, [("tool", 4)])
+        plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+        self.assertIn("idx_quality_daily_failures_cover", plan)
+        self.db.execute("DROP INDEX idx_quality_daily_failures_cover")
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.db.executescript(Path(__file__).with_name("framework.sql").read_text())
+        self.assertEqual(indexed, list(map(tuple, self.db.execute(query))))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM quality_daily").fetchone()[0], 18)

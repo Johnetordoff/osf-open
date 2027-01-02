@@ -16,6 +16,12 @@ CREATE INDEX IF NOT EXISTS idx_framework_check_failures
   ON framework_check_history(checked_at, integration, phase, reason, http_status)
   WHERE reason!='pass';
 
+-- A pending review only groups non-success outcomes. This partial covering index
+-- avoids reading successful outcomes twice while leaving all source rows intact.
+CREATE INDEX IF NOT EXISTS idx_quality_daily_failures_cover
+  ON quality_daily(day, domain, client, traffic, operation, outcome, events)
+  WHERE outcome!='success';
+
 -- Preserve the existing review queue and every prior acknowledgment. Include
 -- failures for all registered subdomains, without counting unrelated sites.
 CREATE VIEW IF NOT EXISTS osf_framework_pending AS
